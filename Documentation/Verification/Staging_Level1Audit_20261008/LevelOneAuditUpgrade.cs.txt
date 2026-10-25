@@ -1,0 +1,172 @@
+using System;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+namespace MirrorOfLife.Editor
+{
+    // The default migration upgrades only the three Level 1 checkpoint markers.
+    // A middle landing is a separate explicit option; existing settings are never reapplied.
+    public static class LevelOneAuditUpgrade
+    {
+        private const string BlockPrefabPath="Assets/_MirrorOfLife/Prefabs/World/PF_Block.prefab";
+        private const string CheckpointPrefabPath="Assets/_MirrorOfLife/Prefabs/World/PF_Checkpoint.prefab";
+        private static readonly string[] CheckpointNames={
+            "Checkpoint_Upper","Checkpoint_BubbleIslands","Checkpoint_FinalStair"
+        };
+        [Serializable] public sealed class UpgradeCounts
+        {
+            public int islandsAdded;
+            public int checkpointComponentsAdded;
+            public int checkpointVolumesAdded;
+            public int legacyMarkersDisabled;
+            public int existingIslandsPreserved;
+            public int existingCheckpointsPreserved;
+            public bool Changed
+            {
+                get { return islandsAdded+checkpointComponentsAdded+checkpointVolumesAdded+legacyMarkersDisabled>0; }
+            }
+            public override string ToString()
+            {
+                return "Island added="+islandsAdded+"; checkpoints added="+checkpointComponentsAdded+
+                    "; volumes added="+checkpointVolumesAdded+"; legacy markers disabled="+legacyMarkersDisabled+
+                    "; existing island/checkpoints preserved="+existingIslandsPreserved+"/"+existingCheckpointsPreserved;
+            }
+        }
+        // levelRoot is either the scene's Level01_Child transform or the loaded
+        // PF_Level01_Child prefab root. Saving stays with the caller.
+        public static UpgradeCounts ApplyRoot(Transform levelRoot,GameSession sceneSession=null)
+        {
+            if(Application.isPlaying) throw new InvalidOperationException("Run the focused upgrade in Edit Mode.");
+            if(levelRoot==null || levelRoot.GetComponent<LevelOneController>()==null)
+                throw new ArgumentException("Pass the Level01_Child scene/prefab root with LevelOneController.");
+            Transform section=levelRoot.Find("Section_02");
+            if(section==null) throw new InvalidOperationException("The Level 1 Section_02 is missing.");
+            // Validate every required target before the first mutation. Do not search other levels.
+            var markers=new ProgressMarker[CheckpointNames.Length];
+            var points=new CheckpointPoint[CheckpointNames.Length];
+            var volumes=new BoxCollider[CheckpointNames.Length];
+            for(int i=0;i<CheckpointNames.Length;i++)
+            {
+                Transform target=levelRoot.Find(CheckpointNames[i]);
+                if(target==null) throw new InvalidOperationException("Missing Level 1 checkpoint: "+CheckpointNames[i]);
+                markers[i]=target.GetComponent<ProgressMarker>();
+                points[i]=target.GetComponent<CheckpointPoint>();
+                volumes[i]=target.GetComponent<BoxCollider>();
+                if(markers[i]==null || markers[i].kind!=MarkerKind.Checkpoint)
+                    throw new InvalidOperationException("Expected the original checkpoint ProgressMarker at "+CheckpointNames[i]);
+                if(points[i]==null && markers[i].checkpoint==null)
+                    throw new InvalidOperationException("Preserve a valid existing SafePosition reference at "+CheckpointNames[i]);
+                // Adding CheckpointPoint calls OnValidate, which requires a trigger. Do not silently
+                // convert a user-created solid or enable a user-disabled volume.
+                if(points[i]==null && volumes[i]!=null && (!volumes[i].isTrigger || !volumes[i].enabled))
+                    throw new InvalidOperationException("An existing custom non-trigger/disabled volume must be reviewed at "+CheckpointNames[i]);
+            }
+            var checkpointAsset=AssetDatabase.LoadAssetAtPath<GameObject>(CheckpointPrefabPath);
+            var checkpointDefaults=checkpointAsset==null ? null : checkpointAsset.GetComponent<CheckpointPoint>();
+            var volumeDefaults=checkpointAsset==null ? null : checkpointAsset.GetComponent<BoxCollider>();
+            if(checkpointDefaults==null || volumeDefaults==null)
+                throw new InvalidOperationException("The existing PF_Checkpoint component and volume are required.");
+            var result=new UpgradeCounts();
+            for(int i=0;i<markers.Length;i++)
+            {
+                var legacy=markers[i];
+                var point=points[i];
+                if(point==null)
+                {
+                    bool needsVolume=volumes[i]==null;
+                    // RequireComponent creates a BoxCollider only if one is absent.
+                    point=legacy.gameObject.AddComponent<CheckpointPoint>();
+                    var box=legacy.GetComponent<BoxCollider>();
+                    if(needsVolume)
+                    {
+                        box.center=volumeDefaults.center;box.size=volumeDefaults.size;
+                        box.isTrigger=true;box.enabled=true;
+                        Record(box);result.checkpointVolumesAdded++;
+                    }
+                    point.session=legacy.session!=null ? legacy.session : sceneSession;
+                    point.respawnPoint=legacy.checkpoint; // Keep SafePosition's exact transform and pose.
+                    point.useCurrentPuzzle=false; // Preserve the old marker's explicit puzzle binding.
+                    point.puzzleId=legacy.puzzleId;
+                    point.ageMask=1<<(int)legacy.age;
+                    point.requireGrounded=true;
+                    point.indicators=legacy.GetComponentsInChildren<Renderer>(true);
+                    point.inactiveColor=checkpointDefaults.inactiveColor;
+                    point.activeColor=checkpointDefaults.activeColor;
+                    Record(point);result.checkpointComponentsAdded++;
+                }
+                else result.existingCheckpointsPreserved++;
+                // Preserve the old component and all its data for inspection/recovery.
+                if(legacy.enabled)
+                {
+                    legacy.enabled=false;Record(legacy);result.legacyMarkersDisabled++;
+                }
+            }
+            return result;
+        }
+        // Optional and never invoked by ApplyRoot. Call only after confirming that the
+        // intended puzzle route needs another landing, rather than changing its challenge.
+        public static UpgradeCounts AddMiddleLanding(Transform levelRoot)
+        {
+            if(Application.isPlaying) throw new InvalidOperationException("Run the focused upgrade in Edit Mode.");
+            if(levelRoot==null || levelRoot.GetComponent<LevelOneController>()==null)
+                throw new ArgumentException("Pass the Level01_Child scene/prefab root with LevelOneController.");
+            Transform section=levelRoot.Find("Section_02");
+            if(section==null) throw new InvalidOperationException("The Level 1 Section_02 is missing.");
+            var result=new UpgradeCounts();
+            if(section.Find("BubbleIsland_Middle")!=null)
+            { result.existingIslandsPreserved++;return result; }
+            var blockAsset=AssetDatabase.LoadAssetAtPath<GameObject>(BlockPrefabPath);
+            Transform neighbor=section.Find("BubbleIsland_01");
+            var referenceTerrain=neighbor==null ? null : neighbor.GetComponent<Renderer>();
+            if(blockAsset==null || referenceTerrain==null || referenceTerrain.sharedMaterial==null)
+                throw new InvalidOperationException("The existing PF_Block and BubbleIsland_01 terrain material are required.");
+            var added=(GameObject)PrefabUtility.InstantiatePrefab(blockAsset,section);
+            if(added==null) throw new InvalidOperationException("Failed to instantiate the middle island.");
+            added.name="BubbleIsland_Middle";
+            added.transform.localPosition=new Vector3(76f,0f,0f);
+            added.transform.localRotation=Quaternion.identity;
+            added.transform.localScale=new Vector3(2f,2f,2f);
+            var visual=added.GetComponent<Renderer>();
+            visual.sharedMaterial=referenceTerrain.sharedMaterial;
+            visual.shadowCastingMode=ShadowCastingMode.Off;visual.receiveShadows=false;
+            Record(added.transform);Record(visual);
+            result.islandsAdded++;
+            return result;
+        }
+        private static void Record(UnityEngine.Object value)
+        {
+            EditorUtility.SetDirty(value);
+            if(PrefabUtility.IsPartOfPrefabInstance(value))
+                PrefabUtility.RecordPrefabInstancePropertyModifications(value);
+        }
+    }
+}
+
+/*
+Main-thread call examples AFTER this staged helper is imported into the Editor assembly:
+
+// Scene instance: identify only the current Level 1 root. Save explicitly after review.
+var level=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.LevelOneController>();
+var counts=MirrorOfLife.Editor.LevelOneAuditUpgrade.ApplyRoot(level.transform,level.session);
+if(counts.Changed) UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(level.gameObject.scene);
+return counts.ToString();
+// SaveScene(level.gameObject.scene) remains a separate caller action.
+
+// Prefab: the same local-space operation; do not pass a scene session into prefab contents.
+string path="Assets/_MirrorOfLife/Prefabs/Levels/Level01/PF_Level01_Child.prefab";
+var prefab=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+try
+{
+    var counts=MirrorOfLife.Editor.LevelOneAuditUpgrade.ApplyRoot(prefab.transform);
+    if(counts.Changed) UnityEditor.PrefabUtility.SaveAsPrefabAsset(prefab,path);
+    return counts.ToString();
+}
+finally {UnityEditor.PrefabUtility.UnloadPrefabContents(prefab);}
+
+// ApplyRoot first-run counts per unmodified root: island=0, checkpoints=3, volumes=3, legacy disabled=3.
+// ApplyRoot second run: all mutation counts=0; existing checkpoints preserved=3.
+// Optional geometry change is a SEPARATE explicit call:
+// var islandCounts=MirrorOfLife.Editor.LevelOneAuditUpgrade.AddMiddleLanding(level.transform);
+// AddMiddleLanding first run adds one island; second run reports one preserved and makes no changes.
+// Rerunning never resets a user-adjusted island, checkpoint fields, volume bounds or SafePosition.
+*/

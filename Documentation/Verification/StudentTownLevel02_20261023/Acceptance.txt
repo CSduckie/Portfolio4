@@ -1,0 +1,47 @@
+Level02 学生阶段 2D 美术接入验收
+2026-10-23
+
+正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+新美术根节点：_MirrorWorld/_StudentTown_Level02
+预制体：Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentTown
+材质：Assets/_MirrorOfLife/Art/StudentTown/Materials
+编辑工具：Assets/_MirrorOfLife/Scripts/Editor/StudentTownLevelIntegration.cs
+保护验证：Assets/_MirrorOfLife/Scripts/Editor/Verification/StudentTownVerification.cs
+
+制作结果
+- 延续 Level01 的低多边形小镇、砖墙平台、浅色路沿、柔和远景和无投影阴影风格。
+- 住宅街、校园书店/咖啡店、公园风场、出行/创作工坊、职业发展中心五个区域；中文路标、终点接待人物、天空/山体/街区视差层和移动云。
+- 29 段原地形按实际碰撞外形包覆美术；8 个独立分组预制体，439 个美术 Renderer。
+- 修正首次视觉检查发现的薄混凝土地基误当建筑问题，改用完整店面模型作为职业发展中心，并限制校园店铺和工坊宽度。
+
+保护检查
+最终重新加载已保存 Level02 后执行 ValidateCurrent(true)，全部通过。
+原 1960 个对象的位姿、7665 条原对象/组件记录和 887 个既有依赖文件受到基线比较保护。
+3D 房间、全部原 Collider、相机/Cinemachine、中文/玩法/库存/转场组件、Runtime、Data、其它场景及 ProjectSettings 未改变。
+旧 Level02 渲染器仅在许可范围内替换材质或隐藏；新增美术无 Collider、Light、Camera、阴影及新增玩法脚本。
+详见 Protection_SavedReport.json、FinalProtectionResult.json。基线未覆盖。
+
+自动回归
+通过真实 Unity MCP run_tests 发起三个正式 Level02 测试类，共 13 项，13 Passed / 0 Failed / 0 Skipped。
+Unity 报告时间 2026-10-23 20:55:07Z–20:55:16Z，duration 8.4924648 秒。
+MCP 任务状态在域重载后遗留 running；Unity 已完成并写出 XML，确认编辑器不在测试后仅清除该遗留状态，没有重复跑整套测试。
+权威结果：PlayTests_13.xml。覆盖二段跳、连续下降通路、天平、草丛风场、重物压力板、球棒开关、两种行李箱过沟、游戏机阶梯、Level03 转场与继承。
+
+实际 Game View 分段检查
+记录：Play/StudentTown_20261023_205645_204.json；18 张实际 Game View 截图。
+- 真实房间移动、镜前瞄准与 E 进入；2D 行走与检查点激活；中文 HUD、简单库存图标和新镜面画面可见。
+- 真实 B 取出重物、左键确认、玩家走开后重物落上 Pressure_A；Door_A IsOpen=true，closedVisuals 可见数为 0。
+- 实际 F 进入游戏机、Q 换 O 块、Space 下落；画面显示固定 4 格；F 退出、TAB 返回房间，再走入镜子有效距离 E 返回，棋盘保留。
+- 从桥洞旁安全位置出发，真实左右行走穿过第二处 1.62 米桥洞，人物与美术边界清晰，无新增碰撞。
+- 真实 WorkArrival E 交互触发 Level02 → Level03；三张截图分别显示 Closing、全黑、以新角色为中心 Opening。
+- sceneLoaded 事件记录：Level03 激活时 irisPhase=Black、aperture=0、coveredByFullBlack=true。
+- 最终 Adult / Side / ReceivedStageTransfer=true / SideInputActive=true；game_console=Delivered，baseball_bat/lighter/suitcase=Owned，iris 已结束。
+
+检查边界与恢复
+这不是从头到尾连续手动通关。分段检查使用明确记录的角色传送和测试库存补发，未保存运行时设置。实际输入步骤与确定性回归是不同证据。
+输入脚本有两次测试路径调整：首次朝旧镜子方位走到墙前被正常碰撞阻挡；TAB 后位于镜子交互范围外，补走近后重新 E 成功。保留两次恢复历史，52 步完成、6 步旧队列放弃，不隐藏失败记录。
+运行期间 Console errors=0。删除临时脚本时使用 MCP 专用 delete_script；重载引发过一次 MCP WebSocket 警告，连接恢复后最终校验成功，最终 Console 错误为 0。
+临时输入设备已移除、输入设置已恢复、runInBackground=false；临时 StudentTownVisualQA.cs 已删除，草稿保留在 Pending 便于追溯。
+最终编辑器停留正式 Level02，Edit Mode，isDirty=false。详见 FinalEditorState.json。
+
+建模交接：本轮完成后已按用户要求发送给既有 Blender 聊天「确认房间建模需求」（01a15bbe-ce72-7e20-8673-c7173f87d03d）。发送成功，wait_threads 确认新回合 active/inProgress。要求制作并接入 Level03 中年办公房间，单独保留鼠标、工作资料、行李箱、两本投影书及镜子功能边界；保护 Level01/Level02，接入前读取编辑器状态。

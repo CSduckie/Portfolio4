@@ -1,0 +1,29 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"success\":true,\"message\":\"Applied 1 text edit(s) to 'Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs'.\",\"data\":{\"uri\":\"mcpforunity://path/Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs\",\"path\":\"Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs\",\"editsApplied\":1,\"sha256\":\"0321856b109efaa95075653dbeb94557987b7e24a817219c0292af8943b72c9f\",\"scheduledRefresh\":true,\"normalizedEdits\":[{\"endLine\":454,\"endCol\":1,\"newText\":\"            // A dedicated shape avoids projecting decorative cover text and page details.\\n            var shape = book.projectionShape;\\n            var filters = shape != null && shape.transform.IsChildOf(prop.transform) &&\\n                shape.gameObject.activeInHierarchy && shape.sharedMesh != null && shape.sharedMesh.isReadable\\n                ? new[] { shape } : prop.GetComponentsInChildren<MeshFilter>();\\n            foreach (var filter in filters)\\n\",\"startCol\":1,\"startLine\":453}]}}"
+    }
+  ],
+  "structuredContent": {
+    "success": true,
+    "message": "Applied 1 text edit(s) to 'Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs'.",
+    "data": {
+      "uri": "mcpforunity://path/Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs",
+      "path": "Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs",
+      "editsApplied": 1,
+      "sha256": "0321856b109efaa95075653dbeb94557987b7e24a817219c0292af8943b72c9f",
+      "scheduledRefresh": true,
+      "normalizedEdits": [
+        {
+          "endLine": 454,
+          "endCol": 1,
+          "newText": "            // A dedicated shape avoids projecting decorative cover text and page details.\n            var shape = book.projectionShape;\n            var filters = shape != null && shape.transform.IsChildOf(prop.transform) &&\n                shape.gameObject.activeInHierarchy && shape.sharedMesh != null && shape.sharedMesh.isReadable\n                ? new[] { shape } : prop.GetComponentsInChildren<MeshFilter>();\n            foreach (var filter in filters)\n",
+          "startCol": 1,
+          "startLine": 453
+        }
+      ]
+    }
+  },
+  "isError": false
+}

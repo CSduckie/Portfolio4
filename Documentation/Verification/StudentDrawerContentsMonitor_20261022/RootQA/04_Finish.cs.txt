@@ -1,0 +1,14 @@
+var folder="Documentation/Verification/StudentDrawerContentsMonitor_20261022/RootQA/";
+var s=Newtonsoft.Json.Linq.JObject.Parse(RootDrawerContentsQA.Status());
+if((string)s["status"]!="Idle"||(int)s["completedSteps"]!=32||(int)s["submittedSteps"]!=32||(int)s["resumes"]!=0||(int)s["discardedSteps"]!=0||(int)s["consoleErrors"]!=0||(int)s["observedRespawns"]!=0||!string.IsNullOrEmpty((string)s["failure"]))throw new System.Exception("Input QA did not finish cleanly.");
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var ids=new[]{"game_console","lighter","baseball_bat","suitcase","student_weight_1","student_weight_2","student_weight_3"};
+if(!ids.All(id=>session.State.Item(id)==MirrorOfLife.ItemStatus.Available)||session.State.Mode!=MirrorOfLife.WorldMode.Room)throw new System.Exception("Original items or final mode changed.");
+var motion=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(folder+"Motion_Acceptance.json"));
+if((string)motion["status"]!="Passed")throw new System.Exception("Drawer checks failed.");
+var before=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(folder+"Monitor_Before.json"));
+var after=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(folder+"Monitor_After.json"));
+if(!(bool)before["success"]||!(bool)after["success"]||(int)before["sourceId"]!=(int)after["sourceId"]||(int)after["frame"]<=(int)before["frame"]||(float)after["sidePlayer"][0]-(float)before["sidePlayer"][0]<.7f)throw new System.Exception("Monitor update check failed.");
+var report=new Newtonsoft.Json.Linq.JObject{["success"]=true,["realInputSteps"]=32,["allSevenPickupsStillAvailable"]=true,["bothDrawersAndAllContentsPassed"]=true,["monitorSharedRtBeforeAndAfterRealMirrorTravel"]=true,["beforeFinish"]=s,["afterFinish"]=Newtonsoft.Json.Linq.JObject.Parse(RootDrawerContentsQA.Finish())};
+System.IO.File.WriteAllText(folder+"Runtime_Acceptance.json",report.ToString(Newtonsoft.Json.Formatting.Indented));
+return "PASS: 32/32 real input steps, 4/4 independent drawer motion checks with 14 contents, shared live monitor after real mirror travel, all seven pickups unchanged; input restored.";

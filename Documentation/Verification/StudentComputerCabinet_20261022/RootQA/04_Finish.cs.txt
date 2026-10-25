@@ -1,0 +1,13 @@
+var status=Newtonsoft.Json.Linq.JObject.Parse(RootComputerCabinetQA.Status());
+if((string)status["status"]!="Idle" || status.Value<int>("completedSteps")!=8 || status.Value<int>("submittedSteps")!=8 || status.Value<int>("consoleErrors")!=0 || status.Value<int>("observedRespawns")!=0 || status.Value<int>("resumes")!=0 || status.Value<int>("discardedSteps")!=0 || !string.IsNullOrEmpty(status.Value<string>("failure"))) throw new System.Exception("Route did not finish cleanly; inspect evidence.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var session=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var prop=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true)).Single(p=>p.kind==MirrorOfLife.InteractionKind.Acquire && p.itemId=="game_console");
+int owned=session.State.OwnedItems.Count(id=>id=="game_console");
+int renderers=prop.GetComponentsInChildren<UnityEngine.Renderer>(true).Count(r=>r.enabled&&r.gameObject.activeInHierarchy);
+int colliders=prop.GetComponentsInChildren<UnityEngine.Collider>(true).Count(c=>c.enabled&&c.gameObject.activeInHierarchy);
+bool otherSixUnchanged=new[]{"lighter","baseball_bat","suitcase","student_weight_1","student_weight_2","student_weight_3"}.All(id=>session.State.Item(id)==MirrorOfLife.ItemStatus.Available);
+if(session.State.Mode!=MirrorOfLife.WorldMode.Room || session.State.Item("game_console")!=MirrorOfLife.ItemStatus.Owned || owned!=1 || renderers!=0 || colliders!=0 || !otherSixUnchanged)throw new System.Exception("Final pickup invariant failed.");
+var report=new Newtonsoft.Json.Linq.JObject{["utc"]=System.DateTime.UtcNow.ToString("o"),["scene"]=scene.path,["success"]=true,["ownedCount"]=owned,["visibleRenderers"]=renderers,["activeColliders"]=colliders,["otherSixItemsStillAvailable"]=otherSixUnchanged,["beforeFinish"]=status,["afterFinish"]=Newtonsoft.Json.Linq.JObject.Parse(RootComputerCabinetQA.Finish())};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/StudentComputerCabinet_20261022/RootQA/Runtime_Acceptance.json",report.ToString(Newtonsoft.Json.Formatting.Indented));
+return "PASS: eight real-input steps, GBA Owned once, fully hidden, other six unchanged; input routing restored.";

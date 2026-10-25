@@ -1,0 +1,38 @@
+// Run once via Unity MCP after importing the three reviewed presentation files.
+// This binds the opt-in display component only. Do not run the old whole-room binder/builder.
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating)
+    throw new System.InvalidOperationException("Requires idle Edit Mode.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity")
+    throw new System.InvalidOperationException("Bind only the already-open formal Level02 scene.");
+var roots = scene.GetRootGameObjects();
+var sessions = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.SelectMany(roots, r => r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)));
+var huds = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.SelectMany(roots, r => r.GetComponentsInChildren<MirrorOfLife.StudentTestHud>(true)));
+var translators = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.SelectMany(roots, r => r.GetComponentsInChildren<MirrorOfLife.ChildhoodRoomChinese>(true)));
+if (sessions.Length != 1 || huds.Length != 1 || huds[0].session != sessions[0] || translators.Length > 1 ||
+    (translators.Length == 1 && translators[0].gameObject != sessions[0].gameObject))
+    throw new System.InvalidOperationException("Unexpected session/HUD/localizer ownership. Inspect instead of duplicating or moving components.");
+var room = System.Linq.Enumerable.Single(roots, r => r.name == "_Room3D").transform;
+var side = System.Linq.Enumerable.Single(roots, r => r.name == "_MirrorWorld").transform;
+var session = sessions[0];
+var hud = huds[0];
+var chinese = translators.Length == 1 ? translators[0] : UnityEditor.Undo.AddComponent<MirrorOfLife.ChildhoodRoomChinese>(session.gameObject);
+UnityEditor.Undo.RecordObject(chinese, "Enable Level02 Chinese presentation");
+chinese.session = session;
+chinese.roomRoot = room;
+chinese.studentHud = hud;
+chinese.studentWorldRoot = side;
+chinese.includeStudentStage = true;
+chinese.enabled = true;
+// Keep any explicitly assigned chineseFont. Null uses the same installed-font fallback as Level01.
+UnityEditor.EditorUtility.SetDirty(chinese);
+if (UnityEditor.PrefabUtility.IsPartOfPrefabInstance(chinese)) UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(chinese);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+// Do not call RefreshPresentation in Edit Mode or serialize translated copies of the authored source text.
+// Root owns scene saving and runtime verification after the wardrobe integration.
+return new {
+    success = true, sceneSaved = false, localizerInstanceId = chinese.GetInstanceID(),
+    sessionInstanceId = session.GetInstanceID(), studentHudInstanceId = hud.GetInstanceID(),
+    roomRoot = room.name, studentWorldRoot = side.name,
+    childDefaultUnchanged = true, originalMessagesAndItemIdsUnchanged = true
+};

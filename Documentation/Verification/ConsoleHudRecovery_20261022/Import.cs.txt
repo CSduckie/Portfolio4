@@ -1,0 +1,5 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var rows=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText("Documentation/Verification/ConsoleHudRecovery_20261022/SourceGuards.json"));
+using(var sha=System.Security.Cryptography.SHA256.Create())foreach(var row in rows)if(System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes((string)row["source"]))).Replace("-","")!=(string)row["sourceSha256"])throw new System.Exception("Source changed: "+row["source"]);
+foreach(var row in rows)System.IO.File.Copy((string)row["pending"],(string)row["source"],true);
+UnityEditor.AssetDatabase.Refresh();return "Imported ConsoleHud cache recovery and targeted lifecycle regressions; no scenes changed.";

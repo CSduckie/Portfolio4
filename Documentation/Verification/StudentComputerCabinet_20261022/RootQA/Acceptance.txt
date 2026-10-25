@@ -1,0 +1,30 @@
+Level02 新柜内 GBA 拾取回归 — 2026-10-22（用户本地日期）
+
+结论：通过。Unity 重启恢复画面后，从正式 Level02 正常出生点经中间通路及电脑椅北侧，实际步行到柜前，按 E 正常拾取 GBA。
+
+运行方法与范围
+- 通过 Unity MCP 临时安装 RootComputerCabinetQA，复用此前已验收的输入驱动。
+- 只替换临时类名/设备名/输出目录及 Student 初始守卫；原驱动源 SHA256 固定校验。
+- 实际合成 WASD 和单次 E，现有 RoomMotor/RoomInteractor 处理移动、碰撞和拾取。
+- 瞄准使用 yaw/private pitch 方向辅助；没有传送、直接授予库存、调用 Interact 或手动推进物理。
+- 从 (0,.095,-5.41625) 经 (0,-.10) 到 (-3.10,-.10) 附近，最后实际站位 (-3.17094,.095,-.101507)。
+- 真实第一命中 GameConsole 后 E 拾取；Owned 仅一份，可见 Renderer=0、活动 Collider=0；其余六件学生道具仍 Available。
+- 没有扩大测试至整关、镜子往返或其他物品。
+
+结果与证据
+- Journey_20261023_005255_482.json：Completed，8/8 steps，failure=null，0 resume/respawn/Console error。
+- ExecutedRoute.steps.json：本次真实输入顺序。
+- Runtime_Acceptance.json：拾取与隐藏断言，Finish 前后状态、路由恢复。
+- 02_CabinetGBABeforePickup.png、03_CabinetGBAAfterPickup.png：主代理已目视检查；柜内 GBA 清楚可见、E 提示正确、拾取后消失，画面没有条纹。
+- 01_FreshRoomAfterRestart.png 为本次原出生点视角。
+- 独立只读复核：建模侧 Unity 29 项/源几何 12 项保护通过，无意外对象或文件变化。
+
+清理与保存
+- 正常停止 Play，通过 MCP delete_script 移除临时测试脚本和 .meta，再编译检查。
+- FinalEditorState.json：正式 Level02 Edit，dirty=false、compiling=false、missingScripts=0；QA 路由关闭、设备为空、脚本不存在。
+- runInBackground=false，原输入焦点路由恢复；临时 .meta 也确认不存在。
+- FinalConsoleErrors.json：0 error，未清空 Console。
+- HashesAfterQA.json：场景、静态 prefab、GBA visual prefab、主源、EditorSettings 共5项完全不变。
+- Level02 SHA256：3EF423128D5A4B5329F6BFC2668B2D4AEB4FC0CB5B7C2532178198602FC25022。
+- 主源 SHA256：4B6BF52E40B12636D26C403BB97DC2B5153BED3978D6638B34D1637AD407A1F5。
+- 没有将运行时玩家位置或库存保存到场景。Unity 已归还建模聊天。

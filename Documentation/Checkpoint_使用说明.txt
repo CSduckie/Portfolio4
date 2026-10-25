@@ -1,0 +1,24 @@
+镜中人生 / 可配置存档点
+
+预制体：Assets/_MirrorOfLife/Prefabs/World/PF_Checkpoint.prefab
+脚本：Assets/_MirrorOfLife/Scripts/Runtime/World/CheckpointPoint.cs
+
+只保存本次游玩的最近检查点；退出并重开不会读写磁盘存档。
+拖入地图的2D关卡层级，将根节点放在目标平台表面，Z与角色移动平面一致（目前为40；作为Level01_Child子物体时local Z为0）。预制体会自动寻找GameSession，通常无需填写Session引用。
+
+可调项
+BoxCollider 的 Center/Size：触发范围，必须保持 Is Trigger；检测角色脚底是否进入实际局部盒，支持根节点旋转与Scale。
+RespawnPoint 子节点：角色脚底的复活位置，默认local (0,0.06,0)。请移到安全地面，避开墙、坑、门和会消失的投影平台。
+Require Grounded：默认打开，落地且未被泡泡承载时才触发；关闭后允许空中经过，但仍复活到指定安全位置。
+Age Mask：儿童1、学生2、中年4、老年8；默认15允许所有年龄。
+Use Current Puzzle：默认打开，沿用当前谜题重置范围；关闭后填写Puzzle Id，第一关积木为level1_blocks。
+Inactive Color/Active Color、Indicators：待机/当前存档点颜色和外观，可替换BaseStrip、Pole、Flag占位模型。视觉子物体无实体碰撞与阴影。
+
+运行行为
+只在2D玩家可操作时激活，房间、暂停、镜子过渡期间不会记录。进入触发范围记录一次，持续站在范围内不会反复触发；离开后可重新激活，经过A、B再回A后，A成为最新检查点。当前点显示激活颜色，其他点恢复待机颜色。
+死亡、超安全落差和返回检查点操作沿用现有CheckpointService；年龄、已交付物品、已完成谜题、已打开门等进度不会被存档点重置。
+
+编辑器菜单：Mirror of Life/Create or Update Checkpoint Prefab。
+再次执行只补齐缺失结构，保留已有触发区、复活点和组件配置；不会自动把实例放到场景中。
+
+本次相关自动化验证：10 项 PlayMode 全部通过，0 失败、0 跳过；覆盖存档点6项、第一关场景/库存/连续通道3项、实际积木镜子缩放投影1项。报告 Documentation/Verification/PlayMode_CheckpointAndInventory_Results.json/xml。临时后台与模拟输入设置已恢复原值。

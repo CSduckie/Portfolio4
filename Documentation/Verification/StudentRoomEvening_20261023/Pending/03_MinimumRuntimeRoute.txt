@@ -1,0 +1,58 @@
+LIMITED LEVEL02 QA DRAFT - no scripts installed and no live Unity used during preparation.
+Use exact delivered hierarchy/manifest. Suggested walking coordinates are provisional; revise before Enqueue.
+One reused driver, no additional observer/framework. Separate queues only where read-only assertions are required.
+
+Install 01_InstallEveningInputQA.cs.txt after final source handoff, import, and saved Level02.
+Wait for compilation, inspect Console, enter fresh Play, call RootEveningRoomQA.Begin().
+
+1. Walk from normal spawn to cabinet via clear central aisle (baseline route; root reviews new props first):
+   [{"kind":"roomWalk","x":0,"z":-3.345,"tolerance":0.10},
+    {"kind":"roomWalk","x":-3.2,"z":-3.345,"tolerance":0.10}]
+   Cabinet approximately x=-4.45,z=-3.68; if left drawer's exact z differs, correct the last standing point.
+   Do not blindly use previous x=-3.2,z=-.2 -> -3.345 route: the current ergonomic chair may obstruct it.
+
+2. With queue idle, run 02_ClosedLighterProbe.cs.txt (replace exact interactive Motion path first).
+   It aims at the enclosed lighter and requires first ray hit to be the closed drawer, lighter Available/count0.
+   It then sends actual E: this ONE action should open the drawer, never acquire the concealed lighter.
+   Do not use roomInteract(target:"lighter") while closed: proven driver correctly fails unreachable rays.
+   Read after 1.2 s: lighter still Available/count0, drawer IsOpen, animator state OpenIdle and !IsInTransition(0),
+   Motion world offset from ClosedLighterProbe.json is (+.32,0,0) +/- .002 m, rotation unchanged.
+   Use manifest's actual open duration if >1.2s; merely IsOpen=true does not prove the animation is finished.
+
+3. Pick up only after fully open:
+   [{"kind":"roomAim","target":"lighter"},{"kind":"capture","name":"LighterInFullyOpenDrawer"},
+    {"kind":"roomInteract","target":"lighter","expectedItem":"lighter"},
+    {"kind":"wait","seconds":0.2},{"kind":"capture","name":"LighterPickedOnce"}]
+   expectedItem already asserts Owned exactly once and all child renderers/colliders hidden.
+
+4. Reclose and reopen using the exact Drawer_GameCabinet_Left interactive Motion path:
+   [{"kind":"roomInteract","target":"<EXACT_DRAWER_MOTION>"},{"kind":"wait","seconds":1.2},
+    {"kind":"roomInteract","target":"<EXACT_DRAWER_MOTION>"},{"kind":"wait","seconds":1.2},
+    {"kind":"capture","name":"ReopenedDrawerHasNoDuplicateLighter"}]
+   Read-only: same original lighter GameObject/LabInteractable instance, exactly one Acquire itemId=lighter,
+   OwnedItems contains lighter once, no enabled active lighter Renderer/Collider; new drawer at +.32m/OpenIdle.
+   Read-only also check original computer drawers were not coupled: their IsOpen and Motion poses unchanged.
+   Close new drawer once more with real E + wait1.2 so the enlarged suitcase path is unobstructed; assert Closed.
+
+5. Same trip, test enlarged suitcase pickup using reviewed waypoint(s) from actual final suitcase position:
+   [{"kind":"roomWalk","x":<CLEAR_X>,"z":<CLEAR_Z>,"tolerance":0.10},
+    {"kind":"roomAim","target":"suitcase"},{"kind":"capture","name":"SuitcaseEnlargedBeforePickup"},
+    {"kind":"roomInteract","target":"suitcase","expectedItem":"suitcase"}]
+   Avoid inventing these coordinates before final handoff. One physical E pickup tests the changed bounds;
+   verify authored model/bounds approximately1.20x from pre-change snapshot in Edit separately.
+
+6. Return through a clear aisle to mirror, e.g. waypoint(0,-3.345)->(0,-.45)->(2.6,-.45),
+   revise start leg if suitcase is elsewhere. Resolve actual mirror LabInteractable from session.transition.mirrorSurface.
+   Existing target was _Room3D/FloorMirror/Enter the mirror; use it only if it still resolves correctly.
+   [{"kind":"roomInteract","target":"<ACTUAL_MIRROR>"},{"kind":"waitMode","mode":"Side","timeout":12},
+    {"kind":"wait","seconds":0.3},{"kind":"capture","name":"MirrorInventoryLighterAndSuitcase"},
+    {"kind":"press","key":"Tab"},{"kind":"waitMode","mode":"Room","timeout":12},
+    {"kind":"wait","seconds":0.3},{"kind":"capture","name":"ReturnedRoomInventoryPreserved"}]
+   Read-only after each mode: lighter and suitcase both Owned count1, same pickup identities and hidden visuals/colliders.
+   Do not deploy/use either item: this task only needs unchanged inventory through normal mirror entry/exit.
+
+7. Final actual driver Status: submitted==completed, no pending steps/failure/resume/discard, consoleErrors0, respawns0.
+   Finish(); stop Play, remove only RootEveningRoomQA.cs and its meta using native MCP delete_script, compile/check Console.
+   Leave saved formal Level02/Edit clean, prior input routing/runInBackground restored, no RootEveningRoomQA device/session flag.
+   Keep at most useful open-drawer/lighter/suitcase/room screenshots; report only actual completed step count.
+   Do not save runtime item ownership/transform states or claim whole-level completion.

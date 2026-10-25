@@ -1,0 +1,9 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var before=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/AdultRoom_20261023/UnityPreparation/FocusedExitSetup.json"));
+var expected=((Newtonsoft.Json.Linq.JArray)before["inventory"]).Select(x=>(string)x).ToArray();
+bool valid=s!=null && s.gameObject.scene.name=="Level04" && s.ReceivedStageTransfer && s.State.Age==MirrorOfLife.LifeAge.Elder && s.State.Mode==MirrorOfLife.WorldMode.Side && s.side.Grounded && s.checkpoints.RespawnCount==0 && !s.IsChangingScene && MirrorOfLife.StageSceneTransition.Active==null && !MirrorOfLife.StageTransfer.HasPending && s.sideCamera.enabled && !s.roomCamera.enabled && s.SideInputActive && s.State.OwnedItems.SequenceEqual(expected) && s.State.CompletedPuzzles.Contains((string)before["goalId"]) && s.State.GrowthNodes.Contains((string)before["growthNode"]);
+if(!valid) throw new System.Exception("Focused actual-E incoming arrival validation failed.");
+var result=new { success=valid, receivedStageTransfer=s.ReceivedStageTransfer, scene=s.gameObject.scene.name, grounded=s.side.Grounded, respawns=s.checkpoints.RespawnCount, inventoryPreserved=s.State.OwnedItems.SequenceEqual(expected), sideInput=s.SideInputActive, outgoingSceneSetupDeclared=true, fullRouteClaimed=false };
+System.IO.File.WriteAllText("Documentation/Verification/AdultRoom_20261023/UnityPreparation/FocusedExitResult.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+var finish=Newtonsoft.Json.Linq.JObject.Parse(AdultRoomVisualQA.Finish()); finish.Remove("screenshots");
+return new { arrival=result, cleanup=finish };

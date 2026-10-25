@@ -1,0 +1,173 @@
+{
+    "mode": "Unity",
+    "result": "Failed(Child)",
+    "passed": 31,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.AdultProgressPlayTests.AdultGoalRequiresBossAndConfiguredPuzzlesThenCompletesWithoutInventingAnElderLevel",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultProgressPlayTests.BossBorrowsLightOnceKeepsLighterAndRouteOpenAcrossResetAndRefresh",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultProgressPlayTests.BossRejectsRemoteRoomAndWrongAgeInteractionWithoutConsumingInventory",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultProgressPlayTests.CompanyEntranceAcceptsFreshOrAlreadyDeliveredConsoleAndGrantsOnlyOneKey",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultProgressPlayTests.ElderHandoffRequiresExplicitSupportedClearEndpointAndKeepsTheLighter",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultProgressPlayTests.GlassRequiresBatAndClearReachThenRemainsBrokenWithoutConsumingTheBat",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultProgressPlayTests.MisconfiguredCompanyDoorDoesNotConsumeConsoleOrGrantAKey",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.BecomingElderDoesNotAutomaticallyReadOrRevealAnything",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.BookFromAnotherLoadedSceneCannotRead",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.DisabledRouteUnsubscribesAndReenablingRestoresSavedProgress",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.MirrorTransitionAndPlacementPreventReading",
+            "result": "Failed",
+            "message": "Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect"
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.MisconfiguredRootCannotDisableItsOwnObserverOrItsParent",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.MissingAuthoredTextOrStableIdCannotCreateProgress",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.RangeAndAimUseTheRoomInteractionRay",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.ReadingTheAuthoredClueRevealsOnlyItsMatchingRouteAndCollision",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.RereadingRepeatsTheTextWithoutDuplicatingProgressOrEquippingACane",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SavedClueSurvivesModeChangesAndRestoresARecreatedRoute",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SessionInputLocksPreventReading(\"MenuOpen\")",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SessionInputLocksPreventReading(\"IsChangingScene\")",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SideWorldAndDisabledClueCannotRead",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SolidOccludersBlockTheBookButTriggersDoNot",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.WrongSessionCannotReadTheBook",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderCanePlayTests.DifferentScenesUsersAndDisabledComponentsCannotUseTheBat",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderCanePlayTests.EquippedBatAllowsConfiguredSlopesButStillForbidsJumpsAndUnsafeFalls",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderCanePlayTests.LegacyLabCaneRemainsIndependentOfTheNewBatInteraction",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderCanePlayTests.LosingBatOwnershipClearsManagedSupportAndReacquiringDoesNotAutoEquip",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderCanePlayTests.OnlyAnElderWithTheInheritedBatCanToggleWithoutReceivingANewItem",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderCanePlayTests.RoomPauseMirrorAndSceneLocksRejectEquipmentChanges",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderCanePlayTests.RoomSwitchResetAndCheckpointReturnKeepTheEquippedBat",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.InventoryStackPlayTests.RealStageTransferAndBossInteractionKeepStackQuantityAndTheUniqueLighter",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.InventoryStackPlayTests.SharedSlotTracksPlacedAndHeldCountsWithoutLosingTheOtherInstances",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.InventoryStackPlayTests.ThreeRoomPickupsUseOneSlotWithQuantityAndDistinctTypesKeepSeparateSlots",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

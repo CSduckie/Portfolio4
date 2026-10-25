@@ -1,0 +1,26 @@
+2026-10-24 / Student weight becomes a four-book stack; bedside violin case removed.
+
+Implemented through Unity MCP.
+Reuse: StudentRoom_Static.fbx FloorTextbook_00..03, 40 visual meshes combined into one 6082-vertex, 6-material mesh.
+Independent art: Assets/_MirrorOfLife/Art/StudentRoom/BookStackWeight/{Meshes,Materials}.
+Reusable visual prefab: Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentVisuals/PF_StudentWeight_BookStack_Visual.prefab.
+
+All three original student_weight visual prefabs retain their original MeshFilter/MeshRenderer identities. Their sharedMesh/material overrides now display the book stack; LabInteractable.visual references remain valid.
+3D bounds: .52 x .22 x .22, bottom pivot. Existing pickup positions, Collider, homePosition and item IDs untouched.
+PF_PortableWeight retains all gameplay, Rigidbody, StudentWeight and BoxCollider serialized records. Weight remains 2; physics size remains .96 x .52 x 1.12.
+Its original WeightBody renderer now uses the same books, normalized for a .96 x .52 x .44 visual silhouette, using independent URP/Unlit materials and no shadows.
+StudentChineseText now says book stack; InventoryItemIcon renders a three-book silhouette. Other item branches and controls are unchanged.
+
+PF_StudentRoom_Static has one new active-state override: StudentV2_Aged_ViolinCase_Root.001 inactive. All 77 renderers and 4 colliders, including lid, instrument and dust, are removed from the room together. No interaction or animation was attached to that branch.
+These are deliberate Unity prefab overrides; future Blender reimport/reconstruction should preserve them rather than restore the obsolete dumbbells or violin branch.
+
+Verification:
+- Before/after prefab serialization review: only intended visual/active-state changes. Physical gameplay component blocks byte-identical.
+- Live Level02: 3 original pickup visual references valid, correct meshes/materials, violin inactive with no active colliders; scene clean.
+- Visually reviewed BookStack_2D.png (isolated orthographic render of actual production prefab), BookStack_Room.png and Bedside_NoViolin.png.
+- Existing real-Level02 PlayMode tests passed 2/2, 0 failed: ReturnedWeightRequiresRealEPickupBeforeBAndRepeatedRoundTripsNeverDuplicateIt; RoomReturnUnloadsTheRealPressurePlateButItsPermanentlyOpenedDoorStaysOpen.
+- The tests use the actual production prefab and real input, with their existing clear-floor/position fixtures. This is not a full level walkthrough.
+- MCP job 4bde4ca1e9864fb4b4bef313ec2a9cb7 lost start-state tracking during domain reload and reported initialization timeout; Unity's durable XML/JSON contains both completed PASS results at 2026-10-25 02:49:50Z to 02:50:07Z. Copied as PlayMode_Results.*. No redundant rerun.
+- All four scene files retain their before hashes; no room geometry, camera or gameplay tuning changed.
+
+Separate user request was sent to Blender chat: rework Level03 on the formal template, matching Level01/02 world-axis room dimensions and floor datum. Source modeling remains Blender's task; this acceptance does not claim the Level03 revision is integrated.

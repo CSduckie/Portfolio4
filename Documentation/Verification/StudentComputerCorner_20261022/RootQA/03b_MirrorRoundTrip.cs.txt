@@ -1,0 +1,23 @@
+var status = Newtonsoft.Json.Linq.JObject.Parse(RootComputerCornerQA.Status());
+if ((string)status["status"] != "Idle" || status.Value<int>("completedSteps") != status.Value<int>("submittedSteps")) throw new System.InvalidOperationException("Initial pickup route must be idle and complete.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var session = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+if (session.State.Mode != MirrorOfLife.WorldMode.Side || session.IsTransitioning) throw new System.InvalidOperationException("Requires normal completed mirror entry.");
+var names = new System.Collections.Generic.List<string>();
+for (var t = session.transition.mirrorSurface.transform; t != null; t = t.parent) names.Add(t.name);
+names.Reverse();
+var steps = new Newtonsoft.Json.Linq.JArray {
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "press", ["key"] = "Tab" },
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "waitMode", ["mode"] = "Room", ["timeout"] = 12 },
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "wait", ["seconds"] = .5 },
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "capture", ["name"] = "ReturnedRoomAfterThreePickups" },
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "roomWalk", ["x"] = 2.6, ["z"] = -.45, ["timeout"] = 20 },
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "roomInteract", ["target"] = string.Join("/", names.ToArray()) },
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "waitMode", ["mode"] = "Side", ["timeout"] = 12 },
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "wait", ["seconds"] = .5 },
+    new Newtonsoft.Json.Linq.JObject { ["kind"] = "capture", ["name"] = "ReenteredMirrorInventoryPreserved" }
+};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/StudentComputerCorner_20261022/RootQA/MirrorRoundTrip.steps.json", steps.ToString(Newtonsoft.Json.Formatting.Indented));
+var result = Newtonsoft.Json.Linq.JObject.Parse(RootComputerCornerQA.Enqueue(steps.ToString()));
+result.Remove("screenshots");
+return result.ToString();

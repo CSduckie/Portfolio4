@@ -1,0 +1,33 @@
+Revision5 integration checks — independent file audit
+
+PASS: Template_QA.json, Export_QA.json and Functional_Manifest_QA.json. Revision4 evidence and the frozen source/exports in Revision_BeforeAdultCornerAlignment remain untouched. No live Blender/Unity calls, source edits or Assets edits were made by this audit.
+
+Actual binary FBX: 680 static nodes / 646 meshes / 64 material records, unchanged counts from revision4. Every FBX path and material assignment resolves; actual versus manifest bounds maximum error is 0.000002319 m. All local vertex data, topology, normals, expanded per-corner UVs, collider declarations and material records remain unchanged. No mesh or material was added or removed.
+
+The only static layout changes are294 objects: computer group268 (including4 rear leg/foot pieces with an additional +BlenderX0.035 m and tower group46 with +X0.015 m), original white desk18 nodes plus Chair_Desk, and desk-lamp group7 with additional +X0.08 m. Other386 static records remain exactly unchanged. The two excluded projection preview roots account for the total296 source changed-object records. Actual FBX matrix maximum error against the exact authorized deltas is below0.000001772 m/component.
+
+Computer desk: retained tabletop0.80 x2.25 m, height0.78 m, now centered Blender(-6.065,7.415,0), screen facing+X. Its rear outer corner(-6.465,8.54) matches the Adult_WorkDesk_Top corner in the same inherited room coordinate system. Do not copy the unrelated Adult root pivot. Keep the imported FBX AssetRoot axis conversion and identity outer static wrapper.
+
+White desk: the existing enlarged17 template meshes move rigidly to the front wall, with Chair_Desk and desk lamp. Original height0.80 m and all mesh/UV/modifier/material data are retained. All94 source template meshes remain preserved;93 are exported once. Other76 template records are unchanged. The canonical template and protected Adult/NotebookPatch file hashes are unchanged.
+
+Functional integration: preserve all four existing functional roots and all component identities/references. Change only position and matching Move homePosition for:
+  _Room3D/ElderSupplies/ProjectionBlock_Long: Unity(2.682641983,0.860000014,-0.470531017).
+  _Room3D/ElderSupplies/ProjectionBlock_Longer: Unity(1.132641792,0.860000014,-0.470530897).
+Do not rotate these two roots/Bodies with the desk: their original Cube mesh, Body local TRS and0.8 x0.12 x0.45 collider remain unchanged. Both original unrotated bodies fit on the relocated tabletop, with bottoms at0.80 m. Both Move home policies remain same-as-position; standing points are at corresponding X, Y0.05, Z1.079469 and eyeY1.70.
+BookAnnotations and InheritedBat_WalkingSupport retain complete positions, home policies, Body component/renderer references, collider sizes and normalized visual data. Furniture_Animations.json and both authoritative normalized mesh JSON files are byte-identical to revision4. Book560 triangles and bat1584 triangles remain finite, nondegenerate and within original Body cube[-0.5,+0.5], with no projection proxy. Preserve5m/6.25m projection lengths, IDs, scales and all existing behavior.
+
+Mirror/floor/spawn, retired-object lists, mobility furniture, clearances, gameplay policies and all other manifest settings remain unchanged. No new E/computer interaction is introduced. Import only into formal Level04; preserve2D, cameras, tuning, runtime scripts and all other levels.
+
+Important representation detail: four existing desk-lamp parts already inherit shear from nonuniform parent scale. Their full Blender matrices and actual FBX matrices preserve the exact rigid relocation. Their decomposed position/rotation/scale fields are descriptive and cannot be left-multiplied as a lossless Q*S substitute. The audit verifies current decomposed metadata independently from the full matrix, plus unchanged inherited shear. Preserve the FBX hierarchy; do not rebuild those four parts from decomposed world TRS. This is an inherited representation limitation, not a newly changed mesh or transform.
+
+Scope limit: these reports verify files and declared collision geometry, not Unity runtime. After import, the coordinator still needs to confirm the changed table/chair access, both relocated Move interactions/home behavior, existing clue/cane interactions and mirror transitions using the existing validation workflow. Live scene geometry and route checks belong to the owner's separate Geometry_QA.json.
+
+Final export SHA256 (all8 remain stable during audit):
+BookAnnotations_Mesh.json  db9c32bb102ac184c56b757245974b473fa6cd5d55ef6fd7ff217dff9f266322
+Furniture_Animations.json  8bde4ee8fbd8c54aa30f60d25000c458319f01f552afca9b58496a42ce843f83
+InheritedBat_WalkingSupport_Mesh.json  76b665db9e1b8a915837c48341b968e7417172ae05c95f4122b09a55a88c33f4
+Materials.json  67cdc9c169bf9ec75ac5e97d026c0c60dc668822e7361c0347879a4076b67854
+Models/BookAnnotations.fbx  7a8ab3977eaf57e5211ea95dbbdb0248b2406b73bdf9299c820c3d63f50d1a67
+Models/ElderRoom_Static.fbx  d80951c81fdad756cf9e8cb872c395abb54a39023ff8c653fb1ebc8b0f6db7db
+Models/InheritedBat_WalkingSupport.fbx  408f8f27dcd6759990783b63046c8218c6e4a7603d13a7133476cc9869b1ab4f
+Room_Layout.json  46c317ffb14ca205fc8284e5e2d46aeacc8b6fd50755d79f18f41b4c80568385

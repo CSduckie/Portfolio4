@@ -1,0 +1,165 @@
+Childhood Phase 2 runtime acceptance recipe (prepared 2026-10-21)
+
+This is a procedure, not a claim that the Phase 2 scene has passed runtime QA.
+Prepared from the current source only. No Unity call was made while preparing it.
+All *.cs.txt files here are C# METHOD BODIES for execute_code, not scripts to import into Assets.
+They use ordinary statements/lambdas rather than unsupported CodeDom local functions.
+
+PROTECTED BASELINE
+Scene: Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity.
+Mirror aperture: 6.72 x 3.70 m. Preserve the presently approved mirror location and its 0.15 m
+floor clearance; do not use the earlier 2.23 m mirror-centre constant from the first migration.
+Preserve CharacterController.height = 1.75 and RoomMotor.view.localPosition.y = 1.65.
+Measure actual grounded WORLD eye height; it includes the body/floor/skin offset and is not 1.65.
+projection.blockGeometryScale = 2; presentation.projectionWorldScale approximately 2.962964.
+Keep actual toy mesh sizes as the current pre-Phase-2 baseline, approximately .16875 m for a cube.
+Keep MirrorWorld authored hierarchy, side camera/lens and all 15 furniture animation bindings.
+Do not run ChildhoodRoomRefinementSync.Run(): it is a one-time earlier migration, assumes an
+old 3.36 m mirror baseline, hard-codes an earlier mirror location, and applies fixed translations.
+
+MINIMUM USEFUL ACCEPTANCE (ONE CLEAN PLAY SESSION)
+0. In Edit mode, save the approved scene, record protected settings, furniture controller/binding
+   JSON, original toy mesh bounds and the serialized _MirrorWorld snapshot. Take a fresh Play
+   entry after all furniture/toy relocation is complete, so CarryableBlock captures the new homes.
+   Temporarily enable Application.runInBackground during the run; remember and restore its old
+   value before leaving Play. Do not save runtime changes. Do not disable gravity or replace the
+   production map to manufacture a passing result. Keep test waits outside execute_code; calls
+   must return so Unity can advance frames and coroutines.
+
+1. Run 00_ReadRuntimeState.cs.txt. Require Play mode, Mode=Room, no pending transition, five
+   configured blocks, 15 configured furniture controls, preserved physical toy dimensions,
+   preserved mirror/player values and live home cache matching each serialized homePosition.
+   Within a settled play session transform.position need not equal homePosition exactly because
+   the small real toys may settle under gravity inside their box. The cached HomePosition must
+   match the serialized home, and reset must restore that home before subsequent settling.
+
+2. Run 01_BeginPlacement.cs.txt with blockId="cube_0". This uses the production PickUp and
+   BeginPlacement APIs and leaves the real placement-entry animation enabled. Poll the state
+   until !IsTransitioning && grid.IsReady. Never force Animator poses or CompleteEntry().
+   Run 02_CheckRotateAtClearCell.cs.txt. It searches the existing visible board through TryMove,
+   verifies a legal cell, checks the 1 x 1 projected bounds, rotates through the production 90-degree
+   API, checks geometry again and reports the unchanged real source scale. If no cell is clear,
+   report that condition instead of weakening collision checks. Initial cell coordinates are not
+   hard-coded in that geometry-only helper: the real map is near x=180+, unlike the older isolated
+   test fixtures. Its first clear cell may be outside the terrain; clear placement alone does not
+   prove that a falling block has support. Before confirmation for the gravity check, move cube_0
+   with TryMove to cell (184,5), and ramp_4 to (185,5), then require CanConfirm again. These are
+   separate columns above the original Section_01/Start floor and away from Jay's initial position.
+   That floor's authored bounds are X=180..186, Y=-1..0, Z=39..41; the projection plane is Z=40.
+   With gridOrigin=(0,0) and cellSize=1, each block starts with its bottom at Y=5. Cell (177,7)
+   has no terrain below it; expiring below outOfBoundsY there is expected behavior, not a failure.
+
+3. Run 03_ConfirmPlacement.cs.txt. Require stored source hidden, source colliders disabled,
+   rigidbody kinematic, and a real published collider/mesh with 1 x 1 XY bounds. Current production
+   gravityOnlyInSide is false (confirmed by Phase-2 Play observation): the published platform starts
+   falling in Room as soon as the normal production gravity gate permits it. Capture its world hull,
+   wait about .2 s outside execute_code, and capture again using 04_ReadModesAndGravity.cs.txt.
+   Require lower Y, unchanged X/Z and unchanged hull dimensions. It should settle on the real
+   Start floor with hull minimum Y approximately .002 (allow .01 m contact tolerance), IsSettled=true,
+   VerticalSpeed=0, IsExpired=false and an enabled published collider. Allow up to 3 s for settling.
+   Do not change the setting to match a test fixture. The earlier version of this recipe incorrectly
+   described this production scene as side-only gravity; that was a documentation error.
+
+4. Repeat steps 2-3 with blockId="ramp_4" while the square remains stored. The existing validator
+   must reject the occupied cell if attempted and allow another clear cell. Check that the triangle
+   remains a triangular 1 x 1 hull after a quarter turn (three convex-hull corners), with no source
+   mesh scaling. Use ids, not Collider type: imported cubes and ramps currently both use MeshCollider.
+
+5. Call session.EnterSide() (or the real mirror LabInteractable.Interact(user)), then poll until
+   Mode=Side && !IsTransitioning. Capture 04_ReadModesAndGravity before entry and after .2-.5 s;
+   require GravityRunning=true and source stays stored/hidden. A block already settled during Room
+   must stay supported after entry; it need not fall again. If still airborne, require vertical motion:
+   same hull XY size, same X/Z centre and decreased Y until real terrain support. Continue up to 3 s
+   if needed and inspect IsSettled / VerticalSpeed / support contact. A plateau is valid only with
+   real contact; a collider
+   raycast or a small ComputePenetration tolerance should substantiate it. Do not manually teleport
+   platforms, assign hulls, or use TickGravity twice in addition to the normal Update to fabricate motion.
+
+6. Call session.EnterRoom(), poll the natural transition to completion, then immediately capture
+   04_ReadModesAndGravity. Require both sources no longer stored, Dynamic, visible, colliding,
+   useGravity=true, no active published snapshot/collider, and positions outside the mirror front.
+   Immediately after completion, ejection velocity dot(-mirror.forward) should be positive (>.1).
+   A much later sample may be slowed by collisions, so record the first sample time/frame and a
+   second shortly afterward to prove outward movement. Check ComputePenetration of each active
+   source collider against the mirror collider and player controller (depth <= .003 m).
+   If ejection cannot find a clear pose, CarryableBlock deliberately returns home; report that as
+   blocked ejection, not as a successful outward ejection.
+
+   Compare returned actual world eye Y with the pre-entry grounded eye Y (tolerance .01 m), and
+   room view pitch with zero. Observe several subsequent frames: no delayed downward settling
+   or sudden eye-height jump. The physical mirror is now tall and slightly above the eye centre;
+   an off-centre unfolded rectangle is expected. It is not a reason to change player eye height.
+
+7. In Room with no held/placed item, use 05_ToggleFurniture.cs.txt with wantOpen=true; it calls the
+   actual TryInteract route once per independent control group. Fifteen AnimatedRoomFurniture
+   components form thirteen groups because wardrobe left/right and toy-cabinet left/right are paired.
+   Wait for the actual clips (at least their maximum length + .2 s), then rerun 00_ReadRuntimeState.
+   All 15 must reach OpenIdle, no transition, IsOpen=true, no root motion. One press on either door
+   must change both members of its pair; drawers remain independent. Use wantOpen=false once to
+   close the groups, wait and require all Closed with IsOpen=false. Compare moving-node local
+   transforms to the initial closed snapshot within .001 m/.1 degrees; use
+   06_ReadFurnitureBoundPoses.cs.txt before opening, at open, and after closing. It discovers only
+   actual clip binding targets, avoiding assumptions about a node named Motion. Root/world layout and all
+   animation/controller references remain unchanged. Check drawers fit the authored cabinet at
+   closed pose visually; successful Animator state alone does not prove geometric alignment.
+
+   Bulk API QA proves production interaction logic + real animation, not keyboard raycast access.
+   Additionally perform one real E test on a visible paired cabinet door and the violin-case lid:
+   aim the actual RoomInteractor.view, confirm Physics.Raycast hits the intended LabInteractable,
+   then queue a temporary Keyboard E press, InputSystem.Update(), verify input.InteractPressed,
+   and invoke RoomInteractor.Update once. Release the key/update and remove the temporary device
+   in finally. Keep the pair's other door out of the call: both should move from one E event.
+   For the case, verify the case can outline but its violin/bow child renderers do not outline.
+   Nested box controls are reachable after the toy-cabinet doors are open.
+
+8. Test reset home using PickUp -> CancelPlacement for each chosen source and/or block.ResetHome()
+   only after it has no active stored projection. Require the restored position and rotation equal
+   cached HomePosition/HomeRotation immediately, before gravity settles it. Camera/2D return tests
+   must be completed before this deliberate reset. Return all controls to closed, restore
+   runInBackground, stop Play, and confirm Edit scene snapshots/settings remain intact.
+
+RELOCATION: WHAT MUST FOLLOW THE MOVED BOX
+- The gameplay blocks are separate real objects, not just the decorative source meshes in the FBX.
+  Update the existing five gameplay block transforms in Edit mode to the new contents positions.
+  Preserve each blockId, puzzleId, CarryableBlock identity, LabInteractable session/kind/ageMask,
+  mesh/material/collider/Rigidbody references and physical mesh scale.
+- Set LabInteractable.homePosition to the same new world position for every moved block.
+  CarryableBlock.EnsureComponents captures HomePosition from that field, HomeRotation from the
+  transform, and RoomParent from its parent once. A fresh Play entry is required after relocation.
+  ReturnHome(position,rotation) and ResetHome() move the body but DO NOT rewrite the cached home.
+  Moving a block during Play then changing only homePosition yields inconsistent cancel/reset homes.
+- If the cabinet grows or rotates, map old content coordinates through old/new cabinet matrices
+  (newCabinet.localToWorldMatrix * oldCabinet.worldToLocalMatrix * oldWorldPosition), or use explicit
+  new source/export anchor positions. Do not add the cabinet's world delta twice. A cabinet scale
+  change may move content coordinates; it must not silently enlarge the toys. Verify containment
+  against the box interior and between the five collider volumes at the new home poses.
+- Bubble wand: move the existing itemId="bubble_wand" gameplay object and update its
+  LabInteractable.homePosition; preserve acquisition id/state and visual references. It has no
+  CarryableBlock home cache. Source decorative wand should remain disabled if the gameplay copy
+  already represents it.
+- Preserve session.projection.blocks (five existing refs) and source. They do not need rebind when
+  transforms move. Do not clone another playable set on top of imported decorative blocks.
+- Preserve stageLinks. These five imported toys/wand were integrated with empty stageLinks.
+  WorldLink.restingPosition/activePosition/restingEuler/activeEuler control the 2D target, not a
+  furniture-relative home: NEVER translate them with a cabinet. placedPosition is legacy linked-prop
+  data and is not the active grid placement home for CarryableBlock.
+- Furniture Animator clips bind local moving-part paths. Move/scale the outer furniture wrapper,
+  preserving cabinetRoot, pairedDoor references, animator, controller, openParameter and relative
+  hierarchy. Do not move individual Motion/lid nodes to reposition the entire cabinet.
+
+EXISTING TEST LIMITS / SOURCES
+MirrorCalibrationTests: pure temporary-object tests verify geometry multiplier and lower-height
+grounding fixtures; current Phase-2 player baseline is taller, so runtime eye snapshots still matter.
+MirrorScalePlayTests: explicitly forces blockGeometryScale=1 to test original geometric mapping.
+GridPlacementPlayTests: useful API examples; inspect fixture assumptions before invoking.
+MirrorStoredBlockPlayTests and ProjectedGravityPlayTests: load the scene and create isolated 2D
+floors/cameras; Collider-type selection is obsolete for imported meshes. Do not run them unmodified
+as proof of the production Phase-2 layout.
+AnimatedRoomFurniture.TryInteract and ValidPair: authoritative paired-door logic.
+CarryableBlock.EnsureComponents / ReturnHome / EjectFromMirror: authoritative cache/reset/ejection.
+MirrorProjection.GravityRunning / ConfirmBlock / TickGravity: authoritative configuration-dependent
+gravity gate. Level1 production currently uses gravityOnlyInSide=false; placement/transition/menu
+gates can still temporarily pause it. Inspect the actual runtime flag instead of assuming its value.
+
+All recipe bodies are optional helpers. A failing assertion is evidence to investigate; do not change
+protected dimensions or the 2D world in order to bypass it.

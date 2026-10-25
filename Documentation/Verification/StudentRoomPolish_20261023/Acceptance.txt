@@ -1,0 +1,40 @@
+Level02 学生房修复验收记录
+日期：2026-10-23
+状态：修改已保存；静态差异审核、三项回归测试、Level02 定点实物验证完成。
+
+本次修改
+1. 房间噪点：仅将 Level02 的 Camera_Room 切换到已有 renderer index 2。未修改项目图形 API、全局渲染资产、2D 或镜面摄像机。
+2. 互动高亮：沿用第一关白色轮廓 shader，宽度 1.25 像素，为学生房 13 个原互动对象绑定高亮。新增 includeStudentRoom 默认 false，仅显式启用且处于 Student／Level02 时生效；第一关及第三关原条件不变。
+   精确排除抽屉内 15 个内容 Renderer（下抽屉 7、上抽屉 7、打火机托盘 1）。衣柜只绑定两扇门；内部衣服不整体描边，打火机独立响应高亮。
+3. 羽毛球方向：只将 StudentV9_Badminton_Shuttle_Visible.001 绕自身世界包围盒中心翻转 180°，同时保存到学生房静态预制体。尺寸、网格、碰撞体、球桶和球拍均未改。
+
+保存差异审核
+依据 Before/、SceneDiff.txt、PrefabDiff.txt、ApplyPolish.json，并逐块核对实际保存的 YAML：
+- 新增恰好 13 个高亮组件；15 个排除引用逐一追溯到原预制体名称，数量与归属正确。新增 stripped 对象只是既有预制体对象的引用记录。
+- Camera_Room 的 UniversalAdditionalCameraData（fileID 1306713384）仅 m_RendererIndex 从 -1 改为 2。
+- 静态预制体仅源 Transform 4734221497264657018 增加位置 y/z、旋转 w/x 四项 override；执行时已检查翻转前后包围盒中心及尺寸保持一致。
+- 无对象删除，无 Cinemachine 派生位置写入，无镜头 lens／Follow、2D 或其他物体姿态变动。
+- 三处非行为性序列化差异单独记录：Camera_Room Transform 3502484563887051827 的旋转 -0 归一化为 0；ChildhoodRoomChinese 7230124061846645253 补写 includeAdultRoomFont:0、adultHud:0；原供给柜 AnimatedRoomFurniture stripped 1244005400 补全其原 Motion GameObject 引用 1542231934。
+
+审核时文件 SHA256
+Level02.unity：077D79081904457BA2C13FE27B974CEFE20C6796B6E961BD510C3941FA1B9F62
+PF_StudentRoom_Static.prefab：CAC04C4028E4E9EEE396DF7E1FF38A56FFF77FF97BD31035F9077EDCC978D6B0
+ChildhoodRoomHighlight.cs：08264C014325BA55BB933DD9455A71EC2FCD0F60976D87AE3423EE61625E3F3E
+
+既有测试
+范围：MirrorOfLife.Tests.ChildhoodRoomInteractionPlayTests 下的三项 PlayMode 测试：
+- ChildhoodSelectionUsesLocalSilhouetteWithoutRecoloringTheMeshAndLeavesOtherAgesAlone
+- RealETogglesOnlyTheAimedPartAndRepeatedPressesSetTheFinalPose
+- RealEOnEitherCabinetDoorSynchronizesOnlyItsPairAndReversesTogether
+它们加载正式 Level1TestScene 后使用隔离 fixture，覆盖共用高亮隔离、真实 E 独立开关及双门联动；不替代 Level02 房内实物验收。
+初次 D3D12 运行：2 通过，独立开关测试因图形后端断言“d3d12: failed to wait for fence (258)”失败，不能计为全通过。原始证据：Tests_D3D12_Interrupted.json。
+根代理已正常重启 Editor 至 D3D11，项目图形 API 配置未改；复跑 job 44390f61db62422f857b5eb5a4f08c12。
+最终 D3D11 复跑：3/3 Passed，0 Failed，0 Skipped。原生报告 TestsResult_D3D11.json；初次 D3D12 失败证据保留，不屏蔽断言。
+
+Level02 实际运行验收
+噪点以相同机位、相同灯光进行旧 renderer -1 与 renderer 2 原生截图对比：Noise_Before.png / Noise_AfterRenderer2.png，开启柜门画面 Noise_Open_After.png。颗粒明显消除，保留低强度接触遮蔽。Level02 实物：瞄准门板显示白色1.25px轮廓，E联动打开/关闭两门；E开启储物柜左抽屉，瞄准打火机单独描边并以E拾取，库存变Owned；抽屉描边不包含托盘。E进入镜中时所有房间高亮IsSelected为false，2D/feed仍renderer1；Tab返回房间，过渡相机继承renderer2。证据 WardrobeSmoke.json、WardrobeClosed_DrawerStart.json、LighterSmoke.json、SideOutlineIsolation.json、SmokeFinished.json。
+羽毛球最终方向：Badminton_Final.png。用临时近景相机原生渲染，球头朝上、羽毛朝筒内；未改变球筒、球拍位置。临时相机随停止Play清理。
+运行截图：Play/ 内7张原生Game View图。输入报告 Play/StudentTown_20261024_024448_357.json，Completed，24有效步骤，0运行Console错误。曾因QA目标误用短名称而暂停，改为完整hierarchy path后恢复；原5步废弃与failureHistory保留。这是三处传送定位的定点验证，E/Tab由Input System实际提交，没有直接发放库存或调用门状态API。此前噪点A/B另用直接门交互API作画面准备，ABSetup.json注明，不计为实际E验收。ConsoleFinal.json为0 error/warning；临时脚本已由MCP delete_script删除，RemoveQA.json。
+最终状态：正式Level02，Edit Mode，isDirty=false，未编译、未运行测试；13学生高亮绑定，renderer2，临时脚本与临时相机已清理。FinalState.json记录。场景和预制体最终SHA与上文审核值相同。PlayerSettings.runInBackground恢复false。编辑器本次以-force-d3d11启动，项目Graphics API未修改。
+
+验收边界：本记录属于房间定点修复和回归验证，不声称完整关卡通关。静态差异审核本身不能证明实际画面或交互验收通过；如运行中使用传送等定点设置，应在最终记录中明确说明。

@@ -1,0 +1,100 @@
+第二关 Level02 / M2 学生时代验收报告
+日期：2026-10-07
+工程：E:/Portfolio4
+开发与验证：Unity 6000.2.12f1；Unity MCP 实际编辑、场景生成、编译、PlayMode、Test Runner 与截图。
+
+一、交付范围
+已依据提供的关卡图创建独立场景：
+Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+原 Level2Test.unity 继续保留为功能调试场景；Level1TestScene.unity 与 Level2Test.unity 的场景文件哈希均保持本轮开始时的值。
+关卡采用可编辑的原型几何，保留地形、断口、悬空块和机关关系；参考图上排向右走完后，经下降连接段继续进入下排，最终到达上班终点。
+场景已加入 Build Settings。当前按学生年龄从3D房间启动。
+
+二、功能与验收标准
+1. 游戏机
+房间拾取后，只有进入可配置使用区域并落地才可按F使用。
+进入时相机转正至棋盘；Q换方块、A/D平移、W旋转、Space正常下落，中央下方显示当前方块；F退出并回到角色。
+落地方块保留实体碰撞，可搭成通向高台的阶梯。未落完的方块在退出后暂停，再次进入继续。
+可复用使用区已是Prefab：
+Assets/_MirrorOfLife/Prefabs/Items/PF_ConsoleUseZone.prefab
+本关完整拼装件：Prefabs/Levels/Level02/PF_ConsoleStairPuzzle.prefab。
+BoxCollider的Center/Size控制范围；board与StudentConsoleController.zones控制关联关系。
+
+2. 重物、压力板与机关门
+3D房间可搬运三个粉色重物，使用现有网格放置/投影流程。
+确认放置后在房间内冻结，进入2D后开始受重力下落；回房清除投影、释放房间重物，以便重复使用。
+压力板检测StudentWeight，默认阈值1、重物质量2、不计玩家体重。
+门触发后在本次运行内永久打开；回房、重生和普通谜题重试不会重新关闭。
+已连接：Pressure_A→Door_A，B→B，C→C，D→D；
+Pressure_OnBalance→Door_F；Diamond_HitSwitch→Door_E。
+后两条为当前可编辑默认连线，用户尚未逐项确认门的对应关系。
+
+3. 天平与草堆
+两组天平按左右重物质量移动，较重侧下降、另一侧上升；角色与落在盘上的投影重物能随平台移动。
+两处草堆支持拥有打火机后按E点燃，默认8秒、向上速度6、冷却2秒，可重复点燃。
+气流不重置跳数；第二处需从盘侧跳上盘，再借气流到高柱。回房、暂停、游戏机操作会冻结相关计时/运动。
+
+4. 行李箱
+3D拾取进入背包；2D按V部署/回收、E举起、WASD移动、Q/E旋转、F展开/闭合、左键确认放置。
+最大操作距离5.5，保持2D平面；部署、移动、旋转、展开均检查碰撞，不能隔墙放置或举起，不允许与玩家重叠。
+举箱时屏蔽角色行走与跳跃，世界继续运行；回房/重生安全取消调整。
+闭合箱可作踏脚台，展开箱可作桥或斜坡。两个真实关卡断口均已通过控制器摆放和角色通行测试。
+Q/E的最终含义仍待用户确认；当前暂用旋转，所有按键均在Inspector可配置。
+
+5. 棒球棍与菱形
+3D拾取棒球棍后，2D鼠标瞄准、G直接远程击打，默认射程8、冷却0.35秒。
+没有发射棒球或其他飞行弹体。实体遮挡、射程和冷却有效；命中菱形后永久打开Door_E。
+触碰或按E不会代替棒球棍触发。供给桌已调整球棒位置，避免与游戏机重叠。
+
+6. 成年交接
+终点WorkArrival按E交还游戏机后，物品变为已交付，年龄切换为Adult，角色移动至独立的AdultArrival安全地面。
+这次包含成年年龄与入口交接，不包含另建完整M3成年关卡。
+
+三、验证结果
+最终 EditMode：27通过，0失败，0跳过。
+最终 PlayMode：185通过，0失败，0跳过。
+合计212项；早期专项17项、实景/回归专项49项与输入复测15项是覆盖证据，不重复计入总数。
+实景专项额外覆盖：真实房间重物放置→入镜落下→压板开门；右侧相机瞄准菱形；草堆借风登4.5米高柱；三种箱子踏脚/搭桥方式；游戏机方块搭阶梯；上排与下排连接；交还与成年落地。
+这些路线验证通过各段起点设置与真实控制器运动完成，并非真人从起点连续玩到终点的完整通关录像。
+画面检查分辨率1280×720：房间、供给桌、四物品背包、控制提示、游戏机预览、方块阶梯和行李箱放置。
+最终场景检查：256个对象、0个Missing Script；6扇门、5块压力板、2组天平、2处草堆、10个检查点，门引用全部已连接。Unity已退出Play，Level02已保存且无未保存修改。
+控制台无编译/运行错误。Unity MCP在清理已完成但进度未同步的测试任务时记录工具Warning；测试完成依据独立Test Runner的JSON/XML报告与编辑器运行状态确认。
+
+已修复并回归：
+- 移动天平/投影平台的承载、乘客同步与头顶限位。
+- 重物落在角色头顶时错误跟随角色横移，现角色离开后继续下落。
+- 返回房间首帧接地受帧率影响，现仅对已计算的地面落点建立受碰撞约束的接触。
+- 输入测试在编辑器失焦时丢弃模拟键鼠事件。测试Runner临时固定输入路由，完成/失败后恢复原设置；未放宽测试断言，也未修改项目生产输入设置。
+
+四、证据文件
+Documentation/Verification/Level02_Final_EditMode_Results.json / .xml
+Documentation/Verification/Level02_Final_PlayMode_Results.json / .xml
+Documentation/Verification/Level02_ItemsRoute_PlayMode_Results.json / .xml
+Documentation/Verification/Level02_IntegrationRegression_PlayMode_Results.json / .xml
+Documentation/Verification/Level02_InputRegression_PlayMode_Results.json / .xml
+Documentation/Verification/Level02_SceneAudit.txt
+Documentation/Verification/Level02_FileHashes.json
+Documentation/Verification/Level02_Screenshots/
+历史失败记录保留在Level02_PreFix_PlayMode和Level02_FocusIssue_PlayMode报告，供追溯；最终结论以Final报告为准。
+
+五、建议人工验收顺序
+1. 打开Level02并Play，在右侧供给区用E拿游戏机、打火机、棒球棍、行李箱，检查背包。
+2. 进入镜子，验证学生二段跳；走到压力板附近，回房投射粉色重物，观察进入2D才开始下落与永久开门。
+3. 投射重物到天平一侧，站另一侧观察升降与承载；离开重物后确认不会继续贴着角色移动。
+4. E点燃草堆，借风越过高柱；暂停/回房后检查剩余时间继续而非重置。
+5. 到下排缺口，V部署箱子、E举起，先抬高再展开，调整角度后左键放下并走过。
+6. 在下排绿色使用区按F进入游戏机，Q/A/D/W/Space操作，F退出后踩上方块阶梯。
+7. 到菱形右侧瞄准按G，观察即时击打与Door_E永久打开；隔墙或超射程时应不触发。
+8. 到终点按E交还游戏机，确认背包交付状态、Adult年龄与安全落点。
+
+六、配置、文件整理与边界
+使用说明：Documentation/Level02_使用说明.txt
+已存在文件索引：Documentation/Level02_文件索引.txt
+第二关独立配置：Assets/_MirrorOfLife/Data/Level02/
+第二关材质与预制体分别集中于Art/Materials/Level02/、Prefabs/Levels/Level02/。
+地图创建代码集中于Scripts/Editor/LevelTwo*.cs；当前Level02已存在，菜单生成器会拒绝覆盖，后续请直接编辑场景。
+开发草稿和连接辅助脚本已归档至Documentation/Verification/DevelopmentArchive/；正式源码以Assets为准。
+路线基本几何按图缩放；学生坡度调整为45度，门高度按跳跃/气流能力调整，使用区与机关均可继续编辑。
+当前两个断口也能通过学生跳跃绕过，箱子是可用解法而非强制解法；未为了强制解谜而额外改变图中断口。
+进度只保存在本次运行内；本轮没有实现跨运行存档、最终美术或完整M3关卡。
+

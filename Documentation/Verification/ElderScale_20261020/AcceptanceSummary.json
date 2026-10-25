@@ -1,0 +1,108 @@
+{
+  "scope": "Level04 scale normalization using Level02 and Level03 as references; reference scenes unchanged.",
+  "dimensions": {
+    "xyScaleRatio": 0.625,
+    "routeLengthMeters": 99.45,
+    "ordinaryRiseMeters": 1.8,
+    "groundBaseThicknessMeters": 1.65,
+    "hiddenPassageClearanceMeters": 1.92,
+    "projectionLengthsMeters": [
+      5,
+      6.25
+    ],
+    "cameraOrthographicSize": 5.6,
+    "actorWorldHeightMeters": 1.28
+  },
+  "topology": "Drawing rows concatenate horizontally; real gaps retained; no additional connecting descent.",
+  "environment": {
+    "unityVersion": "6000.2.12f1",
+    "graphics": "Direct3D11",
+    "priorAttempt": "DX12 native graphics crash before results; crash log retained.",
+    "finalConsoleErrorsAndWarnings": 0
+  },
+  "evidence": {
+    "comparison": "Scale_Comparison.png",
+    "fullLayout": "04_Unity_Continuous_Diagnostic.png",
+    "sceneAudit": "Scene_Final.json",
+    "referenceSceneHashes": "ReferenceSceneHashes_Final.json"
+  },
+  "qualification": "Automated PlayMode acceptance, not a human keyboard-only playthrough. Side movement uses production SideMotor.Tick; room observation poses are arranged by the test fixture. Level04 remains a greybox with placeholder elder character and ending.",
+  "validation": {
+    "aggregation": "Latest result per test name across the listed runs; not a single all-tests run.",
+    "editMode": {
+      "report": "Layout_Final.json",
+      "jobId": "4d8a2c7e6a2c4797a2bb5b26bb025542",
+      "passed": 7,
+      "failed": 0
+    },
+    "playMode": {
+      "reports": [
+        "PlayMode_FirstRun.json",
+        "FullRoute_Final.json"
+      ],
+      "jobIds": [
+        "1316602f48444a09b343de46cf398c26",
+        "7d3c5e340577470597b85dd6b353edda"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "latestResults": [
+        {
+          "name": "MirrorOfLife.Tests.ElderBookSceneAcceptanceTests.RealLevelBookShowsFourScreenshotsAndOnlyClickedPassageOpens",
+          "result": "Passed",
+          "message": ""
+        },
+        {
+          "name": "MirrorOfLife.Tests.ElderRoutePlayTests.FinalSegmentProjectsToRoofHitsDoorReturnsAndDescendsWithRequiredHandover",
+          "result": "Passed",
+          "message": ""
+        },
+        {
+          "name": "MirrorOfLife.Tests.ElderRoutePlayTests.LowerEntrySegmentUsesTwoRealProjectionPlacementsToDescendAndCrossTheCutout",
+          "result": "Passed",
+          "message": ""
+        },
+        {
+          "name": "MirrorOfLife.Tests.ElderRoutePlayTests.MouseRampSegmentRejectsOutsideAndCancelThenWalksTheConfirmedRotatedRamp",
+          "result": "Passed",
+          "message": ""
+        },
+        {
+          "name": "MirrorOfLife.Tests.ElderRoutePlayTests.OriginalSpawnReadsEveryBookPageClicksThreePassagesAndWalksThroughWithoutJumpOrRespawn",
+          "result": "Passed",
+          "message": ""
+        },
+        {
+          "name": "MirrorOfLife.Tests.ElderRoutePlayTests.OriginalSpawnToEndReusesPhysicalProjectionsAndScreenDragsRampWithoutTeleportJumpOrRespawn",
+          "result": "Passed",
+          "message": ""
+        },
+        {
+          "name": "MirrorOfLife.Tests.ElderRoutePlayTests.RealScreenMouseCancelsThenPlacesTheRotatedRampAndAllowsWalkingAcrossIt",
+          "result": "Passed",
+          "message": ""
+        },
+        {
+          "name": "MirrorOfLife.Tests.ElderRoutePlayTests.UpperProjectionSegmentWalksFromHandoverAcrossIslandIntoFourthPassage",
+          "result": "Passed",
+          "message": ""
+        }
+      ]
+    },
+    "fullRoute": {
+      "report": "FullRoute_Final.json",
+      "durationSeconds": 18.8452973,
+      "sideTeleports": 0,
+      "jumps": 0,
+      "respawns": 0,
+      "allCheckpointsActivated": true,
+      "goalComplete": true,
+      "fixtureAdjustment": "Room prop aiming chooses a nearby collision-free floor pose whose actual ray hits the intended source first. Source transforms/colliders and terrain remain unchanged."
+    },
+    "history": [
+      "PlayMode_FirstRun.json includes one failed full-route fixed-viewpoint assertion.",
+      "FullRoute_SyncAttempt.json repeats that occlusion; Physics.SyncTransforms alone was insufficient.",
+      "FullRoute_Final.json supersedes the earlier full-route results after the test-only sightline correction."
+    ]
+  }
+}

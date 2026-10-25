@@ -1,0 +1,22 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity") throw new System.Exception("Level02 required");
+var root=UnityEngine.GameObject.Find("_MirrorWorld/_StudentTown_Level02").transform;
+var type=typeof(MirrorOfLife.Editor.StudentTownLevelIntegration);
+var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+type.GetField("level",flags).SetValue(null,UnityEngine.GameObject.Find("_MirrorWorld/Level02_Student").transform);
+var make=type.GetMethod("GroundedSceneryBuilding",flags);
+string[] groups={"02_CampusBookshops","04_TravelAndStudentWorkshop","05_WorkArrival"};
+foreach(var groupName in groups){var g=root.Find(groupName);UnityEditor.PrefabUtility.UnpackPrefabInstance(g.gameObject,UnityEditor.PrefabUnpackMode.Completely,UnityEditor.InteractionMode.AutomatedAction);}
+string[] names={"CampusBookshop","StudentCafe","StudentWorkshop","CareerCenter"};
+string[] assets={"Buildings/SM_Bld_Shop_01","Buildings/SM_Bld_Shop_03","Buildings/SM_Bld_Shop_02","Buildings/SM_Bld_Shop_01"};
+float[] xs={202.7f,209.2f,257f,296.1f},zs={45.5f,46.1f,46.3f,46.2f},hs={3.8f,4.25f,4.7f,5.2f},hazes={.035f,.07f,.11f,.07f};
+for(int i=0;i<names.Length;i++){
+var old=root.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name==names[i]);var group=old.parent;
+UnityEngine.Object.DestroyImmediate(old.gameObject);UnityEngine.Object.DestroyImmediate(group.Find(names[i]+"_Ground").gameObject);
+make.Invoke(null,new object[]{assets[i],names[i],group,xs[i],0f,zs[i],hs[i],180f,hazes[i],false});
+}
+MirrorOfLife.Editor.StudentTownVerification.ValidateCurrent(false);
+foreach(var groupName in groups){var group=root.Find(groupName);var prefab="Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentTown/PF_StudentTown_"+groupName+".prefab";if(!UnityEditor.PrefabUtility.SaveAsPrefabAssetAndConnect(group.gameObject,prefab,UnityEditor.InteractionMode.AutomatedAction))throw new System.Exception("Prefab save failed");}
+UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+return MirrorOfLife.Editor.StudentTownVerification.ValidateCurrent(true);

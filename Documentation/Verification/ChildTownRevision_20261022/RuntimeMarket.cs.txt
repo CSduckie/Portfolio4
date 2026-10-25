@@ -1,0 +1,8 @@
+if(!UnityEditor.EditorApplication.isPlaying)throw new System.Exception("Play Mode required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.enabled=false;s.room.enabled=false;s.side.enabled=false;s.sideInteractor.enabled=false;
+UnityEngine.Application.runInBackground=true;
+s.CompleteTransition(MirrorOfLife.WorldMode.Side);
+s.side.Teleport(new UnityEngine.Vector3(233.1f,.06f,40f));
+s.side.Tick(0f,false,.02f);
+return new{grounded=s.side.Grounded,highFallLimit=s.Profile.HasFallLimit,mode=s.State.Mode.ToString()};

@@ -1,0 +1,30 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling||UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)throw new System.Exception("Requires clean idle formal scene.");
+var root="Documentation/Verification/StudentDrawerContentsMonitor_20261022/";
+var handoff=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(root+"Export_Handoff.json"));
+foreach(var entry in handoff["exports"]) {
+ string rel=(string)entry["relativePath"], source="ArtSource/SharedRoom/Student/UnityExport/"+rel;
+ using(var sha=System.Security.Cryptography.SHA256.Create()) {
+  string actual=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(source))).Replace("-","");
+  if(!string.Equals(actual,(string)entry["sha256"],System.StringComparison.OrdinalIgnoreCase))throw new System.Exception("Source changed: "+rel);
+ }
+}
+var copies=new System.Collections.Generic.Dictionary<string,string>{
+ {root+"Pending/StudentComputerDrawerIntegration.cs","Assets/_MirrorOfLife/Scripts/Editor/StudentComputerDrawerIntegration.cs"},
+ {root+"Pending/StudentMonitorMirrorFeedIntegration.cs.txt","Assets/_MirrorOfLife/Scripts/Editor/StudentMonitorMirrorFeedIntegration.cs"},
+ {root+"Pending/MirrorFeedMonitor.cs.txt","Assets/_MirrorOfLife/Scripts/Runtime/Presentation/MirrorFeedMonitor.cs"},
+ {root+"Pending/MirrorFeedMonitor.shader.txt","Assets/_MirrorOfLife/Art/StudentRoom/Shaders/MirrorFeedMonitor.shader"}
+};
+foreach(var entry in handoff["exports"])copies.Add("ArtSource/SharedRoom/Student/UnityExport/"+(string)entry["relativePath"],"Assets/_MirrorOfLife/Art/StudentRoom/"+(string)entry["relativePath"]);
+foreach(var pair in copies) {
+ string backup=root+"Before/"+pair.Value;
+ if(System.IO.File.Exists(pair.Value)&&!System.IO.File.Exists(backup)) {
+  System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(backup));
+  System.IO.File.Copy(pair.Value,backup);
+  if(System.IO.File.Exists(pair.Value+".meta"))System.IO.File.Copy(pair.Value+".meta",backup+".meta");
+ }
+}
+UnityEditor.AssetDatabase.StartAssetEditing();
+try { foreach(var pair in copies){System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(pair.Value));System.IO.File.Copy(pair.Key,pair.Value,true);} }
+finally {UnityEditor.AssetDatabase.StopAssetEditing();}
+UnityEditor.AssetDatabase.Refresh();
+return "Copied only 5 reviewed model/manifest files and 4 reviewed code/shader files; preserved existing meta files. Await import/compile.";

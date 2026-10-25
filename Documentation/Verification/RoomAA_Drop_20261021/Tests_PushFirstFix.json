@@ -1,0 +1,63 @@
+{
+    "mode": "Unity",
+    "result": "Failed(Child)",
+    "passed": 9,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.ActualRotatedSmallSquareMovesWhenTheRoomCapsuleWalksIntoIt",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.DisabledPushAndSideModeCannotApplyPhysicalPushes",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.HeldPlacingSuspendedAndEntryFrozenBlocksCannotBePushed",
+            "result": "Failed",
+            "message": "  Drive the real GameInput/RoomMotor.Update path.\r\n  Expected: greater than 0.99000001f\r\n  But was:  0.0f\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.LowBlocksAreNotPushedByMoveInputWhenTheSceneOptInIsOff",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.MoveInputCannotPushALowBlockThroughAStaticWall",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.PauseTransitionAndGridPlacementPreventPushesEvenThroughRealCapsuleCollision",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.PushForceRespectsMassAndCapsSpeedWithoutReplacingVerticalVelocity",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.StandingOnABlockDoesNotPushItDownOrSlideItSideways",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.WalkingOffABlockDoesNotKickTheSupportingBlock",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

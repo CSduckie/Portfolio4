@@ -1,0 +1,24 @@
+diff --git a/Documentation/Verification/RoomAA_Drop_20261021/Before/Level1TestScene.unity.txt b/Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity
+index 10298c5..c00e684 100644
+--- a/Documentation/Verification/RoomAA_Drop_20261021/Before/Level1TestScene.unity.txt
++++ b/Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity
+@@ -11470,6 +11470,10 @@ MonoBehaviour:
+   session: {fileID: 756934188}
+   view: {fileID: 1205014600}
+   gridPlacement: {fileID: 1205014605}
++  allowBlockDrop: 1
++  blockDropDistance: 0.9
++  blockDropBelowEye: 0.55
++  blockDropForwardSpeed: 0.6
+   preview: {fileID: 0}
+   previewRenderer: {fileID: 0}
+ --- !u!114 &1205014605
+@@ -13203,7 +13207,7 @@ MonoBehaviour:
+   m_VolumeTrigger: {fileID: 0}
+   m_VolumeFrameworkUpdateModeOption: 2
+   m_RenderPostProcessing: 1
+-  m_Antialiasing: 0
++  m_Antialiasing: 2
+   m_AntialiasingQuality: 2
+   m_StopNaN: 0
+   m_Dithering: 0

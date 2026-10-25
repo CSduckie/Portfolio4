@@ -1,0 +1,47 @@
+SchoolBoy 跑步小腿反折：原因与修正
+2026-10-10
+
+状态更新：本文件记录首次腿部修正，后续发现共享参考姿势仍带有 Running 的躯干前倾，
+导致 Idle 后仰。最终改用 Mixamo 官方完整 T-pose，不再使用下文的手工腿部校准方案。
+最终验收以 SchoolBoy_IdleFix_验收补充_20261010.txt 为准。
+
+根因
+不是 CharacterController 推挤，也不是把左右腿映射反了。
+先前对每个无蒙皮 Mixamo FBX 分别 Create From This Model。
+自动生成的 Running Avatar 参考姿势左膝弯曲37.22°、右膝40.31°，
+Synty 参考膝弯曲约2.86°；将动作映射到 SchoolBoy 后产生约35°的角度偏差。
+同一动作左膝0.25周期位置，源姿势约21.2°正常屈膝，SchoolBoy却为−13.6°反折。
+这属于此前导入配置错误；原功能测试仅验证有骨骼运动、状态切换和不漂移，漏验了姿态方向。
+
+修正
+创建并保存经过腿部参考姿势校准的 CH36_TPoseAvatar.asset。
+四份 FBX 改为 Copy From Other，统一采用该源 Avatar，再重定向到原厂 Synty Avatar。
+源参考姿势髋—膝、膝—踝向下对齐，足趾朝前，左右参考膝角约0°。
+没有添加运行时膝盖旋转补偿，没有修改人物原骨架、碰撞体或玩家控制代码。
+SideCharacterVisualBuilder.ConfigureImport 已采用共享源 Avatar，避免再次导入时恢复错误配置。
+
+关键对照
+左膝0.25周期：修正前−13.6°，修正后约23.7°；源动作为21.2°。
+左膝0.625周期：修正前−14.7°，修正后约22.7°；源动作为20.1°。
+2—3°的剩余差异来自源/目标角色参考姿势差异，没有反折。
+SchoolBoy_Knee_Before_20261010.png 与 SchoolBoy_Knee_After_20261010.png 为相同跑步相位对照。
+
+验证
+EditMode 32/32通过，0失败/跳过。
+新增5项：统一源Avatar检查；Idle、Run、Jump、Fall各取65个周期采样，
+同时检查左右膝与源骨架的角度差；Run额外检查无明显负向屈膝。
+每个动作130个膝角采样，共520个，位于4个参数化测试内，不重复计为520项测试。
+该版本未完成 PlayMode 专项即收到 Idle 回归反馈；由最终全身修正版本继续验证。
+
+修改文件
+Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPoseAvatar.asset
+Assets/_MirrorOfLife/Art/Animation/Mixamo/四份FBX.meta
+Assets/_MirrorOfLife/Scripts/Editor/SideCharacterVisualBuilder.cs
+Assets/_MirrorOfLife/Tests/EditMode/HumanoidRetargetingTests.cs
+相关资源说明和原验收报告已注明本次修正。
+
+证据
+SchoolBoy_KneeFix_Final_EditMode_20261010_Results.json / .xml
+该版本没有最终 PlayMode 结果文件；请查看 IdleFix 最终版本的结果。
+初轮测试夹具未给无蒙皮源骨架补Animator而报空引用，修正夹具后完整重跑32项通过。
+初轮记录 SchoolBoy_KneeFix_EditMode_20261010_Results 不作为最终验收结果。

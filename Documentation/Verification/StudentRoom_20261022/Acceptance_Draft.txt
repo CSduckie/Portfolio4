@@ -1,0 +1,81 @@
+历史草稿：已被同目录 Acceptance.txt 替代
+保留本文件正文作为中间阶段记录。下文的待验收事项、中间秤砣尺寸及阶段失败结果不代表最终交付状态；最新结论、运行证据和已知边界以 Acceptance.txt 为准。
+
+正式 Level02 学生房验收草稿
+整理日期：2026-10-22（美国东部时间）
+状态：模型已接入，静态与阶段运行证据已生成；最终运行验收、截图和场景保存状态待主代理补齐。
+本文件是交接草稿，不声明全部验收通过，也不声明Console零错误。
+
+交付范围
+正式场景 Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity。
+独立源 ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend；学习区/七拾取模块位于其Modules目录。
+Unity模型与布局 Assets/_MirrorOfLife/Art/StudentRoom/；静态房间与七独立视觉prefab均为学生专属路径。
+坐标转换Unity=(Blender X,Z,Y)，保留FBX AssetRoot轴转换，wrapper单位矩阵。
+房间9.8175×12.2325米，净高4.70925米；完成地板Y=.015，屋顶游戏默认显示。
+镜面6.72×3.70、外框7.14×4.00；功能面中心(4.66325,2.015,-.45)、yaw90；原功能面引用保留。
+人物height1.75、localEye1.65、radius.30、stepOffset.20、skin.08，出生点(0,.095,-5.41625)。
+七itemId：game_console、lighter、baseball_bat、suitcase、student_weight_1、student_weight_2、student_weight_3。
+最终秤砣尺寸为0.25×0.28×0.25米，root scale=1；最终验收必须对应这个恢复后的版本。
+
+已保存证据与其适用范围
+1. Blender_GeometryQA.json、Blender_GeometryQA_Summary.txt、Blender_Interior.png：
+   后台只读源几何核验；七拾取的支撑采样通过、无其它可见房间网格穿插，支撑间距约2–3毫米。
+   这些是源几何证据，不能替代Unity控制器通行和动态玩法验收。
+2. Unity_Integration.json：接入成功，原功能面/七拾取根和绑定保留，86个mesh碰撞+1个窗洞BoxCollider。
+   该文件当前保存的是中间运行：其中秤砣colliderSize仍记录约(.36,.4032,.36)。
+   不能将其作为最终(.25,.28,.25)尺寸证据，需最终刷新/另存报告。
+3. Unity_FinalVerification.json（记录时间2026-10-22T21:10:13Z）：
+   该时点静态比对success=true，2D整个层级、相机/Cinemachine、原拾取根/功能字段、人物尺度及镜面绑定检查通过。
+   runtimeAcceptanceStillRequired=true；之后的尺寸恢复及获准pushLowBlocksBeforeStep场景例外需再核对。
+4. Unity_Lighting.json、Unity_LightingFinishing.json：
+   3D学生房灯光独立，窗外天空卡不投影/无碰撞；记录中的2D相机不可见该卡，相关受保护配置未变。
+5. 阶段运行记录包括Runtime_AutomatedTraversal_*.json、Runtime_SevenPicked_Side_22035.json、
+   Runtime_ThreeWeightReturnTrajectory.json、Runtime_ThreeWeights_Landed_42546.json、
+   Runtime_ReturnedWeights_PushAndPickup.json及Runtime_LowBlockOption_PushAndPickup.json。
+   后者当前明确success=false（student_weight_2自然推动位移约0.00898米）；这是早期失败证据，必须保留，不能标记成最终通过。
+   各阶段记录时间不同，不能拼接为最终版本全部通过的结论。
+
+已知问题与场景例外
+- 已确认存在ConsoleHud缓存错误，待功能聊天接手修复；不得用清空Console代替修复或写“Console 0”。
+  错误摘要/责任聊天/修复提交或报告：[待功能聊天填写]
+  修复后完整Play Mode复测与剩余错误列表：[待填写]
+- 功能聊天建议仅正式Level02的RoomMotor.pushLowBlocksBeforeStep=true。
+  这是获准的窄场景配置例外，不修改共享RoomMotor源码、其它场景或人物height/stepOffset。
+  最终场景持久化值及对应验收证据：[待填写]
+- 最终三秤砣必须使用原始0.25×0.28×0.25米；恢复后的源导出已核对，Unity导入/根碰撞最终值：[待填写]
+
+最终运行验收待填
+验收版本/日期/执行者：[待填写]
+正式Level02最终保存时间及场景SHA256：[待填写]
+最终源blend、Room_Layout.json及模型SHA256/证据路径：[待填写]
+
+[待验收] 从最终出生点正常走动，床/桌椅/柜子/门/窗/屋顶碰撞无穿透或卡住。
+[待验收] 7个道具均可由正常走动与射线瞄准到达并按E拾取，原itemId/ageMask不变。
+[待验收] 每个道具拾取后所有新旧Renderer完整隐藏、唯一根碰撞关闭，无残留外壳。
+[待验收] 镜子正常进入与退出，保持平视、原摄像机引用、出生与返回点不落在墙/家具内。
+[待验收] 3枚最终尺寸秤砣从2D分别弹回房间，正确受重力落地，无穿地/穿墙。
+[待验收] 使用Level02场景例外正常推动3枚小秤砣，非直接施力/传送验证；再按E分别拾回。
+[待验收] 掌机在2D使用区、箱子展开/回收和其它学生物品库存逻辑保持；ConsoleHud缓存错误已由功能聊天修复。
+[待验收] 2D地形/机关/六门/五压板/两天平/检查点/终点归还掌机条件未变，2D相机仍无阴影。
+[待验收] 第一关→Level02及Level02→Level03既有跨关库存/成长/圆形黑幕转场保持。
+[待验收] 最后一次Play结束后保存Level02，恢复正常玩家初始状态并确认无测试遗留物体。
+
+最终截图待填
+房间总览：[待填写最终图路径]
+默认玩家视角：[待填写最终图路径]
+供给柜与三秤砣近景：[待填写最终图路径]
+学习区掌机/打火机近景：[待填写最终图路径]
+镜前区域与返回空间：[待填写最终图路径]
+此前已有Blender_Interior.png、Unity_Interior_Lit.png、Unity_PlayerView.png、Unity_PlayerView_Final.png，
+这些可用作阶段参考，但命名含Final不代表在最终秤砣恢复和问题修复后重新拍摄。
+
+保护范围
+不修改Level1TestScene、TestScene、Level2Test、Level03或共享功能脚本来迁就美术。
+不改_MirrorWorld/Level02_Student现有2D玩法和相机配置。学生材质/prefab独立，原meta/GUID保留。
+ProtectedSourceHashes.json为接入前基线；Level02本身允许变化，不能将它当作应保持不变的文件。
+2026-10-22文档整理时只读复核：
+模板：52D008545F2F9633FC2A80E4646858C7401CBE47549DF72B1C48E95733363114，与基线一致。
+儿童源：CC905AFE1921C7ACB265A02883491CAE0D31288F43081D71A8C28ECC8F3C8D82，与基线一致。
+最终其它受保护文件与2D快照比对：[待填写]
+
+最终结论：[待主代理在最终验收后填写；当前为接入完成、最终验收待补齐]

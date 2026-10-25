@@ -1,0 +1,81 @@
+Level04 老年房建模交接：现有事实与保留边界
+日期：2026-10-24。仅文件只读审计；未操作 Unity / Blender，未修改 Assets。
+
+一、使用的模板
+ArtSource/SharedRoom/Templates/MirrorOfLife_RoomTemplate.blend
+按同目录 README.txt 从该文件另存老年版本；不要覆盖模板，也不要使用 SharedRoom 根目录的历史初稿。
+当前模板净宽 9.8175m、净深 12.2325m、净高 4.70925m；Blender 完成地坪 Z=.015m。
+保留现有建筑、门窗、屋顶、床及模板细节。床宽 2.53m、长 3.70m、高 1.181804m，白桌宽 2.52560m、深 .989912m、高 .80m。
+原模板家具存在非单位 scale；不能直接归一化变换后遗漏尺寸。床长 3.4m 的记录是旧版。
+模板的 Mirror_Surface 仅作预览/对位参考，不作为第二个运行镜面导入；预览相机、灯光和环境不导入 Unity。
+镜面尺寸 6.72×3.70m，镜框外轮廓 7.14×4.00m；镜面中心距完成地坪 2m。
+模板镜面 Blender 中心为 (4.66325,-.45,2.015)，在右墙；坐标转换和地坪偏移需在交付 manifest 明确说明。
+
+二、现有正式场景和四个功能根
+场景：Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity
+共同父级：_Room3D/ElderSupplies。以下位置为当前场景 Unity 坐标，不是新模板摆位指令。
+
+1. InheritedBat_WalkingSupport
+   当前根位置 (4.75,1.65,1.85)，BoxCollider size=(.17,.75,.17)、center=0。
+   ElderCaneController + LabInteractable；itemId=baseball_bat，ageMask=8。
+   这是继承棒球棍作为行走支撑的交互点，E 切换装备/收起；不创建新“拐杖”库存，也不消耗棒球棍。
+   美术应保留继承棒球棍的物件身份；不要另加一套独立拐杖玩法。
+
+2. BookAnnotations
+   当前根位置 (5.7,1.47,1.85)，BoxCollider size=(.8,.10,.6)、center=0。
+   ElderBookClue + LabInteractable；clueId=elder_book_clue，ageMask=8。
+   E 打开现有四页截图线索阅读器，完成阅读才标记线索；与四处隐藏通道相关。
+   保留四张截图、顺序、文字、clueId、reader/session 绑定；不能与下方两个投影物件合并。
+
+3. ProjectionBlock_Long
+   当前根位置与 homePosition=(-5.45,1.48,1.8)，BoxCollider size=(.8,.12,.45)、center=0。
+   blockId=elder_long_block，puzzleId=elder_projection；CarryableBlock / Rigidbody / BookProjectionSource / LabInteractable 均保留。
+   projectionScale=(2.1093748,.50625,.7)，worldUnitsPerSourceUnit=2.962963。
+   默认水平投影长度 5m。
+
+4. ProjectionBlock_Longer
+   当前根位置与 homePosition=(-3.9,1.48,1.8)，BoxCollider size=(.8,.12,.45)、center=0。
+   blockId=elder_longer_block，puzzleId=elder_projection；同上组件保留。
+   projectionScale=(2.6367185,.50625,.7)，worldUnitsPerSourceUnit=2.962963。
+   默认水平投影长度 6.25m。历史 8m/10m 是旧值。
+
+两投影实体现为薄长方体，不是线索阅读书；代码未要求本轮改成新的道具类型。
+新装饰网格不能直接加入原投影根后就假定玩法不变：MirrorProjection 默认遍历活动 MeshFilter 顶点计算凸包；CarryableBlock 弹出半径仍遍历所有子 MeshFilter（含 inactive）。
+优先保留原功能 Mesh / 原局部 TRS / Collider / 根 scale，仅更换视觉材质。若另做精细外观，应独立交付，Unity 接入方再明确低模投影代理、可见网格范围与真实投影等价验证；不能由建模交付默默替换原采样几何。
+
+三、布局与接入约束
+当前 Level04 仍为 24×21m 灰盒房：Floor=(0,-.25,0)、scale=(24,.5,21)，顶面 Y=0；两侧墙 x=±12。
+因此模板小于灰盒；若模板居中原点，当前 x=5.7 的线索书等物件及 z=8.4 的原镜子不能原位直接套入。
+建模交付需逐项提供：4 个功能根新 Unity 位置、承托家具/表面高度、附近可站立的交互点，以及镜框/功能镜面对齐方案。搬位由 Unity 接入方明确实施并同步需要的 homePosition，不由模型静默改变原功能对象。
+原 _Room3D/FloorMirror 根位置=(0,0,8.4)、scale=(1.4,1,1)；Enter the mirror 子物件 localPosition=(0,2,0)、localScale=(4.8,3.7,.12)，实际可见面仍为 6.72×3.70m。
+保留原功能镜 GO / Collider / LabInteractable / 材质 / surface 引用及 MirrorTransition 关系；装饰镜框与其对齐。仅尺寸相同不代表旧镜面已在新模板右墙。
+原 Explorer_Room 位置=(0,.05,-2.25)；CharacterController height=1.75、radius=.3、center=(0,.875,0)。Camera_Room 与 ViewTarget_Cinemachine localPosition=(0,1.65,0)。
+需要从房间出生点能实际走到四个道具、镜前摆放区、进入/退出镜子的落点；不能用传送验收代替实际通行。
+现 interactionDistance=3.5m，镜前默认站距=3.8m；道具必须可被真实第一命中射线选中，不能被柜门、玻璃或家具碰撞挡住。
+模板地坪导出到 Unity 时应明确顶面 Y=0 的对位方式；沿用原 Floor Collider 是否合适由 Unity 实际检查决定，不为美术擅自修改运动参数。
+不修改 Runtime / Data / 2D 地形、镜头参数、关卡跳转或其他场景。Level03→04 已继承 baseball_bat / lighter / mouse；不新增房间里的打火机、鼠标拾取流程。
+
+四、建模交付建议（不添加玩法）
+独立 elder .blend、静态房间 FBX、需要替换的纯视觉道具独立文件、材质表、Room_Layout.json / HANDOFF。
+manifest 写清坐标系、地坪偏移、层级路径、物件真实 bounds、碰撞清单、四个功能根建议位置及承托物；镜面预览明确排除。
+可沿模板进行老年房外观设计；当前已查文档没有更具体的老年 3D 家具清单，不将药品、照片、轮椅或新的可开合柜体等自行认定为必要功能。
+原场景 ElderProjectionDesk、房间文字和 Dressing_Elder 属灰盒视觉，退役需 Unity 接入方按精确对象清单处理，不删除 ElderSupplies 或功能子根。
+
+五、接入后的最小验证提醒（本次尚未执行）
+先保护原场景序列化对象/组件引用，再实测出生 capsule、真实走路、四道具射线和 E。
+棒球棍装备/收起不增减库存；书本真实 E 阅读四页后才解锁线索；双投影实体分别搬放、旋转、入镜、退出弹出并确认 5m/6.25m 几何未漂移。
+镜子 E / Tab 入口返回仍安全，Level03→04 过场与继承库存保留，2D 坡度/禁跳/安全落差不改变。
+现成场景测试 ElderBookSceneAcceptanceTests.RealLevelBookShowsFourScreenshotsAndOnlyClickedPassageOpens 加载正式 Level04，仍使用书位置 + (0,.3,-1.25) 作为眼位；新布局可能使该旧 fixture 位于家具内。若失败先核验实际房内可站立点，不能改 Collider 或玩法来迎合旧站位。
+ElderCanePlayTests 主要为隔离对象逻辑测试，不代替正式房间通行验收。
+
+证据入口
+- ArtSource/SharedRoom/Templates/README.txt
+- Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity
+- Assets/_MirrorOfLife/Data/Level04/GameTuning_Level04.asset
+- Assets/_MirrorOfLife/Scripts/Editor/LevelFourBuilder.cs:336（BuildRoom）、:361（ProjectionBlock）
+- Assets/_MirrorOfLife/Scripts/Editor/LevelFourIntegration.cs:30（继承道具及目标 Level04）
+- Assets/_MirrorOfLife/Scripts/Runtime/Items/ElderCaneController.cs
+- Assets/_MirrorOfLife/Scripts/Runtime/Items/ElderBookClue.cs
+- Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs:436
+- Assets/_MirrorOfLife/Scripts/Runtime/Interaction/CarryableBlock.cs:119
+- Documentation/Level04_开发记录.txt（以顶部 2026-10-20 当前状态为准）

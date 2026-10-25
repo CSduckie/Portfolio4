@@ -1,0 +1,123 @@
+Level04 老年阅读休息房：现有家具复用候选（次级审计）
+日期：2026-10-24。仅文件审计，未打开 Blender/Unity，未改源模型或 Assets。
+以下是可复用美术，不代表新增玩法需求，也不替代 Level04 四个原功能根。
+
+测量口径
+尺寸单位为米。明确标为 X/Y/Z 的尺寸采用 Unity 轴：X 横向、Y 高度、Z 纵深。
+Student / Adult 的整组范围由精确 exportPath 前缀下全部 MESH 的 boundsUnity 取并集。
+Childhood 独立包的 expectedBounds 是未应用外层摆位 scale 的局部范围；下文同时注明最终比例。
+Childhood 旧 Room_Layout 的 dimensionsUnity 不是旋转后的世界 AABB：例如书柜写 X=1.6632，而现摆后的世界 X 实际为深度 .46816。不能直接混用。
+EMPTY 的 positionUnity 不是家具几何中心。特别是 Adult 变换根、Student 灯/椅根仍有大偏心；搬移时对完整子树施加统一矩阵，再用实际几何/接地点定位，不把根直接归零当作摆好。
+
+来源缩写（均为当前主源，不用历史备份）
+C = E:/Portfolio4/ArtSource/SharedRoom/Childhood/MirrorOfLife_ChildhoodRoom.blend
+S = E:/Portfolio4/ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend
+A = E:/Portfolio4/ArtSource/SharedRoom/Adult/MirrorOfLife_AdultOffice.blend
+
+优先候选
+
+1. 完整开放书柜：S 的 Child_Bookshelf_Root
+   exportPath = AssetRoot/Child_Bookshelf_Root.001
+   11 个 mesh：柜身 Child_Bookshelf_Case + 10 组 Child_Library_Books_*，可整组保留。
+   实际宽 1.663200、深 .468161、高 2.402400；现摆世界 X/Y/Z=.468161/2.402400/1.663200。
+   朝房内 +X，yaw 约 -90 度，源 root scale=1.232。
+   C 也保留同名根及同尺寸柜身；S 当前逐 mesh bounds 最便于核对。
+   无门、无动画；适合作为阅读区主体，不需要添加开合系统。
+
+2. 床头柜 + 双铃闹钟：C 的 BedsideTable 独立成套包
+   源必须同时带 Child_BedsideTable_Root 和旁系 Child_BedsideAlarm_Root；只 append 柜根会漏闹钟。
+   UnityIndependent/Models/BedsideTable.fbx，成套 prefab 为 Generated/Prefabs/BedsideTable.prefab。
+   包内局部 X/Y/Z=.540000/.832000/.470755（高度含闹钟）；当前房间 scale=1.232 后为 .665280/1.025024/.579971。
+   柜体桌面距底约 .71456；抽屉正面朝 -Z（Blender -Y），现摆 yaw=0。
+   独立活动件 Child_BedsideTable_Drawer：Components/Child_BedsideTable_Drawer.fbx。
+   独立 Open / Close take = Child_BedsideTable_Drawer_Open / Child_BedsideTable_Drawer_Close；每段 35/24=1.458333 秒。
+   局部拉出 .27，保留当前 scale 时世界行程 .33264。Generated/Animations 下对应 Open/Close .anim 已核实存在。
+   不从 S 整柜随意取替代：S 当前柜根额外含手机，且闹钟是旁系；其主 Drawer_Animations.json 只描述电脑柜两抽屉。
+   若本次只要装饰柜，保持关闭即可；若要求交互，再明确老年 ageMask=8 的独立绑定，不能照搬儿童玩法。
+
+3. 暖米白窗帘：S 或 C 的 Child_WindowCurtains_Root
+   S exportPath = AssetRoot/Child_WindowCurtains_Root.001，5 个 mesh，包含 DrapesAndRod 与四个安装件。
+   完整宽 4.042500、高 2.068500、含支架深 .306601；现摆 X/Y/Z=.306601/2.068500/4.042500。
+   面向室内 +X，yaw 约 -90 度，scale=1.05。当前下沿 Y=1.09125、上沿 3.15975。
+   无动画。优先保留整体褶皱、杆和安装件，结合模板原窗位置调整，不把支架遗漏。
+
+4. 阅读台灯：S 的 StudentV2_Lamp
+   exportPath = AssetRoot/StudentV2_Study_Root.001/StudentV2_Lamp.001，27 个 mesh。
+   整组 X/Y/Z=.407564/.663136/.558389，含下垂电线；无动画。
+   根为世界原点，不能用根位置判断灯落点。WeightedBase 实际中心 X/Z=(3.55,5.70)，底部 Y=.895；底座宽深各 .208。
+   总范围底 Y=.809864 是电线下垂，不是承托底面；摆上新桌时应以 WeightedBase 底面贴桌。
+   建议整组复制后仅调整独立材质和摆位，保持关节、灯罩、线的原几何。没有可证明的通用“正面”轴，不把 root yaw=0 当作灯光方向。
+
+5. 小旧相框：A 的 Adult_LowArchive_OldPicture
+   exportPath = AssetRoot/Adult_LowArchive_Root.001/Adult_LowArchive_OldPicture.001。
+   6 个 mesh，包含框、纸边、抽象天空/山/太阳和支撑脚；X/Y/Z=.320000/.399334/.225481。
+   现摆 yaw 约180度，画面向 +Z，保留约7度后倾；无动画、无贴图依赖。
+   可单独放床头或阅读桌，属于旧物延续；画面是现成抽象风景，不是家庭照片，不能宣称其中有具体人物。
+
+6. 保留旧物的琴盒：S 的 StudentV2_Aged_ViolinCase_Root
+   exportPath = AssetRoot/StudentV2_Decor_Root.001/StudentV2_Aged_ViolinCase_Root.001。
+   77 个 mesh；含独立盒盖、小提琴、弓及旧化细节。现摆 X/Y/Z=.358000/.164600/.840000，长轴沿 Z，yaw 约-90度。
+   当前版本是关闭的静态装饰：Decor/Integration_README 明确无动画或玩法绑定，不能因为有 Lid 节点就称已可打开。
+   若需要真正开合，可改选 C 的 Child_ViolinCase_Root（UnityAdditions/Models/ViolinCase.fbx）：局部 X/Y/Z=.840/.164/.358。
+   C 独立 take 为 ViolinCase_Open / ViolinCase_Close，1秒，24fps；源帧1–25与49–73，Child_ViolinCase_Lid 绕 Blender X 开100度。
+   只选其中一套，避免同一纪念物重复。老年版是否交互由主任务明确，不能自动继承儿童描边/交互绑定。
+
+座椅可用性
+
+7. 轻量木椅：C 的 Chair_Desk
+   一个完整 mesh，源尺寸 X/Y/Z=.586421/1.097675/.573996，scale=.9545，记录 yaw=180度。
+   适合普通阅读椅备选；manifest 未声明该原模型的本地正面轴，需在建模时目视确认座背方向。
+   不将它称作沙发椅；不包含坐下或摇椅动画。
+
+8. 两把现成人体工学办公椅：S
+   StudentV2_Chair：70 mesh，X/Y/Z=.832618/1.399142/.796865，座背几何显示正面 +Z。
+   StudentV5_ComputerChair_Root：70 mesh，X/Y/Z=.796865/1.399142/.832618，座背几何显示正面 -X。
+   两根均在世界原点。实际轮轴/摆位中心分别约(3.06445,.015,4.36963)、(-3.60,.015,-1.03)。
+   第一把完整路径在 StudentV2_Study_Root.001 下；第二把在 StudentV3_ComputerDesk_Root.001 下。
+   可保留70个网格的完整层级和已有座背配色；改色前将目标网格/材质数据隔离，避免源共享数据联动。
+   A 的 Adult_OfficeChair 也是同系带轮办公椅，不能视为新增舒适沙发椅。
+   三个当前主 Room_Layout 中没有 Sofa/Couch/Armchair/Rocking 整组资产证据；若设计需要扶手休息椅，不能宣称已有现成模型可直接复用。
+
+其他可选完整组（不建议全部塞入房间）
+
+9. 矮书柜/旧物陈列柜：A 的 Adult_LowArchive_Root
+   144 mesh，宽3.20、深.62；柜顶 Y=1.24，含相框整组总高1.648176。现摆正面 +Z。
+   含文件夹、旧书、纸盒、旧手柄、小相框，全部静态；更适合宽墙边。
+   复用整柜时不用再单独追加上述 OldPicture，避免重复。EMPTY 原点(-6.86,0,8.43)不是家具中心；实际整组 bounds X[-2.300001,.899999], Z[-1.040001,-.420000]。
+
+10. 桌面地球仪：C 的 Child_Globe_Root
+    UnityGlobe/Models/Globe.fbx；单 mesh，局部 X/Y/Z=.280864/.450000/.234974，现摆 yaw90度。
+    无动画，完整底座已包含。使用既有 CHADD_Globe_Atlas，依赖 Assets/Synty/PolygonTown/Textures/Alts/PolygonTown_01_A.png（已核实存在）。
+    不能将它误当无贴图纯色材质重新生成；保留原图集引用。
+
+11. 墙上旧钟：S/C 的 Child_DoorClock_Root
+    17 mesh，直径.462、厚.060375，现摆正面 +Z；无走时动画。
+    A 的 Adult_OfficeClock_Root 可作为不同造型备选：17 mesh，直径.49、厚.084，现摆正面 -X；二者只选一套。
+
+12. 奖杯纪念柜：C 的 Child_AwardsDisplay_Root
+    UnityAdditions/Models/AwardsDisplay.fbx，96 mesh，9个奖杯根 Child_Trophy_01..09 与6张 Child_DisplayAward_01..06。
+    独立包局部 X/Y/Z=2.130000/2.497718/.537000；当前scale1.1后为2.343000/2.747490/.590700，正面 +Z。
+    manifest animated=false；玻璃门不是现成可打开动作。高度包括后墙奖状，不等于矮玻璃柜本体高度。
+    更适合作为完整回忆陈列候选；单独拿一座奖杯时应重新测其子树尺寸，此清单没有单杯 bounds，不编造尺寸。
+
+动画资产边界
+开放书柜、窗帘、台灯、相框、木椅、办公椅、地球仪、时钟、Adult_LowArchive 均不需要动画资产。
+床头柜已有独立抽屉FBX、Open/Close动作；源旁系闹钟需一起带入。
+Adult_Archive_Root 是另一个较大的档案高柜，静态子树不含左右门；若选它，必须另带 Furniture_Animations.json 中 Adult_Archive_Door_Left/Right，pairId=Adult_ArchivePair，每段.625秒、Motion路径AssetRoot/Motion。当前 interactionAgeMask=4，不能直接当老年阶段可交互。不是本次首选阅读柜。
+Student 的 Drawer_Animations.json 当前只有 Drawer_Lower / Drawer_Upper，对应电脑柜；不能以此认定床头柜、琴盒等都已有学生动作。
+
+证据入口
+Childhood/UnityFullRoom/Room_Layout.json
+Childhood/UnityIndependent/Independent_Animations.json 与 README.txt
+Childhood/32_export_independent_unity.py 第11行（床头柜旁系闹钟）
+Childhood/UnityAdditions/Additions_Manifest.json
+Childhood/UnityGlobe/Globe_Manifest.json
+Student/UnityExport/Room_Layout.json 与 Drawer_Animations.json
+Student/Revision20261022/Decor/Integration_README.txt
+Adult/UnityExport/Room_Layout.json 与 Furniture_Animations.json
+Adult/03_archive.py（柜体、相框原始正面与结构）
+
+执行建议
+先复用开放书柜、成套床头柜/闹钟、窗帘、阅读台灯；纪念物优先只选相框或旧琴盒之一。
+在专属 Elder 副本中复制完整根及必要旁系依赖，保留原顶点、相对变换及已有动画轴。新位置和材质隔离由建模方统一处理。
+本报告仅验证可复用资产身份与 manifest 几何范围，不是 Blender 当前实时状态、碰撞或 Level04 游戏验收结果。

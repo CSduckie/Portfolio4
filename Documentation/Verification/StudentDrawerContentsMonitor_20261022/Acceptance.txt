@@ -1,0 +1,21 @@
+2026-10-22（用户本地时间） 抽屉配件与电脑镜面画面：完成。
+
+Blender 与正式 Level02 已保存并同步。
+上下抽屉各新增7件配件，共2手柄、7卡带、4组线材、1适配器，随原独立开合动画移动，E交互保持。
+电脑屏幕显示与镜子相同的实时构图，等比例缩小，不拉伸；复用同一RenderTexture，原4相机保持，无额外相机。
+
+验证：
+- 源几何448配件姿态采样通过；1583原对象和全部旧动作保持。
+- Unity实际输入32/32步骤通过，上下抽屉各打开/关闭，14配件随动通过、另一层静止、最终双关闭。
+- 实际进入镜中移动后返回，显示器同步到新玩家位置；同RT、裁切、方向、等比均通过。
+- 最终保护检查22/22通过，unexpectedObjects=0、unexpectedFiles=0；37/37交付文件QA前后hash不变。
+- 正式Level02/Edit clean，0 error、0 warning、0 missing scripts；临时测试脚本已清理，输入设置恢复。
+
+Unity功能按用户要求交由“项目功能开发”聊天分发完成。
+模型源与导出：Blender_Delivery.txt、Export_Handoff.json、Source_Revision.json。
+源几何：SourceQA/Blender_ContentsMonitorGeometryQA.json。
+Unity详细结果：RootQA/Acceptance.txt、Unity_FinalVerification.json。
+游戏内截图：
+RootQA/Journey_20261023_025339_457_02_02_LowerOpen_Contents.png
+RootQA/Journey_20261023_025339_457_04_04_UpperOpen_Contents.png
+RootQA/Journey_20261023_025339_457_08_08_MonitorAfterSideMove.png

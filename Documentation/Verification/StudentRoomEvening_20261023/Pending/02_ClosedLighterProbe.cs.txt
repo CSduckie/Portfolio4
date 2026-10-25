@@ -1,0 +1,34 @@
+// Draft MCP METHOD BODY. Run after fresh Play + Begin + initial walking queue IDLE.
+// Same camera-aim assistance as the proven driver; no item, door, player position or physics writes.
+// This deliberately aims at the concealed lighter. The queued real E must reach its drawer, not acquire it.
+string drawerPath="REPLACE_WITH_EXACT_Drawer_GameCabinet_Left_MOTION_PATH";
+System.Action<bool,string> require=(ok,msg)=>{if(!ok)throw new System.InvalidOperationException(msg);};
+require(!drawerPath.StartsWith("REPLACE_"),"Insert final handoff's exact interactive Motion path.");
+require(UnityEditor.EditorApplication.isPlaying&&!UnityEditor.EditorApplication.isCompiling,"Play required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity","Formal Level02 required.");
+var all=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+System.Func<UnityEngine.Transform,string> pathOf=t=>{var names=new System.Collections.Generic.List<string>();for(var p=t;p!=null;p=p.parent)names.Add(p.name);names.Reverse();return string.Join("/",names.ToArray());};
+var session=all.SelectMany(t=>t.GetComponents<MirrorOfLife.GameSession>()).Single();
+var lighter=all.SelectMany(t=>t.GetComponents<MirrorOfLife.LabInteractable>()).Single(p=>p.kind==MirrorOfLife.InteractionKind.Acquire&&p.itemId=="lighter");
+var drawer=all.Single(t=>pathOf(t)==drawerPath).GetComponent<MirrorOfLife.AnimatedRoomFurniture>();
+require(drawer!=null&&drawer.IsConfigured&&!drawer.IsOpen&&session.RoomInputActive,"Configured drawer must start closed, normal room input active.");
+require(session.State.Item("lighter")==MirrorOfLife.ItemStatus.Available&&!session.State.OwnedItems.Contains("lighter"),"Lighter must start unowned.");
+var motor=session.room;var user=motor.GetComponent<MirrorOfLife.RoomInteractor>();
+var solid=lighter.GetComponentsInChildren<UnityEngine.Collider>(true).FirstOrDefault(c=>!c.isTrigger);
+require(solid!=null,"Lighter must retain its original collider.");
+// Disabled colliders have empty bounds; their local shape center is still usable for a concealment ray.
+var box=solid as UnityEngine.BoxCollider;var point=box!=null?box.transform.TransformPoint(box.center):lighter.transform.position;
+var direction=point-user.view.transform.position;
+float yaw=UnityEngine.Mathf.Atan2(direction.x,direction.z)*UnityEngine.Mathf.Rad2Deg;
+float pitch=UnityEngine.Mathf.Clamp(-UnityEngine.Mathf.Atan2(direction.y,new UnityEngine.Vector2(direction.x,direction.z).magnitude)*UnityEngine.Mathf.Rad2Deg,-74f,74f);
+var pitchField=typeof(MirrorOfLife.RoomMotor).GetField("pitch",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+var sync=typeof(MirrorOfLife.RoomMotor).GetMethod("SyncCamera",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+require(pitchField!=null&&sync!=null,"Existing aim helper changed.");
+motor.transform.rotation=UnityEngine.Quaternion.Euler(0,yaw,0);pitchField.SetValue(motor,pitch);motor.view.localRotation=UnityEngine.Quaternion.Euler(pitch,0,0);sync.Invoke(motor,new object[]{true});
+UnityEngine.RaycastHit hit;bool reached=UnityEngine.Physics.Raycast(user.view.transform.position,user.view.transform.forward,out hit,session.tuning.interactionDistance,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore);
+require(reached&&hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>()==drawer.GetComponent<MirrorOfLife.LabInteractable>(),"Concealed lighter ray must hit interactive drawer front; adjust standing point if it hits cabinet body. Never bypass occlusion.");
+var report=new{utc=System.DateTime.UtcNow.ToString("o"),drawer=drawerPath,firstHit=pathOf(hit.collider.transform),distance=hit.distance,lighterStatus=session.State.Item("lighter").ToString(),ownedCount=session.State.OwnedItems.Count(id=>id=="lighter"),closedPosition=new[]{drawer.transform.position.x,drawer.transform.position.y,drawer.transform.position.z},closedRotation=new[]{drawer.transform.rotation.x,drawer.transform.rotation.y,drawer.transform.rotation.z,drawer.transform.rotation.w}};
+string folder="E:/Portfolio4/Documentation/Verification/StudentRoomEvening_20261023/RootQA";System.IO.Directory.CreateDirectory(folder);
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"ClosedLighterProbe.json"),Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return RootEveningRoomQA.Enqueue("[{\"kind\":\"capture\",\"name\":\"ClosedDrawerBlocksLighter\"},{\"kind\":\"press\",\"key\":\"E\"},{\"kind\":\"wait\",\"seconds\":1.2},{\"kind\":\"capture\",\"name\":\"DrawerOpenLighterAvailable\"}]");

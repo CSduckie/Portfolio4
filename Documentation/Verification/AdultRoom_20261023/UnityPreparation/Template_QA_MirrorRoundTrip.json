@@ -1,0 +1,23 @@
+[
+ {"kind":"press","key":"MouseLeft"},
+ {"kind":"assertBook","target":"_Room3D/BookProjector_Islands","state":"StoredInMirror"},
+ {"kind":"roomWalk","x":0,"z":7.5},
+ {"kind":"roomInteract","target":"_Room3D/FloorMirror/Enter the mirror"},
+ {"kind":"waitMode","mode":"Side"},
+ {"kind":"waitGround"},
+ {"kind":"capture","name":"Mirror_Entered_TwoBooks"},
+ {"kind":"press","key":"Tab"},
+ {"kind":"waitMode","mode":"Room"},
+ {"kind":"wait","seconds":1.5},
+ {"kind":"assertBook","target":"_Room3D/BookProjector_Climb","state":"Dynamic"},
+ {"kind":"assertBook","target":"_Room3D/BookProjector_Islands","state":"Dynamic"},
+ {"kind":"assertPickup","target":"_Room3D/AdultSupplies/MousePickup","item":"mouse"},
+ {"kind":"assertPickup","target":"_Room3D/AdultSupplies/WorkDocuments","item":"work_documents"},
+ {"kind":"assertPickup","target":"_Room3D/StudentSupplies/SuitcasePickup","item":"suitcase"},
+ {"kind":"capture","name":"Mirror_Exit_Books_Ejected"},
+ {"kind":"roomWalk","x":0,"z":7.5},
+ {"kind":"roomInteract","target":"_Room3D/FloorMirror/Enter the mirror"},
+ {"kind":"waitMode","mode":"Side"},
+ {"kind":"waitGround"},
+ {"kind":"capture","name":"Mirror_Reentry_PickupsRemainOwned"}
+]

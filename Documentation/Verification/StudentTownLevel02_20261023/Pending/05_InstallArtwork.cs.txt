@@ -1,0 +1,7 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit mode required");
+string source="Documentation/Verification/StudentTownLevel02_20261023/Pending/StudentTownLevelIntegration.cs.txt";
+string destination="Assets/_MirrorOfLife/Scripts/Editor/StudentTownLevelIntegration.cs";
+if(System.IO.File.Exists(destination))throw new System.Exception("Integration already installed; review before replacement");
+System.IO.File.WriteAllBytes(destination,System.IO.File.ReadAllBytes(source));
+UnityEditor.AssetDatabase.ImportAsset(destination,UnityEditor.ImportAssetOptions.ForceUpdate);
+return destination;

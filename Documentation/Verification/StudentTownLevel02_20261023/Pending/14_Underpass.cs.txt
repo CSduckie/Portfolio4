@@ -1,0 +1,4 @@
+StudentTownVisualQA.RecordExternalSetup("Before focused underpass visual setup",false,false,false,false,"{\"target\":[286.6,0.06,40]}");
+UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>().side.Teleport(new UnityEngine.Vector3(286.6f,.06f,40));
+StudentTownVisualQA.RecordExternalSetup("Teleported to safe open ground beside the 1.62m underpass",true,false);
+StudentTownVisualQA.Enqueue("[{\"kind\":\"waitGround\"},{\"kind\":\"wait\",\"seconds\":1},{\"kind\":\"sideWalk\",\"x\":289.6},{\"kind\":\"capture\",\"name\":\"Underpass_Clearance\"},{\"kind\":\"sideWalk\",\"x\":286.6},{\"kind\":\"capture\",\"name\":\"Underpass_Exit\"}]");return "Underpass walking in both directions queued";

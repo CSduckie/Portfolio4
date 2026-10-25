@@ -1,0 +1,27 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"success\":false,\"code\":\"precondition_required\",\"error\":\"precondition_required\",\"data\":{\"status\":\"precondition_required\",\"current_sha256\":\"2a674d7363ac50b7a691e76c5e910ebf7213c4135c810570b5340d7b6731c745\",\"normalizedEdits\":[{\"endLine\":454,\"endCol\":1,\"newText\":\"            // A dedicated shape avoids projecting decorative cover text and page details.\\n            var shape = book.projectionShape;\\n            var filters = shape != null && shape.transform.IsChildOf(prop.transform) &&\\n                shape.gameObject.activeInHierarchy && shape.sharedMesh != null && shape.sharedMesh.isReadable\\n                ? new[] { shape } : prop.GetComponentsInChildren<MeshFilter>();\\n            foreach (var filter in filters)\\n\",\"startCol\":1,\"startLine\":453}]}}"
+    }
+  ],
+  "structuredContent": {
+    "success": false,
+    "code": "precondition_required",
+    "error": "precondition_required",
+    "data": {
+      "status": "precondition_required",
+      "current_sha256": "2a674d7363ac50b7a691e76c5e910ebf7213c4135c810570b5340d7b6731c745",
+      "normalizedEdits": [
+        {
+          "endLine": 454,
+          "endCol": 1,
+          "newText": "            // A dedicated shape avoids projecting decorative cover text and page details.\n            var shape = book.projectionShape;\n            var filters = shape != null && shape.transform.IsChildOf(prop.transform) &&\n                shape.gameObject.activeInHierarchy && shape.sharedMesh != null && shape.sharedMesh.isReadable\n                ? new[] { shape } : prop.GetComponentsInChildren<MeshFilter>();\n            foreach (var filter in filters)\n",
+          "startCol": 1,
+          "startLine": 453
+        }
+      ]
+    }
+  },
+  "isError": false
+}

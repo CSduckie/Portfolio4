@@ -1,0 +1,75 @@
+// Standalone execute_code METHOD BODY; file-only comparison, no live Unity access or Assets writes.
+// Capture final with the SAME baseline capture schema, then replace the exact headphone scene path below.
+string folder="E:/Portfolio4/Documentation/Verification/StudentRoomDarker_20261022/BeforeNavyHeadphones";
+string headphones="REPLACE_WITH_EXACT_HEADPHONE_SCENE_PATH";
+System.Action<bool,string> require=(ok,msg)=>{if(!ok)throw new System.InvalidOperationException(msg);};
+require(!headphones.StartsWith("REPLACE_",System.StringComparison.Ordinal),"Insert the reviewed exact headphone scene path.");
+var before=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Unity_Baseline.json")));
+var after=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json")));
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken,bool> equal=(a,b)=>Newtonsoft.Json.Linq.JToken.DeepEquals(a,b);
+var checks=new Newtonsoft.Json.Linq.JObject();var failures=new Newtonsoft.Json.Linq.JArray();
+var oldObjects=(Newtonsoft.Json.Linq.JObject)before["objects"];var newObjects=(Newtonsoft.Json.Linq.JObject)after["objects"];
+string parent=headphones.Substring(0,headphones.LastIndexOf('/'));
+string parentKey=parent+"::UnityEngine.Transform[0]",headRef="scene:"+headphones+"::UnityEngine.Transform[0]";
+require(oldObjects[parentKey]!=null,"The headphone parent must already exist in baseline.");
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken> withoutHeadphoneChild=token=>{
+    var copy=token.DeepClone();var refs=(Newtonsoft.Json.Linq.JObject)copy["refs"];
+    var children=refs.Properties().Where(p=>p.Name.StartsWith("m_Children.Array.data[",System.StringComparison.Ordinal)).ToArray();
+    var keep=children.Where(p=>(string)p.Value!=headRef).Select(p=>p.Value.DeepClone()).ToArray();
+    foreach(var p in children)p.Remove();for(int i=0;i<keep.Length;i++)refs["m_Children.Array.data["+i+"]"]=keep[i];return copy;
+};
+foreach(var p in oldObjects.Properties()){
+    var current=newObjects[p.Name];bool same=current!=null&&(p.Name==parentKey
+        ?equal(withoutHeadphoneChild(p.Value),withoutHeadphoneChild(current)):equal(p.Value,current));
+    if(!same)failures.Add("Old object/component changed or removed: "+p.Name);
+}
+checks["everyOldObjectUnchangedExceptExactParentChildList"]=failures.Count==0;
+var expectedKeys=new[]{headphones+"::GameObject",headphones+"::UnityEngine.Transform[0]",headphones+"::UnityEngine.MeshFilter[0]",headphones+"::UnityEngine.MeshRenderer[0]"};
+var addedKeys=newObjects.Properties().Select(p=>p.Name).Where(k=>oldObjects[k]==null).ToArray();
+checks["oneNewMeshGameObjectExactlyFourRecordsNoColliderOrBehaviour"]=new System.Collections.Generic.HashSet<string>(expectedKeys).SetEquals(addedKeys)
+    &&expectedKeys.All(k=>newObjects[k]!=null&&(string)newObjects[k]["type"]==(k.EndsWith("::GameObject",System.StringComparison.Ordinal)?"UnityEngine.GameObject":k.Substring(k.IndexOf("::",System.StringComparison.Ordinal)+2).Split('[')[0]));
+var parentRefs=(Newtonsoft.Json.Linq.JObject)newObjects[parentKey]["refs"];
+checks["parentHasExactlyOneNewChildReference"]=parentRefs.Properties().Count(p=>p.Name.StartsWith("m_Children.Array.data[",System.StringComparison.Ordinal)&&(string)p.Value==headRef)==1
+    &&newObjects[expectedKeys[1]]!=null&&(string)newObjects[expectedKeys[1]]["refs"]["m_Father"]=="scene:"+parentKey;
+var oldPoses=(Newtonsoft.Json.Linq.JObject)before["scenePoses"];var newPoses=(Newtonsoft.Json.Linq.JObject)after["scenePoses"];
+checks["allOldWorldAndLocalPosesExact"]=oldPoses.Properties().All(p=>equal(p.Value,newPoses[p.Name]));
+checks["onlyOneNewScenePose"]=newPoses.Properties().Select(p=>p.Name).Where(k=>oldPoses[k]==null).SequenceEqual(new[]{headphones});
+foreach(string field in new[]{"mirrorWorld","cameras","gameplay","player","pickups","mirror","renderSettings","pickupPersistentIdentity"})
+    checks[field+"Unchanged"]=before[field]!=null&&equal(before[field],after[field]);
+checks["formalSceneSaved"]=equal(before["scene"],after["scene"])&&(string)after["scene"]=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity"&&!(bool)after["sceneDirty"];
+string wallPath="Assets/_MirrorOfLife/Art/StudentRoom/Materials/STUDENT_MOL_PowderBlue_Wall.mat";
+var oldMaterials=(Newtonsoft.Json.Linq.JObject)before["materials"];var newMaterials=(Newtonsoft.Json.Linq.JObject)after["materials"];
+var wallKeys=oldMaterials.Properties().Where(p=>p.Name.StartsWith("asset:"+wallPath+"#",System.StringComparison.Ordinal)).Select(p=>p.Name).ToArray();
+require(wallKeys.Length==1&&newMaterials[wallKeys[0]]!=null,"Exactly one original lower-wall material must exist before and after.");
+string wallKey=wallKeys[0];bool colorsCorrect=true;int comparedColors=0;
+var wallBefore=oldMaterials[wallKey].DeepClone();var wallAfter=newMaterials[wallKey].DeepClone();
+var oldColors=(Newtonsoft.Json.Linq.JArray)wallBefore["raw"]["Material"]["m_SavedProperties"]["m_Colors"];
+var newColors=(Newtonsoft.Json.Linq.JArray)wallAfter["raw"]["Material"]["m_SavedProperties"]["m_Colors"];
+foreach(string property in new[]{"_BaseColor","_Color"}){
+    var a=oldColors.Where(v=>(string)v["first"]==property).ToArray();var b=newColors.Where(v=>(string)v["first"]==property).ToArray();
+    require(a.Length==1&&b.Length==1,"Expected one saved color entry: "+property);
+    var rgba=b[0]["second"];float[] wanted={48f/255f,78f/255f,110f/255f,1f};string[] channels={"r","g","b","a"};
+    for(int i=0;i<4;i++)colorsCorrect&=rgba[channels[i]]!=null&&System.Math.Abs((double)rgba[channels[i]]-wanted[i])<0.00001;
+    b[0]["second"]=a[0]["second"].DeepClone();comparedColors++;
+}
+checks["wallBaseColorAndColorExactlySRGB304E6E"]=colorsCorrect&&comparedColors==2;
+checks["wallAllOtherMaterialDataExact"]=equal(wallBefore,wallAfter);
+checks["allOtherMaterialsExactNoAddedMaterials"]=new System.Collections.Generic.HashSet<string>(oldMaterials.Properties().Select(p=>p.Name)).SetEquals(newMaterials.Properties().Select(p=>p.Name))
+    &&oldMaterials.Properties().Where(p=>p.Name!=wallKey).All(p=>equal(p.Value,newMaterials[p.Name]));
+System.Func<Newtonsoft.Json.Linq.JObject,string[]> wallUsers=map=>map.Properties().Where(p=>(string)p.Value["type"]=="UnityEngine.MeshRenderer"
+    &&((Newtonsoft.Json.Linq.JObject)p.Value["refs"]).Properties().Any(r=>r.Name.StartsWith("m_Materials.Array.data[",System.StringComparison.Ordinal)&&(string)r.Value==wallKey)).Select(p=>p.Name).OrderBy(p=>p).ToArray();
+var oldWallUsers=wallUsers(oldObjects);var newWallUsers=wallUsers(newObjects);
+checks["sameSevenWallRenderersOnly"]=oldWallUsers.Length==7&&oldWallUsers.SequenceEqual(newWallUsers);
+var oldLayout=((Newtonsoft.Json.Linq.JArray)before["layout"]["objects"]).ToDictionary(p=>(string)p["exportPath"],p=>p);
+var newLayout=((Newtonsoft.Json.Linq.JArray)after["layout"]["objects"]).ToDictionary(p=>(string)p["exportPath"],p=>p);
+string modelPrefix="_Room3D/_StudentRoom_Model/StaticRoom/Model/";
+require(headphones.StartsWith(modelPrefix,System.StringComparison.Ordinal),"Headphones must lie under the existing static Model root.");
+string headphoneExportPath=headphones.Substring(modelPrefix.Length);
+checks["allOldLayoutRecordsExactOnlyHeadphonesAdded"]=oldLayout.All(p=>newLayout.ContainsKey(p.Key)&&equal(p.Value,newLayout[p.Key]))
+    &&newLayout.Keys.Where(k=>!oldLayout.ContainsKey(k)).SequenceEqual(new[]{headphoneExportPath});
+var failedChecks=new Newtonsoft.Json.Linq.JArray(checks.Properties().Where(p=>!(bool)p.Value).Select(p=>p.Name));
+var report=new Newtonsoft.Json.Linq.JObject{["success"]=failedChecks.Count==0,["utc"]=System.DateTime.UtcNow.ToString("o"),["checks"]=checks,["failedChecks"]=failedChecks,
+    ["unexpectedOldObjectChanges"]=failures,["addedObjectKeys"]=new Newtonsoft.Json.Linq.JArray(addedKeys),["headphonePath"]=headphones,["wallMaterial"]=wallPath,["wallUsers"]=new Newtonsoft.Json.Linq.JArray(oldWallUsers),["unityMutation"]=false};
+string reportPath=System.IO.Path.Combine(folder,"Unity_FinalVerification.json");
+System.IO.File.WriteAllText(reportPath,report.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return new{success=failedChecks.Count==0,checks=checks.Count,failedChecks=failedChecks,oldObjectChanges=failures.Count,report=reportPath,unityMutation=false};

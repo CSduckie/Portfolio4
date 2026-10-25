@@ -1,0 +1,7 @@
+StudentTownVisualQA.RecordExternalSetup("Focused visual check: teleport to pressure A and grant test inventory; no saved gameplay edits",true,true,false,false,"{\"x\":201.39,\"items\":[\"student_weight_1\",\"game_console\",\"lighter\",\"baseball_bat\",\"suitcase\"]}");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.side.Teleport(new UnityEngine.Vector3(201.39f,.1f,40));
+foreach(var id in new[]{"student_weight_1","game_console","lighter","baseball_bat","suitcase"})s.State.Acquire(id);
+s.Notify();
+StudentTownVisualQA.RecordExternalSetup("Focused pressure A setup applied",true,true);
+StudentTownVisualQA.Enqueue("[{\"kind\":\"wait\",\"seconds\":1},{\"kind\":\"capture\",\"name\":\"Campus_ClosedGate\"},{\"kind\":\"press\",\"key\":\"B\"},{\"kind\":\"wait\",\"seconds\":0.2},{\"kind\":\"capture\",\"name\":\"Campus_WeightHeld\"},{\"kind\":\"press\",\"key\":\"MouseLeft\"},{\"kind\":\"sideWalk\",\"x\":200},{\"kind\":\"wait\",\"seconds\":1.5},{\"kind\":\"capture\",\"name\":\"Campus_AfterWeight\"}]");return "Campus visual/input check queued";

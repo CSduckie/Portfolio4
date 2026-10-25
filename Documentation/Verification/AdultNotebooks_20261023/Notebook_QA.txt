@@ -1,0 +1,13 @@
+Adult Notebook Patch QA — 2026-10-23
+PASS. 0 file/mesh blockers. No live Blender/Unity or production changes.
+Authoritative Unity input: Climb_Mesh.json / Islands_Mesh.json, already normalized Book-local XYZ.
+Both:19008 finite vertices,6336 nondegenerate indexed triangles,6 valid material submeshes; finite UV and unit normals.
+All points STRICTLY inside closed [-.5,.5]^3 (no tolerance relaxation); bottomY exactly-.5.
+Original localScale(.525,.084,.385) yields physical size(.525,.0282,.385)m;world bottom.8m on reading desk.
+Both notebooks have identical vertices/normals/UV/topology,with only their first material slot different. Seven referenced materials are fully covered.
+Original Book positions remain Climb(0,0,0),Islands(-.222,0,0). Functional roots/TRS/colliders/scripts are protected by integration contract.
+Preview FBX:each1mesh,6336 valid triangles,same6 materials,correct metre bounds. These FBX are preview references,not the authoritative Unity mesh data.
+Projection condition:exactly one active identity Book/ProjectionShape child using ORIGINAL Cube MeshFilter,no Renderer/Collider/scripts. Since all new vertices are inside that Cube,the combined convex hull remains the original Cube.
+All11 frozen revision4 room files match their prior SHA256. Six patch files stable during audit.
+Evidence:Notebook_QA.json;reproducible file-only script audit_notebooks.py.
+This PASS is not a claim that Unity import,component preservation or gameplay has been run.

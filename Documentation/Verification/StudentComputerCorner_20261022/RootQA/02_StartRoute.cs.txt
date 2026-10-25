@@ -1,0 +1,48 @@
+// Populate Route.json after the final room geometry is available. All route data is validated
+// before Begin. Each waypoint is an actual walking destination, never a Transform assignment.
+var folder = "E:/Portfolio4/Documentation/Verification/StudentComputerCorner_20261022/RootQA";
+var config = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(folder + "/Route.json"));
+if (config.Value<bool?>("reviewedAgainstFinalScene") != true) throw new System.InvalidOperationException("Review and populate final-scene approach waypoints first.");
+var expected = new[] { "game_console", "lighter", "baseball_bat" };
+var targets = config["targets"] as Newtonsoft.Json.Linq.JArray;
+if (targets == null || targets.Count != 3 || !targets.Select(t => (string)t["id"]).OrderBy(x => x).SequenceEqual(expected.OrderBy(x => x))) throw new System.InvalidOperationException("Each of game_console, lighter, baseball_bat must appear exactly once.");
+var steps = new Newtonsoft.Json.Linq.JArray();
+steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "capture", ["name"] = "FreshStudentRoom" });
+foreach (var target in targets) {
+    var points = target["waypoints"] as Newtonsoft.Json.Linq.JArray;
+    if (points == null || points.Count == 0) throw new System.InvalidOperationException("Each pickup needs at least one reviewed approach waypoint.");
+    foreach (var point in points) {
+        if (point["x"] == null || point["z"] == null) throw new System.InvalidOperationException("Waypoints use numeric x and z.");
+        float x = point.Value<float>("x"), z = point.Value<float>("z");
+        if (float.IsNaN(x) || float.IsInfinity(x) || float.IsNaN(z) || float.IsInfinity(z)) throw new System.InvalidOperationException("Finite waypoint coordinates required.");
+        steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "roomWalk", ["x"] = x, ["z"] = z, ["tolerance"] = .10, ["timeout"] = 20 });
+    }
+    var id = (string)target["id"];
+    steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "roomAim", ["target"] = id });
+    steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "capture", ["name"] = id + "_BeforePickup" });
+    steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "roomInteract", ["target"] = id, ["expectedItem"] = id });
+    steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "capture", ["name"] = id + "_AfterPickup" });
+}
+var mirrorPoints = config["mirrorWaypoints"] as Newtonsoft.Json.Linq.JArray;
+if (mirrorPoints == null || mirrorPoints.Count == 0) throw new System.InvalidOperationException("Reviewed return route to mirror required.");
+foreach (var point in mirrorPoints) {
+    if (point["x"] == null || point["z"] == null) throw new System.InvalidOperationException("Mirror waypoints need x and z.");
+    float x = point.Value<float>("x"), z = point.Value<float>("z");
+    if (float.IsNaN(x) || float.IsInfinity(x) || float.IsNaN(z) || float.IsInfinity(z)) throw new System.InvalidOperationException("Finite mirror waypoint coordinates required.");
+    steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "roomWalk", ["x"] = x, ["z"] = z, ["tolerance"] = .10, ["timeout"] = 20 });
+}
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var session = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var mirror = session.transition.mirrorSurface.GetComponent<MirrorOfLife.LabInteractable>();
+if (mirror == null) throw new System.InvalidOperationException("Mirror interaction root missing.");
+var names = new System.Collections.Generic.List<string>();
+for (var t = mirror.transform; t != null; t = t.parent) names.Add(t.name);
+names.Reverse();
+steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "roomInteract", ["target"] = string.Join("/", names.ToArray()) });
+steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "waitMode", ["mode"] = "Side", ["timeout"] = 12 });
+steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "wait", ["seconds"] = .5 });
+steps.Add(new Newtonsoft.Json.Linq.JObject { ["kind"] = "capture", ["name"] = "EnteredMirrorWithConsoleLighterBat" });
+System.IO.File.WriteAllText(folder + "/ExecutedRoute.steps.json", steps.ToString(Newtonsoft.Json.Formatting.Indented));
+RootComputerCornerQA.Begin();
+try { return RootComputerCornerQA.Enqueue(steps.ToString()); }
+catch { RootComputerCornerQA.Stop(); throw; }

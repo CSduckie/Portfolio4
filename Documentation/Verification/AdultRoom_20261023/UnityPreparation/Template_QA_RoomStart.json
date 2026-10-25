@@ -1,0 +1,21 @@
+[
+ {"kind":"capture","name":"Room_Spawn"},
+ {"kind":"roomLook","x":-4.2,"y":1.0,"z":-0.3},
+ {"kind":"capture","name":"Reading_Desk_Template"},
+ {"kind":"roomLook","x":4.2,"y":0.8,"z":0.8},
+ {"kind":"capture","name":"Retained_Bed"},
+ {"kind":"roomWalk","x":0,"z":6.5},
+ {"kind":"roomWalk","x":-2.8,"z":7.0},
+ {"kind":"roomInteract","target":"_Room3D/StudentSupplies/SuitcasePickup","expectedItem":"suitcase"},
+ {"kind":"assertPickup","target":"_Room3D/StudentSupplies/SuitcasePickup","item":"suitcase"},
+ {"kind":"capture","name":"Physical_Suitcase_Collected"},
+ {"kind":"roomWalk","x":-2.0,"z":6.8},
+ {"kind":"roomWalk","x":-2.0,"z":3.1},
+ {"kind":"roomWalk","x":-4.3,"z":3.1},
+ {"kind":"roomInteract","target":"_Room3D/AdultSupplies/MousePickup","expectedItem":"mouse"},
+ {"kind":"assertPickup","target":"_Room3D/AdultSupplies/MousePickup","item":"mouse"},
+ {"kind":"capture","name":"Mouse_Collected"},
+ {"kind":"roomWalk","x":-2.4,"z":3.1},
+ {"kind":"roomWalk","x":-2.4,"z":5.8},
+ {"kind":"capture","name":"WorkDesk_Drawers_Approach"}
+]

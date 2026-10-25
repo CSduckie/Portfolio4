@@ -1,0 +1,180 @@
+{
+  "date": "2026-10-16",
+  "requirement": "Replace all three existing Level03 mouse blocks with connected instances of PF_MouseDraggableBlock, configure separate movement areas, and verify continuous completion.",
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity",
+  "prefab": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/PF_MouseDraggableBlock.prefab",
+  "sceneInstances": [
+    {
+      "root": "MouseBlock_01_Prefab",
+      "block": "MouseBlock_01",
+      "home": [
+        227.25,
+        0.56,
+        40
+      ],
+      "solidSize": [
+        2.7,
+        1.1,
+        2
+      ],
+      "slot": [
+        230.25,
+        -0.55,
+        40
+      ],
+      "areaWorldCenter": [
+        230,
+        2,
+        40
+      ],
+      "areaSize": [
+        12,
+        7,
+        3
+      ],
+      "min": [
+        224,
+        -1.5,
+        38.5
+      ],
+      "max": [
+        236,
+        5.5,
+        41.5
+      ]
+    },
+    {
+      "root": "MouseBlock_02_Prefab",
+      "block": "MouseBlock_02",
+      "home": [
+        242.25,
+        0.61,
+        40
+      ],
+      "solidSize": [
+        0.95,
+        1.2,
+        2
+      ],
+      "slot": [
+        246,
+        1.61,
+        40
+      ],
+      "areaWorldCenter": [
+        243.5,
+        2.25,
+        40
+      ],
+      "areaSize": [
+        10,
+        7.5,
+        3
+      ],
+      "min": [
+        238.5,
+        -1.5,
+        38.5
+      ],
+      "max": [
+        248.5,
+        6,
+        41.5
+      ]
+    },
+    {
+      "root": "MouseBlock_03_Prefab",
+      "block": "MouseBlock_03",
+      "home": [
+        259.25,
+        3.86,
+        40
+      ],
+      "solidSize": [
+        1.4,
+        1.1,
+        2
+      ],
+      "slot": [
+        269,
+        -0.54,
+        40
+      ],
+      "areaWorldCenter": [
+        264,
+        2.75,
+        40
+      ],
+      "areaSize": [
+        14,
+        8.5,
+        3
+      ],
+      "min": [
+        257,
+        -1.5,
+        38.5
+      ],
+      "max": [
+        271,
+        7,
+        41.5
+      ]
+    }
+  ],
+  "authoring": "Expand each prefab root and select MovementBounds. Its BoxCollider Center/Size edits only that instance. Block and area are siblings; the area stays fixed while the block moves.",
+  "preservation": "SceneMousePrefabs_Preservation_20261016.json",
+  "backup": "Level03_BeforeSceneMousePrefabs_20261016.unity",
+  "runtimeCodeChanged": false,
+  "tests": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "playMode": 21,
+    "editMode": 1,
+    "reports": [
+      "SceneMousePrefabs_Attempt1_20261016_Results.json",
+      "SceneMousePrefabs_RuntimeConfig_20261016_Results.json",
+      "SceneMousePrefabs_EditMode_20261016_Results.json"
+    ],
+    "consolidation": "Attempt 1 passed 20 gameplay tests and failed one editor-prefab metadata assertion in a runtime scene clone. That test was split into a runtime configuration check and an EditMode saved-scene connection check; both passed. No runtime or geometry changes were made to resolve that test lifecycle error.",
+    "coverage": [
+      "Three connected saved prefab instances, separate trigger areas and serialized controller references",
+      "Real Input System mouse click, preview, cancel, snap, Shift, arbitrary clear drops and re-drag with configured bounds retained",
+      "Real 3D mouse pickup, out-of-area rejection and original-solid rollback",
+      "All three blocks repeatedly dragged, settled by real gravity, and grabbed again; areas remain fixed",
+      "Scene route, book placement, terrain clearance and progression"
+    ]
+  },
+  "continuousRoute": {
+    "complete": true,
+    "respawns": 0,
+    "simulatedSeconds": 78.58,
+    "mouseReleases": [
+      4,
+      2,
+      2
+    ],
+    "doorsCrossed": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "glassBroken": 7,
+    "bossLighterDelivered": true,
+    "bookClimb": true,
+    "bookReuseAcrossIslands": true,
+    "finalState": "Elder arrival",
+    "evidence": "AdultContinuousRoute_20261017_004657",
+    "method": "Continuous controller-driven collision/gravity integration from initial spawn to goal, without manual side relocation or respawn; separate real Input System tests. Not a human manual playthrough."
+  },
+  "screenshotReview": [
+    "02_repeated_mouse_recess.png",
+    "03_mouse_stair.png",
+    "07_completed_elder_arrival.png"
+  ],
+  "finalTextOnlyChange": "Two scene hints changed from PLACE ANYWHERE CLEAR to DRAG WITHIN AREA.",
+  "editor": "Level03 saved and clean in edit mode. Three connected instances and three controller targets verified. MouseBlock_01_Prefab/MovementBounds selected. Play-mode options and runInBackground restored. Console has no errors."
+}

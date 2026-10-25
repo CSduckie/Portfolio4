@@ -1,0 +1,71 @@
+SchoolBoy 与 Mixamo 动画资源说明
+日期：2026-10-10
+
+模型来源
+用户已导入的 Synty PolygonTown：
+Assets/Synty/PolygonTown/Prefabs/Characters/SM_Chr_SchoolBoy_01.prefab
+复用其 CharactersAvatar、骨架、SchoolBoy 蒙皮和 PolygonTown_01_A 材质。
+原厂文件未改动。仅 SchoolBoy 网格启用，其余角色保持原有禁用状态。
+
+动画来源
+由用户登录 Adobe 后，本任务在 https://www.mixamo.com/ 选择并实际下载：
+1. Breathing Idle（描述 Breathing Idle）
+   https://www.mixamo.com/#/?page=1&query=Idle
+2. Running（描述 Running With Intention），勾选 In Place。
+   https://www.mixamo.com/#/?page=1&query=Running
+3. Jump（描述 Jumping In Place）
+   https://www.mixamo.com/#/?page=1&query=Jump
+4. Falling Idle（描述 Mid-Air Falling Idle）
+   https://www.mixamo.com/#/?page=1&query=Falling+Idle
+
+下载设置：FBX for Unity、Without Skin、30 FPS、Keyframe Reduction=None。
+Mixamo 当前角色 Ch36_nonPBR 只用作导出动作的源骨架；游戏里显示的是 Synty SchoolBoy。
+无需向 Mixamo 上传 Synty 模型。
+下载原件：E:/DownLoad/Ch36_nonPBR@Breathing Idle.fbx、@Running.fbx、@Jump.fbx、@Falling Idle.fbx。
+项目副本：Assets/_MirrorOfLife/Art/Animation/Mixamo/ 下对应四份 FBX。
+下载文件不是自制占位动画，原始 FBX 数据保留完整；剪辑范围写在 Unity 导入配置中。
+
+原件与项目副本的 SHA256 完全一致：
+BreathingIdle: 3C98AB0452DC11EC650D99434741B47774ED606DC968D57436F6F793D0BF11CA
+Running: 7F6F4D0BEACA75A52765F048B0EC85F5B45ECD7BC9CC576BA72CE74A25476872
+Jump: CA57098D91D83897552BC53E5C1BAF5B0EB92F629177375A9FCE5F6E03339AAB
+FallingIdle: 8633C0028EC9964475F72DD874CAAE3B8A838DC78557E9DA9A7696E4B35F687E
+
+导入与播放
+2026-10-10 全身参考姿势修正：四份动作统一 Copy From Other，使用官方 T-pose 生成的
+Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPoseAvatar.asset，再重定向到 Synty 的 CharactersAvatar。
+不可重新对各动作分别 Create From This Model：这些无蒙皮动作文件的自动参考姿势带有不同程度的屈膝，
+会将该屈膝错误作为零位；原 Running 左膝约37.22度、右膝40.31度，重定向后产生反折。
+首次只校准腿部的方案已被替换：它仍保留 Running 的躯干前倾参考姿势，导致 Idle 后仰。
+最终参考文件 CH36_TPose.fbx 直接下载自 Mixamo 的 CH36_NONPBR 角色，
+下载设置 FBX for Unity、Pose=T-pose（未选择动作），导入 Human / Create From This Model。
+共享 Avatar 完整复制该官方 T-pose Avatar，包括髋、脊柱、头、肩臂及腿脚。
+下载原件 E:/DownLoad/Ch36_nonPBR.fbx 与项目副本 SHA256：
+A930A0F00CBCB0C7E4D0CE3F6E871A3041A73E60A1D764070007F1C53A9D44BF
+保留 Synty 自带 Avatar 和骨骼，不在运行时强行夹角或旋转膝盖。
+BreathingIdle / Running / FallingIdle 循环，Jump 非循环。
+Jump 使用第 21—31 帧，省略原素材蓄力和落地段，匹配控制器即时起跳；空中到下落由实际垂直速度控制。
+Jump 的纵向根位移单独提取，Animator.applyRootMotion=false，由 SideMotor 决定实际跳跃高度。
+动作状态：Idle、Run、Jump、Fall；落地平滑回待机，移动时进入 Run，二段跳重播 Jump。
+
+项目资产
+Assets/_MirrorOfLife/Art/Animation/AC_SchoolBoy.controller
+Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPose.fbx
+Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPoseAvatar.asset
+Assets/_MirrorOfLife/Prefabs/Player/PF_SchoolBoyVisual.prefab
+Assets/_MirrorOfLife/Scripts/Runtime/Presentation/SideCharacterVisual.cs
+Assets/_MirrorOfLife/Scripts/Editor/SideCharacterVisualBuilder.cs
+
+配置入口
+Jay_Side / SideCharacterVisual：turnSpeed 控制转身速度；facingRoot 只旋转人物显示层。
+SchoolBoyVisual 的 Transform 控制外观位置/大小，不应通过修改 Jay_Side 根缩放调整人物。
+Animator Controller 的过渡时间与导入 FBX 的 Animation 页可继续微调动作。
+保持 Animator 的 Apply Root Motion 关闭，人物显示层不要添加额外 Collider 或 Rigidbody。
+
+复现工具
+Unity 菜单 Tools > Mirror Of Life > Character > Reimport Mixamo From T-Pose：
+从官方 T-pose 重新生成共享 Avatar（保留 GUID），并重新导入四个动作。
+SideCharacterVisualBuilder.ConfigureImport(name, loop) 配置导入与 Jump 裁剪。
+BuildAssets 仅首次创建控制器与显示预制体；已有控制器时拒绝覆盖。
+Apply(SideMotor) 幂等安装显示层；FoundationBuilder 创建玩家时也会调用它。
+现有四个场景已单独升级，不依赖运行场景生成器重建关卡。

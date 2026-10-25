@@ -1,0 +1,50 @@
+Child-to-student transfer review — 2026-10-22
+
+Scope: read-only Assets inspection. This agent has not changed Assets or operated Unity.
+
+Current gap
+- LevelGoal completes child_level_01 and delivers bubble_wand, but has no StageTransfer call.
+- Level02 is the authored student route; Level2Test is a separate test sandbox.
+- EditorBuildSettings already enables Level02.
+- GameTuning_Level01 already binds PF_StageSceneTransition with close .55 s, black .12 s, open .7 s.
+
+Minimal implementation
+- Add opt-in fields to LevelGoal: advanceToStudent=false, growthNodeId=child_level_01_complete,
+  nextSceneName="". Configure the Level1 SchoolNPC scene instance and LevelOneBuilder's Level1
+  instance only. Keep the generic PF_SchoolNPC / unrelated scenes opt-out by default.
+- Before irreversible delivery validate child age, both existing linked switches, destination
+  loadability, nonempty IDs, and no repeated growth/completion. Misconfigured transfer must not
+  silently use legacy delivery.
+- Clone SessionState, deliver bubble_wand on the clone, grow Child to Student, append goal ID,
+  then StageTransfer.TryLoad. Closing must preserve original Child / Owned state and model.
+- Keep the existing already-Delivered TryComplete path, but a scene transfer through it must
+  require active 2D input so Update cannot initiate a 2D-centered iris from the room.
+- StageTransfer/StageSceneTransition already scope pending state to destination, reject repeated
+  loads, keep one full-black frame before async load, wait for incoming GameSession.Start, snap
+  Cinemachine to the new side player, and reveal while input remains locked. No rewrite needed.
+
+State inheritance / arrival
+- SessionState.Clone preserves Owned + Delivered item statuses, CompletedPuzzles and GrowthNodes.
+- GameSession.Awake consumes pending state only in matching scene; direct-entry inventory is not
+  applied to transferred state. Level02 initialInventory is empty in the saved scene.
+- Target should be Student + Side. Its GameSession.Start applies the Student age and selects
+  checkpoints.stageSpawns[(int)LifeAge.Student], currently StudentSpawn at route local (1.5,.06,0).
+- Student profile supports two jumps; wand remains Delivered and absent from usable inventory.
+- Child checkpoint coordinates must not carry over: destination's authored stage spawn is used.
+
+Tests / compatibility
+- New ChildStageTransferPlayTests.cs.txt contains five scene-driven Unity tests and three frame
+  captures. It uses the existing authored room pickup, switches and SchoolNPC through the real
+  SideInteractor. It teleports only to isolate interactions and does not claim a full route walk.
+- ChildTownRevisionPlayTests end-of-level geometry assertion must now expect IsChangingScene
+  with uncommitted original wand state. The compatibility draft cancels immediately afterward.
+- LevelOneScenePlayTests.RealRoomPickupAndNpcDeliveryControlWhetherFCanCreateABubble deliberately
+  stays in one scene to test bubble lifecycle and room-return hiding. The compatibility draft
+  verifies production transfer configuration, then opts out on that runtime goal for isolation.
+- Original hashes and complete drafts are in Compatibility_SourceHashes.json.
+
+Important edge case
+- Clearing a transition after an already-Delivered auto-completion may cause the following
+  LevelGoal.Update to retry, because the original state is still eligible. The dedicated test
+  returns to Room immediately after cancellation; normal user-triggered transfer starts from
+  Owned and therefore does not automatically retry after cancellation.

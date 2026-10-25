@@ -1,0 +1,17 @@
+Elder Revision2 Functional Manifest QA - 2026-10-24
+Result: PASS (86/86 checks)
+Read-only comparison against Revision_BeforeReclinerWheelchair/UnityExport. Only this report pair was written; original v1 reports, source, Assets and live editors untouched.
+
+Both normalized functional JSONs are byte-for-byte identical to the baseline.
+BookAnnotations_Mesh.json: db9c32bb102ac184c56b757245974b473fa6cd5d55ef6fd7ff217dff9f266322
+  1680 vertices, 560 triangles, 5 material slots; degenerate=0; failed checks=[]
+InheritedBat_WalkingSupport_Mesh.json: 76b665db9e1b8a915837c48341b968e7417172ae05c95f4122b09a55a88c33f4
+  4752 vertices, 1584 triangles, 5 material slots; degenerate=0; failed checks=[]
+
+All four functional relocations, functionalVisuals, projectionPolicy, mirrorIntegration, playerStartProposal, protectedPolicy and the actual retirementAudit / retireRendererAndColliderPaths / retireRendererOnlyPaths / retirementPolicy lists are exactly unchanged.
+Clue/cane homePosition remains unchanged; Move roots keep their existing relocation/home policy. Body scales/collider sizes/renderer-reference preservation remain identical.
+All referenced material records resolve exactly once and are unchanged from revision1. Normalized vertices strictly satisfy the inclusive [-0.5,+0.5] cube; finite/unit normals, winding, indices and UVs all rechecked.
+Non-object manifest changes: revision, revisionChanges, staticMobilityFurniture, supportSurfaces, templateInheritance
+The desk support X/Z bounds expand with the authorized desk change; its topY/source ID are unchanged. Clue-cabinet support is exactly unchanged.
+Unexpected non-static field changes: []
+Static objects/FBX, wheelchair/recliner collisions and template matrix exceptions are outside this focused pass and delegated to parent. No live import or gameplay acceptance is claimed.

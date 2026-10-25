@@ -1,0 +1,18 @@
+90 comparison correction after first final snapshot, 2026-10-22
+
+The first false checks came from whitelist paths, not unreviewed scene changes.
+EditorJsonUtility wraps serialized component fields inside raw.MonoBehaviour and raw.Transform.
+The initial whitelist raw.homePosition/raw.groundAlignedView/raw.m_LocalPosition therefore did not remove any approved field. Corrected paths now address the actual nested properties.
+
+File comparison identified only these relevant differences:
+- LabPresentation: roomAccents length1 ->0 and ageDressing length4 ->0, corresponding reference-array entries removed. Other presentation fields and functional camera/feed references unchanged.
+- MirrorTransition: groundAlignedView false ->true, all other transition fields/references unchanged.
+- All seven Acquire components: homePosition changed to new authored visual location; visual points into each new visual child. itemId, kind, ageMask, requiredItemId, session and stageLinks unchanged.
+- Explorer_Room Transform: spawn Y .05 -> .095, Z -2.25 -> -5.41625022888184. No controller dimensions/view target/camera calibration fields changed.
+- Full _MirrorWorld tree, camera/CM component snapshots and 432 protected file hashes already matched.
+
+The original second-level world contains existing renderer shadow flags. Requiring every renderer to have Off/false was stricter than the unchanged baseline and would pressure a prohibited 2D edit. The corrected check requires exact existing 2D Renderer component equality plus side/mirror-feed UniversalAdditionalCameraData.renderShadows=false. No 2D flags are modified or ignored.
+
+The comparison helper was renamed jsonEqual to avoid a CodeDom local-variable scope collision with pathOf's sibling-name variable same. This changes no equality criterion.
+
+All other checks and the complete scene delta report are retained. The corrected script still requires a live rerun by the parent to obtain a passing final verdict; this file is a read-only explanation, not a claim that the rerun passed.

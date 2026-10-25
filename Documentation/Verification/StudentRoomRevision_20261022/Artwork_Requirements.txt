@@ -1,0 +1,304 @@
+Level02 学生房修订 — 16 项美术需求对照（2026-10-22）
+
+用途与状态
+本文件按 RootQA_Checklist.txt / Acceptance_Results.txt 已记录的用户 16 项顺序整理。
+源几何说明来自三个独立模块的 manifest、README；实际 Unity 路径已按当前 Room_Layout.json
+和 Unity_FinalSnapshot.json（2026-10-22T22:59:31.4177141Z）交叉核对。
+正式目标：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity。
+下列 S01–S10 已由主代理在 Unity Play 中实际拍摄，主代理逐图检查确认视觉通过。
+本次补录仅映射视觉证据，不追加声称相机射线、E 拾取、部署返回、推动或跨关测试已通过；
+这些运行结果由主代理写入 Acceptance_Results.txt。本次没有调用 live 编辑器。
+
+模块 / 集合 / 根 / 接入约定
+Study：ArtSource/SharedRoom/Student/Revision20261022/Study/StudentStudyRevision.blend
+  collection Student_Study_Revision；identity root StudentV2_Study_Root。
+  用现有 Blender 全局位置追加；替换旧 Student_Study_Root 整树和 Chair_Desk。
+Pickups：ArtSource/SharedRoom/Student/Revision20261022/Pickups/StudentPickupsRevision.blend
+  collection Student_PickupRevision；七个 Visual_<itemId> 根分别以原点为底部中心。
+  七根在模块里重叠是独立导出布局，不能作为全局陈设直接放入房间。
+  最终保持原七个功能拾取根，在各自 StudentVisual 下更换完整可见几何。
+Decor：ArtSource/SharedRoom/Student/Revision20261022/Decor/StudentDecorRevision.blend
+  collection Student_Decor_Revision；identity root StudentV2_Decor_Root。
+  用现有 Blender 全局位置追加；替换 Student_WallArt_Root、Child_BedsideSlipper_L、
+  Child_BedsideSlipper_R 整树。保留原球棍、床、床头柜及其它未列旧家具。
+主源接入：柜内 lighter 位置和第一关地板材质复用由主代理负责，不属于新增第四模块。
+所有坐标说明采用 Blender XYZ（Z 高度）；对应 Unity XYZ = Blender XZY。
+静态模型实际前缀为 _Room3D/_StudentRoom_Model/StaticRoom/Model/，其后保留 layout 的
+AssetRoot/ 层级和 .001 后缀。文末给出主要节点的完整实际 Unity 路径。
+Artwork_SourceToUnity.json 包含全部 1229 个源对象及七功能根的完整映射；
+1229/1229 静态对象、7/7 StudentVisual 均在当前 FinalSnapshot 中有 GameObject 记录。
+
+01 房间更杂乱、更有生活感
+  模块：Study + Decor，配合 Pickups 正式摆放。
+  源根：StudentV2_DesktopBooks、StudentV2_DesktopStationery、StudentV2_FloorStudy、
+  StudentV2_Wastebasket、StudentV2_Gaming；四鞋/手套/琴盒/拖鞋详见 12/15/16。
+  对照：桌上错落书堆、笔袋、练习卷；地面厚书/试卷；运动和床边陈设有明确分组。
+  截图 S01 整体玩家视角 + S02 学习区 + S10 地面书卷；实际通路见另行运行记录。
+  Unity 视觉证据：S01/S02/S10；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+02 游戏机外观可辨
+  模块：Study 游戏区 + Pickups 中保留原 game_console 外观。
+  源根：StudentV2_Gaming / StudentV2_DecorativeGameSystem / StudentV2_DecorativeGamepad；
+  显示器网格 StudentV2_Monitor_Body、StudentV2_Monitor_Display；功能外观 Visual_game_console。
+  对照：桌左显示器有图形画面、主机与手柄；桌右原可拾取掌机有屏幕和按键。
+  装饰主机不代替 game_console，不添加重复库存；game_console ID、StudentVisual 隐藏完整性保留。
+  截图 S02 桌面全景可见游戏区和功能掌机；拾取前后与库存证据见另行运行记录。
+  Unity 视觉证据：S02；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+03 更改书桌造型
+  模块：Study。源根 StudentV2_Desk。
+  对照：暖胡桃木 L 桌面、深金属框架、抽屉柜/拉手；相对旧白桌有真实几何和材质变化。
+  源占地 X 1.88565–4.41125、Y 3.41875–5.92083；实体台面 Z=.895。
+  截图 S02 中景展示 L 形、桌腿、抽屉和桌旁空间。
+  Unity 视觉证据：S02；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+04 人体工学椅与轮子
+  模块：Study。源根 StudentV2_Chair。
+  关键网格 StudentV2_Chair_DoubleWheel_0_L/R 至 _4_L/R，共五对十个脚轮。
+  对照：五爪底座、气压杆、腰靠、网格靠背、头枕、双扶手；脚底贴地。
+  截图 S02 显示人体工学椅和脚轮；需更细节时另补低视角照片，不将旧建议编号当实拍。
+  Unity 视觉证据：S02；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+05 改变台灯
+  模块：Study。源根 StudentV2_Lamp。
+  对照：双连杆关节、弹簧/螺栓、金属灯罩、漫射片及后方线缆。
+  模块仅几何/材质，无新增实际 Light；主代理已检查实际 Unity 受光。
+  截图 S02 展示桌灯。
+  Unity 视觉证据：S02；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+06 打火机置于储物柜内部
+  模块：Pickups 原 Visual_lighter + 主源布局接入。
+  功能根以 itemId=lighter 查找；完整新/旧可见模型仍位于该功能根的 StudentVisual 下。
+  承托柜沿用旧名 Child_GameCabinet_Root；新增托盘为 StudentV2_CabinetContents 下
+  StudentV2_LighterTray，实际 Unity 名含 .001，完整路径见文末。
+  对照：实际柜内、底部有隔板支撑、可见敞口；从可站立位置射线首命中 lighter。
+  截图 S03 展示柜体、柜内打火机和柜顶哑铃；真实相机首命中和 E 证据另行记录。
+  不以临时关柜碰撞、透柜射线或直接 Interact 调用代替柜内可达性验收。
+  Unity 视觉证据：S03；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+07 三个秤砣改为哑铃
+  模块：Pickups。源根 Visual_student_weight_1、_2、_3。
+  对照：三个独立 .52 × .22 × .22 m 横向哑铃；钢握杆、两端配重盘、三种色标。
+  当前已放西柜顶，长轴沿 Blender X；功能根和保存 homePosition 见路径 JSON。
+  ID 仍为 student_weight_1/2/3，保持库存/镜中部署/返回刚体功能；不改 2D 几何。
+  截图 S03 显示三件哑铃；正常入镜部署、返回落地、推动、E 再拾取见另行运行记录。
+  默认横放高度 .22 小于原 .30 m 低物体推动阈值；斜立不能只凭源尺寸宣称已通过。
+  Unity 视觉证据：S03；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+08 地面叠放厚书
+  模块：Study。源根 StudentV2_FloorStudy；StudentV2_FloorTextbook_00 至 _07。
+  对照：八本厚书有封面、书页、书脊，成叠错落放在学习区旁。
+  源范围 X 1.89470–2.61365、Y 3.32655–4.30333；最高 Z=.4515。
+  截图 S10 地面近景，显示厚度及实际地面接触。
+  Unity 视觉证据：S10；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+09 散放考试试卷
+  模块：Study。地面 StudentV2_FloorExam_00 至 _04，隶属 StudentV2_FloorStudy。
+  桌面 StudentV2_DeskWorksheet_0 至 _2，隶属 StudentV2_DesktopStationery。
+  对照：实际题目、考试式排版及订正标记，文字已转 mesh；纸张错落叠放。
+  截图 S10 地面试卷细节 + S02 桌面。
+  Unity 视觉证据：S10/S02；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+10 出国旅行大拉杆箱
+  模块：Pickups。源根 Visual_suitcase；功能 itemId=suitcase。
+  对照：新整体 .56宽 × 1.15高 × .34深 m（含伸出的拉杆）；旧 .65 × .50 × .254931。
+  新箱高度/深度和体量增加，但宽度比旧手提箱窄，不宣称三轴均扩大。
+  四组万向轮、两根拉杆、分壳、箱纹、拉链/拉头、提手、绑带和旅行标签属于同一完整拾取。
+  截图 S07 旅行箱，显示箱体、轮子和拉杆。
+  Unity 另验整组拾取隐藏；2D PortableSuitcase prefab、尺寸及 V/F 操作不随外观放大。
+  Unity 视觉证据：S07；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+11 地板与第一关相同
+  负责：主源接入。源节点 Floor_OakPlanks、Floor_Substrate、Floor_Fascia。
+  材质：实际复用 CHILD_Redwood_00、01、02、03、04 与 CHILD_Redwood_Edge。
+  对照：同一组深红木板材质资产，不能误取 MOL_HoneyOak/MOL_WarmOak，也不改儿童材质本身。
+  完成地面仍 Blender Z=.015 / Unity Y=.015；不照搬儿童房地板缩放/标高。
+  截图 S01/S07/S10 显示实际地板；材质 GUID 比对结果见主代理验收记录。
+  Unity 视觉证据：S01/S07/S10；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+12 拖鞋放大并换款
+  模块：Decor。源根 StudentV2_AdultSlipper_L、StudentV2_AdultSlipper_R。
+  替换旧 Child_BedsideSlipper_L/R；新款为橄榄绿绗缝封闭鞋头、奶白厚底/内衬。
+  名义长度 .350 m、宽 .154 m，位于床脚右侧；勿保留两套拖鞋重叠。
+  截图 S05 床旁近景，显示鞋款、尺寸感和贴地。
+  Unity 视觉证据：S05；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+13 书桌旁垃圾筐内有废纸团
+  模块：Study。源根 StudentV2_Wastebasket。
+  筐内 StudentV2_CrumpledPaper_0 至 _6；地面另有 StudentV2_DiscardedPaperBall。
+  对照：开放条纹金属筐内七团纸可见，不能只看到筐外一团就算满足。
+  截图 S02 及 S10 显示桌旁垃圾筐/废纸，主代理已逐图检查。
+  Unity 视觉证据：S02/S10；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+14 多种电影 / 游戏海报
+  模块：Decor。源根 StudentV2_Poster_01_LUNAR_POST 至 StudentV2_Poster_14_TINY_KINGDOM。
+  14 个实际根的序号和标题：
+  01 LUNAR_POST；02 RAIN_AT_NINE；03 BLUE_BELOW；04 THE_LAST_RIDGE；
+  05 ORBIT_RUNNER；06 PAPER_STAIRS；07 SMALL_PLANET；08 DUST_ROAD；
+  09 TIDE_VAULT；10 MIDNIGHT_LINE；11 THE_SIGNAL；12 EMBER_FLIGHT；
+  13 AFTERIMAGE；14 TINY_KINGDOM。
+  对照：每张有不同原创图形构图、标题、中文副标题和小字，全部转换成 mesh。
+  北墙六张、西墙四张、南墙四张；东墙镜面不贴。实际打印面均朝室内。
+  移除旧 Student_WallArt_Root，避免旧画与新海报叠放。
+  截图 S04 北墙、S08 南墙、S09 西墙覆盖三个海报墙面；Poster_ContactSheet.png 为源资产补充，
+  但不能用联系表代替最终房间中的可见性、朝向和无闪烁检查。
+  Unity 视觉证据：S04/S08/S09；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+15 棒球棍旁两双球鞋和手套
+  模块：Decor；球棍仍为 Pickups 原 Visual_baseball_bat / itemId=baseball_bat。
+  鞋根 StudentV2_BlueSneaker_Left/Right、StudentV2_BrickTrainer_Left/Right；
+  手套根 StudentV2_BaseballGlove_Root。
+  对照：四只独立鞋组成两种款式；鞋底/鞋带/鞋口可辨；手套有掌窝、指部、网绳。
+  静态鞋和手套不得挂入球棍的 StudentVisual，拾取球棍后它们应继续可见。
+  截图 S06 运动角全景；球棍拾取后静态鞋/手套保留的结果见另行运行记录。
+  Unity 视觉证据：S06；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+16 床旁落灰的小提琴盒
+  模块：Decor。源根 StudentV2_Aged_ViolinCase_Root。
+  关键网格 StudentV2_Aged_ViolinCase_TopPanel、StudentV2_AgedCase_DustAndFingerWipes。
+  对照：独立学生副本，哑光灰蓝盖面较原海军蓝提亮约20%（sRGB），毫米微尘和三条擦痕；
+  已移除白纸般大斑与穿入盖面黑色交叠。源模块保留独立盖与盒内琴弓，但没有新交互/动画。
+  源位置(-1.62,3.48,.017)、Z轴旋转90°；距床 .206 m、距新拖鞋 .428/.458 m。
+  截图 S05 床旁视角确认位置和琴盒盖积尘，不依赖对象名判定落灰效果。
+  Unity 视觉证据：S05；主代理已检查通过。功能/保护结果另见 Acceptance_Results.txt。
+
+已存在的 Unity Play 视觉证据（主代理已逐图检查通过）
+文件均在 Documentation/Verification/StudentRoomRevision_20261022/：
+S01 = S01_RoomOverview_Final.png
+S02 = S02_Desk_Chair_Lamp_Final.png（使用 Final；不引用早期 S02_Desk_Chair_Lamp.png）
+S03 = S03_Cabinet_Lighter_Dumbbells.png
+S04 = S04_Posters_North.png
+S05 = S05_Bedside_Violin_Slippers.png
+S06 = S06_Sneakers_Glove_Bat.png
+S07 = S07_Luggage.png
+S08 = S08_Posters_South.png
+S09 = S09_Posters_West.png
+S10 = S10_Floor_Books_Papers.png
+本文件记录主代理的逐图检查结果；未将源模块预览替代为 Unity 截图。
+
+本次额外完成的 Decor collection 只读复核（不是 Unity 验收）
+独立后台 Blender 5.2.3 LTS，从 factory-startup 空场景使用 bpy.data.libraries.load
+按 collection='Student_Decor_Revision' 实际追加。未连接 live，也未保存模块。
+结果：collectionObjects=122；sceneObjects=122；StudentV2_Decor_Root在集合内；
+missingParentNames=[]；objectsOutsideCollection=[]；success=true；源hash前后一致。
+SHA256：c2c798e96a2312ce98bed6a15d1c927da5e5d1f4b434b03476858608e2f93da3。
+因此 Decor 模块没有集合漏根/漏后代问题；不对其它模块或最终主源作未经运行的通过声明。
+
+实际 Unity 节点索引（已核对 FinalSnapshot GameObject 记录）
+以下为完整路径，不省略 AssetRoot，也不省略导出后缀；子书本/试卷等全部节点见 Artwork_SourceToUnity.json。
+StudentV2_Study_Root ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001
+StudentV2_Desk ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Desk.001
+StudentV2_Chair ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Chair.001
+StudentV2_Lamp ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Lamp.001
+StudentV2_DesktopBooks ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_DesktopBooks.001
+StudentV2_DesktopStationery ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_DesktopStationery.001
+StudentV2_FloorStudy ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001
+StudentV2_Wastebasket ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Wastebasket.001
+StudentV2_Gaming ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Gaming.001
+StudentV2_DecorativeGameSystem ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Gaming.001/StudentV2_DecorativeGameSystem.001
+StudentV2_DecorativeGamepad ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Gaming.001/StudentV2_DecorativeGamepad.001
+StudentV2_Pinboard ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Pinboard.001
+Child_GameCabinet_Root ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Child_GameCabinet_Root.001
+StudentV2_CabinetContents ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_CabinetContents.001
+StudentV2_LighterTray ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_CabinetContents.001/StudentV2_LighterTray.001
+Floor_OakPlanks ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Floor_OakPlanks.001
+Floor_Substrate ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Floor_Substrate.001
+Floor_Fascia ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Floor_Fascia.001
+StudentV2_Decor_Root ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001
+StudentV2_AdultSlipper_L ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_AdultSlipper_L.001
+StudentV2_AdultSlipper_R ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_AdultSlipper_R.001
+StudentV2_BlueSneaker_Left ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_BlueSneaker_Left.001
+StudentV2_BlueSneaker_Right ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_BlueSneaker_Right.001
+StudentV2_BrickTrainer_Left ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_BrickTrainer_Left.001
+StudentV2_BrickTrainer_Right ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_BrickTrainer_Right.001
+StudentV2_BaseballGlove_Root ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_BaseballGlove_Root.001
+StudentV2_Aged_ViolinCase_Root ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Aged_ViolinCase_Root.001
+StudentV2_Aged_ViolinCase_TopPanel ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Aged_ViolinCase_Root.001/StudentV2_Aged_ViolinCase_Lid.001/StudentV2_Aged_ViolinCase_TopPanel.001
+StudentV2_AgedCase_DustAndFingerWipes ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Aged_ViolinCase_Root.001/StudentV2_Aged_ViolinCase_Lid.001/StudentV2_AgedCase_DustAndFingerWipes.001
+StudentV2_Poster_01_LUNAR_POST ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_01_LUNAR_POST.001
+StudentV2_Poster_02_RAIN_AT_NINE ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_02_RAIN_AT_NINE.001
+StudentV2_Poster_03_BLUE_BELOW ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_03_BLUE_BELOW.001
+StudentV2_Poster_04_THE_LAST_RIDGE ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_04_THE_LAST_RIDGE.001
+StudentV2_Poster_05_ORBIT_RUNNER ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_05_ORBIT_RUNNER.001
+StudentV2_Poster_06_PAPER_STAIRS ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_06_PAPER_STAIRS.001
+StudentV2_Poster_07_SMALL_PLANET ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_07_SMALL_PLANET.001
+StudentV2_Poster_08_DUST_ROAD ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_08_DUST_ROAD.001
+StudentV2_Poster_09_TIDE_VAULT ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_09_TIDE_VAULT.001
+StudentV2_Poster_10_MIDNIGHT_LINE ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_10_MIDNIGHT_LINE.001
+StudentV2_Poster_11_THE_SIGNAL ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_11_THE_SIGNAL.001
+StudentV2_Poster_12_EMBER_FLIGHT ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_12_EMBER_FLIGHT.001
+StudentV2_Poster_13_AFTERIMAGE ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_13_AFTERIMAGE.001
+StudentV2_Poster_14_TINY_KINGDOM ->
+  _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Poster_14_TINY_KINGDOM.001
+
+七个保留的功能拾取根及完整视觉包装根：
+game_console / Visual_game_console ->
+  功能根 _Room3D/GameConsole
+  视觉根 _Room3D/GameConsole/StudentVisual
+lighter / Visual_lighter ->
+  功能根 _Room3D/StudentSupplies/GameLighter
+  视觉根 _Room3D/StudentSupplies/GameLighter/StudentVisual
+student_weight_1 / Visual_student_weight_1 ->
+  功能根 _Room3D/StudentSupplies/WeightPickup_1
+  视觉根 _Room3D/StudentSupplies/WeightPickup_1/StudentVisual
+student_weight_2 / Visual_student_weight_2 ->
+  功能根 _Room3D/StudentSupplies/WeightPickup_2
+  视觉根 _Room3D/StudentSupplies/WeightPickup_2/StudentVisual
+student_weight_3 / Visual_student_weight_3 ->
+  功能根 _Room3D/StudentSupplies/WeightPickup_3
+  视觉根 _Room3D/StudentSupplies/WeightPickup_3/StudentVisual
+baseball_bat / Visual_baseball_bat ->
+  功能根 _Room3D/StudentSupplies/BaseballBat
+  视觉根 _Room3D/StudentSupplies/BaseballBat/StudentVisual
+suitcase / Visual_suitcase ->
+  功能根 _Room3D/StudentSupplies/SuitcasePickup
+  视觉根 _Room3D/StudentSupplies/SuitcasePickup/StudentVisual
+
+功能及保护结果的归档位置
+七物品真实 E、库存唯一与整组隐藏、哑铃部署返回推动回收、旅行箱2D保持，
+以及2D/镜面/相机/人物、其它场景和共享脚本保护结果，由主代理写入 Acceptance_Results.txt。
+本次只更新视觉证据映射和已保存路径对应，没有重跑或推断这些运行验收。
+
+

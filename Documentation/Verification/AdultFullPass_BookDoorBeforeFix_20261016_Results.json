@@ -1,0 +1,23 @@
+{
+    "mode": "AdultFullPass_BookDoorBeforeFix_20261016",
+    "result": "Failed(Child)",
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears",
+            "result": "Failed",
+            "message": "  Releasing E's button must wait for the solid book shadow instead of closing the door through it.\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AnUnconfirmedBookPreviewDoesNotReserveTheDoorOpening",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

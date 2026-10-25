@@ -1,0 +1,41 @@
+[
+  {
+    "kind": "assertBook",
+    "target": "_Room3D/Explorer_Room/Camera_Room/BookProjector_Climb",
+    "state": "Held"
+  },
+  {
+    "kind": "roomWalk",
+    "x": -5,
+    "z": 1.4
+  },
+  {
+    "kind": "roomWalk",
+    "x": 0,
+    "z": 1.4
+  },
+  {
+    "kind": "roomWalk",
+    "x": 0,
+    "z": 5
+  },
+  {
+    "kind": "roomLook",
+    "x": 0,
+    "y": 2,
+    "z": 6.9
+  },
+  {
+    "kind": "press",
+    "key": "MouseLeft"
+  },
+  {
+    "kind": "assertBook",
+    "target": "_Room3D/BookProjector_Climb",
+    "state": "Placing"
+  },
+  {
+    "kind": "capture",
+    "name": "Book_Climb_Placing"
+  }
+]

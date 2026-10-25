@@ -1,0 +1,42 @@
+儿童阶段完整 2D 关卡美术 / FullLevel01
+
+范围
+Unity 原路线 X180–284，仍采用原点 (199,0,40)。
+完整 33 个固定地形、2 组开关门、2 端边界、3 检查点、学校入口背景与接待员外观。
+场景分为起步庭院、积木回廊、庭院出口、云间花园、入学门前五段。
+不改地形尺寸、缺口、悬挑、浮岛间距、终点台阶或任何玩法碰撞。
+学校 NPC 外观位于原 .65 × 1.8 × .6 米范围内，原逻辑与触发体由 Unity 端保留。
+
+文件
+MOL_Child_Courtyard_Full01.blend：可编辑完整 Blender 源，默认门关闭。
+build_full_level.py：以已批准 Sample01 源为基础的可重现完整建模脚本。
+export_full_level.py：独立 FBX 导出、节点清单、回读校验脚本。
+UnityExport/MOL_Child_Courtyard_Full01.fbx：313 个网格节点、35 个纯色材质。
+UnityExport/manifest.json：Unity 集成接口与原坐标映射。
+Geometry_Validation.json：42 个精确核心全部通过，另验 NPC 不超原触发范围。
+UnityExport/Export_Validation.json：313 节点 FBX 回读通过，最大包围盒偏差约 0.000003815 米。
+Preview/00_Full_Route_Overview.png：6000 像素整条路线总览。
+Preview/01 至 05：各分区真实模型正视渲染，可见高度 11.2 米。
+Preview/06：学校入口与接待员的立体细节。
+
+集成约定
+schemaVersion = 1。
+targetPath、attachmentPath、doorGroup、checkpointGroup 皆相对 _MirrorWorld/Level01_Child。
+导入根世界平移 (199,0,40)，沿用本工程已验证的 FBX 根 Y180 度修正。
+sourceUnityBounds 是相对此平移原点的预期 Unity 空间包围盒。
+43 个 targetPath：33 地形 + 2 边界 + 2 门 + 2 开关 + 3 Strip + 1 NPC。
+role=goal_visual 的 NPC 仅要求留在原边界内；其他 targetPath 精确匹配原包围盒。
+第二开关原中心穿过平台顶面；其完整状态贴面置于平台前侧以避免遮挡，触发点和主体未移动。
+switchMark=off/on 每个开关各一个对象；主体颜色继续由 LevelSwitch 驱动。
+doorGroup 仅标记需要随对应门消失的门叶与饰件。
+checkpointGroup 仅标记三个独立灯心，便于现有 CheckpointPoint 将暖黄改为青绿。
+材质使用纯色 Unlit；没有普通阴影或 AO，没有静态假泡泡，没有附加碰撞。
+泡泡、玩家、已有投影积木、HUD 和教学文字由 Unity 端保留与适配。
+
+制作验证
+完整路线与每区预览已经过只读视觉复核。
+修正了校牌被拱廊遮挡、第二开关半遮挡，以及第二开关 off 标记多节点问题。
+双泡泡区 4 米和 8 米空隙保留，岛底向下收尖，无新侧向落脚面。
+原 Sample01 .blend 未修改。当前可见 Blender、Unity 编辑器及 Assets 均未由此建模子任务操作。
+Unity 集成已由主线程完成并保存至 Level1TestScene。全部 313 个网格和 43 个外观目标已安装，原碰撞、房间及玩法保护校验通过。
+实际 Unity 图片、开关门/检查点/泡泡/终点运行证据及一条既有测试断言说明见 Documentation/Verification/ChildCourtyardFull_20261022/README.txt。

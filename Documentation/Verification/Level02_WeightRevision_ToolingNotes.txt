@@ -1,0 +1,13 @@
+2026-10-08 Unity MCP 验证工具记录
+
+初次M2与另一个Level1任务同时运行测试，报告标签和场景冲突；混合结果没有用于本次验收。
+用户授权协调后由M2独占编辑器运行。Focused_B/C保留早期失败；Focused_D被中断且无完整报告，不计结果。
+统一刷新后通过MCP execute_code调用Unity Test Runner API：Focused_E为32/32，最终PlayMode为204/204，EditMode为27/27。
+
+最终测试完成后，MCP的composited截图工具出现Unity PlayerLoop递归调用错误，堆栈定位：
+MCPForUnity.Runtime.Helpers.ScreenshotUtility.CaptureCompositedAfterFrame，ScreenshotUtility.cs:197。
+调用链为CaptureComposited → ManageScene.CaptureScreenshot → ManageCamera.HandleCommand → TransportCommandDispatcher。
+该记录发生于自动截图阶段，不属于已完成的测试结果，也没有定位到MirrorOfLife游戏脚本。
+截图用于核对原型画面与布局；玩法判断同时依据独立测试报告和ManualBalance数值记录。
+测试遗留的三个InitTestScene临时资产已通过MCP清理；Level02正常保存，未改另一个任务暂存的GameView PlayUnfocused偏好。
+保存工具错误记录后清空控制台，重新正常Play并通过生产Update完成拾取、摆放、落地；LiveSmoke记录底面Y约0.0036、速度0、角色输入恢复，随后控制台错误和警告均为0。

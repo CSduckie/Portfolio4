@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-05 16:42:05Z" end-time="2026-10-05 16:42:06Z" duration="0.4757746">
+  <test-suite type="TestSuite" id="1140" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="118" result="Failed" site="Child" start-time="2026-10-05 16:42:05Z" end-time="2026-10-05 16:42:06Z" duration="0.475775" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1134" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="118" result="Failed" site="Child" start-time="2026-10-05 16:42:05Z" end-time="2026-10-05 16:42:06Z" duration="0.468585" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33004" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1135" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="118" result="Failed" site="Child" start-time="2026-10-05 16:42:05Z" end-time="2026-10-05 16:42:06Z" duration="0.466141" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1136" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="118" result="Failed" site="Child" start-time="2026-10-05 16:42:05Z" end-time="2026-10-05 16:42:06Z" duration="0.461264" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1102" name="ProjectedGravityPlayTests" fullname="MirrorOfLife.Tests.ProjectedGravityPlayTests" classname="MirrorOfLife.Tests.ProjectedGravityPlayTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-10-05 16:42:05Z" end-time="2026-10-05 16:42:06Z" duration="0.456420" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1107" name="RotatedTriangleOnTheRoundCapsuleHeadAllowsEntryButRealPenetrationStillRejectsIt" fullname="MirrorOfLife.Tests.ProjectedGravityPlayTests.RotatedTriangleOnTheRoundCapsuleHeadAllowsEntryButRealPenetrationStillRejectsIt" methodname="RotatedTriangleOnTheRoundCapsuleHeadAllowsEntryButRealPenetrationStillRejectsIt" classname="MirrorOfLife.Tests.ProjectedGravityPlayTests" runstate="Runnable" seed="182603610" result="Failed" start-time="2026-10-05 16:42:05Z" end-time="2026-10-05 16:42:06Z" duration="0.445738" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.ProjectedGravityPlayTests+<RotatedTriangleOnTheRoundCapsuleHeadAllowsEntryButRealPenetrationStillRejectsIt>d__30.MoveNext () [0x004ec] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\ProjectedGravityPlayTests.cs:274
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[Offset=0 CC=False/8.660025E-43 capsule=False/8.660025E-43 supported=(0.50, 1.45, 90.00) actorBounds=Center: (0.50, 0.70, 90.00), Extents: (0.25, 0.64, 0.25) queryRadius=0.25 queryHeight=1.28
+Offset=0.06 CC=False/1.821688E-43 capsule=True/0.04101214 supported=(0.50, 1.45, 90.00) actorBounds=Center: (0.50, 0.70, 90.00), Extents: (0.25, 0.64, 0.25) queryRadius=0.25 queryHeight=1.28
+Offset=0.12 CC=False/1.821688E-43 capsule=True/0.08343856 supported=(0.50, 1.45, 90.00) actorBounds=Center: (0.50, 0.70, 90.00), Extents: (0.25, 0.64, 0.25) queryRadius=0.25 queryHeight=1.28
+Offset=0.3 CC=True/0.1055634 capsule=True/0.2107177 supported=(0.50, 1.45, 90.00) actorBounds=Center: (0.50, 0.70, 90.00), Extents: (0.25, 0.64, 0.25) queryRadius=0.25 queryHeight=1.28
+Offset=0.6 CC=False/1.821688E-43 capsule=False/1.821688E-43 supported=(0.50, 1.45, 90.00) actorBounds=Center: (0.50, 0.70, 90.00), Extents: (0.25, 0.64, 0.25) queryRadius=0.25 queryHeight=1.28
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\PlayMode_GravityCinemachine_ContactFinal_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

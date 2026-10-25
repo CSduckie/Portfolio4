@@ -1,0 +1,9 @@
+Elder source inheritance QA — 2026-10-24
+PASS:94/94 canonical template room meshes retained;93 declared for export,source-preview Mirror_Surface excluded.
+Every original mesh/UV/modifier/material/combined hash preserved. Original matrix snapshots match the frozen canonical inventory.
+Shell uses one declared rigid transform;bed/chair and all17 white-desk meshes keep original geometry and move only rigidly. All17 desk parts share one rigid delta.
+Canonical template and all protected Adult UnityExport/NotebookPatch files remain byte-identical:20 protected files total,including the original11 frozen room resources.
+Decor module:132 objects/123 meshes,seven top-level groups;book geometry stays within local x±.4,depth±.3,height±.05 with exact bottom-.05. Final chair anchor(4.405,6.8,0) leaves.0378m X gap to bookcase;table feet touch floor.
+The current inherited source report is valid. Elder FBX has not been exported/verified by this audit,and Unity was not operated or tested.
+Evidence:Elder_Template_QA.json,Template_Inheritance.json,Elder_QA_Baseline.json,Decor_Offline_QA.json.
+Executed command: bundled Python audit_elder_template.py --report Template_Inheritance.json

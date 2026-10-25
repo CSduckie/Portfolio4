@@ -1,0 +1,240 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace MirrorOfLife.Editor
+{
+    // REVIEW DRAFT, outside Assets. Read-only; this class has no integration entry point.
+    // The accepted Blender manifest may require a reviewed field-name adapter.
+    // Do not install before the parent owns the Editor and has saved its protection baseline.
+    public static class AdultRoomImportPreflight
+    {
+        public const string ScenePath = "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity";
+        const string Art = "Assets/_MirrorOfLife/Art/AdultRoom/";
+        static readonly string[] AcquireIds = { "mouse", "work_documents", "suitcase" };
+        static readonly string[] AcquirePaths = {
+            "AdultSupplies/MousePickup", "AdultSupplies/WorkDocuments", "StudentSupplies/SuitcasePickup" };
+
+        [Serializable] public sealed class BoundsSpec { public Vector3 minimumUnity, maximumUnity; }
+        [Serializable] public sealed class ObjectSpec {
+            public string exportPath, type, collider;
+            public bool defaultVisible;
+            public BoundsSpec boundsUnity;
+        }
+        [Serializable] public sealed class PickupSpec {
+            public string itemId, rootPath, model, sourceRoot;
+            public BoundsSpec localBoundsUnity;
+        }
+        [Serializable] public sealed class Layout {
+            public int schemaVersion;
+            public string targetScene, unit, coordinateNote, sourceBlend;
+            public string staticModel, materialsManifest, bookPolicy, animationManifest;
+            public ObjectSpec[] objects;
+            public PickupSpec[] pickups;
+            public string[] excludedExportPaths;
+        }
+
+        public static string ValidateDelivery(string manifestAssetPath)
+        {
+            Require(!EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling &&
+                !EditorApplication.isUpdating, "Use settled Edit Mode.");
+            Scene scene = SceneManager.GetActiveScene();
+            Require(scene.IsValid() && scene.isLoaded && scene.path == ScenePath,
+                "Formal Level03 must already be active; preflight never opens or saves a scene.");
+            Require(SceneManager.sceneCount == 1, "Close unrelated additive scenes before integration review.");
+            Require(!scene.isDirty, "Save/review the existing scene before starting an import baseline.");
+            string manifest = AbsoluteAsset(manifestAssetPath);
+            Require(File.Exists(manifest), "Adult manifest has not been delivered: " + manifestAssetPath);
+            Layout layout = JsonUtility.FromJson<Layout>(File.ReadAllText(manifest));
+            Require(layout != null && layout.schemaVersion == 1 && layout.targetScene == ScenePath &&
+                layout.unit == "meter" && !string.IsNullOrWhiteSpace(layout.coordinateNote),
+                "Require adult schema 1, exact target scene, metre units and explicit export-axis note.");
+            Require(!string.IsNullOrWhiteSpace(layout.sourceBlend) &&
+                Path.GetExtension(layout.sourceBlend).Equals(".blend", StringComparison.OrdinalIgnoreCase) &&
+                File.Exists(ProjectFile(layout.sourceBlend)), "Missing real Blender source delivery.");
+            Require(layout.bookPolicy == "material-only-preserve-original-mesh",
+                "This first-pass preflight only accepts original book geometry with material-only changes.");
+            Require(File.Exists(AbsoluteAsset(Art + Relative(layout.materialsManifest))),
+                "Missing separate material metadata; never regenerate Student/Child shared materials.");
+            Require(layout.animationManifest != null, "animationManifest must be an explicit path or empty string.");
+            if (layout.animationManifest.Length > 0)
+                Require(File.Exists(AbsoluteAsset(Art + Relative(layout.animationManifest))), "Missing animation manifest.");
+
+            Require(layout.objects != null && layout.objects.Length > 0 &&
+                layout.objects.All(o => o != null && !string.IsNullOrWhiteSpace(o.exportPath)) &&
+                layout.objects.Select(o => o.exportPath).Distinct().Count() == layout.objects.Length,
+                "Static objects require unique exact export paths.");
+            Require(layout.excludedExportPaths != null &&
+                layout.excludedExportPaths.Distinct().Count() == layout.excludedExportPaths.Length,
+                "Explicitly list preview mirror/ground exclusions, even when the list is empty.");
+            GameObject model = ReadModel(layout.staticModel);
+            var declared = new HashSet<string>(layout.objects.Select(o => o.exportPath));
+            foreach (var spec in layout.objects)
+            {
+                Transform node = model.transform.Find(Relative(spec.exportPath));
+                Require(node != null, "Unresolved export path: " + spec.exportPath);
+                Require(spec.type == "MESH" || spec.type == "EMPTY", "Unsupported static object type.");
+                Require(spec.collider == "none" || spec.collider == "box" || spec.collider == "mesh",
+                    "Collider policy must be explicit: " + spec.exportPath);
+                bool excluded = layout.excludedExportPaths.Contains(spec.exportPath);
+                if (excluded) Require(!spec.defaultVisible && spec.collider == "none", "Excluded preview must be invisible/non-solid.");
+                if (spec.type == "EMPTY") { Require(spec.collider == "none", "No implicit collider on an EMPTY."); continue; }
+                MeshFilter filter = node.GetComponent<MeshFilter>();
+                CheckBounds(Geometry(new[] { filter }, model.transform.worldToLocalMatrix),
+                    spec.boundsUnity, .003f, spec.exportPath);
+            }
+            foreach (string path in layout.excludedExportPaths)
+                Require(declared.Contains(path), "Exclusion not represented by an exact object record: " + path);
+            foreach (MeshFilter filter in model.GetComponentsInChildren<MeshFilter>(true))
+            {
+                string path = AnimationUtility.CalculateTransformPath(filter.transform, model.transform);
+                Require(declared.Contains(path), "Undeclared static mesh: " + path);
+            }
+            Require(layout.pickups != null && layout.pickups.Length == 3 && AcquireIds.All(
+                id => layout.pickups.Count(p => p != null && p.itemId == id) == 1),
+                "Deliver exactly three room pickup visuals; books keep their original mesh.");
+            for (int i = 0; i < AcquireIds.Length; i++)
+            {
+                PickupSpec spec = layout.pickups.Single(p => p.itemId == AcquireIds[i]);
+                Require(spec.rootPath == "_Room3D/" + AcquirePaths[i], "Pickup root binding changed: " + spec.itemId);
+                GameObject pickup = ReadModel(spec.model);
+                Require(pickup.transform.Find(Relative(spec.sourceRoot)) != null, "Missing pickup sourceRoot.");
+                CheckBounds(Geometry(pickup.GetComponentsInChildren<MeshFilter>(true),
+                    pickup.transform.worldToLocalMatrix), spec.localBoundsUnity, .002f, spec.itemId);
+            }
+            ValidateExistingRoom(scene);
+            return "Read-only adult delivery preflight passed. No assets, scene, importers or bindings were changed. " +
+                "This is not import authorization or runtime acceptance; material mapping, furniture animations, " +
+                "collision support/clearance and the protected baseline still need the reviewed integration pass.";
+        }
+
+        static void ValidateExistingRoom(Scene scene)
+        {
+            Transform room = scene.GetRootGameObjects().Single(g => g.name == "_Room3D").transform;
+            Require(Near(room.position, Vector3.zero) && Near(room.lossyScale, Vector3.one) &&
+                Quaternion.Angle(room.rotation, Quaternion.identity) < .001f, "Room root identity changed.");
+            GameSession session = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<GameSession>(true)).Single();
+            Require((int)session.startingAge == 2, "Expected Adult stage.");
+            Transform mirrorRoot = room.Find("FloorMirror");
+            Transform mirror = room.Find("FloorMirror/Enter the mirror");
+            Require(mirrorRoot != null && mirror != null && Near(mirrorRoot.localPosition, new Vector3(0, 0, 8.4f)) &&
+                Near(mirrorRoot.localScale, new Vector3(1.4f, 1, 1)) &&
+                Near(mirror.localPosition, new Vector3(0, 2, 0)) && Near(mirror.localScale, new Vector3(4.8f, 3.7f, .12f)),
+                "Keep authored 6.72 x 3.70 mirror aperture and original parent transform.");
+            Require(session.projection != null && session.transition != null && session.presentation != null &&
+                session.projection.mirrorSurface == mirror && session.transition.mirrorSurface == mirror &&
+                session.presentation.mirrorSurfaceRenderer == mirror.GetComponent<Renderer>(), "Mirror reference mismatch.");
+            Require(mirror.GetComponent<LabInteractable>() != null &&
+                mirror.GetComponent<LabInteractable>().kind == InteractionKind.Mirror, "Functional mirror root is missing.");
+            var props = room.GetComponentsInChildren<LabInteractable>(true);
+            Vector3[] positions = { new Vector3(4.9f, 1.5f, 1.9f), new Vector3(7, 1.47f, 1.9f), new Vector3(7, .45f, .9f) };
+            Vector3[] sizes = { new Vector3(.35f, .16f, .48f), new Vector3(.65f, .08f, .48f), new Vector3(1.2f, .8f, .7f) };
+            for (int i = 0; i < AcquireIds.Length; i++)
+            {
+                Transform target = room.Find(AcquirePaths[i]);
+                var prop = target != null ? target.GetComponent<LabInteractable>() : null;
+                Require(prop != null && prop.session == session && prop.kind == InteractionKind.Acquire &&
+                    prop.itemId == AcquireIds[i] && prop.ageMask == 4 && target.gameObject.activeInHierarchy &&
+                    props.Count(p => p.kind == InteractionKind.Acquire && p.itemId == AcquireIds[i]) == 1,
+                    "Missing, inactive or duplicate original room pickup: " + AcquireIds[i]);
+                Require(Near(target.position, positions[i]) && Near(target.localScale, Vector3.one), "Unexpected unreviewed pickup relocation.");
+                Require(prop.requiredItemId == (i == 1 ? "suitcase" : "") && prop.stageLinks.Length == 0,
+                    "Required item/links changed: " + AcquireIds[i]);
+                CheckCollider(target, sizes[i]);
+            }
+            var suitcase = room.Find(AcquirePaths[2]).GetComponent<AdultSuitcasePickup>();
+            Require(suitcase != null && suitcase.session == session && suitcase.owner == session.adultSuitcase,
+                "Retain the existing AdultSuitcasePickup owner/session.");
+            CheckBook(room, "BookProjector_Climb", "adult_book_climb", "adult_BeforeBookClimb", Vector3.zero, new Vector3(3.78f, .39375f, .7f));
+            CheckBook(room, "BookProjector_Islands", "adult_book_islands", "adult_BeforeIslands", new Vector3(-.222f, 0, 0), new Vector3(7.056f, .39375f, .7f));
+            Require(session.projection.blocks.Length == 2 && session.projection.blocks.All(b => b != null &&
+                (b.transform == room.Find("BookProjector_Climb") || b.transform == room.Find("BookProjector_Islands"))) &&
+                session.projection.blocks.Distinct().Count() == 2, "Projection must retain the two original blocks.");
+        }
+
+        static void CheckBook(Transform room, string path, string id, string puzzle, Vector3 childOffset, Vector3 projection)
+        {
+            Transform root = room.Find(path);
+            Require(root != null && root.gameObject.activeInHierarchy, "Missing book: " + path);
+            var carry = root.GetComponent<CarryableBlock>();
+            var source = root.GetComponent<BookProjectionSource>();
+            Transform child = root.Find("Book");
+            Require(carry != null && carry.blockId == id && carry.puzzleId == puzzle && source != null &&
+                Near(source.projectionScale, projection) && Mathf.Abs(source.worldUnitsPerSourceUnit - 2.962963f) < .00001f &&
+                source.storeInMirror && Mathf.Abs(source.placementMirrorDistance - 1.5f) < .00001f,
+                "Book gameplay binding changed: " + path);
+            Require(child != null && Near(child.localPosition, childOffset) &&
+                Near(child.localScale, new Vector3(.525f, .084f, .385f)) &&
+                Quaternion.Angle(child.localRotation, Quaternion.identity) < .001f &&
+                root.GetComponentsInChildren<MeshFilter>(true).Length == 1, "Do not alter or add book projection geometry.");
+            Mesh mesh = child.GetComponent<MeshFilter>().sharedMesh;
+            Require(mesh != null && mesh.isReadable && Near(mesh.bounds.size, Vector3.one) && Near(mesh.bounds.center, Vector3.zero),
+                "Expected original readable unit-cube book mesh; full baseline validates identity and every vertex.");
+            CheckCollider(root, new Vector3(.525f, .084f, .385f));
+        }
+
+        static void CheckCollider(Transform root, Vector3 size)
+        {
+            var collider = root.GetComponent<BoxCollider>();
+            Require(collider != null && Near(collider.size, size) && Near(collider.center, Vector3.zero) &&
+                root.GetComponentsInChildren<Collider>(true).Length == 1, "Retain the single original root collider: " + root.name);
+        }
+        static GameObject ReadModel(string relative)
+        {
+            string path = Art + Relative(relative);
+            Require(relative.StartsWith("Models/", StringComparison.Ordinal) &&
+                Path.GetExtension(path).Equals(".fbx", StringComparison.OrdinalIgnoreCase) && File.Exists(AbsoluteAsset(path)),
+                "Missing dedicated adult FBX: " + path);
+            var importer = AssetImporter.GetAtPath(path) as ModelImporter;
+            Require(importer != null && importer.preserveHierarchy && importer.bakeAxisConversion && importer.isReadable &&
+                !importer.optimizeGameObjects && !importer.addCollider && !importer.importCameras && !importer.importLights &&
+                !importer.importAnimation && Mathf.Abs(importer.globalScale - 1) < .00001f && importer.useFileScale && importer.useFileUnits,
+                "Importer requires explicit reviewed adult settings; preflight does not change/import assets: " + path);
+            GameObject model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Require(model != null && model.GetComponentsInChildren<Component>(true).All(c =>
+                c != null && (c is Transform || c is MeshFilter || c is MeshRenderer)),
+                "Static/pickup FBX must contain only transforms, MeshFilters and MeshRenderers.");
+            return model;
+        }
+        static Bounds Geometry(IEnumerable<MeshFilter> filters, Matrix4x4 toTarget)
+        {
+            bool first = true; Bounds bounds = new Bounds();
+            foreach (var filter in filters)
+            {
+                Require(filter != null && filter.sharedMesh != null && filter.sharedMesh.isReadable, "Readable mesh required.");
+                Matrix4x4 matrix = toTarget * filter.transform.localToWorldMatrix;
+                foreach (Vector3 vertex in filter.sharedMesh.vertices)
+                {
+                    Vector3 point = matrix.MultiplyPoint3x4(vertex);
+                    if (first) { bounds = new Bounds(point, Vector3.zero); first = false; }
+                    else bounds.Encapsulate(point);
+                }
+            }
+            Require(!first, "Empty geometry."); return bounds;
+        }
+        static void CheckBounds(Bounds actual, BoundsSpec expected, float epsilon, string label)
+        {
+            Require(expected != null && Vector3.Distance(actual.min, expected.minimumUnity) <= epsilon &&
+                Vector3.Distance(actual.max, expected.maximumUnity) <= epsilon, "Export axis/bounds mismatch: " + label);
+        }
+        static bool Near(Vector3 a, Vector3 b) { return Vector3.Distance(a, b) < .0001f; }
+        static string Relative(string path)
+        {
+            Require(!string.IsNullOrWhiteSpace(path) && !Path.IsPathRooted(path) && !path.Contains("\\") &&
+                path.Split('/').All(p => p.Length > 0 && p != "." && p != ".."), "Unsafe or empty relative path.");
+            return path;
+        }
+        static string AbsoluteAsset(string path)
+        {
+            Require(path != null && path.StartsWith(Art, StringComparison.Ordinal), "Adult asset scope required.");
+            Relative(path.Substring(Art.Length));
+            return ProjectFile(path);
+        }
+        static string ProjectFile(string path) { return Path.GetFullPath(Path.Combine(Directory.GetParent(Application.dataPath).FullName, path)); }
+        static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
+    }
+}

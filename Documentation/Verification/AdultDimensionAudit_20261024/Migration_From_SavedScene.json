@@ -1,0 +1,5382 @@
+{
+  "status": "READ_ONLY_MIGRATION_PROPOSAL",
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity",
+  "inputFilesStable": true,
+  "inputSHA256": {
+    "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity": "4883a23ba005d93821d939fb1cb318421f704ebb5dd0ea0c9653ab55e27c62b8",
+    "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Static.prefab": "ed7b3c89dbb23334ae94ecf6d99465d49734f9539e4ce5a298deff235fde4850",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/PF_MouseDraggableBlock.prefab": "17f74345d6f1db794b91395b643d3ddab059a9ae4f570bb6f8dc678746f3a38f",
+    "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Slippers.prefab": "9bbc07ab37f540ebc22307cca746eba7c688a786af1088fbcac1df1df4ffc914",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_work_documents.prefab": "4adaa7271078b4b5d4fc6daf02cc44716242bb171ca001b136eb8bc28cdf2587",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_mouse.prefab": "949dc01866cf51a14683d5c680cf41cd98e1f59f0556b0755251653b441c9097",
+    "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab": "6ecc334ff38a677725f2fc2cd6802ee801ae4fb040384d852b34611316d3f38a",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_suitcase.prefab": "de3946e5b15fa4bee2f3287d014a9dda98430bd61b913105734b475ab84b66b3",
+    "Assets/_MirrorOfLife/Prefabs/Player/PF_Jay_Adult.prefab": "c9c8aea8f529d6a0bdb450d9b0d49ac976a25f59759c30f2fd2f42a74b41a7c8",
+    "ArtSource/SharedRoom/Adult/DimensionAlignedExport/Furniture_Animations.json": "91037543ecd26db0deba82a32b71853ce93cc6c35b6984786107a059b4e34dec",
+    "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_WorkDesk_Drawer_Upper.prefab": "e5461d09593954dac604b8aec36fcc4954d90549555ef474b2c656dc22c87352",
+    "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_WorkDesk_Drawer_Lower.prefab": "7c29a8230308e0b16fef89ee0222936f3e9434ed51b47585ad2422a6ee0520f2",
+    "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_Archive_Door_Left.prefab": "09a16894030aa210ee1ea649f76dc66592e37ce963480e93a3cf8e92c86e963b",
+    "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_Archive_Door_Right.prefab": "e6563ffaa11c2e9b64e46d00d0e3426aff824b8c502201bb922571d5b5fe4d5c",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Interaction/RoomInteractor.cs": "237d76b6e3adfde6c5ceef4dc8265caf47ca4ee3e80ee9d8bfc4e178dec5463d",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Interaction/CarryableBlock.cs": "125671855fbf0195923cf7bc0acfe843e3518d445b3651ae763d625637d3b459",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs": "306bd98355aef86bf81dab0974c101928c9058d3f4100bf98fbb6cc83fa788ad",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Presentation/MirrorTransition.cs": "a81cf2de51d3b63b1eea182bfbc93760f87f3a7a3b39db390fce8ae6aa2de568",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Presentation/CinemachineRig.cs": "23c012dc86faec52aefd1cd49b1f450cf08a9f3bb237a2eec289ba59558ed795",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Player/RoomMotor.cs": "b1dec50aaa98693768858603c26f00da32aa1382d2f28838b805584f2fe127fa",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs": "0321856b109efaa95075653dbeb94557987b7e24a817219c0292af8943b72c9f",
+    "Assets/_MirrorOfLife/Scripts/Runtime/World/CheckpointService.cs": "048b61714178dabdef358537742ea7ee49c6cd6f1e0cb65e4cbf5d028ee9cb5c"
+  },
+  "mappingUnity": "new=(oldZ-3.73675, oldY+.015, -oldX-.45); qNew=Yaw(+90deg)*qOld; scale unchanged",
+  "deltaWorldMatrixUnity": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      -3.73675
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.015
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      -0.45
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "deltaQuaternionUnity": {
+    "x": 0.0,
+    "y": 0.7071067812,
+    "z": 0.0,
+    "w": 0.7071067812
+  },
+  "notes": [
+    "This is a saved-file proposal only. Revalidate file SHA and live scene before any mutation; no assets were modified.",
+    "Do not apply D to _Room3D, _AdultRoom_Model, StaticRoom or AnimatedFurniture wrappers when source FBX/motion roots are already rebased.",
+    "Scale, all Body/Book/ProjectionShape local geometry, collider sizes, projection coefficients, camera lens/clip/orthographic/render settings and 2D world remain unchanged.",
+    "Actual saved Explorer_Room z=1; CM_Room z=-2.25 is a stale independent saved virtual-camera pose. Migrate its saved pose or let SyncRoomView snap to the migrated target; do not change lens.",
+    "Floor BoxCollider is broad 24 x .5 x 21. Pure rigid D gives center(-3.73675,-.235,-.45), yaw90, top .015. It still covers rebased room; do not revive its renderer.",
+    "Mirror surface world size remains 6.72 x 3.70 with thickness .12. Level01/02 thickness is .02; thickness adjustment is a separate explicit geometry decision, not part of rigid migration.",
+    "Furniture homePosition and placedPosition include stale pre-corner values (drawers old metadata Z=5.815 versus current nested-prefab closed Z=7.83). DO NOT apply D to these fields. Refresh both from the NEW DimensionAlignedExport/Furniture_Animations.json closedTransformUnity position.",
+    "New DimensionAlignedExport static geometry already includes restored slippers. Retire legacy independent Slippers wrapper. Its D pose is documented only as an alternative if the new static slippers are omitted.",
+    "LabInteractable.placedPosition zero defaults on five functions and mirror remain zero. Do not treat all Vector3 values as positions.",
+    "All _MirrorWorld nodes and side/feed camera trees stay fixed, including AdultSpawn and CheckpointService.stageSpawns. A shared PF_CinemachineRig must never be moved as a group."
+  ],
+  "transforms": [
+    {
+      "path": "_Lighting/Key_Directional",
+      "transformID": "853456341",
+      "gameObjectID": "853456340",
+      "line": 10665,
+      "parentTransformID": "726098338",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "Global Key_Directional affects rendering layer 1 / all culling layers. Keep unchanged to protect 2D lighting; room-specific lighting group migrates separately.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.3909803661,
+        "y": -0.2518072439,
+        "z": 0.1121118158,
+        "w": 0.8781562537
+      },
+      "newWorldQuaternion": {
+        "x": 0.3909803661,
+        "y": -0.2518072439,
+        "z": 0.1121118158,
+        "w": 0.8781562537
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.39098036,
+          "y": -0.25180724,
+          "z": 0.112111814,
+          "w": 0.87815624
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.39098036,
+          "y": -0.25180724,
+          "z": 0.112111814,
+          "w": 0.87815624
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Presentation/Camera_MirrorFeed",
+      "transformID": "256868659",
+      "gameObjectID": "256868658",
+      "line": 2372,
+      "parentTransformID": "1842397931",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "2D mirror-feed camera: unchanged world pose, lens and target texture.",
+      "oldWorldPosition": {
+        "x": 186.0,
+        "y": 3.2,
+        "z": 20.0
+      },
+      "newWorldPosition": {
+        "x": 186.0,
+        "y": 3.2,
+        "z": 20.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 186.0,
+          "y": 3.2,
+          "z": 20.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 186.0,
+          "y": 3.2,
+          "z": 20.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Presentation/Camera_Side",
+      "transformID": "1992235048",
+      "gameObjectID": "1992235047",
+      "line": 21860,
+      "parentTransformID": "1842397931",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "2D playable side camera: unchanged.",
+      "oldWorldPosition": {
+        "x": 186.0,
+        "y": 3.2,
+        "z": 20.0
+      },
+      "newWorldPosition": {
+        "x": 186.0,
+        "y": 3.2,
+        "z": 20.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 186.0,
+          "y": 3.2,
+          "z": 20.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 186.0,
+          "y": 3.2,
+          "z": 20.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Presentation/MirrorTransition/Camera_Transition",
+      "transformID": "3058706069760116890",
+      "gameObjectID": "6002466575740444401",
+      "line": 25523,
+      "parentTransformID": "1399242230576744243",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "Transition output camera zero placeholder: initialized by CopyView/SetViewPose at runtime.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Presentation/PF_CinemachineRig/CM_MirrorTransition",
+      "transformID": "2414928336674507619",
+      "gameObjectID": "4878739263198338780",
+      "line": 25213,
+      "parentTransformID": "3984556446049862370",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "Transition virtual camera zero placeholder: pose copied from active camera at runtime.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Presentation/PF_CinemachineRig/CM_Room",
+      "transformID": "3364004969250127145",
+      "gameObjectID": "5801443348460617553",
+      "line": 25740,
+      "parentTransformID": "3984556446049862370",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "3364004969250127145",
+      "reason": "Room-only virtual camera saved pose; do not move the shared Cinemachine rig.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 1.6999999,
+        "z": -2.25
+      },
+      "newWorldPosition": {
+        "x": -5.98675,
+        "y": 1.7149999,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 1.6999999,
+          "z": -2.25
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -5.98675,
+          "y": 1.7149999,
+          "z": -0.45
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Presentation/PF_CinemachineRig/CM_Side",
+      "transformID": "7760591093990613961",
+      "gameObjectID": "9096388788577718085",
+      "line": 30487,
+      "parentTransformID": "3984556446049862370",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "2D Cinemachine virtual camera: unchanged.",
+      "oldWorldPosition": {
+        "x": 186.0,
+        "y": 3.2,
+        "z": 20.0
+      },
+      "newWorldPosition": {
+        "x": 186.0,
+        "y": 3.2,
+        "z": 20.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 186.0,
+          "y": 3.2,
+          "z": 20.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 186.0,
+          "y": 3.2,
+          "z": 20.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D",
+      "transformID": "1071285649",
+      "gameObjectID": "1071285648",
+      "line": 13027,
+      "parentTransformID": "0",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "_Room3D stays identity; moving this plus re-exported geometry would double-transform the room.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/AdultSupplies/MousePickup",
+      "transformID": "1015985628",
+      "gameObjectID": "1015985627",
+      "line": 12198,
+      "parentTransformID": "1653072738",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "1015985628",
+      "reason": "Adult mouse functional root; preserve collider/Body local TRS.",
+      "oldWorldPosition": {
+        "x": -5.515,
+        "y": 1.04,
+        "z": 5.59
+      },
+      "newWorldPosition": {
+        "x": 1.85325,
+        "y": 1.055,
+        "z": 5.065
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -5.515,
+          "y": 1.04,
+          "z": 5.59
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 1.85325,
+          "y": 1.055,
+          "z": 5.065
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/AdultSupplies/MousePickup/AdultVisual",
+      "transformID": "1400514410",
+      "gameObjectID": null,
+      "line": 15922,
+      "parentTransformID": "1015985628",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1015985628",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -5.515,
+        "y": 1.04,
+        "z": 5.59
+      },
+      "newWorldPosition": {
+        "x": 1.85325,
+        "y": 1.055,
+        "z": 5.065
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true,
+      "prefabInstanceID": "1400514409",
+      "sourceTransformID": "5542053034780828512",
+      "sourceGameObjectID": "3941439510654999702",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_mouse.prefab",
+      "sourceGUID": "7a6e109c61e8a5d42b62f5e117f6f6a6"
+    },
+    {
+      "path": "_Room3D/AdultSupplies/MousePickup/Body",
+      "transformID": "196532573",
+      "gameObjectID": "196532572",
+      "line": 2173,
+      "parentTransformID": "1015985628",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1015985628",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -5.515,
+        "y": 1.04,
+        "z": 5.59
+      },
+      "newWorldPosition": {
+        "x": 1.85325,
+        "y": 1.055,
+        "z": 5.065
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.35,
+          "y": 0.16,
+          "z": 0.48
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.35,
+          "y": 0.16,
+          "z": 0.48
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/AdultSupplies/WorkDocuments",
+      "transformID": "1817930372",
+      "gameObjectID": "1817930371",
+      "line": 19810,
+      "parentTransformID": "1653072738",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "1817930372",
+      "reason": "Work documents functional root; preserve collider/Body local TRS.",
+      "oldWorldPosition": {
+        "x": -5.515,
+        "y": 1.0,
+        "z": 7.69
+      },
+      "newWorldPosition": {
+        "x": 3.95325,
+        "y": 1.015,
+        "z": 5.065
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -5.515,
+          "y": 1.0,
+          "z": 7.69
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 3.95325,
+          "y": 1.015,
+          "z": 5.065
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual",
+      "transformID": "1347030807",
+      "gameObjectID": null,
+      "line": 15253,
+      "parentTransformID": "1817930372",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1817930372",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -5.515,
+        "y": 1.0,
+        "z": 7.69
+      },
+      "newWorldPosition": {
+        "x": 3.95325,
+        "y": 1.015,
+        "z": 5.065
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true,
+      "prefabInstanceID": "1347030806",
+      "sourceTransformID": "4614286088896021559",
+      "sourceGameObjectID": "6745150805700343543",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_work_documents.prefab",
+      "sourceGUID": "4bb6b5717b1558648a3541863df9e615"
+    },
+    {
+      "path": "_Room3D/AdultSupplies/WorkDocuments/Body",
+      "transformID": "453404124",
+      "gameObjectID": "453404123",
+      "line": 7841,
+      "parentTransformID": "1817930372",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1817930372",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -5.515,
+        "y": 1.0,
+        "z": 7.69
+      },
+      "newWorldPosition": {
+        "x": 3.95325,
+        "y": 1.015,
+        "z": 5.065
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.65,
+          "y": 0.08,
+          "z": 0.48
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.65,
+          "y": 0.08,
+          "z": 0.48
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/BookProjector_Climb",
+      "transformID": "488131843",
+      "gameObjectID": "488131842",
+      "line": 8279,
+      "parentTransformID": "1071285649",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "488131843",
+      "reason": "BookProjector_Climb functional root; preserve Book and ProjectionShape child local TRS.",
+      "oldWorldPosition": {
+        "x": -5.6,
+        "y": 0.842,
+        "z": -0.29
+      },
+      "newWorldPosition": {
+        "x": -4.02675,
+        "y": 0.857,
+        "z": 5.15
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -5.6,
+          "y": 0.842,
+          "z": -0.29
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -4.02675,
+          "y": 0.857,
+          "z": 5.15
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/BookProjector_Climb/Book",
+      "transformID": "2106865517",
+      "gameObjectID": "2106865516",
+      "line": 23122,
+      "parentTransformID": "488131843",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "488131843",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -5.6,
+        "y": 0.842,
+        "z": -0.29
+      },
+      "newWorldPosition": {
+        "x": -4.02675,
+        "y": 0.857,
+        "z": 5.15
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.525,
+          "y": 0.084,
+          "z": 0.385
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.525,
+          "y": 0.084,
+          "z": 0.385
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/BookProjector_Climb/Book/ProjectionShape",
+      "transformID": "878395911",
+      "gameObjectID": "878395910",
+      "line": 10880,
+      "parentTransformID": "2106865517",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "488131843",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -5.6,
+        "y": 0.842,
+        "z": -0.29
+      },
+      "newWorldPosition": {
+        "x": -4.02675,
+        "y": 0.857,
+        "z": 5.15
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/BookProjector_Islands",
+      "transformID": "73526478",
+      "gameObjectID": "73526477",
+      "line": 627,
+      "parentTransformID": "1071285649",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "73526478",
+      "reason": "BookProjector_Islands functional root; preserve Book local X=-.222 and ProjectionShape.",
+      "oldWorldPosition": {
+        "x": -4.4,
+        "y": 0.842,
+        "z": -0.29
+      },
+      "newWorldPosition": {
+        "x": -4.02675,
+        "y": 0.857,
+        "z": 3.95
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -4.4,
+          "y": 0.842,
+          "z": -0.29
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -4.02675,
+          "y": 0.857,
+          "z": 3.95
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/BookProjector_Islands/Book",
+      "transformID": "1432793414",
+      "gameObjectID": "1432793413",
+      "line": 16377,
+      "parentTransformID": "73526478",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "73526478",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -4.622,
+        "y": 0.842,
+        "z": -0.29
+      },
+      "newWorldPosition": {
+        "x": -4.02675,
+        "y": 0.857,
+        "z": 4.172
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -0.222,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.525,
+          "y": 0.084,
+          "z": 0.385
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -0.222,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.525,
+          "y": 0.084,
+          "z": 0.385
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/BookProjector_Islands/Book/ProjectionShape",
+      "transformID": "692953813",
+      "gameObjectID": "692953812",
+      "line": 9391,
+      "parentTransformID": "1432793414",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "73526478",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -4.622,
+        "y": 0.842,
+        "z": -0.29
+      },
+      "newWorldPosition": {
+        "x": -4.02675,
+        "y": 0.857,
+        "z": 4.172
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/Explorer_Room",
+      "transformID": "177123913562217803",
+      "gameObjectID": "8380027966206537476",
+      "line": 23493,
+      "parentTransformID": "1071285649",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "177123913562217803",
+      "reason": "Saved player spawn; move before Play/Awake initializes cached poses.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.05,
+        "z": 1.0
+      },
+      "newWorldPosition": {
+        "x": -2.73675,
+        "y": 0.065,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.05,
+          "z": 1.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -2.73675,
+          "y": 0.065,
+          "z": -0.45
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/Explorer_Room/Camera_Room",
+      "transformID": "3502484563887051827",
+      "gameObjectID": "2325347248823276221",
+      "line": 25785,
+      "parentTransformID": "177123913562217803",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "177123913562217803",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 1.7,
+        "z": 1.0
+      },
+      "newWorldPosition": {
+        "x": -2.73675,
+        "y": 1.715,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 1.65,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 1.65,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/Explorer_Room/ViewTarget_Cinemachine",
+      "transformID": "1282831685",
+      "gameObjectID": "1282831684",
+      "line": 14592,
+      "parentTransformID": "177123913562217803",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "177123913562217803",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 1.7,
+        "z": 1.0
+      },
+      "newWorldPosition": {
+        "x": -2.73675,
+        "y": 1.715,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 1.65,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 1.65,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/Floor",
+      "transformID": "4478488665504184053",
+      "gameObjectID": "7216433925976541974",
+      "line": 27666,
+      "parentTransformID": "1071285649",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "4478488665504184053",
+      "reason": "Enabled legacy floor BoxCollider support; top changes 0 -> .015; keep renderer disabled.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": -0.25,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": -3.73675,
+        "y": -0.235,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": -0.25,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 24.0,
+          "y": 0.5,
+          "z": 21.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -3.73675,
+          "y": -0.235,
+          "z": -0.45
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 24.0,
+          "y": 0.5,
+          "z": 21.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/FloorMirror",
+      "transformID": "3160328343413584437",
+      "gameObjectID": "3991542897668419689",
+      "line": 25577,
+      "parentTransformID": "1071285649",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "3160328343413584437",
+      "reason": "Mirror group; actual functional surface inherits this root once.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 8.4
+      },
+      "newWorldPosition": {
+        "x": 4.66325,
+        "y": 0.015,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 8.4
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.4,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 4.66325,
+          "y": 0.015,
+          "z": -0.45
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.4,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/FloorMirror/BaseRail",
+      "transformID": "7266811722814137258",
+      "gameObjectID": "7971398832012468798",
+      "line": 30301,
+      "parentTransformID": "3160328343413584437",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "3160328343413584437",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.16,
+        "z": 8.32
+      },
+      "newWorldPosition": {
+        "x": 4.58325,
+        "y": 0.175,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.16,
+          "z": -0.08
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 5.3,
+          "y": 0.32,
+          "z": 0.3
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.16,
+          "z": -0.08
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 5.3,
+          "y": 0.32,
+          "z": 0.3
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/FloorMirror/Enter the mirror",
+      "transformID": "6255497163212629404",
+      "gameObjectID": "7590560912752551992",
+      "line": 28909,
+      "parentTransformID": "3160328343413584437",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "3160328343413584437",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 8.4
+      },
+      "newWorldPosition": {
+        "x": 4.66325,
+        "y": 2.015,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 2.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 4.8,
+          "y": 3.7,
+          "z": 0.12
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 2.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 4.8,
+          "y": 3.7,
+          "z": 0.12
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/FloorMirror/Foot_Left",
+      "transformID": "815635276575774851",
+      "gameObjectID": "8258581833294712274",
+      "line": 23883,
+      "parentTransformID": "3160328343413584437",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "3160328343413584437",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -3.08,
+        "y": 0.12,
+        "z": 8.52
+      },
+      "newWorldPosition": {
+        "x": 4.78325,
+        "y": 0.135,
+        "z": 2.63
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -2.2,
+          "y": 0.12,
+          "z": 0.12
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.32,
+          "y": 0.24,
+          "z": 1.1
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -2.2,
+          "y": 0.12,
+          "z": 0.12
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.32,
+          "y": 0.24,
+          "z": 1.1
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/FloorMirror/Foot_Right",
+      "transformID": "7937063115070554645",
+      "gameObjectID": "8318572901302926663",
+      "line": 30545,
+      "parentTransformID": "3160328343413584437",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "3160328343413584437",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": 3.08,
+        "y": 0.12,
+        "z": 8.52
+      },
+      "newWorldPosition": {
+        "x": 4.78325,
+        "y": 0.135,
+        "z": -3.53
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 2.2,
+          "y": 0.12,
+          "z": 0.12
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.32,
+          "y": 0.24,
+          "z": 1.1
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 2.2,
+          "y": 0.12,
+          "z": 0.12
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.32,
+          "y": 0.24,
+          "z": 1.1
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/FloorMirror/MirrorFrame",
+      "transformID": "6654396617897514776",
+      "gameObjectID": "953692275121196850",
+      "line": 29029,
+      "parentTransformID": "3160328343413584437",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "3160328343413584437",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 8.56
+      },
+      "newWorldPosition": {
+        "x": 4.82325,
+        "y": 2.015,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 2.0,
+          "z": 0.16
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 5.1,
+          "y": 4.0,
+          "z": 0.2
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 2.0,
+          "z": 0.16
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 5.1,
+          "y": 4.0,
+          "z": 0.2
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/FloorMirror/MirrorLabel",
+      "transformID": "8345673456484633809",
+      "gameObjectID": "8719381681124479530",
+      "line": 30791,
+      "parentTransformID": "3160328343413584437",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "3160328343413584437",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -3.36,
+        "y": 4.4,
+        "z": 8.28
+      },
+      "newWorldPosition": {
+        "x": 4.54325,
+        "y": 4.415,
+        "z": 2.91
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -2.4,
+          "y": 4.4,
+          "z": -0.12
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -2.4,
+          "y": 4.4,
+          "z": -0.12
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/PlacementPreview",
+      "transformID": "4478488665740845518",
+      "gameObjectID": "7216433926247357485",
+      "line": 27696,
+      "parentTransformID": "1071285649",
+      "activeSelf": "0",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "Unreferenced legacy PlacementPreview; RoomInteractor.preview=0. Runtime preview uses live object pose.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.55,
+          "y": 0.55,
+          "z": 0.55
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.55,
+          "y": 0.55,
+          "z": 0.55
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/StudentSupplies/SuitcasePickup",
+      "transformID": "1878240346",
+      "gameObjectID": "1878240345",
+      "line": 20538,
+      "parentTransformID": "447682192",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "1878240346",
+      "reason": "Suitcase functional root; preserve collider/visual local TRS.",
+      "oldWorldPosition": {
+        "x": -3.85,
+        "y": 0.45,
+        "z": 7.03
+      },
+      "newWorldPosition": {
+        "x": 3.29325,
+        "y": 0.465,
+        "z": 3.4
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -3.85,
+          "y": 0.45,
+          "z": 7.03
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 3.29325,
+          "y": 0.465,
+          "z": 3.4
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual",
+      "transformID": "2113338569",
+      "gameObjectID": null,
+      "line": 23291,
+      "parentTransformID": "1878240346",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1878240346",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -3.85,
+        "y": 0.45,
+        "z": 7.03
+      },
+      "newWorldPosition": {
+        "x": 3.29325,
+        "y": 0.465,
+        "z": 3.4
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true,
+      "prefabInstanceID": "2113338568",
+      "sourceTransformID": "6326289511022662987",
+      "sourceGameObjectID": "2628945692678139715",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_suitcase.prefab",
+      "sourceGUID": "1edddced1e69d7a4a8a34e354b650ee6"
+    },
+    {
+      "path": "_Room3D/StudentSupplies/SuitcasePickup/Handle",
+      "transformID": "1587707441",
+      "gameObjectID": "1587707440",
+      "line": 17573,
+      "parentTransformID": "1878240346",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1878240346",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -3.85,
+        "y": 0.9,
+        "z": 7.03
+      },
+      "newWorldPosition": {
+        "x": 3.29325,
+        "y": 0.915,
+        "z": 3.4
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.45,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.45,
+          "y": 0.2,
+          "z": 0.12
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.45,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 0.45,
+          "y": 0.2,
+          "z": 0.12
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/StudentSupplies/SuitcasePickup/Shell",
+      "transformID": "1952055814",
+      "gameObjectID": "1952055813",
+      "line": 21316,
+      "parentTransformID": "1878240346",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1878240346",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -3.85,
+        "y": 0.45,
+        "z": 7.03
+      },
+      "newWorldPosition": {
+        "x": 3.29325,
+        "y": 0.465,
+        "z": 3.4
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.2,
+          "y": 0.7,
+          "z": 0.7
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.2,
+          "y": 0.7,
+          "z": 0.7
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model",
+      "transformID": "171447674",
+      "gameObjectID": "171447673",
+      "line": 2047,
+      "parentTransformID": "1071285649",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "Adult model wrapper stays identity; re-exported geometry is already rebased.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture",
+      "transformID": "1920699182",
+      "gameObjectID": null,
+      "line": 21178,
+      "parentTransformID": "171447674",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "AnimatedFurniture wrapper stays identity when rebuilt from rebased motion manifest.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true,
+      "prefabInstanceID": "1920699181",
+      "sourceTransformID": "6354761879537618245",
+      "sourceGameObjectID": "2252036997578921325",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37"
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/Slippers",
+      "transformID": "1120902183",
+      "gameObjectID": null,
+      "line": 13364,
+      "parentTransformID": "171447674",
+      "activeSelf": "1",
+      "action": "retire_legacy_wrapper_when_importing_new_static",
+      "appliedAtTransformID": null,
+      "reason": "Retire this legacy slippers wrapper when importing DimensionAlignedExport: the new static model already includes restored slippers. Rigid migration is an alternative only if that new static geometry is deliberately omitted.",
+      "oldWorldPosition": {
+        "x": 2.58,
+        "y": 0.004,
+        "z": 1.6
+      },
+      "newWorldPosition": {
+        "x": 2.58,
+        "y": 0.004,
+        "z": 1.6
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 2.58,
+          "y": 0.004,
+          "z": 1.6
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": 0.7071068,
+          "z": -0.0,
+          "w": 0.7071068
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 2.58,
+          "y": 0.004,
+          "z": 1.6
+        },
+        "Rotation": {
+          "x": -0.0,
+          "y": 0.7071068,
+          "z": -0.0,
+          "w": 0.7071068
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true,
+      "prefabInstanceID": "1120902182",
+      "sourceTransformID": "1866929194062609979",
+      "sourceGameObjectID": "22164462225560541",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Slippers.prefab",
+      "sourceGUID": "3cdb95b58e2911c40a0ea3ffef870a63",
+      "alternativeOnlyIfStaticSlippersOmitted": {
+        "worldPosition": {
+          "x": -2.13675,
+          "y": 0.019,
+          "z": -3.03
+        },
+        "worldQuaternion": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "warning": "Choose retirement OR alternative rigid migration, never both copies. Default integration choice is retirement."
+      }
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom",
+      "transformID": "365417112",
+      "gameObjectID": null,
+      "line": 7244,
+      "parentTransformID": "171447674",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "StaticRoom wrapper stays identity; use rebased imported FBX.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true,
+      "prefabInstanceID": "365417111",
+      "sourceTransformID": "2050586706291214239",
+      "sourceGameObjectID": "1744299004724458032",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Static.prefab",
+      "sourceGUID": "53d6c0084686ae449bde3ccb65181d53"
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting",
+      "transformID": "1054802949",
+      "gameObjectID": "1054802948",
+      "line": 12578,
+      "parentTransformID": "171447674",
+      "activeSelf": "1",
+      "action": "set_root_world_TRS",
+      "appliedAtTransformID": "1054802949",
+      "reason": "Existing room light group, if retained rather than regenerated; move once, preserve photometric parameters.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": -3.73675,
+        "y": 0.015,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.7071067812,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -3.73675,
+          "y": 0.015,
+          "z": -0.45
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.7071067812,
+          "z": 0.0,
+          "w": 0.7071067812
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Back",
+      "transformID": "1443809932",
+      "gameObjectID": "1443809931",
+      "line": 16575,
+      "parentTransformID": "1054802949",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1054802949",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 4.25,
+        "z": 6.5
+      },
+      "newWorldPosition": {
+        "x": 2.76325,
+        "y": 4.265,
+        "z": -0.45
+      },
+      "oldWorldQuaternion": {
+        "x": 0.7071067812,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "newWorldQuaternion": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": -0.5,
+        "w": 0.5
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 4.25,
+          "z": 6.5
+        },
+        "Rotation": {
+          "x": 0.7071068,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 0.7071068
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 4.25,
+          "z": 6.5
+        },
+        "Rotation": {
+          "x": 0.7071068,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 0.7071068
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Left",
+      "transformID": "1426028851",
+      "gameObjectID": "1426028850",
+      "line": 16250,
+      "parentTransformID": "1054802949",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1054802949",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -3.5,
+        "y": 4.25,
+        "z": 2.5
+      },
+      "newWorldPosition": {
+        "x": -1.23675,
+        "y": 4.265,
+        "z": 3.05
+      },
+      "oldWorldQuaternion": {
+        "x": 0.7071067812,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "newWorldQuaternion": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": -0.5,
+        "w": 0.5
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -3.5,
+          "y": 4.25,
+          "z": 2.5
+        },
+        "Rotation": {
+          "x": 0.7071068,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 0.7071068
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -3.5,
+          "y": 4.25,
+          "z": 2.5
+        },
+        "Rotation": {
+          "x": 0.7071068,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 0.7071068
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Right",
+      "transformID": "1455185380",
+      "gameObjectID": "1455185379",
+      "line": 16900,
+      "parentTransformID": "1054802949",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1054802949",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": 3.4,
+        "y": 4.25,
+        "z": 2.5
+      },
+      "newWorldPosition": {
+        "x": -1.23675,
+        "y": 4.265,
+        "z": -3.85
+      },
+      "oldWorldQuaternion": {
+        "x": 0.7071067812,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.7071067812
+      },
+      "newWorldQuaternion": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": -0.5,
+        "w": 0.5
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 3.4,
+          "y": 4.25,
+          "z": 2.5
+        },
+        "Rotation": {
+          "x": 0.7071068,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 0.7071068
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 3.4,
+          "y": 4.25,
+          "z": 2.5
+        },
+        "Rotation": {
+          "x": 0.7071068,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 0.7071068
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Window_Daylight",
+      "transformID": "505798618",
+      "gameObjectID": "505798617",
+      "line": 8421,
+      "parentTransformID": "1054802949",
+      "activeSelf": "1",
+      "action": "inherit_root_do_not_edit_local",
+      "appliedAtTransformID": "1054802949",
+      "reason": "Inherited rigid transform; local TRS unchanged.",
+      "oldWorldPosition": {
+        "x": -14.839056,
+        "y": 10.949772,
+        "z": -15.72368
+      },
+      "newWorldPosition": {
+        "x": -19.46043,
+        "y": 10.964772,
+        "z": 14.389056
+      },
+      "oldWorldQuaternion": {
+        "x": 0.2182091575,
+        "y": 0.3046189964,
+        "z": -0.0719107892,
+        "w": 0.9243488892
+      },
+      "newWorldQuaternion": {
+        "x": 0.1034485683,
+        "y": 0.8690115258,
+        "z": -0.2051457816,
+        "w": 0.4382152097
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": -14.839056,
+          "y": 10.949772,
+          "z": -15.72368
+        },
+        "Rotation": {
+          "x": 0.21820916,
+          "y": 0.304619,
+          "z": -0.07191079,
+          "w": 0.9243489
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": -14.839056,
+          "y": 10.949772,
+          "z": -15.72368
+        },
+        "Rotation": {
+          "x": 0.21820916,
+          "y": 0.304619,
+          "z": -0.07191079,
+          "w": 0.9243489
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    },
+    {
+      "path": "_Systems/MirrorProjection",
+      "transformID": "3996590171798446130",
+      "gameObjectID": "6482076794457954955",
+      "line": 27386,
+      "parentTransformID": "4590322543392194495",
+      "activeSelf": "1",
+      "action": "keep",
+      "appliedAtTransformID": null,
+      "reason": "MirrorProjection controller, not a physical plane. Preserve references/scalars.",
+      "oldWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "newWorldPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "newWorldQuaternion": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "oldLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "newLocalTRS": {
+        "Position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "localScaleUnchanged": true
+    }
+  ],
+  "serializedWorldFields": [
+    {
+      "componentID": "73526482",
+      "path": "_Room3D/BookProjector_Islands",
+      "field": "homePosition",
+      "old": {
+        "x": -4.4,
+        "y": 0.842,
+        "z": -0.29
+      },
+      "new": {
+        "x": -4.02675,
+        "y": 0.857,
+        "z": 3.95
+      },
+      "action": "set_world_vector",
+      "line": 706,
+      "note": "CarryableBlock caches homePosition in initialization; required for ReturnHome."
+    },
+    {
+      "componentID": "73526482",
+      "path": "_Room3D/BookProjector_Islands",
+      "field": "placedPosition",
+      "old": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "new": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "action": "preserve_zero_default",
+      "line": 706,
+      "note": "LabInteractable.placedPosition has no runtime reader; preserve zero defaults."
+    },
+    {
+      "componentID": "488131847",
+      "path": "_Room3D/BookProjector_Climb",
+      "field": "homePosition",
+      "old": {
+        "x": -5.6,
+        "y": 0.842,
+        "z": -0.29
+      },
+      "new": {
+        "x": -4.02675,
+        "y": 0.857,
+        "z": 5.15
+      },
+      "action": "set_world_vector",
+      "line": 8358,
+      "note": "CarryableBlock caches homePosition in initialization; required for ReturnHome."
+    },
+    {
+      "componentID": "488131847",
+      "path": "_Room3D/BookProjector_Climb",
+      "field": "placedPosition",
+      "old": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "new": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "action": "preserve_zero_default",
+      "line": 8358,
+      "note": "LabInteractable.placedPosition has no runtime reader; preserve zero defaults."
+    },
+    {
+      "componentID": "1015985629",
+      "path": "_Room3D/AdultSupplies/MousePickup",
+      "field": "homePosition",
+      "old": {
+        "x": -5.515,
+        "y": 1.04,
+        "z": 5.59
+      },
+      "new": {
+        "x": 1.85325,
+        "y": 1.055,
+        "z": 5.065
+      },
+      "action": "set_world_vector",
+      "line": 12215,
+      "note": "CarryableBlock caches homePosition in initialization; required for ReturnHome."
+    },
+    {
+      "componentID": "1015985629",
+      "path": "_Room3D/AdultSupplies/MousePickup",
+      "field": "placedPosition",
+      "old": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "new": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "action": "preserve_zero_default",
+      "line": 12215,
+      "note": "LabInteractable.placedPosition has no runtime reader; preserve zero defaults."
+    },
+    {
+      "componentID": "1817930373",
+      "path": "_Room3D/AdultSupplies/WorkDocuments",
+      "field": "homePosition",
+      "old": {
+        "x": -5.515,
+        "y": 1.0,
+        "z": 7.69
+      },
+      "new": {
+        "x": 3.95325,
+        "y": 1.015,
+        "z": 5.065
+      },
+      "action": "set_world_vector",
+      "line": 19827,
+      "note": "CarryableBlock caches homePosition in initialization; required for ReturnHome."
+    },
+    {
+      "componentID": "1817930373",
+      "path": "_Room3D/AdultSupplies/WorkDocuments",
+      "field": "placedPosition",
+      "old": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "new": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "action": "preserve_zero_default",
+      "line": 19827,
+      "note": "LabInteractable.placedPosition has no runtime reader; preserve zero defaults."
+    },
+    {
+      "componentID": "1878240347",
+      "path": "_Room3D/StudentSupplies/SuitcasePickup",
+      "field": "homePosition",
+      "old": {
+        "x": -3.85,
+        "y": 0.45,
+        "z": 7.03
+      },
+      "new": {
+        "x": 3.29325,
+        "y": 0.465,
+        "z": 3.4
+      },
+      "action": "set_world_vector",
+      "line": 20556,
+      "note": "CarryableBlock caches homePosition in initialization; required for ReturnHome."
+    },
+    {
+      "componentID": "1878240347",
+      "path": "_Room3D/StudentSupplies/SuitcasePickup",
+      "field": "placedPosition",
+      "old": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "new": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "action": "preserve_zero_default",
+      "line": 20556,
+      "note": "LabInteractable.placedPosition has no runtime reader; preserve zero defaults."
+    },
+    {
+      "componentID": "8010318981435646899",
+      "path": "_Room3D/FloorMirror/Enter the mirror",
+      "field": "homePosition",
+      "old": {
+        "x": 0.0,
+        "y": 2.0,
+        "z": 8.4
+      },
+      "new": {
+        "x": 4.66325,
+        "y": 2.015,
+        "z": -0.45
+      },
+      "action": "set_world_vector",
+      "line": 30579,
+      "note": "CarryableBlock caches homePosition in initialization; required for ReturnHome."
+    },
+    {
+      "componentID": "8010318981435646899",
+      "path": "_Room3D/FloorMirror/Enter the mirror",
+      "field": "placedPosition",
+      "old": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "new": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "action": "preserve_zero_default",
+      "line": 30579,
+      "note": "LabInteractable.placedPosition has no runtime reader; preserve zero defaults."
+    },
+    {
+      "prefabInstanceID": "1920699181",
+      "sourceComponentID": "234744169842489121",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGameObjectName": "Adult_WorkDesk_Drawer_Upper",
+      "partId": "Adult_WorkDesk_Drawer_Upper",
+      "field": "homePosition",
+      "old": {
+        "x": -4.025,
+        "y": 0.675,
+        "z": 5.815
+      },
+      "new": {
+        "x": 4.093249320983887,
+        "y": 0.6899999976158142,
+        "z": 3.5749988555908203
+      },
+      "action": "refresh_from_new_package_closedTransformUnity",
+      "oldFieldIsAuthoritativePose": false,
+      "doNotUseMechanicalDeltaOfStaleField": {
+        "x": 2.07825,
+        "y": 0.69,
+        "z": 3.575
+      },
+      "currentEffectiveClosedPosition": {
+        "x": -4.024999,
+        "y": 0.675,
+        "z": 7.83
+      },
+      "note": "Old field is stale serialized metadata, NOT current closed pose. Refresh from DimensionAlignedExport/Furniture_Animations.json closedTransformUnity; rebuilding only prefab does not remove scene overrides."
+    },
+    {
+      "prefabInstanceID": "1920699181",
+      "sourceComponentID": "234744169842489121",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGameObjectName": "Adult_WorkDesk_Drawer_Upper",
+      "partId": "Adult_WorkDesk_Drawer_Upper",
+      "field": "placedPosition",
+      "old": {
+        "x": -4.025,
+        "y": 0.675,
+        "z": 5.815
+      },
+      "new": {
+        "x": 4.093249320983887,
+        "y": 0.6899999976158142,
+        "z": 3.5749988555908203
+      },
+      "action": "refresh_from_new_package_closedTransformUnity",
+      "oldFieldIsAuthoritativePose": false,
+      "doNotUseMechanicalDeltaOfStaleField": {
+        "x": 2.07825,
+        "y": 0.69,
+        "z": 3.575
+      },
+      "currentEffectiveClosedPosition": {
+        "x": -4.024999,
+        "y": 0.675,
+        "z": 7.83
+      },
+      "note": "Old field is stale serialized metadata, NOT current closed pose. Refresh from DimensionAlignedExport/Furniture_Animations.json closedTransformUnity; rebuilding only prefab does not remove scene overrides."
+    },
+    {
+      "prefabInstanceID": "1920699181",
+      "sourceComponentID": "4268789097128444654",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGameObjectName": "Adult_Archive_Door_Left",
+      "partId": "Adult_Archive_Door_Left",
+      "field": "homePosition",
+      "old": {
+        "x": 4.752001,
+        "y": 0.278,
+        "z": 6.674001
+      },
+      "new": {
+        "x": 2.937253475189209,
+        "y": 0.2929999828338623,
+        "z": -5.202001571655273
+      },
+      "action": "refresh_from_new_package_closedTransformUnity",
+      "oldFieldIsAuthoritativePose": false,
+      "doNotUseMechanicalDeltaOfStaleField": {
+        "x": 2.937251,
+        "y": 0.293,
+        "z": -5.202001
+      },
+      "currentEffectiveClosedPosition": {
+        "x": 4.752001,
+        "y": 0.278,
+        "z": 6.674001
+      },
+      "note": "Old field is stale serialized metadata, NOT current closed pose. Refresh from DimensionAlignedExport/Furniture_Animations.json closedTransformUnity; rebuilding only prefab does not remove scene overrides."
+    },
+    {
+      "prefabInstanceID": "1920699181",
+      "sourceComponentID": "4268789097128444654",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGameObjectName": "Adult_Archive_Door_Left",
+      "partId": "Adult_Archive_Door_Left",
+      "field": "placedPosition",
+      "old": {
+        "x": 4.752001,
+        "y": 0.278,
+        "z": 6.674001
+      },
+      "new": {
+        "x": 2.937253475189209,
+        "y": 0.2929999828338623,
+        "z": -5.202001571655273
+      },
+      "action": "refresh_from_new_package_closedTransformUnity",
+      "oldFieldIsAuthoritativePose": false,
+      "doNotUseMechanicalDeltaOfStaleField": {
+        "x": 2.937251,
+        "y": 0.293,
+        "z": -5.202001
+      },
+      "currentEffectiveClosedPosition": {
+        "x": 4.752001,
+        "y": 0.278,
+        "z": 6.674001
+      },
+      "note": "Old field is stale serialized metadata, NOT current closed pose. Refresh from DimensionAlignedExport/Furniture_Animations.json closedTransformUnity; rebuilding only prefab does not remove scene overrides."
+    },
+    {
+      "prefabInstanceID": "1920699181",
+      "sourceComponentID": "8453668781994539146",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGameObjectName": "Adult_WorkDesk_Drawer_Lower",
+      "partId": "Adult_WorkDesk_Drawer_Lower",
+      "field": "homePosition",
+      "old": {
+        "x": -4.025,
+        "y": 0.305,
+        "z": 5.815
+      },
+      "new": {
+        "x": 4.093249320983887,
+        "y": 0.3199999928474426,
+        "z": 3.5749988555908203
+      },
+      "action": "refresh_from_new_package_closedTransformUnity",
+      "oldFieldIsAuthoritativePose": false,
+      "doNotUseMechanicalDeltaOfStaleField": {
+        "x": 2.07825,
+        "y": 0.32,
+        "z": 3.575
+      },
+      "currentEffectiveClosedPosition": {
+        "x": -4.024999,
+        "y": 0.305,
+        "z": 7.83
+      },
+      "note": "Old field is stale serialized metadata, NOT current closed pose. Refresh from DimensionAlignedExport/Furniture_Animations.json closedTransformUnity; rebuilding only prefab does not remove scene overrides."
+    },
+    {
+      "prefabInstanceID": "1920699181",
+      "sourceComponentID": "8453668781994539146",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGameObjectName": "Adult_WorkDesk_Drawer_Lower",
+      "partId": "Adult_WorkDesk_Drawer_Lower",
+      "field": "placedPosition",
+      "old": {
+        "x": -4.025,
+        "y": 0.305,
+        "z": 5.815
+      },
+      "new": {
+        "x": 4.093249320983887,
+        "y": 0.3199999928474426,
+        "z": 3.5749988555908203
+      },
+      "action": "refresh_from_new_package_closedTransformUnity",
+      "oldFieldIsAuthoritativePose": false,
+      "doNotUseMechanicalDeltaOfStaleField": {
+        "x": 2.07825,
+        "y": 0.32,
+        "z": 3.575
+      },
+      "currentEffectiveClosedPosition": {
+        "x": -4.024999,
+        "y": 0.305,
+        "z": 7.83
+      },
+      "note": "Old field is stale serialized metadata, NOT current closed pose. Refresh from DimensionAlignedExport/Furniture_Animations.json closedTransformUnity; rebuilding only prefab does not remove scene overrides."
+    },
+    {
+      "prefabInstanceID": "1920699181",
+      "sourceComponentID": "9070838160273476370",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGameObjectName": "Adult_Archive_Door_Right",
+      "partId": "Adult_Archive_Door_Right",
+      "field": "homePosition",
+      "old": {
+        "x": 4.752002,
+        "y": 0.278,
+        "z": 4.6470013
+      },
+      "new": {
+        "x": 0.9102535247802734,
+        "y": 0.2929999828338623,
+        "z": -5.202001571655273
+      },
+      "action": "refresh_from_new_package_closedTransformUnity",
+      "oldFieldIsAuthoritativePose": false,
+      "doNotUseMechanicalDeltaOfStaleField": {
+        "x": 0.9102513,
+        "y": 0.293,
+        "z": -5.202002
+      },
+      "currentEffectiveClosedPosition": {
+        "x": 4.752002,
+        "y": 0.278,
+        "z": 4.6470013
+      },
+      "note": "Old field is stale serialized metadata, NOT current closed pose. Refresh from DimensionAlignedExport/Furniture_Animations.json closedTransformUnity; rebuilding only prefab does not remove scene overrides."
+    },
+    {
+      "prefabInstanceID": "1920699181",
+      "sourceComponentID": "9070838160273476370",
+      "sourceGUID": "bc24bc977239d6d4a86a287e61102a37",
+      "sourceAsset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "sourceGameObjectName": "Adult_Archive_Door_Right",
+      "partId": "Adult_Archive_Door_Right",
+      "field": "placedPosition",
+      "old": {
+        "x": 4.752002,
+        "y": 0.278,
+        "z": 4.6470013
+      },
+      "new": {
+        "x": 0.9102535247802734,
+        "y": 0.2929999828338623,
+        "z": -5.202001571655273
+      },
+      "action": "refresh_from_new_package_closedTransformUnity",
+      "oldFieldIsAuthoritativePose": false,
+      "doNotUseMechanicalDeltaOfStaleField": {
+        "x": 0.9102513,
+        "y": 0.293,
+        "z": -5.202002
+      },
+      "currentEffectiveClosedPosition": {
+        "x": 4.752002,
+        "y": 0.278,
+        "z": 4.6470013
+      },
+      "note": "Old field is stale serialized metadata, NOT current closed pose. Refresh from DimensionAlignedExport/Furniture_Animations.json closedTransformUnity; rebuilding only prefab does not remove scene overrides."
+    }
+  ],
+  "derivedRuntimeAnchors": [
+    {
+      "name": "book placement plane",
+      "serializedTransform": null,
+      "oldPointUnity": {
+        "x": 0,
+        "y": 2,
+        "z": 6.9
+      },
+      "newPointUnity": {
+        "x": 3.16325,
+        "y": 2.015,
+        "z": -0.45
+      },
+      "oldNormalUnity": [
+        0,
+        0,
+        1
+      ],
+      "newNormalUnity": [
+        1,
+        0,
+        0
+      ],
+      "basis": "RoomInteractor.cs:262; mirror.position - mirror.forward * placementMirrorDistance (1.5). Recomputed on BeginPlacement; do not serialize an extra anchor."
+    },
+    {
+      "name": "stored book / ejection basis",
+      "serializedTransform": null,
+      "basis": "CarryableBlock.cs:104-148 stores mirrorSurface reference, computes surface inverse/forward when ejecting. Cached HomePosition/HomeRotation populated before play from migrated root/homePosition."
+    },
+    {
+      "name": "mirror return view",
+      "serializedTransform": null,
+      "basis": "MirrorTransition.cs:105-123 and 176-194 uses actual mirror/lens and RoomMotor.GroundedEyePosition; GroundedEyePosition raycasts floor (RoomMotor.cs:35-79). Rigid D preserves the relative pose; no saved return point exists."
+    },
+    {
+      "name": "2D projection plane and checkpoint anchors",
+      "action": "keep",
+      "basis": "MirrorProjection.cs:424-466 maps mirror-local shape to sideCamera/worldCenter; CheckpointService.cs:15-17 and stageSpawns refer to side world. Do not rotate/translate those."
+    }
+  ],
+  "furnitureCurrentVersusCanonicalClosed": {
+    "Adult_WorkDesk_Drawer_Upper": {
+      "asset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_WorkDesk_Drawer_Upper.prefab",
+      "sourceRootTransformID": "7858619411874653282",
+      "sourceRootLocalTRS": {
+        "Position": {
+          "x": -4.024999,
+          "y": 0.675,
+          "z": 7.83
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": -0.70710665,
+          "z": 0.0,
+          "w": 0.7071069
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "effectiveClosedTRSInCurrentAggregate": {
+        "Position": {
+          "x": -4.024999,
+          "y": 0.675,
+          "z": 7.83
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": -0.70710665,
+          "z": 0.0,
+          "w": 0.7071069
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "aggregateRootOverrides": [
+        {
+          "target": 7858619411874653282,
+          "guid": "b50970f60c6d573408e930406af16d41",
+          "property": "m_LocalPosition.x",
+          "value": "-4.024999",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7858619411874653282,
+          "guid": "b50970f60c6d573408e930406af16d41",
+          "property": "m_LocalPosition.y",
+          "value": "0.675",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7858619411874653282,
+          "guid": "b50970f60c6d573408e930406af16d41",
+          "property": "m_LocalPosition.z",
+          "value": "7.83",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7858619411874653282,
+          "guid": "b50970f60c6d573408e930406af16d41",
+          "property": "m_LocalRotation.w",
+          "value": "0.7071069",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7858619411874653282,
+          "guid": "b50970f60c6d573408e930406af16d41",
+          "property": "m_LocalRotation.x",
+          "value": "0",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7858619411874653282,
+          "guid": "b50970f60c6d573408e930406af16d41",
+          "property": "m_LocalRotation.y",
+          "value": "-0.70710665",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7858619411874653282,
+          "guid": "b50970f60c6d573408e930406af16d41",
+          "property": "m_LocalRotation.z",
+          "value": "0",
+          "objectReference": "{fileID: 0}"
+        }
+      ],
+      "authoritativeNewClosedTransformUnity": {
+        "positionUnity": {
+          "x": 4.093249320983887,
+          "y": 0.6899999976158142,
+          "z": 3.5749988555908203
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 1.1920928955078125e-07,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": 1.3660378340025502e-05,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            2.384185791015625e-07,
+            0.0,
+            4.093249320983887
+          ],
+          [
+            -2.384185791015625e-07,
+            1.0,
+            0.0,
+            3.5749988555908203
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.6899999976158142
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "note": "Use new package closedTransformUnity directly; no second D. Saved metadata may predate current nested-prefab pose."
+    },
+    "Adult_WorkDesk_Drawer_Lower": {
+      "asset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_WorkDesk_Drawer_Lower.prefab",
+      "sourceRootTransformID": "6526148643541397946",
+      "sourceRootLocalTRS": {
+        "Position": {
+          "x": -4.024999,
+          "y": 0.305,
+          "z": 7.83
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": -0.70710665,
+          "z": 0.0,
+          "w": 0.7071069
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "effectiveClosedTRSInCurrentAggregate": {
+        "Position": {
+          "x": -4.024999,
+          "y": 0.305,
+          "z": 7.83
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": -0.70710665,
+          "z": 0.0,
+          "w": 0.7071069
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "aggregateRootOverrides": [
+        {
+          "target": 6526148643541397946,
+          "guid": "38a8a478ba8683245a6507a5d471e4a4",
+          "property": "m_LocalPosition.x",
+          "value": "-4.024999",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 6526148643541397946,
+          "guid": "38a8a478ba8683245a6507a5d471e4a4",
+          "property": "m_LocalPosition.y",
+          "value": "0.305",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 6526148643541397946,
+          "guid": "38a8a478ba8683245a6507a5d471e4a4",
+          "property": "m_LocalPosition.z",
+          "value": "7.83",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 6526148643541397946,
+          "guid": "38a8a478ba8683245a6507a5d471e4a4",
+          "property": "m_LocalRotation.w",
+          "value": "0.7071069",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 6526148643541397946,
+          "guid": "38a8a478ba8683245a6507a5d471e4a4",
+          "property": "m_LocalRotation.x",
+          "value": "0",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 6526148643541397946,
+          "guid": "38a8a478ba8683245a6507a5d471e4a4",
+          "property": "m_LocalRotation.y",
+          "value": "-0.70710665",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 6526148643541397946,
+          "guid": "38a8a478ba8683245a6507a5d471e4a4",
+          "property": "m_LocalRotation.z",
+          "value": "0",
+          "objectReference": "{fileID: 0}"
+        }
+      ],
+      "authoritativeNewClosedTransformUnity": {
+        "positionUnity": {
+          "x": 4.093249320983887,
+          "y": 0.3199999928474426,
+          "z": 3.5749988555908203
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 1.1920928955078125e-07,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": 1.3660378340025502e-05,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            2.384185791015625e-07,
+            0.0,
+            4.093249320983887
+          ],
+          [
+            -2.384185791015625e-07,
+            1.0,
+            0.0,
+            3.5749988555908203
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.3199999928474426
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "note": "Use new package closedTransformUnity directly; no second D. Saved metadata may predate current nested-prefab pose."
+    },
+    "Adult_Archive_Door_Left": {
+      "asset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_Archive_Door_Left.prefab",
+      "sourceRootTransformID": "7661887784759706107",
+      "sourceRootLocalTRS": {
+        "Position": {
+          "x": 4.752001,
+          "y": 0.278,
+          "z": 6.674001
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.70710665,
+          "z": 0.0,
+          "w": 0.7071069
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "effectiveClosedTRSInCurrentAggregate": {
+        "Position": {
+          "x": 4.752001,
+          "y": 0.278,
+          "z": 6.674001
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.70710665,
+          "z": 0.0,
+          "w": 0.7071069
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "aggregateRootOverrides": [
+        {
+          "target": 7661887784759706107,
+          "guid": "183dabd7fcd35d14e8bf359a0a9669b3",
+          "property": "m_LocalPosition.x",
+          "value": "4.752001",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7661887784759706107,
+          "guid": "183dabd7fcd35d14e8bf359a0a9669b3",
+          "property": "m_LocalPosition.y",
+          "value": "0.278",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7661887784759706107,
+          "guid": "183dabd7fcd35d14e8bf359a0a9669b3",
+          "property": "m_LocalPosition.z",
+          "value": "6.674001",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7661887784759706107,
+          "guid": "183dabd7fcd35d14e8bf359a0a9669b3",
+          "property": "m_LocalRotation.w",
+          "value": "0.7071069",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7661887784759706107,
+          "guid": "183dabd7fcd35d14e8bf359a0a9669b3",
+          "property": "m_LocalRotation.x",
+          "value": "0",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7661887784759706107,
+          "guid": "183dabd7fcd35d14e8bf359a0a9669b3",
+          "property": "m_LocalRotation.y",
+          "value": "0.70710665",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 7661887784759706107,
+          "guid": "183dabd7fcd35d14e8bf359a0a9669b3",
+          "property": "m_LocalRotation.z",
+          "value": "0",
+          "objectReference": "{fileID: 0}"
+        }
+      ],
+      "authoritativeNewClosedTransformUnity": {
+        "positionUnity": {
+          "x": 2.937253475189209,
+          "y": 0.2929999828338623,
+          "z": -5.202001571655273
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 1.351025389340066e-07
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": 179.999991348578,
+        "worldMatrixBlender": [
+          [
+            -1.0,
+            2.702050778680132e-07,
+            0.0,
+            2.937253475189209
+          ],
+          [
+            -2.702050778680132e-07,
+            -1.0,
+            0.0,
+            -5.202001571655273
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.2929999828338623
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "note": "Use new package closedTransformUnity directly; no second D. Saved metadata may predate current nested-prefab pose."
+    },
+    "Adult_Archive_Door_Right": {
+      "asset": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_Archive_Door_Right.prefab",
+      "sourceRootTransformID": "2316781857665625452",
+      "sourceRootLocalTRS": {
+        "Position": {
+          "x": 4.752002,
+          "y": 0.278,
+          "z": 4.6470013
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.70710665,
+          "z": 0.0,
+          "w": 0.7071069
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "effectiveClosedTRSInCurrentAggregate": {
+        "Position": {
+          "x": 4.752002,
+          "y": 0.278,
+          "z": 4.6470013
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.70710665,
+          "z": 0.0,
+          "w": 0.7071069
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "aggregateRootOverrides": [
+        {
+          "target": 2316781857665625452,
+          "guid": "9ebb470b02edb29418bf04fbb08abfd6",
+          "property": "m_LocalPosition.x",
+          "value": "4.752002",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 2316781857665625452,
+          "guid": "9ebb470b02edb29418bf04fbb08abfd6",
+          "property": "m_LocalPosition.y",
+          "value": "0.278",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 2316781857665625452,
+          "guid": "9ebb470b02edb29418bf04fbb08abfd6",
+          "property": "m_LocalPosition.z",
+          "value": "4.6470013",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 2316781857665625452,
+          "guid": "9ebb470b02edb29418bf04fbb08abfd6",
+          "property": "m_LocalRotation.w",
+          "value": "0.7071069",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 2316781857665625452,
+          "guid": "9ebb470b02edb29418bf04fbb08abfd6",
+          "property": "m_LocalRotation.x",
+          "value": "0",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 2316781857665625452,
+          "guid": "9ebb470b02edb29418bf04fbb08abfd6",
+          "property": "m_LocalRotation.y",
+          "value": "0.70710665",
+          "objectReference": "{fileID: 0}"
+        },
+        {
+          "target": 2316781857665625452,
+          "guid": "9ebb470b02edb29418bf04fbb08abfd6",
+          "property": "m_LocalRotation.z",
+          "value": "0",
+          "objectReference": "{fileID: 0}"
+        }
+      ],
+      "authoritativeNewClosedTransformUnity": {
+        "positionUnity": {
+          "x": 0.9102535247802734,
+          "y": 0.2929999828338623,
+          "z": -5.202001571655273
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 1.351025389340066e-07
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": 179.999991348578,
+        "worldMatrixBlender": [
+          [
+            -1.0,
+            2.702050778680132e-07,
+            0.0,
+            0.9102535247802734
+          ],
+          [
+            -2.702050778680132e-07,
+            -1.0,
+            0.0,
+            -5.202001571655273
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.2929999828338623
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "note": "Use new package closedTransformUnity directly; no second D. Saved metadata may predate current nested-prefab pose."
+    }
+  },
+  "projectionContractsUnchanged": [
+    {
+      "componentID": "488131844",
+      "class": "BookProjectionSource",
+      "unchangedFields": {
+        "projectionScale": "{x: 3.78, y: 0.39375, z: 0.7}",
+        "worldUnitsPerSourceUnit": "2.962963",
+        "previewOrthographicSize": "12.5",
+        "placementMirrorDistance": "1.5",
+        "storeInMirror": "1",
+        "projectionShape": "{fileID: 878395912}"
+      }
+    },
+    {
+      "componentID": "73526479",
+      "class": "BookProjectionSource",
+      "unchangedFields": {
+        "projectionScale": "{x: 7.056, y: 0.39375, z: 0.7}",
+        "worldUnitsPerSourceUnit": "2.962963",
+        "previewOrthographicSize": "12.5",
+        "placementMirrorDistance": "1.5",
+        "storeInMirror": "1",
+        "projectionShape": "{fileID: 692953814}"
+      }
+    }
+  ],
+  "cameraComponentGuards": [
+    {
+      "componentID": "255352509",
+      "type": 114,
+      "sha256": "e0f0e760e628ae96681b3a48baf8beb1fbacc0a704878c009bf07c031447f6c5"
+    },
+    {
+      "componentID": "256868660",
+      "type": 20,
+      "sha256": "d5bce029f8c9a6ab97976697ac18226e9e6c0d1ccfe26ef5011a5e02eac25294"
+    },
+    {
+      "componentID": "1306713387",
+      "type": 114,
+      "sha256": "3c4af27243a147b9364e15fb83f35cea814d2ba7ebf315dc2f0b7bea66d51150"
+    },
+    {
+      "componentID": "1992235050",
+      "type": 20,
+      "sha256": "9a32bcba494cdbc63f93dc35de10afb7229e788865cc76e6b0720d6cb4616e3f"
+    },
+    {
+      "componentID": "1992235052",
+      "type": 114,
+      "sha256": "0afc0c9d3069aee52098e5f7907db67b4294f44c65bcbe9485fbddaca2e710fe"
+    },
+    {
+      "componentID": "1039846417929431532",
+      "type": 114,
+      "sha256": "8045da1d3d3adb36f5ed933e814d5027733afaa0089382d214f37e14934f0f76"
+    },
+    {
+      "componentID": "2438855509897336766",
+      "type": 114,
+      "sha256": "ee0c5ba0a731adc3651bc0d7e0f5f783633940df265c7fa62636d9372b86cedb"
+    },
+    {
+      "componentID": "2919060971050763787",
+      "type": 20,
+      "sha256": "500c63c81106c16c107b8c41f853edaf11c1b634da8e20ef2c655a70e62445b9"
+    },
+    {
+      "componentID": "4842040979740384554",
+      "type": 114,
+      "sha256": "c256e8d0523c2f75b0d828d2e4272a42893565dac4e903eefbafe06461086836"
+    },
+    {
+      "componentID": "4999821226979283993",
+      "type": 20,
+      "sha256": "086dc31f3af506128eab9b2a1090001f2183a8c2daac49f37d264a75e3aab658"
+    },
+    {
+      "componentID": "6892637897740355968",
+      "type": 114,
+      "sha256": "d4b5fae2a4dd2801c43efc18bc8f63886ead5e685dae30d6f5f51ad36b798ea3"
+    },
+    {
+      "componentID": "7068914496071483168",
+      "type": 114,
+      "sha256": "7943095f96489d738d9c9f5681d1a4a085a61d5467da6a4209b4686523b5bc60"
+    },
+    {
+      "componentID": "9129023476108386114",
+      "type": 114,
+      "sha256": "9e8216276f89badb4930967709c3163828d93533ceaa9e190e2d4143aa815117"
+    }
+  ],
+  "mirrorWorldTransformGuards": [
+    {
+      "transformID": "6675625",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseStair_LowBase",
+      "sha256": "00cc108ec1b5ca8ab43d7a8d9d9e3c369322a74c3c6ec446be445efd846de7ac"
+    },
+    {
+      "transformID": "8923954",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_BossPlateau",
+      "sha256": "41078c77da1b3a1f917fee2ffa1254ae9a6b5c491639d499cb560c9ad4c6cd7d"
+    },
+    {
+      "transformID": "28820742",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossBody",
+      "sha256": "d905d7c2b62694dc8c4dfd3104d199005d8d57ed9c17a29ed553fd09dd42caf0"
+    },
+    {
+      "transformID": "46566037",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_FloatingStep",
+      "sha256": "ecee6bcc168d5481ce71e8c9610ea0c46fb465372891935337839ae23bef9162"
+    },
+    {
+      "transformID": "51456700",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterStep/SafePosition",
+      "sha256": "a38e5d480996db781a537c0f43e129d0f8cc6a7059a1d6a6942a432ae34d1729"
+    },
+    {
+      "transformID": "65469250",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeMouse/SafePosition",
+      "sha256": "01d9b877be49e871434fb00e29165c23630b23ab022a435c3e9d023140924d15"
+    },
+    {
+      "transformID": "76990567",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass/GlassPane",
+      "sha256": "f8974a11f9f70bf9b1f6c00f614ff9159e3f73c311a8b51ccd269da3fc1406e8"
+    },
+    {
+      "transformID": "91785081",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/BossLabel",
+      "sha256": "65b83533e2eedf40bdb6a23c0ca6adde6bb77f9bb38815674f6b05914f63978f"
+    },
+    {
+      "transformID": "94373224",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_SmallStep",
+      "sha256": "11bb0123b98982f460142a90345b03e0d820ad7068061c9d6b1c55541793b2dc"
+    },
+    {
+      "transformID": "104124883",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A/GateHint",
+      "sha256": "e5ce74b02cefb3369c5c00445751c7dff85d77246d34dc823240eefe724510f1"
+    },
+    {
+      "transformID": "117892670",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeMouse/Marker",
+      "sha256": "096ecdb3c1efeab1774913b16a2038e546b19f8b31be6315fd1a8d68cccdb19f"
+    },
+    {
+      "transformID": "118872151",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterStep/Marker",
+      "sha256": "c5715dc44fd23eb036f3c73d340fe588f96949845d9945cd82296a24793cf032"
+    },
+    {
+      "transformID": "119912656",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeIslands",
+      "sha256": "91ae43129491461ab893e5f8dcfe65d09641526cc2db09dbb04b98cb81c60754"
+    },
+    {
+      "transformID": "137092705",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C",
+      "sha256": "1428360e1f9502c2f7cbdfb2e4714f7cbc6453d7228ad5e5eac457c05d33fb16"
+    },
+    {
+      "transformID": "144015703",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_ArchRoof",
+      "sha256": "3272554a02acc7558b9ac84f9e22bda4273b1d06b34542a41a80c38b57d96f92"
+    },
+    {
+      "transformID": "145529645",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B",
+      "sha256": "d1f787b058e30f45a41008459f634b70cc6d5da3e22355ad1f6391a9a2c42a6e"
+    },
+    {
+      "transformID": "145911644",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D/Pressure_D/DarkRedButton",
+      "sha256": "895c61c0db9e348b4a34a202c60dd80b776aea45a4579f39ad0cf4476a3d2b1a"
+    },
+    {
+      "transformID": "156545965",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_TallStep",
+      "sha256": "8d3cd54a713fedbe37b9579013acba507eddaeb9e5392ba011dd65c677d31125"
+    },
+    {
+      "transformID": "162202892",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BossApproach",
+      "sha256": "7dcbe4f45b82e7f599a2a42cdd3d37ed294d691cc0ba2fd9d45a64c70d14c2fa"
+    },
+    {
+      "transformID": "168902401",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_EndPillar",
+      "sha256": "e14f1a940ed1b541cfa2e12b81e2d3bb98dad4cccd25eab3ccf66fc5a5e8155d"
+    },
+    {
+      "transformID": "189525844",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_ArchFloor",
+      "sha256": "ac8d327f96ab0269cd1813c98d53ec601ba7781a408206f6c55cb0fdfad4fb5a"
+    },
+    {
+      "transformID": "204217592",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass",
+      "sha256": "cf2568d76eb1b92406f00f55e7b1b1c6c1650e89ca99f7316d4e1180c1252138"
+    },
+    {
+      "transformID": "256978307",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Intro",
+      "sha256": "a5882894eeeae0cc4234c26a4ea669a1b649617598290f00bf2421f391a1c7e7"
+    },
+    {
+      "transformID": "263818821",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_LowerStart",
+      "sha256": "216d5bc29728b125ce656e7902eb08af5e9d2744fcd465837d6a83b108df5c14"
+    },
+    {
+      "transformID": "282289748",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing",
+      "sha256": "fe5f76a3ed30939395fd4f03cb1823500500ad21f783cab7b9bd29a2bf8241e2"
+    },
+    {
+      "transformID": "285552932",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival/ArrivalDesk",
+      "sha256": "129700a78e61517cdf2c848123fe5bd6e9b2cd278d1b16d4c4837ee34bad0610"
+    },
+    {
+      "transformID": "290350290",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03",
+      "sha256": "0bd06103d67d3a1f27bb27baf991516f5ab03197e6cd096e2b6c443a59233034"
+    },
+    {
+      "transformID": "292499104",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_BossPlateau",
+      "sha256": "1cedbf5bc426e503fcf259165c98e2efabd5a2063151fee24c7173bca54bad57"
+    },
+    {
+      "transformID": "295176312",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Floating_02",
+      "sha256": "b5f66d4b7875dc3adfc3e896cf19a87b098bab60fc2a4a53890cf74e0bf7cb61"
+    },
+    {
+      "transformID": "299012570",
+      "path": "_MirrorWorld/Level03_Adult/RightBoundary",
+      "sha256": "453eb4af244996e2075efbe2fabc441ce2ac2414ff287cca7f4b4b8c539eb0d6"
+    },
+    {
+      "transformID": "315593235",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C/GateHint",
+      "sha256": "5c7301482bb2f8ae89cede7cddadc8e2d3e643b7b41d1ca8cde3a31069512edd"
+    },
+    {
+      "transformID": "315808449",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass/GlassPane",
+      "sha256": "bf84e93f843827d0d07b4198543ec92a1fb34ca47db5b98e0df8c47e2cee72b3"
+    },
+    {
+      "transformID": "336293833",
+      "path": "_MirrorWorld/Level03_Adult/AdultSpawn",
+      "sha256": "5eae58f47eb3c1ee7e583aeec16db3f6641c46bfcb15982834c9b00c3e01e786"
+    },
+    {
+      "transformID": "385036359",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E/Door_E",
+      "sha256": "db596ea087d82a125e27ba9cee748b848c96da6ca4e9010b2fac627011ceffa4"
+    },
+    {
+      "transformID": "393478350",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Island_03",
+      "sha256": "78b02994d3491dfe6fdfda3e1fd5e0a1ff2beab0303935f7def5a696bb25e18d"
+    },
+    {
+      "transformID": "401082825",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterBookClimb/Marker",
+      "sha256": "d3ece42ec9533a7c2b587d64fe0f0aaed7b4b28c7d96a6ba146ed4580000f5b7"
+    },
+    {
+      "transformID": "419732561",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass/GlassHint",
+      "sha256": "dc8dc2ef4dc495cdef5c39774f775ffb89e6d1e391461cd11575c00f5a672ac3"
+    },
+    {
+      "transformID": "444563378",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Mouse01Hint",
+      "sha256": "346b2e91ebadf438cc6c144997beef38767339ce8ee4862550b4b1a6387466de"
+    },
+    {
+      "transformID": "454127461",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A/Pressure_A/DarkRedButton",
+      "sha256": "8ad19c26dbaeeac96cb54c2995caf972116020ed52cf122f75c8551a4a083872"
+    },
+    {
+      "transformID": "459248629",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival",
+      "sha256": "ba6d5aa89affd14d42555e34ff00dc8e02449202a7c2f8e0f60751e6c330c204"
+    },
+    {
+      "transformID": "464225916",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Floating_01",
+      "sha256": "07a8f7fc6102b1ad3bf23593705636772a6ec5c38c8a910c5cccd5de1385a13f"
+    },
+    {
+      "transformID": "477692918",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/ClimbShadowHint",
+      "sha256": "c2ea553e81a2ca5ca72e5d21fefd1ff59c2e9dd9ffae8dc8d414cb4907f92820"
+    },
+    {
+      "transformID": "505966278",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute",
+      "sha256": "21ccd26e24c8a337e42a8e5215c83010445025c0eb2d3ee28420e893a7cbf898"
+    },
+    {
+      "transformID": "534113694",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire",
+      "sha256": "f27b306620d2b015e7c863c7e3c8666b785b9b874c6c19f9a306e86b1cf401a3"
+    },
+    {
+      "transformID": "550145579",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_ArchFloor",
+      "sha256": "2878b2a4eed614a209861084f3472b231cf3e147441274d42fad86285db5756d"
+    },
+    {
+      "transformID": "576416359",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass",
+      "sha256": "a1062ff3cf222077d5abe5d8f48f9c370c887ab50b90aab2c8472ade713b5a39"
+    },
+    {
+      "transformID": "615743937",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_Depression_02",
+      "sha256": "dd2a6e6749ab01a39ada23c5540f4312ac5ea7dfa36089f47caebb3d6e5e1ae7"
+    },
+    {
+      "transformID": "647768485",
+      "path": "_MirrorWorld/Level03_Adult/03_SectionConnection",
+      "sha256": "841da39080ec52987ca16ca72fbcdcaad11cea362b0d9a0e5ef786498d1840de"
+    },
+    {
+      "transformID": "659036361",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Base_Right",
+      "sha256": "b486da4bc3cb17d8f846351255ab75c4a327c29de3fb78cf328aea367774032f"
+    },
+    {
+      "transformID": "664187152",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterBookClimb/SafePosition",
+      "sha256": "cdfd8df919ec56df3fdec78c4caa48a0f61c38bb1bb529c88655ece69feaae40"
+    },
+    {
+      "transformID": "684626911",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D/Door_D",
+      "sha256": "f26eed5942645e8f01a422f78ceb168f0725427602bbf75764115fd6e9c25fc0"
+    },
+    {
+      "transformID": "694407869",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeBookClimb",
+      "sha256": "6520ac02a1a7e3ce58eb94e346dbad62008138023b06eb650ded81f27e9b2dc6"
+    },
+    {
+      "transformID": "697621517",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_Arrival/Marker",
+      "sha256": "590c81c45b5b4464c56ed0c737719ed81f759156b80d597a218452466c4d29f8"
+    },
+    {
+      "transformID": "736339107",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass/GlassPane",
+      "sha256": "11c8a1ac9e90b046f85949e2b3ba4f7ef7540322b0caaeeac0100bf6735f4c5c"
+    },
+    {
+      "transformID": "752118990",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02/GlassPane",
+      "sha256": "883198ace9ad00777efcc608aeb7e1d481bd5d67849c3c957083115df41baf5a"
+    },
+    {
+      "transformID": "782419899",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass",
+      "sha256": "5ee2ea7f8513810cf7f05bf191382dc29861c095bf2520f3d37c36ce7c88208c"
+    },
+    {
+      "transformID": "782444439",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B/Pressure_B",
+      "sha256": "4e40696b199da6cda4142a1a09d5c47ec41342bb6828652af178aa4eaf51cd19"
+    },
+    {
+      "transformID": "798753805",
+      "path": "_MirrorWorld/Level03_Adult",
+      "sha256": "2d607f895e895d8c3874f27269005e5fd68029347bfb4a910e00bcd567dcec0e"
+    },
+    {
+      "transformID": "817233046",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_LongRoof_Left",
+      "sha256": "10fac0b38372f97a8af8f94237194b0200f64a9f27604e7292ddce5e2c088801"
+    },
+    {
+      "transformID": "818534362",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseStair_HighBase",
+      "sha256": "c2f479fdb3859597ebe29178880c60c9725031443348980425bc8874863682b7"
+    },
+    {
+      "transformID": "836451651",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_FloatingStep",
+      "sha256": "75af4467e419de9ae40831201ea00d711fb9d3778d3a250dc9807a755ddf4b1a"
+    },
+    {
+      "transformID": "837146669",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_02_Slot_0",
+      "sha256": "27803a360d4ce5074526c3a0e8ae8a197fe258c76f6eb328530fb31a3688fb07"
+    },
+    {
+      "transformID": "840437278",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01/GlassPane",
+      "sha256": "19f877d88ad2f28ca0e539e422734dfa011d7dd05315469cd651c36e8387c941"
+    },
+    {
+      "transformID": "869761326",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Floating_02",
+      "sha256": "2fcc11befc714e3bb8052c8d3b9b3645f602205aa84a977dd3249e383aec31fe"
+    },
+    {
+      "transformID": "878922316",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_ArchRoof",
+      "sha256": "c4a42eb98849f9f7ce0e199c44c15e4b56749ba497ad9c26f04ab282cdc8e407"
+    },
+    {
+      "transformID": "888163079",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass/GlassHint",
+      "sha256": "83c6032ad7a3acafac8dccd9d96b5205adde5cdfe1e56d3e19642ca329e0271e"
+    },
+    {
+      "transformID": "889423506",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_FloatingFoot",
+      "sha256": "eb34cdb763c4b527ebc67866c270ad40822efcfd998d6c18e17f7978df812010"
+    },
+    {
+      "transformID": "896111547",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D/GateHint",
+      "sha256": "ab1ef776e852024083a53ba9cb84cd6f4c598df5b1c40c6f69bb9fb987370fb6"
+    },
+    {
+      "transformID": "900461037",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing",
+      "sha256": "8170dcf3dac32b62148b11a591057f8d5e2fab075236afe4ffb458f8ab755b0d"
+    },
+    {
+      "transformID": "905352836",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterGateA",
+      "sha256": "dec073c8f3e75c91291db78405ff83289a3df017a0873f938d2e19ed1404a91e"
+    },
+    {
+      "transformID": "921466329",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeMouseStair/SafePosition",
+      "sha256": "9a4e3f5c77f494deba7982331c56e4fa1686cc111615db2a0c921126be87b45f"
+    },
+    {
+      "transformID": "939923937",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Base_Depression",
+      "sha256": "2f8ed5ea5383f10144a659766f22a9c29c444fe8bc2662d5583f417f94baf9ae"
+    },
+    {
+      "transformID": "976312537",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Step",
+      "sha256": "4de999be8b1204d2f96dccbb8fc0871273db6d27a7929d59b51e6c334648ab98"
+    },
+    {
+      "transformID": "981534844",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Arch_Left",
+      "sha256": "e729bf8de0fb995fe8f37509744a3d22f4a3b33bbf38587c5ce1fc3da094843e"
+    },
+    {
+      "transformID": "997134872",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeBookClimb/SafePosition",
+      "sha256": "88f05be5968b6200e3c3917e38488cb7abdbc7a374f0e19bcb580f5e6e752358"
+    },
+    {
+      "transformID": "1002831619",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Island_01",
+      "sha256": "0273accc4ce246604bd85490dfbee17b77154603d6c5e60dede5699890986f59"
+    },
+    {
+      "transformID": "1006499187",
+      "path": "_MirrorWorld/Level03_Adult/03_SectionConnection/Descent_02",
+      "sha256": "12ff9b6149b4d0d78f631d674434d9e248d42bfc534030bd7a0354c342632ff0"
+    },
+    {
+      "transformID": "1020730110",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterGateA/Marker",
+      "sha256": "2ed9de878feb62fc99b04cae4c148712bfdeb4971912575f3b6b6ae8beeabc47"
+    },
+    {
+      "transformID": "1034260136",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01/GlassHint",
+      "sha256": "d00fd914e8e281634c1de6ed3fa2bd362bb2e15fd5ed1a5020b0283ca12a1f15"
+    },
+    {
+      "transformID": "1042605966",
+      "path": "_MirrorWorld/Level03_Adult/03_SectionConnection/Descent_01",
+      "sha256": "4b9ae95960f824b2f0db8c1789a238b0b96432bdf266fd41637fb4dfb367a9fc"
+    },
+    {
+      "transformID": "1055576241",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_LowerStart/Marker",
+      "sha256": "eb849367d96f84d4edccfd65fa62dcacc2060f13f0bfdf63576797521f06cf81"
+    },
+    {
+      "transformID": "1068893809",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Floating_01",
+      "sha256": "f65af304e6e6b43f1bba96da75c19aa823a5d697f272b557fb8cf59b7047d6da"
+    },
+    {
+      "transformID": "1069541750",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Arch_Roof",
+      "sha256": "597953eafcd69b70f249b4aefe303bb79e1d5ea3b51c86ac282cc053504c24eb"
+    },
+    {
+      "transformID": "1072699961",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Depression_02",
+      "sha256": "02b208c5036fbe1770166691dbbef9a1ae2e50d51bf894c46e222f44d0bba867"
+    },
+    {
+      "transformID": "1078725880",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E",
+      "sha256": "aa294b7978b23fd2a34f9b6fd602d721a77037a7c8b344294c3803385156b11d"
+    },
+    {
+      "transformID": "1100277731",
+      "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/Handle",
+      "sha256": "3b6bb8b5bc95481222805ac44ff8d864f5387f1f895b9caa7fe64f5d6c53dfcb"
+    },
+    {
+      "transformID": "1122914171",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/MouseBlock_03_Slot_0",
+      "sha256": "376accd989ea50d76d1cfc693891746188fd376b232b47aaf9907e96cafeaf0f"
+    },
+    {
+      "transformID": "1141807959",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeMouseStair",
+      "sha256": "906dee7f02ed435d48bbb3cc1f4cda36a5160f9d5b764398bd2b0192642bfdb3"
+    },
+    {
+      "transformID": "1155252851",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass/GlassHint",
+      "sha256": "54340230b505bab5ad3871f4961e535059148f07cd120f70878da6eb1fa8e7f4"
+    },
+    {
+      "transformID": "1156941134",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B/GateHint",
+      "sha256": "5d663e8e7ffffb9bacc9b2ce273a9541ba8716faa1402c08478a82d62fe2032e"
+    },
+    {
+      "transformID": "1188547537",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterBookClimb",
+      "sha256": "fead06af071c512d254fbaa0f7e60cb17a55edfcc5b5d0f49bd372b801bebd5b"
+    },
+    {
+      "transformID": "1203860601",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01",
+      "sha256": "dc2eb3fae7cd0eaf871db1181085d1c842250e23d55ffcb8d3bfb9881278178a"
+    },
+    {
+      "transformID": "1215683475",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute",
+      "sha256": "8a582fda6439b31381468214da4aadb15627cf34882c4ecc6a5a25acf2be3b08"
+    },
+    {
+      "transformID": "1216031214",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/IslandShadowHint",
+      "sha256": "d961db74662ce2a7eab83d98c1364c6c5231c438cc7c74c0218472cf58355e98"
+    },
+    {
+      "transformID": "1229283214",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Step",
+      "sha256": "05713c61df4b6e43c3474d890d7db2106c3ded787a9d87a6d987d920136e9474"
+    },
+    {
+      "transformID": "1251432933",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BossApproach/SafePosition",
+      "sha256": "9444b89595c97320c197d95011157c6d567cdbaccf367581454fccde78602caf"
+    },
+    {
+      "transformID": "1269916910",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03/GlassPane",
+      "sha256": "53446fef12ec02976abe6e6fd8f66294b0c7cda7fd180d361053901b9abad503"
+    },
+    {
+      "transformID": "1282049059",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_TallStep",
+      "sha256": "1bf2b0ac6eb38db6a5045bc7893bca2ba079d1d26a06f1d9229a0c02095bfa04"
+    },
+    {
+      "transformID": "1287563328",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_Step",
+      "sha256": "6c5e8d7391253d00bf5dd3142a30e4d21200c0017a8471bcfd1a494bd4472d74"
+    },
+    {
+      "transformID": "1296132479",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/ArrivalFloor",
+      "sha256": "2ed1f3ae43844ff8a76023cf0a9aad0a2b79af84b921c2cb3f9d7ee63f459b5a"
+    },
+    {
+      "transformID": "1316796825",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Base_Depression",
+      "sha256": "5b8f7d2db9fe945bee8fd209db97afe89cbf1077482cb88f5eb5687323ea5ee6"
+    },
+    {
+      "transformID": "1343385805",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02",
+      "sha256": "7650d9cf798f7c9975303d1d4bc581468b5060b8a56114992d1a8019e352c08d"
+    },
+    {
+      "transformID": "1357644879",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeIslands/Marker",
+      "sha256": "7c8621aa0063537f56dbb05f7adb0c2f9e59270c5a8625fe463566e14f1f3b94"
+    },
+    {
+      "transformID": "1360135436",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BossApproach/Marker",
+      "sha256": "bbab3dafb144662fd513779304108830d79e45e5ca9baf4891385de45b644ab6"
+    },
+    {
+      "transformID": "1363358011",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D",
+      "sha256": "9bd179794abf1d813c939a531267818f53196bc93698e404594d3b7d9eb63bef"
+    },
+    {
+      "transformID": "1374603509",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A",
+      "sha256": "85b2e4cc187bdd6f1f122817b15c6b0bf1b9fd7ae4c36d27b8040692ae07d267"
+    },
+    {
+      "transformID": "1375006272",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C/Pressure_C",
+      "sha256": "b401900fbbdb8c58654773ca0bde5961a19a0cb3d4f28aa053b9b18b68bd3033"
+    },
+    {
+      "transformID": "1377225627",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossHead",
+      "sha256": "17742065c526566c5ff430b132821c455b245db14ef8bb63fcb299318a1f31c5"
+    },
+    {
+      "transformID": "1383400906",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_Start/Marker",
+      "sha256": "dd5ce21276ca039a3e2fdc6a1f1fae1ff9c5eac6191e926c90b7ce6263e44db6"
+    },
+    {
+      "transformID": "1396102051",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterStep",
+      "sha256": "ceca77541f366288b4079be7c62ee19fe62a37e3b255dd581cd38ba31bd049d1"
+    },
+    {
+      "transformID": "1406187325",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E/GateHint",
+      "sha256": "e5ef77de3cca7e8c8df8e48cec138074b20ecd905291f464f0eb48c9cb42a482"
+    },
+    {
+      "transformID": "1416461573",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_Depression_01",
+      "sha256": "b8f3f1c0e6f8fababa4ea031dbecdc544536ef42aea80fac20f153566024fc8e"
+    },
+    {
+      "transformID": "1432874514",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerEntry",
+      "sha256": "c4bc0738c51374ad4580142a2a4684c7537126fe9c2af770f8b7931f7d36a5df"
+    },
+    {
+      "transformID": "1444072467",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeGallery/SafePosition",
+      "sha256": "ed3ff0cd5609056578fc8a74b41a7f83fec15df52c748a6d7db134bb5d51ca4f"
+    },
+    {
+      "transformID": "1448314490",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Base_Left",
+      "sha256": "b7f63e53ca0c74393376e4606a00d9abcfe71e86458c0baaba4a971c023b8e4a"
+    },
+    {
+      "transformID": "1450253393",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeMouse",
+      "sha256": "06e65f3ccd37bb19831f17aeba11a7746444eb32313965291baf3e3db888cdb7"
+    },
+    {
+      "transformID": "1456755300",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Base_Right",
+      "sha256": "ac50cb5f4d2cb6c26f109e5e8fb8aa8ac07a52bba39f53ad9a7156ac6202b6f8"
+    },
+    {
+      "transformID": "1488637518",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerFirstStep_Approach",
+      "sha256": "837e99515e319735ce1bf6be75fe5da051f673ad03ca0856281da54170ef9898"
+    },
+    {
+      "transformID": "1521521426",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C/Pressure_C/DarkRedButton",
+      "sha256": "1cd21e11405bef039892c4e86df3900769d73f0ef581c7aeb3a8005e99ccdda4"
+    },
+    {
+      "transformID": "1555077528",
+      "path": "_MirrorWorld",
+      "sha256": "769d4ab15847882d847e3077c21d631e66da6927b2883c8b2b57d3e31d1ea90e"
+    },
+    {
+      "transformID": "1557169986",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_Arrival/SafePosition",
+      "sha256": "72724e876143b5c33977673b6376734eab8ba6b7ad91215429f1bbb637748826"
+    },
+    {
+      "transformID": "1575615022",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E/Pressure_E",
+      "sha256": "2661aa2e30a5f674d26c79a8bd2788fd0b1096f4bddd8ea70edddb9a30243480"
+    },
+    {
+      "transformID": "1583925509",
+      "path": "_MirrorWorld/Level03_Adult/LeftBoundary",
+      "sha256": "e02193da8019a8ae5304b9c643ea6919021a81630196f7cd4af4189cbb73a7f0"
+    },
+    {
+      "transformID": "1592480230",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeMouseStair/Marker",
+      "sha256": "d8f0cc0af6f24c32b5b42be42181f8940ed068919be8fd735058232b01c07758"
+    },
+    {
+      "transformID": "1595397860",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeIslands/SafePosition",
+      "sha256": "472f8478b509fb210a943f4b5a37b7a6ce116fe2ebc459e18659b0e87c217eaa"
+    },
+    {
+      "transformID": "1612424596",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B/Door_B",
+      "sha256": "2f66d7cfdb6a678a957309b33b36bdfdff9f870efda20e92eeafb537c9e5d1e9"
+    },
+    {
+      "transformID": "1631554422",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_LongRoof_Right",
+      "sha256": "e27a1414db7be85b44ffd12a555fc1c27820785d5437e2fabc85608c64018eb1"
+    },
+    {
+      "transformID": "1654266211",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeGallery",
+      "sha256": "9c3685a9a0ec299def24ee0c562414bc53ea69ee743b51d86e2eb998bcda95b7"
+    },
+    {
+      "transformID": "1656705521",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Arch_Right",
+      "sha256": "7eaff0c6cc29326643011b208d5141b79e4f93ddd4151732fff0d3fa233e4899"
+    },
+    {
+      "transformID": "1670126118",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_Island_01",
+      "sha256": "75e57088cbfed5d1fbaaac8f06df1ad540c9302082ea35a775910ecb1c4ff5ee"
+    },
+    {
+      "transformID": "1671537928",
+      "path": "_MirrorWorld/Level03_Adult/03_SectionConnection/Descent_03",
+      "sha256": "a76239ee344a9c246046ee208e3f229b3db06d3af6bd7e1dc015732e6e092973"
+    },
+    {
+      "transformID": "1679102221",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D/Pressure_D",
+      "sha256": "afd0c2804517ac3a01d9ac6c54d83ab229ae07c417611ba4dedda9becd813c71"
+    },
+    {
+      "transformID": "1684040033",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend",
+      "sha256": "4c28f65fe97de2c2ac84198a7c27fad6b8c171c5227ea8d3fac9417e8b538e2b"
+    },
+    {
+      "transformID": "1688493149",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Step",
+      "sha256": "16f5b966296777880eea8e0a7b248272f2a6dfbadcbc2e5fb612afb5b35001a7"
+    },
+    {
+      "transformID": "1699638844",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E/Pressure_E/DarkRedButton",
+      "sha256": "c1cff67f1734c237862a5538f66c9e1246d4db811f42cebb3415cce215117490"
+    },
+    {
+      "transformID": "1705003335",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Depression_01",
+      "sha256": "15cd8fff9836429c738c15ad1b4c8c12cf08aad69659a2f524f2f96047980ec3"
+    },
+    {
+      "transformID": "1712332492",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/InteractionPoint",
+      "sha256": "4a73892cd0f0b2218595c1cd1a47255e6883a75431a3377b2e930dc305afcec7"
+    },
+    {
+      "transformID": "1712712164",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeGallery/Marker",
+      "sha256": "3267153a956ad6bbb3784d00f10933a86f48195e7e0996405921fddafcefd876"
+    },
+    {
+      "transformID": "1721409448",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C/Door_C",
+      "sha256": "26fb9b1c5c36a28e06d326bd1f1c7961c9404c2a2102ffaaa25fd855d13410f8"
+    },
+    {
+      "transformID": "1741491950",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass",
+      "sha256": "ac3de206d77a9d28a1a0d10969d9120c68b98cdf3bdc1da2948382d9efc7b7ca"
+    },
+    {
+      "transformID": "1764384970",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/FirstStep_Approach",
+      "sha256": "e0c92a7e0dae61e5963be81ca6fd8dfe0a940434ae1094b0c6ae34a31b566046"
+    },
+    {
+      "transformID": "1778850157",
+      "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/BlueShell",
+      "sha256": "7e6a66f6f5053e297d141777ad69110d727750f27f9f1b5c1782af6ef9daa462"
+    },
+    {
+      "transformID": "1781350980",
+      "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory",
+      "sha256": "142614c59b167c1733797640fdb198968c19e2c21d68e255574517d1033e5e04"
+    },
+    {
+      "transformID": "1787248298",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival/InteractionPoint",
+      "sha256": "e0e1c09ec7c7e9cdf837a4ba38f19a926f662cf1202b7655ab2afa545303067d"
+    },
+    {
+      "transformID": "1789027271",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/StepAsidePosition",
+      "sha256": "bf3015d742ea35e8ceb2f855a52cdf57d0b2c277fa076edd4f6ff8b7e8c2d167"
+    },
+    {
+      "transformID": "1799025375",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03/GlassHint",
+      "sha256": "a33a4670ea6f6c4bbb166e261d599f4932980bd4724051ba26210a6a24ca01b2"
+    },
+    {
+      "transformID": "1820513159",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02/GlassHint",
+      "sha256": "c0b773e936e5de3474bc0ed6bcf931a577af585efad63d90e3d6da14112d4566"
+    },
+    {
+      "transformID": "1822351366",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_BeforeBookClimb/Marker",
+      "sha256": "01c85ed14ee29cb94b04b3efaf3af1299b68ed61db26eb2ef422781a92d3fd68"
+    },
+    {
+      "transformID": "1863413076",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_EndPillar",
+      "sha256": "93b122aa0a56482bd12aab0b81f2d559bb4e395bd74c1f6a84a2259d23366a86"
+    },
+    {
+      "transformID": "1870588224",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_Arch_Roof",
+      "sha256": "88359ef57386e7222d555390d9fe5601725b5da399c503b5749deb472da8f2ac"
+    },
+    {
+      "transformID": "1902456948",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_SmallStep",
+      "sha256": "f2b6694866aa9324446368ad4549f242933ef7d55d46dc0c8f3f06e0f08096d0"
+    },
+    {
+      "transformID": "1903443278",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A/Door_A",
+      "sha256": "42703545dedb4f4c7ec45a27f02ca170655af8d093b0aa043967cb748cba8d55"
+    },
+    {
+      "transformID": "1908742546",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_Start",
+      "sha256": "2579fa37a77f2226b286ff6eb4ff32a0dca096470b86eb0c20b8348456dadf2d"
+    },
+    {
+      "transformID": "1909153395",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A/Pressure_A",
+      "sha256": "139d61039430f13f6468be132ee98f7645cfc2f670e3712678dfcd2f42e658f5"
+    },
+    {
+      "transformID": "1922037857",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_LongRoof_Right",
+      "sha256": "616acfee17dd536937c18dc93ce49d5a49c6f6cf07da8c8ec7b7c24ffbe2c37f"
+    },
+    {
+      "transformID": "1955097790",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_01_Slot_0",
+      "sha256": "0fbd1666ccecb156b5c27ac2d134be7f821cfba8cb2fe577b350a913fd7c7ce0"
+    },
+    {
+      "transformID": "1958448618",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_StartGround",
+      "sha256": "0f2505d0589e24a149d4e62e655709eb250b8c69fd053e55300bd5170479400d"
+    },
+    {
+      "transformID": "1975821942",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_AfterGateA/SafePosition",
+      "sha256": "af7c471751083f2fb270870b77f09c282dc2bb505b8504a8cb4dde58bebdef54"
+    },
+    {
+      "transformID": "1980524092",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass/GlassHint",
+      "sha256": "f82ca3629e244e98088325f8112ffb2b28ba7d9023bba23cb57d82dcb4ec57e3"
+    },
+    {
+      "transformID": "1985719624",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_StartGround",
+      "sha256": "0e98243a27f34c8db2eaa124a1dbc705ac58b9b2b505d0311cad58f7ee5ba837"
+    },
+    {
+      "transformID": "1988508677",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_FloatingFoot",
+      "sha256": "751ecab2ad5c01dc2d5923505e0242c1ac021968b3fb80a73e7de4dda94d94d8"
+    },
+    {
+      "transformID": "2004225412",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_Island_03",
+      "sha256": "7de62c52709857aeba5ed0402a8b401e1672a6ba09921077adeb661e1795d643"
+    },
+    {
+      "transformID": "2016586709",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Base_Left",
+      "sha256": "0d5be969b1283104f18fde40a630b66a11ea5c2378437fa213b67d6c4bb77f58"
+    },
+    {
+      "transformID": "2021458976",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_Arrival",
+      "sha256": "987fed33e97ddd928c835b61dc50803489321b0b37fd272e2f86d318e32a6088"
+    },
+    {
+      "transformID": "2040921664",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Mouse02Hint",
+      "sha256": "3113179c9cd78ac0a53d1afd71fb1b0658d6879905179ca04633510794e510ec"
+    },
+    {
+      "transformID": "2050058162",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival/EndLabel",
+      "sha256": "62d6c23a7779ac4084349024464dad8e8a83ee29ab777362f6eab25d4875d82d"
+    },
+    {
+      "transformID": "2064359610",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_Start/SafePosition",
+      "sha256": "5186cfc39885c301b97e43c2568b96d737933b13e83073048c7a765c61e58716"
+    },
+    {
+      "transformID": "2071707640",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass/GlassPane",
+      "sha256": "371f3ead1fa1823c38bb60bd543fd1e654f7f14f8ae541b0a8bf27d4af0d7c11"
+    },
+    {
+      "transformID": "2103366134",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/01_UpperDrawing/Upper_LongRoof_Left",
+      "sha256": "a5226746c04263405a2cba9ba2f252fcf66733658e3e5ff9f01fa4eb4930b174"
+    },
+    {
+      "transformID": "2104669993",
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B/Pressure_B/DarkRedButton",
+      "sha256": "27372740947f23f3f59d63c38dd07fb331a8e90ab68a011f5e83d811ef642bd9"
+    },
+    {
+      "transformID": "2106159957",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Island_02",
+      "sha256": "bce54f7cb07c2af4a273c0f852eed8001c8901ccd81c5141f490b50a30ecd624"
+    },
+    {
+      "transformID": "2107736340",
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/ElderArrival",
+      "sha256": "56ca9063facdfba099f3760cd219b0bea9b8f3f0eadb4e0ca29df4254250e374"
+    },
+    {
+      "transformID": "2131865660",
+      "path": "_MirrorWorld/Level03_Adult/Checkpoint_LowerStart/SafePosition",
+      "sha256": "4c23d3a58af00a8991253d93dc9bfe3afbf2dab4a751da1e0c3e7598ae02f9ae"
+    },
+    {
+      "transformID": "2140724707",
+      "path": "_MirrorWorld/DrawingReference_PendingLegend/02_LowerDrawing/Lower_Island_02",
+      "sha256": "5614ac74b00364c294a111ce5d2335e12aaeffabaf3183b3ff1f5272fd2426b3"
+    },
+    {
+      "transformID": "4478488665940826612",
+      "path": "_MirrorWorld/PausedClockIndicator",
+      "sha256": "858e2b68cd56bc5981171cbdb34a8e1aabe796ce3c1f9e30fd4d3035ac733359"
+    }
+  ],
+  "verification": {
+    "mirrorWorldTransformCount": 175,
+    "functionalRoots": 5,
+    "transformRecords": 46,
+    "scaleUnchanged": true
+  }
+}

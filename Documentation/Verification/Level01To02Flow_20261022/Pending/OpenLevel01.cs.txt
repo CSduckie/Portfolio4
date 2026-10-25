@@ -1,0 +1,4 @@
+if (UnityEditor.EditorApplication.isPlaying || UnityEditor.EditorApplication.isCompiling) throw new System.InvalidOperationException("Requires idle Edit Mode.");
+if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty) throw new System.InvalidOperationException("Current scene must be saved before opening Level01.");
+var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity");
+return scene.path;

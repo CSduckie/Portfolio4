@@ -1,0 +1,64 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling)
+    throw new System.InvalidOperationException("Idle Edit Mode required.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || scene.isDirty)
+    throw new System.InvalidOperationException("Require clean formal Level03.");
+var project = System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+var source = System.IO.Path.GetFullPath(System.IO.Path.Combine(project, "ArtSource/SharedRoom/Adult/UnityExport")) + System.IO.Path.DirectorySeparatorChar;
+var destination = System.IO.Path.GetFullPath(System.IO.Path.Combine(project, "Assets/_MirrorOfLife/Art/AdultRoom")) + System.IO.Path.DirectorySeparatorChar;
+var backupRoot = "Documentation/Verification/AdultRoom_20261023/Pending/Integration/Revision2AssetBackup/";
+System.Func<string, string> sha = file => {
+    using (var hash = System.Security.Cryptography.SHA256.Create())
+        return System.BitConverter.ToString(hash.ComputeHash(System.IO.File.ReadAllBytes(file))).Replace("-", "").ToLowerInvariant();
+};
+if (sha(backupRoot + "Backup_Manifest.json") != "88b403edb1c2ff9f5fefa7b697cbc4bbd63b607c155c411f148be974006b60c5")
+    throw new System.InvalidOperationException("Immutable ownership receipt changed.");
+var ownership = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(backupRoot + "Backup_Manifest.json"))["files"]
+    .ToDictionary(e => (string)e["path"], e => e, System.StringComparer.Ordinal);
+var receipt = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/AdultRoom_20261023/UnityPreparation/FrozenDelivery_Template.json"));
+if ((bool?)receipt["reviewedTemplate"] != true || System.String.IsNullOrEmpty((string)receipt["freezeEvidence"]))
+    throw new System.InvalidOperationException("Require explicitly reviewed frozen template delivery.");
+var copies = new System.Collections.Generic.List<string[]>();
+var oldBytes = new System.Collections.Generic.Dictionary<string, byte[]>();
+var metaHashes = new System.Collections.Generic.Dictionary<string, string>();
+foreach (var entry in receipt["files"])
+{
+    var original = System.IO.Path.GetFullPath((string)entry["path"]);
+    if (!original.StartsWith(source, System.StringComparison.OrdinalIgnoreCase)) throw new System.InvalidOperationException("Unexpected source path.");
+    var relative = original.Substring(source.Length);
+    var target = System.IO.Path.GetFullPath(System.IO.Path.Combine(destination, relative));
+    if (!target.StartsWith(destination, System.StringComparison.OrdinalIgnoreCase)) throw new System.InvalidOperationException("Escaped target path.");
+    if (System.IO.Path.GetExtension(original) != ".json" && System.IO.Path.GetExtension(original) != ".fbx")
+        throw new System.InvalidOperationException("Unexpected source type.");
+    var asset = "Assets/_MirrorOfLife/Art/AdultRoom/" + relative.Replace('\\', '/');
+    var expected = ((string)entry["sha256"]).ToLowerInvariant();
+    Newtonsoft.Json.Linq.JToken old, meta;
+    if (!ownership.TryGetValue(asset, out old) || !ownership.TryGetValue(asset + ".meta", out meta))
+        throw new System.InvalidOperationException("Not an explicitly owned original asset: " + asset);
+    if (sha(original) != expected || sha(target) != ((string)old["sha256"]).ToLowerInvariant() ||
+        sha(backupRoot + asset) != sha(target) || sha(target + ".meta") != ((string)meta["sha256"]).ToLowerInvariant() ||
+        UnityEditor.AssetDatabase.AssetPathToGUID(asset) != (string)meta["guid"])
+        throw new System.InvalidOperationException("Source or original ownership check failed: " + asset);
+    if (UnityEditor.AssetDatabase.LoadAllAssetsAtPath(asset).Any(o => o != null && UnityEditor.EditorUtility.IsDirty(o)))
+        throw new System.InvalidOperationException("Unsaved owned asset edits: " + asset);
+    oldBytes.Add(target, System.IO.File.ReadAllBytes(target));
+    metaHashes.Add(target + ".meta", sha(target + ".meta"));
+    copies.Add(new[] { original, target, expected, asset });
+}
+if (copies.Count != 11 || copies.Count(c => c[0].EndsWith(".fbx")) != 8 || copies.Select(c => c[3]).Distinct().Count() != 11)
+    throw new System.InvalidOperationException("Expected exact 8 FBX + 3 JSON delivery.");
+UnityEditor.AssetDatabase.StartAssetEditing();
+try
+{
+    foreach (var copy in copies) System.IO.File.Copy(copy[0], copy[1], true);
+    if (copies.Any(c => sha(c[0]) != c[2] || sha(c[1]) != c[2]) || metaHashes.Any(m => sha(m.Key) != m.Value))
+        throw new System.InvalidOperationException("Source changed or copy/meta validation failed.");
+}
+catch
+{
+    foreach (var pair in oldBytes) System.IO.File.WriteAllBytes(pair.Key, pair.Value);
+    throw;
+}
+finally { UnityEditor.AssetDatabase.StopAssetEditing(); }
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { copied = copies.Count, preservedMeta = metaHashes.Count,
+    sceneDirty = scene.isDirty, files = copies.Select(c => new { path = c[3], sha256 = c[2] }).ToArray() });

@@ -1,0 +1,39 @@
+{
+  "purpose": "Test fixture only: use explicit reviewed formal-Level03 indoor approach points. No production or assertion changes.",
+  "files": [
+    {
+      "path": "Assets/_MirrorOfLife/Tests/PlayMode/AdultBookPlacementPlayTests.cs",
+      "expectedSha256": "CA1D7A252EB2C6DE44740A8D172C6831894434D5C7188FD2D8520993937BE9D5",
+      "edits": [
+        {
+          "oldText": "        internal static Vector2 Center(IList<Vector2> hull)",
+          "newText": "        // Focused interaction fixtures use authored indoor standing points from\n        // Export_QA_TemplateRev3_Data.json, verified by actual Unity collider rays.\n        // This deliberately does not search for an unobstructed direction or claim walking coverage.\n        internal static Vector3 AuthoredRoomApproach(LabInteractable prop)\n        {\n            Assert.IsNotNull(prop);\n            Assert.AreEqual(\"Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity\", prop.gameObject.scene.path,\n                \"These authored approach coordinates are only valid for the formal Level03 room.\");\n            Assert.AreEqual(\"_Room3D\", prop.transform.root.name);\n            switch (prop.name)\n            {\n                case \"BookProjector_Climb\": return new Vector3(-5f, .05f, .6f);\n                case \"BookProjector_Islands\": return new Vector3(-3.4f, .05f, .6f);\n                case \"MousePickup\": return new Vector3(-4.3f, .05f, 3.1f);\n                case \"WorkDocuments\": return new Vector3(-4.3f, .05f, 4.9f);\n                case \"SuitcasePickup\": return new Vector3(-2.8f, .05f, 7f);\n                default:\n                    Assert.Fail(\"No reviewed indoor approach exists for \" + prop.name);\n                    return Vector3.zero;\n            }\n        }\n\n        internal static Vector2 Center(IList<Vector2> hull)",
+          "expectedOccurrences": 1
+        },
+        {
+          "oldText": "            session.room.transform.SetPositionAndRotation(new Vector3(target.x, .06f, target.z - 1.2f), Quaternion.identity);",
+          "newText": "            session.room.transform.SetPositionAndRotation(AdultBookTestFlow.AuthoredRoomApproach(book.GetComponent<LabInteractable>()), Quaternion.identity);",
+          "expectedOccurrences": 1
+        }
+      ],
+      "previewSha256": "EDE041FF51535B670D6C9E8C072230BFB8FBB1430A4A6BE1C0D866277C32DAAF"
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Tests/PlayMode/AdultManipulationAuditPlayTests.cs",
+      "expectedSha256": "A71435F83E5770AF68AD2D5C778B6D0A2EAB7E568624F5DD394E655EC040E3F5",
+      "edits": [
+        {
+          "oldText": "            session.room.transform.SetPositionAndRotation(new Vector3(target.x, .06f, target.z - 1.2f), Quaternion.identity);",
+          "newText": "            session.room.transform.SetPositionAndRotation(AdultBookTestFlow.AuthoredRoomApproach(prop), Quaternion.identity);",
+          "expectedOccurrences": 1
+        },
+        {
+          "oldText": "AimAtRoomPropFromFront",
+          "newText": "AimAtRoomPropFromAuthoredApproach",
+          "expectedOccurrences": 4
+        }
+      ],
+      "previewSha256": "84EC324EF0494F6FABCDF789A430351B0A76AF39AAB540741D6EE3A470F92276"
+    }
+  ]
+}

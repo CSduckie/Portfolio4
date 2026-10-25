@@ -1,0 +1,55 @@
+儿童阶段 2D 庭院样板 01
+状态：Blender 美术样板已导入 Unity Level1TestScene 的对应23米区段，未铺设完整关卡。
+最新导入与运行验收：Documentation/Verification/ChildCourtyardSample_20261022/README.txt。
+下文的 Preview 为 Blender 原始效果图；Unity 实际截图见上述验收目录。
+
+范围与尺寸
+取自现有儿童关卡 Unity X199–222，共 23 米。
+9 个地形核心、Door_A、Switch_A，均依据本轮 Unity MCP 读取的数据制作。
+地形深度 2 米；Notch_01 宽 1 米、深 1 米；悬挑下净空 2 米。
+Notch_02 是升高 1 米台阶前的 1 米接驳区，并非第二个 U 形凹槽。
+门尺寸 0.22 × 2 × 2 米；开关主体 0.28 米立方体，保留原 45 度旋转。
+单位：1 Blender 单位 = 1 米。
+坐标映射：Blender (X,Y,Z) = Unity (X−199,Z−40,Y)。
+
+文件
+MOL_Child_Courtyard_Sample01.blend：可编辑源文件，默认显示门关闭状态。
+Unity_Geometry.json：本轮读取的原始几何数据。
+Geometry_Validation.json：制作时的尺寸校验。
+Saved_File_Validation.json：独立进程重开源文件后的校验结果。
+build_sample.py：可复现建模与渲染脚本；只能在独立 factory-startup 进程运行。
+verify_saved_sample.py：只读校验脚本，需加载本样板 .blend 后运行。
+
+Preview 预览图
+01_Side_Closed.png：完整 23 米样板正交全景。
+02_ThreeQuarter.png：观察模型厚度和空间关系的立体视图。
+03_Gate_Detail.png：开关门关闭状态近景。
+04_Notch_Detail.png：缺口和台阶接驳区近景。
+05_Gate_Open_Preview.png：开启后的美术状态预览。
+06_Unity_Camera_Framing.png：16:9、可见高度 11.2 米，对应 Unity 正交尺寸 5.6。
+以上全部由 Blender 实际模型渲染。06 的镜头居中位置为样板展示位置，并非游戏跟随相机运行截图。
+
+模型与状态
+01_Exact_Gameplay_Terrain：精确地形核心，保留原顶面和轮廓。
+02_Surface_Inlays：独立表面嵌线与图案，无碰撞用途。
+03_Gate_Closed：关闭门叶及其饰件、未激活开关。
+04_Gate_Housing_And_Switch_Base：开关薄底座与标记。
+05_Open_State_Visual_Alternative：激活状态开关，默认隐藏。
+06_Background_Preview_Only：低对比背景建筑。
+07_Courtyard_Preview_Accents：后沿植物装饰，不作为障碍或落脚点。
+09_Presentation_Cameras：正视、立体、近景及游戏比例相机。
+手动查看开启状态时，隐藏 03，显示 05；视口与渲染可见性分别切换。
+门开启采用现有逻辑对应的门叶消失效果，没有添加滑动、升降或旋转机制。
+开启状态的暖黄色与勾号已连接到 Unity 现有 LevelSwitch.IsOn；原门锁与碰撞逻辑保留。
+
+美术约束
+奶油色主体、青绿色边线、暖黄色缺口提示、珊瑚色互动重点。
+使用纯色自发光材质，不依赖普通实时阴影或 AO。
+背景与装饰分集合保存；导入时应复用原关卡碰撞体，不从全部美术网格自动生成碰撞。
+Blender 展示材质已适配为 Unity URP Unlit；原嵌套Prefab实例的可见网格替换、保存重开与开关门往返验收已执行。
+
+验收记录
+已独立重开 .blend：11/11 核心对象尺寸校验通过，最大包围盒偏差约 0.00000742 米。
+11 个核心网格均封闭、法线朝外；全部 88 个网格无退化面和非法坐标。
+已检查正视缺口可读性、门打开后的通行轮廓和植物在立体视角的落地关系。
+样板制作阶段仅新增此 Sample01 目录文件；后续已按用户授权替换 Unity 对应样板区段，现有儿童房源文件未由此任务修改。

@@ -1,0 +1,59 @@
+Level03 纸质笔记本补丁：只读审核与最小验收方案
+2026-10-23；审核方未操作 Unity／Blender，未修改 Assets。
+结论：现有交付满足安全视觉替换的几何前提；以下 Unity 导入与运行项目尚待主线程执行，不能计为已通过。
+
+一、交付文件已核对
+NotebookPatch/HANDOFF.txt、Notebook_Manifest.json、Materials.json、Climb_Mesh.json、Islands_Mesh.json 均已读取；Notebook_Freeze.json 中 8 个文件的当前 SHA256 全部匹配。
+两网格各 19008 个有限顶点、6336 个三角形、6 个有效材质子网格，索引未越界；所有坐标严格位于闭集 [-.5,.5]^3，无范围容差放宽。
+实际 normalized bounds：min=(-.5,-.5,-.4999999702)，max=(.4999999702,-.1642857194,.4999999702)。底 Y=-.5；保持 Book scale(.525,.084,.385) 后，视觉尺寸约(.525,.0282,.385)m，初始底部世界 Y=.8，顶 Y=.8282。
+槽位顺序为对应种类封面／Paper／Walnut／PaperEdge／Ink／Navy；7 种引用材料均由 Materials.json 覆盖。使用独立补丁材料，不覆盖房间同名共用材质；颜色空间沿现有导入规范，不能把 Linear 值当 sRGB 再转换一次。
+权威输入是两份已转换为 Unity Book-local XYZ 的 Mesh JSON；不可直接用预览 FBX 原始 Mesh，不换轴、不重新居中、不二次应用 Islands 偏移。
+
+二、必须保持的原物体与例外
+正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity。
+Climb root=(-5.6,.842,-.29)，Book localPosition=(0,0,0)；Islands root=(-4.4,.842,-.29)，Book localPosition=(-.222,0,0)。两 Book localRotation=identity，localScale=(.525,.084,.385)。根、homePosition、组件身份、引用、脚本字段、物理和投影设置全部保留。
+原 Climb：Book Transform 2106865517、Renderer 2106865518、MeshFilter 2106865519；根 BoxCollider 488131848。
+原 Islands：Book Transform 1432793414、Renderer 1432793415、MeshFilter 1432793416；根 BoxCollider 73526483。
+仅允许两原 MeshFilter.sharedMesh 和原 Renderer.sharedMaterials 改为补丁资源；Renderer enabled、renderingLayerMask、阴影等原字段不变。Book 仅新增一个 ProjectionShape 子节点（Transform 子列表新增引用是必要序列化例外）。
+每个 ProjectionShape 必须 activeSelf=true、activeInHierarchy=true、普通持久化对象、identity localTRS；只含 Transform 与 MeshFilter，sharedMesh 必须为替换前的同一原 Cube 资源（当前 fileID10202／内置 GUID），不加 Renderer、Collider、脚本、EditorOnly 或 DontSave。
+两原 BoxCollider 的 size=(.525,.084,.385)、center=(0,0,0) 均保持。视觉变薄至 2.82cm 而功能碰撞体保持 8.4cm，是本次明确接受的视觉／物理差异，不得缩 Collider 迎合外观。
+额外既有边界：Islands 的可见 Book 本来就有 X=-.222 偏移，根 Collider 本来仍 center=0；应保留该横向错位，不可重居中。实际瞄准可见笔记本与 Collider 中心均须按现场射线验收。
+禁止重导整房间、修改原 11 个 rev4 冻结输入、台灯、2D、Runtime、其他场景和原投影配置。旧保护器按原单 Cube 几何检查时会按设计失败；另建本补丁精确例外，不覆盖旧验收报告、不泛化豁免整书。
+
+三、实现证据与几何等价条件
+MirrorProjection.cs:402–409 根据 BookProjectionSource 选择 TryProjectBook；453–466 枚举 active 子 MeshFilter 的全部顶点，不要求 Renderer，然后按 Book/root 变换、projectionScale、镜面 right/up 和 worldUnitsPerSourceUnit 求凸包。
+BookProjectionSource.cs:11–18 存储三轴放大与摆放深度；当前 Climb scale=(3.78,.39375,.7)，Islands=(7.056,.39375,.7)，本次不改。
+任意可见顶点是旧 Cube 八角点的凸组合；保留 Cube 后，点集凸包仍为原 Cube。仿射变换、任意旋转、正的三轴 projectionScale 及二维正交投影都保持此关系。必须在 Book 下放 identity 代理，让 Islands 原偏移仅施加一次。
+CarryableBlock.cs:120–124 使用所有 MeshFilter 的世界顶点到功能根的最大距离作为弹出半径。距离函数在凸包内的最大值不超过角点最大值，因此保留 Cube 同样保留半径，包括 Islands 偏心情况。
+RoomInteractor.cs:190–193 的普通积木丢下半径采用相同采样；但 CanDropHeld 第31行明确排除 BookProjectionSource，本补丁不能声称书支持 X 丢下。书应验证 C 回原位和镜出弹出。
+CarryableBlock.cs:55–60 缓存 Renderer／Collider，93–109 只隐藏 Renderer 并关闭 Collider，不停用源物体。因此无 Renderer／Collider 的 active 代理不会被显示或阻断投影。
+ChildhoodRoomHighlight.cs:84–86 跳过没有 Renderer 的 MeshFilter；新笔记本 Mesh 必须保持 readable，不能 UploadMeshData(true)。保留既有选择效果，不借本补丁增加无关交互行为。
+旧 AdultBookProjection.cs:49–54、89–107 是围绕固定 BoxCollider 平台的旧站点逻辑，不从可见书本 Mesh 采样。当前正式 Level03 含 2 个 BookProjectionSource、0 个 AdultBookProjection，因此不能使用旧站点测试代替本次真实书本验证。
+
+四、导入后的最少静态／数学检查
+1. 通过主线程 MCP 保存本补丁前的原组件／文件 hash 基线；导入后严格核对上述身份与窄例外，确认恰好两个新 ProjectionShape，仍是两个原功能来源。
+2. 实际 Mesh asset 逐点对应 JSON；核验 normals／UV 数量、6 子网格及槽位、readable、bounds、底面 Y；Renderer 与 MeshCollider 不应误接到代理。
+3. 对两本书分别用原 Cube 顶点及“新 Mesh+原 Cube代理”构造点集，在内存中使用真实 Book 局部偏移／scale、根矩阵和生产 ConvexHull 方法比较；无需移动正式场景对象或运行 Physics。
+   最小姿态集：identity，绕 X/Y/Z 各90°，Z=34°，混合 Euler(13,27,41)、(-17,58,-33)，再加一个接近轴对齐姿态。使用两书各自已保存的 projectionScale；任意其他正值的数学保证来自前述凸包证明，而非有限采样冒充穷举。
+   记录前后 hull 点数、几何边界、面积及最大半径；非退化边界和半径误差建议不大于1e-4 Unity单位（投影后度量）。不要把 Renderer.bounds 当实际顶点凸包。
+   生产 ConvexHull 使用精确 Distinct 和 Cross<=0；许多新增共面点经 float 变换可能产生近共线细点。若点数不同须记录、检查真实输出，不可删除已有测试的点数断言或擅改 Runtime。现有 AssertHullMatches 本身要求点数一致。
+4. 在一次真实有效摆放姿态调用生产 TryGetProjectedHull，检查候选与确认后的 WorldHull，以及 ProjectedPlatform 的可见 Mesh 与 MeshCollider.sharedMesh 相同。覆盖两本书；不能只检查 Climb 而跳过 Islands。
+
+五、最小既有自动回归（均加载正式 Level03）
+建议 test_names：
+["MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealThreeAxisRotationAndCancelThenReenterPreserveFixedDepth","MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull","MirrorOfLife.Tests.AdultBookPlacementPlayTests.RoomReturnClearsTheProjectionEjectsTheBookAndAllowsTheSameSourceToBePickedUpAgain"]
+第一项保留真实 Q/T/F 三轴、C 取消、二次 E 拾取与来源数量断言；第二项保留实际 E/左键、预览与发布 hull 一致、整本隐藏与碰撞关闭；第三项覆盖投影清理、物理弹出、恢复可见与可再次拾取。
+限制：三项主来源都是 Climb。测试为定点 fixture，会改变站位；第三项直接 CompleteTransition/Interact，不能宣称它证明真实 E/TAB 镜面过渡。因此 Islands 与真实镜出入口由下述 smoke 补齐，不必扩大为全关路线。
+AdultBookTestFlow.AuthoredRoomApproach 已更新至 rev4：Climb(-6,.05,.6)、Islands(-4.4,.05,.6)。保留实际射线／真实输入／原几何断言，不调交互距离或碰撞体。
+
+六、主线程现场最小 smoke
+可复用 Documentation/Verification/AdultRoom_20261023/Pending/Verification/AdultRoomVisualQA.cs.txt（此前 AdultCorner 同模式已有真实输入记录）。使用其 roomWalk、roomAim、roomInteract、assertBook、capture；最终安装路径和输入报告由主线程决定。
+1. 从正式 Level03 进入房间，拍白桌两本笔记本静置截图：纸页、封面和字样可读，底部贴桌，台灯保留，无大 Cube 露出。
+2. 分别瞄准两本实际可见笔记本，核验原 Collider 是视线第一命中，按真实 E 拾取。C 返回、再 E 拾取，确认仍同一个根／item，代理始终不可见，不额外复制库存或来源。
+3. 两本分别走向镜子进行摆放，保留原三轴输入，预览与旧厚平台一致；确认后全部可见子网格与原 Collider 隐藏，代理仍 active。第二本要验证自己的偏移和放大比例。
+4. 真实 E 进入镜中，确认平台可用；真实 TAB 返回，两个平台清理、原笔记本各弹出一次、恢复重力／Renderer／Collider；尝试再次瞄准拾取，确保没有新的碰撞或显示残留。拍确认前、镜中、镜出截图。
+5. 记录 Console、输入恢复和来源数量；观察旋转摆放的帧耗是否明显退化。TryProjectBook 仍每次变换／去重／排序完整顶点，新模型每本19008顶点远多于原 Cube，几何证明不能代替这项短时性能观察。
+现有 QA 草稿 press 白名单不含 T；不要声称旧 driver 已覆盖完整三轴。优先由现有三轴测试证明 Q/T/F，若主线程扩展 driver，应只精确增加需要的键并记录。
+允许按需定点传送，但必须用 RecordExternalSetup 记录，不能把此 smoke 说成无传送完整通关。此次纯外观补丁无需重复 Level03→04 完整路线。
+
+待主线程填写：导入/保护结果、实际数学差值、三项测试结果、两本书现场输入报告与截图、最终 Console 与保存状态。

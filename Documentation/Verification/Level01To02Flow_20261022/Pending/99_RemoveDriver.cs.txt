@@ -1,0 +1,6 @@
+if (UnityEditor.EditorApplication.isPlaying || UnityEditor.EditorApplication.isCompiling) throw new System.InvalidOperationException("Requires idle Edit Mode.");
+if (UnityEditor.SessionState.GetBool("MOL.RootJourneyQA.Active", false)) throw new System.InvalidOperationException("QA routing is still active; restore before removing.");
+var path = "Assets/_MirrorOfLife/Scripts/Editor/RootJourneyQA.cs";
+if (!System.IO.File.Exists(path)) return "Temporary driver already absent.";
+if (!UnityEditor.AssetDatabase.DeleteAsset(path)) throw new System.InvalidOperationException("Could not remove temporary QA driver.");
+return "Temporary Editor QA driver removed. Wait for compilation and read Console.";

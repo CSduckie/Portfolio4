@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Failed(Child)" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-03 20:15:35Z" end-time="2026-10-03 20:15:39Z" duration="3.7377788">
+  <test-suite type="TestSuite" id="1103" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="86" result="Failed" site="Child" start-time="2026-10-03 20:15:35Z" end-time="2026-10-03 20:15:39Z" duration="3.737779" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1097" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="86" result="Failed" site="Child" start-time="2026-10-03 20:15:35Z" end-time="2026-10-03 20:15:39Z" duration="3.729140" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13904" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1098" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="86" result="Failed" site="Child" start-time="2026-10-03 20:15:35Z" end-time="2026-10-03 20:15:39Z" duration="3.724628" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1099" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="86" result="Failed" site="Child" start-time="2026-10-03 20:15:35Z" end-time="2026-10-03 20:15:39Z" duration="3.719819" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1047" name="GridPlacementPlayTests" fullname="MirrorOfLife.Tests.GridPlacementPlayTests" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-03 20:15:35Z" end-time="2026-10-03 20:15:39Z" duration="3.715707" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1054" name="EscapePausesGridInputsAndHidesTheBoardThenResumesTheSamePlacement" fullname="MirrorOfLife.Tests.GridPlacementPlayTests.EscapePausesGridInputsAndHidesTheBoardThenResumesTheSamePlacement" methodname="EscapePausesGridInputsAndHidesTheBoardThenResumesTheSamePlacement" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" seed="1309827955" result="Passed" start-time="2026-10-03 20:15:35Z" end-time="2026-10-03 20:15:36Z" duration="0.525660" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="LeftClickOpensTheFullOrthographicBoardAndLocksRoomMotionAndLook" fullname="MirrorOfLife.Tests.GridPlacementPlayTests.LeftClickOpensTheFullOrthographicBoardAndLocksRoomMotionAndLook" methodname="LeftClickOpensTheFullOrthographicBoardAndLocksRoomMotionAndLook" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" seed="165655681" result="Passed" start-time="2026-10-03 20:15:36Z" end-time="2026-10-03 20:15:36Z" duration="0.277756" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1053" name="RealCCancelReturnsThePieceAndRemovesTheBoardAndOnlyItsPreview" fullname="MirrorOfLife.Tests.GridPlacementPlayTests.RealCCancelReturnsThePieceAndRemovesTheBoardAndOnlyItsPreview" methodname="RealCCancelReturnsThePieceAndRemovesTheBoardAndOnlyItsPreview" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" seed="281318234" result="Passed" start-time="2026-10-03 20:15:36Z" end-time="2026-10-03 20:15:37Z" duration="0.294221" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="RealQzRotatesTheTriangleByQuarterTurnsWithoutChangingItsUnitFootprint" fullname="MirrorOfLife.Tests.GridPlacementPlayTests.RealQzRotatesTheTriangleByQuarterTurnsWithoutChangingItsUnitFootprint" methodname="RealQzRotatesTheTriangleByQuarterTurnsWithoutChangingItsUnitFootprint" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" seed="713683943" result="Passed" start-time="2026-10-03 20:15:37Z" end-time="2026-10-03 20:15:37Z" duration="0.265124" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="RealWasdMovesExactlyOneMetrePerPressAndCannotCrossTheVisibleBoard" fullname="MirrorOfLife.Tests.GridPlacementPlayTests.RealWasdMovesExactlyOneMetrePerPressAndCannotCrossTheVisibleBoard" methodname="RealWasdMovesExactlyOneMetrePerPressAndCannotCrossTheVisibleBoard" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" seed="679042239" result="Passed" start-time="2026-10-03 20:15:37Z" end-time="2026-10-03 20:15:37Z" duration="0.343611" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="TerrainOrJayOverlapPreventsConfirmationAndNeverPublishesCollision" fullname="MirrorOfLife.Tests.GridPlacementPlayTests.TerrainOrJayOverlapPreventsConfirmationAndNeverPublishesCollision" methodname="TerrainOrJayOverlapPreventsConfirmationAndNeverPublishesCollision" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" seed="461420075" result="Failed" start-time="2026-10-03 20:15:37Z" end-time="2026-10-03 20:15:37Z" duration="0.227627" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: False
+  But was:  True
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.GridPlacementPlayTests+<TerrainOrJayOverlapPreventsConfirmationAndNeverPublishesCollision>d__32.MoveNext () [0x001aa] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\GridPlacementPlayTests.cs:202
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1055" name="TheChildCanWalkTheActualOneMetreFortyFiveDegreeTriangleOntoTheNextPlatform" fullname="MirrorOfLife.Tests.GridPlacementPlayTests.TheChildCanWalkTheActualOneMetreFortyFiveDegreeTriangleOntoTheNextPlatform" methodname="TheChildCanWalkTheActualOneMetreFortyFiveDegreeTriangleOntoTheNextPlatform" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" seed="1863970877" result="Passed" start-time="2026-10-03 20:15:37Z" end-time="2026-10-03 20:15:38Z" duration="0.554738" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="TwoConfirmedGridPiecesRestoreRoomViewThenPublishSeparatelyAndFallOnExit" fullname="MirrorOfLife.Tests.GridPlacementPlayTests.TwoConfirmedGridPiecesRestoreRoomViewThenPublishSeparatelyAndFallOnExit" methodname="TwoConfirmedGridPiecesRestoreRoomViewThenPublishSeparatelyAndFallOnExit" classname="MirrorOfLife.Tests.GridPlacementPlayTests" runstate="Runnable" seed="323907474" result="Passed" start-time="2026-10-03 20:15:38Z" end-time="2026-10-03 20:15:39Z" duration="1.213115" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\PlayMode_GridFinal_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

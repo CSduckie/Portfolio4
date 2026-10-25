@@ -1,0 +1,11 @@
+Level02 computer cabinet drawers and flat GBA acceptance — 2026-10-22 local
+
+PASS. Native Unity MCP drove a fresh formal Level02 Play session through the existing runtime input path. 21/21 steps completed; no retries/resumes, discarded steps, Console errors or respawns.
+
+Lower drawer open/close and upper drawer open/close were each triggered by actual E key events after collider-aware aiming. A read-only observer sampled natural game frames: each drawer travelled +X 0.32 m when opened and returned to its closed pose. Each action included intermediate animation frames; the other drawer and both wrapper roots remained fixed. Both drawers ended Closed. No forced Animator.Update or transform writes were used for drawer motion.
+
+The flat GBA was acquired by E exactly once; all its renderers and colliders became inactive. The other six Level02 pickup items remained Available. Game-view screenshots of both opened drawers, the flat GBA and its successful pickup were inspected.
+
+Temporary input driver and motion observer scripts plus their meta files were removed. Input routing was restored; no QA device remains. Final Unity state: formal Level02, Edit Mode, clean saved scene, compiler idle, runInBackground=false, zero missing scripts, zero Console errors. 28/28 protected file hashes unchanged by this QA session.
+
+Evidence: Journey_20261023_012525_359.json; Motion_Acceptance.json; Runtime_Acceptance.json; FinalEditorState.json; FinalConsoleErrors.json; HashesAfterQA.json. PNG screenshots use the same Journey prefix.

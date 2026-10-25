@@ -1,0 +1,166 @@
+// execute_code METHOD BODY, CodeDom/C# 6 compatible: no local functions.
+// Parent copies UnityGlobe/Models/Globe.fbx and Globe_Manifest.json into package first.
+// Same manifest schema as MusicStand. This creates only the new Globe prefab/wrapper.
+// Does not save the scene, change shared Synty assets, or alter other scene objects.
+System.Action<bool,string> Require = (ok,message) => { if(!ok) throw new System.InvalidOperationException(message); };
+System.Func<string,string> Absolute = path => System.IO.Path.Combine(System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName,path);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> Vec = row => new UnityEngine.Vector3((float)row["x"],(float)row["y"],(float)row["z"]);
+System.Func<string,string> Canonical = name => name.Length>4 && name[name.Length-4]=='.' &&
+    char.IsDigit(name[name.Length-3]) && char.IsDigit(name[name.Length-2]) && char.IsDigit(name[name.Length-1]) ? name.Substring(0,name.Length-4) : name;
+const string package = "Assets/_MirrorOfLife/Art/ChildhoodAdditions/Globe";
+const string modelPath = package+"/Models/Globe.fbx";
+const string prefabPath = package+"/Prefabs/Globe.prefab";
+const string syntyMaterialPath = "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat";
+const string atlasPath = "Assets/Synty/PolygonTown/Textures/Alts/PolygonTown_01_A.png";
+Require(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode && !UnityEditor.EditorApplication.isCompiling,"Run in idle Edit Mode.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+Require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity","Expected Level1TestScene.");
+UnityEngine.Transform room = null;
+foreach(var root in scene.GetRootGameObjects()) if(root.name=="_Room3D") { Require(room==null,"Duplicate _Room3D.");room=root.transform; }
+Require(room!=null,"Missing _Room3D.");
+var container=room.Find("_ChildhoodAdditions");
+Require(container!=null,"Missing existing _ChildhoodAdditions container.");
+Require(container.position.sqrMagnitude<.000001f && UnityEngine.Quaternion.Angle(container.rotation,UnityEngine.Quaternion.identity)<.001f &&
+    UnityEngine.Vector3.Distance(container.lossyScale,UnityEngine.Vector3.one)<.0001f,"Additions container must have identity world placement.");
+Require(container.Find("Globe")==null && !System.IO.File.Exists(Absolute(prefabPath)),"Globe already exists; inspect rather than overwrite.");
+var manifest=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(Absolute(package+"/Globe_Manifest.json")));
+Require((string)manifest["id"]=="Globe" && (string)manifest["model"]=="Models/Globe.fbx" &&
+    !(bool)manifest["animated"] && (int)manifest["meshCount"]==1,"Unexpected Globe manifest.");
+string sourceRoot=(string)manifest["sourceRoot"];
+Require(!string.IsNullOrEmpty(sourceRoot),"Missing sourceRoot.");
+var placement=Vec(manifest["positionUnity"]);
+var qr=manifest["rotationUnity"];
+var rotation=new UnityEngine.Quaternion((float)qr["x"],(float)qr["y"],(float)qr["z"],(float)qr["w"]).normalized;
+var scale=Vec(manifest["scaleUnity"]);
+Require(scale.x>0 && scale.y>0 && scale.z>0,"Globe scale must be positive.");
+int originalAnimationCount=room.GetComponentsInChildren<MirrorOfLife.AnimatedRoomFurniture>(true).Length;
+Require(originalAnimationCount==15,"Expected existing 15 animation bindings.");
+
+// Serialize every existing component, excluding only the additions container's child list.
+UnityEngine.GameObject created=null;
+System.Func<string> Snapshot = () => {
+    var records=new System.Collections.Generic.SortedDictionary<int,string>();
+    foreach(var root in scene.GetRootGameObjects()) foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true)) {
+        if(created!=null && (t==created.transform || t.IsChildOf(created.transform))) continue;
+        records[t.gameObject.GetInstanceID()]=UnityEditor.EditorJsonUtility.ToJson(t.gameObject);
+        foreach(var component in t.GetComponents<UnityEngine.Component>()) if(component!=null) {
+            records[component.GetInstanceID()]=component==container ? Newtonsoft.Json.JsonConvert.SerializeObject(new {
+                parent=container.parent==null?0:container.parent.GetInstanceID(),
+                position=new[]{container.localPosition.x,container.localPosition.y,container.localPosition.z},
+                rotation=new[]{container.localRotation.x,container.localRotation.y,container.localRotation.z,container.localRotation.w},
+                scale=new[]{container.localScale.x,container.localScale.y,container.localScale.z}
+            }) : UnityEditor.EditorJsonUtility.ToJson(component);
+        }
+    }
+    return Newtonsoft.Json.JsonConvert.SerializeObject(records);
+};
+string sceneBefore=Snapshot();
+var originalMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(syntyMaterialPath);
+var atlas=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(atlasPath);
+Require(originalMaterial!=null && atlas!=null,"Missing existing Synty material/atlas.");
+Require(originalMaterial.HasProperty("_Albedo_Map") && originalMaterial.GetTexture("_Albedo_Map")==atlas,"Original Synty atlas binding differs from source review.");
+string materialBefore=UnityEditor.EditorJsonUtility.ToJson(originalMaterial);
+UnityEngine.Material material=originalMaterial;
+bool fallbackUsed=originalMaterial.shader==null || !originalMaterial.shader.isSupported || UnityEditor.ShaderUtil.ShaderHasError(originalMaterial.shader);
+if(fallbackUsed) {
+    // The current Generic_Basic graph has an active URP Lit target, so this is normally unused.
+    // Never repair or replace the shared material. Any fallback belongs only to this new package.
+    var shader=UnityEngine.Shader.Find("Universal Render Pipeline/Lit");
+    Require(shader!=null && shader.isSupported && !UnityEditor.ShaderUtil.ShaderHasError(shader),"No supported URP/Lit fallback shader.");
+    string fallbackPath=package+"/Materials/Globe_PolygonTown_URP.mat";
+    Require(!System.IO.File.Exists(Absolute(fallbackPath)),"Fallback already exists; inspect rather than overwrite.");
+    if(!UnityEditor.AssetDatabase.IsValidFolder(package+"/Materials")) UnityEditor.AssetDatabase.CreateFolder(package,"Materials");
+    material=new UnityEngine.Material(shader);material.name="Globe_PolygonTown_URP";
+    material.SetTexture("_BaseMap",atlas);material.SetColor("_BaseColor",UnityEngine.Color.white);
+    material.SetFloat("_Metallic",0);material.SetFloat("_Smoothness",.2f);
+    material.SetFloat("_Surface",0);material.SetFloat("_AlphaClip",1);material.SetFloat("_Cutoff",.5f);
+    material.EnableKeyword("_ALPHATEST_ON");material.SetOverrideTag("RenderType","TransparentCutout");
+    material.renderQueue=(int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+    UnityEditor.AssetDatabase.CreateAsset(material,fallbackPath);
+}
+UnityEditor.AssetDatabase.ImportAsset(modelPath,UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var importer=UnityEditor.AssetImporter.GetAtPath(modelPath) as UnityEditor.ModelImporter;
+Require(importer!=null,"Missing new Globe FBX.");
+importer.materialImportMode=UnityEditor.ModelImporterMaterialImportMode.ImportStandard;
+importer.preserveHierarchy=true;importer.bakeAxisConversion=true;importer.isReadable=true;importer.optimizeGameObjects=false;
+importer.globalScale=1;importer.useFileScale=true;importer.useFileUnits=true;importer.importAnimation=false;
+importer.importCameras=false;importer.importLights=false;importer.generateSecondaryUV=true;
+int remaps=0;
+foreach(var row in manifest["materials"]) {
+    string name=(string)row["name"];Require(!string.IsNullOrEmpty(name),"Unnamed source material.");
+    importer.AddRemap(new UnityEditor.AssetImporter.SourceAssetIdentifier(typeof(UnityEngine.Material),name),material);remaps++;
+}
+Require(remaps==1,"Expected one source atlas material.");
+importer.SaveAndReimport();
+var model=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(modelPath);
+Require(model!=null && model.GetComponentsInChildren<UnityEngine.MeshFilter>(true).Length==1,"Expected one globe mesh.");
+Require(model.GetComponentsInChildren<UnityEngine.Animator>(true).Length==0 && model.GetComponentsInChildren<UnityEngine.Animation>(true).Length==0,"Unexpected imported animation.");
+int roots=0;
+foreach(var t in model.GetComponentsInChildren<UnityEngine.Transform>(true)) if(Canonical(t.name)==Canonical(sourceRoot)) roots++;
+Require(roots==1,"Missing or duplicate Blender globe root.");
+foreach(var renderer in model.GetComponentsInChildren<UnityEngine.Renderer>(true)) foreach(var slot in renderer.sharedMaterials)
+    Require(slot==material,"Globe atlas material remap failed at "+renderer.name);
+var importedMesh=model.GetComponentInChildren<UnityEngine.MeshFilter>(true).sharedMesh;
+Require(importedMesh!=null && importedMesh.isReadable && importedMesh.uv.Length==importedMesh.vertexCount,"Missing globe UV0 or readable mesh.");
+
+System.Func<UnityEngine.Transform,UnityEngine.Matrix4x4,UnityEngine.Bounds> BoundsFor = (root,basis) => {
+    var filters=root.GetComponentsInChildren<UnityEngine.MeshFilter>(true);Require(filters.Length==1,"Globe mesh count changed.");
+    var filter=filters[0];var vertices=filter.sharedMesh.vertices;Require(vertices.Length>0,"Empty globe mesh.");
+    var matrix=basis*filter.transform.localToWorldMatrix;
+    var result=new UnityEngine.Bounds(matrix.MultiplyPoint3x4(vertices[0]),UnityEngine.Vector3.zero);
+    for(int i=1;i<vertices.Length;i++) result.Encapsulate(matrix.MultiplyPoint3x4(vertices[i]));return result;
+};
+var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+UnityEngine.Bounds verifiedWorld=new UnityEngine.Bounds();
+try {
+    var wrapper=new UnityEngine.GameObject("Globe");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(wrapper,preview);
+    var copy=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(model,preview);
+    UnityEditor.PrefabUtility.UnpackPrefabInstance(copy,UnityEditor.PrefabUnpackMode.Completely,UnityEditor.InteractionMode.AutomatedAction);
+    copy.transform.SetParent(wrapper.transform,false); // Preserve the FBX AssetRoot axis correction.
+    foreach(var t in wrapper.GetComponentsInChildren<UnityEngine.Transform>(true))
+        UnityEditor.GameObjectUtility.SetStaticEditorFlags(t.gameObject,UnityEditor.StaticEditorFlags.BatchingStatic |
+            UnityEditor.StaticEditorFlags.ContributeGI | UnityEditor.StaticEditorFlags.ReflectionProbeStatic);
+    var filter=copy.GetComponentInChildren<UnityEngine.MeshFilter>(true);
+    Require(copy.GetComponentsInChildren<UnityEngine.Collider>(true).Length==0,"Unexpected imported colliders.");
+    var collider=filter.gameObject.AddComponent<UnityEngine.MeshCollider>();collider.sharedMesh=filter.sharedMesh;
+    collider.convex=false;collider.isTrigger=false; // Static tabletop decoration: precise geometry, no large empty box.
+    var local=BoundsFor(wrapper.transform,wrapper.transform.worldToLocalMatrix);
+    Require(UnityEngine.Vector3.Distance(local.center,Vec(manifest["expectedBounds"]["centerUnity"]))<.002f &&
+        UnityEngine.Vector3.Distance(local.size,Vec(manifest["expectedBounds"]["sizeUnity"]))<.002f,"Imported local vertex bounds differ from Blender manifest.");
+    wrapper.transform.SetPositionAndRotation(placement,rotation);wrapper.transform.localScale=scale;
+    verifiedWorld=BoundsFor(wrapper.transform,UnityEngine.Matrix4x4.identity);
+    Require(System.Math.Abs(verifiedWorld.size.y-.45f)<.01f,"Expected approximately .45m total globe height.");
+    if(manifest["worldBoundsUnity"]!=null) {
+        Require(UnityEngine.Vector3.Distance(verifiedWorld.min,Vec(manifest["worldBoundsUnity"]["min"]))<.002f &&
+            UnityEngine.Vector3.Distance(verifiedWorld.max,Vec(manifest["worldBoundsUnity"]["max"]))<.002f,"World vertex bounds differ from Blender manifest.");
+    }
+    Require(wrapper.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Length==0 &&
+        wrapper.GetComponentsInChildren<UnityEngine.Rigidbody>(true).Length==0,"Static globe acquired gameplay components.");
+    Require(sceneBefore==Snapshot() && materialBefore==UnityEditor.EditorJsonUtility.ToJson(originalMaterial),"Existing scene or shared Synty material changed during import.");
+    wrapper.transform.SetLocalPositionAndRotation(UnityEngine.Vector3.zero,UnityEngine.Quaternion.identity);wrapper.transform.localScale=UnityEngine.Vector3.one;
+    if(!UnityEditor.AssetDatabase.IsValidFolder(package+"/Prefabs")) UnityEditor.AssetDatabase.CreateFolder(package,"Prefabs");
+    bool saved=false;var prefab=UnityEditor.PrefabUtility.SaveAsPrefabAsset(wrapper,prefabPath,out saved);Require(saved && prefab!=null,"Could not save new Globe prefab.");
+    UnityEditor.Undo.IncrementCurrentGroup();int undo=UnityEditor.Undo.GetCurrentGroup();UnityEditor.Undo.SetCurrentGroupName("Add tabletop globe");
+    try {
+        created=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,scene);
+        UnityEditor.Undo.RegisterCreatedObjectUndo(created,"Add tabletop globe");UnityEditor.Undo.SetTransformParent(created.transform,container,"Add tabletop globe");
+        created.name="Globe";created.transform.SetPositionAndRotation(placement,rotation);created.transform.localScale=scale;
+        UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(created.transform);
+        var finalBounds=BoundsFor(created.transform,UnityEngine.Matrix4x4.identity);
+        Require(UnityEngine.Vector3.Distance(finalBounds.min,verifiedWorld.min)<.0001f && UnityEngine.Vector3.Distance(finalBounds.max,verifiedWorld.max)<.0001f,"Scene placement bounds changed.");
+        Require(room.GetComponentsInChildren<MirrorOfLife.AnimatedRoomFurniture>(true).Length==originalAnimationCount && sceneBefore==Snapshot(),"An existing animation, 2D, player, mirror, light or other scene component changed.");
+        Require(materialBefore==UnityEditor.EditorJsonUtility.ToJson(originalMaterial),"Shared Synty material changed.");
+        UnityEngine.Physics.SyncTransforms();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.Undo.CollapseUndoOperations(undo);
+    }
+    catch {UnityEditor.Undo.RevertAllDownToGroup(undo);throw;}
+}
+finally {UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}
+return Newtonsoft.Json.JsonConvert.SerializeObject(new {
+    success=true,sceneSaved=false,prefab=prefabPath,wrapper="_Room3D/_ChildhoodAdditions/Globe",
+    meshCount=1,staticMeshColliders=1,addedInteractions=0,addedAnimations=0,addedOutline=0,
+    material=UnityEditor.AssetDatabase.GetAssetPath(material),atlas=atlasPath,exclusiveUrpFallbackCreated=fallbackUsed,
+    worldVertexMinimum=new[]{verifiedWorld.min.x,verifiedWorld.min.y,verifiedWorld.min.z},
+    worldVertexMaximum=new[]{verifiedWorld.max.x,verifiedWorld.max.y,verifiedWorld.max.z},
+    worldSize=new[]{verifiedWorld.size.x,verifiedWorld.size.y,verifiedWorld.size.z},
+    existingAnimationBindingsPreserved=originalAnimationCount,allExistingSceneComponentsPreserved=true,sharedSyntyMaterialPreserved=true
+},Newtonsoft.Json.Formatting.Indented);

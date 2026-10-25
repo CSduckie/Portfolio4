@@ -1,0 +1,78 @@
+// This tail is assembled into 90_CompareBaseline.cs.txt; do not run alone.
+var baseline=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(baselinePath));
+var checks=new Newtonsoft.Json.Linq.JObject();var differences=new Newtonsoft.Json.Linq.JArray();
+System.Action<string,bool> check=(name,ok)=>{checks[name]=ok;};
+System.Func<Newtonsoft.Json.Linq.JToken,string[],Newtonsoft.Json.Linq.JToken> without=(token,paths)=>{
+    if(token==null)return null;var copy=token.DeepClone();
+    foreach(string path in paths){var found=copy.SelectToken(path);if(found!=null){var property=found.Parent as Newtonsoft.Json.Linq.JProperty;if(property!=null)property.Remove();}}
+    return copy;
+};
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken,bool> jsonEqual=(a,b)=>Newtonsoft.Json.Linq.JToken.DeepEquals(a,b);
+check("mirrorWorldEntireTreeUnchanged",jsonEqual(baseline["mirrorWorld"],result["mirrorWorld"]));
+check("allExistingCameraAndCinemachineSettingsUnchanged",jsonEqual(baseline["cameras"],result["cameras"]));
+var hashFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)baseline["protectedFileHashes"]).Properties()){
+    string absolute=System.IO.Path.Combine(project,p.Name);if(!System.IO.File.Exists(absolute)||hash(absolute)!=(string)p.Value)hashFailures.Add(p.Name);
+}
+check("protectedFilesUnchanged",hashFailures.Count==0);
+var configFailures=new Newtonsoft.Json.Linq.JArray();
+// Approved Level02-only exception for original-size weights that may settle on their sides.
+// The exact existing room motor may change only this flag; all its other fields/refs remain compared.
+string approvedRoomMotorKey="_Room3D/Explorer_Room::MirrorOfLife.RoomMotor[0]";
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)baseline["gameplay"]).Properties()){
+    var current=result["gameplay"][p.Name];string type=(string)p.Value["type"];string[] allowed=new string[0];
+    if(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity" && p.Name==approvedRoomMotorKey && type=="MirrorOfLife.RoomMotor")allowed=new[]{"raw.MonoBehaviour.pushLowBlocksBeforeStep"};
+    if(type=="MirrorOfLife.MirrorTransition")allowed=new[]{"raw.MonoBehaviour.groundAlignedView"};
+    // The old greybox room dressing may be replaced. Only these 3D visual references are exempt.
+    if(type=="MirrorOfLife.LabPresentation")allowed=new[]{"raw.MonoBehaviour.roomAccents","raw.MonoBehaviour.ageDressing","raw.MonoBehaviour.roomTitle","refs.roomTitle"};
+    var a=without(p.Value,allowed);var b=without(current,allowed);
+    if(type=="MirrorOfLife.LabPresentation")foreach(var node in new[]{a,b})if(node!=null && node["refs"]!=null)
+        foreach(var rp in ((Newtonsoft.Json.Linq.JObject)node["refs"]).Properties().Where(x=>x.Name.StartsWith("roomAccents.Array.data[",System.StringComparison.Ordinal)||x.Name.StartsWith("ageDressing.Array.data[",System.StringComparison.Ordinal)).ToArray())rp.Remove();
+    if(!jsonEqual(a,b))configFailures.Add(p.Name);
+}
+check("existingGameplayConfigurationAndBindingsUnchanged",configFailures.Count==0);
+var lowPushBefore=baseline["gameplay"][approvedRoomMotorKey].SelectToken("raw.MonoBehaviour.pushLowBlocksBeforeStep");
+var lowPushAfter=result["gameplay"][approvedRoomMotorKey].SelectToken("raw.MonoBehaviour.pushLowBlocksBeforeStep");
+check("approvedLevel02LowBlockPushChangedFalseToTrue",scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity" && lowPushBefore!=null && lowPushBefore.Type==Newtonsoft.Json.Linq.JTokenType.Boolean && !(bool)lowPushBefore && lowPushAfter!=null && lowPushAfter.Type==Newtonsoft.Json.Linq.JTokenType.Boolean && (bool)lowPushAfter && session.room!=null && key(session.room)==approvedRoomMotorKey && session.room.pushLowBlocksBeforeStep);
+var pickupFailures=new Newtonsoft.Json.Linq.JArray();var colliderFailures=new Newtonsoft.Json.Linq.JArray();var homeFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(string id in expectedIds){
+    var before=baseline["pickups"][id];var after=result["pickups"][id];
+    if(!jsonEqual(before["componentKey"],after["componentKey"]) || !jsonEqual(without(before["configuration"],new[]{"raw.MonoBehaviour.homePosition","raw.MonoBehaviour.visual","refs.visual"}),without(after["configuration"],new[]{"raw.MonoBehaviour.homePosition","raw.MonoBehaviour.visual","refs.visual"})))pickupFailures.Add(id);
+    var p=components.OfType<MirrorOfLife.LabInteractable>().Single(x=>x.itemId==id&&x.kind==MirrorOfLife.InteractionKind.Acquire);
+    if((p.homePosition-p.transform.position).sqrMagnitude>.000001f)homeFailures.Add(id);
+    var own=p.GetComponents<UnityEngine.Collider>();var descendants=p.GetComponentsInChildren<UnityEngine.Collider>(true);
+    if(own.Length!=1 || !own[0].enabled || own[0].isTrigger || descendants.Any(c=>c.gameObject!=p.gameObject) || p.GetComponentsInChildren<UnityEngine.Rigidbody>(true).Any(r=>r.gameObject!=p.gameObject))colliderFailures.Add(id);
+    if(p.visual==null || !p.GetComponentsInChildren<UnityEngine.Renderer>(true).Contains(p.visual))pickupFailures.Add(id+": visual does not point into pickup root");
+}
+check("sevenOriginalPickupRootsAndGameplayFieldsPreserved",pickupFailures.Count==0);
+check("pickupHomesMatchAuthoredPositions",homeFailures.Count==0);
+check("pickupSingleRootColliderNoChildPhysics",colliderFailures.Count==0);
+var playerFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)baseline["player"]).Properties()){
+    var current=result["player"][p.Name];var allow=p.Name=="_Room3D/Explorer_Room::UnityEngine.Transform[0]"?new[]{"raw.Transform.m_LocalPosition","raw.Transform.m_LocalRotation","raw.Transform.m_LocalEulerAnglesHint"}:new string[0];
+    if(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity" && p.Name==approvedRoomMotorKey && (string)p.Value["type"]=="MirrorOfLife.RoomMotor")allow=new[]{"raw.MonoBehaviour.pushLowBlocksBeforeStep"};
+    if(!jsonEqual(without(p.Value,allow),without(current,allow)))playerFailures.Add(p.Name);
+}
+check("playerDimensionsViewHeightAndControllerBindingsPreserved",playerFailures.Count==0);
+var roomPlayer=all.Single(t=>pathOf(t)=="_Room3D/Explorer_Room");
+check("playerUpright",UnityEngine.Vector3.Dot(roomPlayer.up,UnityEngine.Vector3.up)>.9999f);
+check("originalFunctionalMirrorSurfacePreserved",jsonEqual(baseline["mirror"]["surfaceReference"],result["mirror"]["surfaceReference"]));
+var surface=transition.mirrorSurface;var size=surface.lossyScale;
+check("mirrorAperture6_72By3_70",UnityEngine.Mathf.Abs(UnityEngine.Mathf.Abs(size.x)-6.72f)<.001f && UnityEngine.Mathf.Abs(UnityEngine.Mathf.Abs(size.y)-3.70f)<.001f);
+check("mirrorSystemsShareSameSurface",session.projection!=null&&session.projection.mirrorSurface==surface&&session.presentation!=null&&session.presentation.mirrorSurfaceRenderer!=null&&session.presentation.mirrorSurfaceRenderer.transform==surface);
+var mirrorInteractable=surface.GetComponent<MirrorOfLife.LabInteractable>();
+check("mirrorInteractionRootPreserved",mirrorInteractable!=null&&mirrorInteractable.session==session&&mirrorInteractable.kind==MirrorOfLife.InteractionKind.Mirror);
+check("sideAndMirrorCamerasStillDisableShadows",new[]{session.sideCamera,session.mirrorCamera}.All(camera=>camera!=null&&camera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()!=null&&!camera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderShadows));
+var worldRoot=roots.Single(r=>r.name=="_MirrorWorld");
+check("2DRendererSettingsUnchangedAndCameraShadowsDisabled",worldRoot.GetComponentsInChildren<UnityEngine.Renderer>(true).All(r=>jsonEqual(baseline["objects"][key(r)],result["objects"][key(r)])) && new[]{session.sideCamera,session.mirrorCamera}.All(camera=>camera!=null && camera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()!=null && !camera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderShadows));
+var presentation=session.presentation;
+check("ageDressingAndAccentsHaveNoNullBindings",presentation!=null&&presentation.ageDressing!=null&&presentation.ageDressing.All(x=>x!=null)&&presentation.roomAccents!=null&&presentation.roomAccents.All(x=>x!=null));
+// A full delta listing remains reviewable. Room-art diffs are not silently discarded.
+var oldObjects=(Newtonsoft.Json.Linq.JObject)baseline["objects"];var newObjects=(Newtonsoft.Json.Linq.JObject)result["objects"];
+foreach(var p in oldObjects.Properties())if(newObjects[p.Name]==null)differences.Add(new Newtonsoft.Json.Linq.JObject{["key"]=p.Name,["change"]="removed"});else if(!jsonEqual(p.Value,newObjects[p.Name]))differences.Add(new Newtonsoft.Json.Linq.JObject{["key"]=p.Name,["change"]="changed"});
+foreach(var p in newObjects.Properties())if(oldObjects[p.Name]==null)differences.Add(new Newtonsoft.Json.Linq.JObject{["key"]=p.Name,["change"]="added"});
+bool success=checks.Properties().All(p=>(bool)p.Value);
+var verdict=new Newtonsoft.Json.Linq.JObject{["success"]=success,["utc"]=System.DateTime.UtcNow.ToString("o"),["checks"]=checks,["hashFailures"]=hashFailures,["gameplayFailures"]=configFailures,["pickupFailures"]=pickupFailures,["homeFailures"]=homeFailures,["colliderFailures"]=colliderFailures,["playerFailures"]=playerFailures,["sceneChanges"]=differences,["runtimeAcceptanceStillRequired"]=true,["unityMutation"]=false};
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json"),result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),verdict.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return verdict.ToString(Newtonsoft.Json.Formatting.Indented);

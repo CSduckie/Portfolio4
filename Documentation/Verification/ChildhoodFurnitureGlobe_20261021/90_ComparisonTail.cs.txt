@@ -1,0 +1,132 @@
+// This tail is concatenated with the capture body by its author, not evaluated separately.
+// Match the baseline's JSON number representation: live JValue(float) otherwise compares
+// against a parsed double before the final snapshot is written, producing false differences.
+result=Newtonsoft.Json.Linq.JObject.Parse(result.ToString(Newtonsoft.Json.Formatting.None));
+var before=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(baselinePath));
+var checks=new Newtonsoft.Json.Linq.JArray();var failures=new Newtonsoft.Json.Linq.JArray();
+System.Action<string,bool,Newtonsoft.Json.Linq.JObject> check=(label,pass,details)=>{
+    details["label"]=label;details["pass"]=pass;checks.Add(details);if(!pass)failures.Add(label);
+};
+System.Action<string> sameSection=section=>check(section+" unchanged",Newtonsoft.Json.Linq.JToken.DeepEquals(before[section],result[section]),new Newtonsoft.Json.Linq.JObject());
+foreach(string section in new[]{"mirrorWorld","musicStand","calibration","furnitureBindings","protectedRenderingWorldPoses","renderSettings"})sameSection(section);
+var oldScene=(Newtonsoft.Json.Linq.JObject)before["fullScene"];
+var frozenAllowed=new System.Collections.Generic.HashSet<string>(before["allowedLocalTRSPaths"].Values<string>(),System.StringComparer.Ordinal);
+var newNodes=all.Where(t=>oldScene[pathOf(t)+"::GameObject"]==null).ToArray();
+var newRootNodes=newNodes.Where(t=>t.parent==null || oldScene[pathOf(t.parent)+"::GameObject"]!=null).ToArray();
+var globeRoot=newRootNodes.Length==1 ? newRootNodes[0] : null;
+bool globeRootValid=globeRoot!=null && globeRoot.IsChildOf(room) && globeRoot.name.IndexOf("Globe",System.StringComparison.OrdinalIgnoreCase)>=0;
+check("Only one new static globe subtree",globeRootValid,new Newtonsoft.Json.Linq.JObject{["newRoots"]=new Newtonsoft.Json.Linq.JArray(newRootNodes.Select(t=>pathOf(t)))});
+string globeTransformRef=globeRoot==null?"<missing>":reference(globeRoot);
+System.Func<Newtonsoft.Json.Linq.JObject,bool,Newtonsoft.Json.Linq.JObject> normalizedTransform=(original,allowTRS)=>{
+    var copy=(Newtonsoft.Json.Linq.JObject)original.DeepClone();var raw=(Newtonsoft.Json.Linq.JObject)copy["raw"];var refs=(Newtonsoft.Json.Linq.JObject)copy["refs"];
+    if(allowTRS)foreach(var p in raw.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p=>new[]{"m_LocalPosition","m_LocalRotation","m_LocalScale","m_LocalEulerAnglesHint"}.Contains(p.Name)).ToArray())p.Remove();
+    // Keep the complete order/identity of every old child; only the one new globe root may be appended.
+    var childRefs=refs.Properties().Where(p=>p.Name.StartsWith("m_Children.Array.data[",System.StringComparison.Ordinal))
+        .OrderBy(p=>int.Parse(p.Name.Substring(p.Name.LastIndexOf('[')+1).TrimEnd(']'))).Select(p=>(string)p.Value).Where(v=>v!=globeTransformRef).ToArray();
+    foreach(var p in raw.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p=>p.Name=="m_Children").ToArray())p.Remove();
+    foreach(var p in refs.Properties().Where(p=>p.Name.StartsWith("m_Children.",System.StringComparison.Ordinal)).ToArray())p.Remove();
+    copy["protectedChildOrder"]=new Newtonsoft.Json.Linq.JArray(childRefs);return copy;
+};
+var changedTRS=new Newtonsoft.Json.Linq.JArray();var sceneDifferences=new Newtonsoft.Json.Linq.JArray();
+foreach(var row in oldScene.Properties()){
+    var current=fullScene[row.Name] as Newtonsoft.Json.Linq.JObject;
+    if(current==null){sceneDifferences.Add(new Newtonsoft.Json.Linq.JObject{["key"]=row.Name,["reason"]="Existing object or component missing"});continue;}
+    var prior=(Newtonsoft.Json.Linq.JObject)row.Value;bool transform=(string)prior["type"]=="UnityEngine.Transform";
+    string path=row.Name.Substring(0,row.Name.IndexOf("::",System.StringComparison.Ordinal));bool mayChange=transform && frozenAllowed.Contains(path);
+    if(transform){
+        if(mayChange && !Newtonsoft.Json.Linq.JToken.DeepEquals(prior,current))changedTRS.Add(path);
+        prior=normalizedTransform(prior,mayChange);current=normalizedTransform(current,mayChange);
+    }
+    if(!Newtonsoft.Json.Linq.JToken.DeepEquals(prior,current))sceneDifferences.Add(new Newtonsoft.Json.Linq.JObject{["key"]=row.Name,["reason"]=mayChange?"Non-TRS data changed on an authorized furniture node":"Protected serialized data or stable reference changed"});
+}
+var newComponentFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var c in components.Where(c=>oldScene[componentKey(c)]==null)){
+    bool isGlobe=globeRootValid && (c.transform==globeRoot || c.transform.IsChildOf(globeRoot));
+    bool staticType=c is UnityEngine.Transform || c is UnityEngine.MeshFilter || c is UnityEngine.MeshRenderer || c is UnityEngine.Collider;
+    if(!isGlobe || !staticType)newComponentFailures.Add(componentKey(c));
+}
+check("Existing scene data changed only at explicitly allowed local TRS paths",sceneDifferences.Count==0,new Newtonsoft.Json.Linq.JObject{
+    ["allowedPathCount"]=frozenAllowed.Count,["changedTRSPaths"]=changedTRS,["differences"]=sceneDifferences});
+check("Globe has no gameplay, animation, camera or light components",newComponentFailures.Count==0,new Newtonsoft.Json.Linq.JObject{["unexpected"]=newComponentFailures});
+foreach(string section in new[]{"renderingComponents","materialComponents","protectedFileHashes"}){
+    var changed=new Newtonsoft.Json.Linq.JArray();var old=(Newtonsoft.Json.Linq.JObject)before[section];var now=(Newtonsoft.Json.Linq.JObject)result[section];
+    foreach(var p in old.Properties())if(now[p.Name]==null || !Newtonsoft.Json.Linq.JToken.DeepEquals(p.Value,now[p.Name]))changed.Add(p.Name);
+    check("All pre-existing "+section+" unchanged",changed.Count==0,new Newtonsoft.Json.Linq.JObject{["baselineCount"]=old.Count,["changedOrMissing"]=changed});
+}
+// Geometry checks use real mesh vertices in Edit Mode, matching the Blender source report.
+// Renderer AABBs can overestimate rotated shapes and are deliberately not used here.
+var source=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Source_Furniture_Report.json")));
+var globeSource=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Globe_Source.json")));
+require((bool)source["success"] && (bool)globeSource["success"],"Source reports did not validate.");
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> sourceVector=t=>new UnityEngine.Vector3((float)t[0],(float)t[2],(float)t[1]);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Bounds> sourceBounds=t=>{var b=new UnityEngine.Bounds();b.SetMinMax(sourceVector(t["min"]),sourceVector(t["max"]));return b;};
+System.Func<UnityEngine.Bounds,Newtonsoft.Json.Linq.JObject> pack=b=>new Newtonsoft.Json.Linq.JObject{["min"]=vec(b.min),["max"]=vec(b.max),["size"]=vec(b.size),["center"]=vec(b.center)};
+System.Func<UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Bounds> bounds=(root,exclude)=>{
+    require(root!=null,"Geometry root missing.");bool first=true;var b=new UnityEngine.Bounds();
+    foreach(var f in root.GetComponentsInChildren<UnityEngine.MeshFilter>(true)){
+        if(exclude!=null && (f.transform==exclude || f.transform.IsChildOf(exclude)))continue;
+        if(f.sharedMesh==null)continue;
+        foreach(var v in f.sharedMesh.vertices){var p=f.transform.TransformPoint(v);if(first){b=new UnityEngine.Bounds(p,UnityEngine.Vector3.zero);first=false;}else b.Encapsulate(p);}
+    }
+    require(!first,"No mesh vertices under "+pathOf(root));return b;
+};
+System.Func<UnityEngine.Vector3,float> maxAbs=v=>UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(v.x),UnityEngine.Mathf.Abs(v.y),UnityEngine.Mathf.Abs(v.z));
+var observedBounds=new System.Collections.Generic.Dictionary<string,UnityEngine.Bounds>();
+System.Action<string,UnityEngine.Transform,UnityEngine.Transform,Newtonsoft.Json.Linq.JToken> boundsCheck=(name,target,exclude,expectedToken)=>{
+    var expected=sourceBounds(expectedToken);var actual=bounds(target,exclude);observedBounds[name]=actual;
+    float error=UnityEngine.Mathf.Max(maxAbs(actual.min-expected.min),maxAbs(actual.max-expected.max));
+    check("Source bounds / "+name,error<.005f,new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(target),["excludedSubtree"]=exclude==null?null:pathOf(exclude),
+        ["expected"]=pack(expected),["actual"]=pack(actual),["maximumErrorMeters"]=error,["toleranceMeters"]=.005});
+};
+System.Func<string,UnityEngine.Transform> staticNode=name=>{
+    var row=layout["objects"].Children<Newtonsoft.Json.Linq.JObject>().Single(x=>(string)x["sourceName"]==name);return unique(staticRoom,(string)row["exportName"]);
+};
+foreach(string name in new[]{"Bed_Main","Child_Bookshelf_Root","Chair_Desk","Child_Rug_Base","Child_WindowCurtains_Root","Mirror_WallMount"})
+    boundsCheck(name,staticNode(name),null,source["bounds"][name]);
+foreach(string name in new[]{"Floor_OakPlanks","Room_Roof_Optional"})boundsCheck(name,staticNode(name),null,source["protectedBounds"][name]);
+var alarm=unique(art.Find("BedsideTable"),"Child_BedsideAlarm_Root.001");var grass=unique(art.Find("GameStorage"),"Child_PottedGrass_Root.001");
+boundsCheck("Child_BedsideTable_Root",art.Find("BedsideTable"),alarm,source["bounds"]["Child_BedsideTable_Root"]);
+boundsCheck("Child_BedsideAlarm_Root",alarm,null,source["bounds"]["Child_BedsideAlarm_Root"]);
+boundsCheck("Child_GameCabinet_Root",art.Find("GameStorage"),grass,source["bounds"]["Child_GameCabinet_Root"]);
+boundsCheck("Child_PottedGrass_Root",grass,null,source["bounds"]["Child_PottedGrass_Root"]);
+boundsCheck("Child_Cabinet_Root",art.Find("ToyCabinet"),null,source["bounds"]["Child_Cabinet_Root"]);
+var deskManifest=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("E:/Portfolio4/ArtSource/SharedRoom/Childhood/UnityAdditions/Additions_Manifest.json"))["models"]
+    .Children<Newtonsoft.Json.Linq.JObject>().Single(m=>(string)m["id"]=="StudyDesk");
+foreach(string name in new[]{"Desk_Main","Child_StudyExpansion_Root","Child_LDesk_ReturnTop","Child_SchoolBackpack_Root"}){
+    string exported=(string)deskManifest["sourceExportMappings"][name];
+    boundsCheck(name,unique(additions.Find("StudyDesk"),exported),null,source["bounds"][name]);
+}
+boundsCheck("Child_RoundRug_Root",unique(additions.Find("Decorations"),"Child_RoundRug_Root.001"),null,source["bounds"]["Child_RoundRug_Root"]);
+boundsCheck("Child_MusicStand_Root",musicRoot,null,source["protectedBounds"]["Child_MusicStand_Root"]);
+var gaps=new Newtonsoft.Json.Linq.JObject{
+    ["curtainToBed"]=observedBounds["Bed_Main"].min.x-observedBounds["Child_WindowCurtains_Root"].max.x,
+    ["bedToNightstand"]=observedBounds["Child_BedsideTable_Root"].min.x-observedBounds["Bed_Main"].max.x,
+    ["nightstandToToyCabinet"]=observedBounds["Child_Cabinet_Root"].min.x-observedBounds["Child_BedsideTable_Root"].max.x,
+    ["bedFootToRug"]=observedBounds["Bed_Main"].min.z-observedBounds["Child_Rug_Base"].max.z,
+    ["bookcaseToGameCabinet"]=observedBounds["Child_GameCabinet_Root"].min.z-observedBounds["Child_Bookshelf_Root"].max.z,
+    ["deskReturnToMirror"]=observedBounds["Child_LDesk_ReturnTop"].min.z-observedBounds["Mirror_WallMount"].max.z};
+bool gapsValid=true;foreach(var p in gaps.Properties())gapsValid &= (float)p.Value>0 && UnityEngine.Mathf.Abs((float)p.Value-(float)source["clearancesMeters"][p.Name])<.005f;
+check("Furniture separation matches approved source layout",gapsValid,gaps);
+if(globeRootValid){
+    boundsCheck("Child_Globe_Root",globeRoot,null,globeSource["worldBoundsBlender"]);
+    var g=observedBounds["Child_Globe_Root"];var cabinet=observedBounds["Child_GameCabinet_Root"];var plant=observedBounds["Child_PottedGrass_Root"];
+    float supportGap=g.min.y-cabinet.max.y;float plantGap=g.min.z-plant.max.z;
+    bool fits=g.min.x>=cabinet.min.x-.003f && g.max.x<=cabinet.max.x+.003f && g.min.z>=cabinet.min.z-.003f && g.max.z<=cabinet.max.z+.003f;
+    check("Globe stands beside grass on cabinet top",fits && UnityEngine.Mathf.Abs(supportGap-.001f)<.003f && UnityEngine.Mathf.Abs(plantGap-(float)globeSource["plantGap"])<.005f,
+        new Newtonsoft.Json.Linq.JObject{["cabinetTopGapMeters"]=supportGap,["plantGapMeters"]=plantGap,["containedInCabinetTopXZ"]=fits});
+    var filters=globeRoot.GetComponentsInChildren<UnityEngine.MeshFilter>(true).Where(f=>f.sharedMesh!=null).ToArray();
+    int triangles=filters.Sum(f=>f.sharedMesh.triangles.Length/3);
+    bool visible=globeRoot.GetComponentsInChildren<UnityEngine.Renderer>(true).All(r=>r.enabled && r.gameObject.activeInHierarchy);
+    check("Globe is visible single static mesh with original source triangles",filters.Length==(int)globeSource["meshCount"] && triangles==(int)globeSource["triangleCount"] && visible,
+        new Newtonsoft.Json.Linq.JObject{["meshes"]=filters.Length,["triangles"]=triangles,["visible"]=visible});
+}
+// Verify that the report's full set of changed source roots is exactly the approved list.
+var expectedSourceRoots=new System.Collections.Generic.HashSet<string>(staticNames,System.StringComparer.Ordinal);
+foreach(string name in new[]{"Child_BedsideTable_Root","Child_BedsideAlarm_Root","Child_GameCabinet_Root","Child_PottedGrass_Root","Desk_Main","Child_Study_Root","Child_DeskBookStack_Root","Child_Desk_ExtraBook_04","Child_Desk_NewBook_01","Child_Desk_NewBook_02","Child_Desk_NewBook_03","Child_Desk_NewBook_04","Child_Desk_NewBook_05","Child_Desk_NewBook_06","Child_SchoolBackpack_Root","Child_StudyExpansion_Root"})expectedSourceRoots.Add(name);
+var sourceChanged=((Newtonsoft.Json.Linq.JObject)source["changedRoots"]).Properties().Select(p=>p.Name).ToArray();
+check("All 34 source-root changes are explicitly authorized",expectedSourceRoots.SetEquals(sourceChanged),new Newtonsoft.Json.Linq.JObject{["actualCount"]=sourceChanged.Length,["roots"]=new Newtonsoft.Json.Linq.JArray(sourceChanged)});
+var final=new Newtonsoft.Json.Linq.JObject{["success"]=failures.Count==0,["scene"]=scene.path,["unityMutation"]=false,["sceneDirty"]=scene.isDirty,
+    ["checkCount"]=checks.Count,["checks"]=checks,["failures"]=failures,["utc"]=System.DateTime.UtcNow.ToString("o")};
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json"),result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),final.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return final.ToString(Newtonsoft.Json.Formatting.Indented);

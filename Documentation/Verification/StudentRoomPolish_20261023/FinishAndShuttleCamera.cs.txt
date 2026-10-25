@@ -1,0 +1,9 @@
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var st=Newtonsoft.Json.Linq.JObject.Parse(StudentRoomPolishQA.Status());if((string)st["status"]!="Idle")return st;
+var transition=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.MirrorTransition>();var data=transition.transitCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+int ri=new UnityEditor.SerializedObject(data).FindProperty("m_RendererIndex").intValue;
+if(session.State.Mode!=MirrorOfLife.WorldMode.Room||ri!=2)throw new System.Exception("Room return did not inherit low-noise renderer");
+var go=new UnityEngine.GameObject("Badminton_Direction_QA");go.hideFlags=UnityEngine.HideFlags.DontSave;
+var camera=go.AddComponent<UnityEngine.Camera>();camera.CopyFrom(session.roomCamera);camera.enabled=false;camera.targetTexture=null;camera.rect=new UnityEngine.Rect(0,0,1,1);camera.fieldOfView=35f;camera.nearClipPlane=.01f;
+var cd=go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();cd.SetRenderer(2);cd.renderShadows=true;cd.renderPostProcessing=false;
+go.transform.position=new UnityEngine.Vector3(-2.85f,.72f,-5.27f);go.transform.LookAt(new UnityEngine.Vector3(-3.11f,.27f,-5.84f));
+return new{mode=session.State.Mode.ToString(),transitRenderer=ri,finished=Newtonsoft.Json.Linq.JObject.Parse(StudentRoomPolishQA.Finish())["status"],captureCamera=go.name};

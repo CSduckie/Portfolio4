@@ -1,0 +1,8 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Tests have not released Edit Mode");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1TestScene"||scene.isDirty)throw new System.Exception("Expected clean Level1 scene");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var goal=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.LevelGoal>();
+if(goal==null||!goal.advanceToStudent||goal.nextSceneName!="Level02"||goal.requiredSwitches.Length!=2||s.tuning.stageTransitionPrefab==null)throw new System.Exception("Missing scene transfer binding");
+int missing=0;foreach(var root in scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true))missing+=UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);
+return new{scene=scene.path,sceneDirty=scene.isDirty,isPlaying=UnityEditor.EditorApplication.isPlaying,isCompiling=UnityEditor.EditorApplication.isCompiling,runInBackground=UnityEngine.Application.runInBackground,missingScripts=missing,goal=UnityEngine.JsonUtility.ToJson(goal),iris=UnityEditor.AssetDatabase.GetAssetPath(s.tuning.stageTransitionPrefab),close=s.tuning.stageCloseSeconds,black=s.tuning.stageBlackSeconds,open=s.tuning.stageOpenSeconds};

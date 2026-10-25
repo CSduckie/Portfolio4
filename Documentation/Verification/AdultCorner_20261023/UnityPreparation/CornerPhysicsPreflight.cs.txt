@@ -1,0 +1,115 @@
+// Unity MCP execute_code body (CodePath). Strictly read-only static physics diagnostics.
+// Run in settled Edit Mode after import/integration; never moves, syncs or simulates transforms.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating ||
+    scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || UnityEngine.SceneManagement.SceneManager.sceneCount != 1)
+    throw new System.InvalidOperationException("Require settled Edit Mode with formal Level03 loaded alone.");
+System.Func<UnityEngine.Transform,string> pathOf = t => {
+    var names = new System.Collections.Generic.List<string>();
+    for (; t != null; t=t.parent) names.Add(t.name);
+    names.Reverse(); return string.Join("/",names.ToArray());
+};
+var transforms = new System.Collections.Generic.List<UnityEngine.Transform>();
+foreach (var root in scene.GetRootGameObjects()) transforms.AddRange(root.GetComponentsInChildren<UnityEngine.Transform>(true));
+System.Func<string,UnityEngine.Transform> find = p => System.Linq.Enumerable.Single(transforms,t=>pathOf(t)==p);
+System.Func<UnityEngine.Vector3,Newtonsoft.Json.Linq.JArray> xyz = p => new Newtonsoft.Json.Linq.JArray(p.x,p.y,p.z);
+var player = find("_Room3D/Explorer_Room");
+var cc = player.GetComponent<UnityEngine.CharacterController>();
+var interactor = player.GetComponent<MirrorOfLife.RoomInteractor>();
+var floor = find("_Room3D/Floor").GetComponent<UnityEngine.BoxCollider>();
+if (cc==null || !cc.enabled || !player.gameObject.activeInHierarchy || interactor==null || interactor.view==null ||
+    interactor.session==null || interactor.session.tuning==null || floor==null || !floor.enabled)
+    throw new System.InvalidOperationException("Actual original enabled controller/view/tuning/floor required.");
+var scale=player.lossyScale;
+float radius=cc.radius*UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(scale.x),UnityEngine.Mathf.Abs(scale.z));
+float height=UnityEngine.Mathf.Max(cc.height*UnityEngine.Mathf.Abs(scale.y),2f*radius);
+float skin=cc.skinWidth*UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(scale.x),UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(scale.y),UnityEngine.Mathf.Abs(scale.z)));
+var centerOffset=player.TransformPoint(cc.center)-player.position;
+var axisOffset=player.up.normalized*UnityEngine.Mathf.Max(0,height*.5f-radius);
+var eyeOffset=interactor.view.transform.position-player.position;
+float range=interactor.session.tuning.interactionDistance;
+System.Func<UnityEngine.Collider,bool> relevant = c => c!=null && c.enabled && c.gameObject.activeInHierarchy && !c.isTrigger &&
+    c!=cc && !c.transform.IsChildOf(player) && c.gameObject.scene==scene;
+System.Func<UnityEngine.Vector3,float,Newtonsoft.Json.Linq.JObject> overlap = (stand,expansion) => {
+    var center=stand+centerOffset;
+    var hits=UnityEngine.Physics.OverlapCapsule(center-axisOffset,center+axisOffset,radius+expansion,UnityEngine.Physics.AllLayers,UnityEngine.QueryTriggerInteraction.Ignore);
+    var blockers=new Newtonsoft.Json.Linq.JArray(); var floors=new Newtonsoft.Json.Linq.JArray();
+    foreach (var hit in hits) {
+        if (!relevant(hit)) continue;
+        (hit==floor?floors:blockers).Add(new Newtonsoft.Json.Linq.JObject {
+            ["path"]=pathOf(hit.transform), ["type"]=hit.GetType().Name,
+            ["ignoredByPlayerLayerMatrix"]=UnityEngine.Physics.GetIgnoreLayerCollision(player.gameObject.layer,hit.gameObject.layer)
+        });
+    }
+    return new Newtonsoft.Json.Linq.JObject { ["queryRadius"]=radius+expansion,
+        ["nonFloorOverlaps"]=blockers,["floorOverlapOrContact"]=floors,["clearOfNonFloorSolids"]=blockers.Count==0 };
+};
+System.Func<UnityEngine.Vector3,Newtonsoft.Json.Linq.JObject> ground = stand => {
+    var center=stand+centerOffset;
+    var origin=new UnityEngine.Vector3(center.x,center.y-height*.5f+.35f,center.z);
+    var hits=UnityEngine.Physics.RaycastAll(origin,UnityEngine.Vector3.down,1f,UnityEngine.Physics.AllLayers,UnityEngine.QueryTriggerInteraction.Ignore);
+    System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));
+    foreach(var hit in hits) if(relevant(hit.collider)) return new Newtonsoft.Json.Linq.JObject {
+        ["path"]=pathOf(hit.collider.transform),["point"]=xyz(hit.point),["normal"]=xyz(hit.normal),
+        ["isRetainedFloor"]=hit.collider==floor,["nominalBottomToSurface"]=center.y-height*.5f-hit.point.y
+    };
+    return new Newtonsoft.Json.Linq.JObject { ["path"]=null,["supported"]=false };
+};
+var specs=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/AdultCorner_20261023/UnityPreparation/Approach_Points_Rev4.json"));
+var rays=new Newtonsoft.Json.Linq.JArray(); var points=new Newtonsoft.Json.Linq.JArray();
+System.Action<string,UnityEngine.Vector3> point = (name,stand) => points.Add(new Newtonsoft.Json.Linq.JObject {
+    ["name"]=name,["standing"]=xyz(stand),["capsuleCenter"]=xyz(stand+centerOffset),
+    ["nominal"]=overlap(stand,0),["conservativeSkinExpansion"]=overlap(stand,skin),["ground"]=ground(stand)
+});
+foreach(var spec in specs["pickups"]) {
+    string targetPath=(string)spec["target"]; var target=find(targetPath);
+    var collider=target.GetComponent<UnityEngine.BoxCollider>(); var lab=target.GetComponent<MirrorOfLife.LabInteractable>();
+    if(collider==null || !collider.enabled || !target.gameObject.activeInHierarchy || lab==null)
+        throw new System.InvalidOperationException("Original functional pickup collider/Lab unavailable: "+targetPath);
+    var v=spec["standing"]; var stand=new UnityEngine.Vector3((float)v[0],(float)v[1],(float)v[2]);
+    point(targetPath,stand);
+    var origin=stand+eyeOffset; var aim=collider.bounds.center; var delta=aim-origin;
+    var hits=UnityEngine.Physics.RaycastAll(origin,delta.normalized,range,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore);
+    System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));
+    UnityEngine.RaycastHit first=new UnityEngine.RaycastHit(); bool found=false; int ignoredSelfHits=0;
+    foreach(var hit in hits) {
+        if(hit.collider==cc || hit.collider.transform.IsChildOf(player)){ignoredSelfHits++;continue;}
+        if(!relevant(hit.collider)) continue;
+        first=hit;found=true;break;
+    }
+    rays.Add(new Newtonsoft.Json.Linq.JObject {
+        ["target"]=targetPath,["standing"]=xyz(stand),["eye"]=xyz(origin),["aimColliderBoundsCenter"]=xyz(aim),
+        ["centerDistance"]=delta.magnitude,["interactionRange"]=range,["centerWithinRange"]=delta.magnitude<=range,
+        ["firstHit"]=found?pathOf(first.collider.transform):null,
+        ["firstHitDistance"]=found?(Newtonsoft.Json.Linq.JToken)new Newtonsoft.Json.Linq.JValue(first.distance):Newtonsoft.Json.Linq.JValue.CreateNull(),
+        ["firstHitIsOriginalCollider"]=found && first.collider==collider,
+        ["firstHitLabMatchesTarget"]=found && first.collider.GetComponentInParent<MirrorOfLife.LabInteractable>()==lab,
+        ["ignoredSelfHitsBeforeFirst"]=ignoredSelfHits
+    });
+}
+// Turning points are diagnostic candidates, not an asserted continuous walking path.
+// The white-chair route passes at z=1.2 before approaching the book from either side.
+var turns=new System.Collections.Generic.Dictionary<string,UnityEngine.Vector3> {
+    {"Spawn",new UnityEngine.Vector3(0,.05f,1)},
+    {"WhiteDesk_CentralTurn",new UnityEngine.Vector3(0,.05f,1.2f)},
+    {"WhiteDesk_RightOfChair",new UnityEngine.Vector3(-4.4f,.05f,1.2f)},
+    {"WhiteDesk_LeftOfChair",new UnityEngine.Vector3(-6,.05f,1.2f)},
+    {"WorkDesk_CentralSouthTurn",new UnityEngine.Vector3(0,.05f,5.3f)},
+    {"WorkDesk_InnerSouthTurn",new UnityEngine.Vector3(-2.4f,.05f,5.3f)},
+    {"WorkDesk_CentralNorthTurn",new UnityEngine.Vector3(0,.05f,7.6f)},
+    {"Suitcase_InnerTurn",new UnityEngine.Vector3(-2.4f,.05f,7)},
+    {"Drawers_OutsideReturn",new UnityEngine.Vector3(-2.4f,.05f,7.8f)},
+    {"ArchiveDoor_CentralTurn",new UnityEngine.Vector3(0,.05f,5.6f)},
+    {"ArchiveDoor_Approach",new UnityEngine.Vector3(3.2f,.05f,5.6f)},
+    {"Mirror_Approach",new UnityEngine.Vector3(0,.05f,7.5f)}
+};
+foreach(var turn in turns) point(turn.Key,turn.Value);
+return new Newtonsoft.Json.Linq.JObject {
+    ["kind"]="Rev4ReadOnlyStaticPhysics",["playAcceptance"]=false,["scene"]=scene.path,["sceneDirty"]=scene.isDirty,
+    ["actualPlayerPosition"]=xyz(player.position),["actualEyeOffset"]=xyz(eyeOffset),["playerScale"]=xyz(scale),
+    ["controllerRadiusWorld"]=radius,["controllerHeightWorld"]=height,["controllerCenterOffsetWorld"]=xyz(centerOffset),
+    ["controllerSkinWidthSerialized"]=cc.skinWidth,["conservativeSkinExpansionWorld"]=skin,
+    ["actualControllerStepOffset"]=cc.stepOffset,["actualControllerSlopeLimit"]=cc.slopeLimit,
+    ["physicsAutoSyncTransforms"]=UnityEngine.Physics.autoSyncTransforms,["pickupRays"]=rays,["candidateCapsulesAndGround"]=points,
+    ["limitations"]="Hypothetical standing positions only; no GameObject moved, no Physics.SyncTransforms/simulation/ComputePenetration, no production interaction. Self player and triggers ignored. Queries require settled Editor physics state. Layer-matrix-ignored overlaps remain visible diagnostically; retained floor contact is separate. Skin expansion is conservative, not CharacterController collision resolution. Point overlaps do not prove continuous paths or open-furniture sweeps, and successful raycasts do not prove actual E pickup."
+}.ToString(Newtonsoft.Json.Formatting.None);

@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "press",
+    "key": "Tab"
+  },
+  {
+    "kind": "waitMode",
+    "mode": "Room",
+    "timeout": 12
+  },
+  {
+    "kind": "wait",
+    "seconds": 0.5
+  },
+  {
+    "kind": "capture",
+    "name": "ReturnedRoomAfterThreePickups"
+  },
+  {
+    "kind": "roomWalk",
+    "x": 2.6,
+    "z": -0.45,
+    "timeout": 20
+  },
+  {
+    "kind": "roomInteract",
+    "target": "_Room3D/FloorMirror/Enter the mirror"
+  },
+  {
+    "kind": "waitMode",
+    "mode": "Side",
+    "timeout": 12
+  },
+  {
+    "kind": "wait",
+    "seconds": 0.5
+  },
+  {
+    "kind": "capture",
+    "name": "ReenteredMirrorInventoryPreserved"
+  }
+]

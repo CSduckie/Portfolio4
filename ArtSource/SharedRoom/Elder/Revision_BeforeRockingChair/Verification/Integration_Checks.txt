@@ -1,0 +1,62 @@
+Level04 Elder room revision2 - independent integration delta review
+2026-10-24. File-only audit. No Assets or live Unity/Blender changes by this agent.
+
+READY for revision2 integration, subject to the existing Unity runtime acceptance.
+Current Room_Layout.json SHA256:
+185ee96a34aa1c578e96c434023dfbd6eebe628a46049dbaa219f750bd208cd6
+All8delivery-file hashes are recorded in this folder's Manifest_Independent_QA.json.
+
+Evidence
+- Template_QA.json:421/421pass,0issues. Includes20protected file hashes.
+- Manifest_Independent_QA.json:33/33pass,0issues, exact comparisons against backed-upv1.
+- Geometry_QA.json:43/43pass,7481reachable10cm-grid cells; fresh Blender geometry evidence.
+These reports do not constitute Unity physics or gameplay execution.
+
+Actual revision2 counts:417static nodes =388mesh +29empty,63materials,
+142declared mesh colliders. Import142colliders according to manifest, not v1's78.
+128is the standing-height obstacle subset in Geometry_QA, not total collider count.
+V1counts346nodes/318mesh/78colliders and v1walk count8063 are historical only.
+
+Approved visual delta
+- Original white desk's17mesh parts share one1.2horizontal affine transform, fixed at
+  tabletop left/rear corner(-6.370829105,8.148001671) in UnityX/Z; height unchanged.
+  Real new top boundsX[-6.370829582,-5.188108444],Z[5.117281914,8.148001671],topY.8.
+  Full desk including handles reachesX-5.182934284; do not confuse with actual top edge.
+- Original white chair moves+X.24, no scale/height change; desk lamp stays in place.
+- Old reading-armchair branch removed; reclining chair and wheelchair added as static art.
+  Recliner full Blender boundsX[3.75,4.95],depth[5.80768,8.44899],height[0,1.04802].
+  Wheelchair boundsX[-3.994,-3.006],depth[2.18146,3.48984],height[0,1.09671].
+- Floor lamp+X.15; tea table depth-.70; rug moved/enlarged, still noCollider.
+- All94original template mesh/UV/modifier/material data remain unchanged;93are exported.
+  Exactly17desk transforms have the approved scaling exception; Chair_Desk has approved
+  translation; other76template matrices retain the common rigidM. Original templateSHA:
+  52d008545f2f9633fc2a80e4646858c7401cbe47549df72b1c48e95733363114.
+
+Functional invariants confirmed exactly against preservedv1
+- Four relocations/home policies/standing points/Collider andBody scales unchanged.
+- BookAnnotations_Mesh.json, InheritedBat_WalkingSupport_Mesh.json and
+  Furniture_Animations.json are byte-for-byte identical to v1.
+- Full functionalVisuals entries unchanged; no new interactable furniture or animation.
+- Every existing material record unchanged; both projection blocks remain material-only.
+- Mirror, original floor-collider policy, spawn proposal, three reserved clearances,
+  protectedPolicy,projectionPolicy and all29retirement paths unchanged.
+- Two projection blocks remain fully supported at their existing coordinates on the larger
+  .8m-high desk. No need to move them or recalculate original projection mesh/scale/home data.
+
+Integration use
+- Import the current revision2static FBX and manifest under the room wrapper; preserve its
+  coordinate conversion. Do not apply the desk expansion again in Unity.
+- If coordinator has already integratedv1, update the owned static-art branch and declared
+  collision set only; retain all four functional roots and original Body components,
+  the live mirror and references. Avoid duplicate v1/v2furniture, especially the old armchair.
+- If starting from graybox, use v1Integration_Checks for preserved functionality/retirement
+  process, but use THIS revision's files, table bounds, counts and inheritance evidence.
+- Keep actual Level04scripts/2D/cameras/tuning/inventory/other scenes unchanged. Original
+  function visuals stay normalized JSON on existing Body, not duplicated metre-scale FBXs.
+- Repeat real capsule, continuous walks, four first-hit Einteractions, reading pages,
+  cane equip/stow, both block pickups/projections and mirror enter/return/ejection in Unity.
+  Original v1standing points remain valid in offline checks, but are not a runtime pass.
+
+No remaining manifest/layout contradiction found. The apparent request-text corruption
+was a terminal encoding display issue; the JSON contains correct Unicode user wording.
+V1audit files were not overwritten. All revision2results are kept in this directory.

@@ -1,0 +1,52 @@
+镜中人生 / 积木重力与 Cinemachine 使用说明
+
+已确认积木的重力
+摆放预览仍可用 WASD 按格移动、Q/Z 旋转90度。
+左键确认后，保存该时刻的镜中位置与轮廓，平台立即下落；回到房间操作下一块时也会继续下落。
+平台只能竖直移动，不翻滚、不沿斜面侧滑。地形和其它积木可以支撑它；取走下方支撑后继续下落。
+玩家头顶也可临时支撑下落积木，离开后继续下落。检查点的触发区与装饰不会成为支撑物。
+只接触相邻高台的侧边或角不会形成支撑，积木会继续下落至底部地面。旋转三角形贴合玩家圆头时允许入镜，实际穿透角色则阻止入镜。
+暂停、进出镜子及摆放入口动画期间，下落冻结；退出镜子完成后仍清除投影、将实体积木弹回房间。
+未确认预览不受重力；已确认平台不会因相机移动或重新进入镜子而回到原位置。
+
+配置入口
+场景的 MirrorProjection 组件：
+Confirmed Platforms Use Gravity：控制已确认平台重力，默认开启。
+Projection Gravity Acceleration：下落加速度，默认 22（Unity单位/秒²）。
+Maximum Projection Fall Speed：最大下落速度，默认 14（Unity单位/秒）。
+Projection Ground Clearance：接触面的微小留缝，默认 0.002，用于避免接触抖动。
+关闭重力会回到旧版静态投影兼容模式；用于独立几何测试，不是本轮的默认玩法。
+脚本分类：Scripts/Runtime/Projection/MirrorProjection.cs、ProjectedBlockGravity.cs。
+
+Cinemachine 相机
+已通过 Unity Package Manager 安装 com.unity.cinemachine 3.1.7。
+配置预制体：Assets/_MirrorOfLife/Prefabs/Systems/PF_CinemachineRig.prefab。
+场景中在 _Presentation 下查找 PF_CinemachineRig：
+CM_Room：房间第一人称镜头。Cinemachine Camera / Lens / Field Of View 调整视野。
+CM_Side：2D 镜头。Cinemachine Follow / Follow Offset 调整偏移；
+Tracker Settings / Position Damping 调整跟随阻尼，0为立即跟随。
+2026-10-08更新：侧视默认X=0.35、Y=0.25、Z=0。移动时缓慢追随，停止后收敛；重生和成长瞬移直接对齐。该值是Cinemachine阻尼，并非固定延迟秒数。
+现有Level1TestScene、TestScene、Level2Test和Level02均已启用。房间镜头仍为零阻尼；游戏机镜头继续使用独立的进入/退出过渡。
+CM_MirrorTransition：镜子对齐、进入与退出过渡相机。
+
+三个输出相机分别由独立通道的 Cinemachine Brain 驱动。
+Camera_MirrorFeed 复制 Cinemachine 最终的2D画面，使镜面与2D视角一致。
+相机在渲染帧更新，与角色移动及镜面更新保持顺序一致。
+
+默认保持原先的2D视野和1×1投影尺寸。
+CinemachineRig / Match Mirror Projection Scale 默认为开启，会按镜面尺寸和 LabPresentation / Projection World Scale 自动校准正交视野。
+需要完全手动设置2D Lens / Orthographic Size时，可关闭该选项；关闭后应同步检查积木投影与格子尺寸是否仍匹配。
+进出镜子和摆放动画时长仍在对应 GameTuning 的 Mirror Align / Travel / Reveal Seconds 调整。
+
+场景与生成器
+Level1TestScene 和 TestScene 均升级相机，原场景内容保留。
+Mirror of Life / Upgrade Active Scene Cameras to Cinemachine 可对当前场景重复运行，已有 Cinemachine 跟随和镜头参数会保留。
+新建场景的 FoundationBuilder、LevelOneBuilder 已接入相机配置步骤。
+
+积木重力与 Cinemachine 验证（2026-10-05）
+最终 13 项 EditMode、119 项 PlayMode 全部通过，0失败、0跳过。
+报告：Documentation/Verification/EditMode_Results.json/xml；PlayMode_GravityCinemachine_Acceptance_Results.json/xml。
+覆盖确认即下落、旋转保持、地形支撑、积木堆叠与移除支撑、角色胶囊头顶接触、真实穿透拒绝、相邻高台侧边不产生支撑、45°儿童行走、暂停及出入镜、三个 Cinemachine 输出与镜面同步，以及原库存/泡泡/检查点等回归。
+实景：Level1TestScene 默认三角块在(185,3)确认，1×1轮廓自动从底部y=2.999999落至y=0.002340，右侧Step_01仅边缘接触不会挂住积木。进入镜子保留落点，相机正交尺寸5.6，镜面与2D相机位置误差0。退出后平台数0，实体积木恢复Dynamic、可见且useGravity=true，3D玩家视点与相机位置/角度误差0。
+截图：Level1_Gravity_Cinemachine_Placement.png、Level1_Gravity_Cinemachine_Settled.png、Level1_Gravity_Cinemachine_Exit.png（Documentation/Verification）。
+已退出Play Mode，恢复原焦点、后台运行与输入设置。当前Level1TestScene无未保存更改，选中CM_Side便于调参；TestScene原内容保留。

@@ -1,0 +1,18 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s==null || s.State.Mode!=MirrorOfLife.WorldMode.Side || s.State.Age!=MirrorOfLife.LifeAge.Adult || s.IsTransitioning) throw new System.Exception("Actual mirror entry must finish first.");
+var goal=UnityEngine.Object.FindObjectsByType<MirrorOfLife.AdultLevelGoal>(UnityEngine.FindObjectsSortMode.None).Single(g=>g.name=="AdultArrival");
+foreach(var id in goal.requiredInventoryIds) if(!s.State.CanUse(id)) throw new System.Exception("Missing naturally carried inventory: "+id);
+if(goal.IsComplete || s.State.GrowthNodes.Contains(goal.growthNodeId)) throw new System.Exception("Exit already completed.");
+AdultRoomVisualQA.RecordExternalSetup("Focused adult exit validation only: mark the boss prerequisite completed and teleport the side actor to the authored exit support; room interactions and both book workflows above used real input. No inventory grant, direct exit interaction, transition API, or manual physics ticks.",true,false,false,false);
+s.CancelAdultOperations();
+s.State.CompletedPuzzles.Add(goal.boss.puzzleId);
+foreach(var id in goal.requiredPuzzleIds) s.State.CompletedPuzzles.Add(id);
+goal.boss.RefreshFromState(); s.Notify();
+var approach=goal.InteractionPosition+UnityEngine.Vector3.left*1.2f;
+UnityEngine.Physics.SyncTransforms(); UnityEngine.RaycastHit hit;
+if(!UnityEngine.Physics.Raycast(approach+UnityEngine.Vector3.up*2,UnityEngine.Vector3.down,out hit,20f,s.side.groundMask,UnityEngine.QueryTriggerInteraction.Ignore)) throw new System.Exception("Authored exit support absent.");
+s.side.Teleport(hit.point+UnityEngine.Vector3.up*.06f);
+var receipt=new { scene=s.gameObject.scene.name, goalId=goal.goalId, growthNode=goal.growthNodeId, markedBoss=goal.boss.puzzleId, inventory=s.State.OwnedItems.ToArray(), goalComplete=goal.IsComplete, teleport=new[]{s.side.transform.position.x,s.side.transform.position.y,s.side.transform.position.z}, floor=hit.collider.name, noInventoryGrant=true, noManualPhysicsTicks=true };
+System.IO.File.WriteAllText("Documentation/Verification/AdultRoom_20261023/UnityPreparation/FocusedExitSetup.json",Newtonsoft.Json.JsonConvert.SerializeObject(receipt,Newtonsoft.Json.Formatting.Indented));
+AdultRoomVisualQA.Enqueue("[{\"kind\":\"waitGround\"},{\"kind\":\"wait\",\"seconds\":1},{\"kind\":\"capture\",\"name\":\"Adult_Exit_Prepared_RealInputNext\"}]");
+return receipt;

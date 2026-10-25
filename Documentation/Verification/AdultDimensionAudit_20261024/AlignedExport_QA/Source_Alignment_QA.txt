@@ -1,0 +1,16 @@
+Adult aligned source: independent file-only audit
+Result: PASS_RECORDED_GEOMETRY_AND_CLOSED_POSES_WITH_ANIMATION_EVIDENCE_LIMIT
+Checks: 10351/10351; issues 0; all input files stable True
+
+1034 unique original objects, including 984 meshes with all five recorded fingerprints unchanged.
+1033 objects obey authorized Blender D=(oldY-3.73675, -oldX-0.45, oldZ+0.015); MOL_AdultRoom_Root remains an unchanged identity metadata root.
+Maximum world matrix difference from independently specified D: 2.2583007810439426e-06 (tolerance 1e-5).
+984 unchanged-parent objects preserve derived parent-relative matrix; maximum error 7.966454678154378e-07 (tolerance 1e-6).
+49 top-level objects reparent only from old root / no parent to Adult_CanonicalCoordinateRoot.
+1029 current-baseline objects retain exactly the same before-world matrices. Recovery differs only in the two accepted preview notebook geometry fingerprints plus five accepted slipper nodes.
+All five functional Unity positions follow the axis-converted world delta.
+20 frozen patch/export hashes and 35 source-report protected hashes match actual files. Both normalized notebook mesh references resolve through Notebook_Manifest and preserve original Book-local data.
+
+Animation limit: 8 local action curves / 128 recorded keys checked for channel, frames, endpoints, monotonicity and reverse Open/Close agreement. Source report declares six frames x four motion parts but supplies no per-frame before/after matrices: independently verified frame-matrix count here is ZERO. Parent actual binary FBX audit covers exported animation.
+Local TRS limit: effective parent-relative matrices checked; serialized location/rotation/scale and matrix_parent_inverse channels are not provided separately.
+Fingerprint limit: detailed before/after hashes checked; no live .blend geometry reopened.

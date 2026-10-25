@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"success\":true,\"message\":\"Applied 2 text edit(s) to 'Assets/_MirrorOfLife/Tests/PlayMode/AdultBookPlacementPlayTests.cs'.\",\"data\":{\"uri\":\"mcpforunity://path/Assets/_MirrorOfLife/Tests/PlayMode/AdultBookPlacementPlayTests.cs\",\"path\":\"Assets/_MirrorOfLife/Tests/PlayMode/AdultBookPlacementPlayTests.cs\",\"editsApplied\":2,\"sha256\":\"ede041ff51535b670d6c9e8c072230bfb8fbb1430a4a6be1c0d866277c32daaf\",\"scheduledRefresh\":true,\"normalizedEdits\":[{\"startLine\":257,\"startCol\":1,\"endLine\":257,\"endCol\":126,\"newText\":\"            session.room.transform.SetPositionAndRotation(AdultBookTestFlow.AuthoredRoomApproach(book.GetComponent<LabInteractable>()), Quaternion.identity);\"},{\"startLine\":52,\"startCol\":1,\"endLine\":52,\"endCol\":60,\"newText\":\"        // Focused interaction fixtures use authored indoor standing points from\\n        // Export_QA_TemplateRev3_Data.json, verified by actual Unity collider rays.\\n        // This deliberately does not search for an unobstructed direction or claim walking coverage.\\n        internal static Vector3 AuthoredRoomApproach(LabInteractable prop)\\n        {\\n            Assert.IsNotNull(prop);\\n            Assert.AreEqual(\\\"Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity\\\", prop.gameObject.scene.path,\\n                \\\"These authored approach coordinates are only valid for the formal Level03 room.\\\");\\n            Assert.AreEqual(\\\"_Room3D\\\", prop.transform.root.name);\\n            switch (prop.name)\\n            {\\n                case \\\"BookProjector_Climb\\\": return new Vector3(-5f, .05f, .6f);\\n                case \\\"BookProjector_Islands\\\": return new Vector3(-3.4f, .05f, .6f);\\n                case \\\"MousePickup\\\": return new Vector3(-4.3f, .05f, 3.1f);\\n                case \\\"WorkDocuments\\\": return new Vector3(-4.3f, .05f, 4.9f);\\n                case \\\"SuitcasePickup\\\": return new Vector3(-2.8f, .05f, 7f);\\n                default:\\n                    Assert.Fail(\\\"No reviewed indoor approach exists for \\\" + prop.name);\\n                    return Vector3.zero;\\n            }\\n        }\\n\\n        internal static Vector2 Center(IList<Vector2> hull)\"}]}}"
+    }
+  ],
+  "structuredContent": {
+    "success": true,
+    "message": "Applied 2 text edit(s) to 'Assets/_MirrorOfLife/Tests/PlayMode/AdultBookPlacementPlayTests.cs'.",
+    "data": {
+      "uri": "mcpforunity://path/Assets/_MirrorOfLife/Tests/PlayMode/AdultBookPlacementPlayTests.cs",
+      "path": "Assets/_MirrorOfLife/Tests/PlayMode/AdultBookPlacementPlayTests.cs",
+      "editsApplied": 2,
+      "sha256": "ede041ff51535b670d6c9e8c072230bfb8fbb1430a4a6be1c0d866277c32daaf",
+      "scheduledRefresh": true,
+      "normalizedEdits": [
+        {
+          "startLine": 257,
+          "startCol": 1,
+          "endLine": 257,
+          "endCol": 126,
+          "newText": "            session.room.transform.SetPositionAndRotation(AdultBookTestFlow.AuthoredRoomApproach(book.GetComponent<LabInteractable>()), Quaternion.identity);"
+        },
+        {
+          "startLine": 52,
+          "startCol": 1,
+          "endLine": 52,
+          "endCol": 60,
+          "newText": "        // Focused interaction fixtures use authored indoor standing points from\n        // Export_QA_TemplateRev3_Data.json, verified by actual Unity collider rays.\n        // This deliberately does not search for an unobstructed direction or claim walking coverage.\n        internal static Vector3 AuthoredRoomApproach(LabInteractable prop)\n        {\n            Assert.IsNotNull(prop);\n            Assert.AreEqual(\"Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity\", prop.gameObject.scene.path,\n                \"These authored approach coordinates are only valid for the formal Level03 room.\");\n            Assert.AreEqual(\"_Room3D\", prop.transform.root.name);\n            switch (prop.name)\n            {\n                case \"BookProjector_Climb\": return new Vector3(-5f, .05f, .6f);\n                case \"BookProjector_Islands\": return new Vector3(-3.4f, .05f, .6f);\n                case \"MousePickup\": return new Vector3(-4.3f, .05f, 3.1f);\n                case \"WorkDocuments\": return new Vector3(-4.3f, .05f, 4.9f);\n                case \"SuitcasePickup\": return new Vector3(-2.8f, .05f, 7f);\n                default:\n                    Assert.Fail(\"No reviewed indoor approach exists for \" + prop.name);\n                    return Vector3.zero;\n            }\n        }\n\n        internal static Vector2 Center(IList<Vector2> hull)"
+        }
+      ]
+    }
+  },
+  "isError": false
+}

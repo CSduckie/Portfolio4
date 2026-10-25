@@ -1,0 +1,103 @@
+{
+  "runtimeEye": {
+    "playing": true,
+    "state": true,
+    "mode": "Room",
+    "body": "(0.000000, 0.045000, -3.425000)",
+    "view": "(0.000000, 1.305000, -3.425000)",
+    "camera": "(0.000000, 1.305000, -3.425000)",
+    "mirror": "(4.429500, 1.305000, -0.450000)",
+    "eyeError": 0,
+    "height": 1.4
+  },
+  "mirrorRoundTrip": {
+    "mode": "Room",
+    "active": false,
+    "eye": "(0.629500, 1.304999, -0.449999)",
+    "mirror": "(4.429500, 1.305000, -0.450000)",
+    "error": -4.76837158e-7,
+    "pitch": 0,
+    "sideLens": 5.60000372
+  },
+  "wandPickup": {
+    "picked": true,
+    "owned": true,
+    "eye": "(-0.100000, 1.304999, 3.100000)"
+  },
+  "wandReachability": {
+    "name": "Pick up bubble wand",
+    "id": "bubble_wand",
+    "path": "_Room3D/Level01Items/BubbleWand",
+    "animationState": "n/a",
+    "active": true,
+    "pass": true,
+    "reachable": true,
+    "reachableStandCount": 23,
+    "testedStandCount": 558,
+    "sampleColliderCount": 1,
+    "samplePointCount": 39,
+    "rayCount": 20985,
+    "best": {
+      "feet": [
+        -0.1,
+        0.045,
+        3.1
+      ],
+      "eye": [
+        -0.1,
+        1.305,
+        3.1
+      ],
+      "aim": [
+        -0.0929,
+        1.252,
+        3.69
+      ],
+      "hit": [
+        -0.0931,
+        1.2533,
+        3.6763
+      ],
+      "distance": 0.5786
+    },
+    "exampleFeet": [
+      [
+        -0.4,
+        0.045,
+        2.5
+      ],
+      [
+        0.05,
+        0.045,
+        2.95
+      ],
+      [
+        -0.4,
+        0.045,
+        2.65
+      ]
+    ],
+    "topBlockers": [
+      {
+        "name": "_Room3D/_ChildhoodRoom_Model/ToyCabinet/AssetRoot/BubbleBox_Socket/BubbleBox/AssetRoot/Child_Box_04_Coral_Front.001",
+        "rays": 8065
+      },
+      {
+        "name": "_Room3D/_ChildhoodRoom_Model/ToyCabinet/AssetRoot/Child_Cabinet_Door_R_Socket/Child_Cabinet_Door_R/AssetRoot/Motion",
+        "rays": 4872
+      },
+      {
+        "name": "_Room3D/_ChildhoodRoom_Model/ToyCabinet/AssetRoot/BubbleBox_Socket/BubbleBox/AssetRoot/Child_Box_04_Coral_SideL.001",
+        "rays": 4241
+      },
+      {
+        "name": "_Room3D/_ChildhoodRoom_Model/ToyCabinet/AssetRoot/Child_Cabinet_Body.001",
+        "rays": 1840
+      }
+    ]
+  },
+  "animationVerification": "See runtime-open-close.json and runtime-closed.json: all 14 verified",
+  "tests": "6/7 initial pass; remaining color-tolerance assertion fixed; targeted rerun 1/1 passed.",
+  "mirrorWorldRecords": 923,
+  "mirrorWorldDifferences": 0
+}

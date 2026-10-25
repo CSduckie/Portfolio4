@@ -1,0 +1,7 @@
+if (UnityEditor.EditorApplication.isPlaying || UnityEditor.EditorApplication.isCompiling) throw new System.InvalidOperationException("Requires idle Edit Mode.");
+if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty) throw new System.InvalidOperationException("Save the authored scene before installing QA.");
+var path = "Assets/_MirrorOfLife/Scripts/Editor/RootJourneyQA.cs";
+if (System.IO.File.Exists(path)) throw new System.InvalidOperationException("QA driver already exists; inspect before replacing.");
+System.IO.File.WriteAllText(path, System.IO.File.ReadAllText("Documentation/Verification/Level01To02Flow_20261022/Pending/RootJourneyQA.cs.txt"), new System.Text.UTF8Encoding(false));
+UnityEditor.AssetDatabase.ImportAsset(path, UnityEditor.ImportAssetOptions.ForceUpdate);
+return "Temporary Editor QA driver installed. Wait for compilation before invoking.";

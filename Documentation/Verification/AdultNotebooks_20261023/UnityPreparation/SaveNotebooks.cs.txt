@@ -1,0 +1,11 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity")throw new System.Exception("Require formal Level03 Edit");
+var report=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/AdultNotebooks_20261023/UnityPreparation/Notebook_Protection_Current.json"));
+if(!(bool)report["passed"])throw new System.Exception("Pre-save protection failed");
+var cm=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Transform>(true)).Single(t=>UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(t).targetObjectId==3364004969250127145UL);
+var livePosition=cm.localPosition;var liveRotation=cm.localRotation;
+cm.localPosition=new UnityEngine.Vector3(0f,1.6999999f,-2.25f);cm.localRotation=UnityEngine.Quaternion.identity;
+UnityEditor.Undo.FlushUndoRecordObjects();
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new System.Exception("Save failed");
+cm.localPosition=livePosition;cm.localRotation=liveRotation;
+return new {saved=true,scene=scene.path,dirty=scene.isDirty,authoredRoomCameraPreserved=true};

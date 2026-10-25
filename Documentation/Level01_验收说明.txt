@@ -1,0 +1,147 @@
+镜中人生 / 第一关验收说明
+
+场景
+Level1TestScene：第一关独立验收场景，两段路线连续衔接，全程儿童。
+TestScene：保留 M0/M1 四年龄与原房间功能，继续使用原自由摆放。
+
+第一关积木与单位
+房间左侧桌子提供 2 个正方块、3 个三角块，共 5 个。
+房间中的两类积木均等比缩小为宽/高/厚 0.3375 Unity 单位；镜中投影仍宽 1、高 1。三角形投影斜坡为 45°。
+地图建设位置按整数格对齐。Notch_01、Notch_02 与终点三段阶梯的单个槽位宽 1、升高 1。
+泡泡跨越的长距离空隙保留；它们不是积木槽。
+地图整体预制体：Assets/_MirrorOfLife/Prefabs/Levels/Level01/PF_Level01_Child.prefab。
+积木预制体：Assets/_MirrorOfLife/Prefabs/Items/PF_BuildingBlock_Cube.prefab 与 PF_BuildingBlock_Ramp.prefab。
+
+第一关操作
+3D：WASD 探索，鼠标看向，E 拾取道具或进入镜子。
+普通手持积木不显示投影。左键进入摆放时，先将视角摆正对齐镜子，再展开镜面至全屏正交地图；动画期间冻结移动、旋转和确认，可按 C 取消。
+W/S 向上/向下移动一格，A/D 向左/向右移动一格。按住可连续挪动。
+Q/Z 旋转 90°，旋转轴为镜面法线，始终对齐格子。
+再次左键确认后，积木收进镜子，房间中隐藏实体与碰撞，只保留镜中投影，并恢复原房间视角。C 取消当前积木并归还桌子。
+不能确认穿入地形、玩家或其它积木的位置；无效预览显示红色。
+完整积木轮廓必须位于镜面范围内。可以确认多块，每块独立投影，块间空隙保持。
+确认时投影立即成为实体平台并受重力竖直下落，保持摆放方向；地形或其它积木可以支撑平台，回到房间摆放下一块时也会继续下落。进入镜子保留实际落点。退出动画结束后，平台消失，积木从镜面向房间弹出并受重力落地。
+房间内自由运动的积木可被 3D 玩家从侧面推动；手持、摆放、收进镜子的积木不受推动。
+Esc 暂停时停止网格输入；恢复后继续摆放。
+
+2D：A/D 移动，儿童不能普通跳跃，可通过 45° 三角坡。
+E 操作红色菱形开关或终点 NPC；开关分别连接两扇红色锁门。
+初始没有泡泡棒；在房间右前方拾取台面向泡泡棒按 E 拾取。
+拥有泡泡棒后，F 生成包裹并承载角色的泡泡，缓慢上升，A/D 水平控制。
+成功使用后进入 4 秒冷却，读完才能再次按 F；如果配置的冷却短于泡泡寿命，再次 F 会移除旧泡泡并生成新的，空中替换不额外抬升。
+泡泡内按 Space 主动破泡，随后正常下落；主动破泡、死亡或检查点重生不会重置冷却。
+2D 左下角仅为实际持有的每件道具显示一个方格和图标，无标题、空槽、文字标签或装饰边框。冷却期间在该方格内显示暗色遮罩及剩余秒数；未拾取时不显示，上交 NPC 后移除。
+摆放界面、房间和镜子切换时隐藏道具栏。
+泡泡显示倒计时，默认 3 秒后破裂。碰到地形会提前破裂，可在配置关闭。
+默认暂停、镜子切换、3D 探索期间泡泡运动、寿命与使用冷却冻结。
+终点 NPC 在第二段最右端；E 上交泡泡棒后移除库存，不能再用 F。
+Tab 返回房间；R 重置当前未完成积木谜题；Backspace 返回最近检查点；Esc 暂停。
+儿童高处跌落超过安全落差时，返回最近检查点。
+
+可调配置
+MirrorProjection 上可调整已确认积木的重力加速度、最大下落速度与接触间距。
+Cinemachine 配置和相机调节入口见 Documentation/积木重力与Cinemachine_使用说明.txt。
+Explorer_Room 上的 MirrorGridPlacement：
+cellSize：每格世界单位，当前 1。
+gridOrigin：地图网格原点，当前 (0,0)。
+planeDistance：积木距镜面的放置平面，当前 1。
+animatePlacementEntry：启用与入镜相同的摆正、展开动画，默认开启。动画时长沿用 GameTuning_Level01 的 mirrorAlignSeconds / mirrorTravelSeconds / mirrorRevealSeconds。
+repeatDelay / repeatInterval：长按方向键开始重复的延迟与间隔，当前 0.30 / 0.12 秒。
+gridMaterial：网格线材质。
+gridFrontOffset：格线向摄像机的偏移，当前 1.03，保证网格覆盖地形表面。
+修改网格大小时，应同步调整积木与地图槽位，才能保持拼合。
+
+第一关独立配置：
+Assets/_MirrorOfLife/Data/Settings/GameTuning_Level01.asset。
+Assets/_MirrorOfLife/Data/AgeProfiles/Age_Child_Level01.asset。
+儿童 maxSlope=45；移动速度、安全落差等仍可配置。TestScene 的原年龄配置保留。
+泡泡配置：Assets/_MirrorOfLife/Data/Items/Bubble_Prototype.asset。
+lifetimeSeconds=3、horizontalSpeed=3.2、radius=0.9、shellPadding=0.06；riseSpeed 保留你当前调整的值（本轮读取为 1）。
+useCooldown=4（Inspector：Use Cooldown），单位为秒；与 Lifetime Seconds 泡泡寿命分别配置。
+道具栏预制体：Assets/_MirrorOfLife/Prefabs/UI/PF_InventoryHUD.prefab。放在屏幕 Canvas 下，InventoryHud 读取实际 SessionState 库存；无需为每次拾取手动更新 UI。
+存档点：Assets/_MirrorOfLife/Prefabs/World/PF_Checkpoint.prefab，可拖入地图并配置触发区及复活位置。
+详见 Documentation/Checkpoint_使用说明.txt。
+
+镜子预制体
+Assets/_MirrorOfLife/Prefabs/Interactables/PF_FloorMirror.prefab。
+根 Scale 默认 (1.4,1,1)，有效开口宽 6.72、高 3.7。
+调整根 Scale 时，镜框、投影范围与过渡构图读取实际尺寸。
+第一关恢复原来的较远视角：默认 16:9 下正交尺寸为 5.6。LabPresentation.projectionWorldScale=80/27（约2.962963），房间里0.3375单位的积木映射为镜中1单位。
+相机根据固定投影倍率、实际镜面尺寸与窗口比例计算范围；调整窗口比例或镜子Scale后，积木投影仍为一格。
+若修改投影倍率，应同步修改3D积木尺寸，使积木尺寸×投影倍率=目标2D尺寸。
+改变镜子大小会改变可见地图范围，保持积木的世界尺寸。
+
+文件分类
+Scripts/Runtime/Interaction/：房间交互、CarryableBlock、MirrorGridPlacement。
+Scripts/Runtime/Projection/：正交轮廓、平台及竖直重力。
+Scripts/Runtime/Presentation/：CinemachineRig、画面跟随与镜子动画。
+Prefabs/Systems/PF_CinemachineRig.prefab：房间、2D、镜子过渡三路 Cinemachine 相机。
+Scripts/Runtime/Items/：泡泡与配置。
+Scripts/Runtime/World/：关卡机关、连续通道、NPC、检查点。
+Scripts/Editor/LevelOneBuilder、LevelOneGridBuilder：第一关构建与单位网格修订。
+Prefabs/Items/、Puzzles/、World/、Levels/Level01/：对应功能预制体。
+Art/Materials/Level01/：地形与网格显示材质。
+Data/Settings/、AgeProfiles/、Items/：可调参数。
+
+手动验收
+[ ] 普通手持无投影；左键后显示全屏正交地图与网格。
+[ ] 摆放中 WASD 逐格、Q/Z 90°，房间角色和鼠标视角保持不动。
+[ ] 1×1 正方块能填入 1×1 缺口；三角形与网格边界对齐。
+[ ] 地形/玩家/其它积木内的红色位置不能确认；清空位置能确认。
+[ ] 摆放入口有视角对齐与展开动画；C 中断后恢复房间画面和积木。
+[ ] 确认后房间无悬空实体；镜中积木立即下落到地形或其它积木上，三角形保持方向，可以摆放第二块。
+[ ] 入镜后每块独立可站立，45° 坡不堵脚；退出后平台消失、积木从镜面弹出落地。
+[ ] 玩家在 3D 房间可从侧面推动地上的积木。
+[ ] 拾取前道具栏为空、F 不可用；拾取后显示泡泡棒。
+[ ] F 使用后显示 4 秒冷却；冷却中 F 无效，结束后可再用。
+[ ] 泡泡内 Space 破裂并下落，冷却继续；暂停/切换/返回房间时冻结。
+[ ] NPC 上交后道具栏移除泡泡棒，检查点重生不能找回已交道具。
+[ ] TestScene 原四年龄与自由摆放仍可使用。
+
+自动化验证报告
+Documentation/Verification/EditMode_Results.json / xml。
+Documentation/Verification/PlayMode_Results.json / xml。
+
+上一轮网格修订验证：12 项 EditMode、86 项 PlayMode 全部通过，0 失败、0 跳过。网格覆盖地形的显示修订另由实际 GameView 核对；后台测试设置恢复原值。
+
+实际地图补验：正方块填满 Notch_01 后儿童直接走过；三角块填入 Notch_02 后儿童走上高台，两次均落地且无重生。此前近景截图 Documentation/Verification/Level1_GridPlacement_UnitNotch.png；详细记录 GridRevision_Verification.txt。
+
+视角恢复验证（2026-10-04）
+24 项相关 PlayMode 测试全部通过，0 失败、0 跳过。覆盖恢复相机范围、1×1投影、逐格移动、90°旋转、45°儿童行走、遮挡判定、多块摆放及进出镜子；含不同窗口比例和镜子Scale下同一确认积木的尺寸稳定性。
+报告：Documentation/Verification/PlayMode_RestoredView_Results.json / xml。
+实际关卡画面核对：默认16:9、正交尺寸5.6，房间正方块Scale=.3375；Notch_01处投影四角为(202,0)、(203,0)、(203,1)、(202,1)，允许确认，完整填入1×1缺口。
+截图：Documentation/Verification/Level1_OriginalView_GridPlacement.png。
+测试后已退出Play Mode并恢复编辑器原焦点/后台输入设置；Level1TestScene保存且无运行时测试物体。
+
+积木弹出与推动配置
+CarryableBlock（正方块/三角块预制体与场景实例）：ejectOutwardSpeed=2.2、ejectUpwardSpeed=1.4、ejectSpinSpeed=2.5、ejectClearance=0.08。
+RoomMotor（Explorer_Room / PF_FirstPerson）：pushDynamicBlocks 开关、blockPushForce 与 blockPushMaxSpeed 控制推动。
+确认的投影相互不能重叠，但允许边缘贴合。退出时先检查弹出位置，避免嵌入镜框、玩家或其它积木；若出口完全被挡住，归还该积木的起始位置。
+
+摆放动画、收纳弹出与刚体推动验证（2026-10-04）
+12项EditMode、101项PlayMode全部通过，0失败、0跳过。最终报告：Documentation/Verification/PlayMode_PlacementFinal_Results.json / xml；推动专项复测：PlayMode_RoomPushFixed_Results.json / xml（6项通过）。
+高帧率下重复碰撞叠加推力的问题已修复，推动在FixedUpdate中每个刚体每个物理步结算一次，保留竖直速度并按质量限幅。
+实景核对：摆放展开期间保留Room模式，相机5.6，完成后网格仍可操作；确认Notch_01后3D renderer/collider关闭、1×1投影保留；真实退出后平台数0，积木恢复Dynamic且可见，初始弹出速度(0,1.4,-2.2)。
+截图：Level1_Placement_Unfold.png、Level1_Placement_Ready.png、Level1_Block_Stored.png、Level1_Block_Ejected.png（均在Documentation/Verification）。
+测试结束已退出Play Mode，恢复编辑器原后台/输入焦点设置；当前Level1TestScene无未保存更改。
+
+检查点与积木摆放
+检查点属于进度标记，不占用积木摆放格子。网格摆放会忽略 CheckpointPoint 及旧 ProgressMarker（kind=Checkpoint）的子级装饰碰撞。
+第一关旧检查点的 Strip 装饰碰撞已关闭，场景、PF_Level01_Child 和关卡生成代码保持一致。PF_Checkpoint 的根触发区保留，激活与复活逻辑不变。
+地形、玩家和其它积木仍参与摆放碰撞检查；需要阻挡的实体地形应放在检查点节点之外。
+
+检查点摆放修复验证（2026-10-04）：16项相关PlayMode测试全部通过，报告PlayMode_CheckpointPlacement_Results.json/xml。实景Checkpoint_Upper(215,0)、Checkpoint_BubbleIslands(261,1)、Checkpoint_FinalStair(274,0)三格均CanConfirm=true，Strip实体碰撞关闭；测试后退出Play并恢复输入/后台设置。
+
+库存与泡泡冷却验证（2026-10-04）
+13项EditMode、52项相关PlayMode全部通过；最终简化样式及图标修复后，16项泡泡/库存专项复测全部通过，含CanvasRenderer实际提交图标网格验证。
+报告：PlayMode_BubbleInventory_Results.json/xml、PlayMode_BubbleInventoryMinimal_Results.json/xml。
+实景截图：Level1_Inventory_Empty.png、Level1_Inventory_Ready.png、Level1_Inventory_Cooldown.png，位于Documentation/Verification。空库存不显示UI；有道具为72×72方格加图标；冷却遮罩和秒数仅冷却时出现。
+冷却已配置4秒，上升速度保留用户当前值1；场景与预制体已保存，退出Play Mode并恢复原焦点/后台输入设置，Console无错误或警告。
+
+积木重力与 Cinemachine 验证（2026-10-05）
+最终 13 项 EditMode、119 项 PlayMode 全部通过，0失败、0跳过。
+报告：Documentation/Verification/EditMode_Results.json/xml；PlayMode_GravityCinemachine_Acceptance_Results.json/xml。
+覆盖确认即下落、旋转保持、地形支撑、积木堆叠与移除支撑、角色胶囊头顶接触、真实穿透拒绝、相邻高台侧边不产生支撑、45°儿童行走、暂停及出入镜、三个 Cinemachine 输出与镜面同步，以及原库存/泡泡/检查点等回归。
+实景：Level1TestScene 默认三角块在(185,3)确认，1×1轮廓自动从底部y=2.999999落至y=0.002340，右侧Step_01仅边缘接触不会挂住积木。进入镜子保留落点，相机正交尺寸5.6，镜面与2D相机位置误差0。退出后平台数0，实体积木恢复Dynamic、可见且useGravity=true，3D玩家视点与相机位置/角度误差0。
+截图：Level1_Gravity_Cinemachine_Placement.png、Level1_Gravity_Cinemachine_Settled.png、Level1_Gravity_Cinemachine_Exit.png（Documentation/Verification）。
+已退出Play Mode，恢复原焦点、后台运行与输入设置。当前Level1TestScene无未保存更改，选中CM_Side便于调参；TestScene原内容保留。

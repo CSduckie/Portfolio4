@@ -1,0 +1,20 @@
+bool wantOpen = true; // Change to false for the second call after OpenIdle is verified.
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var user = s.checkpoints.interactor;
+if (!UnityEditor.EditorApplication.isPlaying || s.State.Mode != MirrorOfLife.WorldMode.Room || s.IsTransitioning || user.IsHolding || user.IsPlacing)
+    throw new System.InvalidOperationException("Require idle Room mode and empty hands.");
+var all = UnityEngine.Object.FindObjectsByType<MirrorOfLife.AnimatedRoomFurniture>(UnityEngine.FindObjectsSortMode.None);
+if (all.Length != 15 || all.Any(f => !f.IsConfigured)) throw new System.InvalidOperationException("Expected 15 configured furniture components.");
+var groups = all.Where(f => f.pairedDoor == null || f.GetInstanceID() < f.pairedDoor.GetInstanceID()).ToArray();
+var changed = new System.Collections.Generic.List<string>();
+foreach (var f in groups) {
+    bool consistent = f.IsOpen == wantOpen && (f.pairedDoor == null || f.pairedDoor.IsOpen == wantOpen);
+    if (consistent) continue;
+    if (f.pairedDoor != null && f.IsOpen != f.pairedDoor.IsOpen) throw new System.InvalidOperationException("Paired doors start desynchronized: " + f.name);
+    if (!f.TryInteract(user)) throw new System.InvalidOperationException("Production interaction rejected: " + f.name);
+    changed.Add(f.name);
+}
+float longestClip = all.SelectMany(f => f.animator.runtimeAnimatorController.animationClips).Max(c => c.length);
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { requestedOpen = wantOpen, componentCount = all.Length, groupCount = groups.Length,
+    interacted = changed.ToArray(), waitAtLeastSeconds = longestClip + .2f,
+    targetsAccepted = all.All(f => f.IsOpen == wantOpen), frame = UnityEngine.Time.frameCount }, Newtonsoft.Json.Formatting.Indented);

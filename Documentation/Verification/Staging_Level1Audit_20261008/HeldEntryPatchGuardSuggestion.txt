@@ -1,0 +1,33 @@
+Level1 held-entry guard (proposed; production source not changed)
+Target: Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs
+Insert in PrepareEntry(), immediately after "if (IsPending) return true;" and before the IsPlacing check:
+
+            var grid=Interactor.gridPlacement;
+            if(Interactor.IsHolding && grid!=null && grid.isActiveAndEnabled)
+            {
+                session.Tell("Confirm placement or press C to return the held block before entering.");
+                return false;
+            }
+
+Reason:
+Current legacyHeld fallback adds an unconfirmed held source to the entry snapshot in the
+production grid scene. CommitEntry then publishes it through the static Configure path
+because the CarryableBlock is Held instead of Suspended. A held non-source can cross with
+empty selection, creating inconsistent behavior. The guard rejects both before any snapshot,
+freeze or transition mutation, while keeping the block in hand.
+
+Compatibility:
+The guard applies only while MirrorGridPlacement is active and enabled. TestScene without a
+grid, or explicitly disabled legacy fixtures, retain the existing held-source entry branch.
+The existing Foundation/HeldRotation/MultiPlacement suites cover the legacy geometry path.
+
+Regression staging:
+LevelOnePlacementRegressionPlayTests.cs.txt has two production Level1 PlayMode cases:
+configured source and non-source pickup, actual E interaction with the room mirror, refusal
+with clear message, unchanged Held state and no projected collision/pending/transition;
+actual C return, then actual E empty-handed crossing recovery. Real cameras, interactor,
+projection and transition are used; only player motors are idled for deterministic aiming.
+
+Import this .cs.txt into Assets/_MirrorOfLife/Tests/PlayMode as .cs only after M2 returns
+Unity Editor ownership and the production guard is applied. No Refresh or test execution
+has been requested or performed while staging.

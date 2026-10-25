@@ -1,0 +1,17 @@
+第一关至第二关转场接入验收（2026-10-22）
+
+结果：Level1TestScene 的 SchoolNPC 已接入正式 Level02。需要持有 bubble_wand、打开两个原有开关联动门，并在 2D 终点按 E。依次围绕儿童可见模型收缩圆幕、完全黑屏加载、以学生新出生点模型为中心展开。沿用 PF_StageSceneTransition，时长分别为 0.55 / 0.12 / 0.70 秒。
+
+实现：LevelGoal 新增可选学生跳转配置，先验证目标与关卡条件；在状态副本中完成交棒、成长和关卡记录，再交给现有 StageTransfer。收幕过程中源场景仍为儿童且保留未提交库存，取消或无效目标不吞道具。学校实例与 LevelOneBuilder 的未来生成配置均为 Level02，未运行重建器；通用学校 prefab 与原沙盒默认不跳转。
+
+场景审计：相对本次新建基线，Level1 场景仅新增 NPC 的 nextSceneName=Level02、advanceToStudent=1 两个 prefab override，growthNodeId 使用脚本默认值 child_level_01_complete。Level02 场景字节未变。详见 SceneDiffAudit.txt。
+
+验证：首轮 21 项中 20 项通过；旧泡泡棒测试因仍按白模直接取棒而失败。更新测试为通过真实射线及 E 打开玩具柜、走近并打开泡泡棒盒，再拾取；同步 Cinemachine 测试视角。仅复跑该项，最终通过。生产代码未为测试更改。累计所选 21 项全部通过（不是全项目 444 项测试）。详见 FinalSelectedTestResults.json、FirstRun_20Passed_1StaleTest.xml、WandRetest_Passed.xml。
+
+覆盖：真实 SchoolNPC 至 Level02 场景加载、收幕/全黑/揭幕、模型焦点、学生出生位置、跨关库存与关卡进度、学生移动能力、输入锁定解除、重复交互、取消与错误目标保护、原有学生至成年转场、第一关近期地形/门/检查点改动回归。为隔离交互使用测试传送，不代表整条关卡人工通关。
+
+画面证据：01_Child_Closing.png、02_Fully_Black.png、03_Student_Opening.png，旁边 txt 记录实际场景、圆幕阶段、半径和焦点。
+
+编辑器释放：Level1TestScene，Edit Mode，sceneDirty=false，isCompiling=false，runInBackground=false；缺失脚本 0；最终 Console error 0。Unity MCP 因测试域重载残留的任务标识在真实测试结束后清除。
+
+建模交接：正式场景 Level02，详细说明见 Pending/StudentRoomBrief.txt；交由现有“确认房间建模需求”聊天制作第二关学生 3D 房间，保护已验证的场景跳转、镜子、库存、Cinemachine 和第二关 2D 玩法。

@@ -1,0 +1,6 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var ri=s.room.GetComponent<MirrorOfLife.RoomInteractor>();var grid=ri.gridPlacement;
+var blocks=UnityEngine.Object.FindObjectsByType<MirrorOfLife.CarryableBlock>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None);
+var data=new Newtonsoft.Json.Linq.JArray();
+foreach(var block in blocks){var hull=s.projection.GetCandidateHull(block.blockId);data.Add(new Newtonsoft.Json.Linq.JObject { ["id"]=block.blockId,["name"]=block.name,["position"]=block.transform.position.ToString(),["rotation"]=block.transform.eulerAngles.ToString(),["hull"]=hull==null?null:new Newtonsoft.Json.Linq.JArray(hull.Select(v=>new Newtonsoft.Json.Linq.JArray(v.x,v.y))) });}
+return new Newtonsoft.Json.Linq.JObject { ["ready"]=grid.IsReady,["cell"]=new Newtonsoft.Json.Linq.JArray(grid.Cell.x,grid.Cell.y),["rect"]=grid.WorldRect.ToString(),["canConfirm"]=grid.CanConfirm(),["held"]=ri.HeldProp!=null?ri.HeldProp.name:null,["blocks"]=data,["sidePosition"]=s.side.transform.position.ToString() }.ToString(Newtonsoft.Json.Formatting.None);

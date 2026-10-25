@@ -1,0 +1,56 @@
+Level03 中年房间 revision4：桌子贴墙角、行李箱增大
+完成日期：2026-10-23（本地）；验收运行 2026-10-24 01:10 UTC
+
+正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity
+最终 SHA256：F53275983FA6F10DBE5CCDFB6B592BD8D55B9CE7B488AD4295C1093DD311FD16
+Blender 冻结：Export_Freeze_Rev4.json，revision4 / template-desks-in-corners
+输入：8 FBX + 3 JSON；全部匹配冻结哈希，11 个原资源 GUID 与 importer .meta 保持不变。
+
+实施
+- 原白色书桌、配套椅子、台灯和两本功能书同步移至墙角。
+- 原 L 形办公桌、椅子、鼠标、工作资料及上下独立抽屉同步移至另一墙角。
+- 行李箱视觉尺寸增加 20%，底部保持在地面，未二次缩放。
+- 原行李箱 BoxCollider 调整为 center=(0,.04,0)，size=(.505,.98,.354)，避免大碰撞盒挡住桌边通行。
+- 四个原道具的 homePosition 与新位置一致。原对象身份、脚本、库存和书本投影功能保留。
+- 原两个抽屉预制体与组合预制体只同步安装位置，保留开合动画和交互。
+
+Unity MCP 实施及保护
+全部场景、预制体、脚本接入、编译、测试、Play 操作均通过已连接 Unity 官方 HTTP MCP 完成。
+FinalSavedProtectionMcp.json / Rev4_Protection_Saved.json：passed=true，5519 条对象/组件记录；failures=[]，场景已保存且 isDirty=false。
+原材质、灯光、Cinemachine、镜子、2D 内容、Runtime、Data、其他关卡及 ProjectSettings 受增量保护。
+保存时曾将 Cinemachine 编辑器派生位置序列化；已通过 MCP 恢复原保存位置，并保留原编辑器派生姿态，最终双重检查通过。
+Level02 SHA 保持 AE0C7151220368D91E8CDC3B6E7659CBB1659D78501EC9B418C332B5595E08B5。
+原 rev3 证据、原始基线与本轮 221 个文件备份均保留，未覆盖原验收结果。
+
+几何和动画
+- 静态 936 节点、910 mesh、90 MeshCollider 与冻结几何校验通过。
+- 家具 147 mesh 引用、36 collider mesh 引用、48 个世界端点通过。
+- 原 16 段动画、4 个控制器和对应 meta 保持原字节；新输入经原提取方法得到 8 组曲线、332 个关键帧记录完全一致。
+- 128 个采样姿态有效；64 个抽屉样本在原阈值内一致。
+- 最初门动画采样诊断出现约 1.863145 度差异，关键帧精确一致。完整编译/重载后的最终 Probe 差异为 0。未修改生产动画来满足验证；中间采样差异证据保留。
+- 5 个真实碰撞中心射线均首先命中原道具且在原 3.5 米交互距离内；17 个候选站位的普通/skin 扩张角色胶囊均无非地面重叠。这些是静态查询，实际行走另验收。
+
+已有自动回归：4 Passed / 0 Failed / 0 Skipped
+RegressionJobMcp.json，job c41bf46669534839b016de0cc59feaef
+- 真实拾取、摆放、旋转、确认后发布相同书本投影轮廓。
+- 真实取消后原物体返回，二次拾取不重复。
+- 房内工具及两本书的原交互射线可达。
+- 行李箱单次拾取，部署仍要求工作资料。
+仅将既有测试站位同步到新版布局，原断言不变。
+
+实际输入与画面验收
+Play/AdultCorner_20261024_011030_840.json：Completed，83/83 步，0 恢复、0 丢弃、0 死亡/重生、0 Console error。
+使用真实 Input System 的临时键盘/鼠标输入。直接变更仅用于瞄准视线；未传送角色、未直接补发物品、未调用家具开门 API、未手动推进物理。
+- 从出生点实际走到新办公桌，E 拾取鼠标与工作资料；道具隐藏且库存唯一。
+- 从桌侧 E 分别打开、关闭上下抽屉；原 .4 米位移及正确终点通过，另一抽屉保持关闭。
+- 实际走到放大的箱子并 E 拾取；原碰撞体和可见模型正确隐藏，无碰撞残留。
+- 绕过椅子走到白书桌，分别拾取两本书，C 取消再拾取，移动到镜子前摆放；旋转与真实投影发布通过。
+- E 进入镜中、TAB 返回，平台清除、两本书弹出，三项库存保持；随后再次进入和退出成功。
+- 人工查看实际 Game View 截图：办公桌、打开的抽屉、放大的箱子、白书桌、镜子进入和返回，未见新增穿插或通行问题。
+- 共 9 张截图。本轮没有重复完整 Level03→04 通关或宣称全关卡连续手动通关。
+
+收尾
+临时输入设备已删除，routingRestored=true，temporaryDevicesPresent=false。
+AdultRoomVisualQA.cs 已通过 MCP delete_script 移除，草稿和报告保留在 Documentation。
+最终 Console：0 error；1 条 MCP 插件在域重载期间的 WebSocket 未初始化警告，连接已恢复，最终验证成功；无项目代码警告。
+编辑器停留正式 Level03，Edit Mode，未运行测试，场景已保存且干净。

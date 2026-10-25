@@ -1,0 +1,32 @@
+Level1 occupied-checkpoint candidate — source audit only, not runtime verified
+Date: 2026-10-08
+Editor ownership remains with M2. Only staging .txt files were written; no Assets import, refresh, tests or scene mutation.
+
+Evidence
+- CheckpointPoint.TryActivate requires ContainsPlayer + SideInputActive + age + Grounded, then saves RespawnPosition. Grounded does not distinguish terrain from confirmed projected support.
+- CheckpointService.Respawn calls side.Teleport(CurrentPosition) without checking the target capsule against any existing solid.
+- SideMotor.Teleport disables CharacterController, sets transform.position, enables it and calls Physics.SyncTransforms. It does not execute a collision-aware Move or a clearance query.
+- MirrorGridPlacement.ClearProjectedSpace and ProjectedBlockGravity.IsObstacle deliberately ignore checkpoint triggers/decor; confirmed ramps can legally cover a checkpoint.
+- Existing CheckpointPointPlayTests exercise custom/rotated safe children, airborne/bubble/age gating and progress preservation on an unobstructed fixture floor. They do not place solid projected geometry at the configured respawn child.
+
+Focused real-Level1 trigger
+1. Keep Jay in Room with side feet (259.3, 1.06, 40).
+2. Pick up an actual triangle supply block, open the actual grid, leave rotation 0, move to cell (261,1), confirm.
+3. The triangle rests on Section_02/BubbleIsland_02, top 1; hull x 261..262 and y 1..2.
+4. Enter Side; settle Jay at approximately x 261.45 on the ramp. His feet remain inside Checkpoint_BubbleIslands volume and he is Grounded on the projection.
+5. Checkpoint_BubbleIslands retains the original SafePosition (261,1.06,40). Its left ramp corner does not itself overlap the feet point, but the actual .25-radius full capsule extends to the right and intersects the 45-degree face.
+6. Move away, then Backspace/ordinary checkpoint Respawn. The platform is preserved and the capsule is teleported to that obstructed position.
+
+Staged diagnostic
+LevelOneCheckpointObstructionRegressionPlayTests.cs.txt loads the actual Level1 and uses its block, grid, island, projection gravity and native actor controller.
+If the focused 3-checkpoint upgrade has not been applied yet, the test adds CheckpointPoint only to that runtime scene checkpoint and keeps the old SafePosition. It disables the legacy marker for fixture isolation.
+The full CapsuleCollider reference follows the same independently validated geometry approach used in ProjectedGravityPlayTests, because native CharacterController ComputePenetration can miss shallow nonuniform-scale contacts.
+It logs both immediate penetration and recovery after 20 actual SideMotor.Tick calls with rendered frames between them. A persistent trapped/respawn-loop outcome remains unverified until the editor owner can run it.
+The regression assertion requires ordinary Respawn to return a clear pose immediately while preserving the existing platform. If the selected product policy instead refuses activation of obstructed authored checkpoints, adapt activation assertions accordingly.
+
+Suggested minimal production fix after reproduction
+Prefer a focused safe-spawn resolver at CheckpointService.Respawn: check the requested full world capsule against relevant enabled solids (terrain and active projected platforms) and pick a nearby supported clear pose when obstruction exists. Preserve exact authored positions when already clear; preserve inventory, completed progress and platforms. Keep any search bounded and reject triggers, checkpoint decoration, query proxies and Jay himself.
+An activation-only rejection is insufficient: the point may be clear when reached and be covered by blocks placed afterwards. Revalidate at each respawn.
+Avoid globally changing SideMotor.Teleport during the current M2 work; it is shared by other mechanics and direct repositioning fixtures. Do not clear all projections to hide this defect.
+Also review ResetCurrentPuzzle separately: it teleports before resetting colliders. Its current pre-clear move can transiently enter a blocked pose, even if its later reset removes the obstruction.
+Minimum regressions: this real triangle case; square covering an already activated checkpoint; an unobstructed checkpoint keeps its exact coordinates; growth/inventory/completed doors survive respawn. Verify safe-drop limits do not repeatedly respawn after a resolver moves Jay.

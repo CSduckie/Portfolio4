@@ -1,0 +1,55 @@
+// Read-only Play Mode observation; may be called at each QA checkpoint. No teleport, grant,
+// simulation, transition bypass, collider toggle, scene save or asset write. Writes Docs only.
+string label="initial"; // parent sets an evidence label per checkpoint
+string folder="E:/Portfolio4/Documentation/Verification/StudentRoomRevision_20261022";
+System.Action<bool,string> require=(ok,message)=>{if(!ok)throw new System.InvalidOperationException(message);};
+require(UnityEditor.EditorApplication.isPlaying,"Require fresh Play Mode after final Edit import.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity","Formal Level02 only.");
+var all=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+var session=all.SelectMany(t=>t.GetComponents<MirrorOfLife.GameSession>()).Single();
+require(session.HasStarted&&session.State!=null,"Wait for ordinary Start/Update frames.");
+System.Func<UnityEngine.Vector3,Newtonsoft.Json.Linq.JArray> vec=v=>new Newtonsoft.Json.Linq.JArray(v.x,v.y,v.z);
+System.Func<UnityEngine.Transform,string> path=t=>{var parts=new System.Collections.Generic.List<string>();for(var q=t;q!=null;q=q.parent)parts.Add(q.name);parts.Reverse();return string.Join("/",parts.ToArray());};
+var pickups=new Newtonsoft.Json.Linq.JArray();
+foreach(string id in new[]{"game_console","lighter","baseball_bat","suitcase","student_weight_1","student_weight_2","student_weight_3"}){
+    var found=all.SelectMany(t=>t.GetComponents<MirrorOfLife.LabInteractable>()).Where(candidate=>candidate.itemId==id&&candidate.kind==MirrorOfLife.InteractionKind.Acquire).ToArray();
+    require(found.Length==1,"Expected one original Acquire root: "+id);var p=found[0];
+    var renderers=p.GetComponentsInChildren<UnityEngine.Renderer>(true);var colliders=p.GetComponentsInChildren<UnityEngine.Collider>(true);
+    var motion=p.GetComponent<MirrorOfLife.CarryableBlock>();var receiver=p.GetComponent<MirrorOfLife.StudentWeightRoomPickup>();var body=p.GetComponent<UnityEngine.Rigidbody>();
+    var penetrations=new Newtonsoft.Json.Linq.JArray();var supports=new Newtonsoft.Json.Linq.JArray();
+    foreach(var c in colliders.Where(c=>c.enabled&&c.gameObject.activeInHierarchy&&!c.isTrigger)){
+        foreach(var other in UnityEngine.Physics.OverlapBox(c.bounds.center,c.bounds.extents+UnityEngine.Vector3.one*.002f,UnityEngine.Quaternion.identity,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore)){
+            if(other.transform.IsChildOf(p.transform))continue;UnityEngine.Vector3 direction;float distance;
+            if(UnityEngine.Physics.ComputePenetration(c,c.transform.position,c.transform.rotation,other,other.transform.position,other.transform.rotation,out direction,out distance)&&distance>.02f)
+                penetrations.Add(new Newtonsoft.Json.Linq.JObject{["other"]=path(other.transform),["depth"]=distance,["direction"]=vec(direction)});
+        }
+        foreach(var hit in UnityEngine.Physics.RaycastAll(c.bounds.center,UnityEngine.Vector3.down,c.bounds.extents.y+.12f,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore).OrderBy(h=>h.distance))
+            if(!hit.collider.transform.IsChildOf(p.transform))supports.Add(new Newtonsoft.Json.Linq.JObject{["surface"]=path(hit.collider.transform),["gapFromBoundsBottom"]=hit.distance-c.bounds.extents.y});
+    }
+    pickups.Add(new Newtonsoft.Json.Linq.JObject{["id"]=id,["path"]=path(p.transform),["itemState"]=session.State.Item(id).ToString(),["ownedOccurrences"]=session.State.OwnedItems.Count(x=>x==id),
+        ["position"]=vec(p.transform.position),["homePosition"]=vec(p.homePosition),["active"]=p.gameObject.activeInHierarchy,["rendererCount"]=renderers.Length,
+        ["visibleRenderers"]=new Newtonsoft.Json.Linq.JArray(renderers.Where(r=>r.enabled&&r.gameObject.activeInHierarchy).Select(r=>path(r.transform))),
+        ["activeColliders"]=new Newtonsoft.Json.Linq.JArray(colliders.Where(c=>c.enabled&&c.gameObject.activeInHierarchy).Select(c=>path(c.transform))),
+        ["childColliderCount"]=colliders.Count(c=>c.gameObject!=p.gameObject),["hasWeightReceiver"]=receiver!=null,["hasCarryableMotion"]=motion!=null,
+        ["motionState"]=motion!=null?motion.State.ToString():"none",["storedInMirror"]=motion!=null&&motion.IsStoredInMirror,["cachedHomePosition"]=motion!=null?vec(motion.HomePosition):null,
+        ["rigidbody"]=body==null?null:new Newtonsoft.Json.Linq.JObject{["isKinematic"]=body.isKinematic,["useGravity"]=body.useGravity,["velocity"]=vec(body.linearVelocity),["sleeping"]=body.IsSleeping()},
+        ["penetrationsOver2cm"]=penetrations,["nearbySupport"]=supports});
+}
+var weights=new Newtonsoft.Json.Linq.JArray();
+if(session.weights!=null)foreach(var w in session.weights.DeployedWeights)if(w!=null)weights.Add(new Newtonsoft.Json.Linq.JObject{
+    ["id"]=w.ItemId,["position"]=vec(w.transform.position),["held"]=w.IsHeld,["settled"]=w.IsSettled,["active"]=w.gameObject.activeInHierarchy});
+var user=session.room.GetComponent<MirrorOfLife.RoomInteractor>();UnityEngine.RaycastHit focusHit;
+var focus=new Newtonsoft.Json.Linq.JObject();
+if(user!=null&&user.view!=null&&UnityEngine.Physics.Raycast(user.view.transform.position,user.view.transform.forward,out focusHit,session.tuning.interactionDistance,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore)){
+    var target=focusHit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>();focus["collider"]=path(focusHit.collider.transform);focus["distance"]=focusHit.distance;focus["itemId"]=target!=null?target.itemId:null;focus["kind"]=target!=null?target.kind.ToString():null;
+}
+var mirror=session.transition.mirrorSurface;
+var report=new Newtonsoft.Json.Linq.JObject{["label"]=label,["utc"]=System.DateTime.UtcNow.ToString("o"),["frame"]=UnityEngine.Time.frameCount,["mode"]=session.State.Mode.ToString(),["age"]=session.State.Age.ToString(),["transitioning"]=session.IsTransitioning,
+    ["transitionProgress"]=session.transition.Progress,["ownedItems"]=new Newtonsoft.Json.Linq.JArray(session.State.OwnedItems),["pickups"]=pickups,["deployedWeights"]=weights,["weightGravityRunning"]=session.weights!=null&&session.weights.GravityRunning,
+    ["playerPosition"]=vec(session.room.transform.position),["viewPosition"]=vec(session.roomCamera.transform.position),["mirrorPosition"]=vec(mirror.position),["mirrorSize"]=vec(mirror.lossyScale),["mirrorOutward"]=vec(-mirror.forward),["focus"]=focus,
+    ["sideShadows"]=session.sideCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderShadows,["mirrorFeedShadows"]=session.mirrorCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderShadows,["unityMutation"]=false};
+string safeLabel=new string(label.Where(c=>char.IsLetterOrDigit(c)||c=='_'||c=='-').ToArray());
+string output=System.IO.Path.Combine(folder,"Runtime_"+safeLabel+"_"+UnityEngine.Time.frameCount+".json");
+System.IO.File.WriteAllText(output,report.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return report.ToString(Newtonsoft.Json.Formatting.Indented);

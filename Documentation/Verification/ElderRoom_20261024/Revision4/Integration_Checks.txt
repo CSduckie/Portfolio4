@@ -1,0 +1,28 @@
+Revision4 integration checks — independent file audit
+
+PASS: Template_QA.json, Export_QA.json, Functional_Manifest_QA.json. All new tools and reports are in Revision4; previous evidence remains untouched.
+Actual binary static FBX: 680 nodes, 646 meshes, 64 material records. All paths and bounds agree with manifest; maximum bounds error 0.000002319 m. There are184 declared mesh colliders, including33 additions for the computer corner; follow the per-object declarations and do not add colliders indiscriminately to desktop equipment.
+
+Revision delta is additions only:268 new objects,263 of them meshes, all under Elder_ComputerCorner_Root. Every original412 static manifest record is unchanged. All383 original actual FBX meshes preserve exact vertex, topology, normal, material assignment and layer metadata. The exporter reordered some deduplicated UV tables; after UVIndex expansion every per-corner UV is equivalent within5.9604645e-8, below the audit tolerance1e-7. World transforms remain unchanged. All62 previous material records are preserved unchanged;2 material records added.
+
+Template inheritance: all94 complete object records remain identical to frozen v3, including v2 authorized desk enlargement and desk-chair translation;93 original meshes are exported once. Canonical template SHA256 and protected source-file hashes remain unchanged.
+
+Four original functional roots, relocations/home policies, Body scale/rotation declarations, mirror, floor, spawn proposal, support surfaces, retirement instructions and protected runtime policies remain unchanged. Furniture_Animations.json and both normalized functional-mesh JSON files are byte-identical to frozen v3. Book remains560 triangles; bat remains1584; both remain inside the original normalized Body cube, without degenerates or projection proxy.
+
+The new corner is outside all reserved mirror, central and door areas and all four standing capsules. Preserve the original projection table; the computer corner is separate scenery, with no new computer/gameplay interaction added by this model delivery. Continue to preserve2D/runtime/camera/tuning and all functional component references. Import only into formal Level04.
+
+This is file-level verification, not Unity runtime validation. Coordinator should verify new chair/table collision, all four existing interactions, clue pages/bat equip-stow, projections and mirror transitions after import. Export_QA.json and Functional_Manifest_QA.json retain inputFilesStable=true and all8 inputSHA256 entries for delivery freezing.
+
+Final export verification after front-trim adjustment
+
+The new Elder_ComputerDesk_FrontEdge was shifted +BlenderY0.0015m to separate its visible front face from the tabletop side. Revision_Changes.json records newComputerFrontTrimClearanceMetres=0.0015. All three independent QA reports have been rerun against this final export and pass; inputFilesStable=true. No original v3 furniture or functional data changed.
+
+Final export SHA256:
+BookAnnotations_Mesh.json  db9c32bb102ac184c56b757245974b473fa6cd5d55ef6fd7ff217dff9f266322
+Furniture_Animations.json  8bde4ee8fbd8c54aa30f60d25000c458319f01f552afca9b58496a42ce843f83
+InheritedBat_WalkingSupport_Mesh.json  76b665db9e1b8a915837c48341b968e7417172ae05c95f4122b09a55a88c33f4
+Materials.json  67cdc9c169bf9ec75ac5e97d026c0c60dc668822e7361c0347879a4076b67854
+Models/BookAnnotations.fbx  87bbc59bc3e3c8d80b1901d150b56effccdd97b7d63ba95962c25174dfdefa48
+Models/ElderRoom_Static.fbx  8040a3dc8c7f70617f5a20ce438169fa734484f78fbdaf4323ff271e2effff6d
+Models/InheritedBat_WalkingSupport.fbx  eb05c69a7080d7001fd181b52952405ba31ccf79b0301b403ed7386530f84dd1
+Room_Layout.json  75dae24ecc519befc1cffe02553bfabb408317dedcb769788ef78594adb13ada

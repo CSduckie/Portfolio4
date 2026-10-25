@@ -1,0 +1,191 @@
+{
+  "geometryPass": true,
+  "checks": {
+    "protectedObjectsUnchanged": true,
+    "removedObjectsAbsent": true,
+    "newObjectsOnlyInDeskModule": true,
+    "movedGamingAndConsoleGeometryPreserved": true,
+    "consolePose": true,
+    "matFinalBounds": true,
+    "oneOriginalConsoleAndMonitor": true,
+    "exactFourteenMonitorObjectsAdjusted": true,
+    "actualExternalSurfaceCrossings": true,
+    "actualUndersidesSupported": true,
+    "sourceUnchanged": true,
+    "backupUnchanged": true
+  },
+  "sourceSHA256": "3bb8b9123ce96f9d4df944ac4e267d995724b18934209ab66c27e30f4a786ce5",
+  "objectCounts": {
+    "before": 1302,
+    "after": 1455,
+    "protected": 1226,
+    "preserved": 1226,
+    "new": 188,
+    "removed": 35
+  },
+  "protectedFailures": [],
+  "removedRemaining": [],
+  "unexpectedNewNames": [],
+  "surfaceIntersections": {
+    "game_console": [],
+    "keyboard": [],
+    "mouse": [],
+    "monitor": [],
+    "tower": [],
+    "desk_frame": []
+  },
+  "unsupported": [],
+  "clearances": {
+    "Visual_baseball_bat": {
+      "bounds": {
+        "min": [
+          -4.409911155700684,
+          -2.0893609523773193,
+          0.017000000923871994
+        ],
+        "max": [
+          -4.3300886154174805,
+          -2.010638952255249,
+          0.9170000553131104
+        ],
+        "size": [
+          0.07982254028320312,
+          0.07872200012207031,
+          0.9000000543892384
+        ]
+      },
+      "horizontalAABBGap": [
+        0.0,
+        0.260638952255249
+      ]
+    },
+    "StudentV2_BaseballGlove_Root": {
+      "bounds": {
+        "min": [
+          -4.1497626304626465,
+          -2.2215616703033447,
+          0.02500000223517418
+        ],
+        "max": [
+          -3.880786895751953,
+          -1.8772779703140259,
+          0.13500000536441803
+        ],
+        "size": [
+          0.26897573471069336,
+          0.34428369998931885,
+          0.11000000312924385
+        ]
+      },
+      "horizontalAABBGap": [
+        0.0,
+        0.12727797031402588
+      ]
+    },
+    "Child_GameCabinet_Root": {
+      "bounds": {
+        "min": [
+          -4.738750457763672,
+          -4.121049880981445,
+          0.014999999664723873
+        ],
+        "max": [
+          -4.172029495239258,
+          -2.5687296390533447,
+          1.2223600149154663
+        ],
+        "size": [
+          0.5667209625244141,
+          1.5523202419281006,
+          1.2073600152507424
+        ]
+      },
+      "horizontalAABBGap": [
+        0.0,
+        0.8187296390533447
+      ]
+    },
+    "monitorToWestWall": {
+      "monitorBounds": {
+        "min": [
+          -4.754125595092773,
+          -1.1949992179870605,
+          0.8964999914169312
+        ],
+        "max": [
+          -4.574125289916992,
+          -0.5049991607666016,
+          1.5460000038146973
+        ],
+        "size": [
+          0.18000030517578125,
+          0.690000057220459,
+          0.6495000123977661
+        ]
+      },
+      "wallBounds": {
+        "min": [
+          -5.244750022888184,
+          -6.116250038146973,
+          -0.0007500648498535156
+        ],
+        "max": [
+          -4.761749744415283,
+          6.1162495613098145,
+          4.724249839782715
+        ],
+        "size": [
+          0.4830002784729004,
+          12.232499599456787,
+          4.724999904632568
+        ]
+      },
+      "minimumActualWestRay": {
+        "mesh": "StudentV2_Screen_PixelCloud_0",
+        "wall": "Dado_Cap_West",
+        "sample": [
+          -4.6861252784729,
+          -1.106999158859253,
+          1.471500039100647
+        ],
+        "point": [
+          -4.761748790740967,
+          -1.106999158859253,
+          1.471500039100647
+        ],
+        "gapX": 0.07562345266342163
+      },
+      "minimumVertexToWallSurface": {
+        "mesh": "StudentV2_Monitor_Body",
+        "wall": "Dado_Cap_West",
+        "sample": [
+          -4.751626014709473,
+          -1.1769992113113403,
+          1.527999997138977
+        ],
+        "point": [
+          -4.76558780670166,
+          -1.1769993305206299,
+          1.5140380859375
+        ],
+        "distance": 0.01974503882229328
+      },
+      "minimumSurfaceDistance": {
+        "mesh": "StudentV2_Monitor_Body",
+        "wall": "Dado_Cap_West",
+        "sample": [
+          -4.751626014709473,
+          -1.1769992113113403,
+          1.459799885749817
+        ],
+        "point": [
+          -4.761749744415283,
+          -1.1769990921020508,
+          1.459799885749817
+        ],
+        "distance": 0.010123729695282666
+      },
+      "note": "Whole-wall AABBs include the distant window/sill; use local triangle-ray distances, not union bounds, for clearance."
+    }
+  }
+}

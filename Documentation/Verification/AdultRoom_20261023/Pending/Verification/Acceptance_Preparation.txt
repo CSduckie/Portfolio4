@@ -1,0 +1,70 @@
+Level03 adult room — Unity protection and acceptance preparation
+Prepared 2026-10-23 by static source review only. No Unity/Blender operation, import, scene edit, or test was performed by this reviewer. Model/animation manifest has not been delivered.
+
+1. Current review conclusions
+Formal scene is Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity. Integration_Audit.txt remains the authoritative measured baseline. Existing gameplay roots, five pickup/movable props, mirror surface, camera rig, complete _MirrorWorld, and _Systems must survive the room-art work. Do not run a whole-level builder or normalize the Islands book offset.
+
+Book projection is based on active descendant MeshFilter vertices, not Renderer.enabled or root collider bounds. Root-local geometry is part of gameplay. Keep the two original Book meshes and transforms; material-only changes are safest. Islands/Book localPosition.x=-.222 is intentional existing data. Its local hull X interval is [-.4845,.0405], while root collider stays centered. Any custom imported mesh must prove the same true convex hull, not just equal AABB. Carry/ejection also examines inactive descendant mesh geometry: hidden extras are not harmless.
+
+Actual pickup identity: _Room3D/AdultSupplies/MousePickup (mouse), WorkDocuments (work_documents), _Room3D/StudentSupplies/SuitcasePickup (suitcase). The last group must remain active. Preserve the distinct reusable 2D suitcase and do not add a second AdultWorkSuitcase. Acquire Refresh toggles every child Renderer and only the root Collider: imported pickup visuals must not carry child colliders. Disabling old renderers alone is not sufficient because Refresh may enable them again.
+
+2. Minimum meaningful automated checks
+Use exact test names to avoid running unrelated fixtures. All entries A–G below load the current formal Level03. Run once before integration, retain full result/job IDs, then repeat after integration. A baseline failure is evidence to diagnose; it is not permission to alter gameplay to satisfy a test.
+
+EditMode (1):
+A. MirrorOfLife.Tests.AdultSceneMousePrefabAssetTests.SavedLevelContainsThreeConnectedPrefabInstancesWithIndependentAreasAndSerializedTargets
+   Opens Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity in a preview scene. Protects the three connected mouse-block prefab instances, independent movement regions and serialized target references.
+
+PlayMode (9):
+B. MirrorOfLife.Tests.AdultRoutePlayTests.AuthoredAdultSceneUsesIndependentReferencesAndAllConfirmedMechanisms
+   Scene structure: exactly two BookProjectionSource, one reusable inactive 2D suitcase, no obsolete company-entry/key flow, original five pressure plates and seven glass barriers, book sizes/scales/gravity.
+C. MirrorOfLife.Tests.AdultManipulationAuditPlayTests.AuthoredRoomToolsAndBothPhysicalBooksAreReachableByTheInteractionRay
+   Uses real physics rays, but teleports the room actor to a fixed front approach and invokes Interact directly. Useful obstruction check; NOT proof of a walking route or real E input, and may need an explicit updated test approach for an approved furniture layout. Do not move approved furniture simply to satisfy a hard-coded approach if another ordinary route is valid.
+D1. MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull
+D2. MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealCancelReturnsThePhysicalSourceAndARealSecondPickupDoesNotDuplicateIt
+   Fixture selects BookProjector_Climb. Uses actual E/Q/click input with synthetic devices, but positions the actor/camera. Confirms preview/publication hull, source hiding, room pause, cancellation and unique identity. Does not cover Islands offset or room-to-desk walk.
+E1. MirrorOfLife.Tests.AdultSceneMousePrefabPlayTests.AllThreeRuntimeBlocksPreserveAuthoredGeometryRegionsAndUniqueRegistration
+E2. MirrorOfLife.Tests.AdultSceneMousePrefabPlayTests.ActualRoomPickupUnlocksTheSceneInstancesAndOutsideDropsRollBackWithoutMovingTheirAreas
+   Protects scene instances/geometry/regions and pickup gate. Test-driven positioning is not continuous playthrough.
+F1. MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.RoomPickupIsSingleUseAndFilesAreRequiredBeforeDeploying
+F2. MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.FreshPreviewReturnsToInventoryOnCancelRoomReturnResetAndRespawn
+F3. MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.PlacedCaseSurvivesRoomAndRespawnThenRecallsFromBeyondItsOpenDoor
+   Ensures physical pickup is required, documents gate deployment, only one instance survives cancel/return/reset/respawn, and placed case is reusable. Acquisition is direct Interact, not real E or furniture occlusion coverage.
+
+Conditional additions only when relevant:
+- AdultManipulationAuditPlayTests.ARealBookSupportsJayThenRoomReturnClearsItsHullAndEjectsItsSource (real projected support and mirror return/ejection).
+- AdultSuitcaseInventoryPlayTests.InheritedOwnershipAndPackedDocumentsDoNotBypassThePhysicalRoomPickup (if transfer/inventory setup touched).
+- AdultBookPlacementPlayTests.RealScrollCameraTranslationAndFourWayAimKeepTheBookAtFixedDepth and RealThreeAxisRotationAndCancelThenReenterPreserveFixedDepth (if mirror/camera/placement plane touched; normally forbidden by art scope).
+
+Do NOT report these as formal scene acceptance:
+- AdultProgressPlayTests loads Level2Test, creates isolated fixtures, and still contains obsolete company-key fixture cases. Its boss borrow-fire test remains useful unit behavior, but it proves neither formal room nor current goal wiring.
+- StageIrisTransitionPlayTests loads Level2Test and configures synthetic goals. It is shared iris coverage, not formal Level03→Level04 evidence.
+- AdultRoutePlayTests.LegacySameSceneGoalHandsOffToExplicitSafeElderGroundAfterBossInteraction explicitly clears nextSceneName; it tests same-scene legacy behavior, not the current stage transition.
+
+3. Known test-helper assumption, not a confirmed runtime failure
+AdultBookTestFlow.RoomPosition inversely maps a requested 2D center to the physical root (AdultBookPlacementPlayTests.cs:59–68). SetSourcePose uses it and then asserts that the projected hull's center equals that requested root center (lines 73–79). This holds for Climb's centered mesh but not the current Islands local X=-.222. At zero rotation, Islands projected offset is approximately -.222 * 7.056 * 2.962963 = -4.64128 world units.
+AdultContinuousRoutePlayTests.PlaceBook repeats the center assumption at lines 344–360 and reaches the Islands case at line 465. AdultRoutePlayTests.PhysicalBooksArePlacedAtEachObstacleAndTheirFallingHullsSupportTheRoute also uses that helper. These may fail on the unchanged baseline; do not remove the offset, resize the book, bypass validation or change the level to make them green.
+If a broader route run is justified, first capture the baseline result and diagnose the first actual failure. A future helper fix must derive the root-space transformed projected hull-center offset and subtract it from the requested anchor for the current rotation; do not change production data. The narrow Climb tests above do not share the Islands-offset assumption.
+
+4. Strict protection comparison contract
+The companion MCP_Capture_Core.cs.txt is a read-only editor capture draft. Root is the only Unity operator. It records every scene GameObject/component, stable refs/file IDs, local/world pose, protected source hashes, settings and all book mesh points in root space, including inactive meshes. It creates a fresh evidence file and refuses to overwrite an existing baseline. It does not dirty/save/open any scene or touch Assets. It has not been compiled or run by this reviewer.
+
+Before import: use saved Edit Mode formal Level03, no compile/update; capture Baseline once. Retain original Level03.Before.unity.txt and Scene_Baseline_Hierarchy.json. Before save: capture Current; after save/reopen: capture Saved. Compare both to the same baseline, not a newly captured baseline. Normalize JSON number representations on both sides before exact comparisons; StudentTown's previous float32 vs parsed-double JToken issue must not become a blanket tolerance exception.
+
+Default policy is deny: every original object/component identity, enabled/active state, parent/order, serialization/ref, pose, and every protected file hash must match. Exemptions must name exact paths and exact fields, with reason, BEFORE the art integration runs. Never allow an entire _Room3D, Renderer, Transform or MonoBehaviour class.
+Permanently protected: all _MirrorWorld and _Systems; camera/player controller/configuration; original mirror surface mesh/collider/material/RenderTexture and TRS; two original book mesh point arrays/TRS and physics/CarryableBlock/BookProjectionSource refs and values; all gameplay prop IDs and original colliders; initialInventory/goal/iris and Chinese text; all other scenes/runtime/gameplay/config/shared assets.
+Reviewable narrow exceptions after model manifest arrives: dedicated new adult model container/assets; exact static graybox objects to disable/remove; replacement room static collision list with justification; exact original Acquire visual child geometry/material changes and LabInteractable.visual ref; dedicated book material assignments only. If approved relocation is necessary, enumerate original prop-root position and corresponding homePosition fields before applying; root/collider identity and book-root-local hull stay intact. New drawers/door components must be restricted to manifest entries. Existing lights/render settings are not automatically exempt.
+New art validation: no missing scripts, all assets in AdultRoom ownership paths; no colliders/scripts under imported pickup visual children; explicit collision ownership; no extra live mirror surface; no duplicate gameplay roots/IDs; books remain readable and no added hidden mesh extremes; paired doors one controller/E action, drawers independent.
+
+5. Runtime acceptance path after model manifest arrives
+Record all steps as real input or focused setup. Do not call teleport/direct Interact testing a continuous manual playthrough. Capture Game View including HUD, not only a camera RenderTexture.
+
+a. Fresh formal Level03, inherited inventory as authored; do not pre-complete pickup or goal IDs. From actual room spawn, walk a collision-clear route to mirror and each of the five original props. Confirm Chinese prompts and thin white target outlines. Camera should not clip cabinetry, chair backs or mirror frame. Check room return point and both book drop/eject volumes are clear.
+b. Per manifest, aim at each independent drawer, press E, wait full open, press E to close. Repeat quick E during movement to ensure stable endpoints/no stuck interaction. For each paired-door cabinet one E opens both doors and one E closes both. Doors/drawers should block reach when closed only where designed and allow visible/physically reachable contents when open; no handles opening the wrong furniture. Verify target outline remains fine white without unrelated whole-room highlighting. No new contents are assumed until manifest names them.
+c. At ordinary front/side standing positions, acquire suitcase, mouse and work_documents through real E. If cabinet contents exist, confirm E on furniture vs contents selects the intended nearest hit. Each acquired prop hides ALL visual descendants and disables the original root collider; no ghost child collider/old mesh. E again and room reentry produce no duplication or reappearance. Preserve suitcase/document prerequisites; inherited suitcase ownership alone is not physical pickup.
+d. Walk to each original book, E pickup, aim/click placement, rotate through the supported controls, compare source/preview/published hull, cancel and pick up the SAME object. For Islands, accept its authored offset and compare true vertices; do not require hull center to equal source anchor. Confirm source stores/hides, projection is paused in room, falls only in 2D, supports player, then clears and source ejects on mirror return. Repeat once to check unique source/platform counts and safe ejection without furniture penetration.
+e. Enter mirror with actual E, confirm room→2D view alignment animation and full unobstructed mirror aperture. Check single adult jump and Chinese inventory, three mouse targets retain movement bounds, one suitcase deploys only after required room pickups/documents. Return TAB, reopen furniture, reenter; inventory/door state must behave consistently.
+f. For focused Level03→04 iris smoke, explicitly record any setup of route progress as test setup. Complete/activate the real authored goal in range with real E, not a synthetic goal. Confirm closing centers on outgoing adult visual, load does not start before aperture zero, Black hides scene swap, opening centers on incoming elder visual, no new-scene flash, input unlocks after finish, old adult stays adult while closing. Read StageSceneTransition.Active/CurrentPhase/Aperture/FocusViewport/LoadStarted alongside captures. Arrive in formal Level04 Side mode, elder age, supported ground, no respawn, inherited lighter still Owned. Confirm real goal/growth state transferred. Do not consume lighter when boss borrows fire.
+g. Stop Play, reopen formal Level03 and repeat saved protection comparison; confirm no test objects/cameras/input helper assets remain and console has no new errors. Report actual tested scope and any baseline failures separately.
+
+Pending until Blender manifest: exact furniture names and animation clips, paired-door grouping, drawer endpoints, collider/support surfaces, prop visual attachment nodes, cabinet contents/reach rays and approved relocations. Baseline capture, source review and focused existing tests can proceed now. No model readiness or acceptance has been claimed.

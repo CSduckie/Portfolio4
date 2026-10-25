@@ -1,0 +1,21 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var surface = s.projection.mirrorSurface; var outward = -surface.forward;
+var ids = new[] { "cube_0", "ramp_4" };
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { frame = UnityEngine.Time.frameCount, time = UnityEngine.Time.time,
+    mode = s.State.Mode.ToString(), transition = s.IsTransitioning, progress = s.transition.Progress,
+    gravityRunning = s.projection.GravityRunning, eye = s.room.view.position.ToString("F6"), pitch = s.room.view.eulerAngles.x,
+    blocks = s.projection.blocks.Where(b => ids.Contains(b.blockId)).Select(b => {
+        var motion = s.projection.GetGravity(b.blockId, s.State.Age);
+        var platform = s.projection.GetPlatform(b.blockId, s.State.Age);
+        return new { id = b.blockId, stored = b.IsStoredInMirror, state = b.State.ToString(),
+            position = b.transform.position.ToString("F6"), outwardDistance = UnityEngine.Vector3.Dot(b.transform.position - surface.position, outward),
+            outwardSpeed = UnityEngine.Vector3.Dot(b.Body.linearVelocity, outward), kinematic = b.Body.isKinematic, useGravity = b.Body.useGravity,
+            activeRenderers = b.GetComponentsInChildren<UnityEngine.Renderer>(true).Count(r => r.enabled),
+            activeColliders = b.GetComponentsInChildren<UnityEngine.Collider>(true).Count(c => c.enabled),
+            published = platform != null && platform.HasSnapshot, publishedCollider = platform != null && platform.solid.enabled,
+            settled = motion != null && motion.IsSettled, expired = motion != null && motion.IsExpired,
+            speed = motion == null ? 0 : motion.VerticalSpeed,
+            hull = motion == null ? new float[0][] : motion.WorldHull.Select(p => new[] { p.x, p.y }).ToArray()
+        };
+    }).ToArray()
+}, Newtonsoft.Json.Formatting.Indented);

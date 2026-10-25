@@ -1,0 +1,37 @@
+Elder room / formal Level04 — final export file QA
+2026-10-24
+PASS:0 blocking file/geometry issues.
+Scope:actual binary FBX parsing,export manifests,normalized Body-local mesh JSON,original-template inheritance and protected-file SHA checks. No live Blender/Unity calls,no Assets changes,no Unity import/play test.
+
+Delivery
+8 files:3 FBX +Room_Layout/Materials/Furniture_Animations +2 normalized mesh JSON.
+All8 SHA256 values stayed unchanged during and after the complete audit;exact values are in Export_QA.json.
+Static:346 declared objects/318 meshes;every actual FBX path appears exactly once and matches declared object type. Actual transformed FBX vertex bounds match manifest bounds;maximum discrepancy0.00000231883m.
+62 unique manifest materials. All real mesh material slots/indices and finite vertex/normal data valid. Positive finite scales;inherited nonunit scales intentionally retained.
+No source-preview mirror,Preview_ objects,functional root or functional visual mesh leaked into static export. No projection proxy geometry. No animation takes;Furniture_Animations declares zero new parts/pairs.
+
+Original template / adult protection
+94 canonical room meshes preserved with original mesh/UV/modifier/material/combined hashes. 93 declared and found exactly once in real static FBX;only source-preview Mirror_Surface is excluded.
+All93 true FBX bounds also match evaluated inherited-source bounds. Shell transform and original bed/chair/17-piece white desk rigid movement checks pass.
+Canonical template and20 protected files,including all11 frozen Adult revision4 resources and existing NotebookPatch files,remain byte-identical. Earlier Adult evidence is untouched.
+
+Functional visual replacements
+BookAnnotations:1680 vertices,560 nondegenerate triangles,Body scale(.8,.1,.6).
+InheritedBat_WalkingSupport:4752 vertices,1584 nondegenerate triangles,Body scale(.17,.75,.17).
+Both JSON meshes have finite unit normals,finite UVs,valid material submeshes and STRICT containment in original Body local[-.5,.5]^3,without tolerance relaxation. Original Body local position(0,0,0) and identity rotation preserved by declared integration contract.
+Both normalized meshes reconstructed with original Body scale match metre-space preview FBX/local bounds. Maximum local FBX mismatch below0.00000006m.
+The bat JSON exporter removed16 exact zero-area source triangles;the book removed0. Preview/reference FBX deliberately retains the original reused bat mesh. Unity must use authoritative normalized JSON directly,and must not insert unnormalized raw FBX geometry under an already scaled Body.
+No proxy is required or exported for these two non-projection items. Existing Body GO/MeshFilter/MeshRenderer/Transform identities and LabInteractable.visual renderer references must remain unchanged during Unity integration.
+
+Integration boundary
+This visual delivery does not alter scripts,puzzle IDs,2D,cameras,controller parameters or inventory behavior.
+Both original Long/Longer projection Cube Bodies remain mesh/TRS unchanged;only materials and approved root/home placement update. Do not add proxy children to them.
+Clue/Cane original colliders,Body scales,root rotation/scale and homePosition stay protected. Existing functional root relocation/material/visual changes are only those explicitly declared in Room_Layout.
+Player proposed room spawn requires Unity owner validation;file QA does not claim live navigation or interaction success.
+
+Evidence
+Export_QA.json — all actual FBX paths/bounds/materials,93 inherited real bounds,normalized functional checks,8 hashes.
+Functional_Mesh_QA.json/.txt — independent normalized vertex/index/normal/material and preserved-policy checks.
+Elder_Template_QA.json — source inheritance plus protected-file checks.
+Template_Inheritance.json — recorded canonical before/after source fingerprints.
+audit_elder_export.py — reproducible file-only audit using the established read-only FBX parser.

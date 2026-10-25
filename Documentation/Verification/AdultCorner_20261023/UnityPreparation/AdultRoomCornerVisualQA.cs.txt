@@ -1,0 +1,840 @@
+#if UNITY_EDITOR
+// TEMPORARY EDITOR QA ONLY. Install in an Editor folder through MCP, then remove after QA.
+// Driver does not edit player position, inventory, doors, time, physics or gameplay state. External focused setup MUST be declared with RecordExternalSetup.
+// The only production helper invoked is RoomMotor.SyncCamera(true), after aiming yaw/private pitch.
+// API: Begin(reviewedPolicyPath); FurnitureSegments(); Enqueue(jsonArray); Status(); Stop(); Resume(); Finish().
+// Focused setup API: RecordExternalSetup(description, teleportUsed, inventoryGranted,
+// productionDoorAPIUsed=false, manualPhysicsTickUsed=false, detailsJson=null).
+// This DECLARES caller actions; it performs none. Call while idle immediately before and after
+// external setup, passing concrete coordinates/item IDs in detailsJson. Reports never claim a full route.
+// Steps: roomWalk{x,z,tolerance=.12}, roomAim{target}, roomInteract{target,expectedItem?,aimOnly?}, sideWalk{x,tolerance=.12},
+// press{key:E|F|Tab|Space|Backspace|B|V|W|A|S|D|Q|Z|C|X|MouseLeft}, wait{seconds}, waitGround{}, waitMode{mode:Room|Side},
+// waitScene{scene:Level04}, capture{name}. Each accepts timeout (default20 seconds).
+// Adult additions: assertFurniture{targets:[{target:<full Motion path>,open:true|false}]},
+// assertPickup{target:<original pickup root>,item:<item ID>}, assertBook{target,state:Dynamic|Held|Placing|StoredInMirror}.
+// Furniture endpoints are read from the installed AdultRoom/Furniture_Animations.json; no endpoint is guessed.
+// Enqueue is atomic and starts a numbered segment; an empty queue idles with all keys released.
+// roomInteract verifies a real first-hit ray then delivers E. Without expectedItem, it verifies
+// input delivery only: use a following wait/capture or independent observation for cabinet animation.
+// press delivers exactly 2 Dynamic updates held and 2 released. A run has a 3600-second wall-clock
+// limit including idle/paused time; Resume preserves failure history and discards its unfinished queue.
+// Physical keyboard/mouse input is
+// not disabled; the operator must leave game input alone during this synthetic-input run.
+// Screenshots are requested asynchronously; phase metadata records REQUEST time, not GPU capture time.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using MirrorOfLife;
+
+[InitializeOnLoad]
+public static class AdultRoomVisualQA
+{
+    const string Folder = "E:/Portfolio4/Documentation/Verification/AdultCorner_20261023/Play";
+    const string Scope = "MOL.AdultRoomVisualQA.";
+    const string KeyboardName = "AdultRoomVisualQA_Keyboard", MouseName = "AdultRoomVisualQA_Mouse";
+    const double MaximumSeconds = 3600;
+    static readonly string[] ItemIds = { "mouse", "work_documents", "book", "game_console", "lighter", "baseball_bat", "suitcase" };
+    sealed class Step { public JObject data; public int number, segment; }
+    static readonly Queue<Step> queue = new Queue<Step>();
+    static readonly List<JObject> events = new List<JObject>();
+    static readonly List<JObject> captures = new List<JObject>();
+    static readonly HashSet<string> irisCaptured = new HashSet<string>();
+    static GameSession session;
+    static Keyboard keyboard, previousKeyboard;
+    static Mouse mouse, previousMouse;
+    static Key[] keys = new Key[0];
+    static Step current;
+    static LabInteractable interactionTarget;
+    static FieldInfo pitchField;
+    static MethodInfo syncCamera;
+    static bool running, cleaning, pulseActive, pulseMouseLeft;
+    static bool setupTeleportUsed, setupInventoryGranted, setupDoorAPIUsed, setupPhysicsTickUsed;
+    static int setupDeclarations;
+    static int pulseFrame, pulseSerial, completedPulseSerial;
+    static Key pulseKey;
+    static int phase, phaseInputFrame, awaitedPulse, inputFrame, lastFrame, submitted, completed, segment, discarded, resumes;
+    static int observedSceneHandle, observedRespawns, totalObservedRespawns, irisInstance, irisSequence, consoleErrors;
+    static double started, stepStarted, motionTime, traceTime;
+    static Vector3 motionPosition;
+    static string reportPath, runId, failure, endStatus = "NotStarted";
+    static JObject adultFurnitureManifest;
+    static readonly Dictionary<string, Matrix4x4> furnitureRestBases = new Dictionary<string, Matrix4x4>();
+    static readonly Dictionary<string, int> furnitureInstances = new Dictionary<string, int>();
+    static string manifestHash;
+    const string FurnitureManifestPath = "Assets/_MirrorOfLife/Art/AdultRoom/Furniture_Animations.json";
+
+    static AdultRoomVisualQA()
+    {
+        // Before-reload cleanup normally runs. This restores the original focus settings after an
+        // interrupted domain reload as well; no InputSettings asset is dirtied or saved by this tool.
+        if (UnityEditor.SessionState.GetBool(Scope + "Active", false))
+        {
+            RestoreRouting();
+            RemoveNamedDevices();
+        }
+    }
+
+    public static string Begin(string reviewedPolicyPath)
+    {
+        if (running) throw new InvalidOperationException("Journey already active; use Enqueue/Status or Stop.");
+        Require(EditorApplication.isPlaying && !EditorApplication.isCompiling, "Fresh Play Mode required.");
+        ResolveSession();
+        Require(SceneManager.GetActiveScene().path == "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" && ReadySession() &&
+            session.State.Mode == WorldMode.Room && session.State.Age == LifeAge.Adult &&
+            !session.MenuOpen &&
+            !session.IsTransitioning && !session.IsChangingScene && StageSceneTransition.Active == null,
+            "Begin requires initialized formal Level03 / Room / Adult, no menu or transition.");
+        RequireFreeInput();
+        var policy = JObject.Parse(File.ReadAllText(reviewedPolicyPath));
+        Require(policy.Value<bool>("reviewedFinalDelivery") && !string.IsNullOrEmpty(policy.Value<string>("animationSha256")), "Use only a reviewed final template delivery.");
+        manifestHash = FileHash(FurnitureManifestPath);
+        Require(string.Equals(manifestHash, policy.Value<string>("animationSha256"), StringComparison.OrdinalIgnoreCase), "Animation delivery changed since review.");
+        adultFurnitureManifest = JObject.Parse(File.ReadAllText(FurnitureManifestPath));
+        var ids = ((JArray)adultFurnitureManifest["parts"]).OfType<JObject>().Select(p => p.Value<string>("id")).ToArray();
+        Require(ids.Length > 0 && ids.All(id => !string.IsNullOrEmpty(id)) && ids.Distinct().Count() == ids.Length, "Expected unique nonempty final furniture IDs.");
+        CaptureFurnitureRestBases();
+        pitchField = typeof(RoomMotor).GetField("pitch", BindingFlags.Instance | BindingFlags.NonPublic);
+        syncCamera = typeof(RoomMotor).GetMethod("SyncCamera", BindingFlags.Instance | BindingFlags.NonPublic);
+        Require(pitchField != null && syncCamera != null, "RoomMotor aiming API changed; review harness.");
+        queue.Clear(); events.Clear(); captures.Clear(); irisCaptured.Clear(); current = null; interactionTarget = null;
+        keys = new Key[0]; running = false; cleaning = false; pulseActive = false;
+        pulseFrame = pulseSerial = completedPulseSerial = 0;
+        submitted = completed = segment = inputFrame = phase = irisInstance = irisSequence = consoleErrors = totalObservedRespawns = discarded = resumes = 0;
+        lastFrame = -1; observedSceneHandle = int.MinValue; observedRespawns = 0; failure = null; endStatus = "Running";
+        setupTeleportUsed = setupInventoryGranted = setupDoorAPIUsed = setupPhysicsTickUsed = false;
+        setupDeclarations = 0;
+        started = stepStarted = motionTime = traceTime = EditorApplication.timeSinceStartup;
+        runId = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff");
+        Directory.CreateDirectory(Folder);
+        reportPath = Path.Combine(Folder, "AdultCorner_" + runId + ".json");
+        try
+        {
+            AttachInput();
+            Record("begin", Snapshot());
+            WriteReport();
+        }
+        catch (Exception ex)
+        {
+            failure = ex.ToString(); Cleanup("Failed"); throw;
+        }
+        return Status();
+    }
+
+    public static string Enqueue(string json)
+    {
+        Require(running, "Use Begin for a fresh run or Resume for an interrupted same-session run.");
+        RequireManifestUnchanged();
+        var array = JArray.Parse(json);
+        Require(array.Count > 0, "Provide a nonempty JSON step array.");
+        var parsed = array.Select(token => token as JObject ?? throw new ArgumentException("Every step must be a JSON object.")).ToArray();
+        foreach (var data in parsed) ValidateStep(data);
+        int nextSegment = ++segment;
+        foreach (var data in parsed) queue.Enqueue(new Step { data = (JObject)data.DeepClone(), segment = nextSegment, number = ++submitted });
+        Record("segmentEnqueued", new JObject { ["segment"] = nextSegment, ["steps"] = array.DeepClone() });
+        WriteReport();
+        return Status();
+    }
+
+    public static string RecordExternalSetup(string description, bool teleportUsed = false, bool inventoryGranted = false,
+        bool productionDoorAPIUsed = false, bool manualPhysicsTickUsed = false, string detailsJson = null)
+    {
+        Require(running && EditorApplication.isPlaying, "External setup declarations require the active Play smoke run.");
+        Require(current == null && queue.Count == 0 && !pulseActive, "Wait until queued real input finishes before external setup.");
+        Require(!string.IsNullOrWhiteSpace(description), "Describe the actual focused setup, not a generic pass message.");
+        ResolveSession(); Require(ReadySession(), "Initialized session required for a setup snapshot.");
+        var details = string.IsNullOrWhiteSpace(detailsJson) ? null : JToken.Parse(detailsJson);
+        setupTeleportUsed |= teleportUsed; setupInventoryGranted |= inventoryGranted;
+        setupDoorAPIUsed |= productionDoorAPIUsed; setupPhysicsTickUsed |= manualPhysicsTickUsed;
+        setupDeclarations++;
+        Record("externalSetupDeclared", new JObject { ["description"] = description,
+            ["teleportUsed"] = teleportUsed, ["inventoryGranted"] = inventoryGranted,
+            ["productionDoorAPIUsed"] = productionDoorAPIUsed, ["manualPhysicsTickUsed"] = manualPhysicsTickUsed,
+            ["details"] = details, ["stateAtDeclaration"] = Snapshot(),
+            ["scope"] = "Caller-declared runtime setup; the input driver did not perform these actions." });
+        WriteReport(); return Status();
+    }
+
+    public static string Status()
+    {
+        ResolveSession();
+        return new JObject {
+            ["running"] = running, ["status"] = running ? (current == null && queue.Count == 0 ? "Idle" : "Running") : endStatus,
+            ["failure"] = failure, ["reportPath"] = reportPath, ["elapsedSeconds"] = runId == null ? 0 : EditorApplication.timeSinceStartup - started,
+            ["completedSteps"] = completed, ["submittedSteps"] = submitted, ["discardedSteps"] = discarded, ["resumes"] = resumes, ["queuedSteps"] = queue.Count,
+            ["currentStep"] = current == null ? null : current.data.DeepClone(), ["stepNumber"] = current == null ? 0 : current.number,
+            ["segment"] = current == null ? 0 : current.segment, ["dynamicUpdates"] = inputFrame,
+            ["pulseActive"] = pulseActive, ["observedRespawns"] = totalObservedRespawns, ["consoleErrors"] = consoleErrors,
+            ["externalSetupDeclarations"] = setupDeclarations, ["teleportUsed"] = setupTeleportUsed,
+            ["inventoryGranted"] = setupInventoryGranted, ["fullRouteTraversalClaimed"] = false,
+            ["snapshot"] = Snapshot(), ["screenshots"] = CaptureStatus()
+        }.ToString(Formatting.Indented);
+    }
+
+    public static string Stop()
+    {
+        if (running) { failure = "Stopped by operator; incomplete work is retained in the report."; Cleanup("Stopped"); }
+        return Status();
+    }
+
+    public static string Resume()
+    {
+        Require(!running && runId != null && endStatus != "Completed", "Resume requires this same loaded driver to have a stopped/failed, uncompleted run.");
+        Require(EditorApplication.isPlaying && !EditorApplication.isCompiling, "Resume requires actual Play Mode and an idle compiler.");
+        Require(EditorApplication.timeSinceStartup - started < MaximumSeconds, "The original 3600-second journey budget has expired; it is not reset by Resume.");
+        RequireFreeInput(); ResolveSession();
+        RequireManifestUnchanged();
+        Require(ReadySession(), "Wait for an initialized actual GameSession before resuming.");
+        Record("resume", new JObject { ["previousStatus"] = endStatus, ["previousFailure"] = failure,
+            ["discardedCurrentStep"] = current == null ? null : current.data.DeepClone(),
+            ["discardedQueuedSteps"] = new JArray(queue.Select(s => s.data.DeepClone())), ["state"] = Snapshot() });
+        discarded += queue.Count + (current == null ? 0 : 1); resumes++;
+        queue.Clear(); current = null; interactionTarget = null; keys = new Key[0]; pulseActive = false;
+        phase = 0; lastFrame = -1; failure = null; endStatus = "Running";
+        try { AttachInput(); WriteReport(); }
+        catch (Exception ex) { failure = ex.ToString(); Cleanup("Failed"); throw; }
+        return Status();
+    }
+
+    public static string Finish()
+    {
+        Require(running, "No active journey.");
+        Require(current == null && queue.Count == 0 && !pulseActive, "Finish requires the full queued sequence to be idle.");
+        // Success means submitted input steps completed; visual/full-level acceptance remains the caller's job.
+        Cleanup("Completed");
+        return Status();
+    }
+
+    static void ValidateStep(JObject data)
+    {
+        string kind = Text(data, "kind");
+        Require(Number(data, "timeout", 20) > 0 && Number(data, "timeout", 20) <= MaximumSeconds, "timeout must be positive and <=3600.");
+        switch (kind)
+        {
+            case "roomWalk": Number(data, "x"); Number(data, "z"); Require(Number(data, "tolerance", .12f) > 0, "Positive tolerance required."); break;
+            case "roomAim": Text(data, "target"); break;
+            case "roomLook": Number(data, "x"); Number(data, "y"); Number(data, "z"); break;
+            case "roomInteract": Text(data, "target"); if (data["expectedItem"] != null) Text(data, "expectedItem"); break;
+            case "sideWalk": Number(data, "x"); Require(Number(data, "tolerance", .12f) > 0, "Positive tolerance required."); break;
+            case "press": if (!IsMousePress(Text(data, "key"))) ParsePress(Text(data, "key")); break;
+            case "wait": Require(Number(data, "seconds") >= 0, "seconds must be >=0."); break;
+            case "waitGround": break;
+            case "waitMode": Require(Text(data, "mode") == "Room" || Text(data, "mode") == "Side", "waitMode accepts Room or Side."); break;
+            case "waitScene": Text(data, "scene"); break;
+            case "bubbleRise": Number(data, "y"); break;
+            case "capture": Text(data, "name"); break;
+            case "assertFurniture":
+                Require(data["targets"] is JArray && ((JArray)data["targets"]).Count > 0, "Provide furniture targets.");
+                foreach (JObject entry in (JArray)data["targets"]) { Text(entry, "target"); Require(entry["open"] != null && entry["open"].Type == JTokenType.Boolean, "Expected boolean open."); }
+                break;
+            case "assertPickup": Text(data, "target"); Text(data, "item"); break;
+            case "assertBook": Text(data, "target"); Text(data, "state"); break;
+            default: throw new ArgumentException("Unsupported step kind: " + kind);
+        }
+    }
+
+    static string Text(JObject data, string name)
+    {
+        string value = data.Value<string>(name); Require(!string.IsNullOrWhiteSpace(value), "Missing " + name + "."); return value;
+    }
+    static float Number(JObject data, string name, float? fallback = null)
+    {
+        Require(data[name] != null || fallback.HasValue, "Missing " + name + ".");
+        float value = data[name] == null ? fallback.Value : data.Value<float>(name);
+        Require(!float.IsNaN(value) && !float.IsInfinity(value), "Nonfinite " + name + "."); return value;
+    }
+    static Key ParsePress(string value)
+    {
+        Key key;
+        Require(Enum.TryParse(value, true, out key) && new[] { Key.E, Key.F, Key.Tab, Key.Space, Key.Backspace, Key.B, Key.V, Key.W, Key.A, Key.S, Key.D, Key.Q, Key.Z, Key.C, Key.X }.Contains(key), "press accepts E/F/Tab/Space/Backspace/B/V/W/A/S/D/Q/Z/C/X/MouseLeft.");
+        return key;
+    }
+    static bool IsMousePress(string value) { return string.Equals(value, "MouseLeft", StringComparison.OrdinalIgnoreCase); }
+    static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+    static bool ReadySession() { return session != null && session.HasStarted && session.State != null; }
+    static bool BubbleAlive() { return ReadySession() && session.bubbles != null && session.bubbles.IsCarrying; }
+    static void ResolveSession()
+    {
+        var active = SceneManager.GetActiveScene();
+        if (session != null && session.gameObject.scene == active) return;
+        session = active.IsValid() && active.isLoaded ? active.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<GameSession>(true)).FirstOrDefault() : null;
+    }
+
+    static void BeforeInput()
+    {
+        if (!running || InputState.currentUpdateType != InputUpdateType.Dynamic) return;
+        try
+        {
+            RequireDevices();
+            // Counter changes in Dynamic callbacks, never on Editor tick cadence: exactly 2 held + 2 released.
+            var sentKeys = pulseActive ? (pulseFrame < 2 && !pulseMouseLeft ? new[] { pulseKey } : new Key[0]) : keys;
+            if (keyboard != null && keyboard.added) InputSystem.QueueStateEvent(keyboard, new KeyboardState(sentKeys));
+            if (mouse != null && mouse.added) InputSystem.QueueStateEvent(mouse, new MouseState { buttons = (ushort)(pulseActive && pulseFrame < 2 && pulseMouseLeft ? 1 : 0) });
+        }
+        catch (Exception ex) { Fail("Input queue: " + ex); }
+    }
+    static void AfterInput()
+    {
+        if (!running || InputState.currentUpdateType != InputUpdateType.Dynamic) return;
+        try
+        {
+            RequireDevices();
+            inputFrame++;
+            if (keyboard != null && keyboard.added) keyboard.MakeCurrent();
+            if (mouse != null && mouse.added) mouse.MakeCurrent();
+            if (pulseActive)
+            {
+                bool actualHeld = pulseMouseLeft ? mouse.leftButton.isPressed : keyboard[pulseKey].isPressed;
+                Require(actualHeld == (pulseFrame < 2), "Synthetic pulse state was not observed after Dynamic input processing.");
+            }
+            if (pulseActive && ++pulseFrame >= 4)
+            {
+                pulseActive = false; completedPulseSerial = pulseSerial;
+                Record("pulseDelivered", new JObject { ["key"] = pulseMouseLeft ? "MouseLeft" : pulseKey.ToString(), ["pulseSerial"] = pulseSerial,
+                    ["lastDynamicUpdate"] = inputFrame, ["heldDynamicUpdates"] = 2, ["releasedDynamicUpdates"] = 2 });
+            }
+        }
+        catch (Exception ex) { Fail("After input: " + ex); }
+    }
+    static int Pulse(Key key, bool mouseLeft = false)
+    {
+        Require(!pulseActive, "Previous input pulse is still active.");
+        keys = new Key[0]; pulseKey = key; pulseMouseLeft = mouseLeft; pulseFrame = 0; pulseActive = true; pulseSerial++;
+        Record("pulseRequested", new JObject { ["key"] = mouseLeft ? "MouseLeft" : key.ToString(), ["pulseSerial"] = pulseSerial, ["nextDynamicUpdate"] = inputFrame + 1 });
+        return pulseSerial;
+    }
+
+    static void Update()
+    {
+        if (!running) return;
+        try
+        {
+            if (!EditorApplication.isPlaying) { Fail("Play Mode ended before Finish."); return; }
+            double now = EditorApplication.timeSinceStartup;
+            if (now - started > MaximumSeconds) { Fail("Journey exceeded its 3600-second wall-clock limit, including idle/paused time."); return; }
+            if (current != null && now - stepStarted > Number(current.data, "timeout", 20))
+            { Fail("Step " + current.number + " timed out: " + current.data); return; }
+            ResolveSession();
+            if (Time.frameCount == lastFrame) return;
+            lastFrame = Time.frameCount;
+            ObserveSceneAndRespawns(); ObserveIris();
+            if (now - traceTime >= .5) { traceTime = now; Record("trace", Snapshot()); }
+            if (current == null)
+            {
+                keys = new Key[0];
+                if (queue.Count == 0) return;
+                current = queue.Dequeue(); interactionTarget = null; phase = 0; phaseInputFrame = inputFrame;
+                stepStarted = motionTime = now;
+                motionPosition = ReadySession() && session.State.Mode == WorldMode.Room ? session.room.transform.position :
+                    ReadySession() ? session.side.transform.position : Vector3.zero;
+                Record("stepStarted", new JObject { ["number"] = current.number, ["segment"] = current.segment,
+                    ["step"] = current.data.DeepClone(), ["state"] = Snapshot() }); WriteReport();
+            }
+            if (now - stepStarted > Number(current.data, "timeout", 20)) { Fail("Step " + current.number + " timed out: " + current.data); return; }
+            ExecuteStep(now);
+        }
+        catch (Exception ex) { Fail(ex.ToString()); }
+    }
+
+    static void ExecuteStep(double now)
+    {
+        var step = current.data; string kind = Text(step, "kind");
+        switch (kind)
+        {
+            case "wait": keys = new Key[0]; if (now - stepStarted >= Number(step, "seconds")) CompleteStep(); return;
+            case "capture": keys = new Key[0]; Capture(Text(step, "name")); CompleteStep(); return;
+            case "waitScene":
+                keys = new Key[0];
+                if (ReadySession() && session.gameObject.scene.name == Text(step, "scene") && !session.IsChangingScene && !session.IsTransitioning && StageSceneTransition.Active == null) CompleteStep();
+                return;
+            case "waitMode":
+                keys = new Key[0];
+                if (ReadySession() && session.State.Mode.ToString() == Text(step, "mode") && !session.IsTransitioning && !session.IsChangingScene) CompleteStep();
+                return;
+            case "waitGround":
+                keys = new Key[0];
+                if (ReadySession() && !session.IsTransitioning && !session.IsChangingScene && (session.State.Mode == WorldMode.Side ? session.side.Grounded : session.room.GetComponent<CharacterController>().isGrounded)) CompleteStep();
+                return;
+            case "press":
+                if (phase == 0) { bool left = IsMousePress(Text(step, "key")); awaitedPulse = Pulse(left ? Key.None : ParsePress(Text(step, "key")), left); phase = 1; }
+                else if (!pulseActive && completedPulseSerial >= awaitedPulse) CompleteStep();
+                return;
+        }
+        if (!ReadySession()) { keys = new Key[0]; return; } // Scene activation/Awake/Start may span frames.
+        if (kind == "assertFurniture") { AssertFurniture(step); CompleteStep(); return; }
+        if (kind == "assertPickup") { AssertPickup(step); CompleteStep(); return; }
+        if (kind == "assertBook") { AssertBook(step); CompleteStep(); return; }
+        if (kind == "roomLook")
+        {
+            Require(session.State.Mode == WorldMode.Room && !session.IsTransitioning, "Room aiming requires stable room mode.");
+            Aim(new Vector3(Number(step, "x"), Number(step, "y"), Number(step, "z")));
+            if (phase == 0) { phase = 1; phaseInputFrame = inputFrame; }
+            else if (inputFrame - phaseInputFrame >= 2) CompleteStep();
+            return;
+        }
+        if (kind == "roomWalk")
+        {
+            Require(session.RoomInputActive && session.room.isActiveAndEnabled, "Room walking input is not active.");
+            var p = session.room.transform.position;
+            var delta = new Vector3(Number(step, "x") - p.x, 0, Number(step, "z") - p.z);
+            if (delta.magnitude <= Number(step, "tolerance", .12f)) { CompleteStep(); return; }
+            ObserveMotion(p, now, false);
+            Aim(session.room.view.position + delta.normalized * 10f); keys = new[] { Key.W }; return;
+        }
+        if (kind == "sideWalk")
+        {
+            Require(session.SideInputActive && session.side.isActiveAndEnabled, "Side walking input is not active.");
+            var p = session.side.transform.position; float delta = Number(step, "x") - p.x;
+            if (Mathf.Abs(delta) <= Number(step, "tolerance", .12f)) { CompleteStep(); return; }
+            ObserveMotion(p, now, true); keys = new[] { delta > 0 ? Key.D : Key.A }; return;
+        }
+        if (kind == "bubbleRise")
+        {
+            keys = new Key[0]; Require(session.SideInputActive && session.State.Mode == WorldMode.Side, "bubbleRise requires active Side input.");
+            if (session.side.transform.position.y >= Number(step, "y")) { CompleteStep(); return; }
+            Require(BubbleAlive(), "Bubble ended or was absent before the requested feet height; no replacement was created."); return;
+        }
+        if (kind == "roomInteract" || kind == "roomAim") { RoomInteract(now); return; }
+        throw new ArgumentException("Unsupported active step: " + kind);
+    }
+
+    static void ObserveMotion(Vector3 position, double now, bool side)
+    {
+        float distance = side ? Mathf.Abs(position.x - motionPosition.x) : Vector3.ProjectOnPlane(position - motionPosition, Vector3.up).magnitude;
+        if (distance >= .025f || (side && BubbleAlive())) { motionPosition = position; motionTime = now; }
+        if (now - motionTime >= 3) throw new InvalidOperationException((side ? "Side" : "Room") + " walking stalled for 3 seconds on actual collisions at " + position + ".");
+    }
+
+    static string PathOf(Transform target)
+    {
+        var parts = new List<string>(); for (var t = target; t != null; t = t.parent) parts.Add(t.name);
+        parts.Reverse(); return string.Join("/", parts.ToArray());
+    }
+    static LabInteractable FindInteraction(string target)
+    {
+        var all = session.gameObject.scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).ToArray();
+        if (target.Contains("/"))
+        {
+            var matches = all.Where(t => PathOf(t) == target.Trim('/')).ToArray();
+            Require(matches.Length == 1, "Hierarchy target must resolve once: " + target);
+            var prop = matches[0].GetComponentInParent<LabInteractable>(); Require(prop != null, "No LabInteractable at target/parents: " + target); return prop;
+        }
+        var items = all.SelectMany(t => t.GetComponents<LabInteractable>()).Where(p => p.itemId == target).ToArray();
+        Require(items.Length == 1, "itemId must resolve once, or provide full hierarchy path: " + target); return items[0];
+    }
+    static void Aim(Vector3 worldPoint)
+    {
+        var motor = session.room; var user = motor.GetComponent<RoomInteractor>();
+        Require(user != null && user.view != null && motor.view != null, "Room camera binding missing.");
+        Vector3 direction = worldPoint - user.view.transform.position;
+        float yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+        float pitch = Mathf.Clamp(-Mathf.Atan2(direction.y, new Vector2(direction.x, direction.z).magnitude) * Mathf.Rad2Deg, -74f, 74f);
+        motor.transform.rotation = Quaternion.Euler(0, yaw, 0);
+        pitchField.SetValue(motor, pitch); motor.view.localRotation = Quaternion.Euler(pitch, 0, 0);
+        syncCamera.Invoke(motor, new object[] { true });
+    }
+    static void RoomInteract(double now)
+    {
+        keys = new Key[0];
+        if (phase < 2)
+        {
+            Require(session.RoomInputActive, "Room interaction input is not active.");
+            if (interactionTarget == null) interactionTarget = FindInteraction(Text(current.data, "target"));
+            Require(interactionTarget.gameObject.activeInHierarchy, "Interaction target is inactive.");
+            var user = session.room.GetComponent<RoomInteractor>();
+            Require(user != null && user.isActiveAndEnabled, "Production RoomInteractor is disabled.");
+            var solids = interactionTarget.GetComponentsInChildren<Collider>(true).Where(c => c.enabled && c.gameObject.activeInHierarchy && !c.isTrigger && c.GetComponentInParent<LabInteractable>() == interactionTarget).ToArray();
+            Require(solids.Length > 0, "Target has no active real collider.");
+            var solid = solids.OrderBy(c => Vector3.Distance(c.bounds.center, user.view.transform.position)).First();
+            Aim(solid.bounds.center);
+            if (phase == 0) { phase = 1; phaseInputFrame = inputFrame; return; }
+            if (inputFrame - phaseInputFrame < 2) return;
+            RaycastHit hit;
+            bool reached = Physics.Raycast(user.view.transform.position, user.view.transform.forward, out hit, session.tuning.interactionDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            if (!reached || hit.collider.GetComponentInParent<LabInteractable>() != interactionTarget)
+            {
+                if (now - stepStarted > 3) throw new InvalidOperationException("Actual view ray cannot reach " + Text(current.data, "target") + "; first hit=" + (reached ? PathOf(hit.collider.transform) : "none") + ".");
+                return;
+            }
+            Record("roomRayPassed", new JObject { ["target"] = PathOf(interactionTarget.transform), ["distance"] = hit.distance,
+                ["firstCollider"] = PathOf(hit.collider.transform), ["promptBefore"] = interactionTarget.Prompt });
+            if (Text(current.data, "kind") == "roomAim" || current.data.Value<bool?>("aimOnly") == true) { CompleteStep(); return; }
+            awaitedPulse = Pulse(Key.E); phase = 2; return;
+        }
+        if (pulseActive || completedPulseSerial < awaitedPulse) return;
+        string item = current.data.Value<string>("expectedItem");
+        if (!string.IsNullOrWhiteSpace(item))
+        {
+            Require(session.State.Item(item) == ItemStatus.Owned && session.State.OwnedItems.Count(id => id == item) == 1,
+                "E did not acquire exactly one " + item + ".");
+            if (interactionTarget != null && interactionTarget.kind == InteractionKind.Acquire && interactionTarget.itemId == item)
+            {
+                Require(!interactionTarget.GetComponentsInChildren<Renderer>(true).Any(r => r.enabled && r.gameObject.activeInHierarchy), "Picked item left visible renderer(s).");
+                Require(!interactionTarget.GetComponentsInChildren<Collider>(true).Any(c => c.enabled && c.gameObject.activeInHierarchy), "Picked item left active collider(s).");
+            }
+        }
+        CompleteStep();
+    }
+
+    static void CompleteStep()
+    {
+        keys = new Key[0];
+        Record("stepCompleted", new JObject { ["number"] = current.number, ["segment"] = current.segment,
+            ["step"] = current.data.DeepClone(), ["seconds"] = EditorApplication.timeSinceStartup - stepStarted, ["state"] = Snapshot() });
+        completed++; current = null; interactionTarget = null; WriteReport();
+    }
+    static Vector3 ManifestVector(JToken value)
+    {
+        Require(value != null, "Missing endpoint vector in delivered manifest.");
+        return new Vector3(value.Value<float>("x"), value.Value<float>("y"), value.Value<float>("z"));
+    }
+    static void CaptureFurnitureRestBases()
+    {
+        furnitureRestBases.Clear(); furnitureInstances.Clear();
+        var furniture = session.gameObject.scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<AnimatedRoomFurniture>(true)).ToArray();
+        Require(furniture.Length == ((JArray)adultFurnitureManifest["parts"]).Count, "Live furniture must match final manifest count; remove old-revision leftovers.");
+        foreach (var item in furniture)
+        {
+            Require(item.IsConfigured && !item.IsOpen && item.animator.isInitialized, "Begin after every final animator initializes closed.");
+            string path = PathOf(item.transform);
+            var parts = ((JArray)adultFurnitureManifest["parts"]).OfType<JObject>().Where(p => path.Contains("/" + p.Value<string>("id") + "/")).ToArray();
+            Require(parts.Length == 1, "Unknown moving part " + path);
+            var wrapper = item.transform.parent.parent;
+            Require(wrapper.name == parts[0].Value<string>("id"), "Unexpected preserved FBX wrapper hierarchy.");
+            Require(Vector3.Distance(wrapper.position, ManifestVector(parts[0]["closedTransformUnity"]["positionUnity"])) <= .002f, "Wrong installed furniture wrapper origin.");
+            bool found = false; var bounds = new Bounds();
+            foreach (var filter in item.GetComponentsInChildren<MeshFilter>(true))
+            {
+                Require(filter.sharedMesh != null && filter.sharedMesh.isReadable, "Unreadable furniture verification mesh.");
+                foreach (var vertex in filter.sharedMesh.vertices)
+                {
+                    var world = filter.transform.TransformPoint(vertex);
+                    if (!found) { bounds = new Bounds(world, Vector3.zero); found = true; } else bounds.Encapsulate(world);
+                }
+            }
+            Require(found && Vector3.Distance(bounds.min, ManifestVector(parts[0]["closedBoundsUnity"]["minimumUnity"])) <= .006f &&
+                Vector3.Distance(bounds.max, ManifestVector(parts[0]["closedBoundsUnity"]["maximumUnity"])) <= .006f,
+                "Initial real furniture vertices differ from delivered closed bounds: " + path);
+            furnitureRestBases[path] = wrapper.worldToLocalMatrix * item.transform.localToWorldMatrix;
+            furnitureInstances[path] = item.GetInstanceID();
+        }
+    }
+    static string FileHash(string path)
+    {
+        using (var hash = System.Security.Cryptography.SHA256.Create()) return BitConverter.ToString(hash.ComputeHash(File.ReadAllBytes(path))).Replace("-", "").ToLowerInvariant();
+    }
+    static void RequireManifestUnchanged()
+    {
+        Require(FileHash(FurnitureManifestPath) == manifestHash, "Furniture source changed during smoke. Finish/stop, review/rebuild, then start a fresh run.");
+    }
+    public static string FurnitureSegments()
+    {
+        Require(running && current == null && queue.Count == 0, "Generate focused segments while idle after Begin.");
+        RequireManifestUnchanged();
+        var parts = ((JArray)adultFurnitureManifest["parts"]).OfType<JObject>().ToArray();
+        var targets = parts.ToDictionary(p => p.Value<string>("id"), p => furnitureInstances.Keys.Single(path => path.Contains("/" + p.Value<string>("id") + "/")));
+        Func<HashSet<string>, JObject> assertion = opened => new JObject { ["kind"] = "assertFurniture", ["targets"] = new JArray(parts.Select(p =>
+            new JObject { ["target"] = targets[p.Value<string>("id")], ["open"] = opened.Contains(p.Value<string>("id")) })) };
+        Func<string, JObject> interact = id => new JObject { ["kind"] = "roomInteract", ["target"] = targets[id] };
+        Func<float, JObject> wait = seconds => new JObject { ["kind"] = "wait", ["seconds"] = seconds };
+        var segments = new JObject();
+        foreach (var group in parts.GroupBy(p => string.IsNullOrEmpty(p.Value<string>("pairId")) ? p.Value<string>("id") : p.Value<string>("pairId")))
+        {
+            var members = group.ToArray();
+            var opened = new HashSet<string>(members.Select(p => p.Value<string>("id")), StringComparer.Ordinal);
+            float seconds = members.Max(p => p.Value<float>("durationSeconds")) + .4f;
+            bool paired = !string.IsNullOrEmpty(members[0].Value<string>("pairId"));
+            Require(paired ? members.Length == 2 : members.Length == 1, "Expected explicit two-door pairs or independent drawer parts.");
+            string first = members[0].Value<string>("id"), last = members[members.Length - 1].Value<string>("id");
+            if (!paired)
+                segments[group.Key] = new JArray(interact(first), wait(seconds), assertion(opened),
+                    new JObject { ["kind"] = "capture", ["name"] = group.Key + "_open_others_closed" },
+                    interact(first), wait(seconds), assertion(new HashSet<string>()));
+            else
+            {
+                segments[group.Key + "_open_first"] = new JArray(interact(first), wait(seconds), assertion(opened),
+                    new JObject { ["kind"] = "capture", ["name"] = group.Key + "_both_open" });
+                segments[group.Key + "_close_other"] = new JArray(interact(last), wait(seconds), assertion(new HashSet<string>()));
+            }
+        }
+        return new JObject { ["manifestSha256"] = manifestHash, ["partCount"] = parts.Length, ["segments"] = segments,
+            ["note"] = "Caller chooses a real reachable viewpoint for each segment; no automatic teleport or interaction is performed." }.ToString(Formatting.Indented);
+    }
+    static void AssertFurniture(JObject step)
+    {
+        RequireManifestUnchanged();
+        var results = new JArray();
+        foreach (JObject entry in (JArray)step["targets"])
+        {
+            var prop = FindInteraction(Text(entry, "target"));
+            var furniture = prop.GetComponent<AnimatedRoomFurniture>();
+            Require(furniture != null && furniture.IsConfigured, "Missing configured furniture at " + prop.name);
+            bool open = entry.Value<bool>("open");
+            Require(furniture.IsOpen == open, "Furniture E result differs from expected: " + PathOf(prop.transform));
+            string path = PathOf(furniture.transform);
+            Require(furnitureInstances.ContainsKey(path) && furnitureInstances[path] == furniture.GetInstanceID(), "Furniture was rebuilt during this smoke; start a new reviewed run.");
+            var parts = ((JArray)adultFurnitureManifest["parts"]).OfType<JObject>().Where(p => path.Contains("/" + p.Value<string>("id") + "/")).ToArray();
+            Require(parts.Length == 1, "Furniture must map to exactly one delivered part: " + path);
+            var endpoint = parts[0][open ? "openedTransformUnity" : "closedTransformUnity"];
+            var expectedPosition = ManifestVector(endpoint["positionUnity"]);
+            var rotation = endpoint["rotationUnity"];
+            var expectedRotation = new Quaternion(rotation.Value<float>("x"), rotation.Value<float>("y"), rotation.Value<float>("z"), rotation.Value<float>("w"));
+            Require(furnitureRestBases.ContainsKey(path), "Missing initial imported rest basis for " + path);
+            var logicalWorld = furniture.transform.localToWorldMatrix * furnitureRestBases[path].inverse;
+            Vector3 logicalPosition = logicalWorld.GetColumn(3);
+            float positionError = Vector3.Distance(logicalPosition, expectedPosition);
+            float rotationError = Quaternion.Angle(logicalWorld.rotation, expectedRotation);
+            Require(positionError <= .006f && rotationError <= .3f,
+                "Imported animation missed manifest endpoint at " + path + "; position=" + positionError + ", rotation=" + rotationError);
+            Require(!furniture.animator.IsInTransition(0), "Wait for furniture animation to finish before endpoint assertion.");
+            results.Add(new JObject { ["target"] = path, ["open"] = open, ["positionError"] = positionError,
+                ["rotationError"] = rotationError, ["logicalPosition"] = Vector(logicalPosition),
+                ["pair"] = furniture.pairedDoor != null ? PathOf(furniture.pairedDoor.transform) : null });
+        }
+        Record("furnitureEndpointsPassed", new JObject { ["targets"] = results });
+    }
+    static void AssertPickup(JObject step)
+    {
+        var prop = FindInteraction(Text(step, "target")); string id = Text(step, "item");
+        Require(prop.kind == InteractionKind.Acquire && prop.itemId == id, "Not the declared existing Acquire pickup.");
+        Require(session.State.Item(id) == ItemStatus.Owned && session.State.OwnedItems.Count(i => i == id) == 1, "Pickup missing/duplicated: " + id);
+        Require(!prop.GetComponentsInChildren<Renderer>(true).Any(r => r.enabled && r.gameObject.activeInHierarchy), "Pickup still has a visible renderer: " + id);
+        Require(!prop.GetComponentsInChildren<Collider>(true).Any(c => c.enabled && c.gameObject.activeInHierarchy), "Pickup left a collision ghost: " + id);
+        if (id == "suitcase") Require(prop.GetComponent<AdultSuitcasePickup>() != null && prop.GetComponent<AdultSuitcasePickup>().IsCollected && session.adultSuitcase.IsCollected,
+            "Inherited ownership must not replace physical suitcase collection.");
+        Record("pickupHiddenAndUnique", new JObject { ["target"] = PathOf(prop.transform), ["item"] = id });
+    }
+    static void AssertBook(JObject step)
+    {
+        var prop = FindInteraction(Text(step, "target")); var book = prop.GetComponent<CarryableBlock>();
+        Require(book != null && book.GetComponent<BookProjectionSource>() != null, "Missing original physical book.");
+        string expected = Text(step, "state");
+        if (expected == "StoredInMirror") Require(book.IsStoredInMirror, "Book did not store in mirror.");
+        else Require(book.State.ToString() == expected, "Book state expected " + expected + " got " + book.State);
+        int count = session.gameObject.scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<BookProjectionSource>(true)).Count();
+        Require(count == 2 && session.projection.blocks.Count(b => b != null && b.GetComponent<BookProjectionSource>() != null) == 2, "Physical book source duplicated/lost.");
+        var gravity = session.projection.GetGravity(book.blockId, LifeAge.Adult);
+        if (book.IsStoredInMirror)
+        {
+            Require(!book.GetComponentsInChildren<Renderer>(true).Any(r => r.enabled) && !book.GetComponentsInChildren<Collider>(true).Any(c => c.enabled), "Stored book left visible/solid source.");
+            Require(gravity != null && gravity.Platform.HasSnapshot, "Stored book has no published real projection.");
+        }
+        Record("bookStatePassed", new JObject { ["target"] = PathOf(prop.transform), ["state"] = book.State.ToString(),
+            ["stored"] = book.IsStoredInMirror, ["sourceCount"] = count,
+            ["projectedHull"] = gravity != null ? new JArray(gravity.WorldHull.Select(p => new JArray(p.x, p.y))) : null });
+    }
+    static JArray Vector(Vector3 p) { return new JArray(p.x, p.y, p.z); }
+    static JObject Snapshot()
+    {
+        var state = new JObject { ["scene"] = SceneManager.GetActiveScene().name, ["frame"] = Time.frameCount, ["hasSession"] = session != null };
+        if (!ReadySession()) return state;
+        state["age"] = session.State.Age.ToString(); state["mode"] = session.State.Mode.ToString();
+        state["roomPosition"] = session.room != null ? Vector(session.room.transform.position) : null;
+        state["sidePosition"] = session.side != null ? Vector(session.side.transform.position) : null;
+        state["grounded"] = session.side != null && session.side.Grounded;
+        state["transitioning"] = session.IsTransitioning; state["changingScene"] = session.IsChangingScene;
+        state["roomInput"] = session.RoomInputActive; state["sideInput"] = session.SideInputActive;
+        state["message"] = session.Message; state["bubbleAlive"] = BubbleAlive();
+        var interactor = session.room != null ? session.room.GetComponent<RoomInteractor>() : null;
+        if (interactor != null)
+        {
+            state["roomPrompt"] = interactor.Prompt;
+            state["heldObject"] = interactor.HeldProp != null ? PathOf(interactor.HeldProp.transform) : null;
+            state["placing"] = interactor.IsPlacing;
+            if (interactor.gridPlacement != null) state["placementGrid"] = new JObject {
+                ["active"] = interactor.gridPlacement.IsActive, ["ready"] = interactor.gridPlacement.IsReady,
+                ["cell"] = new JArray(interactor.gridPlacement.Cell.x, interactor.gridPlacement.Cell.y) };
+        }
+        state["bubbleRemaining"] = BubbleAlive() ? session.bubbles.ActiveBubble.RemainingSeconds : 0;
+        state["bubbleCooldown"] = session.bubbles != null ? session.bubbles.CooldownRemaining : 0;
+        state["respawnCount"] = session.checkpoints != null ? session.checkpoints.RespawnCount : 0;
+        state["checkpoint"] = session.checkpoints != null ? session.checkpoints.CurrentPuzzle : null;
+        state["ownedItems"] = new JArray(session.State.OwnedItems); state["completedPuzzles"] = new JArray(session.State.CompletedPuzzles);
+        state["growthNodes"] = new JArray(session.State.GrowthNodes);
+        var items = new JObject(); foreach (var id in ItemIds) items[id] = session.State.Item(id).ToString(); state["items"] = items;
+        var iris = StageSceneTransition.Active;
+        if (iris != null) state["iris"] = new JObject { ["phase"] = iris.CurrentPhase.ToString(), ["aperture"] = iris.Aperture,
+            ["focus"] = new JArray(iris.FocusViewport.x, iris.FocusViewport.y), ["loadStarted"] = iris.LoadStarted };
+        return state;
+    }
+
+    static void ObserveSceneAndRespawns()
+    {
+        if (!ReadySession()) return;
+        int handle = session.gameObject.scene.handle;
+        int count = session.checkpoints != null ? session.checkpoints.RespawnCount : 0;
+        if (handle != observedSceneHandle)
+        {
+            observedSceneHandle = handle; observedRespawns = count; Record("sessionObserved", Snapshot());
+        }
+        else if (count != observedRespawns)
+        {
+            totalObservedRespawns += Math.Max(0, count - observedRespawns); observedRespawns = count;
+            Record("respawnObserved", Snapshot()); WriteReport();
+        }
+    }
+    static void ObserveIris()
+    {
+        var iris = StageSceneTransition.Active; if (iris == null) return;
+        if (iris.GetInstanceID() != irisInstance) { irisInstance = iris.GetInstanceID(); irisSequence++; }
+        string label = "Iris" + irisSequence + "_" + iris.CurrentPhase;
+        bool eligible = iris.CurrentPhase == StageSceneTransition.Phase.Black && iris.Aperture <= .0001f ||
+            (iris.CurrentPhase == StageSceneTransition.Phase.Closing || iris.CurrentPhase == StageSceneTransition.Phase.Opening) && iris.Aperture >= .2f && iris.Aperture <= .8f;
+        if (eligible && irisCaptured.Add(label)) Capture(label);
+    }
+    static void Capture(string name)
+    {
+        string safe = new string(name.Where(c => char.IsLetterOrDigit(c) || c == '_' || c == '-').ToArray());
+        Require(safe.Length > 0, "Screenshot name has no safe characters.");
+        string path = Path.Combine(Folder, "AdultCorner_" + runId + "_" + (captures.Count + 1).ToString("D2") + "_" + safe + ".png");
+        var row = new JObject { ["name"] = name, ["path"] = path, ["requestedUtc"] = DateTime.UtcNow.ToString("o"),
+            ["captureIsAsynchronous"] = true, ["stateAtRequest"] = Snapshot() };
+        captures.Add(row); ScreenCapture.CaptureScreenshot(path); Record("screenshotRequested", (JObject)row.DeepClone()); WriteReport();
+    }
+    static JArray CaptureStatus()
+    {
+        return new JArray(captures.Select(row => { var copy = (JObject)row.DeepClone(); string p = row.Value<string>("path");
+            bool exists = File.Exists(p); copy["fileExists"] = exists; copy["fileBytes"] = exists ? new FileInfo(p).Length : 0; return copy; }));
+    }
+    static void SceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (!running) return;
+        session = null; var iris = StageSceneTransition.Active;
+        Record("sceneLoaded", new JObject { ["scene"] = scene.name, ["mode"] = mode.ToString(),
+            ["irisPhase"] = iris != null ? iris.CurrentPhase.ToString() : null,
+            ["aperture"] = iris != null ? iris.Aperture : -1,
+            ["coveredByFullBlack"] = iris != null && iris.CurrentPhase == StageSceneTransition.Phase.Black && iris.Aperture <= .0001f });
+        WriteReport();
+    }
+    static void ConsoleLog(string condition, string stackTrace, LogType type)
+    {
+        if (!running || (type != LogType.Error && type != LogType.Exception && type != LogType.Assert)) return;
+        consoleErrors++; if (consoleErrors <= 100) Record("consoleError", new JObject { ["type"] = type.ToString(), ["message"] = condition, ["stack"] = stackTrace });
+    }
+    static void Record(string kind, JObject data)
+    {
+        events.Add(new JObject { ["kind"] = kind, ["utc"] = DateTime.UtcNow.ToString("o"), ["elapsed"] = EditorApplication.timeSinceStartup - started,
+            ["frame"] = Time.frameCount, ["dynamicUpdate"] = inputFrame, ["data"] = data });
+    }
+    static void WriteReport()
+    {
+        if (string.IsNullOrEmpty(reportPath)) return;
+        var report = new JObject { ["runId"] = runId, ["status"] = running ? (current == null && queue.Count == 0 ? "Idle" : "Running") : endStatus,
+            ["failure"] = failure, ["syntheticKeyboardAndMouse"] = true, ["teleportUsed"] = setupTeleportUsed, ["inventoryGranted"] = setupInventoryGranted,
+            ["productionDoorAPIUsed"] = setupDoorAPIUsed, ["manualPhysicsTickUsed"] = setupPhysicsTickUsed,
+            ["roomAimOnlyDirectMutation"] = setupDeclarations == 0,
+            ["externalSetupDeclarations"] = setupDeclarations, ["fullRouteTraversalClaimed"] = false,
+            ["verificationScope"] = "Focused real-input Game View smoke; deterministic route tests are separate evidence.",
+            ["furnitureManifestSha256"] = manifestHash,
+            ["externalSetupReporting"] = "Operator declarations, not automatic detection. Declare every external teleport, grant, door API or physics tick.",
+            ["seconds"] = EditorApplication.timeSinceStartup - started, ["stepsSubmitted"] = submitted, ["stepsCompleted"] = completed,
+            ["discardedSteps"] = discarded, ["resumes"] = resumes,
+            ["failureHistory"] = new JArray(events.Where(e => e.Value<string>("kind") == "cleanup" &&
+                e["data"].Value<string>("status") != "Completed").Select(e => e.DeepClone())),
+            ["observedRespawns"] = totalObservedRespawns, ["consoleErrors"] = consoleErrors,
+            ["routingRestored"] = !UnityEditor.SessionState.GetBool(Scope + "Active", false),
+            ["temporaryDevicesPresent"] = InputSystem.devices.Any(d => d.name == KeyboardName || d.name == MouseName),
+            ["queuedSteps"] = new JArray(queue.Select(s => s.data.DeepClone())), ["currentStep"] = current == null ? null : current.data.DeepClone(),
+            ["finalState"] = Snapshot(), ["screenshots"] = CaptureStatus(), ["events"] = new JArray(events.Select(e => e.DeepClone())) };
+        File.WriteAllText(reportPath, report.ToString(Formatting.Indented), new System.Text.UTF8Encoding(false));
+    }
+
+    static void SaveAndApplyRouting()
+    {
+        Require(!UnityEditor.SessionState.GetBool(Scope + "Active", false), "Stale journey routing owner exists.");
+        UnityEditor.SessionState.SetInt(Scope + "Background", (int)InputSystem.settings.backgroundBehavior);
+        UnityEditor.SessionState.SetInt(Scope + "Editor", (int)InputSystem.settings.editorInputBehaviorInPlayMode);
+        UnityEditor.SessionState.SetBool(Scope + "RunInBackground", Application.runInBackground);
+        UnityEditor.SessionState.SetBool(Scope + "Active", true);
+        Application.runInBackground = true;
+        InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+    }
+    static void RequireFreeInput()
+    {
+        Require(InputSystem.settings.updateMode == InputSettings.UpdateMode.ProcessEventsInDynamicUpdate,
+            "The driver requires Dynamic input updates; it does not change the project's update mode.");
+        Require(!UnityEditor.SessionState.GetBool("MOL.TestInput.Active", false), "Test Runner owns input routing; wait for it to finish.");
+        Require(!UnityEditor.SessionState.GetBool(Scope + "Active", false), "Journey input routing was not restored.");
+        Require(!InputSystem.devices.Any(d => d.name == KeyboardName || d.name == MouseName || d.name.IndexOf("QA_", StringComparison.OrdinalIgnoreCase) >= 0),
+            "A temporary QA input device already exists; finish its owner first.");
+    }
+    static void RequireDevices()
+    {
+        Require(keyboard != null && keyboard.added && keyboard.enabled && mouse != null && mouse.added && mouse.enabled,
+            "The QA keyboard or mouse was removed/disabled; no pulse success may be claimed.");
+    }
+    static void AttachInput()
+    {
+        previousKeyboard = Keyboard.current; previousMouse = Mouse.current;
+        SaveAndApplyRouting();
+        keyboard = InputSystem.AddDevice<Keyboard>(KeyboardName); mouse = InputSystem.AddDevice<Mouse>(MouseName);
+        running = true;
+        InputSystem.onBeforeUpdate += BeforeInput; InputSystem.onAfterUpdate += AfterInput;
+        EditorApplication.update += Update; EditorApplication.playModeStateChanged += PlayChanged;
+        AssemblyReloadEvents.beforeAssemblyReload += BeforeReload; EditorApplication.quitting += Quitting;
+        SceneManager.sceneLoaded += SceneLoaded; Application.logMessageReceived += ConsoleLog;
+    }
+    static void RestoreRouting()
+    {
+        if (!UnityEditor.SessionState.GetBool(Scope + "Active", false)) return;
+        InputSystem.settings.backgroundBehavior = (InputSettings.BackgroundBehavior)UnityEditor.SessionState.GetInt(Scope + "Background", 0);
+        InputSystem.settings.editorInputBehaviorInPlayMode = (InputSettings.EditorInputBehaviorInPlayMode)UnityEditor.SessionState.GetInt(Scope + "Editor", 0);
+        Application.runInBackground = UnityEditor.SessionState.GetBool(Scope + "RunInBackground", false);
+        UnityEditor.SessionState.EraseBool(Scope + "Active"); UnityEditor.SessionState.EraseInt(Scope + "Background");
+        UnityEditor.SessionState.EraseInt(Scope + "Editor"); UnityEditor.SessionState.EraseBool(Scope + "RunInBackground");
+    }
+    static void RemoveNamedDevices()
+    {
+        foreach (var device in InputSystem.devices.Where(d => d.name == KeyboardName || d.name == MouseName).ToArray()) InputSystem.RemoveDevice(device);
+    }
+    static void Fail(string reason) { if (!running || cleaning) return; failure = reason; Cleanup("Failed"); }
+    static void PlayChanged(PlayModeStateChange value) { if (running && value == PlayModeStateChange.ExitingPlayMode) Fail("Play Mode was stopped before Finish."); }
+    static void BeforeReload() { if (running) Fail("Assembly reload interrupted the journey; it cannot be resumed."); }
+    static void Quitting() { if (running) Fail("Editor quit before Finish."); }
+    static void Cleanup(string status)
+    {
+        if (cleaning) return; cleaning = true;
+        try
+        {
+            // Teardown can destroy scene objects before this callback. Never let a diagnostic
+            // getter prevent unsubscribing callbacks, removing devices, or restoring routing.
+            JObject finalSnapshot;
+            try { finalSnapshot = Snapshot(); }
+            catch (Exception ex) { finalSnapshot = new JObject { ["snapshotError"] = ex.Message }; }
+            try { Record("cleanup", new JObject { ["status"] = status, ["reason"] = failure, ["state"] = finalSnapshot }); }
+            catch (Exception) { /* Diagnostic-only failure must not obstruct restoration. */ }
+            running = false; endStatus = status; keys = new Key[0]; pulseActive = false;
+            InputSystem.onBeforeUpdate -= BeforeInput; InputSystem.onAfterUpdate -= AfterInput;
+            EditorApplication.update -= Update; EditorApplication.playModeStateChanged -= PlayChanged;
+            AssemblyReloadEvents.beforeAssemblyReload -= BeforeReload; EditorApplication.quitting -= Quitting;
+            SceneManager.sceneLoaded -= SceneLoaded; Application.logMessageReceived -= ConsoleLog;
+            try { RemoveNamedDevices(); }
+            finally
+            {
+                try
+                {
+                    if (previousKeyboard != null && previousKeyboard.added) previousKeyboard.MakeCurrent();
+                    if (previousMouse != null && previousMouse.added) previousMouse.MakeCurrent();
+                }
+                finally { RestoreRouting(); }
+            }
+        }
+        finally
+        {
+            cleaning = false;
+            try { WriteReport(); } catch (Exception ex) { Debug.LogError("AdultRoomVisualQA report write failed: " + ex.Message); }
+        }
+    }
+}
+#endif
+
+

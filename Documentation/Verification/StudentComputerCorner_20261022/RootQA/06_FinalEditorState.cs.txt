@@ -1,0 +1,8 @@
+if (UnityEditor.EditorApplication.isPlaying || UnityEditor.EditorApplication.isCompiling) throw new System.InvalidOperationException("Requires idle Edit Mode.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity" || scene.isDirty) throw new System.InvalidOperationException("Expected clean formal Level02.");
+int missing = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<UnityEngine.Transform>(true)).Sum(t => UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject));
+var report = new { utc = System.DateTime.UtcNow.ToString("o"), scene = scene.path, dirty = scene.isDirty, playing = UnityEditor.EditorApplication.isPlaying, compiling = UnityEditor.EditorApplication.isCompiling, missingScripts = missing, runInBackground = UnityEngine.Application.runInBackground, qaRoutingActive = UnityEditor.SessionState.GetBool("MOL.RootComputerCornerQA.Active", false), qaDevices = UnityEngine.InputSystem.InputSystem.devices.Where(d => d.name.Contains("RootComputerCornerQA")).Select(d => d.name).ToArray(), qaScriptPresent = System.IO.File.Exists("Assets/_MirrorOfLife/Scripts/Editor/RootComputerCornerQA.cs"), inputBackground = UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior.ToString(), inputEditorRouting = UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode.ToString() };
+var json = Newtonsoft.Json.JsonConvert.SerializeObject(report, Newtonsoft.Json.Formatting.Indented);
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/StudentComputerCorner_20261022/RootQA/FinalEditorState.json", json);
+return json;

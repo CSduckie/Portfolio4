@@ -1,0 +1,266 @@
+第二关 / M2 文件索引（人物与 Mixamo 动画增量）
+核对日期：2026-10-16
+项目根目录：E:/Portfolio4
+
+2026-10-16 重物退出镜面增量
+Assets/_MirrorOfLife/Scripts/Runtime/Items/StudentWeightRoomPickup.cs | 复用原3D拾取物及第一关弹出物理，管理重新拾取和隐藏时刚体冻结。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/WeightInventoryController.cs | 启动时注册3D拾取物，退出动画提交后批量交还已确认重物。
+Assets/_MirrorOfLife/Scripts/Runtime/Core/SessionState.cs、GameSession.cs | 库存Owned→Available及退出提交入口。
+Assets/_MirrorOfLife/Tests/PlayMode/M2WeightRoomReturnPlayTests.cs | 真实Tab/E、重复往返、未确认预览、永久门及防重复弹出回归。
+Documentation/Verification/M2WeightReturn_验收报告_20261016.txt | 本次行为、文件与验证记录。
+
+2026-10-15 工程自查增量
+Documentation/Verification/ProjectSelfAudit_自查报告_20261015.txt | 工程回归、引用扫描、行李箱修正及仍需处理事项。
+Documentation/Verification/ProjectSelfAudit_References_20261015.txt | 6场景、37预制体的丢失脚本与失效引用检查。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/SuitcaseController.cs | 统一举起可用性判断与直接/间接支撑保护。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/PortableSuitcase.cs | 不再把无法举起的箱子作为有效交互目标。
+Assets/_MirrorOfLife/Tests/PlayMode/SuitcasePlayTests.cs | 新增自载和提示阻挡复现回归。
+Assets/_MirrorOfLife/Tests/PlayMode/SchoolBoyVisualPlayTests.cs、CinemachineRigPlayTests.cs | 加入Level03配置覆盖。
+
+2026-10-10 人物与动画文件
+Documentation/Verification/SchoolBoy_IdleFix_验收补充_20261010.txt | 最新：官方完整T-pose修正Idle后仰、腿脚姿态与回归证据。
+Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPose.fbx | Mixamo官方CH36标准T姿势，源Avatar的可复现基准。
+Documentation/Verification/SchoolBoy_KneeFix_验收补充_20261010.txt | 修正Avatar参考姿势造成的跑步膝盖反折。
+Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPoseAvatar.asset | 四个动作共用的校准源Avatar。
+Assets/_MirrorOfLife/Tests/EditMode/HumanoidRetargetingTests.cs | 官方参考姿势一致性、逐相位膝角与双朝向Idle躯干/头颈/落脚检查。
+Documentation/Verification/SchoolBoy_Mixamo_验收报告_20261010.txt | 本次实现范围、255项通过与人工验收步骤。
+Documentation/Verification/SchoolBoy_Final_PlayMode_20261010_Results.json / .xml | 228项通过。
+Documentation/Verification/SchoolBoy_Final_EditMode_20261010_Results.json / .xml | 27项通过。
+Documentation/Verification/SchoolBoy_SceneAudit_20261010.txt | 最终场景引用与编辑器状态。
+Documentation/Verification/SchoolBoy_Idle_20261010.png | 实机人物截图。
+Documentation/Verification/SchoolBoy_Mixamo_资源说明_20261010.txt | 下载来源、导出/导入设置、调节入口与文件说明。
+Assets/_MirrorOfLife/Art/Animation/Mixamo/BreathingIdle.fbx | Mixamo 呼吸待机。
+Assets/_MirrorOfLife/Art/Animation/Mixamo/Running.fbx | Mixamo 原地跑步。
+Assets/_MirrorOfLife/Art/Animation/Mixamo/Jump.fbx | Mixamo 起跳，Unity 裁剪第21—31帧。
+Assets/_MirrorOfLife/Art/Animation/Mixamo/FallingIdle.fbx | Mixamo 下落循环。
+Assets/_MirrorOfLife/Art/Animation/AC_SchoolBoy.controller | 待机、跑步、跳跃、下落状态机。
+Assets/_MirrorOfLife/Prefabs/Player/PF_SchoolBoyVisual.prefab | 复用 Synty SchoolBoy 的人物显示预制体。
+Assets/_MirrorOfLife/Scripts/Runtime/Presentation/SideCharacterVisual.cs | 人物动作、转身和暂停响应。
+Assets/_MirrorOfLife/Scripts/Runtime/Player/SideMotor.cs | 新增实际水平速度/方向意图观测值，供显示层使用。
+Assets/_MirrorOfLife/Scripts/Editor/SideCharacterVisualBuilder.cs | 导入配置、预制体及场景升级。
+Assets/_MirrorOfLife/Scripts/Editor/FoundationBuilder.cs | 新生成玩家自动接入显示层。
+Assets/_MirrorOfLife/Tests/PlayMode/SchoolBoyVisualPlayTests.cs | 骨骼动作、根位置、碰撞、四场景、暂停、双跳、持物验证。
+PF_Jay、Level02、Level2Test、Level1TestScene、TestScene 已升级；原厂 Synty 资源保留。
+
+以下为 2026-10-09 重物与摄像机验证记录：
+当前完整报告：Documentation/Verification/M2_功能验收报告_20261009.txt。
+最终223项PlayMode、27项EditMode全部通过；重物默认头顶取出，移动不推人，菱形控制Door_F。下方既有验收数字均为前一版本记录。
+CM_Side位置阻尼(0.35,0.25,0)，2D重物尺寸(0.96,0.52,1.12)、质量2。
+
+2026-10-09最终证据
+Documentation/Verification/M2_功能验收报告_20261009.txt | 本轮行为、结果与修改文件索引。
+Documentation/Verification/M2_OverheadWeight_Final_PlayMode_20261009_Results.json | 223项通过。
+Documentation/Verification/M2_OverheadWeight_Final_PlayMode_20261009_Results.xml | 完整测试明细。
+Documentation/Verification/M2_OverheadWeight_Final_EditMode_20261009_Results.json | 27项通过。
+Documentation/Verification/M2_OverheadWeight_Final_EditMode_20261009_Results.xml | 完整测试明细。
+Documentation/Verification/M2_OverheadWeight_Focused_C_20261009_Results.json | 25项专项通过，已包含于全量。
+Documentation/Verification/M2_OverheadWeight_Focused_C_20261009_Results.xml | 专项测试明细。
+Documentation/Verification/M2_OverheadWeight_SceneAudit_20261009.txt | 引用、尺寸、门关联及编辑器状态。
+Documentation/Verification/M2_OverheadWeight_LiveSmoke_20261009.txt | 实景默认位置、正常Update下落及玩家位移。
+Documentation/Verification/M2_OverheadWeight_Preview_20261009.png | 头顶预览画面。
+Documentation/Verification/M2_OverheadWeight_Settled_20261009.png | 确认落地画面。
+
+本索引仅列本次核对时确实存在的文件。Level02 路线场景及专属预制体已生成。
+本次重物修订：EditMode 27通过、PlayMode 204通过，0失败、0跳过。结论见Documentation/Level02_验收报告.txt。
+现有Level02_Final报告属于2026-10-07历史基线，不是本次重物修订的最终结果。初轮组件、PreFix及FocusIssue报告也仅供历史追溯。
+开发草稿已归档到 Documentation/Verification/DevelopmentArchive/2026-10-07-Staging，不作为已完成功能列入此清单，也不替代 Assets 中的正式源码或最终验证证据。
+本轮草稿与修改前场景备份归档到Documentation/Verification/DevelopmentArchive/2026-10-08-WeightRevision/。
+
+本次重物修订最终证据
+Documentation/Verification/Level02_WeightRevision_Final_PlayMode_Results.json | 204项PlayMode通过。
+Documentation/Verification/Level02_WeightRevision_Final_PlayMode_Results.xml | 完整Unity测试明细。
+Documentation/Verification/Level02_WeightRevision_Final_EditMode_Results.json | 27项EditMode通过。
+Documentation/Verification/Level02_WeightRevision_Final_EditMode_Results.xml | 完整Unity测试明细。
+Documentation/Verification/Level02_WeightRevision_Focused_E_Results.json | 32项专项通过，不重复计入总数。
+Documentation/Verification/Level02_WeightRevision_Focused_E_Results.xml | 专项测试明细。
+Documentation/Verification/Level02_WeightRevision_SceneAudit.txt | 保存状态、引用和场景配置。
+Documentation/Verification/Level02_WeightRevision_ManualBalance.txt | 实景总载荷3→1→0及回平数值。
+Documentation/Verification/Level02_WeightRevision_LiveSmoke.txt | 正常Update驱动的下落落地与输入恢复。
+Documentation/Verification/Level02_WeightRevision_FileHashes.json | 场景、核心文件及报告哈希。
+Documentation/Verification/Level02_WeightRevision_ToolingNotes.txt | 并发测试与截图插件记录。
+Documentation/Verification/Level02_WeightRevision_Screenshots/01_RoomWeights.png | 房间供给桌。
+Documentation/Verification/Level02_WeightRevision_Screenshots/02_WeightPlacement.png | B摆放控制与七物品背包。
+Documentation/Verification/Level02_WeightRevision_Screenshots/03_PressureDoor.png | 自然下落压板开门。
+Documentation/Verification/Level02_WeightRevision_Screenshots/04_PlayerAndWeightBalance.png | 玩家站重物共同承重。
+Documentation/Verification/Level02_WeightRevision_Screenshots/05_PlayerOnlyBalance.png | 回收后仅玩家承重。
+Documentation/Verification/Level02_WeightRevision_Screenshots/06_EmptyBalanceRestored.png | 离开后天平回平。
+
+一、场景、配置与参考图
+Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity | 根据参考图生成的学生路线场景。
+Assets/_MirrorOfLife/Data/Level02/GameTuning_Level02.asset | 第二关独立玩法配置。
+Assets/_MirrorOfLife/Data/Level02/Age_Student_Level02.asset | 第二关学生配置：双跳、45度坡度。
+Assets/_MirrorOfLife/Data/Level02/Age_Child_Level02.asset | 第二关保留的儿童配置。
+Assets/_MirrorOfLife/Data/Level02/Age_Adult_Level02.asset | 关尾成人交接使用的配置。
+Assets/_MirrorOfLife/Data/Level02/Age_Elder_Level02.asset | 第二关保留的老年配置。
+Assets/_MirrorOfLife/Scenes/Prototype/Level2Test.unity | 学生功能测试场景。
+Assets/_MirrorOfLife/Data/Level2Test/GameTuning_Level2Test.asset | 功能测试场景的共享玩法配置。
+Assets/_MirrorOfLife/Data/Level2Test/Age_Student_Level2Test.asset | 学生移动、跳跃与坡度配置。
+Assets/_MirrorOfLife/Data/Level2Test/Age_Child_Level2Test.asset | 测试场景保留的儿童配置。
+Assets/_MirrorOfLife/Data/Level2Test/Age_Adult_Level2Test.asset | 测试场景保留的成人配置。
+Assets/_MirrorOfLife/Data/Level2Test/Age_Elder_Level2Test.asset | 测试场景保留的老年配置。
+Documentation/Reference/Level02_Layout_Source.png | 用户提供的第二关布局参考图。
+
+二、游戏机与可站立方块
+Assets/_MirrorOfLife/Scripts/Runtime/Items/StudentConsoleController.cs | 游戏机输入、进入/退出视角、角色控制暂停与镜头返回。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/ConsoleUseZone.cs | 可在 Inspector 配置的使用区域及棋盘引用。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/TetrominoBoard.cs | 方块预览、正常下落、放置后的可站立碰撞体。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/TetrominoGrid.cs | 棋盘格、方块有效性与落定逻辑。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/TetrominoShape.cs | 七种俄罗斯方块的形状数据。
+Assets/_MirrorOfLife/Scripts/Runtime/Presentation/StudentTestHud.cs | 学生功能测试的提示与预览界面。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_ConsoleBody.mat | 游戏机机身材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_ConsoleDetail.mat | 游戏机细节材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_ConsoleScreen.mat | 游戏机屏幕材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_ConsoleFrame.mat | 棋盘外框材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_ConsoleGrid.mat | 棋盘格线材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_Piece_I.mat | I 方块材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_Piece_J.mat | J 方块材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_Piece_L.mat | L 方块材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_Piece_O.mat | O 方块材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_Piece_S.mat | S 方块材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_Piece_T.mat | T 方块材质。
+Assets/_MirrorOfLife/Art/Materials/Level2Test/M_Piece_Z.mat | Z 方块材质。
+
+三、重物、机关、升降与终点
+现行重物流程：3D按E拾取到物品栏；2D按B取出，WASD移动、Q/E旋转、左键确认后下落，再按E近距收回。未确认时再按B取消，数量受已拾取的独立库存ID限制。
+天平计算两侧受支撑的重物与玩家总质量，玩家站在重物或堆叠重物上时，质量沿实际支撑链传到对应盘；调整中的重物不计重。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/WeightInventoryController.cs | 有限库存重物的取出、调整、确认、近距回收、输入互斥与下落调度。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/PortableWeight.cs | 2D重物实体、确认后重力、碰撞、平台随动、乘客限位及支撑关系。
+Assets/_MirrorOfLife/Scripts/Runtime/World/StudentWeight.cs | 重物质量、持有状态及有效碰撞体元数据。
+Assets/_MirrorOfLife/Scripts/Runtime/World/WeightedPressurePlate.cs | 自动重量检测、指定/任意重物、永久开门及显式重置。
+Assets/_MirrorOfLife/Scripts/Runtime/World/LockedDoor.cs | 门碰撞与显示状态，安全关闭检查。
+Assets/_MirrorOfLife/Scripts/Runtime/World/BalancePlatform.cs | 按两侧玩家与重物总质量升降；包含IWeightSupport支撑接口、堆叠传重与离地卸载。
+Assets/_MirrorOfLife/Scripts/Runtime/World/BurnableGrass.cs | 打火机点燃草堆、持续时间与上升气流。
+Assets/_MirrorOfLife/Scripts/Runtime/World/StudentLevelGoal.cs | 收回游戏机、完成学生关卡及可选成人阶段交接。
+Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs | 保留的共享M1积木投射、进入提交与投影重力流程；本轮M2重物改走库存流程。
+Assets/_MirrorOfLife/Scripts/Runtime/Projection/ProjectedBlockGravity.cs | 共享投影物下落、真实碰撞、支撑物随动及顶部乘客处理。
+Assets/_MirrorOfLife/Scripts/Runtime/Projection/ProjectedPlatform.cs | 共享投影多边形的可视网格与实体碰撞体。
+Assets/_MirrorOfLife/Scripts/Runtime/Interaction/CarryableBlock.cs | 保留的M1房间搬运、镜面存放及释放；M2重物拾取物不再使用此组件。
+Assets/_MirrorOfLife/Scripts/Runtime/Interaction/MirrorGridPlacement.cs | 保留的M1镜面网格移动、旋转、碰撞校验及投射确认。
+Assets/_MirrorOfLife/Scripts/Runtime/Interaction/RoomInteractor.cs | 3D射线交互、物品搬运与放置状态衔接。
+
+四、行李箱与球棒（行李箱Q/E暂用旋转，最终含义待用户确认）
+Assets/_MirrorOfLife/Scripts/Runtime/Items/SuitcaseController.cs | 部署/回收、举起、移动、旋转、展开与放置控制。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/PortableSuitcase.cs | 行李箱实体、收起/展开尺寸与交互入口。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/BatController.cs | 鼠标瞄准、G直接远程击打、距离/遮挡与冷却。
+Assets/_MirrorOfLife/Scripts/Runtime/World/HitSwitch.cs | 菱形击打机关、碰撞命中校验及永久开门。
+
+五、共享输入、存档状态与角色接入
+Assets/_MirrorOfLife/Scripts/Runtime/Core/GameSession.cs | 世界状态、菜单与各道具输入优先级。
+Assets/_MirrorOfLife/Scripts/Runtime/Core/SessionState.cs | 年龄、物品、成长与完成状态。
+Assets/_MirrorOfLife/Scripts/Runtime/Core/GameTuning.cs | 玩法参数定义。
+Assets/_MirrorOfLife/Scripts/Runtime/Core/AgeProfile.cs | 各年龄能力参数定义。
+Assets/_MirrorOfLife/Scripts/Runtime/Player/GameInput.cs | 输入系统封装。
+Assets/_MirrorOfLife/Scripts/Runtime/Player/SideMotor.cs | 2D 角色移动、跳跃、坡度、上升气流和平台承载。
+Assets/_MirrorOfLife/Scripts/Runtime/Player/RoomMotor.cs | 3D角色移动、推物与镜面退出后的接地视角接管。
+Assets/_MirrorOfLife/Scripts/Runtime/Presentation/MirrorTransition.cs | 进出镜面转场与明确的落地视角交接。
+Assets/_MirrorOfLife/Scripts/Runtime/World/CheckpointService.cs | 检查点、死亡复位及当前谜题重试。
+Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs | 3D 房间道具拾取与交互。
+Assets/_MirrorOfLife/Scripts/Runtime/Interaction/SideInteractable.cs | 2D 交互对象基类。
+Assets/_MirrorOfLife/Scripts/Runtime/Interaction/SideInteractor.cs | 2D 交互目标选择。
+Assets/_MirrorOfLife/Scripts/Runtime/Presentation/CinemachineRig.cs | 共享 Cinemachine 相机配置。
+
+六、编辑器构建脚本
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoTestBuilder.cs | Level2Test 功能测试场景构建。
+Assets/_MirrorOfLife/Scripts/Editor/StudentConsoleSceneBuilder.cs | 功能测试场景的游戏机、棋盘及使用区接入。
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoLayoutData.cs | 第二关参考图的静态地形坐标。
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoBuilder.cs | 独立 Level02 路线场景构建入口。
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoPuzzleBuilder.cs | 路线机关、天平、草堆及终点的构建。
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoItemBuilder.cs | 路线行李箱及拾取物的构建。
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoBatBuilder.cs | 球棒拾取物、菱形机关及Door_E关联构建。
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoWeightBuilder.cs | 将Level02重物迁移为3D库存拾取物、关联2D实体预制体并启用玩家参与天平计重。
+Assets/_MirrorOfLife/Scripts/Editor/AcceptanceTestRunner.cs | 持久化测试报告，PlayMode测试期间临时固定键鼠输入路由并在结束/失败后恢复。
+
+七、已存在的自动化测试源码
+Assets/_MirrorOfLife/Tests/EditMode/TetrominoGridTests.cs | 俄罗斯方块模型测试。
+Assets/_MirrorOfLife/Tests/PlayMode/StudentConsolePlayTests.cs | 游戏机拾取、使用条件、真实输入、相机、暂停与方块平台。
+Assets/_MirrorOfLife/Tests/PlayMode/LevelTwoScenePlayTests.cs | 学生阶段基础场景回归。
+Assets/_MirrorOfLife/Tests/PlayMode/WeightedPressurePlatePlayTests.cs | 重物、质量去重、永久开门、暂停与安全关闭。
+Assets/_MirrorOfLife/Tests/PlayMode/WeightInventoryPlayTests.cs | 有限库存、真实重物控制输入、碰撞/距离、暂停、近距回收、全局取消优先级及玩家沿重物支撑链计重。
+Assets/_MirrorOfLife/Tests/PlayMode/BalancePlatformPlayTests.cs | 玩家与重物总质量、支撑链、升降行程、角色承载与暂停。
+Assets/_MirrorOfLife/Tests/PlayMode/ProjectedSupportPlayTests.cs | 保留的共享投影承载、顶部乘客、顶棚/角色防穿与房间暂停回归。
+Assets/_MirrorOfLife/Tests/PlayMode/GrassUpdraftPlayTests.cs | 草堆点燃、上升气流、冷却、暂停与顶棚碰撞。
+Assets/_MirrorOfLife/Tests/PlayMode/StudentGoalPlayTests.cs | 游戏机提交、完成持久化与成人交接。
+Assets/_MirrorOfLife/Tests/PlayMode/ProjectedGravityPlayTests.cs | 既有积木重力与镜面进出回归。
+Assets/_MirrorOfLife/Tests/PlayMode/CinemachineRigPlayTests.cs | 共享相机回归。
+Assets/_MirrorOfLife/Tests/PlayMode/LevelTwoRoutePlayTests.cs | 真实路线片段、场景引用和成年交接测试。
+Assets/_MirrorOfLife/Tests/PlayMode/LevelTwoSuitcaseRoutePlayTests.cs | 第二关实景中的收拢箱落脚点、先抬高再展开搭桥及旋转斜桥测试。
+Assets/_MirrorOfLife/Tests/PlayMode/LevelTwoMechanismPlayTests.cs | 第二关实景中的3D拾取重物、2D取出并落到Pressure_A、回收后永久门保持，以及菱形击打和第二草堆登高测试。
+Assets/_MirrorOfLife/Tests/PlayMode/FoundationPlayTests.cs | 共享镜面交接、房间接地与基础玩法回归。
+Assets/_MirrorOfLife/Tests/PlayMode/SuitcasePlayTests.cs | 行李箱输入、碰撞、隔墙限制、展开支撑与回收测试。
+Assets/_MirrorOfLife/Tests/PlayMode/BatStrikePlayTests.cs | 球棒即时击打、遮挡、冷却和机关接入测试。
+
+八、已保存的说明与验证证据
+Documentation/Level02_验收报告.txt | 本次重物修订的交付范围、验证结论、人工验收步骤及当前边界，由总控在验证完成后统一更新。
+Documentation/Level02_使用说明.txt | 当前第二关操作、对象位置与Inspector配置说明。
+Documentation/Level2Test_使用说明.txt | 早期学生功能测试场景使用说明。
+Documentation/M2_游戏机使用说明.txt | 游戏机功能的操作与配置说明。
+Documentation/积木重力与Cinemachine_使用说明.txt | 共享积木重力和相机使用说明。
+Documentation/Verification/M2_Route_WeightPlayMode_Results.json | 上轮压力板与投影承载专项历史报告，不代表本次库存重物修订结果。
+Documentation/Verification/M2_Route_WeightPlayMode_Results.xml | 对应 Unity 测试 XML。
+Documentation/Verification/M2_Route_Components_PlayMode_Results.json | 初轮组件回归历史报告；不是最终验收结论。
+Documentation/Verification/M2_Route_Components_PlayMode_Results.xml | 初轮组件回归的详细历史记录，含已修复失败，不是最终结果。
+Documentation/Verification/M2_Console_Final_PlayMode_Results.json | 之前已保存的游戏机回归结果。
+Documentation/Verification/M2_Console_Final_PlayMode_Results.xml | 对应游戏机测试 XML。
+Documentation/Verification/M2_Console_EditMode_Results.json | 之前已保存的方块模型测试结果。
+Documentation/Verification/M2_Console_EditMode_Results.xml | 对应方块模型测试 XML。
+Documentation/Verification/Level2Test_Console_Final.png | 游戏机功能测试场景的历史画面。
+Documentation/Verification/Level02_Screenshots/01_UpperRoute.png | 已保存的上排路线静态全景。
+Documentation/Verification/Level02_Screenshots/02_LowerRoute.png | 已保存的下排路线静态全景。
+Documentation/Verification/Level02_Screenshots/03_RoomEntry.png | 已保存的3D房间入口画面。
+Documentation/Verification/Level02_Screenshots/04_SupplyTable.png | 已保存的房间供给桌画面。
+Documentation/Verification/Level02_Screenshots/05_StudentHUD.png | 已保存的学生视角与道具提示画面。
+Documentation/Verification/Level02_Screenshots/06_Console.png | 已保存的游戏机操作视角。
+Documentation/Verification/Level02_Screenshots/07_Stair.png | 已保存的方块阶梯画面。
+Documentation/Verification/Level02_Screenshots/08_SuitcaseHeld.png | 已保存的行李箱举起操作画面。
+Documentation/Verification/Level02_Screenshots/09_SuitcaseBridge.png | 已保存的行李箱展开搭桥画面。
+Documentation/Verification/Level02_Screenshots/10_AdultHandoff.png | 已保存的终点交还游戏机与成年交接画面。
+Documentation/Verification/Level02_SceneAudit.txt | 已保存的场景对象、Missing Script、门关联及测试后设置检查；本轮最终状态见更新后的验收报告。
+Documentation/Verification/Level02_FileHashes.json | 已保存的文件哈希快照；使用时需核对对应修订日期。
+Documentation/Verification/Level02_ItemsRoute_PlayMode_Results.json | 道具与路线片段的专项报告。
+Documentation/Verification/Level02_ItemsRoute_PlayMode_Results.xml | 对应专项Unity测试XML。
+Documentation/Verification/Level02_PreFix_PlayMode_Results.json | 修复前全量历史报告；不是最终验收结论。
+Documentation/Verification/Level02_PreFix_PlayMode_Results.xml | 修复前历史XML，含已修复失败，不是最终结果。
+Documentation/Verification/Level02_FocusIssue_PlayMode_Results.json | 编辑器焦点导致模拟键鼠失效的历史报告；不是最终结果。
+Documentation/Verification/Level02_FocusIssue_PlayMode_Results.xml | 对应焦点问题历史XML；测试环境已修复并复跑。
+Documentation/Verification/Level02_InputRegression_PlayMode_Results.json | 临时输入路由修复后的失败项专项复测报告。
+Documentation/Verification/Level02_InputRegression_PlayMode_Results.xml | 对应输入专项复测XML。
+Documentation/Verification/Level02_IntegrationRegression_PlayMode_Results.json | 实景机关、路线与基础回归专项报告。
+Documentation/Verification/Level02_IntegrationRegression_PlayMode_Results.xml | 对应实景集成专项XML。
+Documentation/Verification/Level02_Final_PlayMode_Results.json | 2026-10-07历史基线：185项PlayMode通过；不是本次重物修订最终结果。
+Documentation/Verification/Level02_Final_PlayMode_Results.xml | 2026-10-07历史基线PlayMode XML。
+Documentation/Verification/Level02_Final_EditMode_Results.json | 2026-10-07历史基线：27项EditMode通过；不是本次重物修订最终结果。
+Documentation/Verification/Level02_Final_EditMode_Results.xml | 2026-10-07历史基线EditMode XML。
+Documentation/Verification/DevelopmentArchive/README.txt | 开发草稿与连接辅助脚本的归档说明；正式源码以Assets为准。
+Documentation/Verification/DevelopmentArchive/2026-10-07-Staging/Invoke-UnityMcp.ps1 | 归档的 localhost Unity MCP 调用辅助脚本。
+Documentation/Verification/DevelopmentArchive/2026-10-07-Staging/Apply-UnityScript.ps1 | 归档的 MCP 脚本应用辅助脚本。
+
+九、已生成的第二关预制体
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_StudentWeight.prefab | 3D房间库存重物拾取物，通过E获得独立物品ID。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_PortableWeight.prefab | 2D从库存取出的重物实体，确认后下落并参与机关/天平计重。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_StudentLighter.prefab | 打火机拾取物。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_BaseballBatPickup.prefab | 球棒拾取物。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_RemoteHitSwitch.prefab | 菱形远程击打机关。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_SuitcasePickup.prefab | 行李箱拾取物。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_PortableSuitcase.prefab | 可部署行李箱实体。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_Grass_01.prefab | 第一处草堆与上升气流。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_Grass_02.prefab | 第二处草堆与上升气流。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_ConsoleStairPuzzle.prefab | 下排路线的游戏机搭建区域。
+Assets/_MirrorOfLife/Prefabs/Items/PF_GameConsole.prefab | 共享游戏机拾取物。
+Assets/_MirrorOfLife/Prefabs/Items/PF_ConsoleUseZone.prefab | 可复用游戏机使用区域。
+
+十、第二关专属材质
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Terrain.mat | 地形。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Door.mat | 门与初始机关。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Weight.mat | 粉色重物。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Suitcase.mat | 蓝色行李箱。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Grass.mat | 草堆。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Amber.mat | 天平、提示与击打效果。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_White.mat | 高亮细节。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Dark.mat | 深色细节。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Tetromino_0.mat | I 方块。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Tetromino_1.mat | O 方块。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Tetromino_2.mat | T 方块。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Tetromino_3.mat | S 方块。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Tetromino_4.mat | Z 方块。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Tetromino_5.mat | J 方块。
+Assets/_MirrorOfLife/Art/Materials/Level02/M_Level02_Tetromino_6.mat | L 方块。

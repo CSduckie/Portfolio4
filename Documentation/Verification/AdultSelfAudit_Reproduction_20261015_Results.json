@@ -1,0 +1,48 @@
+{
+    "mode": "AdultSelfAudit_Reproduction_20261015",
+    "result": "Failed(Child)",
+    "passed": 5,
+    "failed": 2,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.AdultCheckpointAuditPlayTests.ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint",
+            "result": "Failed",
+            "message": "  R reset must not embed Jay in a legitimately placed suitcase.\r\n  Expected: not collection containing <WorkSuitcase_Inventory (UnityEngine.BoxCollider)>\r\n  But was:  < <Upper_Base_Left (UnityEngine.BoxCollider)>, <WorkSuitcase_Inventory (UnityEngine.BoxCollider)>, <Jay_Side (UnityEngine.CharacterController)> >\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultInteractionAuditPlayTests.ClosedDoorDoesNotOfferNearbyGlassThatTheBatCannotReach",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.ABookShadowCannotBeRemovedUnderJayButCanBeSwitchedOffAndRestoredFromSafeGround",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.AuthoredRoomToolsAndBothBookStationsAreReachableByTheInteractionRay",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests.DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen",
+            "result": "Failed",
+            "message": "  Releasing the button must not activate the closing door inside the redeployed solid suitcase.\r\n  Expected: False\r\n  But was:  True\r\n"
+        }
+    ]
+}

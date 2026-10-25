@@ -1,0 +1,78 @@
+【旧几何已弃用，请勿照此实现】
+本文件是诊断前方案。实测 grounded feet=+.08，下面的 origin=feet+r 会漏掉 .16875m 积木；
+support threshold=feet+skin 也会误排除前方块。当前迭代用 origin=feet+q、support=feet-skin+.03。
+以 RoomMotor.LowBlockSweep.cs.txt / diff / hashes 为准；下面保留原分析仅供历史比对。
+
+RoomMotor 小积木侧推 fallback — 已弃用的只读设计建议（2026-10-21）
+
+仅在诊断证实 0.16875m 积木被 stepOffset=.2 直接跨过、原生侧面回调缺失时考虑。
+不修改角色 height / center / radius / skin / stepOffset，不改变镜中格子或 2D 平台。
+本文件没有生产代码、没有 Assets 修改、没有 Unity 调用或编译。
+
+建议入口
+新增 RoomMotor 显式 opt-in 开关，默认 false，仅 Level1TestScene 的真实 RoomMotor 启用。
+在 RoomMotor.Update 取得最终 horizontal input、经过 BlocksRoomMovement 后，且实际水平请求非零时，
+于 controller.Move 之前运行低位侧向查询。只由真实输入请求触发，不能放在任意 OnControllerColliderHit
+或 FixedUpdate 中无条件搜索周围物体；下落、地面贴附、站立和外部直接 Move 不构成推动意图。
+先复用现有 CanPushBlocks 全门控，保留菜单、过渡、handoffFrame、禁用组件、摆放/格子及其他输入锁。
+可再限制 State.Age=Child 和 block.gameObject.scene==actor.gameObject.scene；场景范围由 opt-in 明确控制。
+
+具体几何
+1. 使用 CharacterController 自身计算世界脚底与尺寸：
+   feet=TransformPoint(center-up*height/2)，r=radius*max(abs(scale.x),abs(scale.z))，
+   skin=skinWidth*相应水平缩放；保留现有 CharacterController 配置。
+2. 沿最终实际水平请求向量的单位方向做一次低位 SphereCastAll，收集全部层的非 trigger 碰撞。
+   用 capsule 下端球心：origin=(feet.x,feet.y+r,feet.z)。
+   查询球半径 q=max(.02,r-skin-.015)；本例 r=.3、skin=.08 → q=.205。
+   其底缘约 feet+skin+.015，可避开正常 skin 深度内的平地，仍能命中 .16875m 积木。
+   扫掠长度=本帧实际水平位移长度+(r-q)+skin+.03。
+   缩球后的半径补偿只加在扫掠长度，不扩大角色或改变可走台阶。
+   例如水平位移 .066、r=.3/skin=.08，长度约 .271，足以捕获尚在 CC 前方 skin 区的小方块。
+3. 查询前对同一 origin/q 做 OverlapSphere。当前积木侧接触可作为距离 0 的候选；
+   任何非玩家的静态外部障碍初始重叠都应保守拒绝 fallback，防 SphereCast 忽略起始重叠穿墙。
+   正常平地理论上不与该缩球相交；若斜坡/台阶导致不明确的静态重叠，宁可不走 fallback，保留原 CC 行为。
+4. 过滤玩家自身及其子物体。将 sweep 命中和距离 0 命中按距离处理。
+   第一个真实外部实体若是静态墙、家具、不可推动刚体、其他积木/障碍，立即截断；
+   不跳过墙去寻找其后的 CarryableBlock，也不一帧推动前后多层积木。
+   触发器不算阻挡；同一积木多个 Collider 按 attachedRigidbody 去重。
+5. 只有 attachedRigidbody 上的 CarryableBlock 满足现有 Pushable：active、Dynamic、
+   !isKinematic、!IsEntryFrozen 时可入选。Held / Placing / Suspended / Stored 均不入选。
+   该 fallback 只针对小物体：实际启用 Collider 合并 bounds 的高度 <= 世界 stepOffset+.02；
+   读实际启用的 MeshCollider，不能读保留但 disabled 的旧 BoxCollider。
+6. 防推动脚下支撑物：如果候选实际顶面 <= feet.y+skin+.02，拒绝。
+   本例正常前方积木顶面约 floor+.16875，而落地 capsule 脚底约 floor-skin，仍可满足侧推；
+   角色一旦站在该块上，feet 约 blockTop-skin，上式会识别其为脚下支撑并拒绝。
+   再要求候选最近实体点的水平投影在输入方向前方，dot(point-feet,horizontalDir)>.01，
+   防距离 0 查询把身后、正脚底或原地包围的物体当成侧推目标。
+   对边缘支撑有疑问时补一条从 feet 上方沿向下的短射线确认当前 support body，并排除它；
+   不可因为 actor.isGrounded=true 就把所有前方积木排除。
+
+施力复用
+只把该 body 和水平单位方向加入现有 requestedPushes 字典，不在 Update 内 AddForce、
+不 SetPosition/Translate，不覆盖 vertical velocity。
+与原生 OnControllerColliderHit 对同一 body 自然去重，继续由现有 FixedUpdate 统一施加
+mass-aware impulse 和 blockPushMaxSpeed 限速。
+若原生侧面回调已经登记该 body，优先保留原记录，fallback 不额外增量施力。
+不对假碰撞做强制位移，真实墙体/其他物体仍由 PhysX 阻挡。
+
+需要诊断确认的数值边界
+缩球 .205 是否仍命中新导入模型的实际边缘，而原 CC 自动台阶未回调；若不命中，
+先结合真实脚底、active collider bounds 与两独立 W/D 对照 JSON 确认，不盲目扩大范围。
+脚下排除阈值 skin+.02 必须用世界单位，验证真实 CC 脚底 skin 穿入量，不能只假设 transform.y=0。
+如果房间静态 Collider 的接触壳显著高于上述正常平面，需要调整查询底缘 clearance，
+同时通过墙前遮挡验收；不要直接忽略全部静态地面/同 Collider，合并地板墙体时会穿墙触发。
+该方案明确宁可在狭窄角落拒绝 fallback，不以穿透或移动角色换取可推效果。
+
+针对性验收
+正向真实 W 与横向 D：真实 .16875m 方块和三角块持续水平位移 > .12；角色仍能走普通台阶。
+同一输入、质量 1/8：加速度有区别、速度有上限、垂直速度不被重置。
+站在块上，纯重力贴地，无输入，跳跃后落到块上：不出现侧向冲量或把支撑块推走。
+墙前无块/薄墙后的块：不施力；近侧另一个块遮挡后方块时只作用于最前方实际接触块。
+Held / Placing / Suspended / EntryFrozen、菜单、过渡、摆放格子、handoff 与开关 false：无 fallback 推力。
+TestScene / Level02 / Level03 未 opt-in，保持原行为。
+
+测试语义提醒
+新 fallback 故意要求真实水平输入；纯手工 controller.Move、键盘方向为零的旧 fixture 若原生回调缺失，
+仍不会触发 fallback，这属于防非输入推动的设计约束。
+需要用独立真实 D/W 对照判定产品行为；如保留原直接 Move fixture，应区分其验证原生侧面回调而非新输入 fallback。
+测试用临时 actor 如果默认 opt-in=false，须明确复制真实 Level1 RoomMotor 的新开关，不能误判 fallback 没工作。

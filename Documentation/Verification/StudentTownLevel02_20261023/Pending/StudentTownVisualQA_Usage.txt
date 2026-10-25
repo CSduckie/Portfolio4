@@ -1,0 +1,76 @@
+StudentTownVisualQA — focused Game View smoke, draft only
+
+Install and lifecycle
+- Parent/root installs StudentTownVisualQA.cs.txt into an Editor folder via MCP only after the Unity Test Runner has finished. Do not compile/install/remove it during an active test job or while this driver owns input.
+- Compiled offline with UNITY_EDITOR explicitly defined, existing Unity assemblies and current MirrorOfLife.Runtime.dll. It is the existing RootJourneyQA, renamed with a Level02 Room/Student Begin guard, new output folder, and declared external setup metadata.
+- Output: Documentation/Verification/StudentTownLevel02_20261023/Play.
+- Begin only in fresh actual Play Mode from formal Level02, initialized Student, Room mode, menu closed and no transition. It does not require an empty inventory.
+- Preserve original input pulses: two Dynamic updates held, two released. E uses the actual Player/Interact input action. Never call a production interaction API instead of E and call that an E test.
+- Status/Finish/Stop/Resume retain the existing behavior. Finish requires an idle completed queue. Finish or Stop restores focus routing/runInBackground, removes only this driver's keyboard/mouse, and detaches callbacks.
+- Remove the temporary source through MCP after stopping Play and verifying cleanup. This draft never saves a scene or changes saved gameplay assets.
+
+External setup recording
+API:
+StudentTownVisualQA.RecordExternalSetup(string description,
+    bool teleportUsed=false, bool inventoryGranted=false,
+    bool productionDoorAPIUsed=false, bool manualPhysicsTickUsed=false,
+    string detailsJson=null)
+This method DOES NOT perform setup. It requires the driver idle (no active step, queue or input pulse), records the current real snapshot and optional JSON details, and ORs flags into every subsequent report.
+Before a focused setup, call it with description/details phase=before and all action flags false. After the actual runtime setup, call again with phase=after and flags reflecting actions really performed. Include item IDs and before/after positions.
+If setup partially fails, still declare the changes that actually happened before Stop/Resume. The report expressly says operator declarations are not automatic detection. It always has fullRouteTraversalClaimed=false.
+Do not report the deterministic tests' setup actions as driver actions; keep the two evidence sources separate.
+
+Shortest useful smoke (roughly minutes, not an asserted full route)
+1. Fresh Level02 Play, StudentTownVisualQA.Begin(). Capture the real room and Chinese HUD.
+   Optionally grant ONLY game_console/baseball_bat/lighter/suitcase for the focused finish test via root's external runtime setup, followed by session.Notify(). Declare inventoryGranted=true with those exact IDs. This is not pickup acceptance.
+2. Exercise normal mirror E through the driver; the baseline target is:
+   _Room3D/FloorMirror/Enter the mirror
+   Baseline interaction position (4.66325,2.015,-.45), room interaction distance 3.5.
+   From the initial room, the tentative unobstructed approach is x=2,z=-.45. Use actual roomWalk and its collision-stall reporting; do not force through furniture if this path is blocked.
+   Suggested queue:
+   [
+     {"kind":"capture","name":"01_Room"},
+     {"kind":"roomWalk","x":2,"z":-0.45},
+     {"kind":"roomInteract","target":"_Room3D/FloorMirror/Enter the mirror"},
+     {"kind":"waitMode","mode":"Side"},
+     {"kind":"wait","seconds":0.8},
+     {"kind":"capture","name":"02_StudentStart"}
+   ]
+   The roomInteract helper verifies the actual first-hit ray and emits E. Its lack of expectedItem is intentional for mirror entry.
+3. Focused visual checkpoints can use externally declared SideMotor.Teleport while the queue is idle. Keep input, cameras and production updates enabled; wait for real grounding and about 1s of camera settling. Do not manually Tick gameplay just to move faster.
+   a) Board approach: (263.2,.06,40), safe ground before the board. If the console is owned, normal F enters; wait .7s, capture Chinese board view, normal F leaves. Do not manually create board cells; route tests already cover actual locked cells and stairs.
+   b) Final underpass view: (286.6,.06,40), the open space between overhead blocks. Walk a short actual A/D segment, e.g. to x287.5, and capture. Do not teleport a 1.6m actor at feetY=.06 directly under the 1.62m ceiling, because the setup itself may start overlapped.
+   c) Goal approach: (294.5,.06,40), within the original WorkArrival radius. Wait grounded and camera settle, capture CareerCenter/person/counter and Chinese prompt. Check CurrentTarget is WorkArrival and RequirementsMet is true without invoking TryInteract.
+   For each setup, record before/after snapshots and coordinates with teleportUsed=true only after it happened.
+4. Trigger the actual goal with this input-only queue:
+   [
+     {"kind":"waitGround"},
+     {"kind":"wait","seconds":1},
+     {"kind":"capture","name":"05_BeforeGoalE"},
+     {"kind":"press","key":"E"},
+     {"kind":"waitScene","scene":"Level03","timeout":25},
+     {"kind":"wait","seconds":0.3},
+     {"kind":"capture","name":"06_Level03Arrival"}
+   ]
+   ObserveIris already requests one image at Closing aperture .2-.8, Black aperture0, and Opening aperture .2-.8. It observes normal transition timing unchanged (.55/.12/.7s).
+   SceneLoaded logs whether activation occurred with Phase.Black and Aperture0. This callback is stronger loading-coverage evidence than a screenshot filename.
+   CaptureScreenshot is asynchronous: phase/state metadata describes REQUEST time, not guaranteed GPU capture time. Actually inspect the three PNGs; if a phase was missed at low frame rate, report it rather than inventing a pass or lengthening production timing.
+5. After waitScene completes, verify actual destination state: scene Level03; age Adult; ReceivedStageTransfer true; mode Side; game_console Delivered; baseball_bat/lighter/suitcase Owned; student_level_02 complete and student_level_02_complete growth recorded; StageSceneTransition.Active null and normal player input restored.
+6. Finish(), inspect routingRestored/temporaryDevicesPresent/consoleErrors and screenshot existence. Stop Play, restore formal Level02 Edit, remove temporary script via MCP, then run StudentTownVerification.ValidateCurrent(true). A focused smoke with grants/teleports is not a complete gameplay playthrough.
+
+Current actual controls (baseline serialization plus InputSystem asset)
+- Player Move WASD/arrows; Jump Space; Interact E. GameInput uses WasPressedThisFrame, so the short E pulse is valid despite the template action's Hold semantics.
+- Mirror return Tab; pause Escape; reset R; checkpoint Backspace. The copied driver whitelist does not include Escape/R: use existing allowed actions or consciously extend/review that small whitelist if needed; do not assume support.
+- Console F enter/exit, Q select shape, W rotate, A/D move, Space release.
+- Suitcase V deploy/recall, E lift, F open/close, WASD move, Q/E rotate, left click confirm.
+- Weights B deploy/cancel, E recover, WASD move, Q/E rotate, left click confirm.
+- These are formal Level02's current values. Do not use examples containing old J/H/K/L remaps from earlier text-only tests.
+
+Existing 13-test API and duration facts
+MCP_Tools.json defines run_tests(mode, test_names, group_names, category_names, assembly_names, include_details, include_failed_tests, init_timeout).
+Use mode="PlayMode", assembly_names=["MirrorOfLife.PlayModeTests"], init_timeout=120000 (MILLISECONDS), include_details=true.
+Filter the three exact formal scene classes (group_names) or enumerate all 13 fully-qualified test_names from Verification_Usage_and_PlayQA.txt to remove filter ambiguity. Do not also include old LevelTwoScenePlayTests.
+get_test_job({job_id: returnedId, include_details:true, wait_timeout:30}) waits at most30 SECONDS; do not start a duplicate run while waiting.
+The class counts are Route6 + Suitcase3 + Mechanism4. Every Setup LoadSceneAsync("Level02") reloads the formal scene. Most for-loops call Tick synchronously without yielding; 650*0.01 simulation steps are not6.5 actual seconds of waiting.
+Only ReturningConsoleTransfersToAdultSceneAndKeepsInheritedInventory has an explicit15s shared deadline for scene/iris completion, plus normal scene loads. Total wall time is dominated by13 scene loads, domain reload and editor rendering; code inspection cannot promise a total duration. Watch actual job progress rather than treating the source simulation loop counts as minutes.
+The deterministic tests disable input/camera updates in places. Their pass results complement, but do not replace, this actual Game View/iris observation.

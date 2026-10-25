@@ -1,0 +1,124 @@
+《镜中人生 / Mirror of Life》2D关卡美术需求调研
+记录日期：2026-10-21（America/New_York）
+工程：E:\Portfolio4；Unity 6000.2.12f1
+任务边界：理解项目需求，尚未开始Blender素材制作、关卡美术替换或玩法修改。
+
+1. 调研覆盖与证据边界
+
+已完整翻页读取9个相关历史聊天，共110轮可访问记录，均读至hasMore=false：
+- 项目功能开发：34轮，01a0fa20-cda9-7653-a67a-35c826cf92de
+- 按 T0 优先级开发 Unity 项目：1轮，01a0fa53-07ec-7fd1-bcf8-dab230009485
+- 人生镜界游戏设计：5轮，6a9069c2-9e00-83e9-adb6-dc86fdb2c98a
+- 寻找Lowpoly人物素材：4轮，6ab6960e-fb88-83ea-b1a6-b31e0bb729d9
+- 确认房间建模需求：27轮，01a15bbe-ce72-7e20-8673-c7173f87d03d
+- 推进老年阶段功能：5轮，01a1558e-6eb3-72a1-9378-258f5a2c1637
+- 开发中年阶段关卡功能：19轮，01a140b8-0dce-75a2-815c-78dcb3e99d93
+- 制作M2学生时代功能：13轮，01a10d24-d454-7e00-9917-86bfdd285aac
+- 接入 Blender MCP 进行建模：2轮，01a10375-7175-7010-ba8c-95d4b97e72ed
+其中6个是Portfolio4项目开发聊天，另3个是相关策划、美术与工具历史。归档列表未发现其他相关项目聊天。活动中的房间聊天还会继续变化，本记录是调研时点快照。
+
+通过Unity MCP读取了Assets内全部10个场景：
+- 正式阶段：Level1TestScene、Level02、Level03、Level04。
+- 功能测试：TestScene、Level2Test。
+- 其余：SampleScene只有默认相机/灯光/Volume/Cube；InitTestScene及_Recovery下两文件只有测试运行器，不含2D世界。
+对非当前场景采用OpenPreviewScene隔离读取，结束即关闭；未切换或保存用户的工作场景。六个实际关卡/测试场都检查了层级、组件、侧视相机和整体截图。
+截图目录：E:\Portfolio4\Documentation\Verification\2DArtAudit_20261021
+这些是编辑态布局记录，不是本轮通关测试。没有启动Play Mode，也没有以历史测试通过代替本轮验证。
+检查结束时，正常加载的场景仍仅Level1TestScene，isDirty=false。
+
+2. 对项目的理解
+
+主角Jay经历儿童、学生、中年、老年。核心循环是：在2D遇到障碍，回3D房间寻找或操作物品，再进入镜中世界解决障碍。相同物件随年龄改变用途和情感含义。
+3D是第一人称房间；2D是固定侧视横向推进。早期约20分钟/每阶段约5分钟属于设计目标，不能当作当前实测时长。
+到墓碑结束人生以及镜头拉回揭示其他房间属于策划意图；当前Level04实际仍使用章节终点占位表现，完整结局演出尚不能视为完成。
+
+“2D”指玩法与视角：当前使用3D Mesh、CharacterController、Collider，角色在XY平面移动，通常固定Z=40。侧视及镜面相机均为正交，所检查六场景的orthographicSize均为5.6。Blender网格能够直接进入该体系，不需要预设为Sprite或Tilemap。
+地形当前主要是纯色功能灰盒。儿童、学生、中年已分别使用Son、SchoolBoy、Father模型；Level04仍沿用FatherVisual，正式老年角色待定。
+
+3. 四关玩法与后续素材范围
+
+儿童 / Level1TestScene / _MirrorWorld/Level01_Child
+- 正式路线主要横跨X=180到284，两个区段水平连续。
+- 儿童不能跳；使用2个方块、3个三角块填槽、搭45度坡，目标投影为1×1格；泡泡用于上升与跨岛。
+- 2组菱形开关/锁门，3个正式检查点，最右端SchoolNPC收泡泡棒；两扇关联门须已打开。
+- 后续美术：地面/台阶/槽口/悬台/岛屿/高墙模块、门、开关、检查点、学校终点与NPC、泡泡表现。积木与泡泡棒应与房间端道具一致。
+- 泡泡最终规则是单个并存、冷却4秒、可主动破裂；普通手持积木不等于已确认投影。
+- LevelGoal当前完成儿童关卡记录，未发现其自动加载Level02的接线；不能宣称四关已完整自动串联。
+
+学生 / Level02 / _MirrorWorld/Level02_Student
+- 二段跳；上下两排图纸展开为先后路线，中间有现有下降台阶连接。
+- 5道门（A/B/C/D/F）、5处压力机关（含天平上的一处）、2组天平、2处草堆气流、俄罗斯方块搭梯、可展开行李箱、远处菱形开关。
+- 3个重物通过库存取出摆放并受重力，当前是Weight占位物，不能直接认定其最终外观已做成书本；行李箱闭合可站、展开搭桥/坡。球棒扩大交互范围，不是发射棒球。
+- 终点交游戏机并进入Level03，接线已在场景中核实。
+- 后续美术：高低平台、天平支架及独立升降盘、压力板与门、草堆/燃烧/气流状态、可开合行李箱、重物、游戏方块与操作区、终点接待点。
+- 已删除的Door_E不应因美术替换被重新加回。
+
+中年 / Level03 / _MirrorWorld/Level03_Adult
+- 单跳；5组工作箱压力板门、7处可破玻璃、3个可拖地块、书本投影爬坡与跨岛、老板借火、老年阶段入口。
+- 只复用一个工作行李箱，持续压住才开门，取回后门关闭；不能在每个按钮旁预放箱子。
+- 三个鼠标块各有可编辑移动范围，块尺寸与范围框独立；放下受重力，可再次拖动。
+- 书本在3D放置时只允许左右、上下和旋转，右侧看实时2D预览；返回房间清除投影并弹回实体书。
+- 老板仅借火，打火机保留；场景的AdultLevelGoal已指向Level04。
+- 后续美术：平台与槽口、独立拖块、压板/门、玻璃完好与破碎状态、工作箱和资料、书本及投影、老板互动点、岛屿与终点。
+
+老年 / Level04 / _MirrorWorld/Level04_Elder
+- 不能跳；棒球棍作为拐杖后才能爬坡。当前持杖坡度上限46度、安全落差2.1米，角色世界碰撞高度约1.28米。
+- 阅读四页关卡实景线索后，4处隐藏通道显描边；逐处点击后约1.2秒消隐，结束才移除碰撞。读完不会立即自动打通全部通道。
+- 指定点交出打火机；5米/6.25米投影跨缝；鼠标移动固定形状斜坡；高处菱形控制终门。
+- 当前路线长99.45米，图纸比例0.05米/像素，普通高差1.8米，基底厚1.65米，固定地形深2米，隐藏通道净空1.92米。
+- 图纸上下行是换行，实际首尾水平衔接；不能擅加连接长坡、补真实缺口或为了装饰改通行地形。
+- 后续美术：坡地模块、可拖斜坡、隐藏墙体及描边/消隐材质、书本页面、投影源、交付点、门/开关、老年人物与正式结尾。书页截图需要随最终关卡美术更新。
+
+TestScene保留基础四年龄/镜面投影/关联旋转开合测试；Level2Test保留学生跳跃和游戏机构建测试。它们不是新增人生阶段，不应直接按正式关卡装饰任务估量。
+
+4. 美术必须服从的功能约束
+
+- 先保留地形轮廓、平台高度、坡角、槽口、门净空、箱子开合尺寸、投影支撑面及拖动范围，再增加外观。装饰不能阻挡行走、摆放或鼠标点击射线。
+- 特别注意投影道具：MirrorProjection会遍历子级MeshFilter的顶点并生成凸包。新增书签、凸起封面或装饰网格可能扩大投影；凹洞也不会自动保留。投影源网格、Pivot、子物体偏移、导入缩放与Read/Write必须实测。
+- 不硬套旧的房间尺寸/投影倍率。儿童房正在另一个聊天改尺寸，当前序列化projectionWorldScale读到5.925928，旧80/27值已不适用；后续必须重测实时场景的1×1投影足迹。
+- 地形普遍深2米，投影厚度与形状受专门组件控制。美术网格与碰撞逻辑应分别核对，不能靠外观Scale随意统一所有物件。
+- 门、天平盘、行李箱开合部件、玻璃、可拖物与隐藏墙体必须保留独立对象和控制节点，不能整关合并为一个不可拆Mesh。
+- 隐藏墙的状态是未发现/已描边/渐隐/已消失；其材质需兼容现有_BaseColor或_Color透明度流程，碰撞在消隐完成前保持。
+- 用户明确2D无普通光照阴影。当前主地形为URP Unlit，普通地形已关闭阴影；少数功能Renderer仍有默认阴影标记，不能据此把写实阴影当成美术需求。玩法“投影平台”必须保留。
+- 2D人物与物件要在正交镜头中靠轮廓辨识。背景、前景装饰不能遮住开关、压力板、可拖边界、隐藏通道描边和可走边缘。
+- 道具HUD沿用小方格+图标，泡泡格内冷却；不新增复杂边框装饰。
+
+5. 已有美术与职责边界
+
+Blender MCP检查到MOL_ChildhoodBedroom场景，1042个对象、107个材质（读取时点）。本轮只获取场景信息，没有建模、导出或改动Blender文件。
+已有源资产位于ArtSource/SharedRoom及其Childhood、Templates目录；Unity已有Art/ChildhoodRoom与Art/ChildhoodAdditions，包含房间、家具独立动画、玩具/书桌等，不是从零开始的空项目。
+现有Son/SchoolBoy/Father及部分素材来自工程内Synty资源和Mixamo动作，不能记为本轮原创建模。
+房间聊天当前仍在调整儿童房与公共模板，最新镜面尺寸要求为6.72×3.70米，并重新布置房间容纳镜子；这是该聊天待推进的要求，不是本调研宣称完成的结果。
+房间任务曾明确2D暂时不改。本轮同样不改2D关卡。3D儿童房装饰清单与未来2D关卡素材清单分开维护。
+
+6. 已确定方向、尚未定稿事项与旧规则
+
+已确定：人生四阶段、镜子往返、物品跨年龄用途、现有关卡拓扑、无普通2D阴影、功能轮廓优先；人物和3D房间明确参考low-poly与Viewfinder。
+尚未确认：四关2D各自的具体环境主题、统一程度、配色与远景层次、是否用材质表现更多立体感、面数/材质槽/贴图预算及最终Blender交付规范。不能把3D房间的暖日光/蓝墙/木地板直接定成四关2D的风格。
+后续开始制作前，应围绕这些未定事项确定美术方向；本轮没有自行给关卡套森林、校园、办公室或墓园外观。
+
+已被覆盖的旧规则：Duckie/婴儿/哭泣/独立年龄技能；学生取消二段跳；多个泡泡并存；投影永久浮空；学生旧书本翻页投影；老年鼠标扫描；中年消耗打火机；Level03同场景进入老年；Level04旧0.08比例与额外连接下坡。
+Level03旧说明仍有消耗打火机/无独立老年关的表述；Level04开发记录下方保留缩放前历史；儿童房README有未导入Unity的旧表述。均以最新用户决定和当前场景/代码为准。
+
+7. 关键证据入口（相对于E:\Portfolio4）
+
+- Documentation/Level01_验收说明.txt
+- Documentation/Level02_使用说明.txt
+- Documentation/Level03_使用说明.txt（需结合最新规则）
+- Documentation/Level04_开发记录.txt（顶部尺寸更新为当前版本）
+- Documentation/Reference/Level02_Layout_Source.png
+- Documentation/Reference/Level03_Layout_Source.png
+- Documentation/Reference/Level04_Layout_20261020.png
+- Documentation/Coordination/ChildhoodRoom_Level1_Functions.txt
+- Assets/_MirrorOfLife/Scripts/Runtime/Player/SideMotor.cs:22,95
+- Assets/_MirrorOfLife/Scripts/Runtime/Projection/MirrorProjection.cs:411,453
+- Assets/_MirrorOfLife/Scripts/Runtime/Projection/ProjectedPlatform.cs:50
+- Assets/_MirrorOfLife/Scripts/Runtime/World/LevelGoal.cs
+- Assets/_MirrorOfLife/Scripts/Runtime/World/AdultBossInteraction.cs:56
+- Assets/_MirrorOfLife/Scripts/Runtime/World/ElderHiddenRoute.cs
+- Assets/_MirrorOfLife/Scripts/Editor/LevelFourBuilder.cs:22
+- Assets/_MirrorOfLife/Scripts/Editor/ChildhoodRoomModelIntegration.cs
+- ArtSource/SharedRoom/Childhood/MirrorOfLife_ChildhoodRoom.blend
+- ArtSource/SharedRoom/Templates/MirrorOfLife_RoomTemplate.blend
+
+本轮新增内容仅为本调研记录、MCP检查摘要和六张布局截图；未创建模型/贴图/材质/预制体，未修改游戏脚本或保存Unity场景。

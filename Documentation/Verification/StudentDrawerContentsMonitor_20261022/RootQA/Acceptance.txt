@@ -1,0 +1,16 @@
+Level02 drawer contents and live monitor acceptance — 2026-10-22 local
+
+PASS. Formal Level02 was updated through native Unity MCP using only the five reviewed exports and narrow Unity code changes. No full room integration was run.
+
+Both drawer prefabs retain their original ten meshes, five panel colliders, Animator/controllers/clips and independent E interactions. Each now has seven manifest-declared decorative meshes (14 total), with no new colliders or behaviours. Actual E open/close was verified once for each drawer, using natural animation frames. All fourteen contents retained their relative Motion matrices and followed the +X 0.32 m travel; the sibling drawer and wrapper roots stayed fixed. Intermediate-frame counts: Lower open 66, close 9; Upper open 10, close 26. Both ended closed.
+
+The new monitor plane replaces only nine old screen decoration meshes. Its dedicated unlit material reads the exact existing RT_Mirror instance via a per-renderer property block. The source crop matches the existing mirror composition without copying the old cube UV flip. Physical screen aspect 1.83333337, image aspect 1.81621671; the displayed image width is 0.790054262 m within the 0.7975 m screen. Centered narrow black side borders preserve aspect. No new camera or RenderTexture was created by the monitor.
+
+32/32 actual input steps completed without resumes, discarded steps, errors or respawns. The test included all four drawer actions, normal walking to the mirror, E entry, movement of the 2D player from x=181.5 to x=182.306519, TAB return and walking back to the monitor. The before/after monitor still used the same RT instance and showed the updated player position. All seven original pickups remained Available.
+
+The final protection check passed 22/22: zero unexpected object/file changes; original cameras, mirror, 2D world, player, seven pickups, materials, poses and rendering settings preserved. One initial check reported an old material missing from the scene-used collection after its last decoration was removed. This was resolved by reading that same material asset and checking its GUID/local ID and serialized contents exactly; no asset change or relaxed comparison was needed. Initial evidence is retained in Unity_FinalVerification.Initial.json.
+
+Temporary QA input driver and read-only motion observer scripts/metas were removed. Input routing restored; no QA devices remain. Final state: saved clean Level02, Edit Mode, compiler idle, runInBackground=false, zero missing scripts, zero Console errors or warnings. All 37 delivered/source file hashes remained unchanged during QA.
+
+Evidence: Runtime_Acceptance.json; Motion_Acceptance.json; Monitor_Before.json; Monitor_After.json; FinalEditorState.json; FinalConsole.json; HashesAfterQA.json; ../Unity_FinalVerification.json.
+Delivery images: Journey_20261023_025339_457_02_02_LowerOpen_Contents.png; Journey_20261023_025339_457_04_04_UpperOpen_Contents.png; Journey_20261023_025339_457_08_08_MonitorAfterSideMove.png.

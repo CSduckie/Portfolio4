@@ -1,0 +1,15 @@
+Level03 bedside slippers — completed 2026-10-24
+
+Added a complete pair beside the bed using existing student-room adult cotton-slipper geometry.
+Created independent Adult assets (two Mesh assets, five Material assets) and PF_AdultRoom_Slippers.prefab.
+Prefab: Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Slippers.prefab
+Scene instance: _Room3D/_AdultRoom_Model/Slippers
+Root position(2.58,.004,1.6), yaw90 degrees, scale1. Each shoe keeps original authored geometry and proportions. Toes face the bed; bottomY=.004m, maxX=2.791943 below bed left edgeX=2.935.
+No colliders or gameplay scripts; the props cannot obstruct movement or interaction.
+
+Unity MCP verified before/after:5525 original records preserved,14 new records within the Slippers hierarchy. Only the parent Transform gains its expected extra child reference. All pre-existing poses, book projection geometry, components, lighting, material files, Runtime/Data/other scenes and project settings remain protected.
+An initial snapshot comparison reported a books-section mismatch caused by comparing live float JValues with parsed JSON doubles; normalizing both through the same JSON representation resolved it. No book data was changed.
+Current and Saved protection checks PASS. Visual capture reviewed: Adult_Bedside_Slippers.png.
+Formal Level03 is saved and clean in Edit Mode. No temporary QA script was added.
+
+The existing Blender chat has been explicitly dispatched to create Level04 from the canonical MirrorOfLife_RoomTemplate.blend and to mirror the slipper addition into the Adult source. Level04 modeling brief: Documentation/Verification/ElderRoom_20261024/Modeling_Handoff_ReadOnly.txt. Level04 modeling is a separate in-progress deliverable, not completed by this slipper patch.

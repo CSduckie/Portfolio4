@@ -1,0 +1,25 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit Mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1TestScene") throw new System.Exception("Level1 required");
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var level=session.side.transform.parent.Find("Level01_Child");
+var town=level.parent.Find("_ChildTown_Level01");
+var rows=new System.Collections.Generic.List<object>();
+foreach(var t in level.GetComponentsInChildren<UnityEngine.Transform>(true)) {
+ var path=t.name;var p=t.parent;while(p!=null){path=p.name+"/"+path;p=p.parent;}
+ var col=t.GetComponent<UnityEngine.Collider>();
+ if(col!=null || t.name.Contains("Spawn") || t.name.Contains("End") || t.name.Contains("Goal") || t.name.Contains("School")) {
+  var comp=new System.Collections.Generic.List<string>();foreach(var c in t.GetComponents<UnityEngine.MonoBehaviour>())if(c!=null)comp.Add(c.GetType().Name+":"+UnityEngine.JsonUtility.ToJson(c));
+  rows.Add(new{path=path,position=t.position.ToString("F4"),scale=t.localScale.ToString("F4"),bounds=col!=null?col.bounds.ToString("F4"):"",components=comp});
+ }
+}
+var art=new System.Collections.Generic.List<object>();
+foreach(var t in town.GetComponentsInChildren<UnityEngine.Transform>(true))if(t.name.Contains("Gate")||t.name.Contains("Vending")||t.name.Contains("Market")||t.name.Contains("School")||t.name.Contains("Backstreet_House")||t.name.Contains("NeighborhoodGround")||t.name.Contains("BackStreetGround")){
+ var rs=t.GetComponentsInChildren<UnityEngine.Renderer>(true);var b=new UnityEngine.Bounds(t.position,UnityEngine.Vector3.zero);bool first=true;foreach(var r in rs){if(first){b=r.bounds;first=false;}else b.Encapsulate(r.bounds);}
+ art.Add(new{name=t.name,active=t.gameObject.activeInHierarchy,parent=t.parent.name,position=t.position.ToString("F4"),bounds=b.ToString("F4")});
+}
+var report=new{scene=scene.path,dirty=scene.isDirty,level=rows,art=art};
+var json=Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented);
+System.IO.File.WriteAllText("Documentation/Verification/ChildTownRevision_20261022/InitialScene.json",json);
+if(!System.IO.File.Exists("Documentation/Verification/ChildTownRevision_20261022/Before_Level1.unity.txt"))System.IO.File.Copy(scene.path,"Documentation/Verification/ChildTownRevision_20261022/Before_Level1.unity.txt");
+return new{savedReport="InitialScene.json",dirty=scene.isDirty,levelObjects=rows.Count,artObjects=art.Count};

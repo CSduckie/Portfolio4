@@ -1,0 +1,12 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="Level1TestScene")throw new System.Exception("Level1 required");
+bool enabled=false;foreach(var b in UnityEditor.EditorBuildSettings.scenes)if(b.enabled&&b.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity")enabled=true;
+if(!enabled)throw new System.Exception("Level02 must already be enabled in build settings");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var goal=s.side.transform.parent.Find("Level01_Child/Section_02/SchoolNPC").GetComponent<MirrorOfLife.LevelGoal>();
+if(goal.requiredSwitches==null||goal.requiredSwitches.Length!=2||s.tuning.stageTransitionPrefab==null)throw new System.Exception("Original prerequisites/iris are missing");
+goal.advanceToStudent=true;goal.growthNodeId="child_level_01_complete";goal.nextSceneName="Level02";
+UnityEditor.EditorUtility.SetDirty(goal);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(goal);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.AssetDatabase.SaveAssets();
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new System.Exception("Save failed");
+return new{goal=UnityEngine.JsonUtility.ToJson(goal),iris=UnityEditor.AssetDatabase.GetAssetPath(s.tuning.stageTransitionPrefab),sceneDirty=scene.isDirty};

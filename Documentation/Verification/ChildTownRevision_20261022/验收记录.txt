@@ -1,0 +1,33 @@
+Level1TestScene 关卡修订 — 2026-10-22
+
+已通过 Unity MCP for Unity 10.3.0 的本机 HTTP 服务实施并保存。
+用户确认：学校右移6格、终点延长8格；儿童高处落地不死亡，掉出地图仍回检查点。
+
+本轮内容
+1. Age_Child_Level01.limitHighFalls=false，仅作用于第一关独立儿童配置；原safeDrop数值保留，SideMotor越界复活逻辑不变。LevelOneGridBuilder同步该默认值。
+2. BOOKS & TOYS旁的 VendingMachine_01 已在场景中隐藏，保留源资产和原美术对象顺序。
+3. Gate_A/B 改用直立精装书书脊外观。共享外观预制体 Assets/_MirrorOfLife/Prefabs/World/PF_ChildBookGate.prefab，深红封面、浅色书页、金色书脊装饰。每扇门11个Renderer全部绑定原LockedDoor.closedVisuals；纯美术无Collider，原开关/碰撞/目标要求保留。
+4. 两层背景房屋按各自地面高度重新贴地并埋入灰色底座，地面与房屋保持同一视差父级。可见遮挡放在游戏平面后方，无新增实体碰撞，不填平前景坑洞。
+5. Town Market新增 PF_Checkpoint 场景实例：Level01_Child/Checkpoint_TownMarket；角色落地经过自动保存，本次游玩生效；复活脚底=(233.1,0.06,40)。标记未激活金色、激活绿色。ageMask=1，puzzleId=level1_blocks，requireGrounded=true，只有触发器，不能阻挡投影摆放。
+6. 学校中心X280→286，教师/NPC X283→289，交付提示、地基、草边及学校专属围栏/植物同步移动。学校蓝色玻璃材质保持原样。
+7. 终点平台x278..284→278..292，保留阶梯衔接与Y3地面；新增道路、砖墙、路沿美术覆盖8格。RightBoundary X284.5→292.5。LevelOneController、LabPresentation与Cinemachine边界同步maxX=292，minX仍168，镜头大小未改。
+
+验证
+- Unity Test Runner最终11/11 PlayMode通过、0失败、0跳过。见 Final_PlayMode_Results.json/xml。
+- 6项真实场景修订回归：市场落地激活/库存进度保留、空中或房间不保存、双门独立开关、学校交付语义、实际相机右缘/右墙、儿童高落地安全且越界回市场。
+- 2项儿童跌落专项：超旧安全高度落地不复活且不授予跳跃、越界回最新安全点。
+- 2项既有门/NPC测试，以及1项真实斜坡占据检查点后的安全复活回归。
+- 首轮旧斜坡回归误把具有MeshCollider的正方形选为三角形；修正测试为按稳定blockId=ramp_4选取，并验证有效凸MeshCollider。原所有重叠/复活断言保留。首轮结果亦保存在First_PlayMode_Results中。
+- 实际Game View：Runtime_Market.png中检查点激活为绿色，HUD显示Safe drop Not restricted；Runtime_End.png中玩家在新终点落地，老师和学校位置正常。
+- After_Gaps.png及两扇书门、市场、学校的5张侧视截图已检查。学校围栏遗漏已修复，第二次执行增量脚本未增加重复物体。
+- SceneProtection_Comparison.json通过：Room3D闭包555个场景文档完全一致；相机/灯光及附加数据31个文档一致；143个既有本地碰撞体文档一致；精确列出本轮授权的位姿、相机边界和书门Renderer引用更改。新增检查点来源预制体仅有Trigger。
+- ProtectedSourceHashes.json：其它年龄配置、GameTuning、SideMotor、AgeProfile和HUD等10个受保护文件未变；学校两份玻璃材质哈希未变。
+- 最终MCP审计：缺失脚本0，检查点总数4，积木仍为5个，两书门均引用共享预制体，三处右相机边界一致。
+- 最终Console没有项目错误。唯一Warning是MCP测试任务在域重载后需清理残留标记的维护日志；测试完成以Unity Test Runner XML/JSON为准。
+
+交付状态
+Unity已回到Level1TestScene的Edit Mode，scene dirty=false，runInBackground恢复false。
+场景SHA256：D95916B7B3BC7E490B1A218D1BCFC3DB3B073D720BB6E8250C7899591D971FF2
+本轮保留用户原先未保存的场景状态；修改基线为Before_CurrentSaved_Level1.unity.txt，未恢复早期布局。
+增量编辑脚本：Assets/_MirrorOfLife/Scripts/Editor/ChildTownPlayabilityRevision.cs。
+后续美术调整请以当前已保存场景为基础。历史整关重建脚本包含旧坐标，不能用来覆盖当前关卡。

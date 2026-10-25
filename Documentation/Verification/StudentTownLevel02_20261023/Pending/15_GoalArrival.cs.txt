@@ -1,0 +1,8 @@
+StudentTownVisualQA.RecordExternalSetup("Before focused Level02-to-Level03 iris test; not a continuous playthrough",false,false,false,false,"{\"target\":[294.5,0.06,40]}");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.side.Teleport(new UnityEngine.Vector3(294.5f,.06f,40));
+StudentTownVisualQA.RecordExternalSetup("Teleported to actual WorkArrival interaction area",true,false);
+var goal=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.StudentLevelGoal>();
+if(!goal.RequirementsMet(s))throw new System.Exception("Production goal requirements not met");
+if(s.sideInteractor.RefreshTarget()!=goal)throw new System.Exception("WorkArrival must be real nearest E target");
+StudentTownVisualQA.Enqueue("[{\"kind\":\"waitGround\"},{\"kind\":\"wait\",\"seconds\":1},{\"kind\":\"capture\",\"name\":\"Before_Goal_E\"},{\"kind\":\"press\",\"key\":\"E\"},{\"kind\":\"waitScene\",\"scene\":\"Level03\",\"timeout\":25},{\"kind\":\"wait\",\"seconds\":1},{\"kind\":\"capture\",\"name\":\"Level03_Arrival\"}]");return "Actual E completion queued; iris observer captures normal timing";

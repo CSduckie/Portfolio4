@@ -1,0 +1,97 @@
+NotebookPatch v1 — saved scene audit and exact protection contract
+
+This is an offline audit/implementation proposal, not a Unity execution result.
+Current Level03.unity SHA256 F53275983FA6F10DBE5CCDFB6B592BD8D55B9CE7B488AD4295C1093DD311FD16.
+It matches AdultCorner_20261023/UnityPreparation/Rev4_Core_Saved.json exactly.
+Snapshot SHA256 0A7204EA74DB5F9A6E83B90481F0F43A35BA22A36C3B2F277FD430354FEF8E38.
+Read-NotebookBindings.ps1 verified all 22 original root/Book identities against the actual saved YAML.
+Notebook_Bindings_Audit.json contains their complete YAML, normalized records, references and original root-local geometry.
+
+Original objects — preserve every identity
+_Room3D/BookProjector_Climb: GO 488131842, Transform 488131843.
+  position(-5.6,.842,-.29), rotation identity, scale1; homePosition same.
+  Collider488131848, LabInteractable488131847, Rigidbody488131846,
+  CarryableBlock488131845, BookProjectionSource488131844.
+  blockId adult_book_climb; puzzleId adult_BeforeBookClimb.
+  Book: GO2106865516, Transform2106865517, MeshFilter2106865519, MeshRenderer2106865518.
+  Book localPosition(0,0,0), localRotation identity, localScale(.525,.084,.385).
+_Room3D/BookProjector_Islands: GO73526477, Transform73526478.
+  position(-4.4,.842,-.29), rotation identity, scale1; homePosition same.
+  Collider73526483, LabInteractable73526482, Rigidbody73526481,
+  CarryableBlock73526480, BookProjectionSource73526479.
+  blockId adult_book_islands; puzzleId adult_BeforeIslands.
+  Book: GO1432793413, Transform1432793414, MeshFilter1432793416, MeshRenderer1432793415.
+  Book localPosition(-.222,0,0), localRotation identity, localScale(.525,.084,.385).
+Both original BoxCollider sizes(.525,.084,.385), centers0, flags/materials unchanged.
+Both Book renderingLayerMask=5, layer0, active=true, cast/receive shadows enabled.
+Both LabInteractable.visual references their existing Book MeshRenderer, not a replacement object.
+Both old MeshFilters reference built-in Cube GUID0000000000000000e000000000000000/fileID10202.
+Cover material Climb: Art/AdultRoom/Materials/ADULT_ProjectionBook_Climb.mat, GUID0908a6f9826bf7941a155813f974e05a.
+Cover material Islands: Art/AdultRoom/Materials/ADULT_ProjectionBook_Islands.mat, GUID2d233743ca48f27429d0af4086872ec5.
+Both cover material fileID2100000. Do not modify these existing asset bytes.
+
+Only permitted original record deltas
+1. Each original Book::MeshFilter[0]: raw.MeshFilter.m_Mesh and refs.m_Mesh replace Cube with the exact reviewed persistent notebook Mesh asset.
+2. Each original Book::MeshRenderer[0]: raw.MeshRenderer.m_Materials and exact refs m_Materials.Array.data[0..5] become the six frozen-manifest material slots in order.
+   Protect every other renderer field, especially enabled, mask5, shadows, sorting, probes and its globalObjectId.
+3. Each original Book::Transform[0]: permit exactly one new m_Children reference to its own ProjectionShape Transform.
+   The original Book had zero children. Preserve all other references and every TRS/euler/flag/identity field.
+4. No original GameObject component list changes. No root Transform/homePosition/physics/interaction/projection property changes.
+
+Exactly two new child objects
+_Room3D/BookProjector_Climb/Book/ProjectionShape
+_Room3D/BookProjector_Islands/Book/ProjectionShape
+Each is active, layer0/Untagged, normal persistent flags; localPosition0, rotationidentity, scale1, no children.
+Exactly GameObject + Transform + MeshFilter records: no Renderer, Collider, Rigidbody, script or EditorOnly/DontSave state.
+MeshFilter references the captured ORIGINAL Cube resource; no generated proxy mesh is necessary.
+Parent must be Book, not BookProjector root, so the original .525/.084/.385 scale and Islands -.222 offset are inherited exactly once.
+Expected record total 5519→5525; exactly two new poses, with original 5519 identities preserved.
+
+Geometry/projection invariants
+Authoritative source is normalized Climb_Mesh.json / Islands_Mesh.json; the two FBX are metre-scale preview references only.
+Do not swap axes, center the vertices, apply Book.scale in the mesh or apply the Islands offset in the mesh.
+Each new mesh: 19008 vertices, 6336 triangles, 6 submeshes, readable, explicit source normals/UV/triangle order/material order.
+All source vertices must lie in old Cube[-.5,.5]^3, tolerance only for floating precision.
+Each proxy's root-local vertex list must match the corresponding baseline original Cube vertex list exactly.
+MirrorProjection.TryProjectBook currently enumerates ALL active descendant MeshFilters. The visible notebook remains in that set.
+The Cube proxy preserves the old 8 extreme corners and the visual is inside that convex volume; therefore the combined convex hull is unchanged for arbitrary affine rotation/projectionScale.
+CarryableBlock's ejection radius also enumerates MeshFilters, so the old extremal radius remains intact.
+ChildhoodRoomHighlight skips MeshFilters without their own Renderer, so the proxy does not draw or gain an outline.
+The old 8.4cm Collider remains intentionally thicker than the 2.82cm visible notebook; do not treat that as authorization to edit Collider.
+
+Suggested independent assets (root may finalize names before writing)
+Assets/_MirrorOfLife/Art/AdultRoom/NotebookPatch/Meshes/Notebook_Climb.asset
+Assets/_MirrorOfLife/Art/AdultRoom/NotebookPatch/Meshes/Notebook_Islands.asset
+Assets/_MirrorOfLife/Art/AdultRoom/NotebookPatch/Materials/{actual frozen material name}.mat
+Create seven dedicated local notebook material instances, preserve the original cover colors and source six-slot order.
+If source JSON is copied into Assets, place only reviewed inputs under NotebookPatch/Source and verify Notebook_Freeze.json SHA hashes.
+No new scene prefab is required: the requested change preserves original Book renderer/filter objects.
+No adult-room FBX, existing Materials.json, prior prefab, existing material, shared asset, Runtime script, 2D data or other scene needs editing.
+Keep frozen revision4 room's eleven exported inputs byte-identical.
+
+Reusable existing verification API
+Private read-only capture:
+  typeof(MirrorOfLife.Editor.AdultRoomTemplateVerification)
+    .GetMethod("Capture", BindingFlags.Static | BindingFlags.NonPublic)
+    .Invoke(null, new object[]{"Baseline"});
+Use label Current while dirty, Saved only after a clean saved scene; Baseline also requires clean.
+Capture has normalized transient instanceID, stable asset GUID/fileID or scene path/type refs, duplicate sibling indices,
+all object/global IDs, local/world poses, readable Book geometry, protected dependency hashes, RenderSettings and saved lightmaps.
+Snapshot implementation is Assets/_MirrorOfLife/Scripts/Editor/Verification/AdultRoomTemplateVerification.cs:21.
+Do not overwrite old rev4 snapshots; capture new Notebook_BeforeCore.json and keep its hash immutable.
+
+Build a small Notebook-specific comparison around Capture:
+- compare every original record exactly after applying only the four mesh/material substitutions and two Book-child-list additions above;
+- require every old pose identical and check exactly two new identity-child poses;
+- do NOT ignore the whole books section: validate visual against frozen source and proxy against each original Cube vertex list;
+- require RenderSettings/savedRenderAndLightmapSettings identical;
+- all old protectedFiles must remain byte-identical; allow only exact new notebook assets/metas as added dependencies;
+- source frozen hashes and new asset mesh/material contents are additional checks, not a broad folder exemption.
+
+AdultCornerVerification.ValidateCurrent(bool requireSaved=false) is the previous rev3→4 public validator.
+It intentionally demands books unchanged and rejects all new records; do not weaken or call it as the final Notebook validator.
+Its imported source geometry checks can remain read-only supplementary checks for unchanged room/furniture.
+AdultRoomCornerIntegration's private ValidateGeometry(Transform,JObject,string,bool) handles only static/three pickup geometry, not notebooks.
+AdultCornerFurnitureProbe.Validate(artRoot,true) can independently confirm unchanged four animated parts.
+AdultRoomVisualQA public Begin(policyPath), Enqueue(json), Status(), Finish() provide the existing queued Play evidence workflow;
+use reviewed notebook-focused pickup/rotate/projection/storage/ejection commands without rebuilding or changing game data.

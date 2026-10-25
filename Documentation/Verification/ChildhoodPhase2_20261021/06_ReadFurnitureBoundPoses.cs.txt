@@ -1,0 +1,24 @@
+System.Func<UnityEngine.Transform, string> hierarchy = t => {
+    var names = new System.Collections.Generic.List<string>();
+    for (var p = t; p != null; p = p.parent) names.Add(p.name);
+    names.Reverse(); return string.Join("/", names.ToArray());
+};
+var all = UnityEngine.Object.FindObjectsByType<MirrorOfLife.AnimatedRoomFurniture>(UnityEngine.FindObjectsSortMode.None);
+return Newtonsoft.Json.JsonConvert.SerializeObject(all.Select(f => {
+    var animator = f.animator;
+    var paths = animator.runtimeAnimatorController.animationClips
+        .SelectMany(c => UnityEditor.AnimationUtility.GetCurveBindings(c))
+        .Where(b => b.type == typeof(UnityEngine.Transform)).Select(b => b.path).Distinct().OrderBy(p => p).ToArray();
+    return new { interactionPath = hierarchy(f.transform), animatorPath = hierarchy(animator.transform),
+        controller = UnityEditor.AssetDatabase.GetAssetPath(animator.runtimeAnimatorController),
+        parameter = f.openParameter, role = f.doorRole.ToString(), pair = f.pairedDoor == null ? null : hierarchy(f.pairedDoor.transform),
+        isOpen = f.IsOpen, transition = animator.IsInTransition(0),
+        nodes = paths.Select(path => {
+            var target = string.IsNullOrEmpty(path) ? animator.transform : animator.transform.Find(path);
+            return new { bindingPath = path, found = target != null,
+                position = target == null ? null : target.localPosition.ToString("F6"),
+                rotation = target == null ? null : target.localRotation.ToString("F6"),
+                scale = target == null ? null : target.localScale.ToString("F6") };
+        }).ToArray()
+    };
+}).OrderBy(row => row.interactionPath).ToArray(), Newtonsoft.Json.Formatting.Indented);

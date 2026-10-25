@@ -1,0 +1,396 @@
+{
+  "revision": 2,
+  "scope": "Fresh Blender evaluated geometry, declared imported collider meshes, conservative AABB capsule walk graph and ray-vs-original-box. Unity execution is still required.",
+  "passed": true,
+  "issues": [],
+  "checks": [
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.63705307081563,
+        "furnitureDistance": 1.8889073133468628,
+        "furniture": "WritingDesk_Top"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long bottom on desk .8",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.63705307081563,
+        "furnitureDistance": 1.8889076709747314,
+        "furniture": "WritingDesk_Top"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer bottom on desk .8",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.8735084055255335,
+        "furnitureDistance": 2.107696771621704,
+        "furniture": "Elder_Reuse_Child_GameCabinet_Body"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.6115042275563238,
+        "furnitureDistance": null,
+        "furniture": null
+      }
+    },
+    {
+      "check": "Spawn standing capsule conservative horizontal clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorReturn standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorNear standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "WheelchairViewingPoint standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "ReclinerViewingPoint standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorReturn connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorNear connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "WheelchairViewingPoint connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "ReclinerViewingPoint connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Reserved area clear: mirror",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Reserved area clear: central_approach",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Reserved area clear: door_approach",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "BookAnnotations visual contained in original collider",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": -0.38999998569488525,
+          "y": -0.049999989569187164,
+          "z": -0.2849999964237213
+        },
+        "maximumUnity": {
+          "x": 0.3936839699745178,
+          "y": 0.02182551473379135,
+          "z": 0.2849999964237213
+        },
+        "centerUnity": {
+          "x": 0.0018419921398162842,
+          "y": -0.014087237417697906,
+          "z": 0.0
+        },
+        "sizeUnity": {
+          "x": 0.7836839556694031,
+          "y": 0.07182550430297852,
+          "z": 0.5699999928474426
+        }
+      }
+    },
+    {
+      "check": "InheritedBat_WalkingSupport visual contained in original collider",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": -0.033260032534599304,
+          "y": -0.375,
+          "z": -0.03279983624815941
+        },
+        "maximumUnity": {
+          "x": 0.033260032534599304,
+          "y": 0.3749999403953552,
+          "z": 0.03280031308531761
+        },
+        "centerUnity": {
+          "x": 0.0,
+          "y": -2.9802322387695312e-08,
+          "z": 2.384185791015625e-07
+        },
+        "sizeUnity": {
+          "x": 0.06652006506919861,
+          "y": 0.7499999403953552,
+          "z": 0.06560014933347702
+        }
+      }
+    },
+    {
+      "check": "Open clue book sits exactly on cabinet top",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "No duplicate functional mirror in static export",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Roof renders by default",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Desk tabletop both horizontal dimensions increased exactly 20%",
+      "passed": true,
+      "data": {
+        "before": {
+          "minimumUnity": {
+            "x": -6.370829105377197,
+            "y": 0.7299999594688416,
+            "z": 5.622401714324951
+          },
+          "maximumUnity": {
+            "x": -5.385228633880615,
+            "y": 0.800000011920929,
+            "z": 8.148001670837402
+          },
+          "centerUnity": {
+            "x": -5.878028869628906,
+            "y": 0.7649999856948853,
+            "z": 6.885201692581177
+          },
+          "sizeUnity": {
+            "x": 0.985600471496582,
+            "y": 0.0700000524520874,
+            "z": 2.525599956512451
+          }
+        },
+        "after": {
+          "minimumUnity": {
+            "x": -6.3708295822143555,
+            "y": 0.7299999594688416,
+            "z": 5.117281913757324
+          },
+          "maximumUnity": {
+            "x": -5.188108444213867,
+            "y": 0.800000011920929,
+            "z": 8.148001670837402
+          },
+          "centerUnity": {
+            "x": -5.779469013214111,
+            "y": 0.7649999856948853,
+            "z": 6.632641792297363
+          },
+          "sizeUnity": {
+            "x": 1.1827211380004883,
+            "y": 0.0700000524520874,
+            "z": 3.030719757080078
+          }
+        }
+      }
+    },
+    {
+      "check": "Desk top remains at .80m",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Desk chair has at least 10cm from enlarged table edge",
+      "passed": true,
+      "data": 0.11486101150512695
+    },
+    {
+      "check": "All four functional positions and home policies unchanged from revision1",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Wheelchair collider aggregate covers complete visible envelope including footrests/push handles",
+      "passed": true,
+      "data": {
+        "visible": {
+          "minimumUnity": {
+            "x": -3.99399995803833,
+            "y": -9.835062764196323e-10,
+            "z": 2.1814615726470947
+          },
+          "maximumUnity": {
+            "x": -3.00600004196167,
+            "y": 1.096713662147522,
+            "z": 3.489840507507324
+          },
+          "centerUnity": {
+            "x": -3.5,
+            "y": 0.5483568305820079,
+            "z": 2.8356510400772095
+          },
+          "sizeUnity": {
+            "x": 0.9879999160766602,
+            "y": 1.0967136631310281,
+            "z": 1.3083789348602295
+          }
+        },
+        "colliders": {
+          "minimumUnity": {
+            "x": -3.99399995803833,
+            "y": -9.835062764196323e-10,
+            "z": 2.1814615726470947
+          },
+          "maximumUnity": {
+            "x": -3.00600004196167,
+            "y": 1.096713662147522,
+            "z": 3.489840507507324
+          },
+          "centerUnity": {
+            "x": -3.5,
+            "y": 0.5483568305820079,
+            "z": 2.8356510400772095
+          },
+          "sizeUnity": {
+            "x": 0.9879999160766602,
+            "y": 1.0967136631310281,
+            "z": 1.3083789348602295
+          }
+        }
+      }
+    },
+    {
+      "check": "Wheelchair wheels touch finished floor",
+      "passed": true,
+      "data": -9.835062764196323e-10
+    },
+    {
+      "check": "Wheelchair stays at least 25cm clear of bed",
+      "passed": true,
+      "data": 0.45971059799194336
+    },
+    {
+      "check": "Complete recliner fits outside mirror corridor and inside wall",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": 3.749999761581421,
+          "y": 0.0,
+          "z": 5.807677745819092
+        },
+        "maximumUnity": {
+          "x": 4.949999809265137,
+          "y": 1.0480178594589233,
+          "z": 8.448994636535645
+        },
+        "centerUnity": {
+          "x": 4.349999785423279,
+          "y": 0.5240089297294617,
+          "z": 7.128336191177368
+        },
+        "sizeUnity": {
+          "x": 1.2000000476837158,
+          "y": 1.0480178594589233,
+          "z": 2.6413168907165527
+        }
+      }
+    },
+    {
+      "check": "Recliner visibly extends beyond 2.2m for sloped back and leg support",
+      "passed": true,
+      "data": 2.6413168907165527
+    },
+    {
+      "check": "Recliner avoids solid intersection with Elder_Bookshelf",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Recliner avoids solid intersection with Elder_TeaTable_Root",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Recliner avoids solid intersection with Elder_FloorLamp_Root",
+      "passed": true,
+      "data": []
+    }
+  ],
+  "walkGridReachableCells": 7481,
+  "standingHeightObstacleCount": 128,
+  "declaredMeshColliderCount": 142,
+  "unityTested": false
+}

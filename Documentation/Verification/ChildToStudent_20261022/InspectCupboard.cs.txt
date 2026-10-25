@@ -1,0 +1,9 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var rows=new System.Collections.Generic.List<object>();
+foreach(var p in UnityEngine.Object.FindObjectsByType<MirrorOfLife.LabInteractable>(UnityEngine.FindObjectsSortMode.None)){
+ var f=p.GetComponent<MirrorOfLife.AnimatedRoomFurniture>();
+ if(p.itemId!="bubble_wand"&&(f==null||(f.doorRole!=MirrorOfLife.ChildhoodCabinetDoor.ToyCabinetLeft&&f.doorRole!=MirrorOfLife.ChildhoodCabinetDoor.ToyCabinetRight)))continue;
+ var colliders=new System.Collections.Generic.List<object>();foreach(var c in p.GetComponentsInChildren<UnityEngine.Collider>(true))colliders.Add(new{name=c.name,pos=c.bounds.center.ToString(),size=c.bounds.size.ToString(),enabled=c.enabled});
+ rows.Add(new{name=p.name,pos=p.transform.position.ToString(),rot=p.transform.eulerAngles.ToString(),colliders=colliders,animator=f==null?null:f.animator.name});
+}
+return new{props=rows,eye=s.room.view.position.ToString(),roomcam=s.roomCamera.transform.position.ToString()};

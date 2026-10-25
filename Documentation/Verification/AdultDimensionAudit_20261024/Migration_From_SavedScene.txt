@@ -1,0 +1,92 @@
+Level03 saved-scene migration proposal (Unity XYZ, metres)
+new=(oldZ-3.73675, oldY+.015, -oldX-.45); qNew=Yaw(+90deg)*qOld; scale unchanged
+Read-only: no Unity/Blender live calls, no Assets edits.
+Scene SHA256: 4883a23ba005d93821d939fb1cb318421f704ebb5dd0ea0c9653ab55e27c62b8
+
+Cautions:
+- This is a saved-file proposal only. Revalidate file SHA and live scene before any mutation; no assets were modified.
+- Do not apply D to _Room3D, _AdultRoom_Model, StaticRoom or AnimatedFurniture wrappers when source FBX/motion roots are already rebased.
+- Scale, all Body/Book/ProjectionShape local geometry, collider sizes, projection coefficients, camera lens/clip/orthographic/render settings and 2D world remain unchanged.
+- Actual saved Explorer_Room z=1; CM_Room z=-2.25 is a stale independent saved virtual-camera pose. Migrate its saved pose or let SyncRoomView snap to the migrated target; do not change lens.
+- Floor BoxCollider is broad 24 x .5 x 21. Pure rigid D gives center(-3.73675,-.235,-.45), yaw90, top .015. It still covers rebased room; do not revive its renderer.
+- Mirror surface world size remains 6.72 x 3.70 with thickness .12. Level01/02 thickness is .02; thickness adjustment is a separate explicit geometry decision, not part of rigid migration.
+- Furniture homePosition and placedPosition include stale pre-corner values (drawers old metadata Z=5.815 versus current nested-prefab closed Z=7.83). DO NOT apply D to these fields. Refresh both from the NEW DimensionAlignedExport/Furniture_Animations.json closedTransformUnity position.
+- New DimensionAlignedExport static geometry already includes restored slippers. Retire legacy independent Slippers wrapper. Its D pose is documented only as an alternative if the new static slippers are omitted.
+- LabInteractable.placedPosition zero defaults on five functions and mirror remain zero. Do not treat all Vector3 values as positions.
+- All _MirrorWorld nodes and side/feed camera trees stay fixed, including AdultSpawn and CheckpointService.stageSpawns. A shared PF_CinemachineRig must never be moved as a group.
+
+Apply these roots once; all child local TRS remain unchanged:
+_Presentation/PF_CinemachineRig/CM_Room | Transform 3364004969250127145
+  P {'x': 0.0, 'y': 1.6999999, 'z': -2.25} -> {'x': -5.98675, 'y': 1.7149999, 'z': -0.45}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.0, 'y': 1.0, 'z': 1.0} unchanged.
+_Room3D/AdultSupplies/MousePickup | Transform 1015985628
+  P {'x': -5.515, 'y': 1.04, 'z': 5.59} -> {'x': 1.85325, 'y': 1.055, 'z': 5.065}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.0, 'y': 1.0, 'z': 1.0} unchanged.
+_Room3D/AdultSupplies/WorkDocuments | Transform 1817930372
+  P {'x': -5.515, 'y': 1.0, 'z': 7.69} -> {'x': 3.95325, 'y': 1.015, 'z': 5.065}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.0, 'y': 1.0, 'z': 1.0} unchanged.
+_Room3D/BookProjector_Climb | Transform 488131843
+  P {'x': -5.6, 'y': 0.842, 'z': -0.29} -> {'x': -4.02675, 'y': 0.857, 'z': 5.15}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.0, 'y': 1.0, 'z': 1.0} unchanged.
+_Room3D/BookProjector_Islands | Transform 73526478
+  P {'x': -4.4, 'y': 0.842, 'z': -0.29} -> {'x': -4.02675, 'y': 0.857, 'z': 3.95}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.0, 'y': 1.0, 'z': 1.0} unchanged.
+_Room3D/Explorer_Room | Transform 177123913562217803
+  P {'x': 0.0, 'y': 0.05, 'z': 1.0} -> {'x': -2.73675, 'y': 0.065, 'z': -0.45}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.0, 'y': 1.0, 'z': 1.0} unchanged.
+_Room3D/Floor | Transform 4478488665504184053
+  P {'x': 0.0, 'y': -0.25, 'z': 0.0} -> {'x': -3.73675, 'y': -0.235, 'z': -0.45}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 24.0, 'y': 0.5, 'z': 21.0} unchanged.
+_Room3D/FloorMirror | Transform 3160328343413584437
+  P {'x': 0.0, 'y': 0.0, 'z': 8.4} -> {'x': 4.66325, 'y': 0.015, 'z': -0.45}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.4, 'y': 1.0, 'z': 1.0} unchanged.
+_Room3D/StudentSupplies/SuitcasePickup | Transform 1878240346
+  P {'x': -3.85, 'y': 0.45, 'z': 7.03} -> {'x': 3.29325, 'y': 0.465, 'z': 3.4}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.0, 'y': 1.0, 'z': 1.0} unchanged.
+_Room3D/_AdultRoom_Model/_AdultRoomLighting | Transform 1054802949
+  P {'x': 0.0, 'y': 0.0, 'z': 0.0} -> {'x': -3.73675, 'y': 0.015, 'z': -0.45}
+  Q {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0} -> {'x': 0.0, 'y': 0.7071067812, 'z': 0.0, 'w': 0.7071067812}
+  Scale {'x': 1.0, 'y': 1.0, 'z': 1.0} unchanged.
+
+Actual mirror surface inherits FloorMirror root:
+{'x': 0.0, 'y': 2.0, 'z': 8.4} -> {'x': 4.66325, 'y': 2.015, 'z': -0.45}
+Local surface P(0,2,0), Q identity, S(4.8,3.7,.12) unchanged; root S(1.4,1,1) unchanged.
+
+Serialized world-valued fields:
+_Room3D/BookProjector_Islands | 73526482 | homePosition | {'x': -4.4, 'y': 0.842, 'z': -0.29} -> {'x': -4.02675, 'y': 0.857, 'z': 3.95} | set_world_vector
+_Room3D/BookProjector_Islands | 73526482 | placedPosition | {'x': 0.0, 'y': 0.0, 'z': 0.0} -> {'x': 0.0, 'y': 0.0, 'z': 0.0} | preserve_zero_default
+_Room3D/BookProjector_Climb | 488131847 | homePosition | {'x': -5.6, 'y': 0.842, 'z': -0.29} -> {'x': -4.02675, 'y': 0.857, 'z': 5.15} | set_world_vector
+_Room3D/BookProjector_Climb | 488131847 | placedPosition | {'x': 0.0, 'y': 0.0, 'z': 0.0} -> {'x': 0.0, 'y': 0.0, 'z': 0.0} | preserve_zero_default
+_Room3D/AdultSupplies/MousePickup | 1015985629 | homePosition | {'x': -5.515, 'y': 1.04, 'z': 5.59} -> {'x': 1.85325, 'y': 1.055, 'z': 5.065} | set_world_vector
+_Room3D/AdultSupplies/MousePickup | 1015985629 | placedPosition | {'x': 0.0, 'y': 0.0, 'z': 0.0} -> {'x': 0.0, 'y': 0.0, 'z': 0.0} | preserve_zero_default
+_Room3D/AdultSupplies/WorkDocuments | 1817930373 | homePosition | {'x': -5.515, 'y': 1.0, 'z': 7.69} -> {'x': 3.95325, 'y': 1.015, 'z': 5.065} | set_world_vector
+_Room3D/AdultSupplies/WorkDocuments | 1817930373 | placedPosition | {'x': 0.0, 'y': 0.0, 'z': 0.0} -> {'x': 0.0, 'y': 0.0, 'z': 0.0} | preserve_zero_default
+_Room3D/StudentSupplies/SuitcasePickup | 1878240347 | homePosition | {'x': -3.85, 'y': 0.45, 'z': 7.03} -> {'x': 3.29325, 'y': 0.465, 'z': 3.4} | set_world_vector
+_Room3D/StudentSupplies/SuitcasePickup | 1878240347 | placedPosition | {'x': 0.0, 'y': 0.0, 'z': 0.0} -> {'x': 0.0, 'y': 0.0, 'z': 0.0} | preserve_zero_default
+_Room3D/FloorMirror/Enter the mirror | 8010318981435646899 | homePosition | {'x': 0.0, 'y': 2.0, 'z': 8.4} -> {'x': 4.66325, 'y': 2.015, 'z': -0.45} | set_world_vector
+_Room3D/FloorMirror/Enter the mirror | 8010318981435646899 | placedPosition | {'x': 0.0, 'y': 0.0, 'z': 0.0} -> {'x': 0.0, 'y': 0.0, 'z': 0.0} | preserve_zero_default
+Adult_WorkDesk_Drawer_Upper | 234744169842489121 | homePosition | {'x': -4.025, 'y': 0.675, 'z': 5.815} -> {'x': 4.093249320983887, 'y': 0.6899999976158142, 'z': 3.5749988555908203} | refresh_from_new_package_closedTransformUnity
+Adult_WorkDesk_Drawer_Upper | 234744169842489121 | placedPosition | {'x': -4.025, 'y': 0.675, 'z': 5.815} -> {'x': 4.093249320983887, 'y': 0.6899999976158142, 'z': 3.5749988555908203} | refresh_from_new_package_closedTransformUnity
+Adult_Archive_Door_Left | 4268789097128444654 | homePosition | {'x': 4.752001, 'y': 0.278, 'z': 6.674001} -> {'x': 2.937253475189209, 'y': 0.2929999828338623, 'z': -5.202001571655273} | refresh_from_new_package_closedTransformUnity
+Adult_Archive_Door_Left | 4268789097128444654 | placedPosition | {'x': 4.752001, 'y': 0.278, 'z': 6.674001} -> {'x': 2.937253475189209, 'y': 0.2929999828338623, 'z': -5.202001571655273} | refresh_from_new_package_closedTransformUnity
+Adult_WorkDesk_Drawer_Lower | 8453668781994539146 | homePosition | {'x': -4.025, 'y': 0.305, 'z': 5.815} -> {'x': 4.093249320983887, 'y': 0.3199999928474426, 'z': 3.5749988555908203} | refresh_from_new_package_closedTransformUnity
+Adult_WorkDesk_Drawer_Lower | 8453668781994539146 | placedPosition | {'x': -4.025, 'y': 0.305, 'z': 5.815} -> {'x': 4.093249320983887, 'y': 0.3199999928474426, 'z': 3.5749988555908203} | refresh_from_new_package_closedTransformUnity
+Adult_Archive_Door_Right | 9070838160273476370 | homePosition | {'x': 4.752002, 'y': 0.278, 'z': 4.6470013} -> {'x': 0.9102535247802734, 'y': 0.2929999828338623, 'z': -5.202001571655273} | refresh_from_new_package_closedTransformUnity
+Adult_Archive_Door_Right | 9070838160273476370 | placedPosition | {'x': 4.752002, 'y': 0.278, 'z': 4.6470013} -> {'x': 0.9102535247802734, 'y': 0.2929999828338623, 'z': -5.202001571655273} | refresh_from_new_package_closedTransformUnity
+
+Runtime-derived / excluded anchors:
+book placement plane: RoomInteractor.cs:262; mirror.position - mirror.forward * placementMirrorDistance (1.5). Recomputed on BeginPlacement; do not serialize an extra anchor.
+stored book / ejection basis: CarryableBlock.cs:104-148 stores mirrorSurface reference, computes surface inverse/forward when ejecting. Cached HomePosition/HomeRotation populated before play from migrated root/homePosition.
+mirror return view: MirrorTransition.cs:105-123 and 176-194 uses actual mirror/lens and RoomMotor.GroundedEyePosition; GroundedEyePosition raycasts floor (RoomMotor.cs:35-79). Rigid D preserves the relative pose; no saved return point exists.
+2D projection plane and checkpoint anchors: MirrorProjection.cs:424-466 maps mirror-local shape to sideCamera/worldCenter; CheckpointService.cs:15-17 and stageSpawns refer to side world. Do not rotate/translate those.
+
+Full JSON contains old/new local TRS, world quaternion, exact IDs, input hashes, unchanged camera component guards and 175 unchanged _MirrorWorld transform guards.

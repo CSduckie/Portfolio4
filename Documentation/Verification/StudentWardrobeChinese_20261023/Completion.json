@@ -1,0 +1,59 @@
+{
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity",
+  "saved": true,
+  "wardrobe": {
+    "pairedDoors": true,
+    "key": "E",
+    "openingAngleDegrees": 97,
+    "animationSource": "Copied original Level01 quaternion curves only; separate StudentRoom animations/controllers",
+    "originalMeshesCollidersMaterialsPreserved": true
+  },
+  "chinese": {
+    "studentStageOptIn": true,
+    "level01DefaultsPreserved": true,
+    "scope": [
+      "HUD",
+      "room prompts",
+      "inventory labels",
+      "status and units",
+      "pause text",
+      "mirror world signs"
+    ],
+    "titleHeight": 56,
+    "liveControls": "房间\nWASD  移动\n鼠标  环顾\nE  互动 / 进入镜中\nESC  暂停 / 释放鼠标"
+  },
+  "verification": {
+    "interactionJourney": {
+      "completed": 26,
+      "submitted": 26,
+      "errors": 0,
+      "respawns": 0,
+      "report": "E:/Portfolio4/Documentation/Verification/StudentWardrobeChinese_20261023/RootQA\\Journey_20261023_055538_739.json"
+    },
+    "finalVisualJourney": {
+      "completed": 7,
+      "submitted": 7,
+      "errors": 0,
+      "report": "E:/Portfolio4/Documentation/Verification/StudentWardrobeChinese_20261023/RootQA\\Journey_20261023_060022_944.json"
+    },
+    "checks": [
+      "E on either door toggles both",
+      "opposite-door close returns both to exact closed orientation",
+      "rapid re-toggle leaves both doors synchronized",
+      "open view reveals school uniform and coats",
+      "suitcase inventory survives normal mirror entry and exit",
+      "Chinese font and visible room controls verified in rendered image",
+      "no missing scripts in final snapshot",
+      "temporary QA script and input devices removed"
+    ]
+  },
+  "finalImage": "E:/Portfolio4/Documentation/Verification/StudentWardrobeChinese_20261023/RootQA\\Journey_20261023_060022_944_02_Final_WardrobeOpen_Chinese.png",
+  "editor": {
+    "playing": false,
+    "dirty": false,
+    "compiling": false,
+    "runInBackground": false,
+    "consoleErrors": 0,
+    "consoleWarnings": 0
+  }
+}

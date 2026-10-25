@@ -1,0 +1,6 @@
+var path="Documentation/Verification/AdultCorner_20261023/UnityPreparation/Rev3_BeforeCore.json";
+if(System.IO.File.Exists(path)) throw new System.Exception("Immutable before snapshot already exists.");
+var m=typeof(MirrorOfLife.Editor.AdultRoomTemplateVerification).GetMethod("Capture",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+var data=(Newtonsoft.Json.Linq.JObject)m.Invoke(null,new object[]{"Baseline"});
+System.IO.File.WriteAllText(path,data.ToString(Newtonsoft.Json.Formatting.Indented));
+return new{path=path,scene=data["scene"],dirty=data["dirty"],records=((Newtonsoft.Json.Linq.JObject)data["objects"]).Count,sceneHash=data["savedSceneSha256"]};

@@ -1,0 +1,48 @@
+{
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity",
+  "scope": "Student room evening lighting, art additions, chair colour separation and drawer-contained lighter",
+  "changes": {
+    "chairs": {
+      "computerDesk": "charcoal",
+      "studyDesk": "teal"
+    },
+    "suitcaseGeometryScale": 1.2,
+    "phone": "bedside table",
+    "wardrobe": "additional school uniform, coats and folded clothes",
+    "badminton": "two rackets and shuttlecock tube",
+    "removed": "white functions/extrema note and its pin",
+    "lighting": "warm red evening light",
+    "ceiling": "matte with specular/environment reflections disabled",
+    "lighter": "existing pickup inside opening left supply cabinet drawer"
+  },
+  "runtime": {
+    "status": "Completed",
+    "steps": 36,
+    "submitted": 36,
+    "errors": 0,
+    "respawns": 0,
+    "resumes": 0,
+    "discarded": 0,
+    "report": "E:/Portfolio4/Documentation/Verification/StudentRoomEvening_20261023/RootQA\\Journey_20261023_044755_327.json",
+    "covered": [
+      "closed drawer occludes lighter",
+      "open animation completion gates pickup",
+      "lighter acquired once and detaches from animated drawer",
+      "reclose/reopen does not duplicate lighter",
+      "enlarged suitcase acquired",
+      "mirror entry/exit preserves ownership and hidden pickup state"
+    ]
+  },
+  "editor": {
+    "sceneSaved": true,
+    "playMode": false,
+    "compilationErrors": 0,
+    "consoleWarnings": 0,
+    "temporaryDriverRemoved": true,
+    "temporaryInputDevicesRemoved": true,
+    "runInBackgroundRestored": false
+  },
+  "limitations": [
+    "Focused room regression; this run did not replay all Level01/Level02 puzzles."
+  ]
+}

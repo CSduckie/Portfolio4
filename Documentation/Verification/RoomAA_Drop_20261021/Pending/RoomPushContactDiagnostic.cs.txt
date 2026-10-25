@@ -1,0 +1,454 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+namespace MirrorOfLife.Tests
+{
+    public sealed class RoomPushPlayTests
+    {
+        private const float PlaneZ=90f;
+        private GameSession session;
+        private RoomMotor motor;
+        private CharacterController controller;
+        private GameObject fixture;
+        private CarryableBlock squareTemplate,triangleTemplate;
+        private PhysicsMaterial frictionless;
+        private Keyboard keyboard;
+        private Key[] requestedKeys=new Key[0];
+        private int inputFrames;
+        private GameTuning temporaryTuning,originalTuning;
+        private RoomPushContactDiagnosticProbe contactDiagnostic;
+        [UnitySetUp] public IEnumerator Setup()
+        {
+            yield return SceneManager.LoadSceneAsync("Level1TestScene");yield return null;yield return null;
+            session=Object.FindFirstObjectByType<GameSession>();Assert.IsNotNull(session);
+            session.room.enabled=false;session.side.enabled=false;
+            squareTemplate=session.projection.blocks.First(b=>b.blockId.StartsWith("cube_",System.StringComparison.Ordinal));
+            triangleTemplate=session.projection.blocks.First(b=>b.blockId.StartsWith("ramp_",System.StringComparison.Ordinal));
+            fixture=new GameObject("RoomPush_TestFixture");
+            frictionless=new PhysicsMaterial("RoomPush_Frictionless")
+            { staticFriction=0,dynamicFriction=0,bounciness=0,frictionCombine=PhysicsMaterialCombine.Minimum };
+            var floor=GameObject.CreatePrimitive(PrimitiveType.Cube);floor.transform.SetParent(fixture.transform);
+            floor.transform.position=new Vector3(0,-.5f,PlaneZ);floor.transform.localScale=new Vector3(40,1,30);
+            floor.GetComponent<Collider>().sharedMaterial=frictionless;
+            var actor=new GameObject("RoomPush_Actor",typeof(CharacterController));
+            actor.transform.SetParent(fixture.transform);actor.layer=session.room.gameObject.layer;
+            controller=actor.GetComponent<CharacterController>();controller.enabled=false;
+            var source=session.room.GetComponent<CharacterController>();
+            controller.height=source.height;controller.center=source.center;controller.radius=source.radius;
+            controller.skinWidth=source.skinWidth;controller.stepOffset=source.stepOffset;
+            controller.slopeLimit=source.slopeLimit;controller.minMoveDistance=source.minMoveDistance;
+            controller.enableOverlapRecovery=source.enableOverlapRecovery;
+            controller.includeLayers=source.includeLayers;controller.excludeLayers=source.excludeLayers;
+            controller.sharedMaterial=source.sharedMaterial;
+            actor.transform.position=new Vector3(-2,.03f,PlaneZ);controller.enabled=true;
+            var eye=new GameObject("View");eye.transform.SetParent(actor.transform,false);
+            eye.transform.localPosition=new Vector3(0,1.55f,0);
+            motor=actor.AddComponent<RoomMotor>();motor.session=session;motor.view=eye.transform;
+            contactDiagnostic=actor.AddComponent<RoomPushContactDiagnosticProbe>();
+            contactDiagnostic.controller=controller;contactDiagnostic.motor=motor;contactDiagnostic.blockRoot=fixture.transform;
+            contactDiagnostic.testName=TestContext.CurrentContext.Test.Name;
+            keyboard=InputSystem.AddDevice<Keyboard>();requestedKeys=new Key[0];inputFrames=0;
+            InputSystem.onBeforeUpdate+=PushInput;InputSystem.onAfterUpdate+=SelectKeyboard;
+            Physics.SyncTransforms();yield return null;
+        }
+        [UnityTearDown] public IEnumerator Cleanup()
+        {
+            if(contactDiagnostic!=null) contactDiagnostic.Save("teardown",TestContext.CurrentContext.Result.Outcome.Status.ToString());
+            InputSystem.onBeforeUpdate-=PushInput;InputSystem.onAfterUpdate-=SelectKeyboard;
+            if(keyboard!=null) InputSystem.RemoveDevice(keyboard);
+            if(session!=null)
+            {
+                if(session.IsTransitioning) session.transition.enabled=false;
+                session.checkpoints.interactor.CancelPlacement();
+                if(originalTuning!=null) session.tuning=originalTuning;
+            }
+            if(temporaryTuning!=null) Object.Destroy(temporaryTuning);
+            if(fixture!=null) Object.Destroy(fixture);
+            if(frictionless!=null) Object.Destroy(frictionless);
+            yield return null;
+        }
+        private void PushInput()
+        {
+            if(keyboard!=null && InputState.currentUpdateType==InputUpdateType.Dynamic)
+                InputSystem.QueueStateEvent(keyboard,new KeyboardState(requestedKeys));
+        }
+        private void SelectKeyboard()
+        {
+            if(keyboard!=null && InputState.currentUpdateType==InputUpdateType.Dynamic)
+            { keyboard.MakeCurrent();inputFrames++; }
+        }
+        private IEnumerator Press(Key key)
+        {
+            requestedKeys=new[]{key};int target=inputFrames+2;float deadline=Time.realtimeSinceStartup+5f;
+            while(inputFrames<target && Time.realtimeSinceStartup<deadline) yield return null;
+            Assert.GreaterOrEqual(inputFrames,target);
+            requestedKeys=new Key[0];target=inputFrames+2;
+            while(inputFrames<target && Time.realtimeSinceStartup<deadline) yield return null;
+            Assert.GreaterOrEqual(inputFrames,target);
+        }
+        private CarryableBlock Block(CarryableBlock template,float z=PlaneZ)
+        {
+            var block=Object.Instantiate(template,new Vector3(.5f,.5f,z),Quaternion.identity,fixture.transform);
+            block.name="RoomPush_"+template.name;
+            block.transform.localScale=template.transform.lossyScale;
+            block.blockId="room_push_"+block.GetInstanceID();
+            var body=block.Body;body.constraints=RigidbodyConstraints.FreezeRotation;
+            body.interpolation=RigidbodyInterpolation.None;
+            foreach(var collider in block.GetComponentsInChildren<Collider>()) collider.sharedMaterial=frictionless;
+            Physics.SyncTransforms();
+            float halfHeight=ActiveColliderBounds(block).extents.y;
+            body.position=new Vector3(.5f,halfHeight+.015f,z);
+            body.linearVelocity=Vector3.zero;body.angularVelocity=Vector3.zero;
+            Physics.SyncTransforms();
+            if(contactDiagnostic!=null) contactDiagnostic.TrackInitialBlock(block,template.blockId);
+            return block;
+        }
+        private static Bounds ActiveColliderBounds(CarryableBlock block)
+        {
+            var colliders=block.GetComponentsInChildren<Collider>()
+                .Where(c=>c.enabled && !c.isTrigger && c.gameObject.activeInHierarchy).ToArray();
+            Assert.IsNotEmpty(colliders,"The dynamic test block must have an enabled solid collider.");
+            var bounds=colliders[0].bounds;
+            foreach(var collider in colliders.Skip(1)) bounds.Encapsulate(collider.bounds);
+            return bounds;
+        }
+        private void Approach(CarryableBlock block,Vector3 direction)
+        { Approach(ActiveColliderBounds(block),direction); }
+        private void Approach(Bounds bounds,Vector3 direction)
+        {
+            Vector3 position=bounds.center;
+            position.y=.03f;
+            if(direction.x!=0) position.x=bounds.min.x-controller.radius-.07f;
+            else position.z=bounds.min.z-controller.radius-.07f;
+            controller.enabled=false;controller.transform.position=position;controller.enabled=true;Physics.SyncTransforms();
+        }
+        private IEnumerator WalkAgainst(Vector3 direction,int frames)
+        {
+            for(int i=0;i<frames;i++)
+            {
+                yield return null;
+                if(contactDiagnostic!=null) contactDiagnostic.BeforeMove(direction*.12f+Vector3.down*.04f);
+                controller.Move(direction*.12f+Vector3.down*.04f);
+                yield return new WaitForFixedUpdate();
+            }
+        }
+        private IEnumerator AssertNoPush(CarryableBlock block,int frames=6)
+        {
+            block.Body.linearVelocity=Vector3.zero;
+            Vector3 start=block.Body.position;Approach(block,Vector3.right);
+            yield return WalkAgainst(Vector3.right,frames);
+            Assert.Less(Vector2.Distance(new Vector2(start.x,start.z),
+                new Vector2(block.Body.position.x,block.Body.position.z)),.015f,"Blocked modes must not apply a hidden horizontal impulse.");
+            Assert.Less(new Vector2(block.Body.linearVelocity.x,block.Body.linearVelocity.z).magnitude,.02f);
+        }
+        [UnityTest] public IEnumerator ActualKeyboardDPushesSmallSquareThroughRoomMotorUpdate()
+        { yield return RunRealKeyboardPush(squareTemplate,Key.D,Vector3.right); }
+        [UnityTest] public IEnumerator ActualKeyboardWPushesSmallTriangleThroughRoomMotorUpdate()
+        { yield return RunRealKeyboardPush(triangleTemplate,Key.W,Vector3.forward); }
+        private IEnumerator RunRealKeyboardPush(CarryableBlock template,Key key,Vector3 direction)
+        {
+            Assert.AreEqual(.2f,controller.stepOffset,.001f);
+            Assert.IsTrue(motor.enabled);Assert.IsTrue(session.RoomInputActive);
+            var block=Block(template);
+            yield return new WaitForFixedUpdate();yield return null;
+            controller.transform.rotation=Quaternion.identity;
+            Approach(block,direction);Vector3 start=block.Body.position;
+            // Capture the real post-Approach pose before a single key-driven Update can run.
+            contactDiagnostic.BeginInputDrive("RoomMotor.Update / real held Keyboard "+key);
+            requestedKeys=new[]{key};
+            try
+            {
+                int target=inputFrames+2;float deadline=Time.realtimeSinceStartup+5f;
+                while(inputFrames<target && Time.realtimeSinceStartup<deadline) yield return null;
+                Assert.GreaterOrEqual(inputFrames,target);
+                if(key==Key.D) Assert.Greater(session.input.Move.x,.5f,"The actual GameInput action must read held D.");
+                else Assert.Greater(session.input.Move.y,.5f,"The actual GameInput action must read held W.");
+                for(int frame=0;frame<24;frame++)
+                {
+                    contactDiagnostic.heldFixedTicks++;
+                    yield return new WaitForFixedUpdate();yield return null;
+                }
+            }
+            finally {requestedKeys=new Key[0];}
+            yield return null;yield return new WaitForFixedUpdate();
+            contactDiagnostic.Save("after-real-input-"+template.blockId,"Running");
+            Assert.Greater(Vector3.Dot(block.Body.position-start,direction),.12f,
+                "Real held "+key+" input through RoomMotor.Update must push "+template.name+".");
+            Assert.LessOrEqual(new Vector2(block.Body.linearVelocity.x,block.Body.linearVelocity.z).magnitude,motor.blockPushMaxSpeed+.05f);
+            Assert.AreEqual(start.y,block.Body.position.y,.04f,"Ordinary horizontal input must keep the block on the floor.");
+        }
+        [UnityTest] public IEnumerator ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem()
+        {
+            Assert.AreEqual(.2f,controller.stepOffset,.001f);
+            foreach(var template in new[]{squareTemplate,triangleTemplate})
+            {
+                var block=Block(template);
+                Assert.AreEqual(.16875f,ActiveColliderBounds(block).size.y,.003f,"Use the actual scene's small room blocks.");
+                yield return new WaitForFixedUpdate();yield return null;
+                Vector3 direction=template==squareTemplate ? Vector3.right : Vector3.forward;
+                Approach(block,direction);Vector3 start=block.Body.position;
+                yield return WalkAgainst(direction,24);
+                if(contactDiagnostic!=null) contactDiagnostic.Save("after-walk-"+template.blockId,"Running");
+                Assert.Greater(Vector3.Dot(block.Body.position-start,direction),.12f,"Real CharacterController collision must push the "+template.name+".");
+                Assert.LessOrEqual(new Vector2(block.Body.linearVelocity.x,block.Body.linearVelocity.z).magnitude,motor.blockPushMaxSpeed+.05f);
+                Assert.AreEqual(start.y,block.Body.position.y,.04f,"Horizontal pushing must preserve resting height.");
+                Assert.AreEqual(CarryableBlockState.Dynamic,block.State);Assert.IsFalse(block.Body.isKinematic);
+                block.gameObject.SetActive(false);Object.Destroy(block.gameObject);
+            }
+        }
+        [UnityTest] public IEnumerator PushForceRespectsMassAndCapsSpeedWithoutReplacingVerticalVelocity()
+        {
+            var light=Block(squareTemplate,PlaneZ);var heavy=Block(squareTemplate,PlaneZ+4);
+            light.Body.useGravity=false;heavy.Body.useGravity=false;
+            light.Body.mass=1;heavy.Body.mass=8;motor.blockPushMaxSpeed=.8f;
+            light.Body.linearVelocity=Vector3.up*.1f;heavy.Body.linearVelocity=Vector3.up*.1f;
+            yield return null;
+            Approach(light,Vector3.right);controller.Move(Vector3.right*.2f);
+            Approach(heavy,Vector3.right);controller.Move(Vector3.right*.2f);
+            yield return new WaitForFixedUpdate();yield return null;
+            float lightSpeed=light.Body.linearVelocity.x,heavySpeed=heavy.Body.linearVelocity.x;
+            Assert.Greater(lightSpeed,0f);Assert.Greater(heavySpeed,0f);
+            Assert.LessOrEqual(lightSpeed,.81f);
+            Assert.Less(heavySpeed,lightSpeed*.6f+.005f,"The same force must accelerate a heavier block less.");
+            Assert.AreEqual(.1f,light.Body.linearVelocity.y,.005f);
+            Assert.AreEqual(.1f,heavy.Body.linearVelocity.y,.005f,"Pushing must not reset airborne vertical velocity.");
+        }
+        [UnityTest] public IEnumerator StandingOnABlockDoesNotPushItDownOrSlideItSideways()
+        {
+            var block=Block(squareTemplate);block.Body.useGravity=false;
+            var bounds=ActiveColliderBounds(block);
+            controller.enabled=false;controller.transform.position=new Vector3(bounds.center.x,bounds.max.y+.03f,bounds.center.z);controller.enabled=true;
+            Physics.SyncTransforms();Vector3 start=block.Body.position;
+            for(int i=0;i<16;i++)
+            {
+                yield return null;controller.Move(Vector3.down*.08f);yield return new WaitForFixedUpdate();
+            }
+            Assert.IsTrue(controller.isGrounded);
+            Assert.Less(Vector3.Distance(start,block.Body.position),.005f);
+            Assert.Less(block.Body.linearVelocity.magnitude,.005f,"Gravity-only capsule contact must not inject any push impulse.");
+        }
+        [UnityTest] public IEnumerator HeldPlacingSuspendedAndEntryFrozenBlocksCannotBePushed()
+        {
+            foreach(int state in new[]{0,1,2,3})
+            {
+                var block=Block(squareTemplate,PlaneZ+state*3);
+                // Hold and placement disable collision; retain the real shape for the approach.
+                var bounds=ActiveColliderBounds(block);
+                if(state==0) block.Hold();
+                else if(state==1) block.BeginPlacement();
+                else if(state==2) block.Suspend();
+                else block.FreezeForEntry();
+                Vector3 start=block.Body.position;Approach(bounds,Vector3.right);
+                yield return WalkAgainst(Vector3.right,6);
+                Assert.IsTrue(block.Body.isKinematic);
+                Assert.Less(Vector3.Distance(start,block.Body.position),.005f,"Only ordinary dynamic room blocks may move.");
+            }
+        }
+        [UnityTest] public IEnumerator DisabledPushAndSideModeCannotApplyPhysicalPushes()
+        {
+            var block=Block(squareTemplate);block.Body.useGravity=false;
+            motor.pushDynamicBlocks=false;yield return AssertNoPush(block);
+            motor.pushDynamicBlocks=true;motor.enabled=false;yield return AssertNoPush(block);
+            motor.enabled=true;session.State.Mode=WorldMode.Side;yield return AssertNoPush(block);
+            session.State.Mode=WorldMode.Room;
+        }
+        [UnityTest] public IEnumerator PauseTransitionAndGridPlacementPreventPushesEvenThroughRealCapsuleCollision()
+        {
+            var block=Block(squareTemplate);block.Body.useGravity=false;
+            yield return Press(Key.Escape);Assert.IsTrue(session.MenuOpen);
+            yield return AssertNoPush(block);yield return Press(Key.Escape);Assert.IsFalse(session.MenuOpen);
+            originalTuning=session.tuning;temporaryTuning=Object.Instantiate(originalTuning);session.tuning=temporaryTuning;
+            temporaryTuning.mirrorAlignSeconds=5;temporaryTuning.mirrorTravelSeconds=5;temporaryTuning.mirrorRevealSeconds=5;
+            session.transition.Begin(WorldMode.Side);Assert.IsTrue(session.IsTransitioning);
+            yield return AssertNoPush(block);Assert.IsTrue(session.IsTransitioning);
+            session.transition.enabled=false;Assert.IsFalse(session.IsTransitioning);session.transition.enabled=true;
+            var user=session.checkpoints.interactor;Assert.IsNotNull(user.gridPlacement);
+            user.gridPlacement.animatePlacementEntry=false;
+            Assert.IsTrue(user.PickUp(squareTemplate.GetComponent<LabInteractable>()));
+            Assert.IsTrue(user.BeginPlacement());Assert.IsTrue(user.gridPlacement.IsActive);
+            yield return AssertNoPush(block);user.CancelPlacement();
+            Assert.IsFalse(user.gridPlacement.IsActive);
+        }
+    }
+}
+
+// TEMPORARY TEST DIAGNOSTIC ONLY. Restore the saved RoomPushPlayTests original after reading the JSON.
+namespace MirrorOfLife.Tests
+{
+    public sealed class RoomPushContactDiagnosticProbe : MonoBehaviour
+    {
+        public CharacterController controller;
+        public RoomMotor motor;
+        public Transform blockRoot;
+        public string testName;
+        public string driveMode="direct controller.Move fixture";
+        public int heldFixedTicks;
+        private const int SampleLimit=30;
+        private int carryableCallbacks,normalFiltered,directionFiltered,dotFiltered,bodyFiltered;
+        private int firstRejectGating,firstRejectNormal,firstRejectDirection,firstRejectDot,firstRejectBody,passAllConditions,gateUnavailable;
+        private int moveAttempts;
+        private float requestedHorizontalDistance;
+        private Vector3 firstMoveFeet,lastMoveFeet,lastRequestedMove;
+        private bool hasInputStart;
+        private int inputStartFrame;
+        private Vector3 inputStartActorPosition,inputStartActorFeet;
+        private readonly System.Reflection.MethodInfo canPushMethod=typeof(RoomMotor).GetMethod("CanPushBlocks",
+            System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+        private readonly System.Collections.Generic.List<ContactSample> contacts=new System.Collections.Generic.List<ContactSample>();
+        private readonly System.Collections.Generic.List<BlockState> initialBlocks=new System.Collections.Generic.List<BlockState>();
+
+        [System.Serializable] public sealed class ContactSample
+        {
+            public int frame;
+            public string collider,colliderType,blockId,attachedBody,blockState,firstReject,gateError;
+            public Vector3 normal,moveDirection,point,actorFeet,actorPosition,blockBoundsCenter,blockBoundsSize;
+            public Vector2 actionMove;
+            public Vector3 blockBoundsMin,blockBoundsMax,bodyPosition,bodyVelocity;
+            public float moveLength,horizontalNormalDot,bodyMass;
+            public bool normalPass,directionPass,dotPass,bodyPass,motorEnabled,pushEnabled,roomInputActive;
+            public bool bodyKinematic,bodyGravity;
+            public bool gateAvailable,canPushBlocks;
+        }
+        [System.Serializable] public sealed class BlockState
+        {
+            public string name,blockId,templateId,state;
+            public bool active,kinematic,gravity,hasActiveCollider;
+            public Vector3 position,velocity,boundsCenter,boundsSize,boundsMin,boundsMax;
+        }
+        [System.Serializable] public sealed class Report
+        {
+            public string testName,savePhase,testOutcome,utc,driveMode,filterCountMeaning;
+            public int frame,carryableCallbacks,theoreticalNormalRejects,theoreticalDirectionRejects,theoreticalDotRejects,theoreticalBodyRejects,recordedSamples,moveAttempts;
+            public int firstRejectGating,firstRejectNormal,firstRejectDirection,firstRejectDot,firstRejectBody,passAllConditions,gateUnavailable;
+            public int heldFixedTicks,inputStartFrame;
+            public float requestedHorizontalDistance;
+            public float controllerHeight,controllerRadius,controllerSkinWidth,controllerStepOffset,controllerSlopeLimit;
+            public Vector3 controllerCenter,actorFeet,actorPosition,firstMoveFeet,lastMoveFeet,lastRequestedMove;
+            public Vector3 inputStartActorPosition,inputStartActorFeet,inputActorDisplacement,inputFeetDisplacement;
+            public bool actorGrounded,hasInputStart;
+            public System.Collections.Generic.List<ContactSample> contacts;
+            public System.Collections.Generic.List<BlockState> initialBlocks,finalBlocks;
+        }
+        private Vector3 Feet
+        {
+            get { return controller!=null ? controller.transform.TransformPoint(controller.center-Vector3.up*controller.height*.5f) : transform.position; }
+        }
+        public void BeforeMove(Vector3 move)
+        {
+            if(moveAttempts==0) firstMoveFeet=Feet;
+            moveAttempts++;lastMoveFeet=Feet;lastRequestedMove=move;
+            requestedHorizontalDistance+=new Vector2(move.x,move.z).magnitude;
+        }
+        public void BeginInputDrive(string mode)
+        {
+            driveMode=mode;hasInputStart=true;inputStartFrame=Time.frameCount;
+            inputStartActorPosition=transform.position;inputStartActorFeet=Feet;
+        }
+        private static BlockState Snapshot(CarryableBlock block,string templateId="")
+        {
+            var result=new BlockState { name=block.name,blockId=block.blockId,templateId=templateId,
+                state=block.State.ToString(),active=block.gameObject.activeInHierarchy,position=block.transform.position };
+            var body=block.GetComponent<Rigidbody>();
+            if(body!=null)
+            {result.kinematic=body.isKinematic;result.gravity=body.useGravity;result.velocity=body.linearVelocity;}
+            foreach(var collider in block.GetComponentsInChildren<Collider>(true))
+            {
+                if(!collider.enabled || collider.isTrigger || !collider.gameObject.activeInHierarchy) continue;
+                Bounds bounds;
+                if(!result.hasActiveCollider)
+                { bounds=collider.bounds;result.hasActiveCollider=true; }
+                else { bounds=new Bounds(result.boundsCenter,result.boundsSize);bounds.Encapsulate(collider.bounds); }
+                result.boundsCenter=bounds.center;result.boundsSize=bounds.size;result.boundsMin=bounds.min;result.boundsMax=bounds.max;
+            }
+            return result;
+        }
+        public void TrackInitialBlock(CarryableBlock block,string templateId)
+        { initialBlocks.Add(Snapshot(block,templateId)); }
+        private void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            var collider=hit.collider;
+            if(collider==null) return;
+            var body=collider.attachedRigidbody;
+            var block=body!=null ? body.GetComponent<CarryableBlock>() : collider.GetComponentInParent<CarryableBlock>();
+            if(block==null) return;
+            carryableCallbacks++;
+            Vector3 horizontal=new Vector3(hit.moveDirection.x,0f,hit.moveDirection.z);
+            bool normalPass=Mathf.Abs(hit.normal.y)<=.5f;
+            bool directionPass=horizontal.sqrMagnitude>=.0001f;
+            float dot=directionPass ? Vector3.Dot(horizontal.normalized,hit.normal) : 0f;
+            bool dotPass=directionPass && dot<-.05f;
+            bool bodyPass=body!=null && !body.isKinematic && block.isActiveAndEnabled &&
+                block.State==CarryableBlockState.Dynamic && !block.IsEntryFrozen;
+            // Query the real aggregate gate. This read-only method does not queue a push or change gameplay.
+            bool gateAvailable=motor!=null && canPushMethod!=null;
+            bool canPushBlocks=false;string gateError="";
+            if(gateAvailable)
+            {
+                try {canPushBlocks=(bool)canPushMethod.Invoke(motor,null);}
+                catch(System.Exception exception) {gateAvailable=false;gateError=exception.GetType().Name;}
+            }
+            string firstReject=!gateAvailable ? "gating-unavailable" : !canPushBlocks ? "gating" :
+                !normalPass ? "normal" : !directionPass ? "direction" : !dotPass ? "dot" : !bodyPass ? "body" : "none";
+            if(!gateAvailable) gateUnavailable++;
+            else if(!canPushBlocks) firstRejectGating++;
+            else if(!normalPass) firstRejectNormal++;
+            else if(!directionPass) firstRejectDirection++;
+            else if(!dotPass) firstRejectDot++;
+            else if(!bodyPass) firstRejectBody++;
+            else passAllConditions++;
+            // Independent theoretical predicates, not counts of executed product branches.
+            if(!normalPass) normalFiltered++;
+            if(!directionPass) directionFiltered++;
+            if(!dotPass) dotFiltered++;
+            if(!bodyPass) bodyFiltered++;
+            if(contacts.Count>=SampleLimit) return;
+            var bounds=collider.bounds;
+            contacts.Add(new ContactSample { frame=Time.frameCount,collider=collider.name,colliderType=collider.GetType().Name,
+                blockId=block.blockId,attachedBody=body!=null ? body.name : "NONE",blockState=block.State.ToString(),
+                normal=hit.normal,moveDirection=hit.moveDirection,moveLength=hit.moveLength,point=hit.point,
+                actionMove=motor!=null && motor.session!=null && motor.session.input!=null ? motor.session.input.Move : Vector2.zero,
+                actorFeet=Feet,actorPosition=transform.position,blockBoundsCenter=bounds.center,blockBoundsSize=bounds.size,
+                blockBoundsMin=bounds.min,blockBoundsMax=bounds.max,normalPass=normalPass,directionPass=directionPass,
+                gateAvailable=gateAvailable,canPushBlocks=canPushBlocks,firstReject=firstReject,gateError=gateError,
+                horizontalNormalDot=dot,dotPass=dotPass,bodyPass=bodyPass,motorEnabled=motor!=null && motor.isActiveAndEnabled,
+                pushEnabled=motor!=null && motor.pushDynamicBlocks,roomInputActive=motor!=null && motor.session!=null && motor.session.RoomInputActive,
+                bodyKinematic=body!=null && body.isKinematic,bodyGravity=body!=null && body.useGravity,
+                bodyMass=body!=null ? body.mass : 0f,bodyPosition=body!=null ? body.position : block.transform.position,
+                bodyVelocity=body!=null ? body.linearVelocity : Vector3.zero });
+        }
+        public void Save(string phase,string outcome)
+        {
+            var finalBlocks=new System.Collections.Generic.List<BlockState>();
+            if(blockRoot!=null) foreach(var block in blockRoot.GetComponentsInChildren<CarryableBlock>(true))
+                if(block!=null) finalBlocks.Add(Snapshot(block));
+            var report=new Report {testName=testName,savePhase=phase,testOutcome=outcome,utc=System.DateTime.UtcNow.ToString("o"),driveMode=driveMode,
+                filterCountMeaning="Theoretical independent condition failures; firstReject fields follow gating > normal > direction > dot > body and do not instrument product branches.",
+                frame=Time.frameCount,carryableCallbacks=carryableCallbacks,theoreticalNormalRejects=normalFiltered,theoreticalDirectionRejects=directionFiltered,
+                theoreticalDotRejects=dotFiltered,theoreticalBodyRejects=bodyFiltered,recordedSamples=contacts.Count,moveAttempts=moveAttempts,
+                firstRejectGating=firstRejectGating,firstRejectNormal=firstRejectNormal,firstRejectDirection=firstRejectDirection,
+                firstRejectDot=firstRejectDot,firstRejectBody=firstRejectBody,passAllConditions=passAllConditions,gateUnavailable=gateUnavailable,
+                heldFixedTicks=heldFixedTicks,hasInputStart=hasInputStart,inputStartFrame=inputStartFrame,
+                inputStartActorPosition=inputStartActorPosition,inputStartActorFeet=inputStartActorFeet,
+                inputActorDisplacement=hasInputStart ? transform.position-inputStartActorPosition : Vector3.zero,
+                inputFeetDisplacement=hasInputStart ? Feet-inputStartActorFeet : Vector3.zero,
+                requestedHorizontalDistance=requestedHorizontalDistance,contacts=contacts,initialBlocks=initialBlocks,finalBlocks=finalBlocks,
+                firstMoveFeet=firstMoveFeet,lastMoveFeet=lastMoveFeet,lastRequestedMove=lastRequestedMove,
+                actorPosition=transform.position,actorFeet=Feet,actorGrounded=controller!=null && controller.isGrounded,
+                controllerHeight=controller!=null ? controller.height : 0f,controllerRadius=controller!=null ? controller.radius : 0f,
+                controllerSkinWidth=controller!=null ? controller.skinWidth : 0f,controllerStepOffset=controller!=null ? controller.stepOffset : 0f,
+                controllerSlopeLimit=controller!=null ? controller.slopeLimit : 0f,controllerCenter=controller!=null ? controller.center : Vector3.zero};
+            string folder=System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,
+                "../Documentation/Verification/RoomAA_Drop_20261021"));
+            System.IO.Directory.CreateDirectory(folder);
+            string name=string.IsNullOrEmpty(testName) ? "UnknownTest" : testName;
+            foreach(char invalid in System.IO.Path.GetInvalidFileNameChars()) name=name.Replace(invalid,'_');
+            string path=System.IO.Path.Combine(folder,"RoomPushContactDiagnostic_"+name+".json");
+            System.IO.File.WriteAllText(path,JsonUtility.ToJson(report,true),new System.Text.UTF8Encoding(false));
+        }
+    }
+}

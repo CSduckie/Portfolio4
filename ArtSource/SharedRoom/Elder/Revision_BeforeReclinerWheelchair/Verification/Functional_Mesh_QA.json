@@ -1,0 +1,605 @@
+{
+  "auditDate": "2026-10-24",
+  "revision": "Final normalized exports after omitting source zero-area triangles",
+  "scope": "File-only independent focused recheck; no live Unity/Blender operations, source or Assets edits.",
+  "sourceHashes": {
+    "BookAnnotations_Mesh.json": "db9c32bb102ac184c56b757245974b473fa6cd5d55ef6fd7ff217dff9f266322",
+    "InheritedBat_WalkingSupport_Mesh.json": "76b665db9e1b8a915837c48341b968e7417172ae05c95f4122b09a55a88c33f4"
+  },
+  "boundsPolicy": "Strict inclusive closed cube [-0.5,+0.5]^3 with zero epsilon for containment. Vertices exactly on boundary are allowed.",
+  "manifestContext": "Only functional layout body/collider/home/bounds fields are read as context. Whole-room FBX/static changes and whole Materials.json hash are outside the frozen scope.",
+  "meshes": [
+    {
+      "filename": "BookAnnotations_Mesh.json",
+      "rootPath": "_Room3D/ElderSupplies/BookAnnotations",
+      "vertices": 1680,
+      "triangles": 560,
+      "submeshes": [
+        {
+          "material": "ELDER_Terracotta",
+          "triangles": 220,
+          "materialManifestMatches": 1
+        },
+        {
+          "material": "ELDER_Ink",
+          "triangles": 120,
+          "materialManifestMatches": 1
+        },
+        {
+          "material": "ELDER_PaperEdge",
+          "triangles": 88,
+          "materialManifestMatches": 1
+        },
+        {
+          "material": "ELDER_Walnut",
+          "triangles": 44,
+          "materialManifestMatches": 1
+        },
+        {
+          "material": "ELDER_Paper",
+          "triangles": 88,
+          "materialManifestMatches": 1
+        }
+      ],
+      "boundsMin": [
+        -0.48749998211860657,
+        -0.49999988079071045,
+        -0.4749999940395355
+      ],
+      "boundsMax": [
+        0.4921049475669861,
+        0.2182551473379135,
+        0.4749999940395355
+      ],
+      "boundaryVertexCount": 0,
+      "outsideVertices": [],
+      "normalLengthRange": [
+        0.999999929702782,
+        1.0000000858858829
+      ],
+      "maxNormalUnitError": 8.588588285007859e-08,
+      "minimumTriangleDoubleAreaNormalized": 5.00191916074173e-06,
+      "degenerateTriangleCount": 0,
+      "degenerateTriangles": [],
+      "opposedNormalTriangles": [],
+      "zeroAreaSourceTrianglesOmitted": 0,
+      "bodyLocalScale": [
+        0.8,
+        0.1,
+        0.6
+      ],
+      "bodyLocalPosition": [
+        0,
+        0,
+        0
+      ],
+      "relocatedRootPosition": [
+        4.95,
+        0.85,
+        1.7
+      ],
+      "preserveHomePosition": true,
+      "checks": {
+        "schema": true,
+        "attribute_lengths": true,
+        "finite_vertices": true,
+        "finite_normals": true,
+        "finite_uv": true,
+        "vertices_in_closed_unit_cube_strict": true,
+        "unit_nonzero_normals": true,
+        "uv_in_0_1": true,
+        "declared_bounds_match": true,
+        "original_body_metadata": true,
+        "no_projection_proxy": true,
+        "submesh_material_names_unique": true,
+        "triangle_indices_valid": true,
+        "all_vertices_referenced": true,
+        "nondegenerate_triangles": true,
+        "normals_agree_with_winding": true,
+        "materials_resolved": true,
+        "material_numeric_fields_finite": true,
+        "material_parameter_ranges": true,
+        "texture_dependencies_resolve": true,
+        "unique_layout_bindings": true,
+        "layout_body_path": true,
+        "layout_preserved_scale_collider": true,
+        "clue_cane_home_unchanged": true,
+        "nonprojection_visual_replacement": true,
+        "layout_triangle_count": true,
+        "layout_local_bounds": true,
+        "layout_normalized_bounds": true,
+        "layout_world_bounds": true,
+        "source_omitted_zero_area_count": true
+      },
+      "passed": true,
+      "fileUnchangedSinceAudit": true
+    },
+    {
+      "filename": "InheritedBat_WalkingSupport_Mesh.json",
+      "rootPath": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "vertices": 4752,
+      "triangles": 1584,
+      "submeshes": [
+        {
+          "material": "STUDENT_Pickup_BatGrip.001",
+          "triangles": 1104,
+          "materialManifestMatches": 1
+        },
+        {
+          "material": "STUDENT_Pickup_Charcoal.001",
+          "triangles": 44,
+          "materialManifestMatches": 1
+        },
+        {
+          "material": "STUDENT_Pickup_BatEndGrain.001",
+          "triangles": 80,
+          "materialManifestMatches": 1
+        },
+        {
+          "material": "STUDENT_Pickup_SuitcaseTrim.001",
+          "triangles": 24,
+          "materialManifestMatches": 1
+        },
+        {
+          "material": "STUDENT_Pickup_BatWarmWood.001",
+          "triangles": 332,
+          "materialManifestMatches": 1
+        }
+      ],
+      "boundsMin": [
+        -0.1956472396850586,
+        -0.5,
+        -0.19294020533561707
+      ],
+      "boundsMax": [
+        0.1956472396850586,
+        0.4999999403953552,
+        0.1929430216550827
+      ],
+      "boundaryVertexCount": 78,
+      "outsideVertices": [],
+      "normalLengthRange": [
+        0.9999999068705253,
+        1.000000096042698
+      ],
+      "maxNormalUnitError": 9.60426980167739e-08,
+      "minimumTriangleDoubleAreaNormalized": 1.4130928514442927e-05,
+      "degenerateTriangleCount": 0,
+      "degenerateTriangles": [],
+      "opposedNormalTriangles": [],
+      "zeroAreaSourceTrianglesOmitted": 16,
+      "bodyLocalScale": [
+        0.17,
+        0.75,
+        0.17
+      ],
+      "bodyLocalPosition": [
+        0,
+        0,
+        0
+      ],
+      "relocatedRootPosition": [
+        4.95,
+        0.395,
+        2.75
+      ],
+      "preserveHomePosition": true,
+      "checks": {
+        "schema": true,
+        "attribute_lengths": true,
+        "finite_vertices": true,
+        "finite_normals": true,
+        "finite_uv": true,
+        "vertices_in_closed_unit_cube_strict": true,
+        "unit_nonzero_normals": true,
+        "uv_in_0_1": true,
+        "declared_bounds_match": true,
+        "original_body_metadata": true,
+        "no_projection_proxy": true,
+        "submesh_material_names_unique": true,
+        "triangle_indices_valid": true,
+        "all_vertices_referenced": true,
+        "nondegenerate_triangles": true,
+        "normals_agree_with_winding": true,
+        "materials_resolved": true,
+        "material_numeric_fields_finite": true,
+        "material_parameter_ranges": true,
+        "texture_dependencies_resolve": true,
+        "unique_layout_bindings": true,
+        "layout_body_path": true,
+        "layout_preserved_scale_collider": true,
+        "clue_cane_home_unchanged": true,
+        "nonprojection_visual_replacement": true,
+        "layout_triangle_count": true,
+        "layout_local_bounds": true,
+        "layout_normalized_bounds": true,
+        "layout_world_bounds": true,
+        "source_omitted_zero_area_count": true
+      },
+      "passed": true,
+      "fileUnchangedSinceAudit": true
+    }
+  ],
+  "usedMaterialRecords": {
+    "ELDER_Terracotta": {
+      "name": "ELDER_Terracotta",
+      "baseColorLinear": [
+        0.366252601146698,
+        0.1441284716129303,
+        0.07227185368537903,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.6392156906560604,
+        0.41568627553697823,
+        0.29803922179860404,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.366252601146698,
+        0.1441284716129303,
+        0.07227185368537903,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "ELDER_Walnut": {
+      "name": "ELDER_Walnut",
+      "baseColorLinear": [
+        0.12213877588510513,
+        0.06301001459360123,
+        0.03310476616024971,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.3843137309686392,
+        0.2784313658030324,
+        0.19999999868206275,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.12213877588510513,
+        0.06301001459360123,
+        0.03310476616024971,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.6600000262260437,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "STUDENT_Pickup_Charcoal.001": {
+      "name": "STUDENT_Pickup_Charcoal.001",
+      "baseColorLinear": [
+        0.040915198624134064,
+        0.05780543014407158,
+        0.0666259378194809,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.22352941663568765,
+        0.2666666665577025,
+        0.28627450804466026,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.040915198624134064,
+        0.05780543014407158,
+        0.0666259378194809,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.699999988079071,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "STUDENT_Pickup_BatGrip.001": {
+      "name": "STUDENT_Pickup_BatGrip.001",
+      "baseColorLinear": [
+        0.09084171056747437,
+        0.11953842639923096,
+        0.11953842639923096,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.33333333223624445,
+        0.3803921544510797,
+        0.3803921544510797,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.09084171056747437,
+        0.11953842639923096,
+        0.11953842639923096,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.8799999952316284,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "ELDER_Paper": {
+      "name": "ELDER_Paper",
+      "baseColorLinear": [
+        0.8713670969009399,
+        0.8148465752601624,
+        0.6653872728347778,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.9411764599667072,
+        0.9137254917039592,
+        0.8352941034599863,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.8713670969009399,
+        0.8148465752601624,
+        0.6653872728347778,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.8700000047683716,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "ELDER_PaperEdge": {
+      "name": "ELDER_PaperEdge",
+      "baseColorLinear": [
+        0.6172065734863281,
+        0.5711248517036438,
+        0.42869049310684204,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.8078431437011544,
+        0.7803921704164768,
+        0.6862745072771398,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.6172065734863281,
+        0.5711248517036438,
+        0.42869049310684204,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.8700000047683716,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "STUDENT_Pickup_SuitcaseTrim.001": {
+      "name": "STUDENT_Pickup_SuitcaseTrim.001",
+      "baseColorLinear": [
+        0.1384316086769104,
+        0.08650045841932297,
+        0.05448027700185776,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.4078431284008949,
+        0.3254901894487975,
+        0.2588235307544349,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.1384316086769104,
+        0.08650045841932297,
+        0.05448027700185776,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.800000011920929,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "STUDENT_Pickup_BatWarmWood.001": {
+      "name": "STUDENT_Pickup_BatWarmWood.001",
+      "baseColorLinear": [
+        0.4793201684951782,
+        0.2581828534603119,
+        0.09758734703063965,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.7215686175912797,
+        0.5450980397374134,
+        0.3450980390256854,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.4793201684951782,
+        0.2581828534603119,
+        0.09758734703063965,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.699999988079071,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "STUDENT_Pickup_BatEndGrain.001": {
+      "name": "STUDENT_Pickup_BatEndGrain.001",
+      "baseColorLinear": [
+        0.5647115111351013,
+        0.366252601146698,
+        0.18782077729701996,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.7764705915666622,
+        0.6392156906560604,
+        0.47058824111974823,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.5647115111351013,
+        0.366252601146698,
+        0.18782077729701996,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.699999988079071,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    },
+    "ELDER_Ink": {
+      "name": "ELDER_Ink",
+      "baseColorLinear": [
+        0.03310476616024971,
+        0.052860647439956665,
+        0.06847816705703735,
+        1.0
+      ],
+      "baseColorSrgb": [
+        0.19999999868206275,
+        0.25490196180239805,
+        0.2901960725767895,
+        1.0
+      ],
+      "diffuseColorLinear": [
+        0.03310476616024971,
+        0.052860647439956665,
+        0.06847816705703735,
+        1.0
+      ],
+      "baseColorUsesNodeNetwork": false,
+      "flatColorFallback": false,
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "alpha": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "images": [],
+      "notes": "",
+      "emissionColorLinear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0
+    }
+  },
+  "usedMaterialRecordsSha256": "273c6ed9ad3d7060abb95c59180f900a1745347792ebdc32c5f225c490bd3694",
+  "passed": true,
+  "checksPassed": 60,
+  "checksTotal": 60,
+  "limitations": [
+    "No FBX/static/model template audit in this focused pass.",
+    "No live Unity import, physics, or interaction acceptance is claimed.",
+    "Original Body/collider and unchanged clue/cane home contract confirmed from current Room_Layout fields; no scene asset changed."
+  ],
+  "recommendation": "Use authoritative normalized JSON meshes on original Body MeshFilter/Renderer components with original Body TRS. The 16 source zero-area bat triangles are omitted correctly. Metre-scale FBX remains visual-reference-only; do not nest under scaled Body."
+}

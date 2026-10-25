@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-16",
+  "requirement": "Shrink both physical books and projections by 30%; permit book/terrain overlap; lock player translation during placement while preserving aim and rotation.",
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity",
+  "bookSize": [
+    0.525,
+    0.084,
+    0.385
+  ],
+  "projectedLengthsMeters": [
+    8.4,
+    15.68
+  ],
+  "passed": 70,
+  "failed": 0,
+  "skipped": 0,
+  "report": "SmallBooks30_Final_20261016_Results.json",
+  "continuousEvidence": "AdultContinuousRoute_20261016_162340",
+  "preview": "SmallBooks30_Preview_20261016.png",
+  "continuousRoute": {
+    "complete": true,
+    "respawns": 0,
+    "simulatedSeconds": 67.2,
+    "pressureGates": 5,
+    "mouseBlockReleases": [
+      4,
+      2,
+      2
+    ],
+    "climbSlopeDegrees": 29,
+    "islandRoute": "Book bridge to Island02; jump from Island02 to Island03; walk to elder arrival."
+  },
+  "behavior": [
+    "Physical source and projection dimensions are 70% of the previous size; projection magnification is unchanged.",
+    "Static terrain overlap is allowed for books and acts as embedded support. Loss of support resumes gravity.",
+    "Player, doors, glass, mouse blocks, suitcase and other confirmed projections remain obstacles.",
+    "Placement blocks WASD translation and furniture pushing from the first click; mouse look, book XY aiming, fixed depth and rotation remain available.",
+    "Confirm and cancel restore walking.",
+    "Puzzle reset while standing on a book now clears the projection and gravity record and returns the physical source home."
+  ],
+  "sceneDiff": "Only 2 book BoxCollider sizes, 2 book mesh scales, and 2 size labels changed; all authored terrain and doors preserved.",
+  "testMethod": "Real Input System keyboard/mouse tests for movement lock/aim/rotation/confirm/cancel plus real projection, collision, gravity and controller-driven continuous traversal. Continuous traversal is automated, not a human manual playthrough.",
+  "regressionGroups": [
+    "Adult book placement, terrain overlap, room lock, reset, door safety and route suites",
+    "ProjectedGravityPlayTests",
+    "LevelOneFlushPlacementGravityPlayTests",
+    "MultiPlacementPlayTests",
+    "GridPlacementPlayTests",
+    "RoomPushPlayTests"
+  ],
+  "resolvedDuringVerification": [
+    "A terrain-only test position also overlapped authored Door_B; moved fixture into actual clear static floor without changing the door.",
+    "Removed unsupported NUnit Assert.Multiple from the new reset regression.",
+    "Fixed actual source/shadow mismatch when resetting while standing on a book."
+  ],
+  "editor": "Level03 edit mode; scene clean; console errors 0; original play-mode options and background setting restored."
+}

@@ -1,0 +1,14 @@
+var report=new Newtonsoft.Json.Linq.JObject();
+var path="Assets/_MirrorOfLife/Art/StudentRoom/Models/StudentRoom_Static.fbx";
+var asset=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(path);
+var books=asset.GetComponentsInChildren<UnityEngine.Transform>(true).Where(t=>System.Text.RegularExpressions.Regex.IsMatch(t.name,@"^StudentV2_FloorTextbook_0[0-3]\.001$")).ToArray();
+report["bookRoots"]=new Newtonsoft.Json.Linq.JArray(books.Select(t=>t.name));
+var meshes=books.SelectMany(t=>t.GetComponentsInChildren<UnityEngine.MeshFilter>(true)).ToArray();
+report["meshes"]=meshes.Length;report["readable"]=meshes.Count(m=>m.sharedMesh!=null&&m.sharedMesh.isReadable);report["vertices"]=meshes.Sum(m=>m.sharedMesh.vertexCount);
+var pickups=new Newtonsoft.Json.Linq.JArray();
+for(int i=1;i<=3;i++){
+ var go=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentVisuals/PF_StudentVisual_student_weight_"+i+".prefab");
+ pickups.Add(new Newtonsoft.Json.Linq.JObject{["i"]=i,["renderers"]=new Newtonsoft.Json.Linq.JArray(go.GetComponentsInChildren<UnityEngine.MeshRenderer>(true).Select(r=>new Newtonsoft.Json.Linq.JObject{["name"]=r.name,["position"]=new Newtonsoft.Json.Linq.JArray(r.transform.position.x,r.transform.position.y,r.transform.position.z),["rotation"]=new Newtonsoft.Json.Linq.JArray(r.transform.rotation.x,r.transform.rotation.y,r.transform.rotation.z,r.transform.rotation.w),["scale"]=new Newtonsoft.Json.Linq.JArray(r.transform.lossyScale.x,r.transform.lossyScale.y,r.transform.lossyScale.z),["mesh"]=r.GetComponent<UnityEngine.MeshFilter>().sharedMesh.name,["materials"]=r.sharedMaterials.Length}))});
+}
+report["pickups"]=pickups;
+return report.ToString();

@@ -1,0 +1,76 @@
+工程自查报告
+日期：2026-10-15
+项目：E:/Portfolio4；Unity 6000.2.12f1
+开发与验证方式：Unity MCP。子审查仅只读检查源代码；场景和测试由主任务统一操作。
+
+本轮发现并修复
+
+P2 / 行李箱可以直接或间接搬运操作者
+复现1：先举起箱子，再落到箱上，使用摆放控制水平移动箱子，角色被一起带走。
+复现2：箱子承托已落稳的重物，角色站在重物边缘并举起箱子，再水平调整箱子。
+两条旧代码复现都使角色移动约0.4799995米；原逻辑仅在开始举起时检查直接脚下箱子。
+修复：沿玩家实际支撑链检查箱子，包括IWeightSupport重物链；
+在开始举起、移动、旋转、展开和合上前执行检查。举箱后落上箱子也不能继续自载。
+玩家仍可确认当前位置结束操作；已放置箱子的实体平台、搭桥和回收规则保持原有行为。
+
+P2 / 无法举起的箱子抢占有效交互
+复现1：玩家站箱上，旁边有可点燃草堆，最近箱子反复抢占E，草堆无法获得交互。
+复现2：箱子在墙另一侧，实际举起被阻挡，但CanInteract仍返回true并显示无效举起提示。
+修复：增加无副作用CanBeginHold；提示选择与TryBeginHold统一使用距离、视线、状态和支撑检查。
+
+文档 / 第二关终点说明过时
+Level02_使用说明仍写进入同场景AdultArrival；实际已配置加载Level03。
+已更正为：交付前须保留球棒、打火机、行李箱；交付后以Adult年龄进入Level03的3D房间，传递库存与进度。
+补充nextSceneName、requiredInventoryIds，以及当前行李箱支撑保护的操作说明。
+
+验证
+首次完整基线：EditMode 35/35；PlayMode 282/282；均0失败、0跳过。
+这说明原有套件未覆盖本轮发现的边界情况，不能仅据此前全绿认为没有问题。
+新增4条测试在修复前全部失败，并保留明确断言结果。
+人物/相机配置测试新增Level03，覆盖5个可玩场景；原先只遍历4个场景。
+修复后回归：受影响PlayMode专项61/61；最终EditMode 35/35；均0失败、0跳过。
+61项包含4条新增复现，以及行李箱搭桥、重物、交互、机关、球棒、第二关路线和人物/相机配置。
+按每条测试最新结果汇总，全量基线与专项复测共覆盖286条唯一PlayMode测试，均通过；
+加上35条EditMode，共321条唯一测试通过。这是两次PlayMode运行合并证据，不是修复后单次全量286项运行。
+最终控制台0错误、0警告；此前出现的D3D12警告仍列为环境待查事项。
+编辑器已恢复到自查前Level03场景的非运行状态，场景无未保存修改；后台运行和输入设置已恢复。
+
+场景与资源引用
+通过Unity序列化检查6个场景、37个项目预制体，共1873个对象：
+丢失脚本0；失效的已序列化对象引用0。
+范围为Assets/_MirrorOfLife/Scenes、Assets/Scenes和Assets/_MirrorOfLife/Prefabs。
+未将全部Synty示例预制体纳入业务场景验收，也不把可选空字段当作丢失引用。
+运行时代码、人物T-pose、M2道具及跨阶段进度另通过现有套件与代码审查检查。
+
+仍需处理的项目集成/环境事项
+1. 连续游戏入口尚未串联：Build Settings首个启用场景是TestScene，儿童终点只记录完成，未自动加载Level02。
+   当前各关可独立测试；是否改成儿童→学生→成人完整流程属于流程设计决定，本轮不擅自改变。
+2. MCP包依赖本机目录：Packages/manifest.json使用file:E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity。
+   当前环境可用，但项目迁移到没有该目录的机器时无法直接恢复依赖。
+   交付前应固定包版本并选择项目内嵌或其他可复现来源；本轮保留现有MCP连接配置。
+3. 自查开始时控制台存在d3d12: failed to wait for fence (258)。近期成人自查也记录过同类图形等待超时。
+   本次282项基线通过不代表图形驱动问题已修复；本轮没有切换图形API、修改驱动或重启编辑器。
+
+修改文件
+Assets/_MirrorOfLife/Scripts/Runtime/Items/SuitcaseController.cs
+Assets/_MirrorOfLife/Scripts/Runtime/Items/PortableSuitcase.cs
+Assets/_MirrorOfLife/Tests/PlayMode/SuitcasePlayTests.cs
+Assets/_MirrorOfLife/Tests/PlayMode/SchoolBoyVisualPlayTests.cs
+Assets/_MirrorOfLife/Tests/PlayMode/CinemachineRigPlayTests.cs
+Documentation/Level02_使用说明.txt
+Documentation/Level02_文件索引.txt
+本报告及相关验证结果。
+
+证据文件（本目录）
+ProjectSelfAudit_References_20261015.txt
+ProjectSelfAudit_EditMode_20261015_Results.json / .xml
+ProjectSelfAudit_Baseline_PlayMode_20261015_Results.json / .xml
+ProjectSelfAudit_Suitcase_Reproduction_20261015_Results.json / .xml
+ProjectSelfAudit_FinalFocused_PlayMode_20261015_Results.json / .xml
+ProjectSelfAudit_Final_EditMode_20261015_Results.json / .xml
+ProjectSelfAudit_FinalEvidence_20261015.json（按测试名保留最新结果，并归一人物配置测试的新旧名称）
+首次新增用例发现尚未刷新时出现0项空运行（Suitcase_BeforeFix）；该记录不计入通过数量。
+
+范围限制
+这是工程自动化回归、引用扫描和代码自查，不替代连续人工完整通关。
+本轮未生成或验证独立Windows发布包。

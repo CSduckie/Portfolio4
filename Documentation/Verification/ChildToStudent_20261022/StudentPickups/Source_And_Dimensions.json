@@ -1,0 +1,671 @@
+{
+  "blend": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Student\\Modules\\StudentPickups.blend",
+  "scene": "StudentPickup_Modules",
+  "axes": "Blender +Z up, -Y front; Unity +Y up, -Z front via (x,z,y)",
+  "origin": "Each root is identity at (0,0,0), bottom-center geometry; intentionally overlap until attached separately",
+  "sourceSHA256": "cc905afe1921c7acb265a02883491cae0d31288f43081d71a8c28ecc8f3c8d82",
+  "sourceUnchanged": true,
+  "gameplayComponentsAdded": false,
+  "collidersAdded": false,
+  "animationsAdded": false,
+  "modules": [
+    {
+      "root": "Visual_game_console",
+      "itemId": "game_console",
+      "source": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Childhood\\MirrorOfLife_ChildhoodRoom.blend :: Child_GBA_Handheld, original authored handheld geometry",
+      "boundsBlender": {
+        "min": [
+          -0.1599999964237213,
+          -0.03040776588022709,
+          0.0
+        ],
+        "max": [
+          0.1599999964237213,
+          0.03040776588022709,
+          0.17320388555526733
+        ],
+        "size": [
+          0.3199999928474426,
+          0.06081553176045418,
+          0.17320388555526733
+        ]
+      },
+      "sizeUnity": [
+        0.3199999928474426,
+        0.17320388555526733,
+        0.06081553176045418
+      ],
+      "suggestedColliderCenterUnity": [
+        0,
+        0.08660194277763367,
+        0
+      ],
+      "meshCount": 20,
+      "triangles": 624,
+      "meshes": [
+        "Student_Pickup_GBA_A",
+        "Student_Pickup_GBA_B",
+        "Student_Pickup_GBA_Dpad_Solid",
+        "Student_Pickup_GBA_LCD",
+        "Student_Pickup_GBA_PowerLED",
+        "Student_Pickup_GBA_ScreenBezel",
+        "Student_Pickup_GBA_ScreenHorizon",
+        "Student_Pickup_GBA_ScreenPixel_00",
+        "Student_Pickup_GBA_ScreenPixel_01",
+        "Student_Pickup_GBA_ScreenPixel_02",
+        "Student_Pickup_GBA_ScreenPixel_03",
+        "Student_Pickup_GBA_SelectStart_00",
+        "Student_Pickup_GBA_SelectStart_01",
+        "Student_Pickup_GBA_Shell",
+        "Student_Pickup_GBA_Shoulder_-1",
+        "Student_Pickup_GBA_Shoulder_1",
+        "Student_Pickup_GBA_Speaker_00",
+        "Student_Pickup_GBA_Speaker_01",
+        "Student_Pickup_GBA_Speaker_02",
+        "Student_Pickup_GBA_Speaker_03"
+      ],
+      "materials": [
+        "STUDENT_Pickup_Box_ink",
+        "STUDENT_Pickup_Box_label",
+        "STUDENT_Pickup_Box_teal",
+        "STUDENT_Pickup_GBA_Back",
+        "STUDENT_Pickup_GBA_Buttons",
+        "STUDENT_Pickup_GBA_Indigo",
+        "STUDENT_Pickup_GBA_Screen",
+        "STUDENT_Pickup_GameConsole_Charcoal",
+        "STUDENT_Pickup_GameConsole_Green",
+        "STUDENT_Pickup_GameConsole_Lid"
+      ]
+    },
+    {
+      "root": "Visual_lighter",
+      "itemId": "lighter",
+      "source": "Original low-poly geometry authored for StudentRoom",
+      "boundsBlender": {
+        "min": [
+          -0.023644067347049713,
+          -0.014745763503015041,
+          0.0
+        ],
+        "max": [
+          0.023644067347049713,
+          0.014745763503015041,
+          0.12000000476837158
+        ],
+        "size": [
+          0.047288134694099426,
+          0.029491527006030083,
+          0.12000000476837158
+        ]
+      },
+      "sizeUnity": [
+        0.047288134694099426,
+        0.12000000476837158,
+        0.029491527006030083
+      ],
+      "suggestedColliderCenterUnity": [
+        0,
+        0.06000000238418579,
+        0
+      ],
+      "meshCount": 10,
+      "triangles": 392,
+      "meshes": [
+        "Student_Lighter_Base",
+        "Student_Lighter_Body",
+        "Student_Lighter_Collar",
+        "Student_Lighter_Outlet",
+        "Student_Lighter_Striker",
+        "Student_Lighter_ThumbLever",
+        "Student_Lighter_Vent_00",
+        "Student_Lighter_Vent_01",
+        "Student_Lighter_Vent_02",
+        "Student_Lighter_WindGuard"
+      ],
+      "materials": [
+        "STUDENT_Pickup_BrushedSteel",
+        "STUDENT_Pickup_Charcoal",
+        "STUDENT_Pickup_LighterCoral",
+        "STUDENT_Pickup_SuitcaseTrim"
+      ]
+    },
+    {
+      "root": "Visual_baseball_bat",
+      "itemId": "baseball_bat",
+      "source": "Original low-poly turned wooden bat, no external model found",
+      "boundsBlender": {
+        "min": [
+          -0.03991130739450455,
+          -0.03936108946800232,
+          0.0
+        ],
+        "max": [
+          0.03991130739450455,
+          0.03936108946800232,
+          0.9000000357627869
+        ],
+        "size": [
+          0.0798226147890091,
+          0.07872217893600464,
+          0.9000000357627869
+        ]
+      },
+      "sizeUnity": [
+        0.0798226147890091,
+        0.9000000357627869,
+        0.07872217893600464
+      ],
+      "suggestedColliderCenterUnity": [
+        0,
+        0.45000001788139343,
+        0
+      ],
+      "meshCount": 18,
+      "triangles": 1600,
+      "meshes": [
+        "Student_Bat_GripBand_00",
+        "Student_Bat_GripBand_01",
+        "Student_Bat_GripBand_02",
+        "Student_Bat_GripBand_03",
+        "Student_Bat_GripBand_04",
+        "Student_Bat_GripBand_05",
+        "Student_Bat_GripBand_06",
+        "Student_Bat_GripBand_07",
+        "Student_Bat_GripBand_08",
+        "Student_Bat_GripBand_09",
+        "Student_Bat_GripBand_10",
+        "Student_Bat_GripBand_11",
+        "Student_Bat_GripCuff",
+        "Student_Bat_Label",
+        "Student_Bat_LabelMark_00",
+        "Student_Bat_LabelMark_01",
+        "Student_Bat_TopEnd",
+        "Student_Bat_Wood"
+      ],
+      "materials": [
+        "STUDENT_Pickup_BatEndGrain",
+        "STUDENT_Pickup_BatGrip",
+        "STUDENT_Pickup_BatWarmWood",
+        "STUDENT_Pickup_Charcoal",
+        "STUDENT_Pickup_SuitcaseTrim"
+      ]
+    },
+    {
+      "root": "Visual_suitcase",
+      "itemId": "suitcase",
+      "source": "Original low-poly carry suitcase, independent from portable-platform gameplay prefab",
+      "boundsBlender": {
+        "min": [
+          -0.32499998807907104,
+          -0.1274656057357788,
+          0.0
+        ],
+        "max": [
+          0.32499998807907104,
+          0.1274656057357788,
+          0.5
+        ],
+        "size": [
+          0.6499999761581421,
+          0.2549312114715576,
+          0.5
+        ]
+      },
+      "sizeUnity": [
+        0.6499999761581421,
+        0.5,
+        0.2549312114715576
+      ],
+      "suggestedColliderCenterUnity": [
+        0,
+        0.25,
+        0
+      ],
+      "meshCount": 18,
+      "triangles": 780,
+      "meshes": [
+        "Student_Suitcase_Body",
+        "Student_Suitcase_Corner_-0.207_0.046",
+        "Student_Suitcase_Corner_-0.207_0.427",
+        "Student_Suitcase_Corner_0.207_0.046",
+        "Student_Suitcase_Corner_0.207_0.427",
+        "Student_Suitcase_Foot_-0.244",
+        "Student_Suitcase_Foot_0.244",
+        "Student_Suitcase_Handle",
+        "Student_Suitcase_HandleMount_-0.075",
+        "Student_Suitcase_HandleMount_0.075",
+        "Student_Suitcase_Latch_-0.207",
+        "Student_Suitcase_Latch_0.207",
+        "Student_Suitcase_LeatherStrap_-0.207",
+        "Student_Suitcase_LeatherStrap_0.207",
+        "Student_Suitcase_MiddleSeam",
+        "Student_Suitcase_Tag",
+        "Student_Suitcase_TagLine_00",
+        "Student_Suitcase_TagLine_01"
+      ],
+      "materials": [
+        "STUDENT_Pickup_AgedBrass",
+        "STUDENT_Pickup_Rubber",
+        "STUDENT_Pickup_SuitcaseBlueGrey",
+        "STUDENT_Pickup_SuitcaseLabel",
+        "STUDENT_Pickup_SuitcaseTrim"
+      ]
+    },
+    {
+      "root": "Visual_student_weight_1",
+      "itemId": "student_weight_1",
+      "source": "Original low-poly balance weight with geometric 1 tally marks",
+      "boundsBlender": {
+        "min": [
+          -0.125,
+          -0.125,
+          0.0
+        ],
+        "max": [
+          0.125,
+          0.125,
+          0.2800000011920929
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.2800000011920929
+        ]
+      },
+      "sizeUnity": [
+        0.25,
+        0.2800000011920929,
+        0.25
+      ],
+      "suggestedColliderCenterUnity": [
+        0,
+        0.14000000059604645,
+        0
+      ],
+      "meshCount": 1,
+      "triangles": 572,
+      "meshes": [
+        "Student_Weight_1_CompleteMesh"
+      ],
+      "materials": [
+        "STUDENT_Pickup_EngravedMarks",
+        "STUDENT_Pickup_WeightCopper",
+        "STUDENT_Pickup_WeightDarkMetal"
+      ]
+    },
+    {
+      "root": "Visual_student_weight_2",
+      "itemId": "student_weight_2",
+      "source": "Original low-poly balance weight with geometric 2 tally marks",
+      "boundsBlender": {
+        "min": [
+          -0.125,
+          -0.125,
+          0.0
+        ],
+        "max": [
+          0.125,
+          0.125,
+          0.2800000011920929
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.2800000011920929
+        ]
+      },
+      "sizeUnity": [
+        0.25,
+        0.2800000011920929,
+        0.25
+      ],
+      "suggestedColliderCenterUnity": [
+        0,
+        0.14000000059604645,
+        0
+      ],
+      "meshCount": 1,
+      "triangles": 616,
+      "meshes": [
+        "Student_Weight_2_CompleteMesh"
+      ],
+      "materials": [
+        "STUDENT_Pickup_AgedBrass",
+        "STUDENT_Pickup_EngravedMarks",
+        "STUDENT_Pickup_WeightDarkMetal"
+      ]
+    },
+    {
+      "root": "Visual_student_weight_3",
+      "itemId": "student_weight_3",
+      "source": "Original low-poly balance weight with geometric 3 tally marks",
+      "boundsBlender": {
+        "min": [
+          -0.125,
+          -0.125,
+          0.0
+        ],
+        "max": [
+          0.125,
+          0.125,
+          0.2800000011920929
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.2800000011920929
+        ]
+      },
+      "sizeUnity": [
+        0.25,
+        0.2800000011920929,
+        0.25
+      ],
+      "suggestedColliderCenterUnity": [
+        0,
+        0.14000000059604645,
+        0
+      ],
+      "meshCount": 1,
+      "triangles": 660,
+      "meshes": [
+        "Student_Weight_3_CompleteMesh"
+      ],
+      "materials": [
+        "STUDENT_Pickup_EngravedMarks",
+        "STUDENT_Pickup_WeightCopper",
+        "STUDENT_Pickup_WeightDarkMetal"
+      ]
+    }
+  ],
+  "materials": {
+    "STUDENT_Pickup_GBA_Buttons": {
+      "baseColorLinear": [
+        0.07036009430885315,
+        0.0802198201417923,
+        0.11697066575288773,
+        1.0
+      ],
+      "roughness": 0.6600000262260437,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_GBA_Buttons",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_GBA_Screen": {
+      "baseColorLinear": [
+        0.28314873576164246,
+        0.3967552185058594,
+        0.30054378509521484,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_GBA_Screen",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_GameConsole_Green": {
+      "baseColorLinear": [
+        0.23839756846427917,
+        0.4125426113605499,
+        0.28314873576164246,
+        1.0
+      ],
+      "roughness": 0.6600000262260437,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_GameConsole_Green",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_GameConsole_Charcoal": {
+      "baseColorLinear": [
+        0.03688944876194,
+        0.04666508734226227,
+        0.061246052384376526,
+        1.0
+      ],
+      "roughness": 0.6600000262260437,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_GameConsole_Charcoal",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_Box_teal": {
+      "baseColorLinear": [
+        0.11443537473678589,
+        0.28744083642959595,
+        0.31398871541023254,
+        1.0
+      ],
+      "roughness": 0.8999999761581421,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_Box_teal",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_Box_ink": {
+      "baseColorLinear": [
+        0.04666508734226227,
+        0.10224173218011856,
+        0.11697066575288773,
+        1.0
+      ],
+      "roughness": 0.8999999761581421,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_Box_ink",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_Box_label": {
+      "baseColorLinear": [
+        0.8148465752601624,
+        0.7758222222328186,
+        0.6444796919822693,
+        1.0
+      ],
+      "roughness": 0.8999999761581421,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_Box_label",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_GBA_Indigo": {
+      "baseColorLinear": [
+        0.16513219475746155,
+        0.13013647496700287,
+        0.33716362714767456,
+        1.0
+      ],
+      "roughness": 0.6600000262260437,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_GBA_Indigo",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_GBA_Back": {
+      "baseColorLinear": [
+        0.08228270709514618,
+        0.06847816705703735,
+        0.19120168685913086,
+        1.0
+      ],
+      "roughness": 0.6600000262260437,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_GBA_Back",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_GameConsole_Lid": {
+      "baseColorLinear": [
+        0.577580451965332,
+        0.5840784311294556,
+        0.5394794940948486,
+        1.0
+      ],
+      "roughness": 0.6600000262260437,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": "CHILD_GameConsole_Lid",
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_SuitcaseTrim": {
+      "baseColorLinear": [
+        0.1384316086769104,
+        0.08650045841932297,
+        0.05448027700185776,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_LighterCoral": {
+      "baseColorLinear": [
+        0.4793201684951782,
+        0.14702726900577545,
+        0.09084171056747437,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_BrushedSteel": {
+      "baseColorLinear": [
+        0.38642942905426025,
+        0.423267662525177,
+        0.4019777774810791,
+        1.0
+      ],
+      "roughness": 0.3799999952316284,
+      "metallic": 0.699999988079071,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_Charcoal": {
+      "baseColorLinear": [
+        0.040915198624134064,
+        0.05780543014407158,
+        0.0666259378194809,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_BatGrip": {
+      "baseColorLinear": [
+        0.09084171056747437,
+        0.11953842639923096,
+        0.11953842639923096,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_BatEndGrain": {
+      "baseColorLinear": [
+        0.5647115111351013,
+        0.366252601146698,
+        0.18782077729701996,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_BatWarmWood": {
+      "baseColorLinear": [
+        0.4793201684951782,
+        0.2581828534603119,
+        0.09758734703063965,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_SuitcaseBlueGrey": {
+      "baseColorLinear": [
+        0.12213877588510513,
+        0.20507873594760895,
+        0.22322796285152435,
+        1.0
+      ],
+      "roughness": 0.8299999833106995,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_Rubber": {
+      "baseColorLinear": [
+        0.03433980792760849,
+        0.0382043719291687,
+        0.04373503103852272,
+        1.0
+      ],
+      "roughness": 0.9200000166893005,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_AgedBrass": {
+      "baseColorLinear": [
+        0.46207699179649353,
+        0.32314321398735046,
+        0.13013647496700287,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.6200000047683716,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_SuitcaseLabel": {
+      "baseColorLinear": [
+        0.6583748459815979,
+        0.5972017645835876,
+        0.4677838087081909,
+        1.0
+      ],
+      "roughness": 0.9200000166893005,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_WeightDarkMetal": {
+      "baseColorLinear": [
+        0.0802198201417923,
+        0.10702310502529144,
+        0.10702310502529144,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.5,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_WeightCopper": {
+      "baseColorLinear": [
+        0.3915724754333496,
+        0.2015562504529953,
+        0.08437620848417282,
+        1.0
+      ],
+      "roughness": 0.6000000238418579,
+      "metallic": 0.5,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    },
+    "STUDENT_Pickup_EngravedMarks": {
+      "baseColorLinear": [
+        0.03433980792760849,
+        0.04970656707882881,
+        0.05126945674419403,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "copiedFromChildhoodMaterial": null,
+      "usedImageTextures": []
+    }
+  }
+}

@@ -1,0 +1,86 @@
+// Read-only Unity MCP CodePath: use the existing production Extract method, in memory only.
+// It creates transient AnimationClips and preview objects, then destroys all of them.
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required");
+var integration=typeof(MirrorOfLife.Editor.AdultRoomFurnitureIntegration);
+var extract=integration.GetMethod("Extract",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+if(extract==null) throw new System.Exception("Production Extract unavailable");
+var manifest=UnityEngine.JsonUtility.FromJson<MirrorOfLife.Editor.AdultRoomFurnitureIntegration.Manifest>(System.IO.File.ReadAllText("ArtSource/SharedRoom/Adult/UnityExport/Furniture_Animations.json"));
+var reports=new Newtonsoft.Json.Linq.JArray();
+var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+try
+{
+    foreach(var part in manifest.parts)
+    {
+        var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_"+part.id+".prefab");
+        var a=UnityEngine.Object.Instantiate(prefab);var b=UnityEngine.Object.Instantiate(prefab);
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(a,preview);UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(b,preview);
+        try
+        {
+            foreach(var anim in a.GetComponentsInChildren<UnityEngine.Animator>(true)) anim.enabled=false;
+            foreach(var anim in b.GetComponentsInChildren<UnityEngine.Animator>(true)) anim.enabled=false;
+            var ar=a.transform.Find("AssetRoot");var br=b.transform.Find("AssetRoot");var am=ar.Find("Motion");var bm=br.Find("Motion");
+            var assets=UnityEditor.AssetDatabase.LoadAllAssetsAtPath("Assets/_MirrorOfLife/Art/AdultRoom/"+part.model);
+            foreach(string suffix in new[]{"Open","Close"})
+            {
+                string take=suffix=="Open"?part.openTake:part.closeTake;
+                UnityEngine.AnimationClip source=null;int count=0;
+                foreach(var asset in assets) { var c=asset as UnityEngine.AnimationClip;if(c!=null&&(c.name==take||c.name.EndsWith("|"+take,System.StringComparison.Ordinal))){source=c;count++;} }
+                if(count!=1)throw new System.Exception("Wrong imported take count");
+                var retained=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.AnimationClip>("Assets/_MirrorOfLife/Art/AdultRoom/AnimatedFurniture/Animations/"+part.id+"_"+suffix+".anim");
+                UnityEngine.AnimationClip fresh=null;
+                try
+                {
+                    fresh=(UnityEngine.AnimationClip)extract.Invoke(null,new object[]{source,part,suffix});
+                    var xbindings=UnityEditor.AnimationUtility.GetCurveBindings(fresh);var ybindings=UnityEditor.AnimationUtility.GetCurveBindings(retained);
+                    var differences=new Newtonsoft.Json.Linq.JArray();int keyCount=0;double maxKeyNumericDelta=0;
+                    if(xbindings.Length!=ybindings.Length)differences.Add("Binding count differs");
+                    foreach(var xb in xbindings)
+                    {
+                        bool found=false;var yb=new UnityEditor.EditorCurveBinding();
+                        foreach(var candidate in ybindings)if(candidate.path==xb.path&&candidate.type==xb.type&&candidate.propertyName==xb.propertyName){yb=candidate;found=true;break;}
+                        string name=xb.path+"|"+xb.type.FullName+"|"+xb.propertyName;
+                        if(!found){differences.Add("Missing retained binding: "+name);continue;}
+                        var xc=UnityEditor.AnimationUtility.GetEditorCurve(fresh,xb);var yc=UnityEditor.AnimationUtility.GetEditorCurve(retained,yb);
+                        var xk=xc.keys;var yk=yc.keys;
+                        if(xk.Length!=yk.Length){differences.Add("Key count differs: "+name);continue;}
+                        for(int key=0;key<xk.Length;key++)
+                        {
+                            keyCount++;
+                            var x=xk[key];var y=yk[key];
+                            var xv=new[]{x.time,x.value,x.inTangent,x.outTangent,x.inWeight,x.outWeight};var yv=new[]{y.time,y.value,y.inTangent,y.outTangent,y.inWeight,y.outWeight};
+                            string[] fields={"time","value","inTangent","outTangent","inWeight","outWeight"};
+                            for(int field=0;field<xv.Length;field++)if(xv[field]!=yv[field])
+                            {
+                                double delta=System.Math.Abs((double)xv[field]-yv[field]);maxKeyNumericDelta=System.Math.Max(maxKeyNumericDelta,delta);
+                                differences.Add(new Newtonsoft.Json.Linq.JObject{["binding"]=name,["key"]=key,["field"]=fields[field],["fresh"]=xv[field],["retained"]=yv[field],["absoluteDelta"]=delta});
+                            }
+                            if(x.weightedMode!=y.weightedMode)differences.Add("WeightedMode differs: "+name+" key "+key);
+                            if(UnityEditor.AnimationUtility.GetKeyLeftTangentMode(xc,key)!=UnityEditor.AnimationUtility.GetKeyLeftTangentMode(yc,key)||UnityEditor.AnimationUtility.GetKeyRightTangentMode(xc,key)!=UnityEditor.AnimationUtility.GetKeyRightTangentMode(yc,key))differences.Add("Tangent mode differs: "+name+" key "+key);
+                        }
+                    }
+                    double maxAngle=0;float maxPosition=0,maxScale=0;
+                    for(int frame=0;frame<=15;frame++)
+                    {
+                        fresh.SampleAnimation(ar.gameObject,frame/24f);retained.SampleAnimation(br.gameObject,frame/24f);
+                        maxPosition=UnityEngine.Mathf.Max(maxPosition,UnityEngine.Vector3.Distance(am.localPosition,bm.localPosition));maxScale=UnityEngine.Mathf.Max(maxScale,UnityEngine.Vector3.Distance(am.localScale,bm.localScale));
+                        var qa=am.localRotation;var qb=bm.localRotation;double ax=qa.x,ay=qa.y,az=qa.z,aw=qa.w,bx=qb.x,by=qb.y,bz=qb.z,bw=qb.w;
+                        double an=System.Math.Sqrt(ax*ax+ay*ay+az*az+aw*aw),bn=System.Math.Sqrt(bx*bx+by*by+bz*bz+bw*bw),dot=ax*bx+ay*by+az*bz+aw*bw;
+                        if(an<1e-12||bn<1e-12)throw new System.Exception("Invalid quaternion");double sign=dot<0?-1:1;
+                        double dx=ax/an-sign*bx/bn,dy=ay/an-sign*by/bn,dz=az/an-sign*bz/bn,dw=aw/an-sign*bw/bn;
+                        double sx=ax/an+sign*bx/bn,sy=ay/an+sign*by/bn,sz=az/an+sign*bz/bn,sw=aw/an+sign*bw/bn;
+                        double angle=4*System.Math.Atan2(System.Math.Sqrt(dx*dx+dy*dy+dz*dz+dw*dw),System.Math.Sqrt(sx*sx+sy*sy+sz*sz+sw*sw))*180/System.Math.PI;maxAngle=System.Math.Max(maxAngle,angle);
+                    }
+                    reports.Add(new Newtonsoft.Json.Linq.JObject{["id"]=part.id,["take"]=suffix,["sourceName"]=source.name,["freshLength"]=fresh.length,["retainedLength"]=retained.length,["freshWrap"]=fresh.wrapMode.ToString(),["retainedWrap"]=retained.wrapMode.ToString(),["bindingCount"]=xbindings.Length,["keysCompared"]=keyCount,["exactKeyDataAndBindingEquality"]=differences.Count==0,["differenceCount"]=differences.Count,["maxKeyNumericDelta"]=maxKeyNumericDelta,["differences"]=differences,["sampledFreshVsRetainedMaximumPositionError"]=maxPosition,["sampledFreshVsRetainedMaximumScaleError"]=maxScale,["sampledFreshVsRetainedMaximumNormalizedAngleDegrees"]=maxAngle});
+                }
+                finally{if(fresh!=null)UnityEngine.Object.DestroyImmediate(fresh);}
+            }
+        }
+        finally{UnityEngine.Object.DestroyImmediate(a);UnityEngine.Object.DestroyImmediate(b);}
+    }
+}
+finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}
+var result=new Newtonsoft.Json.Linq.JObject{["productionMethod"]=integration.FullName+".Extract",["previewOnly"]=true,["clips"]=reports};
+string output="Documentation/Verification/AdultCorner_20261023/UnityPreparation/FurnitureProductionExtractionComparison.json";
+System.IO.File.WriteAllText(output,result.ToString(Newtonsoft.Json.Formatting.Indented));
+var summary=new Newtonsoft.Json.Linq.JArray();foreach(Newtonsoft.Json.Linq.JObject r in reports)summary.Add(new Newtonsoft.Json.Linq.JObject{["id"]=r["id"],["take"]=r["take"],["exactKeyDataAndBindingEquality"]=r["exactKeyDataAndBindingEquality"],["differenceCount"]=r["differenceCount"],["maxKeyNumericDelta"]=r["maxKeyNumericDelta"],["angleDegrees"]=r["sampledFreshVsRetainedMaximumNormalizedAngleDegrees"],["positionError"]=r["sampledFreshVsRetainedMaximumPositionError"],["scaleError"]=r["sampledFreshVsRetainedMaximumScaleError"]});
+return new{path=output,clips=summary};

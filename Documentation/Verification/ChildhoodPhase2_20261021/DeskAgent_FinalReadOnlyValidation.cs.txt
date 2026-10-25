@@ -1,0 +1,396 @@
+// execute_code METHOD BODY. CodeDom-compatible C# 6 lambdas; no local functions.
+// Read-only: no scene mutation, animation sampling, play-mode toggle, or file writes.
+// Run after refresh/rebind, with Level1TestScene active and play mode STOPPED.
+// The authored CLOSED pose is required. Open-state animation QA is separate.
+// Reads current source manifests, not Assets copies or another agent's scripts.
+var output = new Newtonsoft.Json.Linq.JObject();
+var checks = new Newtonsoft.Json.Linq.JArray();
+var failures = new Newtonsoft.Json.Linq.JArray();
+var warnings = new Newtonsoft.Json.Linq.JArray();
+output["checks"] = checks;
+output["failures"] = failures;
+output["warnings"] = warnings;
+output["sceneMutation"] = false;
+output["closedPoseRequired"] = true;
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+output["scene"] = scene.path;
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.name != "Level1TestScene")
+{
+    output["success"] = false;
+    failures.Add("Run only in stopped Edit Mode with Level1TestScene active.");
+    return output.ToString(Newtonsoft.Json.Formatting.Indented);
+}
+string sourceDir = "E:/Portfolio4/ArtSource/SharedRoom/Childhood/";
+string verifyDir = "E:/Portfolio4/Documentation/Verification/ChildhoodPhase2_20261021/";
+var layout = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(sourceDir + "UnityFullRoom/Room_Layout.json"));
+var additions = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(sourceDir + "UnityAdditions/Additions_Manifest.json"));
+var independent = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(sourceDir + "UnityIndependent/Independent_Animations.json"));
+var source = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(verifyDir + "Source_Phase2_Report.json"));
+var all = new System.Collections.Generic.List<Transform>();
+foreach (var root in scene.GetRootGameObjects()) all.AddRange(root.GetComponentsInChildren<Transform>(true));
+var sourceObjects = new System.Collections.Generic.Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+foreach (var item in layout["objects"]) sourceObjects[(string)item["sourceName"]] = item;
+
+System.Func<Newtonsoft.Json.Linq.JToken, Vector3> Vec = token =>
+{
+    return token.Type == Newtonsoft.Json.Linq.JTokenType.Array
+        ? new Vector3((float)token[0], (float)token[1], (float)token[2])
+        : new Vector3((float)token["x"], (float)token["y"], (float)token["z"]);
+};
+System.Func<Vector3, Newtonsoft.Json.Linq.JArray> V = value => new Newtonsoft.Json.Linq.JArray(value.x, value.y, value.z);
+System.Func<Bounds, Newtonsoft.Json.Linq.JObject> Pack = value =>
+{
+    return new Newtonsoft.Json.Linq.JObject { ["center"] = V(value.center), ["size"] = V(value.size),
+        ["min"] = V(value.min), ["max"] = V(value.max) };
+};
+System.Func<Vector3, float> MaxAbs = value => Mathf.Max(Mathf.Abs(value.x), Mathf.Abs(value.y), Mathf.Abs(value.z));
+System.Action<string, bool, Newtonsoft.Json.Linq.JObject> Check = (label, pass, details) =>
+{
+    details["label"] = label; details["pass"] = pass; checks.Add(details);
+    if (!pass) failures.Add(label);
+};
+System.Func<Transform, string, Transform> Find = (under, name) =>
+{
+    Transform found = null;
+    foreach (var t in all)
+        if (t.name == name && (under == null || t == under || t.IsChildOf(under)))
+        {
+            if (found != null) { failures.Add("Ambiguous scene target: " + name); return null; }
+            found = t;
+        }
+    return found;
+};
+System.Func<Transform, string> PathOf = t =>
+{
+    if (t == null) return "<missing>";
+    string path = t.name;
+    for (var p = t.parent; p != null; p = p.parent) path = p.name + "/" + path;
+    return path;
+};
+System.Func<Transform, bool, Renderer[]> MeshRenderersFiltered = (t, visibleOnly) =>
+{
+    var selected = new System.Collections.Generic.List<Renderer>();
+    if (t != null)
+        foreach (var r in t.GetComponentsInChildren<Renderer>(true))
+            if ((r is MeshRenderer || r is SkinnedMeshRenderer) &&
+                (!visibleOnly || (r.enabled && r.gameObject.activeInHierarchy))) selected.Add(r);
+    return selected.ToArray();
+};
+System.Func<Transform, Renderer[]> MeshRenderers = t => MeshRenderersFiltered(t, false);
+System.Func<Renderer[], Bounds?> Measure = renderers =>
+{
+    if (renderers.Length == 0) return null;
+    Bounds value = renderers[0].bounds;
+    for (int i = 1; i < renderers.Length; ++i) value.Encapsulate(renderers[i].bounds);
+    return value;
+};
+System.Func<string, Bounds> SourceBounds = name =>
+{
+    // Source report is Blender world AABB; Unity = (Blender x,z,y).
+    var token = source["bounds"][name];
+    var c = Vec(token["center"]); var s = Vec(token["size"]);
+    return new Bounds(new Vector3(c.x, c.z, c.y), new Vector3(s.x, s.z, s.y));
+};
+System.Func<Bounds, Matrix4x4, Bounds> TransformBounds = (local, matrix) =>
+{
+    var result = new Bounds(matrix.MultiplyPoint3x4(local.min), Vector3.zero);
+    for (int x = 0; x != 2; ++x) for (int y = 0; y != 2; ++y) for (int z = 0; z != 2; ++z)
+        result.Encapsulate(matrix.MultiplyPoint3x4(new Vector3(x == 0 ? local.min.x : local.max.x,
+            y == 0 ? local.min.y : local.max.y, z == 0 ? local.min.z : local.max.z)));
+    return result;
+};
+System.Func<Newtonsoft.Json.Linq.JToken, Matrix4x4> Placement = entry =>
+{
+    var q = entry["rotationUnity"];
+    return Matrix4x4.TRS(Vec(entry["positionUnity"]),
+        new Quaternion((float)q["x"], (float)q["y"], (float)q["z"], (float)q["w"]), Vec(entry["scaleUnity"]));
+};
+System.Action<string, Transform, Bounds, float> CheckBounds = (label, target, expected, tolerance) =>
+{
+    var renderers = MeshRenderers(target); var measured = Measure(renderers);
+    var data = new Newtonsoft.Json.Linq.JObject { ["path"] = PathOf(target), ["expected"] = Pack(expected),
+        ["rendererCount"] = renderers.Length, ["toleranceMeters"] = tolerance };
+    bool pass = false;
+    if (measured.HasValue)
+    {
+        data["observed"] = Pack(measured.Value);
+        float error = Mathf.Max(MaxAbs(measured.Value.center - expected.center), MaxAbs(measured.Value.size - expected.size));
+        data["maxCenterOrSizeErrorMeters"] = error; pass = error <= tolerance;
+    }
+    Check(label, pass, data);
+};
+System.Action<string, Transform, Newtonsoft.Json.Linq.JToken> CheckPlacement = (label, target, expected) =>
+{
+    var m = Placement(expected); var p = Vec(expected["positionUnity"]); var s = Vec(expected["scaleUnity"]);
+    var data = new Newtonsoft.Json.Linq.JObject { ["path"] = PathOf(target), ["expectedPosition"] = V(p), ["expectedScale"] = V(s) };
+    bool pass = target != null;
+    if (target != null)
+    {
+        data["position"] = V(target.position); data["lossyScale"] = V(target.lossyScale);
+        data["rotationErrorDegrees"] = Quaternion.Angle(target.rotation, m.rotation);
+        pass = MaxAbs(target.position - p) < .002f && MaxAbs(target.lossyScale - s) < .0005f &&
+            Quaternion.Angle(target.rotation, m.rotation) < .05f;
+    }
+    Check(label, pass, data);
+};
+
+var room = Find(null, "_ChildhoodRoom_Model");
+var addRoot = Find(null, "_ChildhoodAdditions");
+var staticRoom = Find(room, "StaticRoom");
+if (room == null || addRoot == null || staticRoom == null)
+{
+    failures.Add("Missing _ChildhoodRoom_Model / StaticRoom / _ChildhoodAdditions.");
+    output["success"] = false; return output.ToString(Newtonsoft.Json.Formatting.Indented);
+}
+System.Func<string, Transform> Static = name =>
+{
+    return sourceObjects.ContainsKey(name) ? Find(staticRoom, (string)sourceObjects[name]["exportName"]) : null;
+};
+foreach (string name in new[] { "Floor_OakPlanks", "Room_Roof_Optional", "Bed_Main", "Chair_Desk", "Child_Bookshelf_Root", "Mirror_Surface" })
+    CheckBounds("StaticRoom source world bounds / " + name, Static(name), SourceBounds(name), .005f);
+var floorBounds = Measure(MeshRenderers(Static("Floor_OakPlanks")));
+var roofBounds = Measure(MeshRenderers(Static("Room_Roof_Optional")));
+Check("Finished floor and ceiling height", floorBounds.HasValue && roofBounds.HasValue &&
+      Mathf.Abs(floorBounds.Value.max.y-.015f)<.001f && Mathf.Abs(roofBounds.Value.min.y-4.72425f)<.002f,
+      new Newtonsoft.Json.Linq.JObject { ["expectedFloorTop"] = .015, ["expectedRoofBottom"] = 4.72425 });
+bool roofVisible = true;
+foreach (var r in MeshRenderers(Static("Room_Roof_Optional"))) roofVisible &= r.enabled && r.gameObject.activeInHierarchy;
+Check("Roof enabled for Unity game", roofVisible && Static("Room_Roof_Optional") != null, new Newtonsoft.Json.Linq.JObject());
+
+var independentById = new System.Collections.Generic.Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+foreach (var g in independent["groups"]) independentById[(string)g["id"]] = g;
+var layoutGroupsById = new System.Collections.Generic.Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+foreach (var g in layout["groups"]) layoutGroupsById[(string)g["id"]] = g;
+foreach (var g in layout["groups"])
+{
+    string id = (string)g["id"];
+    Transform wrapper = null;
+    if ((bool)g["instantiateAsRoomRoot"])
+    {
+        wrapper = room.Find(id);
+        CheckPlacement("Independent wrapper placement / " + id, wrapper, g);
+    }
+    else
+    {
+        // Importer Mount(): child wrapper is identity relative to its declared
+        // socket. NormalizeMountedFrame(): child's AssetRoot is also identity.
+        // The socket already inherits the cabinet FBX +90X conversion. Comparing
+        // the child wrapper's world rotation to standalone manifest TRS is wrong.
+        string parentId = (string)g["parentGroupId"];
+        var parentWrapper = room.Find(parentId);
+        var parentFrame = parentWrapper != null ? parentWrapper.Find("AssetRoot") : null;
+        string socketName = null;
+        if (layoutGroupsById.ContainsKey(parentId))
+            foreach (var attachment in layoutGroupsById[parentId]["attachments"])
+                if ((string)attachment["groupId"] == id) socketName = (string)attachment["socket"];
+        var socket = parentFrame != null && socketName != null ? parentFrame.Find(socketName) : null;
+        wrapper = socket != null ? socket.Find(id) : null;
+        var frame = wrapper != null ? wrapper.Find("AssetRoot") : null;
+        var mountData = new Newtonsoft.Json.Linq.JObject { ["path"] = PathOf(wrapper),
+            ["declaredParent"] = parentId, ["declaredSocket"] = socketName,
+            ["socketPath"] = PathOf(socket), ["normalizedAssetRoot"] = PathOf(frame),
+            ["expectedPosition"] = V(Vec(g["positionUnity"])), ["expectedScale"] = V(Vec(g["scaleUnity"])) };
+        bool mountPass = wrapper != null && frame != null && socket != null && parentFrame != null;
+        if (mountPass)
+        {
+            mountData["position"] = V(wrapper.position); mountData["lossyScale"] = V(wrapper.lossyScale);
+            mountData["wrapperLocalPosition"] = V(wrapper.localPosition);
+            mountData["wrapperLocalRotationErrorDegrees"] = Quaternion.Angle(wrapper.localRotation, Quaternion.identity);
+            mountData["wrapperLocalScale"] = V(wrapper.localScale);
+            mountData["assetRootLocalPosition"] = V(frame.localPosition);
+            mountData["assetRootLocalRotationErrorDegrees"] = Quaternion.Angle(frame.localRotation, Quaternion.identity);
+            mountData["assetRootLocalScale"] = V(frame.localScale);
+            mountData["parentFrameAxisErrorDegrees"] = Quaternion.Angle(parentFrame.localRotation, Quaternion.Euler(90f, 0f, 0f));
+            mountPass = wrapper.parent == socket && socket.parent == parentFrame && frame.parent == wrapper &&
+                MaxAbs(wrapper.localPosition)<.0002f && Quaternion.Angle(wrapper.localRotation, Quaternion.identity)<.05f &&
+                MaxAbs(wrapper.localScale-Vector3.one)<.0002f &&
+                MaxAbs(frame.localPosition)<.0002f && Quaternion.Angle(frame.localRotation, Quaternion.identity)<.05f &&
+                MaxAbs(frame.localScale-Vector3.one)<.0002f &&
+                MaxAbs(parentFrame.localPosition)<.0002f && MaxAbs(parentFrame.localScale-Vector3.one)<.0002f &&
+                Quaternion.Angle(parentFrame.localRotation, Quaternion.Euler(90f, 0f, 0f))<.05f &&
+                MaxAbs(wrapper.position-Vec(g["positionUnity"]))<.002f &&
+                MaxAbs(wrapper.lossyScale-Vec(g["scaleUnity"]))<.0005f;
+        }
+        Check("Mounted wrapper/socket/normalized AssetRoot contract / " + id, mountPass, mountData);
+    }
+    var normalized = independentById[id];
+    var local = new Bounds(Vec(normalized["expectedBoundsCenterUnity"]), Vec(normalized["expectedBoundsSizeUnity"]));
+    CheckBounds("Independent closed assembly / " + id, wrapper, TransformBounds(local, Placement(g)), .01f);
+}
+foreach (var model in additions["models"])
+{
+    string id = (string)model["id"];
+    // An imported model clone may share the wrapper's name; the outer wrapper
+    // is the manifest-placement owner and is always a DIRECT additions child.
+    var wrapper = addRoot.Find(id);
+    var b = model["expectedBounds"];
+    CheckPlacement("Addition wrapper placement / " + id, wrapper, model);
+    CheckBounds("Addition closed assembly / " + id, wrapper,
+        TransformBounds(new Bounds(Vec(b["centerUnity"]), Vec(b["sizeUnity"])), Placement(model)), .01f);
+    Check("Addition renderer count / " + id, MeshRenderers(wrapper).Length == (int)model["meshCount"],
+        new Newtonsoft.Json.Linq.JObject { ["expected"] = (int)model["meshCount"], ["observed"] = MeshRenderers(wrapper).Length });
+}
+
+// Source frame is checked separately from the backing and brass strips.
+var frameRenderers = new System.Collections.Generic.List<Renderer>();
+foreach (string name in new[] { "Mirror_Oak_Side", "Mirror_Oak_Side.001", "Mirror_Oak_Rail", "Mirror_Oak_Rail.001" })
+    frameRenderers.AddRange(MeshRenderers(Static(name)));
+var frameBounds = Measure(frameRenderers.ToArray());
+var expectedSurface = SourceBounds("Mirror_Surface");
+bool framePass = frameRenderers.Count == 4 && frameBounds.HasValue;
+if (frameBounds.HasValue)
+    framePass &= Mathf.Abs(frameBounds.Value.size.z-7.14f)<.003f && Mathf.Abs(frameBounds.Value.size.y-4.0f)<.003f &&
+        Mathf.Abs(frameBounds.Value.center.z-expectedSurface.center.z)<.002f && Mathf.Abs(frameBounds.Value.center.y-2.015f)<.002f;
+Check("Source oak frame 7.14 x 4.00, finished-floor base", framePass,
+    new Newtonsoft.Json.Linq.JObject { ["observed"] = frameBounds.HasValue ? (Newtonsoft.Json.Linq.JToken)Pack(frameBounds.Value) : null });
+Transform functionalMirror = null;
+int mirrorTransitions = 0;
+foreach (var t in all)
+    foreach (var component in t.GetComponents<MonoBehaviour>())
+        if (component != null && component.GetType().FullName == "MirrorOfLife.MirrorTransition")
+        {
+            ++mirrorTransitions;
+            var so = new UnityEditor.SerializedObject(component);
+            var property = so.FindProperty("mirrorSurface");
+            if (property != null) functionalMirror = property.objectReferenceValue as Transform;
+        }
+Check("Functional mirror reference", mirrorTransitions == 1 && functionalMirror != null,
+    new Newtonsoft.Json.Linq.JObject { ["transitionCount"] = mirrorTransitions, ["surfacePath"] = PathOf(functionalMirror) });
+if (functionalMirror != null)
+{
+    var fb = Measure(MeshRenderers(functionalMirror));
+    bool pass = fb.HasValue && MaxAbs(fb.Value.center-expectedSurface.center)<.002f &&
+        Mathf.Abs(fb.Value.size.y-3.70f)<.003f && Mathf.Abs(fb.Value.size.z-6.72f)<.003f && fb.Value.size.x<.05f;
+    Check("Functional/source mirror world parity", pass, new Newtonsoft.Json.Linq.JObject {
+        ["functionalBounds"] = fb.HasValue ? (Newtonsoft.Json.Linq.JToken)Pack(fb.Value) : null,
+        ["sourceBounds"] = Pack(expectedSurface), ["functionalPosition"] = V(functionalMirror.position),
+        ["functionalLossyScale"] = V(functionalMirror.lossyScale) });
+}
+
+// Paperboard dimensions from authored shell 23: 1.33 x .40 x .25m,
+// wall thickness .012m, usable bottom .021m above base (liner included).
+var cardboard = new System.Collections.Generic.List<Renderer>();
+foreach (var r in MeshRenderers(Find(room, "ToyCabinet")))
+    if (r.name.StartsWith("Child_Box_Blocks_Cardboard", System.StringComparison.Ordinal)) cardboard.Add(r);
+var shell = Measure(cardboard.ToArray());
+if (cardboard.Count != 1 || !shell.HasValue)
+    Check("Block box cardboard shell", false, new Newtonsoft.Json.Linq.JObject { ["matches"] = cardboard.Count });
+else
+{
+    var outer = shell.Value; var innerMin = outer.min; var innerMax = outer.max;
+    innerMin.x += outer.size.x * (.012f/1.33f); innerMax.x -= outer.size.x * (.012f/1.33f);
+    innerMin.z += outer.size.z * (.012f/.40f); innerMax.z -= outer.size.z * (.012f/.40f);
+    innerMin.y += outer.size.y * (.021f/.25f);
+    var inner = new Bounds(); inner.SetMinMax(innerMin, innerMax);
+    output["blockBoxClosedInterior"] = Pack(inner);
+    foreach (string suffix in new[] { "Cube_01", "Cube_02", "Ramp_01", "Ramp_02", "Ramp_03" })
+    {
+        var block = Find(null, "BuildingBlock_"+suffix);
+        var rb = Measure(MeshRenderersFiltered(block, true));
+        bool pass = rb.HasValue;
+        if (rb.HasValue)
+            for (int axis = 0; axis < 3; ++axis)
+                pass &= rb.Value.min[axis] >= inner.min[axis]-.003f && rb.Value.max[axis] <= inner.max[axis]+.003f;
+        Check("Block inside closed cardboard cavity / " + suffix, pass,
+            new Newtonsoft.Json.Linq.JObject { ["path"] = PathOf(block),
+                ["blockBounds"] = rb.HasValue ? (Newtonsoft.Json.Linq.JToken)Pack(rb.Value) : null,
+                ["interiorBounds"] = Pack(inner), ["contactToleranceMeters"] = .003 });
+    }
+}
+
+var furniture = new System.Collections.Generic.List<MonoBehaviour>();
+var animators = new System.Collections.Generic.HashSet<int>();
+var foundTakes = new System.Collections.Generic.HashSet<string>();
+var expectedTakes = new System.Collections.Generic.List<string>();
+foreach (var g in independent["groups"]) foreach (var c in g["components"])
+{ expectedTakes.Add((string)c["openTake"]); expectedTakes.Add((string)c["closeTake"]); }
+foreach (var m in additions["models"]) if ((bool)m["animated"])
+{ expectedTakes.Add((string)m["openTake"]); expectedTakes.Add((string)m["closeTake"]); }
+foreach (var t in all)
+    foreach (var component in t.GetComponents<MonoBehaviour>())
+        if (component != null && component.GetType().FullName == "MirrorOfLife.AnimatedRoomFurniture") furniture.Add(component);
+foreach (var f in furniture)
+{
+    var so = new UnityEditor.SerializedObject(f);
+    var animator = so.FindProperty("animator").objectReferenceValue as Animator;
+    string parameter = so.FindProperty("openParameter").stringValue;
+    var clips = new Newtonsoft.Json.Linq.JArray();
+    bool valid = animator != null && animator.runtimeAnimatorController != null && !string.IsNullOrEmpty(parameter) &&
+        f.enabled && f.gameObject.activeInHierarchy && animator.enabled && animator.gameObject.activeInHierarchy;
+    if (valid)
+    {
+        valid &= animators.Add(animator.GetInstanceID());
+        var controller = animator.runtimeAnimatorController;
+        var overridden = controller as AnimatorOverrideController;
+        var editorController = (overridden != null ? overridden.runtimeAnimatorController : controller) as UnityEditor.Animations.AnimatorController;
+        bool hasBool = false;
+        if (editorController != null)
+            foreach (var p in editorController.parameters) hasBool |= p.name == parameter && p.type == AnimatorControllerParameterType.Bool;
+        valid &= hasBool;
+        foreach (var clip in controller.animationClips)
+        {
+            if (clip == null) { valid = false; continue; }
+            clips.Add(clip.name);
+            foreach (string take in expectedTakes)
+                if (clip.name == take || clip.name.EndsWith("|"+take, System.StringComparison.Ordinal)) foundTakes.Add(take);
+        }
+        valid &= controller.animationClips.Length >= 2;
+    }
+    var paired = so.FindProperty("pairedDoor").objectReferenceValue as MonoBehaviour;
+    int doorRole = so.FindProperty("doorRole").enumValueIndex;
+    if (paired != null || doorRole != 0)
+    {
+        if (paired == null) valid = false;
+        else
+        {
+            var other = new UnityEditor.SerializedObject(paired);
+            int otherRole = other.FindProperty("doorRole").enumValueIndex;
+            bool rolePair = (doorRole == 1 && otherRole == 2) || (doorRole == 2 && otherRole == 1) ||
+                (doorRole == 3 && otherRole == 4) || (doorRole == 4 && otherRole == 3);
+            var cabinet = so.FindProperty("cabinetRoot").objectReferenceValue as Transform;
+            valid &= rolePair && cabinet != null && f.transform.IsChildOf(cabinet) && paired.transform.IsChildOf(cabinet) &&
+                other.FindProperty("pairedDoor").objectReferenceValue == f &&
+                other.FindProperty("cabinetRoot").objectReferenceValue == so.FindProperty("cabinetRoot").objectReferenceValue &&
+                so.FindProperty("cabinetRoot").objectReferenceValue != null &&
+                other.FindProperty("animator").objectReferenceValue != animator;
+        }
+    }
+    Check("Animation reference / " + PathOf(f.transform), valid, new Newtonsoft.Json.Linq.JObject {
+        ["animatorPath"] = animator != null ? PathOf(animator.transform) : "<missing>", ["clips"] = clips,
+        ["boolParameter"] = parameter, ["pairedDoor"] = paired != null ? PathOf(paired.transform) : null });
+}
+Check("Exactly 15 independent furniture animation references", furniture.Count == 15 && animators.Count == 15,
+    new Newtonsoft.Json.Linq.JObject { ["furnitureReferences"] = furniture.Count, ["distinctAnimators"] = animators.Count });
+var missingTakes = new Newtonsoft.Json.Linq.JArray();
+foreach (string take in expectedTakes) if (!foundTakes.Contains(take)) missingTakes.Add(take);
+Check("All 30 authored open/close takes referenced", expectedTakes.Count == 30 && missingTakes.Count == 0,
+    new Newtonsoft.Json.Linq.JObject { ["expectedCount"] = expectedTakes.Count, ["missing"] = missingTakes });
+
+var missingScripts = new Newtonsoft.Json.Linq.JArray();
+var missingMaterials = new Newtonsoft.Json.Linq.JArray();
+var errorShaders = new Newtonsoft.Json.Linq.JArray();
+foreach (var t in all)
+{
+    int missing = UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);
+    if (missing > 0) missingScripts.Add(new Newtonsoft.Json.Linq.JObject { ["path"] = PathOf(t), ["count"] = missing });
+    foreach (var renderer in t.GetComponents<Renderer>())
+    {
+        var materials = renderer.sharedMaterials;
+        if (materials.Length == 0) missingMaterials.Add(PathOf(t)+" / no material slots");
+        for (int i = 0; i < materials.Length; ++i)
+        {
+            var material = materials[i];
+            if (material == null) missingMaterials.Add(PathOf(t)+" / slot "+i);
+            else if (material.shader == null || material.shader.name == "Hidden/InternalErrorShader")
+                errorShaders.Add(PathOf(t)+" / "+material.name);
+            else if (!material.shader.isSupported) warnings.Add("Unsupported shader on current editor device: "+PathOf(t)+" / "+material.shader.name);
+        }
+    }
+}
+Check("No missing scripts in Level1TestScene", missingScripts.Count == 0, new Newtonsoft.Json.Linq.JObject { ["missing"] = missingScripts });
+Check("No missing material slots or error shaders in Level1TestScene", missingMaterials.Count == 0 && errorShaders.Count == 0,
+    new Newtonsoft.Json.Linq.JObject { ["missingMaterials"] = missingMaterials, ["errorShaders"] = errorShaders });
+output["success"] = failures.Count == 0;
+output["checkCount"] = checks.Count;
+output["coordinateConvention"] = "Source_Phase2_Report bounds: Blender (x,y,z) -> Unity (x,z,y). Manifest expectedBounds are normalized prefab Unity space; wrapper TRS applied once.";
+return output.ToString(Newtonsoft.Json.Formatting.Indented);

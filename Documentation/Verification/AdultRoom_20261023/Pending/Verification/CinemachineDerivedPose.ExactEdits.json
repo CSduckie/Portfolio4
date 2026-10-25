@@ -1,0 +1,26 @@
+{
+  "path": "Assets/_MirrorOfLife/Scripts/Editor/Verification/AdultRoomTemplateVerification.cs",
+  "expectedSha256": "c688665f91af1c73518a90513db98e84e883d572deb2e85d6d3a933355b55f15",
+  "edits": [
+    {
+      "oldText": "        Func<string, Transform> find = path => all.Single(t => PathOf(t) == path);",
+      "newText": "        Func<string, Transform> find = path => all.Single(t => PathOf(t) == path);\n        // Only this original zero-offset Cinemachine output may follow the approved player translation.\n        // Serialized CM_Room Transform must still be byte-equivalent to the original YAML block.\n        const string cmRoomPath = \"_Presentation/PF_CinemachineRig/CM_Room\";\n        const string cmTargetPath = \"_Room3D/Explorer_Room/ViewTarget_Cinemachine\";\n        Func<JToken, Vector3> posePosition = p => new Vector3((float)p[0], (float)p[1], (float)p[2]);\n        var cmOriginal = posePosition(baseline[\"poses\"][cmRoomPath][\"worldPosition\"]);\n        var targetOriginal = posePosition(baseline[\"poses\"][cmTargetPath][\"worldPosition\"]);\n        var explorerOriginal = posePosition(baseline[\"poses\"][ExplorerPath][\"worldPosition\"]);\n        var cmDerived = targetOriginal + (explorerPosition - explorerOriginal);\n        var cmTransform = find(cmRoomPath);\n        bool cmIsOriginal = cmTransform.position.Equals(cmOriginal);\n        bool cmIsDerived = cmTransform.position.Equals(cmDerived);\n        bool cmUseDerived = !cmIsOriginal && cmIsDerived;\n        var cmDerivedLocal = cmTransform.parent.InverseTransformPoint(cmDerived);\n        Check(cmOriginal.Equals(targetOriginal) && find(cmTargetPath).position.Equals(cmDerived),\n            \"CM_Room target no longer equals the approved original view-target plus Explorer translation\", failures);\n        Check(cmIsOriginal || cmIsDerived, \"CM_Room live position is neither its saved baseline nor exact derived Follow position\", failures);\n        var cmRecord = after[\"objects\"][cmRoomPath + \"::Unity.Cinemachine.CinemachineCamera[0]\"];\n        var cmFollow = after[\"objects\"][cmRoomPath + \"::Unity.Cinemachine.CinemachineFollow[0]\"];\n        Check((string)cmRecord[\"refs\"][\"Target.TrackingTarget\"] == \"scene:\" + cmTargetPath + \"::UnityEngine.Transform[0]\" &&\n            Vector(Body(cmFollow)[\"FollowOffset\"]).Equals(Vector3.zero) &&\n            Vector(Body(cmFollow)[\"TrackerSettings\"][\"PositionDamping\"]).Equals(Vector3.zero),\n            \"CM_Room must retain the original exact target, zero offset and zero position damping\", failures);\n        Func<string, string> cmDiskBlock = file => {\n            var text = File.ReadAllText(file).Replace(\"\\r\\n\", \"\\n\");\n            var blocks = System.Text.RegularExpressions.Regex.Matches(text,\n                @\"(?ms)^--- !u!4 &3364004969250127145\\n.*?(?=^--- !u!|\\z)\");\n            if (blocks.Count != 1) throw new InvalidOperationException(\"Expected exactly one original CM_Room Transform YAML block: \" + file);\n            return blocks[0].Value;\n        };\n        bool cmDiskUnchanged = cmDiskBlock(\"Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity\") ==\n            cmDiskBlock(\"Documentation/Verification/AdultRoom_20261023/Level03.Before.unity.txt\");\n        Check(cmDiskUnchanged, \"Saved CM_Room Transform changed; derived live exception does not permit a scene edit\", failures);",
+      "expectedOccurrences": 1
+    },
+    {
+      "oldText": "            if (type == \"UnityEngine.MeshRenderer\" && RetiredRenderers.Contains(path)) Body(expected)[\"m_Enabled\"] = false;",
+      "newText": "            if (path == cmRoomPath && type == \"UnityEngine.Transform\" && cmUseDerived)\n                Body(expected)[\"m_LocalPosition\"] = RawVector(cmDerivedLocal);\n            if (type == \"UnityEngine.MeshRenderer\" && RetiredRenderers.Contains(path)) Body(expected)[\"m_Enabled\"] = false;",
+      "expectedOccurrences": 1
+    },
+    {
+      "oldText": "            if (relocations.ContainsKey(item.Name)) expected[\"localPosition\"] = PoseVector(find(item.Name).parent.InverseTransformPoint(relocations[item.Name]));",
+      "newText": "            if (item.Name == cmRoomPath && cmUseDerived)\n            {\n                expected[\"localPosition\"] = PoseVector(cmDerivedLocal);\n                expected[\"worldPosition\"] = PoseVector(cmDerived);\n            }\n            if (relocations.ContainsKey(item.Name)) expected[\"localPosition\"] = PoseVector(find(item.Name).parent.InverseTransformPoint(relocations[item.Name]));",
+      "expectedOccurrences": 1
+    },
+    {
+      "oldText": "        report[\"reviewedTemplatePolicy\"] = reviewedTemplatePolicy.DeepClone();",
+      "newText": "        report[\"reviewedTemplatePolicy\"] = reviewedTemplatePolicy.DeepClone();\n        report[\"roomCameraDerivedPose\"] = new JObject { [\"path\"] = cmRoomPath,\n            [\"liveState\"] = cmIsOriginal ? \"OriginalSavedPose\" : cmIsDerived ? \"ExactFollowDerivedPose\" : \"UnexpectedPose\",\n            [\"derivedWorldPosition\"] = PoseVector(cmDerived), [\"savedTransformMatchesOriginalYaml\"] = cmDiskUnchanged };",
+      "expectedOccurrences": 1
+    }
+  ]
+}

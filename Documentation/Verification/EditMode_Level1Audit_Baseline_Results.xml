@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="15" result="Failed(Child)" total="15" passed="14" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-08 18:01:16Z" end-time="2026-10-08 18:01:20Z" duration="4.3475512">
+  <test-suite type="TestSuite" id="1224" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="190" result="Failed" site="Child" start-time="2026-10-08 18:01:16Z" end-time="2026-10-08 18:01:20Z" duration="4.347551" total="15" passed="14" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1218" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="190" result="Failed" site="Child" start-time="2026-10-08 18:01:16Z" end-time="2026-10-08 18:01:20Z" duration="4.336146" total="15" passed="14" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31100" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1219" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="190" result="Failed" site="Child" start-time="2026-10-08 18:01:16Z" end-time="2026-10-08 18:01:20Z" duration="4.332336" total="15" passed="14" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1220" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="190" result="Failed" site="Child" start-time="2026-10-08 18:01:16Z" end-time="2026-10-08 18:01:20Z" duration="4.327167" total="15" passed="14" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="BalancePlatformPlayTests" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-08 18:01:16Z" end-time="2026-10-08 18:01:19Z" duration="2.952538" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1010" name="FallingProjectionOnlyLoadsAfterLandingAndThenCarriesThePlayersMass" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.FallingProjectionOnlyLoadsAfterLandingAndThenCarriesThePlayersMass" methodname="FallingProjectionOnlyLoadsAfterLandingAndThenCarriesThePlayersMass" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="929587024" result="Failed" start-time="2026-10-08 18:01:16Z" end-time="2026-10-08 18:01:17Z" duration="1.190249" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[SetUp : Unhandled log message: '[Exception] InvalidOperationException: This cannot be used during play mode.'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[UnityEditor.SceneManagement.EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo (System.String message) (at <5bd9108a15d9402a90bf408da50399d9>:0)
+UnityEditor.SceneManagement.EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo () (at <5bd9108a15d9402a90bf408da50399d9>:0)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.Scene.SaveModifiedSceneTask+<Execute>d__1.MoveNext () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/Tasks/Scene/SaveModifiedSceneTask.cs:13)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner.ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.Api.TestRunnerApi:Execute(ExecutionSettings)
+MCPDynamicCode:Execute()
+System.Reflection.MethodBase:Invoke(Object, Object[])
+MCPForUnity.Editor.Tools.ExecuteCode:InvokeCompiled(Assembly, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:275)
+MCPForUnity.Editor.Tools.ExecuteCode:CompileAndExecute(String, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:257)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleExecute(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:130)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleCommand(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:95)
+MCPForUnity.Editor.Tools.CommandRegistry:ExecuteCommand(String, JObject, TaskCompletionSource`1) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/CommandRegistry.cs:295)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessCommand(String, PendingCommand) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:366)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessQueue() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:262)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:<RequestMainThreadPump>g__Pump|11_0() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:184)
+MCPForUnity.Editor.Services.Transport.<>c:<RequestMainThreadPump>b__11_1(Object) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:189)
+UnityEngine.UnitySynchronizationContext:ExecuteTasks()
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[InvalidOperationException: This cannot be used during play mode.
+UnityEditor.SceneManagement.EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo (System.String message) (at <5bd9108a15d9402a90bf408da50399d9>:0)
+UnityEditor.SceneManagement.EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo () (at <5bd9108a15d9402a90bf408da50399d9>:0)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.Scene.SaveModifiedSceneTask+<Execute>d__1.MoveNext () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/Tasks/Scene/SaveModifiedSceneTask.cs:13)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner.ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.Api.TestRunnerApi:Execute(ExecutionSettings)
+MCPDynamicCode:Execute()
+System.Reflection.MethodBase:Invoke(Object, Object[])
+MCPForUnity.Editor.Tools.ExecuteCode:InvokeCompiled(Assembly, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:275)
+MCPForUnity.Editor.Tools.ExecuteCode:CompileAndExecute(String, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:257)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleExecute(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:130)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleCommand(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:95)
+MCPForUnity.Editor.Tools.CommandRegistry:ExecuteCommand(String, JObject, TaskCompletionSource`1) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/CommandRegistry.cs:295)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessCommand(String, PendingCommand) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:366)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessQueue() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:262)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:<RequestMainThreadPump>g__Pump|11_0() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:184)
+MCPForUnity.Editor.Services.Transport.<>c:<RequestMainThreadPump>b__11_1(Object) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:189)
+UnityEngine.UnitySynchronizationContext:ExecuteTasks()
+
+An unexpected error happened while running tests.
+Exception: Test tree is not available for PostbuildCleanupWithTestDataTask.
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1+<Execute>d__7[T].MoveNext () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:38)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner.ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.Api.TestRunnerApi:Execute(ExecutionSettings)
+MCPDynamicCode:Execute()
+System.Reflection.MethodBase:Invoke(Object, Object[])
+MCPForUnity.Editor.Tools.ExecuteCode:InvokeCompiled(Assembly, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:275)
+MCPForUnity.Editor.Tools.ExecuteCode:CompileAndExecute(String, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:257)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleExecute(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:130)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleCommand(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:95)
+MCPForUnity.Editor.Tools.CommandRegistry:ExecuteCommand(String, JObject, TaskCompletionSource`1) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/CommandRegistry.cs:295)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessCommand(String, PendingCommand) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:366)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessQueue() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:262)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:<RequestMainThreadPump>g__Pump|11_0() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:184)
+MCPForUnity.Editor.Services.Transport.<>c:<RequestMainThreadPump>b__11_1(Object) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:189)
+UnityEngine.UnitySynchronizationContext:ExecuteTasks()
+
+An unexpected error happened while running tests.
+Exception: Test tree is not available for PostbuildCleanupTask.
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1+<Execute>d__7[T].MoveNext () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:38)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner.ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.Api.TestRunnerApi:Execute(ExecutionSettings)
+MCPDynamicCode:Execute()
+System.Reflection.MethodBase:Invoke(Object, Object[])
+MCPForUnity.Editor.Tools.ExecuteCode:InvokeCompiled(Assembly, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:275)
+MCPForUnity.Editor.Tools.ExecuteCode:CompileAndExecute(String, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:257)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleExecute(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:130)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleCommand(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:95)
+MCPForUnity.Editor.Tools.CommandRegistry:ExecuteCommand(String, JObject, TaskCompletionSource`1) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/CommandRegistry.cs:295)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessCommand(String, PendingCommand) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:366)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessQueue() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:262)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:<RequestMainThreadPump>g__Pump|11_0() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:184)
+MCPForUnity.Editor.Services.Transport.<>c:<RequestMainThreadPump>b__11_1(Object) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:189)
+UnityEngine.UnitySynchronizationContext:ExecuteTasks()
+
+An unexpected error happened while running tests.
+InvalidOperationException: This cannot be used during play mode, please use SceneManager.CreateScene() instead.
+UnityEditor.SceneManagement.EditorSceneManager.NewScene (UnityEditor.SceneManagement.NewSceneSetup setup, UnityEditor.SceneManagement.NewSceneMode mode) (at <5bd9108a15d9402a90bf408da50399d9>:0)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.Scene.RestoreSceneSetupTask+<>c.<.ctor>b__2_0 (UnityEditor.SceneManagement.NewSceneSetup setup, UnityEditor.SceneManagement.NewSceneMode mode) (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/Tasks/Scene/RestoreSceneSetupTask.cs:10)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.Scene.RestoreSceneSetupTask+<Execute>d__3.MoveNext () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/Tasks/Scene/RestoreSceneSetupTask.cs:27)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner.ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@d97b7cd61ded/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.Api.TestRunnerApi:Execute(ExecutionSettings)
+MCPDynamicCode:Execute()
+System.Reflection.MethodBase:Invoke(Object, Object[])
+MCPForUnity.Editor.Tools.ExecuteCode:InvokeCompiled(Assembly, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:275)
+MCPForUnity.Editor.Tools.ExecuteCode:CompileAndExecute(String, String) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:257)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleExecute(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:130)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleCommand(JObject) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/ExecuteCode.cs:95)
+MCPForUnity.Editor.Tools.CommandRegistry:ExecuteCommand(String, JObject, TaskCompletionSource`1) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Tools/CommandRegistry.cs:295)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessCommand(String, PendingCommand) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:366)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessQueue() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:262)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:<RequestMainThreadPump>g__Pump|11_0() (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:184)
+MCPForUnity.Editor.Services.Transport.<>c:<RequestMainThreadPump>b__11_1(Object) (at E:/DownLoad/unity-mcp-beta/unity-mcp-beta/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:189)
+UnityEngine.UnitySynchronizationContext:ExecuteTasks()
+
+An unexpected error happened while running tests.
+]]></output>
+            </test-case>
+            <test-case id="1003" name="HeldDisabledAndOrdinaryPhysicsObjectsDoNotCountAsWeights" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.HeldDisabledAndOrdinaryPhysicsObjectsDoNotCountAsWeights" methodname="HeldDisabledAndOrdinaryPhysicsObjectsDoNotCountAsWeights" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="228063212" result="Passed" start-time="2026-10-08 18:01:17Z" end-time="2026-10-08 18:01:17Z" duration="0.250210" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="MetadataWeightsLowerTheHeavierPanAndRespectTravelLimits" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.MetadataWeightsLowerTheHeavierPanAndRespectTravelLimits" methodname="MetadataWeightsLowerTheHeavierPanAndRespectTravelLimits" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="1135137344" result="Passed" start-time="2026-10-08 18:01:17Z" end-time="2026-10-08 18:01:17Z" duration="0.215721" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="OptionalProportionalTravelRespondsToMassDifferenceWithinItsLimit" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.OptionalProportionalTravelRespondsToMassDifferenceWithinItsLimit" methodname="OptionalProportionalTravelRespondsToMassDifferenceWithinItsLimit" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="691086264" result="Passed" start-time="2026-10-08 18:01:17Z" end-time="2026-10-08 18:01:18Z" duration="0.210354" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="PlayerAndWeightOnSamePanAddAndEqualCombinedMassStaysLevel" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.PlayerAndWeightOnSamePanAddAndEqualCombinedMassStaysLevel" methodname="PlayerAndWeightOnSamePanAddAndEqualCombinedMassStaysLevel" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="508952382" result="Passed" start-time="2026-10-08 18:01:18Z" end-time="2026-10-08 18:01:18Z" duration="0.214771" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="PlayerLoadsEitherPanAndUnloadsOnJumpOrSideContact" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.PlayerLoadsEitherPanAndUnloadsOnJumpOrSideContact" methodname="PlayerLoadsEitherPanAndUnloadsOnJumpOrSideContact" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="984239995" result="Passed" start-time="2026-10-08 18:01:18Z" end-time="2026-10-08 18:01:18Z" duration="0.212335" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="PlayerLoadTravelsThroughAWeightStackAndHeldBaseBreaksTheChain" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.PlayerLoadTravelsThroughAWeightStackAndHeldBaseBreaksTheChain" methodname="PlayerLoadTravelsThroughAWeightStackAndHeldBaseBreaksTheChain" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="1352430166" result="Passed" start-time="2026-10-08 18:01:18Z" end-time="2026-10-08 18:01:18Z" duration="0.213128" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="PlayerRidesThePanButJumpAndLiftKeepAirborneState" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.PlayerRidesThePanButJumpAndLiftKeepAirborneState" methodname="PlayerRidesThePanButJumpAndLiftKeepAirborneState" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="695012806" result="Passed" start-time="2026-10-08 18:01:18Z" end-time="2026-10-08 18:01:19Z" duration="0.214152" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="RoomPauseAndConsoleFreezeTheBalanceWithoutResettingIt" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.RoomPauseAndConsoleFreezeTheBalanceWithoutResettingIt" methodname="RoomPauseAndConsoleFreezeTheBalanceWithoutResettingIt" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="1617393222" result="Passed" start-time="2026-10-08 18:01:19Z" end-time="2026-10-08 18:01:19Z" duration="0.217965" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1105" name="LevelTwoRoutePlayTests" fullname="MirrorOfLife.Tests.LevelTwoRoutePlayTests" classname="MirrorOfLife.Tests.LevelTwoRoutePlayTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-08 18:01:19Z" end-time="2026-10-08 18:01:20Z" duration="1.367749" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1110" name="ConsoleBlocksBuildAClimbableStairToFourMetrePlateau" fullname="MirrorOfLife.Tests.LevelTwoRoutePlayTests.ConsoleBlocksBuildAClimbableStairToFourMetrePlateau" methodname="ConsoleBlocksBuildAClimbableStairToFourMetrePlateau" classname="MirrorOfLife.Tests.LevelTwoRoutePlayTests" runstate="Runnable" seed="1763895344" result="Passed" start-time="2026-10-08 18:01:19Z" end-time="2026-10-08 18:01:19Z" duration="0.231996" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1109" name="RaisedBalancePanAllowsRealJumpOntoHighPillar" fullname="MirrorOfLife.Tests.LevelTwoRoutePlayTests.RaisedBalancePanAllowsRealJumpOntoHighPillar" methodname="RaisedBalancePanAllowsRealJumpOntoHighPillar" classname="MirrorOfLife.Tests.LevelTwoRoutePlayTests" runstate="Runnable" seed="2130148355" result="Passed" start-time="2026-10-08 18:01:19Z" end-time="2026-10-08 18:01:19Z" duration="0.234353" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1111" name="ReturningConsoleHandsOffToSafeAdultGroundToTheRight" fullname="MirrorOfLife.Tests.LevelTwoRoutePlayTests.ReturningConsoleHandsOffToSafeAdultGroundToTheRight" methodname="ReturningConsoleHandsOffToSafeAdultGroundToTheRight" classname="MirrorOfLife.Tests.LevelTwoRoutePlayTests" runstate="Runnable" seed="872557090" result="Passed" start-time="2026-10-08 18:01:19Z" end-time="2026-10-08 18:01:19Z" duration="0.235017" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1108" name="StudentDoubleJumpReachesAuthoredThreeMetreStep" fullname="MirrorOfLife.Tests.LevelTwoRoutePlayTests.StudentDoubleJumpReachesAuthoredThreeMetreStep" methodname="StudentDoubleJumpReachesAuthoredThreeMetreStep" classname="MirrorOfLife.Tests.LevelTwoRoutePlayTests" runstate="Runnable" seed="1531783918" result="Passed" start-time="2026-10-08 18:01:19Z" end-time="2026-10-08 18:01:20Z" duration="0.213721" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1106" name="StudentRouteKeepsItsSharedSystemsAndWiredMechanisms" fullname="MirrorOfLife.Tests.LevelTwoRoutePlayTests.StudentRouteKeepsItsSharedSystemsAndWiredMechanisms" methodname="StudentRouteKeepsItsSharedSystemsAndWiredMechanisms" classname="MirrorOfLife.Tests.LevelTwoRoutePlayTests" runstate="Runnable" seed="2025831500" result="Passed" start-time="2026-10-08 18:01:20Z" end-time="2026-10-08 18:01:20Z" duration="0.218601" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1107" name="UpperEndingDescendsContinuouslyIntoLowerBeginning" fullname="MirrorOfLife.Tests.LevelTwoRoutePlayTests.UpperEndingDescendsContinuouslyIntoLowerBeginning" methodname="UpperEndingDescendsContinuouslyIntoLowerBeginning" classname="MirrorOfLife.Tests.LevelTwoRoutePlayTests" runstate="Runnable" seed="981882380" result="Passed" start-time="2026-10-08 18:01:20Z" end-time="2026-10-08 18:01:20Z" duration="0.227920" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\EditMode_Level1Audit_Baseline_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

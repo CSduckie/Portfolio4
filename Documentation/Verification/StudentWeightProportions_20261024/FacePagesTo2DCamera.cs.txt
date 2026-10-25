@@ -1,0 +1,9 @@
+if(UnityEditor.EditorApplication.isPlaying)throw new System.Exception("Edit Mode required.");
+var path="Assets/_MirrorOfLife/Art/StudentRoom/BookStackWeight/Meshes/SM_StudentWeight_BookStack_2D.asset";
+var mesh=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(path);
+var turn=UnityEngine.Quaternion.Euler(0,180,0);
+UnityEditor.Undo.RecordObject(mesh,"Face book pages toward side camera");
+mesh.vertices=mesh.vertices.Select(v=>turn*v).ToArray();mesh.normals=mesh.normals.Select(n=>turn*n).ToArray();
+if(mesh.tangents.Length==mesh.vertexCount)mesh.tangents=mesh.tangents.Select(t=>{var v=turn*new UnityEngine.Vector3(t.x,t.y,t.z);return new UnityEngine.Vector4(v.x,v.y,v.z,t.w);}).ToArray();
+mesh.RecalculateBounds();mesh.UploadMeshData(false);UnityEditor.EditorUtility.SetDirty(mesh);UnityEditor.AssetDatabase.SaveAssetIfDirty(mesh);UnityEditor.AssetDatabase.ImportAsset(path,UnityEditor.ImportAssetOptions.ForceUpdate);
+return "2D page edges face the side camera; 3D cover text keeps the corrected cabinet-front orientation.";

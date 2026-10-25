@@ -1,0 +1,40 @@
+Adult room focused input smoke — temporary Editor helper, not a full route claim
+
+Status: draft only, not installed/compiled/executed by this agent. Root is sole Unity operator.
+AdultRoomVisualQA.cs.txt reuses the previously verified StudentTownVisualQA input/routing/cleanup infrastructure. It changes the entry guard to formal Level03/Adult/Room and adds small read-only assertions for furniture endpoints, inventory hiding and book identity. It never calls furniture.TryInteract, prop.Interact, SetOpen, animator.Play, manual physics ticks or teleport. It sends actual synthetic InputSystem E/click/key events. Room camera aiming uses the existing driver yaw/pitch/SyncCamera method and is explicitly disclosed.
+
+Use after final model/animation manifest is fixed, copied into Assets, all editor integration has passed and scene is saved. Copy helper through MCP to an Editor-only temporary file, compile, then fresh Play. After GameSession and all four closed animators initialize, call AdultRoomVisualQA.Begin(). It checks the real closed geometry bounds and preserves the FBX rest basis for endpoint assertions; raw Motion Euler rotation is NOT compared directly to Blender world rotation.
+
+APIs retained: Begin, Enqueue(jsonArray), Status, Stop, Resume, Finish, RecordExternalSetup(description, teleportUsed, inventoryGranted, productionDoorAPIUsed, manualPhysicsTickUsed, detailsJson).
+Do not Begin midway with already-open furniture. Use Resume only for a failed/stopped same-session input run; failure history remains in its report. Finish means submitted input assertions finished, not visual or whole-level acceptance. Always call Finish/Stop before stopping Play. Remove this temporary Editor source after QA and recheck console.
+
+Optional focused setup is done by root outside this helper, while it is Idle. Declare exact actor coordinates/item IDs/state before and after through RecordExternalSetup. A teleport can place the actor at a physically valid ordinary standing location, but cannot count as proving the walking route. Check capsule clearance, supporting floor and first-hit ray rather than teleporting through closed furniture. Keep five real item IDs and two book identities; do not spawn substitutes or grant inventory for the acquisition test.
+
+Minimum furniture segments are in AdultRoom_Furniture_Segments.json. Run each segment at an actual reachable viewpoint for that drawer/cabinet. Their read-only assertions check final world endpoints from the delivered manifest, not just the IsOpen bool. Lower and upper drawer each open/close while the other remains at its original closed endpoint. Left door E opens both, right door E closes both. Each 1.0-second wait exceeds the delivered 0.625-second animation; endpoint checks will expose wrong axes, missed motion or unintended linkage.
+
+Pickup segment pattern (repeat once per original root):
+  roomInteract { target:<root>, expectedItem:<ID> }
+  assertPickup { target:<root>, item:<ID> }
+  press { key:E }
+  assertPickup { target:<root>, item:<ID> }
+  capture { name:<ID>_hidden_unique }
+This requires real E, all renderers hidden, all descendant colliders disabled, exactly one inventory entry. Suitcase additionally requires AdultSuitcasePickup.IsCollected and owner.IsCollected: inherited inventory alone cannot pass.
+Roots: _Room3D/StudentSupplies/SuitcasePickup (suitcase), _Room3D/AdultSupplies/MousePickup (mouse), _Room3D/AdultSupplies/WorkDocuments (work_documents). Acquire the physical case first; documents still require suitcase ownership. After collection, repeat checks following TAB return/reentry to expose Refresh re-enabling an old primitive. Repeated raw E may interact with furniture behind a hidden item; record that actual result and do not assume the input had no effect.
+
+Book + mirror continuation:
+1. Approach original _Room3D/BookProjector_Climb, roomInteract; assertBook(state:Held). Real walk to clear mirror aisle, roomLook at a measured mirror point, press MouseLeft, assertBook(Placing). roomLook accepts x/y/z and only aims, it does not move a prop.
+2. Aim an actually clear projected placement, press Q to rotate, MouseLeft to confirm; assertBook(StoredInMirror), capture. If placement is rejected, retain the real message and choose a valid location; do not bypass validator or edit the projection.
+3. roomInteract target _Room3D/FloorMirror/Enter the mirror; waitMode Side. Inspect the real world projection, player support and no room-light contamination. TAB; waitMode Room; assertBook(Dynamic). Source should eject once into a free aisle and old projection disappear.
+4. Repeat with original BookProjector_Islands, including C cancel/re-pick and a confirm. Its authored Book child local X=-.222 stays; do not aim using old helper's false centered-hull assumption. assertBook records the real hull and exactly two sources; static baseline protects true vertices. This smoke is additional to the Climb-only automated tests.
+
+Level03→04 focused iris:
+Use actual authored AdultArrival target. If root creates focused route-completion setup, declare every completed puzzle, granted item or side teleport, then use real E in range. press E; waitScene Level04; capture ElderArrival. The helper logs Closing/Black/Opening screenshots, sceneLoaded phase/aperture and incoming session state. Screenshots are asynchronous: request-time metadata is not proof of exact GPU frame timing. Confirm sceneLoaded coveredByFullBlack=true, outgoing adult age during close, incoming elder Side/ground support, inherited lighter Owned, no respawn, released controls. Do not report an entire no-teleport route.
+
+Visual checks remain human/model inspection: readable Chinese prompts, thin white outlines on selected moving parts only, no outline inside mirror-feed/2D camera, no geometry gaps or hidden blockers, source body disappearing, normal room walk from spawn and mirror return clearance. Furniture font-only component must restore original fonts in Side mode. Preserve _Systems, camera/mirror and 2D snapshots after stopping Play.
+
+Existing nine-test fixture audit after height/placement changes:
+- No selected test hardcodes the original 1.46/1.47/1.5 pickup Y. The ray/real E helpers obtain collider.bounds.center and room eye height at runtime, then put actor at (target.x,.06,target.z-1.2).
+- Therefore table height changes should be handled by correct real tabletop collision/support and unobstructed prop bounds. Do not increase pickup rays or move items merely to satisfy a test.
+- The hard-coded front approach can be invalid after rotating a desk. If the final approved furniture has a valid side approach, first show actual E reach with focused smoke; report the existing fixture's specific approach failure rather than changing gameplay or blindly weakening assertions.
+- The Climb cancel test requires HomePosition X/Z within .02 after gravity settles. This is meaningful after updating both root+home before Play; a falling/sliding unsupported book indicates a real tabletop/overlap issue.
+- Both selected real book-input tests use Climb only. Islands coverage still requires the explicit second-book smoke and static exact hull protection. Old Islands centered-helper route tests remain a separately documented baseline limitation.

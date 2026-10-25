@@ -1,0 +1,49 @@
+ChildTownRevision 静态检查与实施清单（2026-10-22）
+范围：只读 Assets 与当前已保存 Level1TestScene；未调用 Unity，未修改 Assets。以下数值与主任务 MCP 的 InitialScene.json 一致；用户已确认学校+6、终点+8。
+
+一、Town Market 检查点
+- 商店：_MirrorWorld/_ChildTown_Level01/_SunnyPass/Town_Market_Shop02，中心 X233.1。
+- 下方真实通道：Level01_Child/ContinuousConnector/WalkThrough，世界 X232..236，地坪 Y0，角色平面 Z40。
+- 实例化现有 Assets/_MirrorOfLife/Prefabs/World/PF_Checkpoint.prefab 到 Level01_Child，名 Checkpoint_TownMarket，world=(233.1,0,40)，scale=1；RespawnPoint 保留 local=(0,.06,0)。相对 Level01_Child 根(180,0,40)的 local=(53.1,0,0)。不要挂到商店美术父级或 parallax 下。
+- 显式绑定当前 GameSession，ageMask=1，useCurrentPuzzle=false，puzzleId=level1_blocks，requireGrounded=true。父/视觉图层与现有关卡一致；原 prefab 默认 layer0，不凭名称猜新图层。
+- Prefab 默认触发体 center=(0,.9,0)、size=(1.8,2,1.4)，无视觉实体 Collider。CheckpointPoint.LateUpdate 自动启用，仅 SideInputActive 且 grounded、非泡泡承载时保存；无需 SideInteractor.targets 注册，也不用新磁盘存档。
+- ProjectedPlacementValidator.cs:116 / ProjectedBlockGravity.cs:99 明确忽略 CheckpointPoint；保持 trigger，无额外solid，检查点不会挡积木。
+- 既有三个检查点世界位置：(215.5,.06,40)、(261,1.06,40)、(274,.06,40)，绑定和位置保留。
+
+二、学校+6 与终点+8
+- 活跃新学校 root _SunnyPass/LittleOakSchool_Blender：(280,3.02,47.27)→(286,3.02,47.27)。校内蓝玻璃材质及子物件相对坐标不动。
+- 老师美术 town/Teacher_Synty_Static：(283,3,39.84805)→(289,3,39.84805)。老师不在学校下面。
+- 真正交互物 Level01_Child/Section_02/SchoolNPC：(283,3.9,40)→(289,3.9,40)。保持 LevelGoal session/itemId=bubble_wand/goalId=child_level_01/requiredSwitches，以及 SideInteractor.targets 原引用。
+- 交付提示 Signboard_E / HAND IN WAND 与 Lettering_E / HAND IN WAND 目前 X282.8，随学校+6到288.8。旧 SchoolHint renderer 已关闭，不启用旧模型/标识。
+- School_GroundedFoundation、School_LawnLip，以及学校附近专属围栏/花盆/树，按关联随学校+6；不要整体挪动 _SunnyPass，因为那会挪动商店/全镇背景。
+- 真实 SchoolPlatform 左边保持278，右边284→292，高度顶面3、底面-1，宽6→14，中心281→285；到阶梯的接缝仍在278。RightBoundary 目前中心284.5，原关系+8到292.5（或按实际碰撞对缝），Y4.5/高度4保持。
+- 平台独立美术：town 下 Section_02_SchoolPlatform_Solid、RetainingWall(3)、Coping、WalkEdge；_SunnyPass 下 Road_0/1、Dash(4)、BackCurb、BrickBelow_0/1/2。需在原右侧新增/延长覆盖到292，不只扩大碰撞体。
+- Road_* 的 Mesh 顶点已写成世界坐标，而 Transform=identity；不能仅拿 transform.position 当路面位置，也不要横向拉伸整片 atlas。新增路面片或只改独立副本几何，保留UV比例。
+- 相机必须同时设置 LevelOneController.cameraMaxX、LabPresentation.levelMaxX、sideVirtualCamera/ChildTownCameraBounds.horizontalBounds.y 为292，minX168不动。Controller.Start 会重写 Presentation 的值；CM extension 在 Finalize 又独立夹住真实镜头，漏一项会复原/仍夹284。
+- 不改正交size/FOV、镜面尺寸/Feed、3D房间/灯光/Level02。
+
+三、书门与售货机
+- 原 Door_A/B 碰撞体与 LevelSwitch.doors 指向保留；Gate_A/B 仅替换书外观，并把所有需要开门消失的书 Renderer 明确写回各自 LockedDoor.closedVisuals。旧 Gate_Closed_Indicator_0/1 也应按设计删除或绑定一起消失。
+- 开门只禁原 solidCollider；新书模型不要留Collider，避免门打开后仍有隐形阻挡；固定门框若有则不入closedVisuals。
+- LevelGoal.requiredSwitches 仍为原 Switch_A/B。开A不得打开B；上交泡泡棒仍要求两门都开。
+- 售货机仅 town/VendingMachine_01，world=(228.4,1,43.560616)，可删除/隐藏对应场景实例，不动共享Synty源资产。
+
+四、图二背景穿帮与保护
+- 未看到本轮图二，不能仅靠源码确认具体露底对象。已有5个 ChildTownParallaxLayer 分别 follow(.85,.12),(.60,.10),(.32,.05),(.92,.25),(.98,.30)，参考相机(186,3.2,20)，LateUpdate15000按绝对位移计算。
+- 需要实际复现原位置 + 新终点两处 Camera_Side 与镜中 feed；应比较当前相机中心、aspect/ortho、背景世界bounds加parallax位移，再定位是近景缝、下方地带、模型底面还是farclip截断。侧相机 Z20/far35，背景深度原本压在Z55内，简单后移可能使其被裁掉。
+- Sky_Backdrop 静态 X152..312、Y-20.5..44.5，在终点292仍有余量；优先局部修穿帮对象，不全局改相机/后处理。
+- 不重跑 ChildTownLevelIntegration.Apply / ChildTownSunnyPass.Apply：会销毁镇/阳光层、回放旧布局。ChildTownSchoolPass.Build 还会按SchoolPalette重写材质_BaseColor并把学校归位X280，覆盖新蓝玻璃和位移。
+- 最新基线用主任务 Before_CurrentSaved_Level1.unity.txt，保留用户初始dirty修改；旧Before_School/Before_Parallax仅用于理解，绝不用于恢复。
+
+五、Pending测试稿（6项）
+ChildTownRevisionPlayTests.cs.txt：真实保存场景；不造替换地形、不改tuning。禁受真人键盘影响的Update，仅手动驱动现有SideMotor/SideInteractor；相机与Checkpoint真实生命周期保留。
+1 TownMarket落地激活、持续站立不重复、回点并保留已拾取物品与完成进度。
+2 相同触发体内空中与Room不能保存，落地Side后可保存。
+3 两书门原开关独立、门leaf绑定/禁用、Collider开放、两门开仍不等于交付。
+4 学校X286、老师/NPC289、平台278..292、三层camera292与原NPC交付条件。
+5 实际SideCamera右视野边到292；真实SideMotor右行被墙挡住且仍落地。
+6 儿童高落地不死亡，但越界Y仍回TownMarket。
+图像视觉、蓝玻璃、书轮廓与空洞美术需主任务MCP图像验收；文本测试不假装验证艺术外观。
+
+蓝玻璃基线 SHA256 Assets\_MirrorOfLife\Art\ChildTownSchool\Materials\School_Glass.mat A56E145626FCE70D02DAA85C4BD3B2AF1B503855FB1F0F7DF1E59590C638A976
+蓝玻璃基线 SHA256 Assets\_MirrorOfLife\Art\ChildTownSchool\Materials\School_GlassLight.mat 1E8ABE7C29A16AEEC391BD04A398091D61E8EEB3E258938A88D6F5633E8BABDE

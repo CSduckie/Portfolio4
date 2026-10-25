@@ -1,0 +1,18 @@
+Elder Room Revision 2 — file-level export QA, 2026-10-24
+Result: PASS. No blockers found. Reports from revision 1 were not overwritten.
+
+Scope: actual binary FBX hierarchy, mesh data/material slots/bounds, normalized functional mesh JSON, template inheritance and manifest comparison. No live Blender/Unity calls; no Unity import, physics or gameplay acceptance is claimed.
+
+Static export: 417 manifest objects / 388 actual meshes, 63 materials. All actual FBX paths/materials resolve. Manifest versus actual world-bounds maximum error: 0.000002319 m. All 8 export file hashes remain equal to the Export_QA.json inputSHA256 values at finalization.
+
+Template: all 94 source room meshes are retained; 93 are exported (Mirror_Surface remains preview-only). The precise approved writing-desk horizontal 1.20x and chair +X0.24 exceptions pass; desk height is unchanged. Canonical template and protected Adult/NotebookPatch assets retain their baseline hashes.
+
+Revision delta: 36 old armchair objects removed, exactly 107 recliner/wheelchair objects added. All 283 common old meshes preserve topology, material slots and collider declarations. Actual per-vertex positions follow only the exact source09 transforms: writing desk 1.20x horizontally at the existing wall anchor; chair +X0.24; lamp +X0.15; tea-table subtree -depth0.70; two rug pieces scaled depth1.18 around (4.25,6.7) then centered (4.35,7.0). All other common geometry is unchanged. Maximum transformed vertex error: 0.000001700 m.
+
+Recliner: 36 meshes, 17 collider meshes; actual size (Unity X/Y/Z) 1.2000 / 1.0480 / 2.6413 m. Backrest leans 30.000017 degrees toward the back. Actual back-wall clearance 0.1965 m, bookcase horizontal clearance 0.0900 m, moved floor-lamp base clearance 0.1000 m. Ground error is below 0.000002 m. Blanket remains decorative.
+
+Wheelchair: 69 meshes, 53 mesh colliders; actual size (Unity X/Y/Z) 0.9880 / 1.0967 / 1.3084 m. Collider union reaches all six visible bounds extrema. All 22 footrest, push-handle and front-caster pieces are marked mesh-collider, including hanger/bracket rods and push-handle tubes. Both rear tires have X-axis geometry, radius0.31 m, width0.055 m. Ground error is below 0.000001 m. This verifies declared collider geometry, not runtime collision response.
+
+Functional protection: independent focused audit passed 86/86. Both normalized mesh JSON files are byte-for-byte equal to Revision_BeforeReclinerWheelchair/UnityExport. Book: 1680 vertices/560 triangles; bat: 4752 vertices/1584 triangles. All vertices are strictly within original Body cube [-0.5,+0.5], normals/UVs/indices are finite and valid, no degenerate triangles or proxy geometry. Four functional relocations and home policies, projection policy, mirror/player proposals and exact retirement lists remain unchanged. Referenced material records are unchanged.
+
+Detailed evidence: Export_QA.json, Mobility_QA.json, Functional_Manifest_QA.json/.txt, Template_QA.json. New audits: audit_export.py and audit_mobility.py. Only Revision2 audit files were written by this QA pass.

@@ -1,0 +1,12 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="Level1TestScene")throw new System.Exception("Level1 required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var level=s.side.transform.parent.Find("Level01_Child");var town=s.side.transform.parent.Find("_ChildTown_Level01");
+UnityEngine.Application.runInBackground=false;
+int missing=0;foreach(var root in scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true))missing+=UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);
+var school=level.Find("Section_02/SchoolPlatform").GetComponent<UnityEngine.Collider>();
+var bookRows=new System.Collections.Generic.List<object>();
+foreach(var name in new[]{"A","B"}){var gate=town.Find("Gate_"+name);var source=UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(gate.Find("BookVisual"));bookRows.Add(new{name=gate.name,source=source,renderers=gate.GetComponentsInChildren<UnityEngine.Renderer>().Length,colliders=gate.GetComponentsInChildren<UnityEngine.Collider>().Length});}
+var report=new{scene=scene.path,dirty=scene.isDirty,missingScripts=missing,runInBackground=UnityEngine.Application.runInBackground,childProfile=UnityEngine.JsonUtility.ToJson(s.tuning.ages[0]),vendingActive=town.Find("VendingMachine_01").gameObject.activeSelf,checkpoints=level.GetComponentsInChildren<MirrorOfLife.CheckpointPoint>().Length,bookGates=bookRows,schoolX=town.Find("_SunnyPass/LittleOakSchool_Blender").position.x,npcX=level.Find("Section_02/SchoolNPC").position.x,schoolPlatform=school.bounds.ToString("F3"),cameraMax=level.GetComponent<MirrorOfLife.LevelOneController>().cameraMaxX,presentationMax=s.presentation.levelMaxX,cinemachineBounds=s.presentation.cameraRig.sideVirtualCamera.GetComponent<MirrorOfLife.ChildTownCameraBounds>().horizontalBounds.ToString(),blocks=s.projection.blocks.Length};
+string json=Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented);System.IO.File.WriteAllText("Documentation/Verification/ChildTownRevision_20261022/FinalAudit.json",json);
+return report;

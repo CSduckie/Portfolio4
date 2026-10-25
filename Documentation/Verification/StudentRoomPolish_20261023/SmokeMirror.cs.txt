@@ -1,0 +1,5 @@
+var status=Newtonsoft.Json.Linq.JObject.Parse(StudentRoomPolishQA.Status());if((string)status["status"]!="Idle")return status;
+StudentRoomPolishQA.RecordExternalSetup("Focused mirror round trip: teleport to mirror; later E and Tab are normal Input System pulses.",true,false,false,false,"{\"roomFeet\":[2.7,0.095,-0.45]}");
+var motor=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.RoomMotor>();var cc=motor.GetComponent<UnityEngine.CharacterController>();cc.enabled=false;motor.transform.position=new UnityEngine.Vector3(2.7f,.095f,-.45f);cc.enabled=true;motor.AlignView(UnityEngine.Quaternion.Euler(0,90,0));UnityEngine.Physics.SyncTransforms();
+StudentRoomPolishQA.Enqueue("[{\"kind\":\"roomInteract\",\"target\":\"_Room3D/FloorMirror/Enter the mirror\"},{\"kind\":\"waitMode\",\"mode\":\"Side\"},{\"kind\":\"capture\",\"name\":\"Mirror_2D_NoRoomOutline\"}]");
+return "Queued E mirror entry";

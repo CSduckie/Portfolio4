@@ -1,0 +1,497 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
+
+namespace MirrorOfLife.Editor
+{
+    /// <summary>Creates an isolated elder greybox from the shared room systems; never rewrites an existing level.</summary>
+    public static class LevelFourBuilder
+    {
+        private const string Root = FoundationBuilder.Root;
+        public const string ScenePath = Root + "/Scenes/Prototype/Level04.unity";
+        private const string SourceScene = Root + "/Scenes/Prototype/Level03.unity";
+        private const string DataFolder = Root + "/Data/Level04";
+        private const string ArtFolder = Root + "/Art/Materials/Level04";
+        public const float StartX = 360f, PlaneZ = 40f;
+        public const float PixelX = .08f, PixelY = .04f;
+        public const float UpperLength = 60.24f, LowerStartX = StartX + UpperLength + 13f;
+        public const float LowerY = -6f, LowerLength = 53.76f, RouteEndX = LowerStartX + LowerLength;
+        public const string ProjectionPuzzleId = "elder_projection";
+        private static readonly string[] Materials = { "Terrain", "Ramp", "Ink", "Paper", "Memory", "HiddenRoute", "Door" };
+        private static readonly string[] Ramps = { "Upper_FirstAscent", "Upper_FirstDescent", "Upper_SecondAscent",
+            "Upper_SecondDescent", "Upper_FinalAscent", "UpperToLower_ContinuousDescent" };
+
+        [MenuItem("Mirror of Life/Create Elder Level 04")]
+        public static void Build()
+        {
+            Preflight();
+            EnsureFolder(DataFolder); EnsureFolder(ArtFolder);
+            if (!AssetDatabase.CopyAsset(SourceScene, ScenePath))
+                throw new InvalidOperationException("Could not copy the shared Level03 systems into Level04.");
+            Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var instance in root.GetComponentsInChildren<Transform>(true).Select(t => t.gameObject)
+                    .Where(PrefabUtility.IsAnyPrefabInstanceRoot).ToArray())
+                    if (PrefabUtility.IsAnyPrefabInstanceRoot(instance))
+                        PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+
+            var session = Components<GameSession>(scene).Single();
+            var world = scene.GetRootGameObjects().Single(o => o.name == "_MirrorWorld").transform;
+            var room = scene.GetRootGameObjects().Single(o => o.name == "_Room3D").transform;
+            ValidateTemplate(session);
+            CloneTuning(session);
+            RemovePreviousStage(scene, world, room, session);
+
+            var palette = new Dictionary<string, Material>
+            {
+                ["Terrain"] = MaterialAsset("Terrain", new Color(.76f, .73f, .94f)),
+                ["Ramp"] = MaterialAsset("Ramp", new Color(.25f, .52f, .91f)),
+                ["Ink"] = MaterialAsset("Ink", new Color(.12f, .17f, .25f)),
+                ["Paper"] = MaterialAsset("Paper", new Color(.94f, .91f, .79f)),
+                ["Memory"] = MaterialAsset("Memory", new Color(.94f, .72f, .25f)),
+                ["HiddenRoute"] = MaterialAsset("HiddenRoute", new Color(.97f, .73f, .44f)),
+                ["Door"] = MaterialAsset("Door", new Color(.98f, .27f, .32f))
+            };
+            var route = Point("Level04_Elder", world, new Vector3(StartX, 0, PlaneZ));
+            var upper = Point("01_UpperRoute", route, Vector3.zero);
+            var lower = Point("02_LowerRoute", route, new Vector3(LowerStartX - StartX, LowerY, 0));
+            BuildTerrain(route, upper, lower, palette);
+            BuildHiddenPassages(session, upper, lower, palette);
+            ConfigureMouse(session, lower, palette);
+            BuildDoor(session, lower, palette);
+            BuildRoom(session, room, palette);
+            BuildCheckpoints(session, route, upper, lower, palette);
+            BuildGoals(session, upper, lower, palette);
+            ConfigurePresentation(scene, session, room);
+            session.sideInteractor.targets = route.GetComponentsInChildren<SideInteractable>(true);
+            session.checkpoints.links = Array.Empty<WorldLink>();
+            Physics.SyncTransforms();
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new InvalidOperationException("Could not save Level04.");
+            var scenes = EditorBuildSettings.scenes.ToList();
+            if (!scenes.Any(s => s.path == ScenePath)) scenes.Add(new EditorBuildSettingsScene(ScenePath, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
+            Selection.activeGameObject = route.gameObject;
+            Debug.Log("Level04 elder greybox created with independent tuning/materials, inherited inventory, real room projection blocks, "
+                + "walking support, four book-revealed passages, a mouse ramp, a bat-operated door, and a continuous upper-to-lower route. "
+                + "The copied father visual is a temporary gameplay placeholder. Previous scenes and shared assets were preserved.");
+        }
+
+        private static void Preflight()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+                throw new InvalidOperationException("Stop Play and wait for compilation before creating Level04.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Save open scenes first. Level04 creation never discards unsaved changes.");
+            RequireUnused(ScenePath);
+            RequireUnused(DataFolder + "/GameTuning_Level04.asset");
+            for (int i = 0; i < 4; i++) RequireUnused(DataFolder + "/Age_" + (LifeAge)i + "_Level04.asset");
+            foreach (string name in Materials) RequireUnused(ArtFolder + "/M_Level04_" + name + ".mat");
+            foreach (string name in Ramps) RequireUnused(DataFolder + "/Mesh_" + name + ".asset");
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(SourceScene) == null)
+                throw new InvalidOperationException("Level03 is required as the shared room, camera and actor template.");
+            if (Shader.Find("Universal Render Pipeline/Unlit") == null)
+                throw new InvalidOperationException("The project URP unlit shader is unavailable.");
+        }
+
+        private static void ValidateTemplate(GameSession session)
+        {
+            if (session == null || session.tuning == null || session.tuning.ages == null ||
+                session.tuning.ages.Length != 4 || session.tuning.ages.Any(a => a == null) ||
+                session.side == null || session.sideInteractor == null || session.room == null || session.checkpoints == null ||
+                session.checkpoints.interactor == null || session.projection == null || session.projection.platformPrefab == null ||
+                session.sideCamera == null || session.roomCamera == null || session.mirrorCamera == null || session.presentation == null)
+                throw new InvalidOperationException("The copied scene is missing a required shared gameplay system.");
+        }
+
+        private static void CloneTuning(GameSession session)
+        {
+            var tuning = Object.Instantiate(session.tuning); tuning.name = "GameTuning_Level04";
+            tuning.ages = new AgeProfile[4];
+            for (int i = 0; i < 4; i++)
+            {
+                var profile = Object.Instantiate(session.tuning.ages[i]);
+                profile.name = "Age_" + (LifeAge)i + "_Level04";
+                AssetDatabase.CreateAsset(profile, DataFolder + "/" + profile.name + ".asset");
+                tuning.ages[i] = profile;
+            }
+            var elder = tuning.ages[(int)LifeAge.Elder];
+            elder.maxJumps = 0; elder.needsCaneForUphill = true; elder.limitHighFalls = true;
+            elder.safeDrop = .8f; elder.maxSlope = 28f; elder.moveSpeed = 2.5f;
+            tuning.outOfBoundsY = -16f; tuning.showDiagnostics = false;
+            AssetDatabase.CreateAsset(tuning, DataFolder + "/GameTuning_Level04.asset");
+            session.tuning = tuning; session.startingAge = LifeAge.Elder;
+            // These are direct-entry test defaults. GameSession never applies them to transferred progress.
+            session.initialInventory = new[] { "baseball_bat", "lighter", "mouse" };
+            EditorUtility.SetDirty(elder); EditorUtility.SetDirty(tuning);
+        }
+
+        private static void RemovePreviousStage(Scene scene, Transform world, Transform room, GameSession session)
+        {
+            foreach (Transform child in world.Cast<Transform>().ToArray())
+                if (!session.side.transform.IsChildOf(child)) Object.DestroyImmediate(child.gameObject);
+            foreach (var prop in room.GetComponentsInChildren<LabInteractable>(true).ToArray())
+            {
+                if (prop == null) continue;
+                if (prop.kind == InteractionKind.Mirror)
+                { prop.displayName = "Enter Elder Level 04"; prop.ageMask = 15; prop.stageLinks = Array.Empty<WorldLink>(); }
+                else Object.DestroyImmediate(prop.gameObject);
+            }
+            foreach (Transform child in room.Cast<Transform>().ToArray())
+                if (child.name == "AdultSupplies" || child.name == "BookPlacementDesk" ||
+                    child.name.StartsWith("BookProjector_", StringComparison.Ordinal)) Object.DestroyImmediate(child.gameObject);
+            foreach (var item in Components<StudentConsoleController>(scene)) item.enabled = false;
+            foreach (var item in Components<SuitcaseController>(scene)) item.enabled = false;
+            foreach (var item in Components<WeightInventoryController>(scene)) item.enabled = false;
+            foreach (var item in Components<AdultSuitcaseController>(scene)) item.enabled = false;
+            foreach (var item in Components<BatController>(scene)) item.enabled = false;
+            foreach (var item in Components<BubbleController>(scene)) item.enabled = false;
+            foreach (var item in Components<SideClock>(scene)) item.enabled = false;
+            foreach (var item in Components<LabDiagnostics>(scene)) item.enabled = false;
+            foreach (var item in Components<ConsoleHud>(scene)) item.gameObject.SetActive(false);
+            session.studentConsole = null; session.suitcase = null; session.weights = null;
+            session.adultSuitcase = null; session.bubbles = null; session.side.bubbles = null;
+            session.sideInteractor.targets = Array.Empty<SideInteractable>();
+            session.checkpoints.links = Array.Empty<WorldLink>();
+            session.projection.blocks = Array.Empty<CarryableBlock>();
+            session.projection.platforms = Array.Empty<ProjectedPlatform>();
+            session.projection.source = null; session.projection.preview = null;
+            session.projection.confirmedPlatformsUseGravity = true; session.projection.gravityOnlyInSide = false;
+            var grid = session.checkpoints.interactor.gridPlacement;
+            if (grid != null) grid.enabled = false;
+            session.checkpoints.interactor.gridPlacement = null;
+        }
+
+        private static void BuildTerrain(Transform route, Transform upper, Transform lower, Dictionary<string, Material> p)
+        {
+            TraceRect("Upper_Base", upper, 21, 656, 94, 118, 21, 94, p["Terrain"]);
+            TraceRect("Upper_FirstPlateau", upper, 82, 153, 68, 95, 21, 94, p["Terrain"]);
+            Ramp("Upper_FirstAscent", upper, U(56), U(82), 0, 1.04f, -.96f, p["Ramp"]);
+            Ramp("Upper_FirstDescent", upper, U(153), U(180), 1.04f, 0, -.96f, p["Ramp"]);
+            TraceRect("Upper_SecondPlateau", upper, 436, 493, 68, 95, 21, 94, p["Terrain"]);
+            Ramp("Upper_SecondAscent", upper, U(410), U(436), 0, 1.04f, -.96f, p["Ramp"]);
+            // The drawing's vertical edge exceeds the elder safe drop: preserve the height with a short descent.
+            Ramp("Upper_SecondDescent", upper, U(493), U(519), 1.04f, 0, -.96f, p["Ramp"]);
+            Ramp("Upper_FinalAscent", upper, U(564), U(590), 0, 1.04f, -.96f, p["Ramp"]);
+            TraceRect("Upper_HandoverPlateau", upper, 590, 656, 68, 118, 21, 94, p["Terrain"]);
+            TraceRect("Upper_Island", upper, 707, 774, 68, 118, 21, 94, p["Terrain"]);
+
+            TraceRect("Lower_EntryTower_Base", lower, 83, 130, 259, 322, 83, 276, p["Terrain"]);
+            // The crossed orange area is an actual hole, including its collision.
+            TraceRect("Lower_LowIsland_Left", lower, 194, 220, 276, 322, 83, 276, p["Terrain"]);
+            TraceRect("Lower_LowIsland_Right", lower, 267, 305, 276, 322, 83, 276, p["Terrain"]);
+            // Five pixels of extra gap let a real rotated box fit without embedding either end in terrain.
+            TraceRect("Lower_RampIsland", lower, 350, 456, 237, 322, 83, 276, p["Terrain"]);
+            TraceRect("Lower_FinalGround", lower, 497, 755, 276, 322, 83, 276, p["Terrain"]);
+            // Keep full standing clearance and a real opening beneath the elevated bat target.
+            Solid("Lower_DoorRoof_Left", lower, new Vector3((L(497) + L(540)) * .5f, 2.86f, 0),
+                new Vector3(L(540) - L(497), 1.32f, 2), p["Terrain"]);
+            Solid("Lower_DoorRoof_Right", lower, new Vector3((L(558) + L(567)) * .5f, 2.86f, 0),
+                new Vector3(L(567) - L(558), 1.32f, 2), p["Terrain"]);
+            var connection = Point("03_UpperRightToLowerLeft", route, Vector3.zero);
+            Ramp("UpperToLower_ContinuousDescent", connection, UpperLength, LowerStartX - StartX,
+                1.04f, LowerY + .68f, -9f, p["Terrain"]);
+            Solid("LeftBoundary", route, new Vector3(-.3f, 3, 0), new Vector3(.6f, 9, 2), p["Terrain"]);
+            Solid("RightBoundary", lower, new Vector3(LowerLength + .3f, 2.2f, 0), new Vector3(.6f, 8, 2), p["Terrain"]);
+            Label("ElderIntro", upper, new Vector3(.8f, 3.7f, -1.1f),
+                "ELDER YEARS\nTHE BAT CAN BECOME WALKING SUPPORT", .035f, p["Paper"].color);
+            Label("UpperProjectionHint", upper, new Vector3(U(615), 4.7f, -1.1f),
+                "PLACE A LONG SHADOW ACROSS THE GAP", .032f, p["Paper"].color);
+            Label("LowerProjectionHint", lower, new Vector3(0, 5.6f, -1.1f),
+                "PROJECT A GENTLE DESCENT\nLARGE FALLS STILL RETURN YOU TO SAFETY", .03f, p["Paper"].color);
+            Label("MouseRampHint", lower, new Vector3(L(350), 5, -1.1f),
+                "MOUSE / DRAG THE SLOPE\nTAB / RECALL USED SHADOWS FIRST", .032f, p["Paper"].color);
+        }
+
+        private static void BuildHiddenPassages(GameSession session, Transform upper, Transform lower, Dictionary<string, Material> p)
+        {
+            HiddenPassage("Upper_HiddenPassage_01", upper, session, U(287), U(324), 0, p);
+            HiddenPassage("Upper_HiddenPassage_02", upper, session, U(372), U(409), 0, p);
+            HiddenPassage("Upper_HiddenPassage_03", upper, session, U(456), U(493), 1.04f, p);
+            HiddenPassage("Lower_HiddenPassage_04", lower, session, L(83), L(130), .68f, p);
+        }
+
+        private static void HiddenPassage(string name, Transform parent, GameSession session,
+            float left, float right, float floor, Dictionary<string, Material> p)
+        {
+            const float clearance = 2.2f, roofThickness = .84f;
+            var root = Point(name, parent, Vector3.zero);
+            float centre = (left + right) * .5f, width = right - left;
+            Solid("PurpleRoof", root, new Vector3(centre, floor + clearance + roofThickness * .5f, 0),
+                new Vector3(width, roofThickness, 2), p["Terrain"]);
+            var blocker = Solid("UnreadPassageBlocker", root, new Vector3(centre, floor + clearance * .5f, 0),
+                new Vector3(width, clearance, 2), p["Terrain"]);
+            var revealed = Point("RevealedRoute", root, Vector3.zero);
+            // The permanent base carries the player; this revealed strip only marks the open passage.
+            Visual("RevealedWalkway", revealed, new Vector3(centre, floor - .014f, 0),
+                new Vector3(width, .04f, 2), p["HiddenRoute"]);
+            Visual("RevealedRoofMark", revealed, new Vector3(centre, floor + clearance - .02f, -1.015f),
+                new Vector3(width, .04f, .025f), p["HiddenRoute"]);
+            revealed.gameObject.SetActive(false);
+            var hidden = root.gameObject.AddComponent<ElderHiddenRoute>();
+            hidden.session = session; hidden.requiredClueId = "elder_book_clue";
+            hidden.routeRoot = revealed.gameObject; hidden.closedBlockers = new[] { blocker };
+        }
+
+        private static void ConfigureMouse(GameSession session, Transform lower, Dictionary<string, Material> p)
+        {
+            var mouse = session.GetComponent<AdultMouseController>();
+            if (mouse == null) mouse = session.gameObject.AddComponent<AdultMouseController>();
+            mouse.enabled = true; mouse.session = session; mouse.itemId = "mouse"; mouse.allowedAgeMask = 8;
+            session.adultMouse = mouse;
+            const float angle = 25f, thickness = .12f, supportOverlap = .012f, lowCornerHeight = .032f;
+            float radians = angle * Mathf.Deg2Rad;
+            float gap = L(350) - L(305);
+            float length = (gap + supportOverlap * 2 - thickness * Mathf.Sin(radians)) / Mathf.Cos(radians);
+            float halfHeight = (length * Mathf.Sin(radians) + thickness * Mathf.Cos(radians)) * .5f;
+            var root = Point("MouseRamp_LowerGap", lower, new Vector3(L(394), 1.56f + halfHeight + .012f, 0));
+            root.localRotation = Quaternion.Euler(0, 0, angle);
+            var shape = root.gameObject.AddComponent<BoxCollider>(); shape.size = new Vector3(length, thickness, 2);
+            var body = root.gameObject.AddComponent<Rigidbody>(); body.isKinematic = true; body.useGravity = false;
+            body.constraints = RigidbodyConstraints.FreezeAll; body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+            Visual("SlopingSurface", root, Vector3.zero, shape.size, p["Ramp"]);
+            var target = root.gameObject.AddComponent<AdultDraggableBlock>(); target.session = session; target.solid = shape;
+            target.outlineColor = new Color(.15f, .42f, .92f); target.slotTolerance = .7f; target.snapToSlots = true;
+            // Each end projects 12 mm over its ledge, with the solid above the ledge before release.
+            // Gravity settles the low corner onto actual support; a wholly gap-contained box would simply fall through.
+            // The high end is above its ledge and leads to a safe small downward step.
+            float centreY = lowCornerHeight + (length * Mathf.Sin(radians) - thickness * Mathf.Cos(radians)) * .5f;
+            var slot = Point("MouseRamp_BridgeSlot", lower, new Vector3((L(305) + L(350)) * .5f, centreY, 0));
+            slot.localRotation = root.localRotation;
+            target.placementSlots = new[] { slot };
+            var areaObject = Point("MouseRamp_MovementArea", lower, new Vector3(L(350), 3, 0));
+            var area = areaObject.gameObject.AddComponent<BoxCollider>(); area.size = new Vector3(18, 7, 3);
+            area.isTrigger = true; area.enabled = false; target.movementBounds = area;
+            mouse.targets = new[] { target };
+        }
+
+        private static void BuildDoor(GameSession session, Transform lower, Dictionary<string, Material> p)
+        {
+            var bat = session.GetComponent<BatController>();
+            if (bat == null) bat = session.gameObject.AddComponent<BatController>();
+            bat.enabled = true; bat.session = session; bat.itemId = "baseball_bat"; bat.allowedAgeMask = 8; bat.range = 8f;
+            var doorObject = Solid("ElderFinalDoor", lower, new Vector3(L(563), 1.1f, 0), new Vector3(.32f, 2.2f, 2), p["Door"]);
+            var door = doorObject.AddComponent<LockedDoor>(); door.session = session;
+            door.solidCollider = doorObject.GetComponent<Collider>(); door.closedVisuals = new[] { doorObject.GetComponent<Renderer>() };
+            var switchRoot = Point("ElderDoorDiamond", lower, new Vector3(L(550), 3.48f, 0));
+            var collider = switchRoot.gameObject.AddComponent<BoxCollider>(); collider.size = new Vector3(.42f, .42f, .4f);
+            var diamond = Visual("Diamond", switchRoot, Vector3.zero, new Vector3(.32f, .32f, .35f), p["Door"]);
+            diamond.transform.localRotation = Quaternion.Euler(0, 0, 45);
+            var target = switchRoot.gameObject.AddComponent<HitSwitch>(); target.session = session; target.ageMask = 8;
+            target.targetCollider = collider; target.visual = diamond.GetComponent<Renderer>(); target.doors = new[] { door };
+            target.interactionPoint = switchRoot; target.interactionRadius = 1.5f;
+            Label("DoorHint", lower, new Vector3(L(512), 5.3f, -1.1f), "E / USE THE BAT TO REACH THE DIAMOND", .029f, p["Paper"].color);
+        }
+
+        private static void BuildRoom(GameSession session, Transform room, Dictionary<string, Material> p)
+        {
+            var supplies = Point("ElderSupplies", room, Vector3.zero);
+            var support = RoomProp("InheritedBat_WalkingSupport", supplies, session, new Vector3(4.75f, 1.65f, 1.85f),
+                new Vector3(.17f, .75f, .17f), p["Memory"]);
+            support.kind = InteractionKind.Cane; support.displayName = "Use the inherited baseball bat as walking support";
+            support.itemId = "baseball_bat"; support.gameObject.AddComponent<ElderCaneController>().session = session;
+            var clue = RoomProp("BookAnnotations", supplies, session, new Vector3(5.7f, 1.47f, 1.85f),
+                new Vector3(.8f, .10f, .6f), p["Paper"]);
+            clue.kind = InteractionKind.Inspect; clue.displayName = "Read the annotations";
+            var bookClue = clue.gameObject.AddComponent<ElderBookClue>(); bookClue.session = session;
+            bookClue.clueId = "elder_book_clue"; bookClue.displayName = "The folded page";
+            bookClue.clueText = "The orange markings reveal four passages through the old walls. Long shadows bridge the real gaps; tilt them gently, because walking support cannot soften a large fall.";
+            var sources = new List<CarryableBlock>();
+            sources.Add(ProjectionBlock("ProjectionBlock_Long", "elder_long_block", session, supplies,
+                new Vector3(-5.45f, 1.48f, 1.8f), 8f, p["Paper"]));
+            sources.Add(ProjectionBlock("ProjectionBlock_Longer", "elder_longer_block", session, supplies,
+                new Vector3(-3.9f, 1.48f, 1.8f), 10f, p["Memory"]));
+            Solid("ElderProjectionDesk", supplies, new Vector3(-4.7f, .69f, 1.8f), new Vector3(3.1f, 1.38f, 1.1f), p["Ink"]);
+            session.projection.blocks = sources.ToArray();
+            RoomLabel("ProjectionInstructions", supplies, new Vector3(-6f, 2.25f, 2.1f),
+                "LONG BLOCKS / REAL MIRROR SHADOWS\nE / TAKE    CLICK / PLACE\nAIM / POSITION    Q Z / ROTATE", p["Paper"].color);
+            RoomLabel("ElderSuppliesLabel", supplies, new Vector3(4.3f, 2.5f, 2.1f),
+                "THE BAT / WALKING SUPPORT\nTHE BOOK / ANNOTATIONS", p["Paper"].color);
+        }
+
+        private static CarryableBlock ProjectionBlock(string name, string id, GameSession session, Transform parent,
+            Vector3 position, float projectedLength, Material material)
+        {
+            var prop = RoomProp(name, parent, session, position, new Vector3(.8f, .12f, .45f), material);
+            prop.kind = InteractionKind.Move; prop.displayName = "Pick up the long projection block";
+            prop.homePosition = prop.transform.position;
+            var body = prop.gameObject.AddComponent<Rigidbody>(); body.mass = .5f;
+            body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            var block = prop.gameObject.AddComponent<CarryableBlock>(); block.blockId = id; block.puzzleId = ProjectionPuzzleId;
+            var source = prop.gameObject.AddComponent<BookProjectionSource>();
+            source.worldUnitsPerSourceUnit = 2.962963f;
+            source.projectionScale = new Vector3(projectedLength / (.8f * source.worldUnitsPerSourceUnit),
+                .18f / (.12f * source.worldUnitsPerSourceUnit), .7f);
+            source.previewOrthographicSize = 10f; source.storeInMirror = true;
+            return block;
+        }
+
+        private static void BuildCheckpoints(GameSession session, Transform route, Transform upper, Transform lower, Dictionary<string, Material> p)
+        {
+            var spawn = Point("ElderSpawn", upper, new Vector3(1f, .06f, 0));
+            session.checkpoints.stageSpawns = new[] { spawn, spawn, spawn, spawn };
+            session.side.transform.position = spawn.position;
+            Checkpoint("Start", upper, session, 1f, 0, p["Memory"]);
+            Checkpoint("AfterFirstSlope", upper, session, U(215), 0, p["Memory"]);
+            Checkpoint("BeforeHandover", upper, session, U(540), 0, p["Memory"]);
+            Checkpoint("UpperBridge", upper, session, U(640), 1.04f, p["Memory"]);
+            Checkpoint("LowerStart", lower, session, L(95), .68f, p["Memory"]);
+            Checkpoint("LowerLowIsland", lower, session, L(205), 0, p["Memory"]);
+            Checkpoint("BeforeMouseRamp", lower, session, L(290), 0, p["Memory"]);
+            Checkpoint("AfterMouseRamp", lower, session, L(425), 1.56f, p["Memory"]);
+            Checkpoint("FinalGround", lower, session, L(610), 0, p["Memory"]);
+            var connector = Point("LowerSectionEntry", route,
+                new Vector3(LowerStartX - StartX + .5f, LowerY + .68f, 0)).gameObject.AddComponent<LevelConnector>();
+            connector.session = session; connector.ageMask = 8; connector.sectionId = "elder_lower_route";
+            connector.entryMessage = "The path continues. Shape a gentle bridge before stepping down.";
+            var sensor = connector.GetComponent<BoxCollider>(); sensor.isTrigger = true;
+            sensor.center = Vector3.up; sensor.size = new Vector3(1, 2, 2);
+        }
+
+        private static void BuildGoals(GameSession session, Transform upper, Transform lower, Dictionary<string, Material> p)
+        {
+            var handoverRoot = Point("LighterHandover", upper, new Vector3(U(625), 1.04f, 0));
+            var handover = handoverRoot.gameObject.AddComponent<ElderLighterHandover>();
+            handover.session = session; handover.puzzleId = "elder_lighter_handover"; handover.interactionRadius = 2.2f;
+            handover.interactionPoint = Point("InteractionPoint", handoverRoot, Vector3.up * .8f);
+            handover.completedMessage = "The lighter is handed over. Continue across the gap and follow the path down.";
+            Visual("MemoryPedestal", handoverRoot, new Vector3(.15f, .55f, .85f), new Vector3(.55f, 1.1f, .5f), p["Memory"]);
+            Label("LighterLabel", handoverRoot, new Vector3(-1.8f, 3f, -1.1f), "E / HAND OVER THE LIGHTER", .032f, p["Paper"].color);
+            var goalRoot = Point("ElderChapterEnd", lower, new Vector3(L(735), 0, 0));
+            var goal = goalRoot.gameObject.AddComponent<ElderLevelGoal>(); goal.session = session;
+            goal.goalId = "elder_level_04"; goal.requiredPuzzleIds = new[] { "elder_lighter_handover", "elder_book_clue" };
+            goal.interactionRadius = 2.2f; goal.interactionPoint = Point("InteractionPoint", goalRoot, Vector3.up * .8f);
+            Visual("EndMarker", goalRoot, new Vector3(.2f, .65f, .85f), new Vector3(.8f, 1.3f, .5f), p["Paper"]);
+            Label("EndLabel", goalRoot, new Vector3(-1.8f, 3.3f, -1.1f), "END\nE / COMPLETE THE ELDER CHAPTER", .034f, p["Paper"].color);
+        }
+
+        private static void ConfigurePresentation(Scene scene, GameSession session, Transform room)
+        {
+            foreach (var hud in Components<LabHud>(scene)) hud.enabled = false;
+            foreach (var hud in Components<StudentTestHud>(scene)) hud.enabled = false;
+            var previous = Components<AdultStageHud>(scene).Single(); previous.enabled = false;
+            var elder = previous.gameObject.AddComponent<ElderStageHud>();
+            elder.session = session; elder.roomInteractor = session.checkpoints.interactor; elder.sideInteractor = session.sideInteractor;
+            elder.title = previous.title; elder.controls = previous.controls; elder.prompt = previous.prompt; elder.status = previous.status;
+            elder.message = previous.message; elder.menu = previous.menu; elder.ageLine = previous.ageLine; elder.roomTitle = previous.roomTitle;
+            if (elder.title != null) elder.title.text = elder.sceneLabel + "\nMIRROR OF LIFE";
+            if (elder.menu != null) elder.menu.gameObject.SetActive(false);
+            var presentation = session.presentation; presentation.useLevelBounds = true;
+            presentation.minimumFollowY = -4.4f;
+            presentation.levelMinX = StartX; presentation.levelMaxX = RouteEndX;
+            for (int i = 0; i < presentation.ageDressing.Length; i++)
+                if (presentation.ageDressing[i] != null) presentation.ageDressing[i].SetActive(i == (int)LifeAge.Elder);
+            var position = new Vector3(StartX + 6, 3.2f, PlaneZ - 20);
+            session.sideCamera.transform.SetPositionAndRotation(position, Quaternion.identity);
+            session.mirrorCamera.transform.SetPositionAndRotation(position, Quaternion.identity);
+            var rig = presentation.cameraRig;
+            if (rig != null && rig.sideFollowTarget != null && rig.sideVirtualCamera != null)
+            {
+                rig.sideFollowTarget.position = position + Vector3.forward * 20;
+                rig.sideVirtualCamera.transform.position = position; rig.sideVirtualCamera.PreviousStateIsValid = false;
+            }
+            SetLabel(room, "DeskLabel", "");
+            SetLabel(room, "StateLabel", "");
+            SetLabel(room, "MirrorLabel", "THE MIRROR / LEVEL 04 [ E ]");
+            if (elder.roomTitle != null) elder.roomTitle.text = elder.sceneLabel;
+        }
+
+        private static void Checkpoint(string id, Transform parent, GameSession session, float x, float y, Material material)
+        {
+            var root = Point("Checkpoint_" + id, parent, new Vector3(x, y, 0));
+            var point = root.gameObject.AddComponent<CheckpointPoint>(); point.session = session; point.ageMask = 8;
+            point.useCurrentPuzzle = false; point.puzzleId = ProjectionPuzzleId;
+            point.respawnPoint = Point("SafePosition", root, Vector3.up * .06f);
+            var box = root.GetComponent<BoxCollider>(); box.isTrigger = true; box.center = Vector3.up * .85f;
+            box.size = new Vector3(.8f, 1.9f, 2);
+            var marker = Visual("Marker", root, new Vector3(0, .025f, 0), new Vector3(.08f, .05f, 2), material);
+            point.indicators = new[] { marker.GetComponent<Renderer>() };
+        }
+
+        private static LabInteractable RoomProp(string name, Transform parent, GameSession session, Vector3 position, Vector3 size, Material material)
+        {
+            var root = Point(name, parent, position);
+            var collider = root.gameObject.AddComponent<BoxCollider>(); collider.size = size;
+            var visual = Visual("Body", root, Vector3.zero, size, material);
+            var prop = root.gameObject.AddComponent<LabInteractable>(); prop.session = session; prop.ageMask = 8;
+            prop.visual = visual.GetComponent<Renderer>(); prop.stageLinks = Array.Empty<WorldLink>();
+            return prop;
+        }
+        private static void TraceRect(string id, Transform parent, float left, float right, float top, float bottom,
+            float origin, float baseline, Material material, bool solid = true)
+        {
+            Vector3 position = new Vector3(((left + right) * .5f - origin) * PixelX, (baseline - (top + bottom) * .5f) * PixelY, 0);
+            Vector3 size = new Vector3((right - left) * PixelX, (bottom - top) * PixelY, 2);
+            if (solid) Solid(id, parent, position, size, material); else Visual(id, parent, position, size, material);
+        }
+        private static void Ramp(string name, Transform parent, float left, float right, float leftTop, float rightTop, float bottom, Material material)
+        {
+            if (Mathf.Atan2(Mathf.Abs(rightTop - leftTop), right - left) * Mathf.Rad2Deg > 28f)
+                throw new InvalidOperationException("Elder ramp exceeds the configured slope: " + name);
+            var root = Point(name, parent, Vector3.zero);
+            var mesh = new Mesh { name = "Mesh_" + name };
+            mesh.vertices = new[] {
+                new Vector3(left,bottom,-1), new Vector3(right,bottom,-1), new Vector3(right,rightTop,-1), new Vector3(left,leftTop,-1),
+                new Vector3(left,bottom,1), new Vector3(right,bottom,1), new Vector3(right,rightTop,1), new Vector3(left,leftTop,1) };
+            mesh.triangles = new[] { 0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7 };
+            mesh.RecalculateNormals(); mesh.RecalculateBounds();
+            AssetDatabase.CreateAsset(mesh, DataFolder + "/Mesh_" + name + ".asset");
+            root.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = root.gameObject.AddComponent<MeshRenderer>(); renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off; renderer.receiveShadows = false;
+            var collider = root.gameObject.AddComponent<MeshCollider>(); collider.sharedMesh = mesh; collider.convex = true;
+        }
+        private static float U(float pixel) { return (pixel - 21) * PixelX; }
+        private static float L(float pixel) { return (pixel - 83) * PixelX; }
+        private static T[] Components<T>(Scene scene) where T : Component
+        { return scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(true)).ToArray(); }
+        private static Transform Point(string name, Transform parent, Vector3 position)
+        { var value = new GameObject(name).transform; value.SetParent(parent, false); value.localPosition = position; return value; }
+        private static GameObject Visual(string name, Transform parent, Vector3 position, Vector3 size, Material material)
+        {
+            var value = GameObject.CreatePrimitive(PrimitiveType.Cube); value.name = name;
+            value.transform.SetParent(parent, false); value.transform.localPosition = position; value.transform.localScale = size;
+            Object.DestroyImmediate(value.GetComponent<Collider>());
+            var renderer = value.GetComponent<Renderer>(); renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off; renderer.receiveShadows = false; return value;
+        }
+        private static GameObject Solid(string name, Transform parent, Vector3 position, Vector3 size, Material material)
+        { var value = Visual(name, parent, position, size, material); value.AddComponent<BoxCollider>(); return value; }
+        private static void Label(string name, Transform parent, Vector3 position, string text, float size, Color color)
+        {
+            var root = Point(name, parent, position); int layer = LayerMask.NameToLayer("MirrorWorldText"); root.gameObject.layer = layer < 0 ? 2 : layer;
+            var label = root.gameObject.AddComponent<TextMesh>(); label.text = text; label.fontSize = 64;
+            label.characterSize = size; label.anchor = TextAnchor.UpperLeft; label.color = color;
+            root.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+        }
+        private static void RoomLabel(string name, Transform parent, Vector3 position, string text, Color color)
+        {
+            Label(name, parent, position, text, .022f, color);
+            var label = parent.Find(name); label.gameObject.layer = 0; label.localRotation = Quaternion.identity;
+        }
+        private static void SetLabel(Transform room, string name, string text)
+        { var value = room.GetComponentsInChildren<TextMesh>(true).FirstOrDefault(t => t.name == name); if (value != null) value.text = text; }
+        private static Material MaterialAsset(string name, Color color)
+        {
+            var material = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "M_Level04_" + name };
+            material.SetColor("_BaseColor", color); AssetDatabase.CreateAsset(material, ArtFolder + "/" + material.name + ".mat"); return material;
+        }
+        private static void RequireUnused(string path)
+        { if (AssetDatabase.LoadMainAssetAtPath(path) != null || File.Exists(path)) throw new InvalidOperationException("Refusing to overwrite existing asset: " + path); }
+        private static void EnsureFolder(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path)) return;
+            int slash = path.LastIndexOf('/'); string parent = path.Substring(0, slash);
+            EnsureFolder(parent); AssetDatabase.CreateFolder(parent, path.Substring(slash + 1));
+        }
+    }
+}

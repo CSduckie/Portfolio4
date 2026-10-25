@@ -1,0 +1,58 @@
+{
+    "mode": "Level1Audit_20261008_BeforeFix",
+    "result": "Failed(Child)",
+    "passed": 3,
+    "failed": 6,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.LevelOneBubbleRoutePlayTests.ConfirmedRoomBlocksProvideASafeLandingForTheOriginalEightMetreBubbleGap",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneCheckpointObstructionRegressionPlayTests.GroundedOnConfirmedRampMustNotRespawnInsideThatRampAtAuthoredCheckpoint",
+            "result": "Failed",
+            "message": "  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests.BubbleDoorTopAndConfirmedSquareCanReachDoorRightWithoutSwitchOrRespawn",
+            "result": "Failed",
+            "message": "  The real confirmed square must settle under projection gravity.; feet=(242.95, 1.06, 40.00)\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests.NpcConsumesWandBeforeRequiredSwitches_InteractionIsolationOnly",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneOriginalGapDiagnosticPlayTests.OriginalEightMetreGapLogsBareBubbleFallAndCheckpointTiming",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOnePlacementRegressionPlayTests.HoldingANonSourceBlockUsesTheSameEntryGuardAndReturningItAllowsEmptyEntry",
+            "result": "Failed",
+            "message": "  A held block must not start mirror crossing.\r\n  Expected: False\r\n  But was:  True\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOnePlacementRegressionPlayTests.HoldingTheConfiguredSourceCannotPublishViaEAndReturningItAllowsEmptyEntry",
+            "result": "Failed",
+            "message": "  A held block must not start mirror crossing.\r\n  Expected: False\r\n  But was:  True\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneRouteRegressionPlayTests.PassingOverTheRealBubbleIslandCheckpointInTheAirDoesNotSaveIt",
+            "result": "Failed",
+            "message": "  Passing over the real island checkpoint must not save it before a safe landing.\r\n  Expected: less than 0.00100000005f\r\n  But was:  45.5109863f\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneRouteRegressionPlayTests.ReturningToTheRealUpperCheckpointAfterTheIslandSavesUpperAgain",
+            "result": "Failed",
+            "message": "  The last grounded checkpoint touched must become the real respawn position.\r\n  Expected: less than 0.00100000005f\r\n  But was:  45.5109863f\r\n"
+        }
+    ]
+}

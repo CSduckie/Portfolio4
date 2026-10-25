@@ -1,0 +1,764 @@
+{
+  "auditDate": "2026-10-24",
+  "scope": "Revision2 file-only functional mesh and protected-manifest comparison. Static FBX, recliner/wheelchair geometry/collision and template inheritance are reviewed by parent separately. No live tools, source or Assets edits.",
+  "baselineFolder": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Elder\\Revision_BeforeReclinerWheelchair\\UnityExport",
+  "currentFolder": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Elder\\UnityExport",
+  "protectedFieldsEqual": {
+    "targetScene": true,
+    "sourceBlend": true,
+    "unit": true,
+    "coordinateNote": true,
+    "roomInteriorBoundsUnity": true,
+    "roofDefaultVisible": true,
+    "optionalRoofSourceName": true,
+    "existingFloorPolicy": true,
+    "mirrorIntegration": true,
+    "previewOnlySourceNames": true,
+    "functionalVisuals": true,
+    "protectedPolicy": true,
+    "projectionPolicy": true,
+    "relocations": true,
+    "playerStartProposal": true,
+    "clearances": true,
+    "newInteractions": true,
+    "retirementAudit": true,
+    "unityAcceptanceRequired": true,
+    "retireRendererAndColliderPaths": true,
+    "retireRendererOnlyPaths": true,
+    "retirementPolicy": true
+  },
+  "changedTopLevelFields": [
+    "objects",
+    "revision",
+    "revisionChanges",
+    "staticMobilityFurniture",
+    "supportSurfaces",
+    "templateInheritance"
+  ],
+  "unexpectedNonStaticFieldChanges": [],
+  "supportSurfaceChecks": {
+    "same_surface_ids": true,
+    "clue_cabinet_unchanged": true,
+    "writing_desk_same_topY": true,
+    "writing_desk_same_source": true,
+    "only_desk_xz_bounds_changed": true
+  },
+  "supportSurfaceChanges": {
+    "before": {
+      "id": "template_desk",
+      "sourceName": "WritingDesk_Top",
+      "topY": 0.800000011920929,
+      "xMin": -6.370829105377197,
+      "xMax": -5.385228633880615,
+      "zMin": 5.622401714324951,
+      "zMax": 8.148001670837402
+    },
+    "after": {
+      "id": "template_desk",
+      "sourceName": "WritingDesk_Top",
+      "topY": 0.800000011920929,
+      "xMin": -6.3708295822143555,
+      "xMax": -5.188108444213867,
+      "zMin": 5.117281913757324,
+      "zMax": 8.148001670837402
+    }
+  },
+  "meshes": [
+    {
+      "filename": "BookAnnotations_Mesh.json",
+      "baselineSha256": "db9c32bb102ac184c56b757245974b473fa6cd5d55ef6fd7ff217dff9f266322",
+      "currentSha256": "db9c32bb102ac184c56b757245974b473fa6cd5d55ef6fd7ff217dff9f266322",
+      "vertices": 1680,
+      "triangles": 560,
+      "materialSlots": [
+        "ELDER_Terracotta",
+        "ELDER_Ink",
+        "ELDER_PaperEdge",
+        "ELDER_Walnut",
+        "ELDER_Paper"
+      ],
+      "usedMaterialRecords": {
+        "ELDER_Terracotta": {
+          "name": "ELDER_Terracotta",
+          "baseColorLinear": [
+            0.366252601146698,
+            0.1441284716129303,
+            0.07227185368537903,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.6392156906560604,
+            0.41568627553697823,
+            0.29803922179860404,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.366252601146698,
+            0.1441284716129303,
+            0.07227185368537903,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.7200000286102295,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        },
+        "ELDER_Ink": {
+          "name": "ELDER_Ink",
+          "baseColorLinear": [
+            0.03310476616024971,
+            0.052860647439956665,
+            0.06847816705703735,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.19999999868206275,
+            0.25490196180239805,
+            0.2901960725767895,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.03310476616024971,
+            0.052860647439956665,
+            0.06847816705703735,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.7799999713897705,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        },
+        "ELDER_PaperEdge": {
+          "name": "ELDER_PaperEdge",
+          "baseColorLinear": [
+            0.6172065734863281,
+            0.5711248517036438,
+            0.42869049310684204,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.8078431437011544,
+            0.7803921704164768,
+            0.6862745072771398,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.6172065734863281,
+            0.5711248517036438,
+            0.42869049310684204,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.8700000047683716,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        },
+        "ELDER_Walnut": {
+          "name": "ELDER_Walnut",
+          "baseColorLinear": [
+            0.12213877588510513,
+            0.06301001459360123,
+            0.03310476616024971,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.3843137309686392,
+            0.2784313658030324,
+            0.19999999868206275,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.12213877588510513,
+            0.06301001459360123,
+            0.03310476616024971,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.6600000262260437,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        },
+        "ELDER_Paper": {
+          "name": "ELDER_Paper",
+          "baseColorLinear": [
+            0.8713670969009399,
+            0.8148465752601624,
+            0.6653872728347778,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.9411764599667072,
+            0.9137254917039592,
+            0.8352941034599863,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.8713670969009399,
+            0.8148465752601624,
+            0.6653872728347778,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.8700000047683716,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        }
+      },
+      "boundsMin": [
+        -0.48749998211860657,
+        -0.49999988079071045,
+        -0.4749999940395355
+      ],
+      "boundsMax": [
+        0.4921049475669861,
+        0.2182551473379135,
+        0.4749999940395355
+      ],
+      "normalMaximumUnitError": 8.588588285007859e-08,
+      "degenerateTriangles": [],
+      "opposedNormalTriangles": [],
+      "bodyLocalScale": [
+        0.8,
+        0.1,
+        0.6
+      ],
+      "checks": {
+        "byte_equal_to_revision1": true,
+        "schema": true,
+        "matching_attribute_lengths": true,
+        "vertices_finite": true,
+        "normals_finite": true,
+        "uv_finite": true,
+        "strict_inclusive_unit_cube": true,
+        "unit_normals": true,
+        "uv_range": true,
+        "triangle_indices": true,
+        "all_vertices_referenced": true,
+        "triangle_count": true,
+        "nondegenerate": true,
+        "normals_match_winding": true,
+        "omitted_source_zero_area_count": true,
+        "unique_material_slots": true,
+        "current_material_coverage": true,
+        "used_material_records_unchanged": true,
+        "material_numeric_finite": true,
+        "material_parameters_in_range": true,
+        "material_texture_files_exist": true,
+        "unique_functional_binding": true,
+        "body_trs_contract": true,
+        "collider_preserved": true,
+        "clue_cane_home_unchanged": true,
+        "body_components_visual_identity": true,
+        "nonprojection_no_proxy": true,
+        "normalized_mesh_binding": true,
+        "bounds_match": true
+      },
+      "passed": true
+    },
+    {
+      "filename": "InheritedBat_WalkingSupport_Mesh.json",
+      "baselineSha256": "76b665db9e1b8a915837c48341b968e7417172ae05c95f4122b09a55a88c33f4",
+      "currentSha256": "76b665db9e1b8a915837c48341b968e7417172ae05c95f4122b09a55a88c33f4",
+      "vertices": 4752,
+      "triangles": 1584,
+      "materialSlots": [
+        "STUDENT_Pickup_BatGrip.001",
+        "STUDENT_Pickup_Charcoal.001",
+        "STUDENT_Pickup_BatEndGrain.001",
+        "STUDENT_Pickup_SuitcaseTrim.001",
+        "STUDENT_Pickup_BatWarmWood.001"
+      ],
+      "usedMaterialRecords": {
+        "STUDENT_Pickup_BatGrip.001": {
+          "name": "STUDENT_Pickup_BatGrip.001",
+          "baseColorLinear": [
+            0.09084171056747437,
+            0.11953842639923096,
+            0.11953842639923096,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.33333333223624445,
+            0.3803921544510797,
+            0.3803921544510797,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.09084171056747437,
+            0.11953842639923096,
+            0.11953842639923096,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.8799999952316284,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        },
+        "STUDENT_Pickup_Charcoal.001": {
+          "name": "STUDENT_Pickup_Charcoal.001",
+          "baseColorLinear": [
+            0.040915198624134064,
+            0.05780543014407158,
+            0.0666259378194809,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.22352941663568765,
+            0.2666666665577025,
+            0.28627450804466026,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.040915198624134064,
+            0.05780543014407158,
+            0.0666259378194809,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.699999988079071,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        },
+        "STUDENT_Pickup_BatEndGrain.001": {
+          "name": "STUDENT_Pickup_BatEndGrain.001",
+          "baseColorLinear": [
+            0.5647115111351013,
+            0.366252601146698,
+            0.18782077729701996,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.7764705915666622,
+            0.6392156906560604,
+            0.47058824111974823,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.5647115111351013,
+            0.366252601146698,
+            0.18782077729701996,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.699999988079071,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        },
+        "STUDENT_Pickup_SuitcaseTrim.001": {
+          "name": "STUDENT_Pickup_SuitcaseTrim.001",
+          "baseColorLinear": [
+            0.1384316086769104,
+            0.08650045841932297,
+            0.05448027700185776,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.4078431284008949,
+            0.3254901894487975,
+            0.2588235307544349,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.1384316086769104,
+            0.08650045841932297,
+            0.05448027700185776,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.800000011920929,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        },
+        "STUDENT_Pickup_BatWarmWood.001": {
+          "name": "STUDENT_Pickup_BatWarmWood.001",
+          "baseColorLinear": [
+            0.4793201684951782,
+            0.2581828534603119,
+            0.09758734703063965,
+            1.0
+          ],
+          "baseColorSrgb": [
+            0.7215686175912797,
+            0.5450980397374134,
+            0.3450980390256854,
+            1.0
+          ],
+          "diffuseColorLinear": [
+            0.4793201684951782,
+            0.2581828534603119,
+            0.09758734703063965,
+            1.0
+          ],
+          "baseColorUsesNodeNetwork": false,
+          "flatColorFallback": false,
+          "metallic": 0.0,
+          "roughness": 0.699999988079071,
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "images": [],
+          "notes": "",
+          "emissionColorLinear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionStrength": 0.0
+        }
+      },
+      "boundsMin": [
+        -0.1956472396850586,
+        -0.5,
+        -0.19294020533561707
+      ],
+      "boundsMax": [
+        0.1956472396850586,
+        0.4999999403953552,
+        0.1929430216550827
+      ],
+      "normalMaximumUnitError": 9.60426980167739e-08,
+      "degenerateTriangles": [],
+      "opposedNormalTriangles": [],
+      "bodyLocalScale": [
+        0.17,
+        0.75,
+        0.17
+      ],
+      "checks": {
+        "byte_equal_to_revision1": true,
+        "schema": true,
+        "matching_attribute_lengths": true,
+        "vertices_finite": true,
+        "normals_finite": true,
+        "uv_finite": true,
+        "strict_inclusive_unit_cube": true,
+        "unit_normals": true,
+        "uv_range": true,
+        "triangle_indices": true,
+        "all_vertices_referenced": true,
+        "triangle_count": true,
+        "nondegenerate": true,
+        "normals_match_winding": true,
+        "omitted_source_zero_area_count": true,
+        "unique_material_slots": true,
+        "current_material_coverage": true,
+        "used_material_records_unchanged": true,
+        "material_numeric_finite": true,
+        "material_parameters_in_range": true,
+        "material_texture_files_exist": true,
+        "unique_functional_binding": true,
+        "body_trs_contract": true,
+        "collider_preserved": true,
+        "clue_cane_home_unchanged": true,
+        "body_components_visual_identity": true,
+        "nonprojection_no_proxy": true,
+        "normalized_mesh_binding": true,
+        "bounds_match": true
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "checksPassed": 86,
+  "checksTotal": 86,
+  "protectedFunctionalRelocations": [
+    {
+      "rootPath": "_Room3D/ElderSupplies/ProjectionBlock_Long",
+      "positionUnity": {
+        "x": -5.85,
+        "y": 0.86,
+        "z": 6.1
+      },
+      "updateHomePosition": true,
+      "homePositionPolicy": "same as position",
+      "support": "template_desk",
+      "standingRootUnity": {
+        "x": -4.3,
+        "y": 0.05,
+        "z": 6.1
+      },
+      "standingEyeUnity": {
+        "x": -4.3,
+        "y": 1.7,
+        "z": 6.1
+      },
+      "aimUnity": {
+        "x": -5.85,
+        "y": 0.86,
+        "z": 6.1
+      },
+      "preserveBoxColliderSize": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": 0.45
+      },
+      "preserveBodyScale": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": 0.45
+      },
+      "materialOnly": true,
+      "materialName": "ELDER_ProjectionBlock_Long"
+    },
+    {
+      "rootPath": "_Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "positionUnity": {
+        "x": -5.85,
+        "y": 0.86,
+        "z": 7.65
+      },
+      "updateHomePosition": true,
+      "homePositionPolicy": "same as position",
+      "support": "template_desk",
+      "standingRootUnity": {
+        "x": -4.3,
+        "y": 0.05,
+        "z": 7.65
+      },
+      "standingEyeUnity": {
+        "x": -4.3,
+        "y": 1.7,
+        "z": 7.65
+      },
+      "aimUnity": {
+        "x": -5.85,
+        "y": 0.86,
+        "z": 7.65
+      },
+      "preserveBoxColliderSize": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": 0.45
+      },
+      "preserveBodyScale": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": 0.45
+      },
+      "materialOnly": true,
+      "materialName": "ELDER_ProjectionBlock_Longer"
+    },
+    {
+      "rootPath": "_Room3D/ElderSupplies/BookAnnotations",
+      "positionUnity": {
+        "x": 4.95,
+        "y": 0.85,
+        "z": 1.7
+      },
+      "updateHomePosition": false,
+      "homePositionPolicy": "preserve original",
+      "support": "clue_cabinet",
+      "standingRootUnity": {
+        "x": 3.15,
+        "y": 0.05,
+        "z": 1.7
+      },
+      "standingEyeUnity": {
+        "x": 3.15,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "aimUnity": {
+        "x": 4.95,
+        "y": 0.85,
+        "z": 1.7
+      },
+      "preserveBoxColliderSize": {
+        "x": 0.8,
+        "y": 0.1,
+        "z": 0.6
+      },
+      "preserveBodyScale": {
+        "x": 0.8,
+        "y": 0.1,
+        "z": 0.6
+      },
+      "materialOnly": false,
+      "materialName": null
+    },
+    {
+      "rootPath": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "positionUnity": {
+        "x": 4.95,
+        "y": 0.395,
+        "z": 2.75
+      },
+      "updateHomePosition": false,
+      "homePositionPolicy": "preserve original",
+      "support": "floor",
+      "standingRootUnity": {
+        "x": 3.8,
+        "y": 0.05,
+        "z": 2.7
+      },
+      "standingEyeUnity": {
+        "x": 3.8,
+        "y": 1.7,
+        "z": 2.7
+      },
+      "aimUnity": {
+        "x": 4.95,
+        "y": 0.395,
+        "z": 2.75
+      },
+      "preserveBoxColliderSize": {
+        "x": 0.17,
+        "y": 0.75,
+        "z": 0.17
+      },
+      "preserveBodyScale": {
+        "x": 0.17,
+        "y": 0.75,
+        "z": 0.17
+      },
+      "materialOnly": false,
+      "materialName": null
+    }
+  ],
+  "retirementLists": {
+    "retirementAudit": "Documentation/Verification/ElderRoom_20261024/Runtime_Layout_Audit.txt",
+    "retireRendererAndColliderPaths": [
+      "_Room3D/Wall_Front",
+      "_Room3D/Wall_Back",
+      "_Room3D/Wall_Left",
+      "_Room3D/Wall_Right",
+      "_Room3D/Desk_LinkedObjects",
+      "_Room3D/Desk_State",
+      "_Room3D/AgeAccent",
+      "_Room3D/ElderSupplies/ElderProjectionDesk",
+      "_Room3D/FloorMirror/MirrorFrame",
+      "_Room3D/FloorMirror/BaseRail",
+      "_Room3D/FloorMirror/Foot_Left",
+      "_Room3D/FloorMirror/Foot_Right",
+      "_Room3D/FloorGuide_0",
+      "_Room3D/FloorGuide_1",
+      "_Room3D/FloorGuide_2",
+      "_Room3D/FloorGuide_3",
+      "_Room3D/FloorGuide_4",
+      "_Room3D/Dressing_Elder/MemoryBlock_0",
+      "_Room3D/Dressing_Elder/MemoryBlock_1",
+      "_Room3D/Dressing_Elder/MemoryBlock_2",
+      "_Room3D/Dressing_Elder/MemoryBlock_3",
+      "_Room3D/Dressing_Elder/MemoryBlock_4"
+    ],
+    "retireRendererOnlyPaths": [
+      "_Room3D/Floor",
+      "_Room3D/AgeTitle",
+      "_Room3D/DeskLabel",
+      "_Room3D/StateLabel",
+      "_Room3D/FloorMirror/MirrorLabel",
+      "_Room3D/ElderSupplies/ProjectionInstructions",
+      "_Room3D/ElderSupplies/ElderSuppliesLabel"
+    ],
+    "retirementPolicy": "Keep objects/references when practical; disable listed Renderer/Collider components only after imported replacement collision is verified. LabPresentation can reactivate Dressing_Elder and rewrite AgeTitle: leaf renderer/component retirement is necessary. Never retire PlacementPreview, ElderSupplies, actual mirror surface, or the four functional roots."
+  }
+}

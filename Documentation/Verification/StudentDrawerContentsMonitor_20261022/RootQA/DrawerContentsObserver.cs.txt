@@ -1,0 +1,155 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using MirrorOfLife;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Read-only observer. Input is supplied separately by the real-keyboard journey driver.
+public static class RootDrawerContentsObserver
+{
+    const string ScenePath = "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity";
+    const string Folder = "E:/Portfolio4/Documentation/Verification/StudentDrawerContentsMonitor_20261022/RootQA";
+    const float Tolerance = .002f;
+    static readonly string[] Names = { "Lower", "Upper" };
+    static readonly string[] States = { "Closed", "Opening", "OpenIdle", "Closing" };
+    sealed class Drawer
+    {
+        public Transform root, motion; public AnimatedRoomFurniture furniture;
+        public Vector3 closed, rootPosition, rootScale; public Quaternion rootRotation, motionRotation;
+    }
+    sealed class Content { public Transform transform, parent; public Matrix4x4 relative; public Vector3 closed; public Renderer renderer; public bool enabled; }
+    static System.Collections.Generic.List<Content>[] contents;
+    static Drawer[] drawers;
+    static JArray actions, baseline;
+    static JObject pending;
+    static int selected, lastFrame, intermediateFrames;
+    static bool observing, expected, otherOpen;
+    static Vector3 otherPosition;
+    static double expectedAt, firstDesiredAt;
+    static string failure, startedUtc;
+    static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+    static JArray V(Vector3 value) { return new JArray(value.x, value.y, value.z); }
+    public static string Begin()
+    {
+        Require(!observing, "Observer already running.");
+        Require(EditorApplication.isPlaying && !EditorApplication.isCompiling && SceneManager.GetActiveScene().path == ScenePath, "Requires initialized formal Level02 Play.");
+        var root = SceneManager.GetActiveScene().GetRootGameObjects().Single(x => x.name == "_Room3D").transform.Find("_StudentRoom_Model/AnimatedDrawers");
+        Require(root != null, "AnimatedDrawers container missing.");
+        drawers = Names.Select(name => {
+            var wrapper = root.Find("Drawer_" + name); Require(wrapper != null, "Missing drawer: " + name);
+            var motion = wrapper.Find("AssetRoot/Motion"); Require(motion != null, "Missing Motion: " + name);
+            var furniture = motion.GetComponent<AnimatedRoomFurniture>();
+            Require(furniture != null && furniture.IsConfigured && !furniture.IsOpen && furniture.animator.isInitialized, "Drawer must start configured and closed: " + name);
+            Require(furniture.animator.GetCurrentAnimatorStateInfo(0).IsName("Closed") && !furniture.animator.IsInTransition(0), "Allow initial Closed pose to settle: " + name);
+            return new Drawer { root = wrapper, motion = motion, furniture = furniture, closed = motion.position,
+                rootPosition = wrapper.position, rootRotation = wrapper.rotation, rootScale = wrapper.lossyScale, motionRotation = motion.rotation };
+        }).ToArray();
+        Require(drawers[0].furniture.animator != drawers[1].furniture.animator, "Drawers must own independent Animators.");
+        var currentManifest = JObject.Parse(File.ReadAllText("Assets/_MirrorOfLife/Art/StudentRoom/Drawer_Animations.json"));
+        var oldManifest = JObject.Parse(File.ReadAllText("Documentation/Verification/StudentDrawerContentsMonitor_20261022/Before/Assets/_MirrorOfLife/Art/StudentRoom/Drawer_Animations.json"));
+        contents = new System.Collections.Generic.List<Content>[2];
+        for (int i = 0; i < 2; i++) {
+            string id = "Drawer_" + Names[i];
+            var spec = currentManifest["drawers"].Single(x => (string)x["id"] == id);
+            var before = oldManifest["drawers"].Single(x => (string)x["id"] == id);
+            var oldPaths = before["objects"].Select(x => (string)x["exportPath"]).ToArray();
+            var paths = spec["objects"].Select(x => (string)x["exportPath"]).Except(oldPaths).ToArray();
+            Require(paths.Length > 0, "No new contents declared for " + id);
+            contents[i] = new System.Collections.Generic.List<Content>();
+            foreach (var path in paths) {
+                string prefix = (string)spec["motionPath"] + "/";
+                Require(path.StartsWith(prefix, StringComparison.Ordinal), "Content must belong to its Motion.");
+                var t = drawers[i].motion.Find(path.Substring(prefix.Length));
+                Require(t != null && t.GetComponent<MeshFilter>() != null && t.GetComponent<Renderer>() != null, "Missing content mesh: " + path);
+                Require(t.GetComponentsInChildren<Collider>(true).Length == 0 && t.GetComponentsInChildren<Rigidbody>(true).Length == 0 && t.GetComponentsInChildren<LabInteractable>(true).Length == 0, "Content must be decorative only.");
+                var renderer = t.GetComponent<Renderer>();
+                contents[i].Add(new Content { transform=t, parent=t.parent, relative=drawers[i].motion.worldToLocalMatrix*t.localToWorldMatrix, closed=t.position, renderer=renderer, enabled=renderer.enabled });
+            }
+        }
+        baseline = new JArray(drawers.Select((d,i) => new JObject { ["drawer"] = Names[i], ["closedMotionWorldPosition"] = V(d.closed), ["wrapperWorldPosition"] = V(d.rootPosition), ["wrapperWorldRotation"] = new JArray(d.rootRotation.x,d.rootRotation.y,d.rootRotation.z,d.rootRotation.w), ["wrapperWorldScale"] = V(d.rootScale) }));
+        actions = new JArray(); pending = null; failure = null; lastFrame = -1; startedUtc = DateTime.UtcNow.ToString("o");
+        observing = true; EditorApplication.update += Tick; EditorApplication.playModeStateChanged += PlayChanged; AssemblyReloadEvents.beforeAssemblyReload += Reload;
+        Write("Observing"); return "Read-only observer ready; call Expect before each real E.";
+    }
+    public static string Expect(string drawer, bool open)
+    {
+        Require(observing && failure == null && pending == null, "Observer inactive, failed, or previous action not asserted.");
+        int index = Array.IndexOf(Names, drawer); Require(index >= 0, "Drawer must be Lower or Upper.");
+        Require(drawers[index].furniture.IsOpen != open, "Requested action must change current desired state.");
+        selected = index; expected = open; otherPosition = drawers[1-index].motion.position; otherOpen = drawers[1-index].furniture.IsOpen;
+        expectedAt = EditorApplication.timeSinceStartup; firstDesiredAt = -1; intermediateFrames = 0;
+        pending = new JObject { ["drawer"] = drawer, ["expectedOpen"] = open, ["startedUtc"] = DateTime.UtcNow.ToString("o"), ["samples"] = new JArray() };
+        lastFrame = -1; Tick(); Require(failure == null, failure); return "Expecting " + drawer + (open ? " open" : " closed") + "; send real E, then wait at least 1 second.";
+    }
+    static void Tick()
+    {
+        if (!observing || Time.frameCount == lastFrame) return;
+        try
+        {
+            Require(EditorApplication.isPlaying && SceneManager.GetActiveScene().path == ScenePath, "Scene/play changed during observation.");
+            lastFrame = Time.frameCount; var sample = new JArray();
+            for (int i = 0; i < drawers.Length; i++)
+            {
+                var d = drawers[i]; Require(d.root != null && d.motion != null && d.furniture != null && d.furniture.IsConfigured, "Drawer binding disappeared.");
+                Require(Vector3.Distance(d.root.position,d.rootPosition) <= Tolerance && Quaternion.Angle(d.root.rotation,d.rootRotation) <= .05f && Vector3.Distance(d.root.lossyScale,d.rootScale) <= .0001f, "Wrapper root moved: " + Names[i]);
+                Require(Quaternion.Angle(d.motion.rotation,d.motionRotation) <= .05f, "Drawer unexpectedly rotated: " + Names[i]);
+                var delta = d.motion.position - d.closed; var animator = d.furniture.animator; var state = animator.GetCurrentAnimatorStateInfo(0);
+                foreach (var content in contents[i]) {
+                    Require(content.transform != null && content.transform.parent == content.parent && content.transform.IsChildOf(d.motion), "Content parent changed.");
+                    Require(content.transform.gameObject.activeInHierarchy && content.renderer != null && content.renderer.enabled == content.enabled, "Content visibility changed.");
+                    var matrix = d.motion.worldToLocalMatrix * content.transform.localToWorldMatrix;
+                    for(int n=0;n<16;n++) Require(Mathf.Abs(matrix[n]-content.relative[n]) <= .0001f, "Content relative pose changed.");
+                    Require(Vector3.Distance(content.transform.position-content.closed,delta) <= Tolerance, "Content did not follow drawer translation.");
+                }
+                sample.Add(new JObject { ["drawer"] = Names[i], ["position"] = V(d.motion.position), ["deltaFromClosed"] = V(delta), ["isOpen"] = d.furniture.IsOpen,
+                    ["state"] = States.FirstOrDefault(name => state.IsName(name)) ?? state.fullPathHash.ToString(), ["normalizedTime"] = state.normalizedTime, ["transitioning"] = animator.IsInTransition(0) });
+                if (pending == null) continue;
+                if (i != selected) Require(Vector3.Distance(d.motion.position,otherPosition) <= Tolerance && d.furniture.IsOpen == otherOpen, "Non-target drawer changed during action.");
+                else
+                {
+                    Require(Mathf.Abs(delta.y) <= Tolerance && Mathf.Abs(delta.z) <= Tolerance && delta.x >= -Tolerance && delta.x <= .32f+Tolerance, "Target left +X drawer travel.");
+                    if (d.furniture.IsOpen == expected && firstDesiredAt < 0) firstDesiredAt = EditorApplication.timeSinceStartup;
+                    if (d.furniture.IsOpen == expected && delta.x > Tolerance && delta.x < .32f-Tolerance) intermediateFrames++;
+                }
+            }
+            if (pending != null) ((JArray)pending["samples"]).Add(new JObject { ["frame"] = lastFrame, ["elapsed"] = EditorApplication.timeSinceStartup-expectedAt, ["drawers"] = sample });
+        }
+        catch (Exception ex) { failure = ex.Message; Detach(); Write("Failed"); }
+    }
+    public static string AssertSettled()
+    {
+        Require(observing && failure == null && pending != null, "No active action, or observer failure: " + failure);
+        Tick(); Require(observing && failure == null, failure);
+        var d = drawers[selected]; var animator = d.furniture.animator;
+        Require(firstDesiredAt >= 0 && EditorApplication.timeSinceStartup-firstDesiredAt >= .8, "Wait at least .8 seconds after the desired state first changes; recommend 1 second after E.");
+        Require(d.furniture.IsOpen == expected && animator.GetCurrentAnimatorStateInfo(0).IsName(expected ? "OpenIdle" : "Closed") && !animator.IsInTransition(0), "Animator has not settled at the requested endpoint.");
+        Require(Vector3.Distance(d.motion.position-d.closed,expected ? Vector3.right*.32f : Vector3.zero) <= Tolerance, "Wrong final world displacement.");
+        Require(intermediateFrames > 0, "No intermediate animation frame observed; endpoint change alone is insufficient.");
+        pending["intermediateFrames"] = intermediateFrames; pending["passed"] = true; pending["endDelta"] = V(d.motion.position-d.closed);
+        actions.Add(pending); pending = null; Write("Observing"); return "PASS: action " + actions.Count + ", natural motion, independent sibling and fixed wrapper roots.";
+    }
+    public static string Finish()
+    {
+        Require(observing && failure == null && pending == null && actions.Count == 4, "Require four asserted actions and no pending failure.");
+        foreach (var name in Names) foreach (bool open in new[] { false, true }) Require(actions.Count(a => (string)a["drawer"] == name && (bool)a["expectedOpen"] == open) == 1, "Require open and close exactly once for each drawer.");
+        Tick(); Require(observing && failure == null && drawers.All(d => !d.furniture.IsOpen && Vector3.Distance(d.motion.position,d.closed) <= Tolerance), "Final drawers must remain closed.");
+        Detach(); Write("Passed"); return Path.Combine(Folder,"Motion_Acceptance.json");
+    }
+    public static string Stop() { if (observing) { failure = "Stopped before successful Finish."; Detach(); Write("Stopped"); } return failure ?? "Observer inactive."; }
+    static void PlayChanged(PlayModeStateChange state) { if (state == PlayModeStateChange.ExitingPlayMode || state == PlayModeStateChange.EnteredEditMode) Stop(); }
+    static void Reload() { Stop(); }
+    static void Detach() { observing = false; EditorApplication.update -= Tick; EditorApplication.playModeStateChanged -= PlayChanged; AssemblyReloadEvents.beforeAssemblyReload -= Reload; }
+    static void Write(string status)
+    {
+        Directory.CreateDirectory(Folder);
+        var report = new JObject { ["status"] = status, ["startedUtc"] = startedUtc, ["updatedUtc"] = DateTime.UtcNow.ToString("o"), ["scene"] = ScenePath,
+            ["readOnlyObserver"] = true, ["observing"] = observing, ["failure"] = failure, ["toleranceMetres"] = Tolerance,
+            ["forcedAnimatorUpdate"] = false, ["transformWrites"] = false, ["contentCounts"] = contents == null ? null : new JArray(contents.Select(x => x.Count)), ["allContentRelativePosesCheckedEveryNaturalFrame"] = true, ["baseline"] = baseline, ["actions"] = actions, ["pendingAction"] = pending };
+        File.WriteAllText(Path.Combine(Folder,"Motion_Acceptance.json"),report.ToString(Newtonsoft.Json.Formatting.Indented));
+    }
+}
+#endif

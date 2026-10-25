@@ -1,0 +1,45 @@
+第一关第二阶段：灯光适配与画面噪点修复（2026-10-21）
+
+完成状态
+Level1TestScene 已保存并停止Play，dirty=false，runInBackground=false。灯光适配已应用回既有 PF_ChildhoodDaylight.prefab，未重建prefab或执行一次性建模迁移。最后控制台0错误、0警告。
+
+新布局灯光适配
+建筑绕地坪Y=.015放大1.05；日光、两盏环境补光和顶灯位置遵循该变换，range乘1.05、强度乘1.1025补偿距离增加。颜色、角度、阴影设置保持。
+日光位置(-31.32675,13.0455,16.87875)，range63，intensity4189.5。
+顶灯位置(0,4.593,0)，range9.975，intensity2.4255。
+奖柜灯按奖柜自身1.1缩放及平移跟随，位置(-2.4,2.9135,-4.05515)，range3.96，intensity2.904。
+琴盒灯平移至(1.65,1.1,-4.94125)，书桌灯平移至(2.71375,2.35,4.54125)，二者强度/范围不变。
+窗外天空板随建筑变换，位置(-5.376,2.02575,3.75375)，宽高4.725×2.73。
+现有Room_DaylightGrade的12×7×14范围与.5 blend仍覆盖新房间，保持原设置。场景没有反射探针；_LocalLighting为空，不添加无必要的对象。
+完整前后参数和备份见Lighting/。阶段灯光修改前后_MirrorWorld、_ChildhoodRoom_Model、_ChildhoodAdditions及主要Gameplay组件序列化快照完全相同。
+
+噪点实际原因与A/B
+在用户相近的打开收纳柜近景，固定Camera_Room于(-.35,1.74499941,4.25)、Euler(12,0,0)，使用原生1920×1080 ScreenCapture。没有通过缩放预览判断，也没有修改截图。
+A_Baseline.png：原SSAO，箱体表面、柜板与接触区域有明显颗粒。
+B_AO_Off.png：只关SSAO，颗粒消失，实时阴影和后处理仍开启。
+C_Shadows_Off.png：恢复SSAO，只关相机实时阴影，颗粒仍存在。
+D_PostProcessing_Off.png：恢复阴影，只关相机后处理，颗粒仍存在。
+因此主因是SSAO采样噪声。FilmGrain强度本来为0；材质未改。
+包源码确认原SSAO采用BlueNoise、8samples、Radius.3（BlueNoise路径内部半径乘1.5）、Intensity.4。原BlurQuality0实际上已经是High/Bilateral，不是关闭模糊。
+
+最终修复
+使用独立Assets/_MirrorOfLife/Data/Rendering/Level1Room_Renderer.asset，完整复制原renderer及其自身SSAO子资产。
+SSAO仍启用：InterleavedGradient，High/12 samples，Radius=.12，Intensity=.25；全分辨率，High/Bilateral，DepthNormals，AfterOpaque=false，DirectLightingStrength=.25保持。
+E_CleanContactAO.png是同机位最终画面：去除大范围颗粒，保留轻微接触暗部与箱体层次。没有新增全屏模糊、锐化、FilmGrain或TAA。
+F_Room_Final.png是最终房间全景，原下午暖光和窗格阴影保留。
+
+作用范围与过渡
+PC_RPAsset只在renderer列表末尾追加index2；默认index0及2D专用index1未变化。Level1 Camera_Room从默认-1改为2。
+共享PC_Renderer和DefaultVolumeProfile逐字节与本轮备份一致，Level02 SHA256保持67E7C7213FB8CDB04D8795A1CEBEED0531AE33A2A4F9068319ED0C3D0939FEF5。
+MirrorTransition.CopyView原来把房间过渡强制设成默认renderer；现通过URP公开API匹配实际源相机renderer，使第一关进镜、出镜及摆放共用的过渡路径继承index2。默认相机仍解析为-1，其他关卡行为保持。
+运行验证：默认源解析-1，第一关源解析2；进入和退出过渡均为2；到达Side再返回Room完成，Room仍为2且角色grounded，eyeY1.74499989。
+Camera_Side及Camera_MirrorFeed继续index1，均renderShadows=false、renderPostProcessing=false；2D画面资源与配置不变。
+场景静态diff相对Noise/Level1TestScene.unity.before.txt仅有Room相机renderer -1→2一处。测试机位和启停覆盖已精确恢复，保存出生点Z=-5.41625、视点局部Y1.65、碰撞高1.75。
+
+证据
+Lighting/：灯位前后、保护层级快照与原生房间/奖柜截图。
+Noise/：四组隔离A/B、最终近景与全景、共享资源备份、TransitionEntry/Exit、ReturnFinal、FinalState。
+本轮只运行与光照、渲染隔离及镜子往返相关的检查；未重复建模任务已完成的全家具/全关卡玩法验收。
+
+交接
+Unity已释放给建模聊天，接下来由其添加用户授权的琴盒旁谱架。保持第一关专用renderer、镜面/人物校准和本次灯光配置。

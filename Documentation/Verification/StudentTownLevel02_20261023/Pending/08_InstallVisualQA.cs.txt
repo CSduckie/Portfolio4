@@ -1,0 +1,6 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required");
+string path="Assets/_MirrorOfLife/Scripts/Editor/Verification/StudentTownVisualQA.cs";
+if(System.IO.File.Exists(path))throw new System.Exception("Temporary driver already installed");
+System.IO.File.WriteAllBytes(path,System.IO.File.ReadAllBytes("Documentation/Verification/StudentTownLevel02_20261023/Pending/StudentTownVisualQA.cs.txt"));
+UnityEditor.AssetDatabase.ImportAsset(path,UnityEditor.ImportAssetOptions.ForceUpdate);
+return "Temporary input/visual inspection driver installed";

@@ -1,0 +1,71 @@
+Level02 学生房修订：主代理只读验收准备（2026-10-22）
+
+范围：仅阅读已有源代码、布局、场景 YAML 与历史 QA；本文件不是本轮运行通过报告。未调用 Unity/Blender，未写 Assets，未联系建模聊天。正式目标为 Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity。建模结束并释放编辑器后由主代理执行以下验收。
+
+1. 当前 Level1 地板的准确引用
+Assets/_MirrorOfLife/Art/ChildhoodRoom/UnityFullRoom/Room_Layout.json 的 Floor_OakPlanks 对应 CHILD_Redwood_00..04，不能误用仍存在但不是地板的 MOL_HoneyOak 或 MOL_WarmOak。
+Assets/_MirrorOfLife/Art/ChildhoodRoom/UnityFullRoom/Models/ChildhoodRoom_Static.fbx.meta 的 Material remap 为：
+  CHILD_Redwood_00 -> 4a3efaeb496a1e046a5edb6b77ad6b78
+  CHILD_Redwood_01 -> 8bf3ddafe35352641a634d9117c50b5e
+  CHILD_Redwood_02 -> 283911f70c1d4524693d40689c698289
+  CHILD_Redwood_03 -> 210a210cb08fd0c4ea77b01e66a530da
+  CHILD_Redwood_04 -> 03bb971c8cea08541bfccc61d7ab8f54
+  CHILD_Redwood_Edge -> 549e038fbc2e501488cfac618ca69a8b （Floor_Substrate 与 Floor_Fascia）
+上述 .mat 位于 Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/。
+保存的 Level1TestScene 中静态房间使用源 GUID 6119def6ba40ff34799ecad49cd9a8cb，PrefabInstance 2134011544 未含 m_Materials 覆盖，因此文件证据支持该组材质就是当前第一关地板引用。最终仍建议通过 Unity 读取实际 Floor_OakPlanks Renderer.sharedMaterials，记录资源路径/GUID。
+本轮只匹配地板外观与材质，不照抄儿童地板 transform/标高；学生房已校准完成地板 Y=0.015。优先将第二关地板 remap 到同一组已有材质，不修改它们本身。StudentRoomModelIntegration.PrepareMaterials 默认会新建/覆写 StudentRoom/Materials/<name>.mat，若特殊复用儿童材质应跳过该组修改，防止将第一关材质参数改掉。以学生地板与第一关实际材质 GUID 相同、无粉色/丢槽为最明确证据。
+
+2. 逐项视觉验收（必须在实际 Unity 房间截图中能辨认）
+01 房间明显更有生活杂乱感：地面与桌面有分组散放陈设，同时出生点、镜前返回区和七物品路径可步行。
+02 游戏机有可辨认屏幕/按键或主机形态；保留 game_console 原功能拾取，不能只放一个无功能复制品冒充。
+03 书桌造型相对旧版 L 形白桌有实际改变，并留出取物与站立空间。
+04 椅子为人体工学造型（椅背、座面、扶手等）且底部轮子在近景可辨；不只是给旧椅重命名。
+05 台灯造型相对旧版改变；实际材质/受光正常，不形成过曝光板。
+06 lighter 位于储物柜内部可见位置，不是柜前漂浮；从可站立位置真实视线可点到它。
+07 三个独立 student_weight_1/2/3 都是哑铃；握杆与两端配重可辨，三件不合并为单一库存物。
+08 地面有多本厚书叠放，厚度和书页可辨；不是只把旧桌面书复制为平面。
+09 有试卷（纸面能辨认考试/批改类排版）；与厚书堆形成可读的学习杂物。
+10 suitcase 明显比旧版 0.65宽×0.50高×0.255深大，具备出国旅行大箱的轮子/拉杆/箱体；只改变3D外观与拾取碰撞，不放大2D平台。
+11 地板实际材质与第一关相同，检查上一节材质引用。
+12 拖鞋尺寸变大且款式变化，实际鞋体贴地、未卡住出生点通道。
+13 书桌旁垃圾筐内可见多枚废纸团；纸团不是散在筐外替代。
+14 墙壁贴多种电影/游戏海报，实际画面覆盖多块可见墙面；不只是几张同款便笺。海报不挡镜面、柜体开口或造成重叠闪烁。
+15 棒球棍旁有两双球鞋（四只）及棒球手套；这些静态陈设在拾取球棍后仍保留。
+16 小提琴盒位于床旁，有可见落灰表现（灰尘/暗哑积尘/痕迹），不只是名称带 Dust。无需擅自增加新交互。
+建议最少照片：默认玩家视角、整体俯览、书桌椅灯垃圾筐、柜内lighter、哑铃与运动角、床边琴盒与拖鞋、旅行箱及地面书试卷、电影游戏海报墙。每张覆盖多项即可，不需逐项独立截图。
+
+3. 原有功能必须保留的边界
+七个唯一 Acquire ID：game_console / lighter / baseball_bat / suitcase / student_weight_1 / student_weight_2 / student_weight_3。均保留原 LabInteractable、ageMask=2、itemId、session 与根碰撞。外观应完整位于原拾取根 StudentVisual 下；避免把物品部分烘焙到 StaticRoom 留下孤立残影。
+每次通过真实当前相机射线和 E 拾取后：Owned=true；该ID在OwnedItems出现1次；根及所有子Renderer可见数0；活动Collider数0；无持有积木/摆放状态误触发。桌柜/球鞋/手套等装饰不要与可拾取根同组被一并隐藏。
+lighter 从桌面移柜内后，必须重新设计接近点/瞄准点。默认射线是 Physics.Raycast 默认层、QueryTriggerInteraction.Ignore、距离来自 tuning.interactionDistance（原3.5m）；第一个命中Collider必须属于 lighter 的 LabInteractable。不能靠直接 Interact API、临时禁用柜体Collider、穿墙相机或透柜射线宣称通过。若是关闭柜门，需真实打开功能，或合理采用可见敞开柜格。当前用户只要求柜内，未要求新增开门机制。
+保留实际镜面6.72×3.70、原 Surface Transform/RenderTexture/三个功能引用、Cinemachine、CC高1.75/半径.30/stepOffset.20/skin.08/眼高1.65、镜前地面及退出安全区、2D无阴影。新增物品不能挡出生或镜子退出路径。
+正式Level02的 _MirrorWorld/Level02_Student、机关/终点及Level03跳转绑定、其它场景、共享运行脚本、儿童源和template应与本轮新基线一致。
+
+4. 哑铃碰撞与返回回收
+RoomMotor.cs:146-184 的低物体推动仅在 pushLowBlocksBeforeStep=true、CanPushBlocks 和水平移动时触发；参与判断的是附属刚体所有活动实体Collider的世界AABB联合高度，不是单纯 Transform scale 或模型命名。
+在当前单位缩放下阈值 = CC.stepOffset .20 + CC.skinWidth .08 + .02 = .30m。自然落地后的联合 bounds.size.y 必须 <= .30 才落入 fallback；横放后高度也要核对。如果哑铃较长、翻滚/斜立造成瞬时超过.30，不应直接断言失败，应等真实落地稳定后检查；若最终稳定仍超限需调整模型/碰撞，而非改人物参数掩盖问题。
+本场景已经保存 pushLowBlocksBeforeStep=1；共享代码不需因美术再次改动。原秤砣尺寸 .25×.28×.25 是历史成功参考，不是新哑铃固定造型要求。哑铃视觉可改变，但碰撞应合理包住可见几何，不能为了阈值严重缩小碰撞导致穿透。
+实际流程：真实 E 获取三件 -> 正常镜子进入 -> 在真实关卡地形上 B 部署三件并确认 -> TAB 正常退出，只有转场完成后才弹出 -> 等真实重力落地 -> 三件用正常RoomMotor走动推动 -> 用E再次拾取。记录每件落地AABB、动态刚体/重力、支撑、>2cm穿透为0、自然水平位移、回收后的唯一库存与隐藏。不要直接调用 TryEject、注入力、Physics.Simulate 或传送待验收物品。
+StudentWeightRoomPickup 使用 CarryableBlock 缓存初始 Renderer/Collider，因此新外观必须在第一次Awake前就正确挂在根下，不能运行中晚挂模型后只测一次隐藏。
+
+5. 旅行箱的3D/2D隔离
+当前3D箱原边界 .65×.50×.254931，作为新箱加大的对照；根 homePosition/BoxCollider应更新至新可见模型，不留下旧手提箱图形。箱底四轮着地且不与地面/邻近墙床穿透。
+2D由 SuitcaseController.suitcasePrefab 单独引用 PortableSuitcase，Level02当前GUID db5a98e4c7d6ecc4fbb4c85a6d0f22f1。必须与本轮基线保持同一Prefab、尺寸、展开/收回规则，不能对其做3D箱同步Scale。至少在本轮真实Side执行 V部署 -> F展开/闭合 -> 放置/站台 -> V回收，确认扩大3D箱不影响2D玩法。
+
+6. 最少运行批次与跨关证据
+A 保存后冷开正式Level02，读初始缺失脚本/console/七件Available；走遍七件用真实E拾取并检查隐藏；进入镜子，执行箱子和哑铃实际操作；正常返回、自然推动、回收。结束Play后确认场景没有持久测试设备/物体，dirty=false、compile=false，关闭临时QA输入设备与runInBackground临时修改。
+B 从保存的Level1TestScene开始跑Level01->Level02流程：取得泡泡棒、进入2D、原两开关开门、到学校NPC按E；观察镜头围绕儿童收幕、至少一个真正全黑帧、只在黑幕中加载Level02、围绕新学生模型展开；记录 age=Student、mode=Side、出生点正确、泡泡棒Delivered、child_level_01_complete/goal进度保留、无第二次加载或残留遮罩。然后TAB返回新版Level02房间，核对初始朝向/安全落点和七物品Available（跨关未凭空给予学生物品），走到柜内lighter完成一次实际E拾取，验证不是仅直开Level02正常。
+当前 ChildStageTransferPlayTests.AuthoredSchoolNpcClosesOnChildLoadsOnlyUnderBlackAndRevealsStudentAtLevel02Spawn 可重用作真实场景加载/iris回归，但 ReadyGoal 会传送到交互点，并直接调用Wand Interact来构造前置条件；它不能单独证明整条关卡自然通关。测试声明必须准确，不能把它的通过包装为WASD走完整关。若用户要求完整流程，应额外记录真实输入路径与关键关卡节点；有辅助定位时注明范围。
+最少回归可选：上述ChildStageTransfer单项；M2WeightRoomReturnPlayTests中真实TAB弹出与重复回收测试；LevelTwoRoutePlayTests.StudentRouteKeepsItsSharedSystemsAndWiredMechanisms。旧M2测试夹具会加测试地板/禁用相机或motor/定位相机，不可替代A的新房间几何验收。ConsoleHud缓存修复已有专测，以实际连续两轮Play error0补充，不必重跑全项目数百项。
+
+7. 可复用脚本（先复制到本轮证据目录并改输出路径，保留历史原件）
+Documentation/Verification/StudentRoom_20261022/00_CaptureBaseline.cs.txt：Edit只读完整引用/2D/相机/七拾取/保护文件基线。
+Documentation/Verification/StudentRoom_20261022/90_CompareBaseline.cs.txt 及 91_ComparisonTail.cs.txt：最终保护比对，先阅读脚本路径与既有baseline保护，不覆盖上轮baseline。不要将历史原白模基线直接用于判定本轮家具改动。
+Documentation/Verification/StudentRoom_20261022/70_RuntimeSnapshot.cs.txt：只读当前全部7库存、Renderer/Collider、支撑/穿透、返回刚体及镜子/相机/射线。
+Documentation/Verification/StudentRoom_20261022/StudentRoomRuntimeQA.cs.txt：原25步真实合成W/E行走拾取+镜前进入，可临时安装后移除。Start内旧waypoints及lighter/柜体位置已过时；新模型完成后必须更新接近路径。它只调朝向不传送位置，有2秒碰撞停滞保护。无需改生产逻辑使脚本通过。
+Documentation/Verification/StudentRoom_20261022/72_RuntimeStep.cs.txt：以生产API一次一操作执行进入/退出/部署/移动/旋转/确认，依赖普通帧。适合烟雾，不证明按键路径。
+Documentation/Verification/StudentRoom_20261022/74_ReturnedWeightWalkPickup.cs.txt：真实合成W/E，走近/推动/后退瞄准/回收3件；旧版假定能从左侧接近，杂物布局更改后需检查路径。禁止用它覆盖上轮 Runtime_ReturnedWeights_PushAndPickup.json。
+Documentation/Verification/ChildToStudent_20261022/Acceptance.txt 及 Assets/_MirrorOfLife/Tests/PlayMode/ChildStageTransferPlayTests.cs：原跨关实现与证据限制。
+Assets/_MirrorOfLife/Scripts/Editor/StudentRoomModelIntegration.cs：模型接入会替换静态房间和7外观/碰撞，检查本轮新增柜与杂物碰撞分类，不能默认上轮自动分类仍正确。只作审阅，不为验收重跑builder。
+
+结论：本文件给出本轮验收条件与复用手段，尚未运行这些检查。建模交付后，按实际证据分别标注视觉、房间实测、跨关实测与自动回归通过范围。

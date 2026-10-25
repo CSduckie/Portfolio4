@@ -1,0 +1,68 @@
+{
+    "mode": "Unity",
+    "result": "Failed(Child)",
+    "passed": 10,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.ChildTownRevisionPlayTests.BookDoorArtUsesOriginalIndependentSwitchAndGoalBindings",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ChildTownRevisionPlayTests.ChildHighLandingIsSafeButOutOfBoundsStillReturnsToMarket",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ChildTownRevisionPlayTests.RealSideCameraTracksNewEndAndOriginalRightWallStillBlocksJay",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ChildTownRevisionPlayTests.SchoolMovesSixUnitsAndEndExtendsEightWithoutChangingGoalRequirements",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ChildTownRevisionPlayTests.TownMarketAirborneAndRoomVisitsDoNotSaveUntilGroundedInSideWorld",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ChildTownRevisionPlayTests.TownMarketGroundedArrivalSavesAndRespawnKeepsRunProgress",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneCheckpointObstructionRegressionPlayTests.GroundedOnConfirmedRampMustNotRespawnInsideThatRampAtAuthoredCheckpoint",
+            "result": "Failed",
+            "message": "  Precondition: the real full capsule at the configured island SafePosition intersects the placed ramp.\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneGoalRoutePlayTests.BubbleDoorTopAndConfirmedSquareCanReachDoorRightWithoutSwitchOrRespawn",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneGoalRoutePlayTests.NpcKeepsWandWhileRequiredSwitchesAreClosed_InteractionIsolationOnly",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneNoHighFallPlayTests.ChildHighLandingInLevelOneDoesNotRespawnOrGrantAJump",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneNoHighFallPlayTests.FallingOutOfTheMapStillRestoresTheLatestSafeCheckpoint",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

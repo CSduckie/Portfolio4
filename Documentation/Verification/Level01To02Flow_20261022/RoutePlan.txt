@@ -1,0 +1,160 @@
+Level01 -> Level02：合法输入全流程路线建议
+日期：2026-10-22
+状态：只读源码/已保存证据审计；本文件不是完整流程已通过的声明。
+本次未调用 Unity / Blender，未修改 Assets。建模聊天持有编辑器期间不得启动本方案。
+
+一、验收边界
+从保存的 Level1TestScene 正常开始，保持实际玩家、镜头、重力、泡泡、柜门、投影与机关 Update 工作。
+允许临时 Keyboard/Mouse 合成输入、读取当前状态、根据读数停止/调整方向、截图、日志。
+若采用 RoomMotor.AlignView / 手动设置朝向作为瞄准辅助，应明确记为“自动按键+朝向辅助”，
+不可称纯鼠标录制。任何朝向辅助不得赋值玩家/摄像机 position，不得 AdoptViewPose 传送。
+禁止 State.Acquire/Deliver、直接 TryInteract 开开关、SetCheckpoint、Teleport、改transform.position、
+调用 TryUse/TickCooldown/TickGravity 代替实时行为、改寿命/CD/速度/地形，或禁用生产 motors/cameras。
+游戏自身的镜面返回和检查点传送合法，但必须记录原因与 RespawnCount。
+
+二、当前机制和几何
+权威源码：Data/AgeProfiles/Age_Child_Level01.asset、Data/Items/Bubble_Prototype.asset、
+Data/Settings/GameTuning_Level01.asset、Runtime/Player/SideMotor.cs、Runtime/Items/BubbleController.cs。
+儿童速度3m/s、无跳跃、45度坡；高处落地不死亡，出界仍复活；重力22。
+泡泡：半径至少.9，升速1m/s，横速3.2m/s，3s寿命，4s使用CD，碰地形壳破裂。
+生成会合法抬高到壳离地.025；当前儿童胶囊世界中心约脚上.64，平地初始抬升约.285。
+因此“3m上升”不能简单当成能从地面可靠横穿3m高墙：壳还要避开墙角，且需留水平时间。
+CD仅SideRunning推进；Room里暂停2D时等待不会清CD。Space仅破泡泡，不赋予儿童跳跃。
+
+地形基于 ChildTownRevision_20261022/InitialScene.json 的逐物体测量，结合FinalAudit.json和
+ChildTownPlayabilityRevision.cs的授权末端增量；必须在编辑器交接后先只读复核未被新改动覆盖。
+全路线Z=40；初始2D脚点(182,.06,40)。主要X区间/顶面Y如下：
+  168..186:0（含起点扩展）；186..189:1；189..194:0；194..196:1；196..199:2；
+  199..202:1；202..203:0；203..210:1；210..212:2；212..215:1；215..218:0。
+  悬挑216..218：底2、顶3；高平台218..222：顶3；222..223:2；223..224:1；
+  224..228:0；228..230:1；230..242:0（连续经过232..236通道，不换场）。
+  B浮台237..239：底2、顶3；242..246:1；246..250为空；250..252:1；
+  252..260为空（8m）；260..262:1；262..266:0；266..268:3；268..271:1；
+  271..276:0；276..277:1；277..278:2；278..292:3。
+  A开关(217,.8,39.95)，A门x219、底3顶5；B开关(238,3.01,39.95)，B门x244、底1顶3。
+  NPC现为x289、y3.9；学校中心286；终点右墙约292.5。
+检查点：Upper(215.5,.06)、TownMarket(233.1,.06)、BubbleIslands(261,1.06)、FinalStair(274,.06)。
+检查点requireGrounded=true；空中飞越不算已保存。确认CurrentPosition实际改变后再作为重试基点。
+
+三、可复用自动化骨架及限制
+1. Documentation/Verification/StudentRoom_20261022/StudentRoomRuntimeQA.cs.txt
+   最接近所需合法输入骨架：onBeforeUpdate排KeyboardState/MouseState，onAfterUpdate MakeCurrent，
+   EditorApplication.update按新Time.frameCount推进，真实W行走、射线命中后E、实时转场，完整finally清理。
+   其Aim目前直接设置yaw/pitch（朝向辅助），其坐标仅适用旧Level02，不能照搬到儿童房。
+   扩展为 RoomWalk/AimAndE/SideWalk/BubbleWait/SideE/GridMove/GridRotate/Click/WaitScene 阶段。
+   左键必须真实MouseState按下与释放；现骨架只发送空MouseState，需补左键位而非直接BeginPlacement。
+2. Tests/PlayMode/LevelOneScenePlayTests.cs：最新拾棒子流程已包含真实E打开玩具柜双门、
+   再开“泡泡棒盒前盖”、然后实际射线拾取。其AdoptViewPose/Teleport与开关API不可用于本全流程。
+3. Tests/PlayMode/LevelOneGoalRoutePlayTests.cs：可复用合成键盘Press、WaitFor、记录support/respawn；
+   内容仅Door_B局部隔离，含传送和直接投影API，不能当完整关卡通过证据。
+4. Tests/PlayMode/LevelOneBubbleRoutePlayTests.cs：8m空隙与原落台尺寸证据；旧测试还造投影塔并直接
+   Tick/Acquire/SetCheckpoint/Teleport，且仍受旧落差限制断言，不能直接跑作正常路线。
+5. Tests/PlayMode/GridPlacementPlayTests.cs：真实Q/Z和鼠标输入示例；隔离夹具几何不可移植。
+6. Tests/PlayMode/ChildStageTransferPlayTests.cs：仅复用末段黑幕/模式/状态断言及截图，不能复用
+   ReadyGoal中的传送/直接赋库存，也不能称该测试已经走过前面一整关。
+
+四、房间起步：柜门、盒子、泡泡棒
+正常Room起点；此前QA记录房间脚点附近(0,-5.416)，镜面中心约(4.663,2.015,-.45)，
+玩具柜内容在x约-.8..+.2/z约5.63；这些是定位参考，不是新的传送目标或已验证走廊。
+先沿房间实际空地用WASD走到柜前，遇挡停下测碰撞，不能穿床/柜。读取门/盒当前collider.bounds
+生成站位目标，最终射线距离必须<=interactionDistance=3.5且第一命中就是目标LabInteractable。
+E开ToyCabinetLeft/Right任一门，等待两扇真实Animator打开；E开“泡泡棒盒前盖”，等待暴露棒子；
+准星第一命中bubble_wand后E，确认Owned且所有棒子Renderer/Collider隐藏、没有HeldProp。
+若以后需要积木，另E打开“积木箱前盖”（必要时其它盖）；不要误把打开泡泡棒盒当积木也可达。
+随后真实走向镜子，空手E进入，等镜面动画自然结束、Mode=Side、IsTransitioning=false。
+
+五、第一段：182 -> 215
+以下是规划起降点，使用实时脚点/地形支持和计时反馈，绝不是按坐标赋位置。
+通用一米上台阶：在边沿前至少1.2m地面F，先原地升约1.1s，再D越过前沿；
+到目标平台内松方向，必要时Space破泡泡，等Grounded及SupportCollider正确；CD归零再下一次。
+壳生成失败必须记录Message并自然调整站位，不循环强塞泡泡。
+ A1 从182走到约184.5，泡泡到187.5..188的1m台面；落稳。
+ A2 走下到189..194低面，约192.4起泡泡到194.7..195的一米台面；落稳。
+ A3 从194.7附近起泡泡到197..198的二米台面；再自然走下199..202的一米台面。
+ A4 为免陷入202..203窄缺口，从200.5附近F+D过缺口落204.5..205的一米台面。
+ A5 走到208.4附近，F先升约1.1s再D，落211附近二米台面；自然走到214.5的一米台面。
+记录每段落点、support、泡泡剩余时间/CD、总respawn；不能以“x变大”替代成功落地。
+
+六、A开关与悬挑：推荐一块合法下降坡
+从214.5走下215..218地面并靠近A，确认实际nearest target为Switch_A后E，记录A.IsOn和门碰撞关闭。
+要返回214.5/y1，不能默认儿童能爬回1m直壁。推荐在217附近停稳后TAB回Room，使用正常积木机制：
+  a. 走柜前/开积木箱，射线首命中ramp_4（按blockId选，导入后所有形状都可能是MeshCollider），E手持。
+  b. 走到镜前，左键进入摆放，等原视角摆正动画结束，读取grid.IsReady及Cell/WorldRect。
+  c. 按WASD单次脉冲移动，每次等待Cell已变化再下一次；不要按房间局部坐标理解网格。
+     gridOrigin=(0,0)、cellSize=1；cell(215,0)占世界X[215,216]、Y[0,1]，Z40。
+     初始Cell约Floor(player2DX+2),Floor(player2DY)，然后被当前镜头可见网格边界裁切。
+     WorldRect来源于sideCamera、镜面长宽比例FitView和投影平面，受Cinemachine跟随/宽屏比例影响；
+     它不是以180为零点的整关棋盘。玩家217时目标215应在可见附近，但必须实际检查CellRange。
+  d. 目标下降坡应左端高度1、右端0：从217向左可爬回Middle03右沿215/top1。
+     旧模型测试用Z一次（-90度）得到下降坡，但导入模型必须读候选hull验证，不盲信初始朝向。
+     读取GetCandidateHull/最终WorldHull，比较xMin/xMax处最高y：左1、右0。若不符，实际Q/Z每次90度，
+     再观察候选。禁止为验收直接改rotation或调用Rotate。
+  e. 确认预览合法后左键；等stored隐藏、真实投影下落后IsSettled，hull约[215,216]x[0,1]。
+     玩家217与该cell分离；检查点trigger不会阻挡。可直接在cell(215,0)确认，也可在其上方合法空格
+     下落到相同地面，但不要用落块压玩家来制造抬升。
+  f. 空手E进镜，2D位置应仍217；实际A走过下降坡到214.5/top1。
+  g. F原地上升约2.1s，然后D到216.5..217.2落在悬挑顶3；可再走过已打开的门A到高平台。
+     泡泡壳需先高于悬挑顶再向右；不要一生成就往低顶撞。
+后续正常走下222..224台阶，228的一米台阶用通用泡泡，经过230..242的连续通道。
+务必脚落TownMarket检查点并确认保存(233.1,.06)；第一行到第二行没有关卡加载。
+
+A的纯泡泡近身E再立即A回高台：目前不能当可靠路线。
+ - Switch_A中心(217,.8)，interactionRadius1.8；x215/y1时玩家中心约1.64，距离约2.17，够不到。
+ - 所提x215.3、capsule center y1.3时距开关约1.772，可以按E，但脚仅约.66，已低于左台面1。
+   立即A无法补回.34m高度；SideMotor空中stepOffset=.001，泡泡破裂后VerticalSpeed从0下落，没有上冲。
+ - 此位置还与左侧台顶的.9半径球严重重叠：到最近角(215,1)仅sqrt(.3²+.3²)=.424，F不能再生。
+ - 从左侧先起泡泡，壳会在低顶左边约x215.1自然破；向右进入E距离再回头要承担双程落体，
+   是否能利用最后几厘米支撑需要实测，不能因“按到了E”就记为已经回到台顶。
+ - 无积木备选是空中E后在Upper尚未落地激活前Backspace回此前真实检查点，重走前半段，
+   A永久开后从214.5直接上悬挑。必须确认CurrentPosition尚未更新并记录这是一次复活重试；
+   绝不能手动换检查点。这个备选较慢且时机苛刻，正常摆坡更稳妥。
+
+七、B开关及两个泡泡空隙
+B浮台不用一定站上去。可从235.8左右/地面0起F（先确认壳与台左沿237没有初始重叠），
+原地升约2.0..2.2s再D；到约236.2壳可能碰浮台角自然破裂，玩家中心仍约3m。
+实时计算SideInteractor.InteractionOrigin到B.InteractionPosition距离，在<1.7且nearest==B时E。
+该动作通过真正输入开门，没有要求脚落浮台；停止向右，安全落回地面，再从台下往右走。
+若未按到/撞墙，不改开关状态，落地等CD后重试，日志记录每次F成功与壳破裂原因。
+ B1 从240.4附近，F升约1.1s后D，落243附近/顶1，走过已打开的门B。
+ B2 约245/top1，F+D飞到250.8附近/顶1。到岛上松D/Space，等落地、CD=0。
+ B3 走到251.5..251.6/top1，F与D同时起步，持续到260.7..260.8即松D，必要时Space。
+     目标水平距离9.1..9.3m，耗时约2.84..2.91s，小于3s。不能加起飞原地等待。
+     8m坑实际需覆盖起降点裕量；3.2*3=9.6只是理论上限，末帧先计时后移动会略少。
+     停在260..262岛内再自然下落；高落差已取消，因此不必旧测试的两方块高落台。
+     脚稳后向261移动以触发实际BubbleIslands检查点；CD=0再出发。
+
+八、高墙与终点
+高墙优先利用第二岛原本1m高度，不先走下地面：在261.4..261.6/top1，F原地升约1.6..1.7s，
+然后D。寿命末尾会在265.6..266附近破泡泡，仍保持D短暂自由落体，争取落266.5..267的高墙顶3。
+这是合法横向落体延伸，不添加上升速度；泡泡经过高墙左沿前应已清除3m墙顶。
+如没落上但落在262..266地面，记录失败，不能传送回岛；可正常Backspace回已激活第二岛再试。
+从高墙走下268..271的一米台面，再到274地面激活FinalStair。
+
+终点方案A（泡泡分段，需精确落点，未实测）：
+ - 从274.5/top0起F，先升约1.1s再D，落到276.0..276.08/top1的左边缘，停稳等CD。
+ - 这里靠近277/top2直壁；若站到276.4等台阶中央，.9球会重叠下一台阶，不能F。
+   首个落点需中心距277至少约.9m，并且实际Grounded/support为276..277。
+ - 从276.0附近/top1起F原地升约2.1s，再D到278.5/top3，松D/Space落学校平台。
+ - 该窄落点受帧率与壳边界影响；失败应如实记录并从FinalStair合法复活。
+
+终点方案B（可靠的正常机制备选）：
+ 在274附近TAB回Room，之前A坡投影正常消失、对应3D积木被弹出并受重力；走到真实位置重新拾取。
+ 依次将3个三角积木通过镜前左键/WASD/QZ/左键放成朝右上升的坡：
+   cell(275,0)、cell(276,1)、cell(277,2)。每个底部应分别落在原台面0、1、2。
+ 不用补方块或复制库存。候选hull验证左右高度差+1，各自落稳后再摆下一块。
+ 再E进镜，从274实际D走三段45度坡到278/top3，证明存档点不阻挡摆放与三块坡可连走。
+ 无论选哪方案，最后正常D走到289附近，nearest==SchoolNPC且两开关On、棒子Owned才发E。
+
+九、收尾与证据
+E交棒时：保持Child/Owned直至闭幕；收缩焦点应是当前2D模型中心；至少一帧全黑才加载Level02；
+揭幕焦点为Level02新Student模型，目标2D模式、StudentSpawn（读取目标stageSpawns[Student]）；
+泡泡棒Delivered，child_level_01与child_level_01_complete继承，目标没有强塞库存。
+记录旧/新scene名称、各阶段aperture/focus/loadStarted、模型年龄、输入解锁、旧HUD/泡泡销毁。
+到Level02后再真实TAB退出镜子查看改完的3D房间；用新房间正常输入路线检查入口/拾取，不照搬旧站位。
+
+连续日志最少每.2s记录frame/time、StageName、世界/年龄、实际脚点、grounded/support、F计时与CD、
+当前库存、两个开关/门、当前检查点、RespawnCount、grid.Cell/Ready/CanConfirm、当前第一射线命中。
+每次输入E/F/Space/Tab/Backspace/左键记录按下与释放帧。A/B开启、两岛落地、检查点、学校、
+收缩/全黑/揭幕、新房间均截图。超时或2s无位置进展就停并记录具体阻挡，不强行继续“完成”。
+结束移除所有临时设备及InputSystem/EditorApplication回调、恢复runInBackground、停止Play；
+不得保存运行态位置。报告按“首次连续通过 / 包含N次检查点重试 / 卡在某段尚未通过”准确分类。

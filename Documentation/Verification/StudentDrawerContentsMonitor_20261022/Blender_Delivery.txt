@@ -1,0 +1,26 @@
+2026-10-22 — Blender model and export delivery
+
+Main source: ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend
+SHA256: f4e8acb5ebdc5c2850e339418d9cdfa3afb809792f95f68ebf3572f13be0f67b
+Source saved with both drawers closed at frame 1. Source objects: 1598.
+
+New contents: 14 decorative meshes directly parented to the appropriate existing drawer root; 7 per drawer.
+Totals: 2 gamepads, 7 game cartridges, 4 coiled cables with plugs, 1 power adapter.
+Existing materials reused; no new physical colliders. Each exported drawer now has 17 meshes and its same 5 panel colliders.
+Existing drawer bodies, handles, actions, placements, +X 0.32m travel and 0.625s duration remain unchanged.
+
+Screen: removed exactly 9 old StudentV2_Screen_* decorative objects, retained the monitor frame/backing/brand.
+Added StudentV7_Monitor_MirrorFeed: one front-facing quad, .7975m wide × .435m high, UV 0..1.
+Blender normal +X, U along +Y, V along +Z; Unity normal +X, U along +Z, V along +Y.
+StudentV2_Screen material is a placeholder for the Unity dedicated live mirror-feed binding.
+
+Export_Handoff.json contains exact changed paths and export hashes. It was delivered to 项目功能开发, which owns Unity integration and runtime QA.
+Only the static FBX, 2 drawer FBXs, layout and drawer manifest require copying. Unchanged pickup FBXs/material assets are preserved.
+
+Blender QA: 1583 retained objects and all original actions unchanged; 448 accessory pose samples passed.
+All contents fit within their drawers, are supported by the bottom panel and have no external intersections with other accessories, drawer panels or cabinet geometry.
+Both drawer-open views were visually inspected. Screen UV, dimensions and normal were verified.
+See SourceQA/Blender_ContentsMonitorGeometryQA.json for details.
+
+10_drawer_contents_monitor.py is a one-time migration; do not rerun on the completed source.
+Use the existing 03_export_student_room.py for future exports.

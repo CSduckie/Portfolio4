@@ -1,0 +1,10 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || scene.isDirty)throw new System.Exception("Require clean formal Level03 Edit");
+foreach(var suffix in new[]{"Climb","Islands"}) {
+ var root=UnityEngine.GameObject.Find("_Room3D/BookProjector_"+suffix); var source=root.GetComponent<MirrorOfLife.BookProjectionSource>();
+ var proxy=root.transform.Find("Book/ProjectionShape").GetComponent<UnityEngine.MeshFilter>();
+ if(source.projectionShape!=null || proxy.sharedMesh.name!="Cube")throw new System.Exception("Unexpected binding");
+ UnityEditor.Undo.RecordObject(source,"Use original simple book projection geometry");source.projectionShape=proxy;UnityEditor.EditorUtility.SetDirty(source);
+}
+UnityEditor.Undo.FlushUndoRecordObjects();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return new {bound=2,scene=scene.path,dirty=scene.isDirty};

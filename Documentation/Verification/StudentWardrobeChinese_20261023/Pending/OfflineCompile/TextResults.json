@@ -1,0 +1,380 @@
+{
+  "timestamp": "2026-10-23T01:58:59.2296592-04:00",
+  "pureTextOnly": true,
+  "liveUnityUsed": false,
+  "cases": 53,
+  "passed": 53,
+  "results": [
+    {
+      "source": "STUDENT / LEVEL 02",
+      "expected": "学生篇 / 第二关",
+      "actual": "学生篇 / 第二关",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "E / Pick up lighter",
+      "expected": "E / 拾取打火机",
+      "actual": "E / 拾取打火机",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "E / Pick up lighter / Owned",
+      "expected": "E / 拾取打火机 / 已持有",
+      "actual": "E / 拾取打火机 / 已持有",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "E / Pick up weight 3",
+      "expected": "E / 拾取哑铃 3",
+      "actual": "E / 拾取哑铃 3",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "E / 打开衣柜",
+      "expected": "E / 打开衣柜",
+      "actual": "E / 打开衣柜",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "E / 关闭储物柜左侧抽屉",
+      "expected": "E / 关闭储物柜左侧抽屉",
+      "actual": "E / 关闭储物柜左侧抽屉",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "E / Operate switch with bat / Bat reach",
+      "expected": "E / 用棒球棍启动开关 / 球棒延伸范围",
+      "actual": "E / 用棒球棍启动开关 / 球棒延伸范围",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "PLACING",
+      "expected": "摆放中",
+      "actual": "摆放中",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "PLACED",
+      "expected": "已放置",
+      "actual": "已放置",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "PLACED 2/3\nPLACING 1",
+      "expected": "已放置 2/3\n摆放中 1",
+      "actual": "已放置 2/3\n摆放中 1",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "×3",
+      "expected": "×3",
+      "actual": "×3",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "3.7s",
+      "expected": "3.7 秒",
+      "actual": "3.7 秒",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "SELECTED / T",
+      "expected": "当前方块 / T",
+      "actual": "当前方块 / T",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "GATE F",
+      "expected": "门 F",
+      "actual": "门 F",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "LINK / F",
+      "expected": "联动 / F",
+      "actual": "联动 / F",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Game console returned / Student level complete",
+      "expected": "游戏机已归还 / 学生篇已完成",
+      "actual": "游戏机已归还 / 学生篇已完成",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Updraft active / 7.5s",
+      "expected": "上升气流持续中 / 7.5 秒",
+      "actual": "上升气流持续中 / 7.5 秒",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Grass pile cooling / 1.4s",
+      "expected": "草堆冷却中 / 1.4 秒",
+      "actual": "草堆冷却中 / 1.4 秒",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Grass lit. Step into the updraft; it lasts 8.0 seconds. The lighter stays with you.",
+      "expected": "草堆已点燃。进入上升气流，可持续 8.0 秒；打火机仍保留。",
+      "actual": "草堆已点燃。进入上升气流，可持续 8.0 秒；打火机仍保留。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "J / Take out weight (2 available)",
+      "expected": "J / 取出哑铃（可用 2 个）",
+      "actual": "J / 取出哑铃（可用 2 个）",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Position and rotate the weight, then confirm to let it fall. J cancels.",
+      "expected": "移动、旋转哑铃，确认后让它下落。J 取消。",
+      "actual": "移动、旋转哑铃，确认后让它下落。J 取消。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Weight released. It falls onto the surface below; recover it nearby with K.",
+      "expected": "哑铃已放下，将落到下方表面；靠近后按 K 收回。",
+      "actual": "哑铃已放下，将落到下方表面；靠近后按 K 收回。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Weight returned to your inventory. J takes it out again.",
+      "expected": "哑铃已收回库存。按 J 可再次取出。",
+      "actual": "哑铃已收回库存。按 J 可再次取出。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "H / unfold suitcase. Confirm to place; J recalls it.",
+      "expected": "H / 展开行李箱。确认后放下；J 收回。",
+      "actual": "H / 展开行李箱。确认后放下；J 收回。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "H / close suitcase. Confirm to place; J recalls it.",
+      "expected": "H / 合上行李箱。确认后放下；J 收回。",
+      "actual": "H / 合上行李箱。确认后放下；J 收回。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Move and rotate the falling piece. K exits; the board is kept.",
+      "expected": "移动、旋转下落的方块。按 K 退出，棋盘状态会保留。",
+      "actual": "移动、旋转下落的方块。按 K 退出，棋盘状态会保留。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "J selects a piece. K starts normal falling. L exits.",
+      "expected": "J 选择方块，K 开始下落，L 退出。",
+      "actual": "J 选择方块，K 开始下落，L 退出。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "H uses the game console inside its marked use area.",
+      "expected": "在标记的使用区内按 H 使用游戏机。",
+      "actual": "在标记的使用区内按 H 使用游戏机。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "E / Before leaving, collect: baseball bat, lighter, suitcase",
+      "expected": "E / 离开前请带上：棒球棍、打火机、行李箱",
+      "actual": "E / 离开前请带上：棒球棍、打火机、行李箱",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Before leaving, collect lighter, suitcase from the room. These items are needed in the adult stage.",
+      "expected": "离开前请从房间带上打火机、行李箱，中年篇会用到这些物品。",
+      "actual": "离开前请从房间带上打火机、行李箱，中年篇会用到这些物品。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Mode  Room",
+      "expected": "世界  房间",
+      "actual": "世界  房间",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Mode  Side",
+      "expected": "世界  镜中世界",
+      "actual": "世界  镜中世界",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Jumps used  1 / 2",
+      "expected": "已用跳跃  1 / 2",
+      "actual": "已用跳跃  1 / 2",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Weights ready  2 / Placed  1",
+      "expected": "可用哑铃  2 / 已放置  1",
+      "actual": "可用哑铃  2 / 已放置  1",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Vertical speed  -2.4 m/s",
+      "expected": "垂直速度  -2.4 米/秒",
+      "actual": "垂直速度  -2.4 米/秒",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Last landing  1.0 m",
+      "expected": "上次落差  1.0 米",
+      "actual": "上次落差  1.0 米",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "2D clock  8.5 s",
+      "expected": "镜中时间  8.5 秒",
+      "actual": "镜中时间  8.5 秒",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "THE ROOM\nWASD  Move\nMOUSE  Look\nE  Interact / Enter mirror\nESC  Pause / Release cursor",
+      "expected": "房间\nWASD  移动\n鼠标  环顾\nE  互动 / 进入镜中\nESC  暂停 / 释放鼠标",
+      "actual": "房间\nWASD  移动\n鼠标  环顾\nE  互动 / 进入镜中\nESC  暂停 / 释放鼠标",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "MIRROR WORLD\nA / D  Move\nSPACE  Jump / Double jump\nF  Console (use zone)\nE  Interact / Bat extends switch reach\nV  Deploy / Recall suitcase\nB  Place weight / E  Recover\nG  Aim bat (optional)\nTAB  Return to room\nR  Reset / BACKSPACE Checkpoint\nESC  Pause",
+      "expected": "镜中世界\nA / D  移动\n空格  跳跃 / 二段跳\nF  游戏机（使用区内）\nE  互动 / 球棒延伸开关操作距离\nV  取出 / 收回行李箱\nB  摆放哑铃 / E  收回\nG  瞄准挥棒（可选）\nTAB  返回房间\nR  重置 / 退格键 返回检查点\nESC  暂停",
+      "actual": "镜中世界\nA / D  移动\n空格  跳跃 / 二段跳\nF  游戏机（使用区内）\nE  互动 / 球棒延伸开关操作距离\nV  取出 / 收回行李箱\nB  摆放哑铃 / E  收回\nG  瞄准挥棒（可选）\nTAB  返回房间\nR  重置 / 退格键 返回检查点\nESC  暂停",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "A / D  Move piece",
+      "expected": "A / D  移动方块",
+      "actual": "A / D  移动方块",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "H  Rotate piece",
+      "expected": "H  旋转方块",
+      "actual": "H  旋转方块",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "SPACE  Jump / Double jump",
+      "expected": "空格  跳跃 / 二段跳",
+      "actual": "空格  跳跃 / 二段跳",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "B  Place weight / E  Recover",
+      "expected": "B  摆放哑铃 / E  收回",
+      "actual": "B  摆放哑铃 / E  收回",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "LEFT CLICK / Space  Place / Start falling",
+      "expected": "鼠标左键 / Space  放下 / 开始下落",
+      "actual": "鼠标左键 / Space  放下 / 开始下落",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "A/D/W/S / Move weight   Q/E / Rotate   LEFT CLICK / Place and drop   B / Cancel",
+      "expected": "A/D/W/S / 移动哑铃   Q/E / 旋转   鼠标左键 / 放下并下落   B / 取消",
+      "actual": "A/D/W/S / 移动哑铃   Q/E / 旋转   鼠标左键 / 放下并下落   B / 取消",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Returned to the checkpoint.",
+      "expected": "已返回最近的检查点。",
+      "actual": "已返回最近的检查点。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Inside the mirror. A / D move; Space jumps (twice); Tab returns to the room.",
+      "expected": "已进入镜中。A / D 移动，空格跳跃（可二段跳），TAB 返回房间。",
+      "actual": "已进入镜中。A / D 移动，空格跳跃（可二段跳），TAB 返回房间。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "2D paused. Position, remaining jumps and inventory are kept. Face the mirror and press E to return. Placed weights ejected into the room; pick them up with E to use them again.",
+      "expected": "镜中世界已暂停，角色位置、跳跃次数和库存已保留。面对镜子按 E 返回。 已放置的哑铃弹回房间，按 E 拾取后可再次使用。",
+      "actual": "镜中世界已暂停，角色位置、跳跃次数和库存已保留。面对镜子按 E 返回。 已放置的哑铃弹回房间，按 E 拾取后可再次使用。",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "A custom sign / written by the designer",
+      "expected": "A custom sign / written by the designer",
+      "actual": "A custom sign / written by the designer",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "student_level_02_complete",
+      "expected": "student_level_02_complete",
+      "actual": "student_level_02_complete",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "OpenIdle",
+      "expected": "OpenIdle",
+      "actual": "OpenIdle",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "IsOpen",
+      "expected": "IsOpen",
+      "actual": "IsOpen",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "source": "Level03",
+      "expected": "Level03",
+      "actual": "Level03",
+      "passed": true,
+      "idempotent": true
+    }
+  ]
+}

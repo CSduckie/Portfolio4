@@ -1,0 +1,26 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var result = new Newtonsoft.Json.Linq.JObject();
+result["scene"] = scene.path;
+result["dirty"] = scene.isDirty;
+result["playing"] = UnityEditor.EditorApplication.isPlaying;
+var items = new Newtonsoft.Json.Linq.JArray();
+foreach (var root in scene.GetRootGameObjects())
+foreach (var tr in root.GetComponentsInChildren<UnityEngine.Transform>(true))
+{
+    if (!(tr.name.StartsWith("WritingDesk_") || tr.name == "StudyDesk" || tr.name == "Desk_Main.001" || tr.name.Contains("SchoolBag"))) continue;
+    var p = tr.position; var lp = tr.localPosition; var rot = tr.rotation; var ls = tr.localScale;
+    var path = tr.name; var par = tr.parent; while (par != null) { path = par.name + "/" + path; par = par.parent; }
+    var row = new Newtonsoft.Json.Linq.JObject();
+    row["name"] = tr.name; row["path"] = path; row["id"] = tr.GetInstanceID();
+    row["position"] = new Newtonsoft.Json.Linq.JArray(p.x,p.y,p.z);
+    row["localPosition"] = new Newtonsoft.Json.Linq.JArray(lp.x,lp.y,lp.z);
+    row["rotation"] = new Newtonsoft.Json.Linq.JArray(rot.x,rot.y,rot.z,rot.w);
+    row["localScale"] = new Newtonsoft.Json.Linq.JArray(ls.x,ls.y,ls.z);
+    row["prefab"] = UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(tr.gameObject);
+    row["components"] = new Newtonsoft.Json.Linq.JArray(tr.GetComponents<UnityEngine.Component>().Select(c => c == null ? "MISSING" : c.GetType().FullName));
+    var mr = tr.GetComponent<UnityEngine.Renderer>();
+    if (mr != null) { var mn=mr.bounds.min; var mx=mr.bounds.max; row["boundsMin"]=new Newtonsoft.Json.Linq.JArray(mn.x,mn.y,mn.z); row["boundsMax"]=new Newtonsoft.Json.Linq.JArray(mx.x,mx.y,mx.z); }
+    items.Add(row);
+}
+result["items"] = items;
+return result.ToString();

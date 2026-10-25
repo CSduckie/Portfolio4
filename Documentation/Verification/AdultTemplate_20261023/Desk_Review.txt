@@ -1,0 +1,147 @@
+Adult office / template desk migration review
+2026-10-23. File-only inspection; no Blender or Unity execution or asset edits.
+Status: based on the template README and saved verification reports. Reconcile
+the proposed placement with the root agent's live template inventory before build.
+
+READ SOURCES
+ArtSource/SharedRoom/Templates/README.txt
+ArtSource/SharedRoom/Templates/43_template_room_mirror_resize.py
+ArtSource/SharedRoom/Templates/49_template_phase2.py
+ArtSource/SharedRoom/Templates/56_template_furniture_sync.py
+ArtSource/SharedRoom/Templates/59_template_bed_length.py
+Documentation/Verification/ChildhoodBedLength370_20261021/Template_BedLength_Reopen.json
+Documentation/Verification/ChildhoodFurnitureGlobe_20261021/Template_Furniture_Report.json
+Documentation/Verification/ChildhoodPhase2_20261021/Template_Phase2.json
+Documentation/Verification/ChildhoodRefinement_20261022/Template_Before.json
+ArtSource/SharedRoom/Adult/02_desks.py
+ArtSource/SharedRoom/Adult/08_wall_layout.py (layout constants indexed by rg)
+
+1. USE THE ACTUAL TEMPLATE AS THE BASE
+The current 109-object template is not the old 28x26 SharedRoom prototype or the
+8.5x7.5 VillaRoom version. Its confirmed room interior is 9.8175x12.2325m, with
+finished floor Z=.015m and ceiling underside Z=4.72425m. The 6.72x3.70m mirror
+is already calibrated. Start from a new copy of this file; do not run historical
+43/49/56/59 update scripts against it. They record prior revisions and assert
+old hashes/transforms; rerunning or recreating only a simplified shell is wrong.
+
+Retain the template meshes, original material slots and UVs for:
+- Wall_North/East/South and window-specific wall segments;
+- Dado_* and Dado_Cap_* (blue lower wall and projecting cap profiles);
+- Skirting_*, Cornice_*;
+- Floor_OakPlanks, Floor_Substrate and Floor_Fascia;
+- Window_Mullion*, Window_Rail*, reveal trim, inner/outer sills and header,
+  Window_Glass_Closed;
+- Door_Leaf, two panels, jambs, header, stops, threshold and handle;
+- Mirror_WallMount and its oak/brass/back-panel details;
+- Room_Roof_Optional, hidden only for editing, visible in export/render.
+These layered structural details are the main fidelity advantage over the
+purpose-built adult shell. Do not merge them into four generic wall boxes.
+
+Template list does NOT contain later childhood curtains, awards, toy storage,
+wardrobe contents, console furniture, bedside cabinet or room clock. Do not
+claim those already exist in the template. Additional familiar details, if
+wanted, must be selectively copied from the appropriate later source and then
+made independent. Preview lighting/cameras and Presentation_Ground are not
+game model geometry; the latter would inflate bounds to roughly 200m.
+
+2. FURNITURE DETAILS THAT CAN BE REUSED
+Desk_Main is a coherent 17-piece white writing desk, current bounds:
+  X [1.8856506,4.4112501], Y [4.9309173,5.9208298], Z [.015,.815].
+  Width2.52560, depth.989912, height.80m.
+Reusable parts: WritingDesk_Top, Top_Edge, Back_Apron, Left_Leg/Left_Leg.001,
+Pedestal and its four feet, Drawer_Recess, three Drawer_N front panels and
+three Handle_N. Top edge, recessed faces and small feet provide actual profile
+detail; preserve the assembly proportions and original materials.
+
+Chair_Desk is an existing Synty chair with preserved UVs/materials, current
+size approx .5864x.5740x1.0977m; seat is .4533m above finished floor. It fits the
+template .80m desk. Copy/relocate its whole object without rebuilding a generic
+box chair. It can serve the quieter reading/interest desk, while the adult
+computer chair can remain at the work desk.
+
+The template desk drawers are ONLY shallow front panels in front of a solid
+WritingDesk_Pedestal. They are not usable openable trays. Do not attach the
+adult .4m motion to those panels and call them finished drawers. Either keep
+the template desk static as a reading desk, or rebuild only its internal
+carcass/trays while retaining external fronts and handles.
+
+Bed_Main is a single existing Synty mesh, width2.53/length3.70m, Zmin=.025.
+Office conversion can omit it from adult export; retain an original-furniture
+reference collection in the adult copy if useful. Do not overwrite the source
+template or treat its mattress/bed detail as office furnishing requirements.
+
+3. LOWEST-RISK MIGRATION STRATEGY
+Recommended: retain the template Desk_Main+Chair_Desk as the reading desk;
+add selected Adult_ReadingLamp_*, reference/magazine/bookmark dressing on it;
+bring the mature adult work desk, monitor, paper trays, keyboard and working
+drawers as one complete separate assembly. The template reading table can
+accept the two existing gameplay books across its width: their original root
+and visible-mesh union is about2.025m wide, leaving about.50m total side margin.
+Put the lamp/reference props in a rear strip, not beside the reserved book
+footprints where width would be insufficient. Do not accidentally retain the
+adult reading shelf's magazines floating after excluding its shelf.
+
+Use fresh adult materials only for changed objects; do not blanket-replace
+the template's cream/blue/wood material slots with ADULT_* olive materials.
+Reuse its trim colours on adult furniture selectively so the scene remains
+recognizably derived from the same room.
+
+4. WALL LAYOUT CONSTRAINTS (TEMPLATE COORDINATES)
+Interior X roughly [-4.90875,4.90875], Y [-6.11625,6.11625].
+Mirror surface is at X4.66325, Y[-3.81,2.91], Z[.165,3.865].
+Oak frame bounds X[4.60375,4.81375], Y[-4.02,3.12], Z[.015,4.015].
+Mirror faces -X. Reserve its frontal approach and book manipulation area.
+
+The old adult right-wall transform targeting X8.30 is invalid in this shell.
+Even a translated version cannot place the3.75m long main desk along the east
+wall: only about2.996m remains north of the mirror frame. Both desks can instead
+face the north wall. A plausible unscaled starting arrangement, requiring live
+clearance verification, is:
+  Main desk top X[-1.35,2.40], Y[4.35,6.00], with right L return
+  X[1.50,2.40], Y[2.90,4.35]. Mirror frame front remains >2.20m east of return.
+  Reused template reading desk X[-4.50,-1.9744], rear edge Y5.92, front4.9301.
+  This leaves about.624m side-to-side clearance between the top footprints;
+  chairs face +Y and approach from the room center.
+These numbers are only a proposal. Coordinate furniture with the window,
+doorway, new archive cabinet and chair pullback, rather than force them into
+the previously larger shell. The west window and its projecting sill need
+live bounds before recommending a west-wall desk.
+
+Place adult furniture feet at template finished floor (.015), not Z0. The
+adult main tabletop then sits at .975 if the entire assembly is raised .015.
+Template reading top remains .815; a gameplay book with height.084 would have
+root center .857 if its mesh local center is zero. Preserve the Islands Book
+child local X=-.222 and recompute its full footprint/rotation with its root.
+All decorative props must remain outside the functional book transform trees.
+Do not uniformly scale gameplay objects or the live mirror to fit a table.
+
+5. OPTIONAL WHOLE-TEMPLATE ALIGNMENT TO CURRENT LEVEL03 MIRROR
+Rotate the copied template +90deg about Blender Z, then translate
+(-.45,3.73675,-.015). This maps the template surface center(4.66325,-.45,2.015)
+to the existing Blender/Unity-equivalent target(0,8.4,2), with its normal -Y,
+without changing the6.72x3.70 dimensions. Apply a single coherent transform to
+all copied architecture and local furnishings, not a chain of ad-hoc offsets.
+
+Resulting interior range:
+  Blender X[-6.56625,5.66625], depthY[-1.172,8.6455], floorZ0.
+Existing Level03 player depth -2.25 would be outside this shell; communicate a
+new safe3D spawn to the integration coordinator. Existing graybox mirror feet
+extend to depth9.07, through this back wall; replace/hide only their obsolete
+visuals and use the template wall mount, retaining the real interaction root,
+surface transform, cameras and projection bindings. Avoid exporting a second
+opaque Mirror_Surface over the functional surface.
+
+6. ADULT WORK DESK MOTION FACTS TO CARRY FORWARD
+Current independent IDs remain:
+Adult_WorkDesk_Drawer_Lower and Adult_WorkDesk_Drawer_Upper.
+Canonical pre-layout closed roots(7.39,.41,.305/.675), open(7.39,.01,.305/.675).
+Both local rotations zero, translation localY=-.4m, duration.625sec.
+The L return occupies originalX[6.95,7.85], Y[-.25,1.2].
+It is supported by its floor-standing pedestal. Do not add a leg at(7.70,-.09):
+that intersects the moving trays. Main rear support remains(7.70,2.68).
+Front/back desk rails are already shortened to avoid the drawer body.
+Prior full-stroke check of27 static primitives versus33 moving primitives
+found no cabinet collisions. Any NEW placement still needs swept clearance
+against template walls, chair and suitcase, particularly drawer pulls.
+
+No current .blend, modules, exports, Unity assets or template files modified.

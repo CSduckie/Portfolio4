@@ -1,0 +1,9 @@
+string blockId = "cube_0"; // Repeat with "ramp_4" after confirming the cube.
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var user = s.checkpoints.interactor;
+if (!UnityEditor.EditorApplication.isPlaying || s.State.Mode != MirrorOfLife.WorldMode.Room || s.IsTransitioning || user.IsHolding)
+    throw new System.InvalidOperationException("Require idle Room mode with empty hands.");
+var block = s.projection.blocks.Single(b => b.blockId == blockId);
+if (!user.PickUp(block.GetComponent<MirrorOfLife.LabInteractable>())) throw new System.InvalidOperationException("Pickup rejected.");
+if (!user.BeginPlacement()) throw new System.InvalidOperationException("Placement entry rejected.");
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { blockId, transition = s.IsTransitioning, gridActive = user.gridPlacement.IsActive, ready = user.gridPlacement.IsReady, cell = user.gridPlacement.Cell.ToString() });

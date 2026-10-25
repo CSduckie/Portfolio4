@@ -1,0 +1,956 @@
+{
+  "schemaVersion": 1,
+  "initialState": "closed",
+  "frameRate": 24,
+  "interactionAgeMask": 4,
+  "parts": [
+    {
+      "id": "Adult_Archive_Door_Left",
+      "sourceObject": "Adult_Archive_Door_Left",
+      "model": "Models/Adult_Archive_Door_Left.fbx",
+      "sourceRoot": "AssetRoot",
+      "motionPath": "AssetRoot/Motion",
+      "openTake": "Adult_Archive_Door_Left_Open",
+      "closeTake": "Adult_Archive_Door_Left_Close",
+      "openFrames": [
+        0,
+        15
+      ],
+      "closeFrames": [
+        0,
+        15
+      ],
+      "exportedClipFramesZeroBased": [
+        0,
+        15
+      ],
+      "sourceNlaOpenFrames": [
+        1,
+        16
+      ],
+      "sourceNlaCloseFrames": [
+        33,
+        48
+      ],
+      "durationSeconds": 0.625,
+      "pairId": "Adult_ArchivePair",
+      "pairSide": "left",
+      "interactionAgeMask": 4,
+      "initialState": "closed",
+      "kind": "rotation",
+      "motionAxisBlender": "Z",
+      "motionAmountBlender": -1.8325957145940461,
+      "closedTransformUnity": {
+        "positionUnity": {
+          "x": 5.72599983215332,
+          "y": 0.27799999713897705,
+          "z": 8.713000297546387
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            5.72599983215332
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            8.713000297546387
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.27799999713897705
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "openedTransformUnity": {
+        "positionUnity": {
+          "x": 5.72599983215332,
+          "y": 0.27799999713897705,
+          "z": 8.713000297546387
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.7933533787727356,
+          "z": 0.0,
+          "w": 0.6087614297866821
+        },
+        "scaleUnity": {
+          "x": 0.9999999403953552,
+          "y": 1.0,
+          "z": 0.9999999403953552
+        },
+        "yawDegreesUnity": 105.00000633698578,
+        "worldMatrixBlender": [
+          [
+            -0.258819043636322,
+            0.9659258127212524,
+            0.0,
+            5.72599983215332
+          ],
+          [
+            -0.9659258127212524,
+            -0.258819043636322,
+            0.0,
+            8.713000297546387
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.27799999713897705
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rotationAxisUnity": {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      "angleDegreesUnity": 105.00000000000001,
+      "travelUnity": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "closedBoundsUnity": {
+        "minimumUnity": {
+          "x": 5.7079997062683105,
+          "y": 0.27799999713897705,
+          "z": 8.633999824523926
+        },
+        "maximumUnity": {
+          "x": 6.731499671936035,
+          "y": 2.5320000648498535,
+          "z": 8.737000465393066
+        },
+        "centerUnity": {
+          "x": 6.219749689102173,
+          "y": 1.4050000309944153,
+          "z": 8.685500144958496
+        },
+        "sizeUnity": {
+          "x": 1.0234999656677246,
+          "y": 2.2540000677108765,
+          "z": 0.10300064086914062
+        }
+      },
+      "labelZh": "档案柜左门",
+      "objects": [
+        {
+          "sourceName": "Adult_Archive_Door_Left_Hinge_0",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Left_Hinge_0.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Left_Hinge_1",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Left_Hinge_1.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Left_Inset",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Left_Inset.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Left_Panel",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Left_Panel.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Left_Pull",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Left_Pull.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Left_PullFoot_0",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Left_PullFoot_0.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Left_PullFoot_1",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Left_PullFoot_1.001",
+          "type": "MESH",
+          "collider": "none"
+        }
+      ]
+    },
+    {
+      "id": "Adult_Archive_Door_Right",
+      "sourceObject": "Adult_Archive_Door_Right",
+      "model": "Models/Adult_Archive_Door_Right.fbx",
+      "sourceRoot": "AssetRoot",
+      "motionPath": "AssetRoot/Motion",
+      "openTake": "Adult_Archive_Door_Right_Open",
+      "closeTake": "Adult_Archive_Door_Right_Close",
+      "openFrames": [
+        0,
+        15
+      ],
+      "closeFrames": [
+        0,
+        15
+      ],
+      "exportedClipFramesZeroBased": [
+        0,
+        15
+      ],
+      "sourceNlaOpenFrames": [
+        1,
+        16
+      ],
+      "sourceNlaCloseFrames": [
+        33,
+        48
+      ],
+      "durationSeconds": 0.625,
+      "pairId": "Adult_ArchivePair",
+      "pairSide": "right",
+      "interactionAgeMask": 4,
+      "initialState": "closed",
+      "kind": "rotation",
+      "motionAxisBlender": "Z",
+      "motionAmountBlender": 1.8325957145940461,
+      "closedTransformUnity": {
+        "positionUnity": {
+          "x": 7.752999782562256,
+          "y": 0.27799999713897705,
+          "z": 8.713000297546387
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.752999782562256
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            8.713000297546387
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.27799999713897705
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "openedTransformUnity": {
+        "positionUnity": {
+          "x": 7.752999782562256,
+          "y": 0.27799999713897705,
+          "z": 8.713000297546387
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.793353259563446,
+          "z": -0.0,
+          "w": 0.6087615489959717
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -105.00000633698578,
+        "worldMatrixBlender": [
+          [
+            -0.25881892442703247,
+            -0.9659258723258972,
+            0.0,
+            7.752999782562256
+          ],
+          [
+            0.9659258723258972,
+            -0.25881892442703247,
+            0.0,
+            8.713000297546387
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.27799999713897705
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rotationAxisUnity": {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      "angleDegreesUnity": -105.00000000000001,
+      "travelUnity": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "closedBoundsUnity": {
+        "minimumUnity": {
+          "x": 6.747499942779541,
+          "y": 0.27799999713897705,
+          "z": 8.633999824523926
+        },
+        "maximumUnity": {
+          "x": 7.770999908447266,
+          "y": 2.5320000648498535,
+          "z": 8.737000465393066
+        },
+        "centerUnity": {
+          "x": 7.259249925613403,
+          "y": 1.4050000309944153,
+          "z": 8.685500144958496
+        },
+        "sizeUnity": {
+          "x": 1.0234999656677246,
+          "y": 2.2540000677108765,
+          "z": 0.10300064086914062
+        }
+      },
+      "labelZh": "档案柜右门",
+      "objects": [
+        {
+          "sourceName": "Adult_Archive_Door_Right_Hinge_0",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Right_Hinge_0.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Right_Hinge_1",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Right_Hinge_1.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Right_Inset",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Right_Inset.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Right_Panel",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Right_Panel.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Right_Pull",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Right_Pull.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Right_PullFoot_0",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Right_PullFoot_0.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_Archive_Door_Right_PullFoot_1",
+          "exportPath": "AssetRoot/Motion/Adult_Archive_Door_Right_PullFoot_1.001",
+          "type": "MESH",
+          "collider": "none"
+        }
+      ]
+    },
+    {
+      "id": "Adult_WorkDesk_Drawer_Lower",
+      "sourceObject": "Adult_WorkDesk_Drawer_Lower",
+      "model": "Models/Adult_WorkDesk_Drawer_Lower.fbx",
+      "sourceRoot": "AssetRoot",
+      "motionPath": "AssetRoot/Motion",
+      "openTake": "Adult_WorkDesk_Drawer_Lower_Open",
+      "closeTake": "Adult_WorkDesk_Drawer_Lower_Close",
+      "openFrames": [
+        0,
+        15
+      ],
+      "closeFrames": [
+        0,
+        15
+      ],
+      "exportedClipFramesZeroBased": [
+        0,
+        15
+      ],
+      "sourceNlaOpenFrames": [
+        1,
+        16
+      ],
+      "sourceNlaCloseFrames": [
+        33,
+        48
+      ],
+      "durationSeconds": 0.625,
+      "pairId": "",
+      "pairSide": "",
+      "interactionAgeMask": 4,
+      "initialState": "closed",
+      "kind": "translation",
+      "motionAxisBlender": "Y",
+      "motionAmountBlender": -0.4,
+      "closedTransformUnity": {
+        "positionUnity": {
+          "x": 7.389999866485596,
+          "y": 0.3050000071525574,
+          "z": 2.4600000381469727
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.389999866485596
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.4600000381469727
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.3050000071525574
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "openedTransformUnity": {
+        "positionUnity": {
+          "x": 7.389999866485596,
+          "y": 0.3050000071525574,
+          "z": 2.059999942779541
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.389999866485596
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.059999942779541
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.3050000071525574
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rotationAxisUnity": null,
+      "angleDegreesUnity": 0,
+      "travelUnity": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.4
+      },
+      "closedBoundsUnity": {
+        "minimumUnity": {
+          "x": 7.038000106811523,
+          "y": 0.1300000101327896,
+          "z": 1.7000000476837158
+        },
+        "maximumUnity": {
+          "x": 7.741999626159668,
+          "y": 0.48000001907348633,
+          "z": 3.124000072479248
+        },
+        "centerUnity": {
+          "x": 7.389999866485596,
+          "y": 0.30500001460313797,
+          "z": 2.412000060081482
+        },
+        "sizeUnity": {
+          "x": 0.7039995193481445,
+          "y": 0.3500000089406967,
+          "z": 1.4240000247955322
+        }
+      },
+      "labelZh": "办公桌下抽屉",
+      "objects": [
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_ArchiveFolder_00",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveFolder_00.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_ArchiveFolder_01",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveFolder_01.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_ArchiveFolder_02",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveFolder_02.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_ArchiveTag_00",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveTag_00.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_ArchiveTag_01",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveTag_01.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_ArchiveTag_02",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveTag_02.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_Back",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Back.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_Bottom",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Bottom.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_Front",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Front.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_FrontInset",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_FrontInset.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_Label",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Label.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_LabelBacking",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_LabelBacking.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_Pull",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Pull.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_PullFoot_-1",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_PullFoot_-1.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_PullFoot_1",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_PullFoot_1.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_Side_-1",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Side_-1.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Lower_Side_1",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Side_1.001",
+          "type": "MESH",
+          "collider": "mesh"
+        }
+      ]
+    },
+    {
+      "id": "Adult_WorkDesk_Drawer_Upper",
+      "sourceObject": "Adult_WorkDesk_Drawer_Upper",
+      "model": "Models/Adult_WorkDesk_Drawer_Upper.fbx",
+      "sourceRoot": "AssetRoot",
+      "motionPath": "AssetRoot/Motion",
+      "openTake": "Adult_WorkDesk_Drawer_Upper_Open",
+      "closeTake": "Adult_WorkDesk_Drawer_Upper_Close",
+      "openFrames": [
+        0,
+        15
+      ],
+      "closeFrames": [
+        0,
+        15
+      ],
+      "exportedClipFramesZeroBased": [
+        0,
+        15
+      ],
+      "sourceNlaOpenFrames": [
+        1,
+        16
+      ],
+      "sourceNlaCloseFrames": [
+        33,
+        48
+      ],
+      "durationSeconds": 0.625,
+      "pairId": "",
+      "pairSide": "",
+      "interactionAgeMask": 4,
+      "initialState": "closed",
+      "kind": "translation",
+      "motionAxisBlender": "Y",
+      "motionAmountBlender": -0.4,
+      "closedTransformUnity": {
+        "positionUnity": {
+          "x": 7.389999866485596,
+          "y": 0.675000011920929,
+          "z": 2.4600000381469727
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.389999866485596
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.4600000381469727
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.675000011920929
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "openedTransformUnity": {
+        "positionUnity": {
+          "x": 7.389999866485596,
+          "y": 0.675000011920929,
+          "z": 2.059999942779541
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.389999866485596
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.059999942779541
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.675000011920929
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rotationAxisUnity": null,
+      "angleDegreesUnity": 0,
+      "travelUnity": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.4
+      },
+      "closedBoundsUnity": {
+        "minimumUnity": {
+          "x": 7.038000106811523,
+          "y": 0.5,
+          "z": 1.7000000476837158
+        },
+        "maximumUnity": {
+          "x": 7.741999626159668,
+          "y": 0.8500000238418579,
+          "z": 3.124000072479248
+        },
+        "centerUnity": {
+          "x": 7.389999866485596,
+          "y": 0.675000011920929,
+          "z": 2.412000060081482
+        },
+        "sizeUnity": {
+          "x": 0.7039995193481445,
+          "y": 0.3500000238418579,
+          "z": 1.4240000247955322
+        }
+      },
+      "labelZh": "办公桌上抽屉",
+      "objects": [
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Back",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Back.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Bottom",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Bottom.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_ClipBox",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_ClipBox.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Front",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Front.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_FrontInset",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_FrontInset.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Label",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Label.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_LabelBacking",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_LabelBacking.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Notepad",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Notepad.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_NotepadBand",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_NotepadBand.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Organizer",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Organizer.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Pen_00",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Pen_00.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Pen_01",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Pen_01.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Pen_02",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Pen_02.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Pull",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Pull.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_PullFoot_-1",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_PullFoot_-1.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_PullFoot_1",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_PullFoot_1.001",
+          "type": "MESH",
+          "collider": "none"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Side_-1",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Side_-1.001",
+          "type": "MESH",
+          "collider": "mesh"
+        },
+        {
+          "sourceName": "Adult_WorkDesk_Drawer_Upper_Side_1",
+          "exportPath": "AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Side_1.001",
+          "type": "MESH",
+          "collider": "mesh"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "pairId": "Adult_ArchivePair",
+      "members": [
+        "Adult_Archive_Door_Left",
+        "Adult_Archive_Door_Right"
+      ],
+      "interaction": "one E press toggles both doors"
+    }
+  ]
+}

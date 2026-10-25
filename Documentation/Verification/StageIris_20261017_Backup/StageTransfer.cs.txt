@@ -1,0 +1,52 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace MirrorOfLife
+{
+    /// <summary>One pending scene handoff, scoped to its destination and cleared between play sessions.</summary>
+    public static class StageTransfer
+    {
+        private static string destination;
+        private static SessionState pending;
+        public static bool HasPending { get { return pending != null; } }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        public static void Clear() { destination = null; pending = null; }
+
+        public static bool CanLoad(string sceneName)
+        {
+            return !HasPending && !string.IsNullOrWhiteSpace(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName);
+        }
+
+        public static bool TryLoad(GameSession source, string sceneName, SessionState nextState)
+        {
+            if (source == null || source.State == null || source.IsChangingScene || nextState == null || !CanLoad(sceneName)) return false;
+            var copy = nextState.Clone();
+            copy.Mode = WorldMode.Room;
+            destination = sceneName; pending = copy;
+            try
+            {
+                if (SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single) == null) { Clear(); return false; }
+            }
+            catch (Exception)
+            {
+                Clear(); return false;
+            }
+            source.AcceptStageTransfer(nextState);
+            return true;
+        }
+
+        internal static SessionState Consume(Scene scene)
+        {
+            if (pending == null) return null;
+            bool matches = string.Equals(scene.path, destination, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(scene.name, Path.GetFileNameWithoutExtension(destination), StringComparison.OrdinalIgnoreCase);
+            // A manually interrupted load must not leak progress into a later, unrelated run.
+            var state = matches ? pending : null;
+            Clear();
+            return state;
+        }
+    }
+}

@@ -1,0 +1,94 @@
+Level02 学生房修订验收 — 2026-10-22
+
+房间美术、Unity接入、源几何、七件拾取及三哑铃镜子往返验证已完成。
+23:00 UTC 保存检查通过，随后明确释放Unity给“项目功能开发”聊天执行Level01→Level02串联。
+串联已通过，189/189步、0失败/重生/Console错误；独立证据见Flow_Handoff.txt及Level01To02Flow_20261022/Acceptance.txt。
+
+主源：ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend
+SHA256：31fda739063ad57e3525315c30c50c6445009a43ee0aade4c93146c598e72724
+正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+交接时SHA256：7766d5726acfcc7e83b209e5bb9bfa5f684adf51c9cf25510a89f27f1ae2a285
+详细哈希见FinalAssetHashes.json；不以之后功能聊天的有意修改覆盖本交付记录。
+源含1302对象；静态FBX 1230对象/1122mesh/155mesh碰撞，另1窗洞阻挡。
+7个功能物品保留原根及itemId，新外观挂StudentVisual，单根BoxCollider、无子物理组件。
+
+A. 16项视觉需求与实际Unity截图
+下列S编号图片均来自普通Play中的临时拍摄相机，主代理逐图检查；不是Blender模块预览。
+01 杂乱学习生活：桌面27本合拢书、展开书、文具/试卷，地面厚书/散卷/纸团；主路可走。
+   通过：S01_RoomOverview_Final.png、S02_Desk_Chair_Lamp_Final.png、S10_Floor_Books_Papers.png。
+02 游戏区：装饰主机、手柄、显示器、扬声器；另保留原game_console功能掌机。
+   通过：S02_Desk_Chair_Lamp_Final.png。装饰主机不重复加入库存。
+03 新书桌：胡桃色木面、深色金属腿L桌、抽屉柜；台面Y=.895。
+   通过：S02_Desk_Chair_Lamp_Final.png。
+04 人体工学椅：五爪底座、10轮、气杆、腰靠、网格背、扶手、头枕。
+   通过：S02_Desk_Chair_Lamp_Final.png、S10_Floor_Books_Papers.png。
+05 新台灯：关节臂、弹簧、黄铜罩/扩散片/电线，保留轻微自发光。
+   通过：S02_Desk_Chair_Lamp_Final.png。
+06 打火机：西侧供给柜敞开格浅托盘，旁有收纳盒，视线可达。
+   通过：S03_Cabinet_Lighter_Dumbbells.png；25步实走含正确首个射线命中与真实E拾取。
+07 三独立横放哑铃：两端圆盘、银握杆/不同色标，本地.52×.22×.22m。
+   通过：S03_Cabinet_Lighter_Dumbbells.png；返回/重力/推动/回收见B。
+08 地面8本厚书堆：书脊、封面与页块可辨。
+   通过：S10_Floor_Books_Papers.png。
+09 地上5张散卷、桌上卷纸：mesh试题文字，无外部字体/贴图依赖。
+   通过：S10_Floor_Books_Papers.png、S02_Desk_Chair_Lamp_Final.png。
+10 大旅行箱：硬壳分体、四轮、拉杆、提手、拉链、绑带/标签。
+   通过：S07_Luggage.png。3D本地.56×1.15×.34m、碰撞同步；2D尺寸保持。
+11 地板：实际复用Level01的CHILD_Redwood_00..04/Edge与世界空间木纹shader。
+   通过：Final_Editor_State.json列实际5GUID/shader/scale(1,1)，地面Y=.01500073。
+   S01_RoomOverview_Final.png、S10_Floor_Books_Papers.png；共享材质hash未变。
+12 新拖鞋：放大的橄榄绿闭头/后带款式，成对贴地。
+   通过：S05_Bedside_Violin_Slippers.png。
+13 垃圾筐：桌旁金属开口筐，内7纸团、旁1纸团。
+   通过：S02_Desk_Chair_Lamp_Final.png、S10_Floor_Books_Papers.png。
+14 电影/游戏海报：14种原创图形与标题，布置北/南/西墙空白区域。
+   通过：S04_Posters_North.png、S08_Posters_South.png、S09_Posters_West.png。
+15 球棒旁4只球鞋与手套：两双双色鞋有系带、鞋底/后跟。
+   通过：S06_Sneakers_Glove_Bat.png。静态Decor根独立于球棒拾取根。
+16 床侧小提琴盒：距床侧约.206m，灰蓝哑光薄灰、细灰点及三道擦痕。
+   通过：S05_Bedside_Violin_Slippers.png。静态叙事陈设，无擅加交互。
+完整源/Unity物体路径见Artwork_Requirements.txt。
+
+B. 几何与运行验证
+Blender_RevisionGeometryQA.json：最终主源后台只读检查，前后hash一致；七个唯一拾取根。
+七件对可导出房间mesh的BVH表面交叉均0；以真实接触点检查，不把AABB包含当穿模。
+三哑铃各2端盘、大箱4轮、lighter托盘9点均约1.99mm支撑间隙/法线朝上。
+GBA桌面约2.99mm，球棒/琴盒地面约1.99mm；琴盒不穿床。
+
+Runtime_AutomatedTraversal_20261022_225336.json：25步全部完成、success=true/failure=null。
+合成WASD/E驱动原RoomMotor/RoomInteractor，正常步行到七物品，首个射线命中后E拾取。
+未传送玩家、直接授予库存、临时关柜碰撞或修改人物视角限制。
+含柜格lighter；七组拾取后Renderer/Collider隐藏、库存各一份。入镜通过真实E和原过场。
+
+三哑铃调用现有WeightInventory部署/移动/放置接口落到原Upper_Ground_01，再正常EnterRoom过场返回。
+这段是既有游戏API触发，不冒充B/TAB按键测试；未改State/位置/刚体力/物理时间。
+Runtime_FinalDumbbellsLanded_24702.json：三个Available、动态重力/睡眠、地板支撑，无>2cm穿透。
+Runtime_ReturnedWeights_PushAndPickup.json：正常W推动、正常后退瞄准，再真实E逐个回收。
+推动水平位移：weight3=.14821218、weight2=.148804352、weight1=.148255453米。
+报告success=true、completed=3、teleport=false、injectedForce=false。
+Runtime_FinalReacquired_38906.json：七物品Owned各一次，可见Renderer/活动Collider均0。
+
+最终纯法线修复后重新导出接入，普通Play截图检查与Console error=0。
+该修复未改顶点、摆位、镜前出口或pickup碰撞；没有重复扩大原3.70m床。
+未重新执行掌机F构建与便携箱V/F展开/回收；2D资源、尺寸和代码仅经保护比对确认未变。
+
+C. 保护与保存
+Unity_FinalVerification.json：17项全部true；_MirrorWorld整树、相机/Cinemachine、既有运行配置/绑定保持。
+原功能镜面6.72×3.70m，同Surface/RenderTexture；CC高1.75、半径.30、步高.20、skin.08、眼高1.65/FOV保持。
+原7根/itemId保持；Level02既有pushLowBlocksBeforeStep=true保持；其他关卡不改。
+ProtectedExtraHashes_Final.json：HUD及测试、儿童源、template、EditorSettings、6地板材质与shader共12项未变。
+本轮生产C#仅StudentRoomModelIntegration.cs：复用Level01地板GUID并传递自发光参数。
+新房间Renderer保留既有房间灯光接收bit4，2D灯光/阴影配置保持。
+
+Final_Editor_State.json：Level02 Edit、dirty=false、compile=false、missingScripts=0、runInBackground=false。
+临时QA脚本/meta已删除，完整刷新编译后确认类型不存在；无持久QA对象/输入设备。
+运行与最终编译日志error=0；没有清空Console。
+
+验收中修复：
+1 Pickup集合漏父级/旧mesh：修成59对象/7根完整集合，实际append验证通过。
+2 隐藏屋顶matrix缓存：导出临时显露/评估Complete_Room，结束恢复隐藏；Unity屋顶底Y=4.72425。
+3 新柜内盒/tray反法线：生成器绕序和主源法线已修，真实支撑复验通过。
+4 显示器山形及原档案柜/纸盒反面剔除：05_finish_surface_normals.py仅修朝向，最终Unity截图通过。
+
+结论：本轮房间美术、接入及Level01→Level02串联验收通过；不代表全项目或Level02全关通关测试。
+跨关后已实走回新版房间并E拾取柜内lighter；功能聊天清理完临时工具，恢复Level02干净Edit状态，源/场景hash不变。

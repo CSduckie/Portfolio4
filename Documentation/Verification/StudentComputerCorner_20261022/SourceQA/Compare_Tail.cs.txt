@@ -1,0 +1,159 @@
+// Appended to Capture_Common by the author. Run 90_CompareBaseline, not this tail alone.
+require(System.IO.File.Exists(baselinePath),"Missing this round's baseline; never use an older revision's baseline.");
+var baseline=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(baselinePath));
+var checks=new Newtonsoft.Json.Linq.JObject();
+System.Action<string,bool> check=(name,ok)=>{checks[name]=ok;};
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken,bool> equal=(a,b)=>Newtonsoft.Json.Linq.JToken.DeepEquals(a,b);
+System.Func<Newtonsoft.Json.Linq.JToken,string[],Newtonsoft.Json.Linq.JToken> without=(token,paths)=>{
+    if(token==null)return null;var copy=token.DeepClone();
+    foreach(string p in paths){var found=copy.SelectToken(p);if(found!=null){var property=found.Parent as Newtonsoft.Json.Linq.JProperty;if(property!=null)property.Remove();}}
+    return copy;
+};
+check("formalLevel02SavedClean",scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity" && !scene.isDirty && !(bool)baseline["sceneDirty"]);
+foreach(string section in new[]{"mirrorWorld","cameras","gameplay","player","mirror","renderSettings","pickupPersistentIdentity"})check(section+"ExactlyUnchanged",equal(baseline[section],result[section]));
+check("sameSevenOriginalAcquireIds",((Newtonsoft.Json.Linq.JObject)baseline["pickups"]).Count==7&&pickups.Count==7&&expectedIds.All(id=>baseline["pickups"][id]!=null&&pickups[id]!=null));
+var pickupFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(string id in expectedIds.Where(id=>id!="game_console"))if(!equal(baseline["pickups"][id],result["pickups"][id]))pickupFailures.Add(id);
+check("sixOtherPickupConfigurationsPosesCollidersAndVisualsExactlyUnchanged",pickupFailures.Count==0);
+string gbaConfigurationKey=(string)baseline["pickups"]["game_console"]["componentKey"];
+check("gbaOriginalComponentKey",gbaConfigurationKey==(string)result["pickups"]["game_console"]["componentKey"]);
+var gbaBefore=baseline["pickups"]["game_console"];var gbaAfter=result["pickups"]["game_console"];
+check("gbaGameplayFieldsExceptHomeAndVisualBindingUnchanged",equal(without(gbaBefore["configuration"],new[]{"raw.MonoBehaviour.homePosition","raw.MonoBehaviour.visual","refs.visual"}),without(gbaAfter["configuration"],new[]{"raw.MonoBehaviour.homePosition","raw.MonoBehaviour.visual","refs.visual"})));
+
+// Full object records make every unexpected mutation observable, not merely selected gameplay fields.
+var oldObjects=(Newtonsoft.Json.Linq.JObject)baseline["objects"];var newObjects=(Newtonsoft.Json.Linq.JObject)result["objects"];
+var objectChanges=new Newtonsoft.Json.Linq.JArray();var unexpectedObjects=new Newtonsoft.Json.Linq.JArray();
+var objectKeys=new System.Collections.Generic.HashSet<string>(oldObjects.Properties().Select(p=>p.Name),System.StringComparer.Ordinal);
+objectKeys.UnionWith(newObjects.Properties().Select(p=>p.Name));
+foreach(string objectKey in objectKeys.OrderBy(x=>x)){
+    var before=oldObjects[objectKey];var after=newObjects[objectKey];if(equal(before,after))continue;
+    string objectPath=objectKey.Split(new[]{"::"},System.StringSplitOptions.None)[0];string reason=null;
+    if(mutableVisualPath(objectPath))reason="dedicated static/GBA visual subtree";
+    else if(before!=null&&after!=null){
+        string[] fields=null;
+        if(objectKey==gbaRoot+"::UnityEngine.Transform[0]")fields=new[]{"raw.Transform.m_LocalPosition","raw.Transform.m_LocalRotation","raw.Transform.m_LocalEulerAnglesHint"};
+        else if(objectKey==gbaConfigurationKey)fields=new[]{"raw.MonoBehaviour.homePosition","raw.MonoBehaviour.visual","refs.visual"};
+        else if(objectKey==gbaRoot+"::UnityEngine.BoxCollider[0]")fields=new[]{"raw.BoxCollider.m_Center","raw.BoxCollider.m_Size"};
+        if(fields!=null&&equal(without(before,fields),without(after,fields)))reason="approved game_console position/rotation/home/visual/collider fields only";
+    }
+    var row=new Newtonsoft.Json.Linq.JObject{["key"]=objectKey,["change"]=before==null?"added":after==null?"removed":"changed",["allowed"]=reason!=null,["reason"]=reason};
+    objectChanges.Add(row);if(reason==null)unexpectedObjects.Add(row.DeepClone());
+}
+check("everyNonArtworkObjectAndComponentUnchangedExceptExactGbaFields",unexpectedObjects.Count==0);
+var protectedPoseFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var entry in ((Newtonsoft.Json.Linq.JObject)baseline["scenePoses"]).Properties()){
+    if(mutableVisualPath(entry.Name)||entry.Name==gbaRoot)continue;
+    // Legacy cleared visual children below GBA inherit its approved moved/rotated pose; local records remain strict above.
+    if(under(entry.Name,gbaRoot))continue;
+    if(!equal(entry.Value,result["scenePoses"][entry.Name]))protectedPoseFailures.Add(entry.Name);
+}
+check("allProtectedWorldPosesUnchanged",protectedPoseFailures.Count==0);
+check("gbaRootScalePreserved",gbaBefore["root"]["lossyScale"].Select((v,i)=>System.Math.Abs((double)v-(double)gbaAfter["root"]["lossyScale"][i])<=.00001).All(ok=>ok)&&equal(gbaBefore["root"]["localScale"],gbaAfter["root"]["localScale"]));
+
+// No new script/camera/light/physics behavior can hide inside the artwork exception.
+var staticTypes=new System.Collections.Generic.HashSet<string>(new[]{"UnityEngine.Transform","UnityEngine.MeshFilter","UnityEngine.MeshRenderer","UnityEngine.MeshCollider","UnityEngine.BoxCollider"},System.StringComparer.Ordinal);
+var visualTypes=new System.Collections.Generic.HashSet<string>(new[]{"UnityEngine.Transform","UnityEngine.MeshFilter","UnityEngine.MeshRenderer"},System.StringComparer.Ordinal);
+var unexpectedArtComponents=new Newtonsoft.Json.Linq.JArray();
+foreach(var c in components){string p=pathOf(c.transform);if(under(p,staticPrefix)&&!staticTypes.Contains(c.GetType().FullName))unexpectedArtComponents.Add(key(c));if(under(p,gbaVisualPrefix)&&!visualTypes.Contains(c.GetType().FullName))unexpectedArtComponents.Add(key(c));}
+check("artSubtreesContainOnlyExpectedStaticComponents",unexpectedArtComponents.Count==0);
+var staticRoot=all.SingleOrDefault(t=>pathOf(t)==staticPrefix);var gba=components.OfType<MirrorOfLife.LabInteractable>().Single(p=>p.itemId=="game_console"&&p.kind==MirrorOfLife.InteractionKind.Acquire);
+check("staticWrapperIdentityPreserved",staticRoot!=null&&staticRoot.position.sqrMagnitude<.000001f&&UnityEngine.Quaternion.Angle(staticRoot.rotation,UnityEngine.Quaternion.identity)<.001f&&UnityEngine.Vector3.Distance(staticRoot.lossyScale,UnityEngine.Vector3.one)<.0001f);
+var gbaVisual=gba.transform.Find("StudentVisual");var gbaCollider=gba.GetComponent<UnityEngine.BoxCollider>();
+check("gbaVisualAndSingleRootPhysicsValid",gbaVisual!=null&&gba.visual!=null&&gba.visual.transform.IsChildOf(gbaVisual)&&gba.GetComponents<UnityEngine.Collider>().Length==1&&gbaCollider!=null&&gbaCollider.enabled&&!gbaCollider.isTrigger&&gba.GetComponentsInChildren<UnityEngine.Collider>(true).Length==1&&gbaVisual.GetComponentsInChildren<UnityEngine.Rigidbody>(true).Length==0);
+check("gbaHomeMatchesAuthoredWorldPosition",(gba.homePosition-gba.transform.position).sqrMagnitude<.000001f);
+
+// Read the authoritative layout quaternion: no guessed sign conversion of Blender yaw.
+var oldLayoutPickups=(Newtonsoft.Json.Linq.JArray)baseline["layout"]["pickups"];var newLayoutPickups=(Newtonsoft.Json.Linq.JArray)result["layout"]["pickups"];
+var layoutFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(string id in expectedIds.Where(id=>id!="game_console")){
+    var b=oldLayoutPickups.SingleOrDefault(p=>(string)p["itemId"]==id);var a=newLayoutPickups.SingleOrDefault(p=>(string)p["itemId"]==id);
+    if(b==null||a==null||!equal(b,a))layoutFailures.Add(id);
+}
+check("sixOtherExportPickupRecordsExactlyUnchanged",layoutFailures.Count==0);
+var gbaSpec=newLayoutPickups.Single(p=>(string)p["itemId"]=="game_console");
+var oldGbaSpec=oldLayoutPickups.Single(p=>(string)p["itemId"]=="game_console");
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> readVector=v=>new UnityEngine.Vector3((float)v["x"],(float)v["y"],(float)v["z"]);
+var rotationToken=gbaSpec["rotationUnity"];var expectedRotation=new UnityEngine.Quaternion((float)rotationToken["x"],(float)rotationToken["y"],(float)rotationToken["z"],(float)rotationToken["w"]);
+var expectedPosition=readVector(gbaSpec["positionUnity"]);var expectedCenter=readVector(gbaSpec["localBoundsUnity"]["centerUnity"]);var expectedSize=readVector(gbaSpec["localBoundsUnity"]["sizeUnity"]);
+check("gbaNewLayoutPositionIsAuthorizedCorner",UnityEngine.Vector3.Distance(expectedPosition,new UnityEngine.Vector3(-4.22f,.898f,-.20f))<.001f);
+check("gbaActualPositionAndRotationMatchLayout",UnityEngine.Vector3.Distance(gba.transform.position,expectedPosition)<.001f&&UnityEngine.Quaternion.Angle(gba.transform.rotation,expectedRotation)<.02f);
+check("gbaRootColliderMatchesActualExportBounds",gbaCollider!=null&&UnityEngine.Vector3.Distance(gbaCollider.center,expectedCenter)<.002f&&UnityEngine.Vector3.Distance(gbaCollider.size,expectedSize)<.002f);
+var geometryBounds=new UnityEngine.Bounds();bool hasGeometry=false;
+if(gbaVisual!=null)foreach(var filter in gbaVisual.GetComponentsInChildren<UnityEngine.MeshFilter>(true))if(filter.sharedMesh!=null){var matrix=gba.transform.worldToLocalMatrix*filter.transform.localToWorldMatrix;foreach(var vertex in filter.sharedMesh.vertices){var local=matrix.MultiplyPoint3x4(vertex);if(!hasGeometry){geometryBounds=new UnityEngine.Bounds(local,UnityEngine.Vector3.zero);hasGeometry=true;}else geometryBounds.Encapsulate(local);}}
+check("gbaColliderAlsoMatchesImportedMeshVertices",hasGeometry&&gbaCollider!=null&&UnityEngine.Vector3.Distance(geometryBounds.center,gbaCollider.center)<.002f&&UnityEngine.Vector3.Distance(geometryBounds.size,gbaCollider.size)<.002f);
+
+// Parent-approved source delta: protect unrelated furniture despite sharing one static FBX.
+string sourceDeltaPath=System.IO.Path.Combine(folder,"Approved_SourceDelta.json");
+require(System.IO.File.Exists(sourceDeltaPath),"Missing reviewed source-delta list.");
+require(hash(sourceDeltaPath)=="c70cdaf634595325930ae11b1cdcde081aa41c7a025c4d2f7f4b9da0e8e0bc64","Reviewed source-delta list changed; review it explicitly before updating this check.");
+var sourceDelta=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(sourceDeltaPath));
+var removedSource=new System.Collections.Generic.HashSet<string>(sourceDelta["removedObjects"].Values<string>(),System.StringComparer.Ordinal);
+var addedSource=new System.Collections.Generic.HashSet<string>(sourceDelta["addedObjects"].Values<string>(),System.StringComparer.Ordinal);
+var movedSource=new System.Collections.Generic.HashSet<string>(sourceDelta["movedObjects"].Values<string>(),System.StringComparer.Ordinal);
+check("approvedSourceDeltaCounts",removedSource.Count==35&&addedSource.Count==188&&movedSource.Count==41&&addedSource.All(n=>n.StartsWith("StudentV3_ComputerDesk_",System.StringComparison.Ordinal)));
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken,bool> nearLayout=null;
+nearLayout=(a,b)=>{
+    if(a==null||b==null)return a==null&&b==null;
+    bool an=a.Type==Newtonsoft.Json.Linq.JTokenType.Integer||a.Type==Newtonsoft.Json.Linq.JTokenType.Float;
+    bool bn=b.Type==Newtonsoft.Json.Linq.JTokenType.Integer||b.Type==Newtonsoft.Json.Linq.JTokenType.Float;
+    if(an&&bn)return System.Math.Abs((double)a-(double)b)<=.00001;
+    if(a.Type!=b.Type)return false;
+    var ao=a as Newtonsoft.Json.Linq.JObject;var bo=b as Newtonsoft.Json.Linq.JObject;
+    if(ao!=null)return ao.Count==bo.Count&&ao.Properties().All(p=>bo.Property(p.Name)!=null&&nearLayout(p.Value,bo[p.Name]));
+    var aa=a as Newtonsoft.Json.Linq.JArray;var ba=b as Newtonsoft.Json.Linq.JArray;
+    if(aa!=null)return aa.Count==ba.Count&&aa.Select((v,i)=>nearLayout(v,ba[i])).All(ok=>ok);
+    return equal(a,b);
+};
+check("gbaLocalExportGeometryWithin1e5AndUnitScaleUnchanged",nearLayout(oldGbaSpec["localBoundsUnity"],gbaSpec["localBoundsUnity"])&&equal(oldGbaSpec["scaleUnity"],gbaSpec["scaleUnity"])&&equal(oldGbaSpec["model"],gbaSpec["model"]));
+var oldLayoutObjects=((Newtonsoft.Json.Linq.JArray)baseline["layout"]["objects"]).ToDictionary(p=>(string)p["sourceName"],p=>p,System.StringComparer.Ordinal);
+var newLayoutObjects=((Newtonsoft.Json.Linq.JArray)result["layout"]["objects"]).ToDictionary(p=>(string)p["sourceName"],p=>p,System.StringComparer.Ordinal);
+var staticLayoutChanges=new Newtonsoft.Json.Linq.JArray();var staticLayoutFailures=new Newtonsoft.Json.Linq.JArray();
+var allSourceNames=new System.Collections.Generic.HashSet<string>(oldLayoutObjects.Keys,System.StringComparer.Ordinal);allSourceNames.UnionWith(newLayoutObjects.Keys);
+foreach(string name in allSourceNames.OrderBy(n=>n)){
+    Newtonsoft.Json.Linq.JToken b=null,a=null;oldLayoutObjects.TryGetValue(name,out b);newLayoutObjects.TryGetValue(name,out a);
+    if(nearLayout(b,a))continue;bool permitted=false;string reason="unapproved";
+    if(b==null&&a!=null&&addedSource.Contains(name)){permitted=true;reason="approved new computer module";}
+    else if(a==null&&b!=null&&removedSource.Contains(name)){permitted=true;reason="approved removed old computer/shoes";}
+    else if(a!=null&&b!=null&&movedSource.Contains(name)){
+        string[] movement={"positionUnity","rotationUnity","yawDegreesUnity","worldMatrixBlender","boundsUnity","exportPath"};
+        if(name=="StudentV2_Gaming_DeskMat")movement=movement.Concat(new[]{"scaleUnity"}).ToArray();
+        permitted=nearLayout(without(b,movement),without(a,movement));reason="approved existing computer translation/rotation only";
+        if(name=="StudentV2_Gaming_DeskMat")reason="approved exact desk mat scale; dimensions and center separately asserted";
+    }
+    var row=new Newtonsoft.Json.Linq.JObject{["sourceName"]=name,["change"]=b==null?"added":a==null?"removed":"changed",["allowed"]=permitted,["reason"]=reason};
+    staticLayoutChanges.Add(row);if(!permitted)staticLayoutFailures.Add(row.DeepClone());
+}
+check("unrelatedStaticLayoutRecordsUnchangedWithin1e5",staticLayoutFailures.Count==0);
+check("allApprovedStaticRemovalsAndNewModulePresent",removedSource.Where(n=>oldLayoutObjects.ContainsKey(n)).All(n=>!newLayoutObjects.ContainsKey(n))&&addedSource.All(n=>newLayoutObjects.ContainsKey(n)));
+Newtonsoft.Json.Linq.JToken deskMat=null;newLayoutObjects.TryGetValue("StudentV2_Gaming_DeskMat",out deskMat);
+check("onlyApprovedDeskMatHasExactWorldDimensionsAndCenter",deskMat!=null&&nearLayout(deskMat["boundsUnity"]["sizeUnity"],Newtonsoft.Json.Linq.JToken.FromObject(new{x=.44,y=.0036,z=.82}))&&nearLayout(deskMat["boundsUnity"]["centerUnity"],Newtonsoft.Json.Linq.JToken.FromObject(new{x=-4.30,y=.8968,z=-.85})));
+
+// File allowlist is frozen from baseline; six non-GBA model/prefab files and all production scripts are never exempt.
+var baselineProtectedMaterialPaths=new System.Collections.Generic.HashSet<string>(baseline["protectedMaterialPaths"].Values<string>(),System.StringComparer.Ordinal);
+var baselineMutableExact=new System.Collections.Generic.HashSet<string>(baseline["mutableAssetExact"].Values<string>(),System.StringComparer.Ordinal);
+System.Func<string,bool> allowedAsset=p=>{string b=p.EndsWith(".meta",System.StringComparison.OrdinalIgnoreCase)?p.Substring(0,p.Length-5):p;return baselineMutableExact.Contains(b)||(b.StartsWith("Assets/_MirrorOfLife/Art/StudentRoom/Materials/",System.StringComparison.Ordinal)&&b.EndsWith(".mat",System.StringComparison.OrdinalIgnoreCase)&&!baselineProtectedMaterialPaths.Contains(b));};
+var fileChanges=new Newtonsoft.Json.Linq.JArray();var unexpectedFiles=new Newtonsoft.Json.Linq.JArray();
+var oldHashes=(Newtonsoft.Json.Linq.JObject)baseline["protectedFileHashes"];var newHashes=(Newtonsoft.Json.Linq.JObject)result["protectedFileHashes"];
+var fileKeys=new System.Collections.Generic.HashSet<string>(oldHashes.Properties().Select(p=>p.Name),System.StringComparer.OrdinalIgnoreCase);fileKeys.UnionWith(newHashes.Properties().Select(p=>p.Name));
+foreach(string p in fileKeys.OrderBy(p=>p)){
+    string absolute=System.IO.Path.Combine(project,p);string actual=System.IO.File.Exists(absolute)?hash(absolute):null;string previous=(string)oldHashes[p];if(previous==actual)continue;
+    bool permitted=allowedAsset(p);var row=new Newtonsoft.Json.Linq.JObject{["path"]=p,["change"]=previous==null?"added":actual==null?"removed":"changed",["allowed"]=permitted,["before"]=previous,["after"]=actual};fileChanges.Add(row);if(!permitted)unexpectedFiles.Add(row.DeepClone());
+}
+check("protectedFilesIncludingSixModelsPrefabsScriptsHudChildTemplateFloorUnchanged",unexpectedFiles.Count==0);
+var gbaAssetFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(string p in new[]{"Assets/_MirrorOfLife/Art/StudentRoom/Models/Pickup_game_console.fbx","Assets/_MirrorOfLife/Art/StudentRoom/Models/Pickup_game_console.fbx.meta"}){
+    string absolute=System.IO.Path.Combine(project,p);if(oldHashes[p]==null||!System.IO.File.Exists(absolute)||hash(absolute)!=(string)oldHashes[p])gbaAssetFailures.Add(p);
+}
+check("unchangedGbaLocalFbxAndImporterMetaRetained",gbaAssetFailures.Count==0);
+var materialFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(string materialRef in baseline["protectedMaterialRefs"].Values<string>())if(!equal(baseline["materials"][materialRef],result["materials"][materialRef]))materialFailures.Add(materialRef);
+check("sharedAndOtherSixPickupMaterialsExactlyUnchanged",materialFailures.Count==0);
+var surface=transition.mirrorSurface;
+check("effectiveMirrorApertureStill6_72By3_70",UnityEngine.Mathf.Abs(UnityEngine.Mathf.Abs(surface.lossyScale.x)-6.72f)<.001f&&UnityEngine.Mathf.Abs(UnityEngine.Mathf.Abs(surface.lossyScale.y)-3.70f)<.001f);
+check("sideAndMirrorCamerasStillDisableShadows",new[]{session.sideCamera,session.mirrorCamera}.All(camera=>camera!=null&&camera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()!=null&&!camera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderShadows));
+check("originalLowBlockPushRemainsEnabled",session.room!=null&&session.room.pushLowBlocksBeforeStep);
+bool success=checks.Properties().All(p=>(bool)p.Value);
+var verdict=new Newtonsoft.Json.Linq.JObject{["success"]=success,["utc"]=System.DateTime.UtcNow.ToString("o"),["checks"]=checks,["pickupFailures"]=pickupFailures,["protectedPoseFailures"]=protectedPoseFailures,["unexpectedArtComponents"]=unexpectedArtComponents,["layoutFailures"]=layoutFailures,["staticLayoutFailures"]=staticLayoutFailures,["allStaticLayoutChanges"]=staticLayoutChanges,["gbaAssetFailures"]=gbaAssetFailures,["materialFailures"]=materialFailures,["unexpectedObjectChanges"]=unexpectedObjects,["unexpectedFileChanges"]=unexpectedFiles,["allObjectChanges"]=objectChanges,["allFileChanges"]=fileChanges,["runtimeAcceptanceStillRequired"]=true,["unityMutation"]=false};
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json"),result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),verdict.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return new {success=success,checks=checks.Count,failedChecks=checks.Properties().Where(p=>!(bool)p.Value).Select(p=>p.Name).ToArray(),unexpectedObjectChanges=unexpectedObjects.Count,unexpectedFileChanges=unexpectedFiles.Count,objectChanges=objectChanges.Count,fileChanges=fileChanges.Count,snapshotPath=System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json"),verificationPath=System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),unityMutation=false};

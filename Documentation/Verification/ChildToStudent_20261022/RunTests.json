@@ -1,0 +1,28 @@
+{
+  "include_failed_tests": true,
+  "init_timeout": 120000,
+  "mode": "PlayMode",
+  "test_names": [
+    "MirrorOfLife.Tests.ChildStageTransferPlayTests.MissingWandOrAnUnopenedLinkedDoorKeepsChildSceneAndInventory",
+    "MirrorOfLife.Tests.ChildStageTransferPlayTests.InvalidDestinationDoesNotConsumeTheWandAndCanBeCorrected",
+    "MirrorOfLife.Tests.ChildStageTransferPlayTests.PreviouslyDeliveredWandCannotAutoTransferInRoomButCanResumeFromTheSideWorld",
+    "MirrorOfLife.Tests.ChildStageTransferPlayTests.CancellingTheChildClosingIrisPreservesUncommittedDeliveryAndGrowth",
+    "MirrorOfLife.Tests.ChildStageTransferPlayTests.AuthoredSchoolNpcClosesOnChildLoadsOnlyUnderBlackAndRevealsStudentAtLevel02Spawn",
+    "MirrorOfLife.Tests.ChildTownRevisionPlayTests.TownMarketGroundedArrivalSavesAndRespawnKeepsRunProgress",
+    "MirrorOfLife.Tests.ChildTownRevisionPlayTests.TownMarketAirborneAndRoomVisitsDoNotSaveUntilGroundedInSideWorld",
+    "MirrorOfLife.Tests.ChildTownRevisionPlayTests.BookDoorArtUsesOriginalIndependentSwitchAndGoalBindings",
+    "MirrorOfLife.Tests.ChildTownRevisionPlayTests.SchoolMovesSixUnitsAndEndExtendsEightWithoutChangingGoalRequirements",
+    "MirrorOfLife.Tests.ChildTownRevisionPlayTests.RealSideCameraTracksNewEndAndOriginalRightWallStillBlocksJay",
+    "MirrorOfLife.Tests.ChildTownRevisionPlayTests.ChildHighLandingIsSafeButOutOfBoundsStillReturnsToMarket",
+    "MirrorOfLife.Tests.StageIrisTransitionPlayTests.IrisClosesOnCurrentModelLoadsOnlyUnderBlackThenRevealsIncomingPlayerAndUnlocks",
+    "MirrorOfLife.Tests.StageIrisTransitionPlayTests.CancellingDuringCloseKeepsCurrentSceneInventoryAndAgeAndReleasesInput",
+    "MirrorOfLife.Tests.StageIrisTransitionPlayTests.InvalidDestinationDoesNotCreateAnIrisOrMutateProgress",
+    "MirrorOfLife.Tests.StageIrisTransitionPlayTests.IrisAndSceneHandoffCompleteWhenScaledGameplayTimeIsPaused",
+    "MirrorOfLife.Tests.StageTransferPlayTests.SessionClonePreservesOwnedDeliveredAndCompletionWithoutAliasingOrDuplicateItems",
+    "MirrorOfLife.Tests.StageTransferPlayTests.InvalidSceneDestinationLeavesStudentAgeInventoryAndCompletionUntouched",
+    "MirrorOfLife.Tests.StageTransferPlayTests.StudentToAdultSceneHandoffPreservesMissingAndDeliveredItemsInsteadOfApplyingFreshDefaults",
+    "MirrorOfLife.Tests.StageTransferPlayTests.MissingInheritedItemsBlockHandoffBeforeDeliveryAndOwningThemEnablesTheTransfer",
+    "MirrorOfLife.Tests.StageTransferPlayTests.FreshAdultSceneEntryReceivesConfiguredInheritanceExactlyOnce",
+    "MirrorOfLife.Tests.LevelOneScenePlayTests.RealRoomPickupAndNpcDeliveryControlWhetherFCanCreateABubble"
+  ]
+}

@@ -1,0 +1,40 @@
+// Temporary runtime QA: synthetic keys, ordinary movement and collisions only.
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(!UnityEditor.EditorApplication.isPlaying||!session.RoomInputActive||session.IsTransitioning)throw new System.Exception("Stable Room required");
+var ids=new[]{"student_weight_3","student_weight_2","student_weight_1"};
+var pickups=ids.Select(id=>UnityEngine.Object.FindObjectsByType<MirrorOfLife.LabInteractable>(UnityEngine.FindObjectsSortMode.None).Single(p=>p.itemId==id)).ToArray();
+if(pickups.Any(p=>session.State.Item(p.itemId)!=MirrorOfLife.ItemStatus.Available))throw new System.Exception("Three naturally returned weights required");
+var oldKeyboard=UnityEngine.InputSystem.Keyboard.current;
+var keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("StudentRoomQA_ReturnKeyboard");
+var oldMouse=UnityEngine.InputSystem.Mouse.current;
+var mouse=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Mouse>("StudentRoomQA_ReturnMouse");
+UnityEngine.InputSystem.Key[] keys=new UnityEngine.InputSystem.Key[0];
+var user=session.room.GetComponent<MirrorOfLife.RoomInteractor>();
+var pitch=typeof(MirrorOfLife.RoomMotor).GetField("pitch",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+var sync=typeof(MirrorOfLife.RoomMotor).GetMethod("SyncCamera",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+System.Func<UnityEngine.Vector3,float[]> vec=v=>new[]{v.x,v.y,v.z};
+System.Action<UnityEngine.Vector3> aim=target=>{var d=target-user.view.transform.position;float yaw=UnityEngine.Mathf.Atan2(d.x,d.z)*UnityEngine.Mathf.Rad2Deg;float angle=UnityEngine.Mathf.Clamp(-UnityEngine.Mathf.Atan2(d.y,new UnityEngine.Vector2(d.x,d.z).magnitude)*UnityEngine.Mathf.Rad2Deg,-74,74);session.room.transform.rotation=UnityEngine.Quaternion.Euler(0,yaw,0);pitch.SetValue(session.room,angle);session.room.view.localRotation=UnityEngine.Quaternion.Euler(angle,0,0);sync.Invoke(session.room,new object[]{true});};
+var rows=new System.Collections.Generic.List<object>();int index=0,phase=0,lastFrame=-1,phaseFrame=0;
+double started=UnityEditor.EditorApplication.timeSinceStartup,phaseStarted=started;UnityEngine.Vector3 beforePush=UnityEngine.Vector3.zero;
+bool cleaned=false;System.Action before=null,after=null;UnityEditor.EditorApplication.CallbackFunction tick=null;
+System.Action<bool,string> cleanup=(ok,reason)=>{if(cleaned)return;cleaned=true;UnityEngine.InputSystem.InputSystem.onBeforeUpdate-=before;UnityEngine.InputSystem.InputSystem.onAfterUpdate-=after;UnityEditor.EditorApplication.update-=tick;if(keyboard.added)UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);if(mouse.added)UnityEngine.InputSystem.InputSystem.RemoveDevice(mouse);if(oldKeyboard!=null&&oldKeyboard.added)oldKeyboard.MakeCurrent();if(oldMouse!=null&&oldMouse.added)oldMouse.MakeCurrent();System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/StudentRoomRevision_20261022/Runtime_ReturnedWeights_PushAndPickup.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{success=ok,reason,syntheticInput=true,teleport=false,injectedForce=false,completed=index,elapsed=UnityEditor.EditorApplication.timeSinceStartup-started,rows},Newtonsoft.Json.Formatting.Indented));};
+before=()=>{if(UnityEngine.InputSystem.LowLevel.InputState.currentUpdateType!=UnityEngine.InputSystem.LowLevel.InputUpdateType.Dynamic)return;UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys));UnityEngine.InputSystem.InputSystem.QueueStateEvent(mouse,new UnityEngine.InputSystem.LowLevel.MouseState());};
+after=()=>{if(UnityEngine.InputSystem.LowLevel.InputState.currentUpdateType==UnityEngine.InputSystem.LowLevel.InputUpdateType.Dynamic){keyboard.MakeCurrent();mouse.MakeCurrent();}};
+tick=()=>{try{
+ if(!UnityEditor.EditorApplication.isPlaying){cleanup(false,"Play ended");return;}if(UnityEngine.Time.frameCount==lastFrame)return;lastFrame=UnityEngine.Time.frameCount;
+ double now=UnityEditor.EditorApplication.timeSinceStartup;if(now-started>45||now-phaseStarted>12){cleanup(false,"Timed out in phase "+phase);return;}
+ if(index>=pickups.Length){cleanup(true,"Three returned bodies pushed through RoomMotor and reacquired with E");return;}
+ var prop=pickups[index];var solid=prop.GetComponent<UnityEngine.Collider>();var body=prop.GetComponent<UnityEngine.Rigidbody>();
+ if(phase==0){var waypoint=prop.transform.position+UnityEngine.Vector3.left*.95f;var d=waypoint-session.room.transform.position;d.y=0;
+  if(d.magnitude>.10f){session.room.AlignView(UnityEngine.Quaternion.LookRotation(d));keys=new[]{UnityEngine.InputSystem.Key.W};return;}
+  keys=new UnityEngine.InputSystem.Key[0];beforePush=prop.transform.position;var toward=prop.transform.position-session.room.transform.position;toward.y=0;session.room.AlignView(UnityEngine.Quaternion.LookRotation(toward));phase=1;phaseStarted=now;phaseFrame=lastFrame;return;
+ }
+ if(phase==1){if(now-phaseStarted<.32){keys=new[]{UnityEngine.InputSystem.Key.W};return;}keys=new UnityEngine.InputSystem.Key[0];phase=2;phaseStarted=now;phaseFrame=lastFrame;return;}
+ if(phase==2){if(now-phaseStarted<.6)return;float moved=UnityEngine.Vector3.ProjectOnPlane(prop.transform.position-beforePush,UnityEngine.Vector3.up).magnitude;rows.Add(new{kind="naturalPush",id=prop.itemId,before=vec(beforePush),after=vec(prop.transform.position),horizontalDisplacement=moved,bodyDynamic=!body.isKinematic,player=vec(session.room.transform.position)});if(moved<.015f){cleanup(false,"Body did not move through natural pushing: "+prop.itemId);return;}phase=6;phaseStarted=now;phaseFrame=lastFrame;}
+ if(phase==6){var safeAimPoint=prop.transform.position+UnityEngine.Vector3.left*1.05f;var away=safeAimPoint-session.room.transform.position;away.y=0;if(away.magnitude>.08f){session.room.AlignView(UnityEngine.Quaternion.LookRotation(away));keys=new[]{UnityEngine.InputSystem.Key.W};return;}keys=new UnityEngine.InputSystem.Key[0];phase=3;phaseStarted=now;phaseFrame=lastFrame;return;}
+ if(phase==3){aim(solid.bounds.center);if(lastFrame-phaseFrame<4)return;UnityEngine.RaycastHit hit;if(!UnityEngine.Physics.Raycast(user.view.transform.position,user.view.transform.forward,out hit,session.tuning.interactionDistance,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore)||hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>()!=prop){cleanup(false,"Returned body not in real reachable ray: "+prop.itemId);return;}rows.Add(new{kind="ray",id=prop.itemId,distance=hit.distance});keys=new[]{UnityEngine.InputSystem.Key.E};phase=4;phaseStarted=now;phaseFrame=lastFrame;return;}
+ if(phase==4){if(lastFrame-phaseFrame<3)return;keys=new UnityEngine.InputSystem.Key[0];phase=5;phaseStarted=now;phaseFrame=lastFrame;return;}
+ if(phase==5){if(lastFrame-phaseFrame<3)return;int visible=prop.GetComponentsInChildren<UnityEngine.Renderer>(true).Count(r=>r.enabled&&r.gameObject.activeInHierarchy);int colliders=prop.GetComponentsInChildren<UnityEngine.Collider>(true).Count(c=>c.enabled&&c.gameObject.activeInHierarchy);bool owned=session.State.Item(prop.itemId)==MirrorOfLife.ItemStatus.Owned;int copies=session.State.OwnedItems.Count(x=>x==prop.itemId);rows.Add(new{kind="reacquiredWithE",id=prop.itemId,owned,copies,visible,colliders});if(!owned||copies!=1||visible!=0||colliders!=0){cleanup(false,"Returned pickup hidden invariant");return;}index++;phase=0;phaseStarted=now;phaseFrame=lastFrame;}
+ }catch(System.Exception ex){cleanup(false,ex.ToString());}};
+UnityEngine.InputSystem.InputSystem.onBeforeUpdate+=before;UnityEngine.InputSystem.InputSystem.onAfterUpdate+=after;UnityEditor.EditorApplication.update+=tick;
+return "Started bounded natural walk/push/E reacquisition, 45 second cap; output Runtime_ReturnedWeights_PushAndPickup.json";

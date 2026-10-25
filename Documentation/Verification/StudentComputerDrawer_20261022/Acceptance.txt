@@ -1,0 +1,42 @@
+电脑桌柜子：独立抽屉动画及柜内平躺 GBA
+交付日期：2026-10-22（用户本地时间）
+状态：完成，正式 Level02 已同步保存，Unity 为 Edit clean，抽屉默认关闭。
+
+交付内容
+- Blender 两层抽屉均为完整箱体，各有单独 Open/Close Action；底板、侧板、后板、活动轨随各自抽屉移动，固定轨保留在柜体。
+- 世界 +X 拉出 0.32 米，单程 0.625 秒；上下层各自独立，不联动。
+- Unity 两套独立 FBX、控制器和预制体，分别保存 Open/Close 动画与 Closed/Opened 保持姿态，共8份独立 .anim。
+- 学生阶段瞄准目标抽屉，单击 E 打开，再按 E 关闭，无需按住；碰撞跟随抽屉。
+- 原功能 GBA 留在柜体上层开放格，屏幕朝上平躺，完整受到层板支撑，底面留 2mm 间隙；原局部模型与碰撞保留。
+
+主要文件
+ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend
+Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+Assets/_MirrorOfLife/Art/StudentRoom/AnimatedDrawers/Animations/
+Assets/_MirrorOfLife/Art/StudentRoom/AnimatedDrawers/Controllers/
+Assets/_MirrorOfLife/Prefabs/Rooms/Student/AnimatedDrawers/
+
+验证结果
+- Blender 几何：32个场景姿态、64个抽屉采样通过，无与柜体、椅子或固定滑轨的外部网格穿插；1545个保护对象不变。
+- Unity 保护比较：26/26通过，非授权对象/文件变化为0；原其他6拾取物、2D、镜子、玩家、相机、现有材质和童年/template源保持。
+- 原有家具 PlayMode 回归：7/7通过（ChildhoodRoomInteractionPlayTests）。
+- 项目功能开发聊天实际输入验收：21/21步骤通过，4/4开关动画断言通过，0错误/重生/续跑；两层互不联动，运动根不漂移，动作包含平滑中间帧。
+- GBA实际E拾取成功，Owned恰好1次，拾取后其Renderer/Collider隐藏，其他6道具保持Available。
+- QA前后28/28保护文件hash一致；2个临时测试脚本及meta移除，输入设置恢复，missing scripts=0，Console errors=0。
+- 已查看Unity关闭状态截图及真实游戏上抽屉打开截图，外观符合源模型。
+
+证据
+SourceQA/Blender_DrawerGeometryQA.json
+Unity_FinalVerification.json
+PlayModeRegression.json
+RootQA/Acceptance.txt
+RootQA/Motion_Acceptance.json
+RootQA/Runtime_Acceptance.json
+RootQA/Journey_20261023_012525_359_04_04_UpperOpen.png
+01_ClosedDrawers_FlatGBA.png
+FinalAssetHashes.json
+
+源编辑与重复导出
+09_computer_drawers.py 为一次性修改脚本，当前成品不要重跑。
+03_export_student_room.py 已包含抽屉分离导出与 Drawer_Animations.json。
+Unity增量接入使用StudentComputerDrawerIntegration，保留各预制体独立资源；不要使用旧的整房Integrate覆盖现有场景。

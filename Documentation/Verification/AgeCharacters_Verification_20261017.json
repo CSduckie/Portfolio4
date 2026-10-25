@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-17",
+  "requirement": "Use Son in Level1, retain SchoolBoy in Level2, use Father in Level3; provide three animated model prefabs and three complete 2D actor prefabs and connect them in the production scenes.",
+  "sourceRoot": "Assets/Synty/PolygonTown/Prefabs/Characters",
+  "prefabRoot": "Assets/_MirrorOfLife/Prefabs/Player",
+  "sceneMappings": [
+    {
+      "scene": "Level1TestScene",
+      "source": "SM_Chr_Son_01",
+      "visual": "PF_SonVisual.prefab",
+      "actor": "PF_Jay_Child.prefab",
+      "sceneBindings": 7,
+      "verifiedExternalReferences": 595
+    },
+    {
+      "scene": "Level02",
+      "source": "SM_Chr_SchoolBoy_01",
+      "visual": "PF_SchoolBoyVisual.prefab",
+      "actor": "PF_Jay_Student.prefab",
+      "sceneBindings": 5,
+      "verifiedExternalReferences": 394
+    },
+    {
+      "scene": "Level03",
+      "source": "SM_Chr_Father_01",
+      "visual": "PF_FatherVisual.prefab",
+      "actor": "PF_Jay_Adult.prefab",
+      "sceneBindings": 12,
+      "verifiedExternalReferences": 485
+    }
+  ],
+  "animation": {
+    "controller": "Assets/_MirrorOfLife/Art/Animation/AC_SchoolBoy.controller",
+    "states": {
+      "Idle": "BreathingIdle",
+      "Run": "Running",
+      "Jump": "Jump",
+      "Fall": "FallingIdle"
+    },
+    "targetAvatar": "Synty Characters.fbx Humanoid Avatar",
+    "sourceAvatar": "Mixamo CH36_TPoseAvatar",
+    "applyRootMotion": false,
+    "cullingMode": "AlwaysAnimate",
+    "controls": "Existing SideCharacterVisual driven by actual SideMotor speed, grounded state, vertical speed and jump count.",
+    "childRule": "No new ability granted: child remains unable to jump. Updraft-driven ascent and descent use the existing airborne animations.",
+    "scale": "Visuals fit the existing capsule using the active mesh bind-pose height, with uniform world scale and aligned feet. Gameplay root scale and collider dimensions unchanged."
+  },
+  "preservation": {
+    "sharedPrefabUntouched": "PF_Jay.prefab",
+    "sceneReferenceStrategy": "Preserved original gameplay root and components in place, connected new independent actor prefabs with SaveAsPrefabAssetAndConnect, then restored scene dependencies as instance overrides.",
+    "externalReferences": "GameSession side/interactor, child bubble controller, student protected player and HUD bindings preserved and validated.",
+    "unchangedGameplay": "Terrain, collision, puzzle, book and mouse-block configuration not modified.",
+    "serializationNote": "Saving Level02 added current code-default fields to ten unrelated component records; their previously serialized settings did not change.",
+    "referenceScenes": "TestScene, Level2Test, SampleScene not migrated.",
+    "sourceAssets": "Vendor prefabs, calibrated clips and target Avatar were not changed.",
+    "runtimeCodeChanged": false
+  },
+  "tests": {
+    "editMode": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "report": "AgeCharacters_EditMode_20261017_Results.json"
+    },
+    "playMode": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "report": "AgeCharacters_PlayMode_20261017_Results.json"
+    },
+    "coverage": [
+      "All three humanoid models across Idle/Run/Jump/Fall; 65 samples per clip and knee bend checks",
+      "Idle posture, feet height and vertical stability in both 2D facing directions",
+      "Real production scene model selection and collider preservation",
+      "Actual motor-driven animation transitions, turning, jump/fall/landing, no root drift",
+      "Room/menu freeze and resume, student double jump and held-weight animation",
+      "Child bubble and student board player references"
+    ]
+  },
+  "backupAndMigrationLog": "AgeCharacterPrefabs_20261017_232906",
+  "preview": "AgeCharacters_Preview_20261017.png",
+  "guide": "Assets/_MirrorOfLife/Prefabs/Player/三阶段角色预制体说明.txt",
+  "editor": "Level03 clean and saved in edit mode, Jay_Side/PF_Jay_Adult selected; play mode options and background setting restored."
+}

@@ -1,0 +1,43 @@
+Level04 Elder room — template workflow file review, 2026-10-24
+Scope: read-only source/scripts/manifests. No Blender/Unity calls, no Assets or source edits.
+
+1. Canonical identity
+ArtSource/SharedRoom/Templates/MirrorOfLife_RoomTemplate.blend
+SHA256 52d008545f2f9633fc2a80e4646858c7401cbe47549df72b1c48e95733363114
+Scene MOL_VillaBedroom, root MOL_SharedRoom_Root. Existing inventory records109 objects:95 meshes,5 empties,6 lights,3 cameras. Exclude only Presentation_Ground from room geometry =>94 room meshes.
+94 =65 architectural meshes +10 mirror meshes +17 WritingDesk_* meshes +Bed_Main +Chair_Desk.
+Original bed stays. Original rectangular white desk and chair stay. No curtains, bedside cabinet or upholstered reading armchair are present in the template.
+
+2. Exact template dimensions (Blender XYZ=x,depth,height)
+Inside9.8175x12.2325m. Finished floorZ=.015;ceiling undersideZ4.7242494;clear height4.7092494.
+Bed_Main bounds[-4.545,2.0906615,.025]..[-2.0149996,5.7906613,1.2068039],size2.53x3.70x1.181804. Headboard at maximum depthY. README's later3.40 passage is historical; current final version59 is3.70.
+Desk_Main is an EMPTY containing17 meshes, preserved parent scaleXY~1.232. WritingDesk_Top bounds[1.8856506,4.9352293,.745]..[4.4112501,5.9208298,.815];top surface.8 above finished floor. Complete desk depth is~.989912, including details; top itself.9856005.
+Chair_Desk bounds[2.9155397,4.2892523,.025]..[3.5019603,4.8632479,1.1226749],size.5864205x.5739956x1.0976749;matrix hasZ rotation180deg and uniform scale.9545. This is an existing simple white chair,not an upholstered armchair.
+Mirror_Surface actual geometric center(4.66325,-.45,2.015),opening6.72x3.70,faces inward-X. BottomZ.165;top3.865. Outer frame7.14x4.00 with bottom.015.
+Do NOT use Mirror_WallMount transform origin(4.73875,-.45,.89000005) as the surface center. Mesh vertices contain the offset.
+Roof in source viewport may be hidden; render/Unity defaults visible. Preview lights/cameras/ground are not export geometry.
+
+3. Safe inheritance procedure
+Open canonical template first in a separate operation,then make an independent Elder .blend; never save changes into the template.
+Copy the Adult10 strategy,not its executable main():it hardcodes Adult paths,Level03 mirror anchor,Adult materials/properties,source revision2 collection and the Adult save path.
+Declare a new Elder root and one rigid shell transform based on ACTUAL Level04 mirror geometry and the finished floor. Do not reuse Adult's fixed M or player/mirror calibration blindly.
+Preserve all94 source meshes/data/UV/modifiers/material slots and original nonunit scales. Move original furniture only through rigid parent/world matrices; do not apply transforms to those meshes.
+Before changing parents,cache original WORLD matrices for each selected asset subtree. Update depsgraph before/after parenting/relocation;then restore intended world matrices. The prior suitcase issue demonstrated that restoring children before updating parent matrices can double-apply translation.
+For a reused furniture group,append its root AND every descendant. Standalone named reading-lamp parts are siblings and require an explicit group. Keep collected objects in the final scene and export collection. Avoid stale source-scene links as the only membership.
+Record Template_Rebase_Report.json with all94 sourceName/finalName, before/after matrixWorld,evaluated bounds and independent mesh/UV/modifier/material/data SHA256. Record templateFile/SHA256,sourceBlend,templateToBlenderWorld and each object's exported flag.
+Use actual mesh hashes to prove inheritance; object count alone cannot prove preservation. Confirm canonical template byte hash again after saving Elder.
+Mirror_Surface may remain preview-only with exported=false; the other93 template meshes then export exactly once. Existing Level04 functional mirror remains authority for live render/projection/collider behavior. Do not introduce a second functional mirror.
+
+4. adult_common.py reuse boundary
+Helpers are local-space metre builders:empty,mesh,box,cyl,rod,text,book,motion,exclude,world_bounds. Parent assignment uses local coordinates,not automatic world preservation.
+Directly importing mat() creates ADULT_* names and sets adult_material; motion/exclude use adult_* custom tags. Use an Elder-specific copy/adapter and explicit new naming/export policy,or pass existing materials deliberately. Do not modify adult_common.py itself.
+world_bounds() updates the view layer and evaluates modifier geometry,which is suitable for support and clearance checks. Bounds should come from evaluated geometry,not nominal primitive sizes.
+box() uses a bevel modifier and the current face-order convention; retaining the evaluated mesh and proper normals must be part of export checks.
+text() converts text to mesh and loads Microsoft YaHei if available; resulting mesh is exportable. No external texture dependency is needed for basic labels.
+Do not reuse work-specific items,projection-book roots,mouse/documents/suitcase interactions as decorative duplicate gameplay roots. Reuse only visual source copies where appropriate.
+
+5. Future file QA readiness
+Elder_QA_Baseline.json snapshots canonical inventory identity and the protected template/Adult export/NotebookPatch file hashes. It does not read or mutate live scenes.
+audit_elder_template.py is a focused inheritance skeleton. It accepts a future explicit --report and optionally --layout. It intentionally does not assume Level04 anchor coordinates or claim an Elder build exists yet.
+Actual FBX parsing can reuse the established read-only parser class once Elder export names/schema are fixed;do not call the Adult run() entrypoint because it enforces revision4 and writes Adult-specific reports.
+Planned final checks:94 original data hashes;93/94 declared export presence;true FBX paths/bounds/materials;moving parts separated;support/contact and mirror approach;exact preserved Level04 functional identities validated separately by the Unity owner.

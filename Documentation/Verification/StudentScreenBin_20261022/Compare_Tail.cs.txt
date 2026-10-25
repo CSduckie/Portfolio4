@@ -1,0 +1,44 @@
+// Read-only final comparison, appended to the reused capture schema.
+require(System.IO.File.Exists(baselinePath),"Missing this round's immutable baseline.");
+var baseline=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(baselinePath));
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken,bool> equal=(a,b)=>Newtonsoft.Json.Linq.JToken.DeepEquals(a,b);
+var checks=new Newtonsoft.Json.Linq.JObject();
+foreach(string section in new[]{"mirrorWorld","cameras","gameplay","player","pickups","mirror","renderSettings","pickupPersistentIdentity"})checks[section+"ExactlyUnchanged"]=equal(baseline[section],result[section]);
+checks["allSevenExportPickupRecordsUnchanged"]=equal(baseline["layout"]["pickups"],result["layout"]["pickups"]);
+var oldObjects=(Newtonsoft.Json.Linq.JObject)baseline["objects"];var newObjects=(Newtonsoft.Json.Linq.JObject)result["objects"];
+var objectKeys=new System.Collections.Generic.HashSet<string>(oldObjects.Properties().Select(p=>p.Name),System.StringComparer.Ordinal);objectKeys.UnionWith(newObjects.Properties().Select(p=>p.Name));
+var changes=new Newtonsoft.Json.Linq.JArray();var unexpectedObjects=new Newtonsoft.Json.Linq.JArray();
+foreach(string k in objectKeys.OrderBy(k=>k)){
+    var before=oldObjects[k];var after=newObjects[k];if(equal(before,after))continue;
+    string objectPath=k.Split(new[]{"::"},System.StringSplitOptions.None)[0];bool allowed=under(objectPath,staticPrefix);
+    var row=new Newtonsoft.Json.Linq.JObject{["key"]=k,["change"]=before==null?"added":after==null?"removed":"changed",["allowed"]=allowed};changes.Add(row);if(!allowed)unexpectedObjects.Add(row.DeepClone());
+}
+checks["noSceneObjectChangesOutsideStaticRoom"]=unexpectedObjects.Count==0;
+var poseFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)baseline["scenePoses"]).Properties())if(!under(p.Name,staticPrefix)&&!equal(p.Value,result["scenePoses"][p.Name]))poseFailures.Add(p.Name);
+checks["allNonStaticWorldPosesUnchanged"]=poseFailures.Count==0;
+var permittedComponents=new System.Collections.Generic.HashSet<string>(new[]{"UnityEngine.Transform","UnityEngine.MeshFilter","UnityEngine.MeshRenderer","UnityEngine.MeshCollider","UnityEngine.BoxCollider"},System.StringComparer.Ordinal);
+var staticComponentFailures=components.Where(c=>under(pathOf(c.transform),staticPrefix)&&!permittedComponents.Contains(c.GetType().FullName)).Select(c=>key(c)).ToArray();
+checks["staticRoomContainsNoNewBehaviorOrLight"]=staticComponentFailures.Length==0;
+var staticRoom=all.Single(t=>pathOf(t)==staticPrefix);
+checks["staticRendererRoomLightingBit4Preserved"]=staticRoom.GetComponentsInChildren<UnityEngine.Renderer>(true).All(r=>(r.renderingLayerMask&4u)!=0);
+checks["staticWrapperStillIdentity"]=staticRoom.position.sqrMagnitude<.000001f&&UnityEngine.Quaternion.Angle(staticRoom.rotation,UnityEngine.Quaternion.identity)<.001f&&UnityEngine.Vector3.Distance(staticRoom.lossyScale,UnityEngine.Vector3.one)<.0001f;
+var allowedFiles=new System.Collections.Generic.HashSet<string>(baseline["mutableAssetExact"].Values<string>(),System.StringComparer.Ordinal);
+System.Func<string,bool> allowFile=p=>{string plain=p.EndsWith(".meta",System.StringComparison.OrdinalIgnoreCase)?p.Substring(0,p.Length-5):p;return allowedFiles.Contains(plain);};
+var oldHashes=(Newtonsoft.Json.Linq.JObject)baseline["protectedFileHashes"];var newHashes=(Newtonsoft.Json.Linq.JObject)result["protectedFileHashes"];
+var fileKeys=new System.Collections.Generic.HashSet<string>(oldHashes.Properties().Select(p=>p.Name),System.StringComparer.OrdinalIgnoreCase);fileKeys.UnionWith(newHashes.Properties().Select(p=>p.Name));
+var fileChanges=new Newtonsoft.Json.Linq.JArray();var unexpectedFiles=new Newtonsoft.Json.Linq.JArray();
+foreach(string p in fileKeys.OrderBy(p=>p)){
+    string actual=System.IO.File.Exists(System.IO.Path.Combine(project,p))?hash(System.IO.Path.Combine(project,p)):null;string before=(string)oldHashes[p];if(before==actual)continue;
+    bool allowed=allowFile(p);var row=new Newtonsoft.Json.Linq.JObject{["path"]=p,["change"]=before==null?"added":actual==null?"removed":"changed",["allowed"]=allowed};fileChanges.Add(row);if(!allowed)unexpectedFiles.Add(row.DeepClone());
+}
+checks["allMaterialsSevenPickupAssetsScriptsOtherScenesChildTemplateAndConfigsUnchanged"]=unexpectedFiles.Count==0;
+var materialFailures=new Newtonsoft.Json.Linq.JArray();foreach(string mr in baseline["protectedMaterialRefs"].Values<string>())if(!equal(baseline["materials"][mr],result["materials"][mr]))materialFailures.Add(mr);
+checks["protectedMaterialSerializedValuesUnchanged"]=materialFailures.Count==0;
+checks["sideAndMirrorCamerasStillDisableShadows"]=new[]{session.sideCamera,session.mirrorCamera}.All(c=>c!=null&&c.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()!=null&&!c.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderShadows);
+checks["savedFormalScene"]=scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity"&&!scene.isDirty;
+bool success=checks.Properties().All(p=>(bool)p.Value);
+var report=new Newtonsoft.Json.Linq.JObject{["success"]=success,["utc"]=System.DateTime.UtcNow.ToString("o"),["checks"]=checks,["unexpectedObjectChanges"]=unexpectedObjects,["unexpectedFiles"]=unexpectedFiles,["poseFailures"]=poseFailures,["staticComponentFailures"]=new Newtonsoft.Json.Linq.JArray(staticComponentFailures),["materialFailures"]=materialFailures,["allObjectChanges"]=changes,["allFileChanges"]=fileChanges,["unityMutation"]=false,["visualInspectionStillRequired"]=true};
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json"),result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),report.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return new{success=success,checkCount=checks.Count,failedChecks=checks.Properties().Where(p=>!(bool)p.Value).Select(p=>p.Name).ToArray(),unexpectedObjectChanges=unexpectedObjects.Count,unexpectedFiles=unexpectedFiles.Count,staticObjectChanges=changes.Count,allowedFileChanges=fileChanges.Count,reportPath=System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),unityMutation=false};

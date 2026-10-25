@@ -1,0 +1,47 @@
+// Method body. Existing scene/prefab transforms only; no animation rebuild.
+System.Action<bool,string> Require=(ok,msg)=>{if(!ok)throw new System.InvalidOperationException(msg);};
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> V=t=>new UnityEngine.Vector3((float)t["x"],(float)t["y"],(float)t["z"]);
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+Require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity" && !UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode,"Expected Level1 Edit Mode");
+var art=UnityEngine.GameObject.Find("_Room3D/_ChildhoodRoom_Model").transform;
+var additions=UnityEngine.GameObject.Find("_Room3D/_ChildhoodAdditions").transform;
+Require(art.GetComponentsInChildren<MirrorOfLife.AnimatedRoomFurniture>(true).Length==14,"Expected 14 furniture components plus separate violin");
+var layout=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("E:/Portfolio4/Assets/_MirrorOfLife/Art/ChildhoodRoom/UnityFullRoom/Room_Layout.json"));
+var manifest=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("E:/Portfolio4/Assets/_MirrorOfLife/Art/ChildhoodAdditions/Additions_Manifest.json"));
+var spec=manifest["models"].Single(t=>(string)t["id"]=="StudyDesk");
+var model=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Art/ChildhoodAdditions/Models/StudyDesk.fbx");
+Require(model!=null,"Missing source model");
+var allowed=new System.Collections.Generic.HashSet<string>();
+foreach(var root in spec["sourceRoots"])allowed.Add((string)spec["sourceExportPaths"][(string)root]);
+System.Func<UnityEngine.Transform,string> Relative=t=>{var parts=new System.Collections.Generic.List<string>();for(var n=t;n!=model.transform;n=n.parent){Require(n!=null,"Invalid source path");parts.Add(n.name);}parts.Reverse();return string.Join("/",parts.ToArray());};
+System.Func<UnityEngine.Transform,int> Sync=wrapper=>{
+    var clone=wrapper.Find(model.name);Require(clone!=null,"StudyDesk clone missing");int changes=0;
+    foreach(var src in model.GetComponentsInChildren<UnityEngine.Transform>(true)){
+        string path=Relative(src);var dst=path.Length==0?clone:clone.Find(path);Require(dst!=null,"Missing existing node "+path);
+        bool same=UnityEngine.Vector3.Distance(src.localPosition,dst.localPosition)<.00001f && UnityEngine.Quaternion.Angle(src.localRotation,dst.localRotation)<.001f && UnityEngine.Vector3.Distance(src.localScale,dst.localScale)<.00001f;
+        if(same)continue;
+        Require(allowed.Contains(path),"Unexpected changed study node "+path);
+        UnityEditor.Undo.RecordObject(dst,"Enlarge study desk");dst.SetLocalPositionAndRotation(src.localPosition,src.localRotation);dst.localScale=src.localScale;
+        UnityEditor.EditorUtility.SetDirty(dst);if(UnityEditor.PrefabUtility.IsPartOfPrefabInstance(dst))UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(dst);changes++;
+    }
+    return changes;
+};
+string prefabPath="Assets/_MirrorOfLife/Art/ChildhoodAdditions/Prefabs/StudyDesk.prefab";
+var prefabContents=UnityEditor.PrefabUtility.LoadPrefabContents(prefabPath);int prefabChanges=0;
+try{prefabChanges=Sync(prefabContents.transform);if(prefabChanges>0)UnityEditor.PrefabUtility.SaveAsPrefabAsset(prefabContents,prefabPath);}
+finally{UnityEditor.PrefabUtility.UnloadPrefabContents(prefabContents);}
+int sceneChanges=Sync(additions.Find("StudyDesk"));
+var placements=new Newtonsoft.Json.Linq.JArray();
+foreach(string id in new[]{"BedsideTable","GameStorage"}){
+    var row=layout["groups"].Single(t=>(string)t["id"]==id);var target=art.Find(id);Require(target!=null,"Missing "+id);
+    var q=row["rotationUnity"];var rotation=new UnityEngine.Quaternion((float)q["x"],(float)q["y"],(float)q["z"],(float)q["w"]);
+    var scale=V(row["scaleUnity"]);Require(UnityEngine.Vector3.Distance(scale,UnityEngine.Vector3.one*1.232f)<.0001f,"Expected absolute scale 1.232");
+    UnityEditor.Undo.RecordObject(target,"Enlarge room furniture");target.SetPositionAndRotation(V(row["positionUnity"]),rotation);target.localScale=scale;
+    UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(target);UnityEditor.EditorUtility.SetDirty(target);
+    placements.Add(new Newtonsoft.Json.Linq.JObject{["id"]=id,["position"]=row["positionUnity"].DeepClone(),["scale"]=row["scaleUnity"].DeepClone()});
+}
+UnityEngine.Physics.SyncTransforms();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+var result=new {success=true,studyPrefabLocalTransformChanges=prefabChanges,studySceneLocalTransformChanges=sceneChanges,placements=placements,animationAssetsRebuilt=false,sceneSaved=false};
+var json=Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented);
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/ChildhoodFurnitureGlobe_20261021/Unity_FurnitureSync.json",json);
+return json;

@@ -1,0 +1,63 @@
+Level02 与 Level03 模板成人房验收记录草稿
+状态：Level02 已验收；Level03 最终收尾尚未完成。本文件不是最终通过声明。
+
+Level02
+正式 Level02 学生阶段 2D 美术已验收，13 项回归通过，保存后保护验证通过。
+既有详细记录：Documentation/Verification/StudentTownLevel02_20261023/Acceptance.txt。
+其中真实输入为分段检查，明确使用传送及测试库存补发；不能改述为无传送连续通关。
+
+Level03 成果及保护
+成人房使用冻结模板 revision 3 / template-inherited-room。保留原模板床、建筑与家具细节，93 个原模板 mesh 进入静态模型；预览 Mirror_Surface 不重复导入。
+936 静态路径、910 mesh、90 静态碰撞体、57 个独立成人材质；新增两抽屉、联动双柜门以及三个拾取物的独立视觉。
+原功能根/库存/两书投影、Systems、相机参数、2D 与关卡转场保持保护；原镜架仅隐藏 Renderer/Collider，功能镜面不变。已核对 1356 条原记录通过，原始 Core_Baseline 不变。
+当前证据 TemplateProtection_Current.json 为 saved=false 的接入后检查；主任务已报告场景保存，仍需最终重新加载/保存态保护报告，不能把该 Current 文件表述为 saved=true 的报告。
+
+只读物理预检
+TemplatePhysicsPreflight.json：角色(0,.05,1)，实际 CC 高1.75/半径.3；.38 保守 skin 扩张无非地板重叠，地面射线命中原 Floor 顶面Y=0。
+5 个室内站位对原鼠标、资料、箱子和两书碰撞体的射线第一命中全部正确。
+这只证明静态查询，不能替代角色行走、开门、拾取或镜子进出的实际输入验收。
+
+首轮正式场景回归及待重跑
+TemplatePlayTests_9_Initial.xml：2026-10-23 22:20:34Z–22:20:37Z，9项中6通过/3失败/0跳过。
+3失败均命中 Window_Glass_Closed.001：两项 AdultBookPlacement 真输入测试及 AuthoredRoomToolsAndBothPhysicalBooksAreReachableByTheInteractionRay。旧 fixture 用 target.z-1.2 把书本测试角色摆到新窗外。
+修订仅将两测试文件的接近站位改为已经物理预检的明确室内坐标，保留第一命中射线、地面、真实E/Q/C输入和原几何/库存/防重复断言。不改生产代码、碰撞体或交互距离，不自动搜索无遮挡角度。
+参数与脚本：ApplyAdultTemplateTestFixtures.ps1、BookFixtureEdit.args.json、AuditFixtureEdit.args.json；修改前源码留存 *.Before.cs.txt。
+两份 fixture 修订已由主任务通过 MCP 正式安装；仅重跑 Pending/Verification/AdultTemplate_FailedFixtureRerun.json 的三个用例。Unity 原生 TemplatePlayTests_3_FixtureRerun.xml 已核对精确名称：2026-10-23 22:31:33Z–22:31:34Z，duration 1.4350736 秒，3 Passed / 0 Failed / 0 Skipped。结合首轮6个已通过用例，本次所选9项均有通过证据，原首轮失败记录保留，没有重跑6项已通过用例。
+MCP tracker job 209e77dd03eb4ae58cd4226fda550612 因域重载误报初始化超时，completed=0；TemplateFixtureRerunResult.json 保留原返回。通过结论依据精确名称和本次时间匹配的 Unity 原生 XML，而不是 tracker 的成功状态。主任务确认 tests=false、Play=false；不因 tracker 超时再次重复测试。
+注意 manipulation audit 本身沿用真实 ray 后直接 Interact；两项 BookPlacement 保持真实 Key.E。不能把 audit 宣称成新的E输入覆盖。
+
+实际输入检查（已完成）
+最终报告：E:/Portfolio4/Documentation/Verification/AdultTemplate_20261023/Play/AdultTemplate_20261023_222138_435.json。
+运行 2026-10-23 22:21:38Z–22:30:21Z，status=Completed；119步提交、111步完成、8步弃队、1次恢复；Console错误0、检查点重生0。21张实际 Game View 截图存在，截图请求是异步的，事件日志中的状态对应请求时刻，不能将每张图的采样时刻当成精确 sceneLoaded 时刻。
+
+房内交互和家具
+- 使用真实键鼠输入及角色移动走近家具。分别 E 开关下抽屉和上抽屉，每次检查其它三个动件保持关闭；下/上抽屉互不影响。
+- 左柜门 E 打开联动双门，右柜门 E 关闭双门，两抽屉始终不受影响。6组 furnitureEndpointsPassed 记录逐项对照冻结动画端点，4个动件均覆盖开/关状态。
+- 真实 E 收取唯一物理行李箱、鼠标和资料。首次拾取及镜子返回后的6次 pickupHiddenAndUnique 检查确认原视觉/碰撞隐藏、物品记录唯一；行李箱还完成独立 physical-collected 状态，未把已有继承库存当成已拾取实体。
+
+两本书和镜子
+- Climb 真实 E 拾取、搬到镜前，左键进入放置，Q 旋转并左键储存；记录实际发布的6点凸包。
+- Islands 真实 E 拾取、C 取消，检查恢复 Dynamic 后再次 E 拾取，再搬放并储存，记录实际发布的6点凸包。这里只宣称 Islands 的 C 取消/重拾以及 Climb 的 Q 旋转；不是每本书都分别执行了 C/Q。
+- 各阶段 sourceCount=2。两本书储存后真实 E 进入镜中，TAB 返回后两书都恢复 Dynamic 并弹出，随后再次 E 入镜；三项道具保持 Owned、拾取视觉仍隐藏，没有重复原件。
+
+恢复记录与范围
+22:27:37Z，第一次拾取 Climb 后，QA 断言仍使用旧路径 _Room3D/BookProjector_Climb，然而真实手持书已经按玩法挂到 _Room3D/Explorer_Room/Camera_Room/BookProjector_Climb，因此该断言找不到路径。报告保留失败堆栈、当时 Held 状态和恢复历史。22:27:59Z 按实际 Held 路径恢复，弃掉包含该断言在内的8个旧步骤，后续重新排入并完成。没有修改生产逻辑或清掉失败记录来通过检查。
+
+Level03→Level04 实际出口与 iris
+出口测试前明确记录一次外部设置：完成 adult_boss_fire 前置条件，并将2D角色从关卡起点传送到出口支撑处，约(325.3,.525,40)。没有补发库存、调用门/出口/转场 API 或手动推进物理；该阶段不证明已经实际走过成人整条2D关卡或完成 boss 交互。
+设置后真实按 E 触发正式 AdultArrival。先 Closing、再全黑、最后围绕新 Elder 角色 Opening；22:30:00.9081282Z 的 sceneLoaded 事件明确 Level04 激活时 irisPhase=Black、aperture=0、coveredByFullBlack=true。
+FocusedExitResult.json 确认 receivedStageTransfer=true、Level04 grounded=true、sideInput=true、inventoryPreserved=true、respawns=0。最终 Elder / Side，lighter 仍 Owned，转场已结束。
+这是一组分段真实输入验收，fullRouteTraversalClaimed=false；不能写成全关连续无传送通关。
+
+截图索引（以下均位于 E:/Portfolio4/Documentation/Verification/AdultTemplate_20261023/Play/）
+- 模板书桌与保留床：AdultTemplate_20261023_222138_435_02_Reading_Desk_Template.png、_03_Retained_Bed.png。
+- 三拾取：AdultTemplate_20261023_222138_435_04_Physical_Suitcase_Collected.png、_05_Mouse_Collected.png、_09_Work_Documents_Collected.png。
+- 两抽屉与双门：AdultTemplate_20261023_222138_435_07_Adult_WorkDesk_Drawer_Lower_open_others_closed.png、_08_Adult_WorkDesk_Drawer_Upper_open_others_closed.png、_10_Adult_ArchivePair_both_open.png。
+- 书投影：AdultTemplate_20261023_222138_435_11_Book_Climb_Placing.png、_12_Book_Climb_Stored.png、_13_Book_Islands_Placing.png。
+- 镜子往返：AdultTemplate_20261023_222138_435_14_Mirror_Entered_TwoBooks.png、_15_Mirror_Exit_Books_Ejected.png、_16_Mirror_Reentry_PickupsRemainOwned.png。
+- 出口准备与转场：AdultTemplate_20261023_222138_435_17_Adult_Exit_Prepared_RealInputNext.png、_18_Iris1_Closing.png、_19_Iris1_Black.png、_20_Iris1_Opening.png、_21_Elder_Arrival_Real_E_Transfer.png。
+同一行后续以 _NN 开头的名称均沿用 AdultTemplate_20261023_222138_435 前缀；完整路径与每张截图状态也保存在最终报告 screenshots 数组。
+
+恢复及最后待填
+smoke 最终报告已确认 routingRestored=true、temporaryDevicesPresent=false，队列为空；主任务已停止 Play。临时 AdultRoomVisualQA.cs 已由主任务通过 MCP delete_script 删除，文件不存在已只读核对；草稿保留作证据。
+还待主任务补齐：保存后保护和其它文件hash；最终 Console；runInBackground=false；最终 Edit Mode/isDirty=false。本文尚不将这些待收尾项宣称已通过。

@@ -1,0 +1,203 @@
+{
+  "scope": "Blender evaluated geometry, declared imported collider meshes, conservative AABB capsule walk graph and ray-vs-original-box. Unity execution is still required.",
+  "passed": true,
+  "issues": [],
+  "checks": [
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.63705307081563,
+        "furnitureDistance": 1.8889073133468628,
+        "furniture": "WritingDesk_Top"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long bottom on desk .8",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.63705307081563,
+        "furnitureDistance": 1.8889074325561523,
+        "furniture": "WritingDesk_Top"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer bottom on desk .8",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.8735084055255335,
+        "furnitureDistance": 2.107696771621704,
+        "furniture": "Elder_Reuse_Child_GameCabinet_Body"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.6115042275563238,
+        "furnitureDistance": null,
+        "furniture": null
+      }
+    },
+    {
+      "check": "Spawn standing capsule conservative horizontal clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorReturn standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorNear standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorReturn connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorNear connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Reserved area clear: mirror",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Reserved area clear: central_approach",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Reserved area clear: door_approach",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "BookAnnotations visual contained in original collider",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": -0.38999998569488525,
+          "y": -0.049999989569187164,
+          "z": -0.2849999964237213
+        },
+        "maximumUnity": {
+          "x": 0.3936839699745178,
+          "y": 0.02182551473379135,
+          "z": 0.2849999964237213
+        },
+        "centerUnity": {
+          "x": 0.0018419921398162842,
+          "y": -0.014087237417697906,
+          "z": 0.0
+        },
+        "sizeUnity": {
+          "x": 0.7836839556694031,
+          "y": 0.07182550430297852,
+          "z": 0.5699999928474426
+        }
+      }
+    },
+    {
+      "check": "InheritedBat_WalkingSupport visual contained in original collider",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": -0.033260032534599304,
+          "y": -0.375,
+          "z": -0.03279983624815941
+        },
+        "maximumUnity": {
+          "x": 0.033260032534599304,
+          "y": 0.3749999403953552,
+          "z": 0.03280031308531761
+        },
+        "centerUnity": {
+          "x": 0.0,
+          "y": -2.9802322387695312e-08,
+          "z": 2.384185791015625e-07
+        },
+        "sizeUnity": {
+          "x": 0.06652006506919861,
+          "y": 0.7499999403953552,
+          "z": 0.06560014933347702
+        }
+      }
+    },
+    {
+      "check": "Open clue book sits exactly on cabinet top",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "No duplicate functional mirror in static export",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Roof renders by default",
+      "passed": true,
+      "data": null
+    }
+  ],
+  "walkGridReachableCells": 8063,
+  "colliderMeshes": 64,
+  "unityTested": false
+}

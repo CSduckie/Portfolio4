@@ -1,0 +1,7 @@
+Font-scope regression, 2026-10-23
+Two existing EditMode tests passed in native Unity Test Framework XML at 21:56:37Z:
+- ChildhoodChineseTextTests.OnlyBoundRoomLabelsChangeAndEnteringSideRestoresHud
+- ChildhoodChineseTextTests.OptInAffectsOnlyTheBoundSessionAndLeavesItsGameplayMessageIntact
+MCP job 4959612012644659857739ea29689f61 reported initialization timeout (0 tracked); exact native names/time/result independently verified. Preserved FontScopeRegression_2.xml. No redundant rerun.
+Post-run editor resource: idle, formal Level03, Edit Mode, no compile or reload pending.
+These verify existing room/scene font opt-in isolation; they do not constitute adult template-room Play acceptance.

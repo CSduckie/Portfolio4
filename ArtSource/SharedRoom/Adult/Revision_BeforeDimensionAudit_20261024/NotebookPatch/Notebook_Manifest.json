@@ -1,0 +1,115 @@
+{
+  "patchVersion": 1,
+  "baseRoomRevision": 4,
+  "patchId": "paper-notebooks-v1",
+  "targetScene": "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity",
+  "authoritativeMeshFormat": "Climb_Mesh.json and Islands_Mesh.json are already normalized Unity Book-local XYZ. FBX files are metre-scale authoring/preview references only.",
+  "entries": [
+    {
+      "kind": "Climb",
+      "meshFile": "Climb_Mesh.json",
+      "materialNames": [
+        "ADULT_ProjectionBook_Climb",
+        "ADULT_Paper",
+        "ADULT_Walnut",
+        "ADULT_PaperEdge",
+        "ADULT_Ink",
+        "ADULT_Navy"
+      ],
+      "vertices": 19008,
+      "triangles": 6336,
+      "normalizedBoundsUnity": {
+        "min": [
+          -0.5,
+          -0.5,
+          -0.4999999701976776
+        ],
+        "max": [
+          0.4999999701976776,
+          -0.16428571939468384,
+          0.4999999701976776
+        ]
+      },
+      "rootPath": "_Room3D/BookProjector_Climb",
+      "bookPath": "_Room3D/BookProjector_Climb/Book",
+      "previewFbx": "Notebook_Climb.fbx",
+      "worldBoundsUnity": {
+        "minimumUnity": {
+          "x": -5.862499713897705,
+          "y": 0.800000011920929,
+          "z": -0.48249998688697815
+        },
+        "maximumUnity": {
+          "x": -5.337500095367432,
+          "y": 0.8281999826431274,
+          "z": -0.09749999642372131
+        },
+        "centerUnity": {
+          "x": -5.599999904632568,
+          "y": 0.8140999972820282,
+          "z": -0.28999999165534973
+        },
+        "sizeUnity": {
+          "x": 0.5249996185302734,
+          "y": 0.028199970722198486,
+          "z": 0.38499999046325684
+        }
+      }
+    },
+    {
+      "kind": "Islands",
+      "meshFile": "Islands_Mesh.json",
+      "materialNames": [
+        "ADULT_ProjectionBook_Islands",
+        "ADULT_Paper",
+        "ADULT_Walnut",
+        "ADULT_PaperEdge",
+        "ADULT_Ink",
+        "ADULT_Navy"
+      ],
+      "vertices": 19008,
+      "triangles": 6336,
+      "normalizedBoundsUnity": {
+        "min": [
+          -0.5,
+          -0.5,
+          -0.4999999701976776
+        ],
+        "max": [
+          0.4999999701976776,
+          -0.16428571939468384,
+          0.4999999701976776
+        ]
+      },
+      "rootPath": "_Room3D/BookProjector_Islands",
+      "bookPath": "_Room3D/BookProjector_Islands/Book",
+      "previewFbx": "Notebook_Islands.fbx",
+      "worldBoundsUnity": {
+        "minimumUnity": {
+          "x": -4.884499549865723,
+          "y": 0.800000011920929,
+          "z": -0.48249998688697815
+        },
+        "maximumUnity": {
+          "x": -4.359499931335449,
+          "y": 0.8281999826431274,
+          "z": -0.09749999642372131
+        },
+        "centerUnity": {
+          "x": -4.621999740600586,
+          "y": 0.8140999972820282,
+          "z": -0.28999999165534973
+        },
+        "sizeUnity": {
+          "x": 0.5249996185302734,
+          "y": 0.028199970722198486,
+          "z": 0.38499999046325684
+        }
+      }
+    }
+  ],
+  "tableLamp": "preserved",
+  "sourceBlend": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\MirrorOfLife_AdultOffice.blend",
+  "frozenRoomExportPolicy": "Do not replace revision4 room exports; apply only original two Book visual mesh/material exceptions and add renderless original-cube projection proxies.",
+  "integration": "Keep original Book objects, MeshFilter/MeshRenderer identities, Book local TRS, functional roots/homePosition, colliders and scripts. Build readable Mesh assets from JSON. Preserve old Cube resource in exactly one active Book/ProjectionShape MeshFilter-only child per notebook. No Renderer/Collider/scripts on proxy. No Runtime or 2D edits."
+}

@@ -1,0 +1,11 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity") throw new System.InvalidOperationException("Formal Level02 required.");
+var all = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true)).ToArray();
+var ids = new[] { "game_console", "lighter", "baseball_bat" };
+var targets = ids.Select(id => new { id, roots = all.Where(p => p.itemId == id && p.kind == MirrorOfLife.InteractionKind.Acquire).Select(p => new {
+    name = p.name,
+    position = new[] { p.transform.position.x, p.transform.position.y, p.transform.position.z },
+    colliders = p.GetComponentsInChildren<UnityEngine.Collider>(true).Select(c => new { name = c.name, enabled = c.enabled, active = c.gameObject.activeInHierarchy, trigger = c.isTrigger, center = new[] { c.bounds.center.x, c.bounds.center.y, c.bounds.center.z }, size = new[] { c.bounds.size.x, c.bounds.size.y, c.bounds.size.z } }).ToArray()
+}).ToArray() }).ToArray();
+var sessions = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).ToArray();
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { scene = scene.path, playing = UnityEditor.EditorApplication.isPlaying, dirty = scene.isDirty, sessionCount = sessions.Length, targets }, Newtonsoft.Json.Formatting.Indented);

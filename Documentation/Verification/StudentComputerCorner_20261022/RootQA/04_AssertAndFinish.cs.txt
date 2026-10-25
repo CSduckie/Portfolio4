@@ -1,0 +1,21 @@
+// Read-only acceptance assertions, then the driver's ordinary cleanup. No item state changes.
+var status = Newtonsoft.Json.Linq.JObject.Parse(RootComputerCornerQA.Status());
+if ((string)status["status"] != "Idle" || status.Value<int>("completedSteps") != status.Value<int>("submittedSteps") || status.Value<int>("submittedSteps") == 0) throw new System.InvalidOperationException("All submitted steps must complete before acceptance.");
+if (status.Value<int>("consoleErrors") != 0 || status.Value<int>("observedRespawns") != 0 || status.Value<int>("resumes") != 0 || status.Value<int>("discardedSteps") != 0 || !string.IsNullOrEmpty(status.Value<string>("failure"))) throw new System.InvalidOperationException("Failure, resume, discarded step, respawn, or Console error requires explicit investigation; do not label this a clean pass.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity") throw new System.InvalidOperationException("Unexpected scene.");
+var session = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+if (session.State.Age != MirrorOfLife.LifeAge.Student || session.State.Mode != MirrorOfLife.WorldMode.Side || session.IsTransitioning || !session.SideInputActive) throw new System.InvalidOperationException("Student mirror entry has not finished normally.");
+var props = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true)).ToArray();
+var checks = new Newtonsoft.Json.Linq.JArray();
+foreach (var id in new[] { "game_console", "lighter", "baseball_bat" }) {
+    var item = props.Single(p => p.itemId == id && p.kind == MirrorOfLife.InteractionKind.Acquire);
+    int count = session.State.OwnedItems.Count(x => x == id);
+    int renderers = item.GetComponentsInChildren<UnityEngine.Renderer>(true).Count(r => r.enabled && r.gameObject.activeInHierarchy);
+    int colliders = item.GetComponentsInChildren<UnityEngine.Collider>(true).Count(c => c.enabled && c.gameObject.activeInHierarchy);
+    if (session.State.Item(id) != MirrorOfLife.ItemStatus.Owned || count != 1 || renderers != 0 || colliders != 0) throw new System.InvalidOperationException("Final inventory/hide assertion failed: " + id);
+    checks.Add(new Newtonsoft.Json.Linq.JObject { ["id"] = id, ["ownedOccurrences"] = count, ["visibleRenderers"] = renderers, ["activeColliders"] = colliders });
+}
+var acceptance = new Newtonsoft.Json.Linq.JObject { ["utc"] = System.DateTime.UtcNow.ToString("o"), ["scene"] = scene.path, ["mode"] = session.State.Mode.ToString(), ["checks"] = checks, ["driverBeforeFinish"] = status, ["driverAfterFinish"] = Newtonsoft.Json.Linq.JObject.Parse(RootComputerCornerQA.Finish()) };
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/StudentComputerCorner_20261022/RootQA/Runtime_Acceptance.json", acceptance.ToString(Newtonsoft.Json.Formatting.Indented));
+return "Three real-E pickups remain Owned exactly once and fully hidden after normal mirror entry. Driver finished and restored routing. Inspect the captured pixels, stop Play, and remove the temporary driver.";

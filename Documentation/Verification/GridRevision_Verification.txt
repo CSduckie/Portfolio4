@@ -1,0 +1,12 @@
+Grid placement revision verification
+
+EditMode: 12 passed, 0 failed, 0 skipped.
+PlayMode: 86 passed, 0 failed, 0 skipped (PlayMode_Results.json/xml).
+After the visual grid depth adjustment, actual Level1 map was verified through MCP:
+Notch_01 square hull (202,0)-(203,1), solid depth 0.6; Jay crossed to (204,1.03,40), grounded, no respawn.
+Notch_02 triangle hull bounds (209,1)-(210,2), 45 degree cooked normal; Jay walked to (211.05,2.03,40), grounded, no respawn.
+Grid lines draw at z38.97, in front of terrain face z39; GameView proof: Level1_GridPlacement_UnitNotch.png.
+
+During the MCP composited screenshot, the external MCPForUnity ScreenshotUtility.cs:197 emitted a recursive PlayerLoop error. Its stack trace points to CaptureCompositedAfterFrame and ManageCamera capture; this was a capture tool issue. Runtime and compile verification did not produce project errors. No change was made to the external MCP package.
+
+Temporary GameView focus/background/InputSystem test settings restored to their recorded original values. Level1TestScene returned to Edit Mode; no runtime diagnostic objects were saved.

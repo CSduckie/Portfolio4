@@ -1,0 +1,41 @@
+StudentRoomIntegration.cs — 已完成、待主代理审阅/Unity编译
+
+入口：MirrorOfLife.Editor.StudentRoomModelIntegration.Integrate()，返回JSON报告，不保存场景。
+只允许正式 Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity 为当前活动场景且 Edit/非编译/非导入状态。
+不调用任何 child binder、灯光方法、相机同步或共享运行脚本；本轮只写验证目录。
+
+已对接父代理最终清单：
+Assets/_MirrorOfLife/Art/StudentRoom/Room_Layout.json
+Assets/_MirrorOfLife/Art/StudentRoom/Materials.json
+Models/StudentRoom_Static.fbx 和7个 Models/Pickup_<itemId>.fbx。
+Room_Layout schemaVersion=1；staticModel、mirrorPreviewSourceName、optionalRoofSourceName、roofDefaultVisible。
+objects使用 sourceName/exportName/exportPath/type/defaultVisible/collider/boundsUnity。
+boundsUnity/localBoundsUnity使用minimumUnity/maximumUnity/centerUnity/sizeUnity的{x,y,z}对象。
+pickups使用itemId/model/sourceRoot/positionUnity/rotationUnity/scaleUnity/localBoundsUnity；Quaternion为{x,y,z,w}。
+Materials.json为{materials:[34 material_record结构]}，映射到学生专属URP/Lit材料，不编辑共享资产。
+只读核对最终导出为644对象、609mesh、86个mesh碰撞、7个唯一itemId；Mirror_*均无碰撞。
+
+接入行为：
+- 学生静态prefab：Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab。
+- 独立拾取视觉prefab：Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentVisuals/PF_StudentVisual_<id>.prefab。
+- 保留FBX AssetRoot轴转换，外层wrapper单位矩阵，逐mesh真实顶点bounds校验导出。
+- 原7个LabInteractable根对象、parent、ID、行为组件及BoxCollider实例不重建。
+- 原MeshFilter.sharedMesh置null，SkinnedMeshRenderer.sharedMesh置null；旧Renderer清空材质并关闭。
+  LabInteractable.Refresh再次开启旧Renderer时也没有旧几何可显示。新StudentVisual完全挂在原root下。
+- 原pickup root归unit scale，按manifest摆位，原BoxCollider尺寸/center取新模型本地bounds；visual/homePosition更新。
+- 保留镜子同一Transform/Mesh/材质引用，FloorMirror parent归identity；真实面(4.66325,2.015,-.45)，yaw90，scale(6.72,3.7,.02)。
+- 仅清空LabPresentation.roomAccents/ageDressing/roomTitle；groundAlignedView=true。
+- 玩家位置(0,.095,-5.41625)，保持1.75m controller/1.65m local eye，未调用SyncMirrorView或更改相机配置。
+- 原灰盒墙地面、标题与age dressing仅关闭，不动2D；危险的包含拾取/玩家/镜子的旧分组会预检拒绝。
+- 窗玻璃原导出省略：根据Wall_West_BelowWindow和AboveWindow边界自动建立纯BoxCollider填补窗洞。
+  约center(-5.07675,2.02050,3.75375)、size(.336,2.04750,3.780)，无Renderer，不影响透光。
+- 保存前后比较2D整个层级序列化快照、Cameras/Cinemachine配置、GameSession/RoomMotor/CharacterController配置。
+
+执行前说明与风险：
+- 本代理没有调用Unity或触发编译；具体API兼容性由主代理复制到Editor目录后通过Console确认。
+- 场景修改在Undo组中，异常尝试回滚；生成的学生专属材质/prefab不受场景Undo撤销。
+- 因不改原拾取行为，root只能有原来的一个BoxCollider；发现额外子碰撞或非单位父变换会拒绝并报告。
+- 模型真实bounds与manifest差异超过2–3mm会拒绝，不能用再次缩放掩盖FBX轴转换错误。
+- 支持首次接入和再次刷新本工具创建的StaticRoom/StudentVisual；不会自动覆盖未知同名对象。
+- 静态网格碰撞由清单逐项建立，默认86个；后续实际走动、桌面可拾取、镜前出入/3个秤砣弹出落地仍需Play Mode验收。
+- 不复制可展开平台、掌机构建逻辑、2D道具或角色，避免混淆房间外观和便携玩法资产。

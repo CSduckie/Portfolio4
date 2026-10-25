@@ -1,0 +1,15 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling||scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity")throw new System.Exception("Clean Level02 Edit Mode required");
+var all=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+int missing=all.Sum(t=>UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject));
+var floor=all.Single(t=>t.name.StartsWith("Floor_OakPlanks",System.StringComparison.Ordinal)).GetComponent<UnityEngine.Renderer>();
+var expected=new[]{"4a3efaeb496a1e046a5edb6b77ad6b78","8bf3ddafe35352641a634d9117c50b5e","283911f70c1d4524693d40689c698289","210a210cb08fd0c4ea77b01e66a530da","03bb971c8cea08541bfccc61d7ab8f54"};
+var mats=floor.sharedMaterials.Select(m=>new{name=m.name,path=UnityEditor.AssetDatabase.GetAssetPath(m),guid=UnityEditor.AssetDatabase.AssetPathToGUID(UnityEditor.AssetDatabase.GetAssetPath(m)),shader=m.shader.name,texture=m.mainTexture!=null?m.mainTexture.name:null,scale=new[]{m.mainTextureScale.x,m.mainTextureScale.y}}).ToArray();
+if(!expected.OrderBy(g=>g).SequenceEqual(mats.Select(m=>m.guid).OrderBy(g=>g)))throw new System.Exception("Floor must reuse actual Level01 material GUIDs (FBX may reorder submeshes)");
+var temporaryTypes=System.AppDomain.CurrentDomain.GetAssemblies().Any(a=>a.GetType("StudentRoomRevisionQA")!=null);
+var temporaryObjects=all.Where(t=>t.name.Contains("StudentRoomQA")||t.name.Contains("MCP_Screenshot")).Select(t=>t.name).ToArray();
+if(missing!=0||temporaryTypes||temporaryObjects.Length!=0)throw new System.Exception("Temporary or missing components remain");
+if(scene.isDirty)throw new System.Exception("Final scene is unexpectedly dirty");
+var report=new{success=true,scene=scene.path,sceneDirty=scene.isDirty,isPlaying=UnityEditor.EditorApplication.isPlaying,isCompiling=UnityEditor.EditorApplication.isCompiling,missingScripts=missing,temporaryQaType=temporaryTypes,temporaryObjects,runInBackground=UnityEngine.Application.runInBackground,floorTop=floor.bounds.max.y,floorMaterials=mats,grainScaleNote="Actual shared Level01 materials use the same world-space procedural redwood shader; no texture substitution",renderers=all.SelectMany(t=>t.GetComponents<UnityEngine.Renderer>()).Count(),utc=System.DateTime.UtcNow.ToString("o")};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/StudentRoomRevision_20261022/Final_Editor_State.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

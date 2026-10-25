@@ -1,0 +1,50 @@
+if(UnityEditor.EditorApplication.isPlaying||UnityEditor.EditorApplication.isCompiling) throw new System.Exception("Idle edit mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity"||scene.isDirty) throw new System.Exception("Expected clean formal Level02");
+var room=scene.GetRootGameObjects().Single(g=>g.name=="_Room3D");
+var session=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var props=room.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true).Where(p=>p.session==session&&(p.ageMask&2)!=0).ToArray();
+if(props.Length!=13||props.Any(p=>p.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>()!=null)) throw new System.Exception("Expected 13 unbound student interactions");
+var shader=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Shader>("Assets/_MirrorOfLife/Art/ChildhoodRoom/Shaders/ChildhoodInteractionOutline.shader");
+if(shader==null) throw new System.Exception("Missing existing outline shader");
+System.Func<UnityEngine.Transform,string> path=tr=>{var a=new System.Collections.Generic.List<string>();for(;tr!=null;tr=tr.parent)a.Add(tr.name);a.Reverse();return string.Join("/",a.ToArray());};
+var exclusions=new System.Collections.Generic.Dictionary<MirrorOfLife.LabInteractable,UnityEngine.Renderer[]>();
+foreach(var p in props) {
+ var pp=path(p.transform);
+ var rs=p.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.GetComponentInParent<MirrorOfLife.LabInteractable>()==p&&((pp=="_Room3D/_StudentRoom_Model/AnimatedDrawers/Drawer_Lower/AssetRoot/Motion"&&r.name.StartsWith("StudentV7_Drawer_Lower_"))||(pp=="_Room3D/_StudentRoom_Model/AnimatedDrawers/Drawer_Upper/AssetRoot/Motion"&&r.name.StartsWith("StudentV7_Drawer_Upper_"))||(pp=="_Room3D/_StudentRoom_Model/AnimatedSupplyCabinet/Drawer_GameCabinet_Left/AssetRoot/Motion"&&r.name=="StudentV2_LighterTray.001"))).ToArray();
+ exclusions.Add(p,rs);
+}
+if(exclusions.Values.Sum(x=>x.Length)!=15) throw new System.Exception("Content exclusion count changed");
+var t=room.transform.Find("_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV9_Badminton_Root.001/StudentV9_Badminton_Shuttle_Visible.001");
+if(t==null||UnityEngine.Quaternion.Angle(t.localRotation,UnityEngine.Quaternion.identity)>.01f) throw new System.Exception("Unexpected shuttle baseline");
+var before=t.GetComponent<UnityEngine.Renderer>().bounds;
+var delta=UnityEngine.Quaternion.AngleAxis(180f,UnityEngine.Vector3.right);
+var newPos=t.parent.InverseTransformPoint(before.center+delta*(t.position-before.center));
+var newRot=UnityEngine.Quaternion.Inverse(t.parent.rotation)*delta*t.rotation;
+var prefabPath="Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab";
+var prefab=UnityEditor.PrefabUtility.LoadPrefabContents(prefabPath);
+try {
+ var pt=prefab.transform.Find("Model/AssetRoot/StudentV9_Badminton_Root.001/StudentV9_Badminton_Shuttle_Visible.001");
+ if(pt==null||UnityEngine.Quaternion.Angle(pt.localRotation,UnityEngine.Quaternion.identity)>.01f) throw new System.Exception("Unexpected prefab shuttle baseline");
+ pt.SetLocalPositionAndRotation(newPos,newRot); UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(pt);
+ if(UnityEditor.PrefabUtility.SaveAsPrefabAsset(prefab,prefabPath)==null) throw new System.Exception("Prefab save failed");
+} finally {UnityEditor.PrefabUtility.UnloadPrefabContents(prefab);}
+UnityEditor.Undo.SetCurrentGroupName("Student room clean AO, white highlight and shuttle direction");
+UnityEditor.Undo.RecordObject(t,"Correct visible shuttle orientation"); t.SetLocalPositionAndRotation(newPos,newRot); UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(t);
+foreach(var p in props) {
+ var h=UnityEditor.Undo.AddComponent<MirrorOfLife.ChildhoodRoomHighlight>(p.gameObject);
+ h.session=session;h.outlineShader=shader;h.widthPixels=1.25f;h.includeStudentRoom=true;h.excludedRenderers=exclusions[p];
+ UnityEditor.EditorUtility.SetDirty(h);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(h);
+}
+var cameraData=session.roomCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+UnityEditor.Undo.RecordObject(cameraData,"Use first-room low-noise renderer");cameraData.SetRenderer(2);UnityEditor.EditorUtility.SetDirty(cameraData);
+var after=t.GetComponent<UnityEngine.Renderer>().bounds;
+if((before.center-after.center).sqrMagnitude>1e-8f||(before.size-after.size).sqrMagnitude>1e-8f) throw new System.Exception("Shuttle moved outside original bounds");
+UnityEditor.Undo.FlushUndoRecordObjects();
+// Preserve the authored camera poses instead of serializing an ExecuteAlways Cinemachine output.
+session.roomCamera.transform.SetLocalPositionAndRotation(new UnityEngine.Vector3(0,1.65f,0),UnityEngine.Quaternion.identity);
+var cm=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Transform>(true)).Single(x=>x.name=="CM_Room");
+cm.SetLocalPositionAndRotation(new UnityEngine.Vector3(0,1.745f,-5.41625f),UnityEngine.Quaternion.identity);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new System.Exception("Scene save failed");
+return new {scene=scene.path,dirty=scene.isDirty,highlights=props.Length,excluded=exclusions.Sum(e=>e.Value.Length),shuttleLocalPosition=new[]{t.localPosition.x,t.localPosition.y,t.localPosition.z},shuttleLocalRotation=new[]{t.localRotation.x,t.localRotation.y,t.localRotation.z,t.localRotation.w},boundsCenter=new[]{after.center.x,after.center.y,after.center.z},boundsSize=new[]{after.size.x,after.size.y,after.size.z},bindings=props.Select(p=>new{path=path(p.transform),excluded=exclusions[p].Select(r=>r.name).ToArray()}).ToArray()};

@@ -1,0 +1,50 @@
+Adult Room revision4 / desks in corners — frozen export file QA
+Date: 2026-10-23
+RESULT: PASS. 0 blocking issues in the file/geometry checks below.
+Scope: Python reads of actual binary FBX, JSON and immutable template evidence. No live Blender/Unity calls, no Unity import/play test, no production changes. Revision3 evidence retained.
+
+FROZEN DELIVERY
+11/11 files match Export_Freeze_Rev4.json SHA256 after all checks: 8 FBX +3 JSON.
+Source SHA256 c85653cb2dee953dc1f7c8929f2fb726e5a1f96653dc455dbf6cf2fde04f3c64.
+936 static paths /910 static meshes; 57 manifest materials.
+Every actual FBX path, vertex-derived bound, polygon index and material slot matches its manifest. No moving parts, pickups, Preview_ objects or source-only Mirror_Surface leaked into static FBX. All transforms finite and scales positive. Original template nonunit scales are intentional.
+
+TEMPLATE INHERITANCE
+94 original room meshes retained;93 exported, excluding only source-preview Mirror_Surface.
+Each mesh/UV/modifier/material/combined data hash matches the canonical template; original template file SHA unchanged.
+Shell75 follow the agreed rigid transform; bed/white desk/chair remain rigid copies. All17 white desk parts share one rigid delta. Actual FBX inherited bounds match to below0.00001m.
+Bed retained at X[2.935,5.465],depth[-.95,2.75],Y[.01,1.191804],headboard facing front. Floor0;roof underside4.7092495.
+Mirror aperture remains6.72x3.70,centerUnity(0,2,8.4),bottom.15. Existing functional mirror components/calibration remain protected during Unity integration.
+
+ANIMATION / CORNER GEOMETRY
+All4 motion FBX contain exactly8 declared Open/Close takes. Exported range0..15 at24FPS,duration.625s. Source NLA ranges declared separately1..16 and33..48.
+Only Motion channels vary; actual local FBX channels and the rotated world wrapper produce the declared endpoints.
+Both drawers closed(-4.025,.305/.675,7.83),open(-3.625,.305/.675,7.83),world +X .4m.
+All35 drawer meshes' complete translation sweep envelopes tested against all910 static meshes, INCLUDING their own housing:0 intersections above1e-5m.
+Shortened FrontApron against actual Pedestal meshes:0 contacts.
+Archive FBX bytes differ after re-export, but every actual mesh vertex, polygon topology, material slot, animation channel and world placement is unchanged from revision3. Current independent whole-door envelope check also found no foreign obstruction.
+
+SUITCASE +20% / PRECISE 3D COLLIDER EXCEPTION
+Actual FBX vertex comparison proves newLocal=oldLocal*1.2+(0,.09,0): a floor-centered uniform resize while root(-3.85,.45,7.03),rotation identity and root scale1 remain unchanged.
+Maximum vertex error0.000000930777m. Topology/material slots unchanged. Actual size approximately(.4846453,.9600001,.3331289),bottom worldY0.
+Only the SAME ORIGINAL 3D BoxCollider center/size is approved to change: center(0,.04,0),size(.505,.98,.354). Preserve component identity, flags, interaction components and all 2D/inventory physics.
+World box[-4.1025,0,6.853]..[-3.5975,.98,7.207] covers the visual: about1.018cm X/1.044cm Z padding,2cm top padding,no bottom gap. Against all910 actual static mesh AABBs:0 intersections.
+The original oversized box recorded by the core audit is historical diagnostic context, not the final approved box. Export_QA_Rev4_Geometry_Data.json records the explicit revision4 fitted dimensions on the same component.
+
+SUPPORT / CLEARANCE / ROUTE (independent manifest cross-check)
+Actual FBX bounds match the manifest used for these checks.
+Books bottom.800000012 on reading top;mouse and work documents bottom.960000038 on work top. Original Islands childX=-.222 remains required; do not add meshes to the projection roots.
+Five targets: Climb(-5.6,.842,-.29),Islands(-4.4,.842,-.29),Mouse(-5.515,1.04,5.59),WorkDocuments(-5.515,1,7.69),Suitcase(-3.85,.45,7.03). Update matching homePosition before runtime initialization;preserve root IDs,rotation,scale and other components.
+Return top→mirror frame .05050087m. Main top→back wall .10549736m;→dado .042497635m.
+New suitcase box→moved chair .09669049m;→drawer whole envelopes .27099969m.
+Desks/chairs/bed versus wall/window/dado/skirting/cornice/mirror/door: no new positive AABB overlaps. Existing archive rear/dado-cap submillimeter contact from revision3 remains unchanged and nonblocking.
+Conservative route model: radius.30+skin.08,height1.8,10cm grid,all90 static colliders+5 functional boxes+mirror+4 complete motion envelopes blocked. All6568 free cells connect from proposed spawnXZ(0,1);central corridor clear.
+Five item eye rays clear at reachable points. Work documents approached outside L-return at3.194m,within existing saved3.5m interaction range. This is file geometry evidence,not Unity play acceptance.
+
+EVIDENCE
+Export_QA_TemplateRev4_Data.json — full binary FBX and94mesh inheritance data.
+Export_QA_Rev4_Geometry_Data.json — actual drawer sweep,apron,suitcase vertex/box and unchanged archive-door data.
+Layout_Support_QA.txt — independent manifest support/clearance/routes.
+Export_Freeze_Rev4.json — authoritative11-file frozen SHA list.
+Scripts: audit_export_fbx_rev4.py,audit_template_inheritance_rev4.py,audit_corner_geometry_rev4.py.
+No Level01/02/04,2D,shared gameplay scripts or existing Unity scene was modified by this audit.

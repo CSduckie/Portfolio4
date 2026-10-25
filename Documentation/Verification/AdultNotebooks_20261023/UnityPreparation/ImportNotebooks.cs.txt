@@ -1,0 +1,64 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || scene.isDirty) throw new System.Exception("Require clean formal Level03 Edit Mode");
+string folder = "Assets/_MirrorOfLife/Art/AdultRoom/NotebookPatch";
+string source = "ArtSource/SharedRoom/Adult/NotebookPatch/";
+var freeze = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/AdultNotebooks_20261023/Notebook_Freeze.json"));
+foreach (var item in freeze["files"]) {
+ string path = (string)item["path"];
+ using(var sha=System.Security.Cryptography.SHA256.Create()) {
+  string hash=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(path))).Replace("-", "");
+  if(!hash.Equals((string)item["sha256"], System.StringComparison.OrdinalIgnoreCase)) throw new System.Exception("Frozen input changed: " + path);
+ }
+}
+if(UnityEditor.AssetDatabase.IsValidFolder(folder)) throw new System.Exception("Notebook destination already exists; inspect before rerun");
+var names = new string[]{"Climb", "Islands"};
+var roots = names.Select(n => UnityEngine.GameObject.Find("_Room3D/BookProjector_"+n)).ToArray();
+var documents = names.Select(n=>Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(source+n+"_Mesh.json"))).ToArray();
+var original = roots.Select(g=>g.transform.Find("Book").GetComponent<UnityEngine.MeshFilter>().sharedMesh).ToArray();
+for(int i=0;i<2;i++) {
+ if(roots[i]==null || original[i]==null || original[i].name!="Cube" || roots[i].transform.Find("Book").childCount!=0) throw new System.Exception("Unexpected source book binding");
+ if(documents[i]["vertices"].Count()!=19008 || documents[i]["submeshes"].Count()!=6) throw new System.Exception("Unexpected JSON geometry");
+}
+var materialDocs=(Newtonsoft.Json.Linq.JArray)Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(source+"Materials.json"))["materials"];
+var originals = new System.Collections.Generic.Dictionary<string,UnityEngine.Material>();
+foreach(var item in materialDocs) {
+ string name=(string)item["name"];
+ var mat=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>("Assets/_MirrorOfLife/Art/AdultRoom/Materials/"+name+".mat");
+ if(mat==null) throw new System.Exception("Missing original material "+name);
+ var c=mat.GetColor("_BaseColor"); var expected=item["baseColorSrgb"];
+ if(UnityEngine.Mathf.Abs(c.r-(float)expected[0])>0.00001f || UnityEngine.Mathf.Abs(c.g-(float)expected[1])>0.00001f || UnityEngine.Mathf.Abs(c.b-(float)expected[2])>0.00001f || UnityEngine.Mathf.Abs(mat.GetFloat("_Smoothness")-(1f-(float)item["roughness"]))>0.00001f) throw new System.Exception("Original material/source mismatch "+name);
+ originals.Add(name,mat);
+}
+UnityEditor.AssetDatabase.CreateFolder("Assets/_MirrorOfLife/Art/AdultRoom","NotebookPatch");
+UnityEditor.AssetDatabase.CreateFolder(folder,"Meshes");
+UnityEditor.AssetDatabase.CreateFolder(folder,"Materials");
+var materials = new System.Collections.Generic.Dictionary<string,UnityEngine.Material>();
+foreach(var entry in originals) {
+ var mat=new UnityEngine.Material(entry.Value);mat.name=entry.Key;
+ UnityEditor.AssetDatabase.CreateAsset(mat,folder+"/Materials/"+entry.Key+".mat"); materials.Add(entry.Key,mat);
+}
+var meshes = new UnityEngine.Mesh[2];
+for(int i=0;i<2;i++) {
+ var doc=documents[i]; var mesh=new UnityEngine.Mesh(); mesh.name=(string)doc["name"];
+ mesh.vertices=doc["vertices"].Select(v=>new UnityEngine.Vector3((float)v[0],(float)v[1],(float)v[2])).ToArray();
+ mesh.normals=doc["normals"].Select(v=>new UnityEngine.Vector3((float)v[0],(float)v[1],(float)v[2])).ToArray();
+ mesh.uv=doc["uv"].Select(v=>new UnityEngine.Vector2((float)v[0],(float)v[1])).ToArray();
+ mesh.subMeshCount=6;
+ for(int j=0;j<6;j++) mesh.SetTriangles(doc["submeshes"][j]["triangles"].Select(t=>(int)t).ToArray(),j,false);
+ mesh.RecalculateBounds();
+ UnityEditor.AssetDatabase.CreateAsset(mesh,folder+"/Meshes/Notebook_"+names[i]+".asset"); meshes[i]=mesh;
+}
+UnityEditor.AssetDatabase.SaveAssets();
+UnityEditor.Undo.IncrementCurrentGroup(); int group=UnityEditor.Undo.GetCurrentGroup(); UnityEditor.Undo.SetCurrentGroupName("Replace two adult book visuals with paper notebooks");
+for(int i=0;i<2;i++) {
+ var book=roots[i].transform.Find("Book"); var filter=book.GetComponent<UnityEngine.MeshFilter>(); var renderer=book.GetComponent<UnityEngine.MeshRenderer>();
+ UnityEditor.Undo.RecordObject(filter,"Paper notebook mesh"); filter.sharedMesh=meshes[i];
+ UnityEditor.Undo.RecordObject(renderer,"Paper notebook materials"); renderer.sharedMaterials=documents[i]["submeshes"].Select(s=>materials[(string)s["materialName"]]).ToArray();
+ var proxy=new UnityEngine.GameObject("ProjectionShape");UnityEditor.Undo.RegisterCreatedObjectUndo(proxy,"Preserve original book projection shape");
+ proxy.transform.SetParent(book,false);proxy.transform.localPosition=UnityEngine.Vector3.zero;proxy.transform.localRotation=UnityEngine.Quaternion.identity;proxy.transform.localScale=UnityEngine.Vector3.one;
+ proxy.AddComponent<UnityEngine.MeshFilter>().sharedMesh=original[i];
+ UnityEditor.EditorUtility.SetDirty(filter);UnityEditor.EditorUtility.SetDirty(renderer);
+}
+UnityEditor.Undo.FlushUndoRecordObjects();UnityEditor.Undo.CollapseUndoOperations(group);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return new {scene=scene.path,dirty=scene.isDirty,createdMeshes=meshes.Select(m=>m.name).ToArray(),materialCount=materials.Count,projectionProxy="Book/ProjectionShape, MeshFilter only, original Cube"};

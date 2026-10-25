@@ -1,0 +1,91 @@
+成人房改用 templet 底稿：文件只读核对
+日期：2026-10-23
+范围：只读取 README、既有 JSON 核验记录、模板 verify 源码及成人房 HANDOFF；未打开或操作 Blender / Unity，未修改模板或当前成人房交付。
+状态：以下模板身份已用磁盘 SHA256 关联到最后一次保存核验；不是本轮重新打开 Blender 的检查结果。主代理的新实时 inventory 到达后可补充交叉核验。
+
+一、应使用的模板身份
+  正式源：ArtSource/SharedRoom/Templates/MirrorOfLife_RoomTemplate.blend
+  Scene：MOL_VillaBedroom；基础根：MOL_SharedRoom_Root。
+  当前磁盘大小：382473 bytes。
+  SHA256：52d008545f2f9633fc2a80e4646858c7401cbe47549df72b1c48e95733363114。
+  此哈希与 ChildhoodBedLength370_20261021/Template_BedLength_Reopen.json 的 savedFileSHA256 完全一致。
+  README 明确：“后续学生、成年、老年等房间请从此文件另存新版本，再改动。”
+  使用正式文件另存成人副本；PreRefinement41 / PreFrame47 / PrePhase2_49 / PreFurniture56 / PreBedLength58 / PreBedLength59 是历史快照，不是最新 templet。
+  StudentRoom_20261022/Template_Objects.json 的109个名称与第59次最终核验的108个不变对象加 Bed_Main 完全一致。
+  总数109：95 Mesh、5 Empty、6 Light、3 Camera。95 Mesh 中1个是预览 Presentation_Ground；房间实际94 Mesh。
+  第59次只将床再加长30cm至3.70m。不要回退到3.40m或旧版2.25m床长。
+
+二、最新尺寸与高度（Blender Z向上，米）
+  内部净宽 X：9.8175；净深 Y：12.2325。
+  内壁约 X=-4.90875..4.90875，Y=-6.11625..6.11625。
+  完成地板顶 Z=.015；原结构地面顶约 Z=-.00075。
+  屋顶底 Z=4.72425；完成地板到屋顶净高4.70925；屋顶厚.168。
+  Room_Roof_Optional 仅 Blender viewport 隐藏；hide_render=false，unity_default_visible=true。不得因为源视口隐藏而漏导。
+  床 Bed_Main：宽2.530000、长3.700000、含床头高1.181804；最低 Z=.025。
+    bounds约 X[-4.545,-2.015]、Y[2.090662,5.790661]、Z[.025,1.206804]。
+    床头后缘 Y=5.790661 保持固定，最近两次延长均向床尾方向。
+  基础白书桌 Desk_Main：宽2.525599、深.989913、高.800000；桌顶 Z=.815（距完成地板.80）。
+    bounds约 X[1.885651,4.411250]、Y[4.930917,5.920830]、Z[.015,.815]。
+    本模板是17个部件的长方形原书桌，不含儿童L形扩展及桌面道具。
+  Chair_Desk：座面 Z≈.468329，即完成地板以上约.453329；原摆位保留。
+
+三、镜面尺寸、几何中心与框架
+  Mirror_Surface 有效宽6.72（沿 Blender Y）、高3.70（沿 Z），平面沿东/右墙。
+  实际几何中心 Blender：(4.66325,-.45,2.015)。换到未放置的 Unity 坐标为(4.66325,2.015,-.45)。
+  镜面下缘 Z=.165，上缘3.865；即完成地板以上.15..3.85。
+  木框外轮廓沿Y宽7.14、沿Z高4.00；下缘 Z=.015、上缘4.015。
+  左右木框宽.21、上下框高.15；保留铜色内边、内缩背板、墙挂结构，不另加灰盒底座。
+  Mirror_WallMount 是父 Empty，原位置(4.73875,-.45,.890000)，并非镜面几何中心。
+  木框AABB深度中心约 X=4.70875，也不是 Mirror_Surface 的 X=4.66325。对齐功能镜面必须用真实表面bounds/平面，不能用父根position。
+  Anchor_PlayerStart：(0,-5.41625,0)；Anchor_MirrorReturn：(2.55875,-.45,0)。这两个都是参考点，不应覆盖实际玩家眼高/转场校准。
+
+四、建议完整继承的原细节清单
+  建筑/装饰细节共65 Mesh：
+    Room_Roof_Optional。
+    Floor_Substrate、Floor_Fascia、Floor_OakPlanks。
+    Wall_North、Wall_East、Wall_South、Wall_South.001、Wall_South_Lintel、Wall_West_Solid、Wall_West_Solid.001、Wall_West_BelowWindow、Wall_West_AboveWindow。
+    Dado_North、Dado_East、Dado_South、Dado_South.001、Dado_UnderWindow、Dado_West_Solid、Dado_West_Solid.001。
+    Dado_Cap_North、Dado_Cap_East、Dado_Cap_South、Dado_Cap_South.001、Dado_Cap_West、Dado_Cap_West.001。
+    Skirting_North、Skirting_East、Skirting_West、Skirting_South、Skirting_South.001。
+    Cornice_North、Cornice_East、Cornice_West、Cornice_South。
+    门11件：Door_Leaf、Door_Jamb及.001、Door_Header、Door_Panel及.001、Door_Handle、Door_Stop及.001、Door_Stop_Header、Door_Threshold。
+    窗19件：Window_Mullion及.001–.003；Window_Rail及.001–.008；Window_InnerSill、Window_OuterSill、Window_OuterHeader、Window_Reveal_Trim及.001、Window_Glass_Closed。
+  镜子10 Mesh，完整隶属 Mirror_WallMount：
+    Mirror_Surface、Mirror_BackPanel、Mirror_Oak_Side及.001、Mirror_Oak_Rail及.001、Mirror_InnerBrass及.001–.003。
+  基础家具：Bed_Main、Chair_Desk，以及 Desk_Main Empty 下17 Mesh：
+    WritingDesk_Top、Top_Edge、Pedestal、Drawer_Recess、Drawer_1/2/3、Handle_1/2/3、Left_Leg及.001、Back_Apron、Pedestal_Foot及.001–.003（均有 WritingDesk_ 前缀）。
+  默认保留床、原书桌和椅子的基底身份；成人内容需要更换/移动某件时列入明确变化清单，不把清空原家具当作起点。
+  现有桌抽屉在模板只是静态部件；本次不能仅凭名称宣称已经具备开关动画。
+
+五、外观继承边界
+  模板已有奶油白上墙、浅蓝下墙、暖色木板地面、白桌、木/铜镜框和门窗层次。
+  原地板为 MOL_FloorOak_00..04，不是后续儿童房的 CHILD_Redwood_*。若成人配色需改变，复制材质到成人独立资源后调整；不要改共享模板材质资产。
+  相关现有材质：MOL_WarmPlaster、MOL_PowderBlue_Wall、MOL_Desk_PaintedWhite、MOL_Desk_Recess、MOL_HoneyOak、MOL_WarmOak、MOL_Walnut、MOL_BrushedBrass、MOL_IvoryTrim、MOL_SagePaint、MOL_Window_Glass、MOL_Mirror_Preview、MOL_Linen及5个FloorOak。
+  应保留现有多材质槽、原网格/倒角/门板嵌层、窗格和内外窗台、墙裙压条、踢脚线、顶角线、地板板缝/UV，不用新的简化白盒重建来替代。
+  不在这个templet中的内容：窗帘、时钟/闹钟、衣柜/玩具柜/书柜、奖状奖杯、盒子/玩具、提琴盒、地毯、书包和散书。这些属于后续阶段专属添加，若需要须另行追加，不能声称模板已包含。
+  Window_SoftLight、Ceiling_SoftFill 等是预览灯，不是灯具mesh；Presentation_Ground、6盏预览灯和3台相机不作为Unity房间资产导出。
+
+六、与当前 Adult revision2 交付的差异及接入风险
+  当前 Adult/HANDOFF 是独立重建的办公壳：16.8×14.15、墙高4.6、地板0、后墙镜面。它不是上面109对象模板的延续。
+  因此当前 Export_QA_WallLayout 的 PASS 只证明旧办公交付自身一致，不能用它证明“继承了templet原细节”。修订完成后必须以模板为新增保留基线重新核对。
+  推荐先另存模板成人副本，保留原名称/父子链及网格来源，再追加或迁入已做好的成人桌、文件、档案柜等独立资产；不要再次执行 01_architecture.py 来覆盖原建筑。
+  若确需扩大空间，应明确仅对选定建筑段与相应门窗/收口作协调变化；不要全场景统一缩放，因为镜面6.72×3.70、门窗细节厚度和玩家尺度有独立约束。
+  正式Level03功能镜面目前中心(0,2,8.4)，模板转换后中心(4.66325,2.015,-.45)，平面朝向也差90度。不能把模板镜子和原功能镜子同时接入形成两套。
+  完成地板差.015可用房间整体高度偏移处理，但姿态/平面位置要先按实际表面推导；保留功能组件/引用与镜面有效尺寸，模型只作对齐。
+  若采用“右墙转后墙”的刚体方案（Unity yaw=-90deg，再平移(-.45,-.015,3.73675)），模板镜面可对齐旧功能镜面；然而房间内深度范围约Z[-1.172,8.6455]，会把原玩家起点Z=-2.25留在房外。此仅为几何示例，不能直接当最终接入方案；应由主代理结合新inventory设计前部空间或批准的落点。
+  旧办公布局的五个道具目标和桌面.96高度也不能直接照搬到原模板.815桌面；按新支撑面重新列出明确root位置/homePosition白名单。仍保留原书mesh、Islands子X=-.222、所有投影/2D参数和原collider。
+
+七、已有核验代码可复用的范围
+  42_template_audit.py：逐对象type/parent/TRS/真实顶点bounds/自定义属性的审计方法；脚本原输出指向旧证据目录，不能原样运行覆盖历史记录。
+  49_template_phase2.py：完成地坪、内尺寸、roof/mirror/frame bounds及mesh/material/UV哈希方法；只借用纯只读函数，不执行变更run。
+  56_template_furniture_sync.py、59_template_bed_length.py：原网格/材质/UV及不受影响对象状态哈希的做法，可用于新副本保留验收。
+  44_template_verify_preview.py：明确镜面、镜框、屋顶隐藏策略、109对象和东/北内壁的断言；该文件随后会临时隐藏墙/改相机并渲染，不应把整个脚本当无副作用实时审计运行。
+  最小保留证据：原模板文件SHA不变；继承对象逐名映射；未批准改变的mesh/UV/material槽保持；有意移动或替换的对象单独列出；新export逐mesh核对；Unity端仅在确认新版模型后做独立受保护场景/交互验收。
+
+文件依据
+  ArtSource/SharedRoom/Templates/README.txt
+  ArtSource/SharedRoom/Templates/{42_template_audit,44_template_verify_preview,49_template_phase2,56_template_furniture_sync,59_template_bed_length}.py
+  Documentation/Verification/ChildhoodPhase2_20261021/Template_Phase2_Reopen.json
+  Documentation/Verification/ChildhoodBedLength370_20261021/Template_BedLength_Reopen.json
+  Documentation/Verification/StudentRoom_20261022/Template_Objects.json
+  ArtSource/SharedRoom/Adult/HANDOFF.txt

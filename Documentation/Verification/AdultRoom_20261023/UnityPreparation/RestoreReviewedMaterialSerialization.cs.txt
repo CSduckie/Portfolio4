@@ -1,0 +1,26 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)
+    throw new System.InvalidOperationException("Require idle clean Edit Mode.");
+string report="Documentation/Verification/AdultRoom_20261023/Pending/Integration/Revision2_MaterialDrift.json";
+string backup="Documentation/Verification/AdultRoom_20261023/Pending/Integration/Revision2AssetBackup/";
+string evidence="Documentation/Verification/AdultRoom_20261023/UnityPreparation/ReviewedMaterialSerialization/";
+System.Func<string,string> hash=p=>{using(var sha=System.Security.Cryptography.SHA256.Create()) return System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant();};
+if(hash(report)!="e8796af55d10878f82e81b70ed753b2b2001f6eabb4939732faa9b02463969ac") throw new System.InvalidOperationException("Reviewed drift report changed.");
+var rows=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText(report));
+if(rows.Count!=10) throw new System.InvalidOperationException("Expected ten reviewed records.");
+foreach(var row in rows){
+    string p=(string)row["path"];
+    if(!p.StartsWith("Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_") || !p.EndsWith(".mat") ||
+       hash(p)!=((string)row["currentSHA"]).ToLowerInvariant() || hash(backup+p)!=((string)row["backupSHA"]).ToLowerInvariant() ||
+       hash(p+".meta")!=hash(backup+p+".meta")) throw new System.InvalidOperationException("Unreviewed path or bytes: "+p);
+    var material=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(p);
+    if(material==null || UnityEditor.EditorUtility.IsDirty(material)) throw new System.InvalidOperationException("Unreviewed in-memory edits: "+p);
+}
+System.IO.Directory.CreateDirectory(evidence);
+foreach(var row in rows){
+    string p=(string)row["path"];
+    System.IO.File.Copy(p,evidence+System.IO.Path.GetFileName(p)+".BeforeRestore.txt",false);
+    System.IO.File.WriteAllBytes(p,System.IO.File.ReadAllBytes(backup+p));
+    if(hash(p)!=((string)row["backupSHA"]).ToLowerInvariant()) throw new System.InvalidOperationException("Restore failed: "+p);
+}
+System.IO.File.Copy(report,evidence+"ReviewedDifferences.json",false);
+return "Restored exactly10 reviewed automatic material serialization variants to immutable revision2 bytes; current variants retained, meta unchanged.";

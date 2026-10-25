@@ -1,0 +1,23 @@
+{
+    "mode": "AdultMouseInput_Baseline_20261016",
+    "result": "Failed(Child)",
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenClickStartsDragMovesVisiblePreviewAndCCancelsWithoutMovingTheSolid",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenDropWithinTheAuthoredSlotToleranceSnapsIntoTheEqualSizedRecess",
+            "result": "Failed",
+            "message": "  A drop within tolerance must snap into the recess; validBeforeRelease=False, previewBeforeRelease=(230.35, -0.47, 40.00), actual=(227.25, 0.56, 40.00). age=Adult, mode=Side, mouseItem=Owned, running=True, sideInput=True, menu=False, transition=False, controller=True, dragging=False, previewValid=False, preview=(230.35, -0.47, 40.00), player=(224.00, 0.04, 40.00), reach=3.252/12, support=Upper_Base_Left, suitcaseBlocked=False, legacySuitcaseBlocked=False, weightsBlocked=False, targetListed=True, sameScene=True, sameSession=True, blockActive=True, solidEnabled=True, solidTrigger=False, currentMouse=True, held=False, screen=(1340.89, 186.11), requestedWorld=(230.35, -0.47, 40.00), cursor=None, camera=Camera_Side enabled=True pos=(226.40, 3.20, 20.00) rect=(x:0.00, y:0.00, width:1920.00, height:1080.00) size=5.6, rayHits=[], frames=23, message=Blocked placement. The block stays at its original position.\r\n  Expected: less than 0.00999999978f\r\n  But was:  3.19876528f\r\n"
+        }
+    ]
+}

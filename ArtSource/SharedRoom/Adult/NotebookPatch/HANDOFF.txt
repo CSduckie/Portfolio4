@@ -1,0 +1,42 @@
+Paper Notebook Patch v1 — Level03 window-side white desk
+
+Replace the visible brick-like cubes with two closed paper notebooks. Keep the desk lamp.
+Blender source: ArtSource/SharedRoom/Adult/MirrorOfLife_AdultOffice.blend
+Backup before patch: ArtSource/SharedRoom/Adult/Revision_BeforeNotebooks
+Reproduction: 12_notebook_visuals.py on the saved revision4 source.
+
+AUTHORITATIVE UNITY INPUT
+Climb_Mesh.json / Islands_Mesh.json contain original Book-local normalized Unity XYZ,
+triangle lists by submesh, flat normals, UV and material names. Build readable Mesh
+assets from these inputs; do not swap axes, recenter, rescale or add Islands offset.
+Notebook_Climb.fbx / Notebook_Islands.fbx are metre-scale preview/reference exports.
+Do not directly assign FBX raw meshes to original Book without the supplied conversion.
+
+KEEP
+Original BookProjector roots, homePosition, IDs, scripts, Collider, Rigidbody and references.
+Original Book GameObject, MeshFilter, MeshRenderer, localRotation identity,
+localScale (.525,.084,.385), Climb localPosition0 and Islands localPosition(-.222,0,0).
+Only Book sharedMesh and its local materials are visual exceptions for this patch.
+Material slot0 remains the original kind's cover color; use dedicated local material assets.
+
+PROJECTION SHAPE
+Before replacing the original Book mesh, retain its original Cube resource.
+Add exactly one active Book/ProjectionShape child per notebook, localTRS identity,
+with only Transform and MeshFilter referencing that Cube; no Renderer, Collider or scripts.
+Use normal persistent object flags, not EditorOnly or DontSave.
+All new visible vertices are within original normalized Cube[-.5,.5]^3. The old cube's
+8 corners therefore preserve the complete convex hull for arbitrary rotation/projectionScale.
+This also preserves existing drop/eject radius. Runtime algorithms and 2D data stay unchanged.
+
+VISIBLE GEOMETRY
+Bottom normalized Y=-.5, world Y=.8. Top world Y=.8282, including print/elastic details.
+Approximately .525 wide × .385 deep × .0282 high. Covers, cream paper, seven page lines,
+spine, Chinese notebook label and elastic strap; none extend outside the old proxy.
+The old 8.4cm functional Collider is intentionally preserved. Visual detail is thinner;
+verify carrying, projection, mirror storage/ejection and outline with this explicit exception.
+Highlight already skips MeshFilter objects without their own Renderer, so proxy is invisible.
+
+BASELINE
+The eleven frozen revision4 UnityExport files are unchanged. Do not re-import the whole room.
+Canonical template is unchanged. Source preview books are still marked export-excluded.
+Unity coordinator owns incremental import/verification; no live Unity edits from this task.

@@ -1,0 +1,188 @@
+{
+    "mode": "BookPlane_Final_20261016",
+    "result": "Failed(Child)",
+    "passed": 34,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AnUnconfirmedBookPreviewDoesNotReserveTheDoorOpening",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.ASecondBookCannotOverlapTheFirstProjectionAndCancellingItKeepsTheFirstStored",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.ParallelAndBackwardCameraRaysKeepTheLastValidBookPlacement",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealCancelReturnsThePhysicalSourceAndARealSecondPickupDoesNotDuplicateIt",
+            "result": "Failed",
+            "message": "  Book input timeout: actual=12, target=13, render=158\r\n  Expected: greater than or equal to 13\r\n  But was:  12\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealConfirmRejectsProjectedTerrainOverlapAndKeepsTheBookAvailableToCancel",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealScrollCameraTranslationAndFourWayAimKeepTheBookAtFixedDepth",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealThreeAxisRotationAndCancelThenReenterPreserveFixedDepth",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RoomReturnClearsTheProjectionEjectsTheBookAndAllowsTheSameSourceToBePickedUpAgain",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultContinuousRoutePlayTests.InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.ARealBookSupportsJayThenRoomReturnClearsItsHullAndEjectsItsSource",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.AuthoredRoomToolsAndBothPhysicalBooksAreReachableByTheInteractionRay",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.CheckpointDecorationsNeverBlockPlacementWhileGrowthMarkersAndTerrainStillDo",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.EscapePausesGridInputsAndHidesTheBoardThenResumesTheSamePlacement",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.LeftClickOpensTheFullOrthographicBoardAndLocksRoomMotionAndLook",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.RealCCancelReturnsThePieceAndRemovesTheBoardAndOnlyItsPreview",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.RealQzRotatesTheTriangleByQuarterTurnsWithoutChangingItsUnitFootprint",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.RealWasdMovesExactlyOneMetrePerPressAndCannotCrossTheVisibleBoard",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.RestoredZoomKeepsTheSameConfirmedSquareOneMetreAcrossAspectAndMirrorScaleChanges",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.TerrainOrJayOverlapPreventsConfirmationAndNeverPublishesCollision",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.TheChildCanWalkTheActualOneMetreFortyFiveDegreeTriangleOntoTheNextPlatform",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.GridPlacementPlayTests.TwoConfirmedGridPiecesRestoreRoomViewThenPublishSeparatelyAndFallOnExit",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.CompletingExitClearsAllPlatformsAndBothBlocksFallUnderRealGravity",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.EntryFreezesEveryCandidateAndCancelledEntryRetainsPreviousCollision",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.IllegalOverlappingPlacementCannotBeConfirmed",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.IndependentBlocksProduceSeparatePlatformsAndLeaveTheGapEmpty",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.NonCompatibilityBlockPreviewsBesideSuspendedBlockAndLiveHudFollowsPlacementState",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.OrdinaryHeldBlockHasNoProjectionUntilPlacementAndRepickingOnlyHidesThatBlock",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.ResetUnfinishedPlacementReturnsBlocksSafelyAndPreservesDelivery",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.SuspendedBlockOutsideMirrorOpeningDoesNotBlockAValidProjection",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.TwoRealLeftClicksStartAndConfirmASuspendedPlacement",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.UnconfirmedSecondBlockCanPreviewButCannotPublishCollision",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

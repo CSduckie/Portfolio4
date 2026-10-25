@@ -1,0 +1,4 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+System.IO.File.Copy("Documentation/Verification/ChildTownRevision_20261022/Pending/ChildTownPlayabilityRevision.cs.txt","Assets/_MirrorOfLife/Scripts/Editor/ChildTownPlayabilityRevision.cs",true);
+UnityEditor.AssetDatabase.ImportAsset("Assets/_MirrorOfLife/Scripts/Editor/ChildTownPlayabilityRevision.cs");
+return "Updated incremental school fence handling.";

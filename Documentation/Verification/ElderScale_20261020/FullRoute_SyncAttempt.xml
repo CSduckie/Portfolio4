@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 23:47:22Z" end-time="2026-10-20 23:47:43Z" duration="20.8155077">
+  <test-suite type="TestSuite" id="1492" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="414" result="Failed" site="Child" start-time="2026-10-20 23:47:22Z" end-time="2026-10-20 23:47:43Z" duration="20.815508" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1486" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="414" result="Failed" site="Child" start-time="2026-10-20 23:47:22Z" end-time="2026-10-20 23:47:43Z" duration="20.776472" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="51684" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1487" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="414" result="Failed" site="Child" start-time="2026-10-20 23:47:22Z" end-time="2026-10-20 23:47:43Z" duration="20.741951" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1488" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="414" result="Failed" site="Child" start-time="2026-10-20 23:47:22Z" end-time="2026-10-20 23:47:43Z" duration="20.707250" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1226" name="ElderRoutePlayTests" fullname="MirrorOfLife.Tests.ElderRoutePlayTests" classname="MirrorOfLife.Tests.ElderRoutePlayTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-10-20 23:47:23Z" end-time="2026-10-20 23:47:43Z" duration="20.671649" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1230" name="OriginalSpawnToEndReusesPhysicalProjectionsAndScreenDragsRampWithoutTeleportJumpOrRespawn" fullname="MirrorOfLife.Tests.ElderRoutePlayTests.OriginalSpawnToEndReusesPhysicalProjectionsAndScreenDragsRampWithoutTeleportJumpOrRespawn" methodname="OriginalSpawnToEndReusesPhysicalProjectionsAndScreenDragsRampWithoutTeleportJumpOrRespawn" classname="MirrorOfLife.Tests.ElderRoutePlayTests" runstate="Runnable" seed="120699651" result="Failed" start-time="2026-10-20 23:47:23Z" end-time="2026-10-20 23:47:43Z" duration="20.626846" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  The actual room E ray must hit ProjectionBlock_Long
+  Expected: same as <ProjectionBlock_Long (MirrorOfLife.LabInteractable)>
+  But was:  <ProjectionBlock_Longer (MirrorOfLife.LabInteractable)>
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.ElderRoutePlayTests.AimAtRoomProp (MirrorOfLife.LabInteractable prop) [0x000b8] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\ElderRoutePlayTests.cs:218
+at MirrorOfLife.Tests.ElderRoutePlayTests+<PlaceProjection>d__43.MoveNext () [0x00104] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\ElderRoutePlayTests.cs:438
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\Unity_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

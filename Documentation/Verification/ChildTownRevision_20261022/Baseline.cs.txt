@@ -1,0 +1,9 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1TestScene")throw new System.Exception("Level1 required");
+bool hadUnsavedChanges=scene.isDirty;
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new System.Exception("Save failed");
+System.IO.File.Copy(scene.path,"Documentation/Verification/ChildTownRevision_20261022/Before_CurrentSaved_Level1.unity.txt",true);
+var output=MirrorOfLife.Editor.ChildTownBackgroundPass.Capture("Before_Revision_Gaps",258f,3.2f);
+System.IO.File.Copy(output,"Documentation/Verification/ChildTownRevision_20261022/Before_Gaps.png",true);
+return new{hadUnsavedChanges=hadUnsavedChanges,sceneBaselineSaved=true,screenshot=output};

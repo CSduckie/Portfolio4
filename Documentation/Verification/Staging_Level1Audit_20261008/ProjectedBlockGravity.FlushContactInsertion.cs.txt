@@ -1,0 +1,8 @@
+            // A convex sweep may omit a collider already touching at its initial pose.
+            // Resolve that case before any actual downward translation can penetrate it.
+            if (landedOn == null)
+            {
+                Collider flushSupport;
+                allowed = FlushSupportClearance(allowed, clearance, out flushSupport);
+                if (flushSupport != null) landedOn = flushSupport;
+            }

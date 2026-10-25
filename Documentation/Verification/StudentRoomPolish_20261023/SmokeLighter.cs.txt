@@ -1,0 +1,7 @@
+var status=Newtonsoft.Json.Linq.JObject.Parse(StudentRoomPolishQA.Status());if((string)status["status"]!="Idle")return status;
+var wardrobe=UnityEngine.Object.FindObjectsByType<MirrorOfLife.AnimatedRoomFurniture>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Where(x=>x.name.Contains("Wardrobe_Door")).ToArray();
+if(wardrobe.Any(x=>x.IsOpen))throw new System.Exception("Wardrobe did not close after E");
+StudentRoomPolishQA.RecordExternalSetup("Focused supply-drawer and lighter verification: reposition player beside cabinet; inventory and drawer state unchanged.",true,false,false,false,"{\"roomFeet\":[-3.1,0.095,-3.681]}");
+var motor=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.RoomMotor>();var cc=motor.GetComponent<UnityEngine.CharacterController>();cc.enabled=false;motor.transform.position=new UnityEngine.Vector3(-3.1f,.095f,-3.681f);cc.enabled=true;motor.AlignView(UnityEngine.Quaternion.Euler(0,270,0));UnityEngine.Physics.SyncTransforms();
+StudentRoomPolishQA.Enqueue("[{\"kind\":\"roomAim\",\"target\":\"_Room3D/_StudentRoom_Model/AnimatedSupplyCabinet/Drawer_GameCabinet_Left/AssetRoot/Motion\"},{\"kind\":\"capture\",\"name\":\"Drawer_WhiteOutline\"},{\"kind\":\"press\",\"key\":\"E\"},{\"kind\":\"wait\",\"seconds\":1},{\"kind\":\"roomAim\",\"target\":\"lighter\"},{\"kind\":\"capture\",\"name\":\"Lighter_WhiteOutline\"},{\"kind\":\"roomInteract\",\"target\":\"lighter\",\"expectedItem\":\"lighter\"}]");
+return new{wardrobeClosed=true,queued="drawer E, lighter white outline and E pickup"};

@@ -1,0 +1,48 @@
+{
+    "mode": "Level1Audit_20261008_Iteration1",
+    "result": "Failed(Child)",
+    "passed": 5,
+    "failed": 2,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.LevelOneCheckpointObstructionRegressionPlayTests.GroundedOnConfirmedRampMustNotRespawnInsideThatRampAtAuthoredCheckpoint",
+            "result": "Failed",
+            "message": "  Flush ramp gravity: expired=True, snapshot=False, bounds=Center: (261.50, -8.74, 40.00), Extents: (0.00, 0.00, 0.00), speed=0\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests.BubbleDoorTopAndConfirmedSquareCanReachDoorRightWithoutSwitchOrRespawn",
+            "result": "Failed",
+            "message": "  Flush square gravity: expired=False, snapshot=True, bounds=Center: (245.50, 1.50, 40.00), Extents: (0.50, 0.50, 0.30); feet=(242.95, 1.06, 40.00)\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests.NpcConsumesWandBeforeRequiredSwitches_InteractionIsolationOnly",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOnePlacementRegressionPlayTests.HoldingANonSourceBlockUsesTheSameEntryGuardAndReturningItAllowsEmptyEntry",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOnePlacementRegressionPlayTests.HoldingTheConfiguredSourceCannotPublishViaEAndReturningItAllowsEmptyEntry",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneRouteRegressionPlayTests.PassingOverTheRealBubbleIslandCheckpointInTheAirDoesNotSaveIt",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneRouteRegressionPlayTests.ReturningToTheRealUpperCheckpointAfterTheIslandSavesUpperAgain",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

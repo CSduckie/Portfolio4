@@ -1,0 +1,24 @@
+三阶段模型与 2D 角色预制体
+
+生产场景对应关系
+Level1TestScene（童年）：SM_Chr_Son_01 → PF_SonVisual → PF_Jay_Child
+Level02（学生）：SM_Chr_SchoolBoy_01 → PF_SchoolBoyVisual → PF_Jay_Student
+Level03（中年）：SM_Chr_Father_01 → PF_FatherVisual → PF_Jay_Adult
+
+这六个 .prefab 均在本目录。Visual 是带 Animator 的外观预制体；PF_Jay_* 是包含碰撞体、SideMotor、SideInteractor、动画驱动的完整 2D 角色预制体。童年角色还包含原有的 BubbleController。
+三关中的 Jay_Side 均已连接对应的完整角色预制体；展开可以看到嵌套的 Visual 预制体。修改某阶段外观应编辑该阶段 Visual，不要编辑 Synty 原始资源或旧共享 PF_Jay。
+
+动作配置
+三种外观共用 AC_SchoolBoy.controller 与原有校准后的 Humanoid 动画：Idle/BreathingIdle、Run/Running、Jump/Jump、Fall/FallingIdle。
+每种模型保留 Synty 的目标 Avatar，Root Motion 关闭，由 SideMotor 决定实际位移；Animator 设为 AlwaysAnimate。SideCharacterVisual 根据实际速度、离地状态和竖直速度切换动作，并只旋转模型的朝向。
+保留各阶段原规则：童年不能主动跳跃，受到气流等外力抬起时会播放上升/下落动作；学生和中年使用各自原有的跳跃次数。回房间和菜单暂停时，动画同时暂停。
+
+场景中复用完整角色
+现有三关无需再接线，出生位置、胶囊碰撞体、关卡引用已保留。
+新场景中放置 PF_Jay_* 时，须像现有项目的 PF_Jay 一样接入该场景的 GameSession：设置 SideMotor.session、SideInteractor.session，以及 GameSession.side/sideInteractor；童年还需连接 BubbleController.session/bubbleRoot。需要保护玩家的 TetrominoBoard.protectedPlayer 指向该 SideMotor。场景专属引用存在于场景实例 Override，不存进预制体资源。
+模型高度按原胶囊适配。请通过 Visual 调整外观；游戏角色根的 Scale、CharacterController 尺寸和 2D 深度属于关卡运动配置。
+
+验证
+20 项 EditMode 骨骼重定向检查与 6 项 PlayMode 角色检查通过，涵盖三模型四态动画、左右转向、无根漂移、暂停与恢复、气泡/棋盘等真实场景引用。
+预览：Documentation/Verification/AgeCharacters_Preview_20261017.png
+验收：Documentation/Verification/AgeCharacters_Verification_20261017.json

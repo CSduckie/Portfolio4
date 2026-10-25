@@ -1,0 +1,67 @@
+Level1 room -> real cupboard / box / wand E -> mirror E
+Prepared 2026-10-22 by file inspection only. NOT executed or verified in Unity.
+
+Execution / observation checkpoints
+- 01_RoomToMirror.steps.json is the complete ordered raw step array accepted by RootJourneyQA.Enqueue.
+- For the first run, enqueue the numbered Part01..Part07 files ONE AT A TIME.
+  These are exact slices of the master array. Wait until Status reports Idle and queuedSteps=0;
+  inspect the actual screenshot/raycast/state before enqueueing the next part.
+- RootJourneyQA has no checkpoint/pause kind. capture only requests a screenshot and does NOT
+  pause a nonempty queue. The split files implement actual pauses by exhausting the queue.
+- CP01 = at cupboard, right door first-hit ray passed, wand still Available, doors still closed.
+- CP02 = actual E delivered to right door, wait 1.3 s, visually/read-only verify BOTH doors opened.
+  roomInteract without expectedItem proves ray+E delivery, not the furniture open state.
+- CP03 = actual walking reached the closer box approach, front flap first-hit ray passed.
+- CP04 = actual E opened box front flap; wait 1.3 s; real wand first-hit ray now passed.
+- CP05 = actual E acquired exactly one bubble_wand; harness checks Owned plus no visible renderer
+  or active collider. Verify heldObject is null, i.e. inventory rather than hand-held block.
+- CP06 = walked back through room center and approached mirror; actual mirror first-hit ray passed.
+- CP07 = actual mirror E completed production crossing; Side input ready, Child, bubble_wand Owned,
+  zero unexpected respawns/errors, 2D actor at authored start (approximately x182/y0.06/z40).
+- A run can remain Idle between parts. Do not call Finish before the rest of Level01 -> Level02 journey.
+  On failure, preserve the report and actual world state. Resume clears unfinished queued steps and
+  logs the failure/resumption; it does not reset doors/inventory/player. Do not replay an already
+  completed door E blindly: E toggles it closed again.
+
+Coordinate and target sources
+- Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity currently serializes room player at
+  (0,0.095000446,-5.41625), wand at (-0.06970965,1.303133,5.64835), and mirror at
+  (4.66325,2.015001,-0.45). _Room3D, Level01Items and _ChildhoodRoom_Model are identity roots.
+- Current wand BoxCollider center is approximately zero, size (.30176425,.123265564,.12239999).
+  The z4.44835 and z4.89835 approaches copy the true-ray test's target.z-1.2 and target.z-.75.
+- Assets/_MirrorOfLife/Tests/PlayMode/LevelOneScenePlayTests.cs,
+  RealRoomPickupAndNpcDeliveryControlWhetherFCanCreateABubble, validates the actual E sequence
+  cupboard -> box front flap -> wand. It uses AdoptViewPose for approach positions, so it does NOT
+  prove the new walked approaches are collision-free. This plan deliberately tests that missing part.
+- ToyCabinet prefab and ChildhoodRoomInteractionBinder retain the complete Motion hierarchy paths
+  used here; the current scene has its toy cabinet at (-.325,.015,5.6758494), scale1.1.
+  The right-door target is chosen because the wand's x=-.0697 lies right of the cabinet center x=-.325.
+  Both leaves are paired: E one should open both. If the real ray hits the left door instead, inspect
+  the returned firstCollider and use its complete observed hierarchy; never invoke TryInteract.
+- The mirror is side-mounted on the east wall, normal +X. Stand (2.2,-.45) and aim its collider;
+  distance is about2.48 m, inside the authored3.5 m room interaction distance.
+
+Walking route assumptions and risks
+- Main corridor: spawn -> (0,-2) -> (-.0697,2.4) -> (-.0697,4.44835).
+  Return: (-.0697,4.89835) -> (-.0697,2.4) -> (-.0697,-.45) -> (2.2,-.45).
+- The older source bounds place the bed west of x-2.245, study furniture east of x1.4555/z3.682,
+  and cabinet front at z~5.248. Room center is mostly rug. These support the candidate route, but
+  actual current mesh/door colliders and runtime rigidbody contacts must still be tested.
+- CP03 is the narrowest approach: room capsule radius.3, skin.08. z4.89835 is only~.35 m in
+  front of the cabinet's closed bounds. Open leaves swing outward; central clearance may differ.
+  If walking stalls, log the collider and actual body position; choose a nearby reachable X/Z and
+  repeat a real ray test. Do NOT use the older test's teleport, disable collision, or move furniture.
+- Small waypoint tolerances may expose a very-low-frame-rate overshoot in roomWalk (fixed full W).
+  Stop/resume with a slightly wider tolerance only if position logs show oscillation rather than
+  a collision. Keep actual first-hit ray checks unchanged.
+- Captures are asynchronous; wait for Status screenshot fileExists/fileBytes and inspect pixels.
+  Metadata is request-time state, not a guaranteed GPU frame. Do not call an unobserved shot a pass.
+
+Input scope
+- roomWalk uses actual W through the production RoomMotor and collision controller.
+- roomAim/roomInteract aim through harness yaw/private pitch + SyncCamera; this is orientation
+  assistance, not mouse-only play. Report the run as synthetic keyboard plus orientation setting.
+- No player translation/teleport, inventory assignment, direct door API, disabled collision,
+  time scaling, direct EnterSide call, or direct scene load appears in these steps.
+- RootJourneyQA.Begin must succeed in a fresh initialized Room/Child/Available-wand Play session.
+  Do not use this sequence on a scene that has already opened boxes or acquired the wand.

@@ -1,0 +1,35 @@
+Student room geometry QA — saved source, independent background Blender 5.2.3 LTS
+
+Source: ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend
+No source save was performed. SHA-256 before/after remained identical.
+Latest geometry-only rerun: 2026-10-22T21:18:09Z, 734 scene objects.
+Source SHA-256: bb3cf775d021f096866e8d8cb33889d397fa074d62e0a5774a6084273134f029.
+Evidence: Blender_GeometryQA.json. Blender_Interior.png is the earlier visual review
+(Camera_Interior, 1000 x 857, Cycles 32 samples, roof visible); this rerun did not render.
+Final three weight world AABBs: .25 x .25 x .27999997 m in Blender, equivalent to
+Unity .25 wide x .28 high x .25 deep. Original size restoration is present in main source.
+All seven pickups have zero >2 mm AABB penetration candidates and zero evaluated
+BVH surface intersections against other visible exported room meshes.
+
+Seven independent pickup meshes all pass:
+- game_console root (4.10,5.09,.898): all five footprint samples rest above Student_Study_WritingDesk_Top; evaluated bottom gap .00299 m.
+- lighter root (4.27,5.49,.898): same tabletop, five samples, gap .00299 m.
+- student_weight_1/2/3 roots X -4.44, Y -3.85/-3.345/-2.84, Z1.22436: all five samples each rest above Child_GameCabinet_Body, top Z1.22236; evaluated gap .00199 m.
+- baseball_bat and suitcase: five samples each above Floor_OakPlanks, gap .00199 m.
+- Evaluated world-space BVH surface intersections against other visible room meshes: zero for every pickup. These deliberate 2–3mm support gaps are not penetration.
+
+Source coordinates use Blender X/Y horizontal and Z vertical; Unity = Blender (X,Z,Y).
+Room furniture extents (Blender horizontal XY):
+Bed X[-4.545,-2.015],Y[2.091,5.791].
+Study assembly X[1.886,4.411],Y[3.413,6.084]. Its combined AABB includes both desk arms and decor; use actual collider shapes for walk clearance.
+Desk chair X[2.771,3.358],Y[4.083,4.657].
+West supply cabinet X[-4.739,-4.172],Y[-4.121,-2.569],top Z1.22236.
+West bookcase X[-4.749,-4.281],Y[-5.909,-4.246].
+Wardrobe X[3.239,4.559],Y[-5.976,-5.205].
+North archive X[-.86,1.16],Y[5.36,6.0],top Z1.655.
+
+Interior render visually inspected: roof is present, room shell appears continuous, bed/archive/desk/plant and reflective mirror read clearly; no obvious visible furniture or pickup surface penetration. The view does not expose all seven pickups closely, so it complements rather than replaces the geometric checks and Unity reachability tests.
+
+QA method correction: background evaluated_get on a globally viewport-disabled roof initially returned stale identity placement. 81_GeometryOnly.py and corrected 80 temporarily enable viewport evaluation only in the background process before building BVHs. The final report contains no such false roof intersections. Source hide flags were never saved.
+
+Unity runtime still needs actual movement, reach/raycast, inventory hiding, mirror transitions, dynamic weight landing/pushing/recollection checks. Source geometry alone cannot certify controller navigation or imported collision setup.

@@ -1,0 +1,7 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || scene.isDirty)throw new System.Exception("Require clean formal Level03");
+var capture=typeof(MirrorOfLife.Editor.AdultRoomTemplateVerification).GetMethod("Capture",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+var before=(Newtonsoft.Json.Linq.JObject)capture.Invoke(null,new object[]{"Baseline"});
+System.IO.File.WriteAllText("Documentation/Verification/AdultSlippers_20261024/Before_Core.json",before.ToString());
+System.IO.File.Copy(scene.path,"Documentation/Verification/AdultSlippers_20261024/Level03_Before.unity.txt",false);
+return new {scene=scene.path,records=((Newtonsoft.Json.Linq.JObject)before["objects"]).Count};

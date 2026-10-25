@@ -1,0 +1,91 @@
+Revision2 layout review - planned transforms, not completed model acceptance
+2026-10-24. Read-only source/manifest review; no Live or Assets operations.
+User-authorized additions: reclining chair, wheelchair, larger desk.
+V1 evidence and original template file remain unchanged.
+
+DESK
+V1 actual WritingDesk_Top bounds:
+  X[-6.370829105,-5.385228634], Y[.729999959,.800000012], Z[5.622401714,8.148001671].
+The previously quoted Xmax -5.380916595 belongs to the full desk INCLUDING handles.
+Fixed anchor = (UnityX=-6.370829105, UnityZ=8.148001671), with no height translation.
+Uniform horizontal factor1.2 and height factor1.0:
+  x' = -6.370829105 +1.2*(x+6.370829105)
+  y' = y
+  z' = 8.148001671 +1.2*(z-8.148001671)
+New actual tabletop bounds:
+  X[-6.370829105,-5.188108540], Z[5.117281723,8.148001671], topY=.800000012.
+New tabletop plan size1.182720566 x3.030719948m; horizontal area grows44%, not20%.
+Full desk including handles reaches X approximately-5.182934094.
+17original WritingDesk_* mesh objects share this one world affine transform.
+Do not double-apply by scaling Desk_Main and its children separately.
+
+Both original projection blocks remain fully supported without moving their roots/home values:
+  Long at(-5.85,.86,6.10), footprint X[-6.25,-5.45],Z[5.875,6.325].
+  Longer at(-5.85,.86,7.65), footprint X[-6.25,-5.45],Z[7.425,7.875].
+Minimum unchanged rear margin for Longer remains.273m; front-X margin increases to.262m.
+Their mesh/TRS, Collider, projection scales and5m/6.25m gameplay stay unchanged.
+
+Original white chair +X.24 gives bounds:
+  X[-5.073247204,-4.499251614], Z[6.652290344,7.238711357], height unchanged.
+Gap from new tabletop front edge to chair is.114861m, about.109687m from handles.
+Original pickup standing roots(-4.30,.05,6.10) and(-4.30,.05,7.65) remain clear of chair.
+Existing Elder_DeskLamp geometry remains on enlarged top and requires no translation.
+Do not treat its unusual parent origin as its actual footprint; use child mesh bounds.
+
+NEW FURNITURE AND EXISTING DECOR
+Planned recliner full envelope X[3.75,4.95],Z[5.8,8.45], front toward-Z/Blender-Y.
+It clears mirror-frame maxX3.57 by.18m and rear interior wallZ8.6455 by.1955m.
+Full geometry must remain inside the stated envelope, including inclined headrest and legs.
+It has only.05m separation from reserved mirror-zone edgeX3.7; do not add protruding feet
+or collision outside that edge. Treat it as static furniture, with no new interaction.
+
+V1 floor-lamp base overlaps that recliner envelope by.05m if retained atX5.15.
+Accepted correction: entire Elder_FloorLamp_Root +X.15 -> root(5.30,0,7.60) in Unity.
+New base X[5.05,5.55],Z[7.35,7.85]; clears recliner by.10m and right wall by.11625m.
+The lamp shade can overhang above the recliner: verify actual headrest height in final geometry.
+
+Tea table moves from(4.30,0,5.65) to(4.30,0,4.95), including all child cup/pot parts.
+Top envelope X[3.92,4.68],Z[4.57,5.33],topY.62.
+Actual v1 right bookshelf Case is X[5.039992,5.530008],Z[4.750003,6.449998].
+Tea table clears it horizontally by about.36m; recliner clears it by.08999m.
+These thin furniture gaps are not intended as player passages; approach from room centre.
+Door reserved areaZmax4.5 has.07m separation from tea-table front. Keep the existing open
+route through doorway centreZ3.7 and toward negativeX; do not assume every reserved-area
+edge is a safe capsule-centre position.
+
+Planned wheelchair full envelope X[-4,-3],Z[2.15,3.50],height1.1,front toward+Z/Blender+Y.
+Bed ends atZ1.721751, giving.428249m to wheelchair. This is narrower than the player's
+.60m capsule diameter: it is NOT a through-passage behind the parked wheelchair.
+Both side routes remain available; use Z4.0 to go from centre to left desk.
+No existing declared furniture Collider AABB overlaps the planned wheelchair envelope.
+Keep rear handles/front footplates within the full stated envelope; no new gameplay is needed.
+
+Reading rug revision is visual-only: centre(4.35,0,7.0), depth scale1.18, no Collider.
+Do not enlarge rug collision or change floor height.
+
+PROVISIONAL OFFLINE WALK CHECK
+File-based transform simulation used all v1 declared mesh-collider bounds, removed old
+reading armchair, transformed desk/chair/table/lamp, and added conservative solid boxes for
+the planned recliner and wheelchair. Capsule radius.30, grid spacing.10m.
+7417grid cells connected to proposed spawn(3.85,.05,3.70).
+All four unchanged standing roots, mirror return(0,4.60), mirror near(0,7.70),
+and waypoint(-4.30,4.0) remain clear and connected. All three manifest reserved rectangles
+remain free of proposed solid furniture. This is layout reasoning from proposed envelopes,
+NOT acceptance of a new Blender mesh or actual Unity physics.
+
+TEMPLATE INHERITANCE EXCEPTION
+All94 original template mesh/UV/modifier/material hashes must remain unchanged;93 export.
+Exactly17 WritingDesk_* meshes may change world matrix by common planar1.2 delta after M.
+Chair_Desk may change world matrix only by +X.24. Remaining76 original mesh transforms
+continue to equal M*originalMatrix. The template file itself stays unchanged.
+Do NOT describe this revision as all94world transforms rigid-only: desk scaling is an
+explicit user-authorized exception. No blanket permission for other non-rigid changes.
+Revision2/audit_template.py validates exact exceptions against frozen v1 source records,
+not merely values asserted by the new report. It writes only Revision2/Template_QA.json.
+
+FINAL HANDOFF REMINDERS
+V2manifest must declare revision2, new table bounds and Revision2 inheritance report path.
+New furniture may change node/Collider counts; recompute rather than retaining v1's346/78.
+Four root relocations, homePosition policy, book/bat normalized visuals, floor/mirror policy,
+and old exact retirement paths should remain unchanged. No new furniture animation requested.
+Keep v1 model/export/QA backup. Run final geometry/render/Unity verification against v2files.

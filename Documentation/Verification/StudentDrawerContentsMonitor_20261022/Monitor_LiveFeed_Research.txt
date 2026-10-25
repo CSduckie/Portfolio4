@@ -1,0 +1,63 @@
+READ-ONLY research handoff: student computer screen shows the same live mirror image
+2026-10-22. No Unity/Blender live calls or production changes by this agent.
+Implementation owner is the separate project-function chat designated by the parent.
+
+Recommended minimum
+Reuse GameSession.mirrorCamera.targetTexture through a new, dedicated screen renderer and small binding component. Do not create another Camera or RenderTexture, call Camera.Render, blit/copy the texture, change the existing mirror material, or modify LabPresentation/MirrorTransition. The screen is a passive second consumer of the existing texture.
+Use a simple explicit-UV quad over the existing display, with a dedicated URP Unlit material. Keep the original screen as the dark backing. Remove/disable the nine original StudentV2_Screen_* decorative mesh overlays so they do not obscure the live picture. Parent owns those source edits.
+Attach the new display under the monitor/display anchor so it follows future desk/monitor moves. It is decorative only: no Collider, LabInteractable, inventory, input, or gameplay links. Render/receive shadows off; keep the existing room layer and renderingLayerMask bit 4.
+
+Existing code and texture
+- Assets/_MirrorOfLife/Scripts/Runtime/Presentation/LabPresentation.cs: SyncMirrorView(), lines 95-109. It copies the current side camera composition to the mirror camera, preserves that camera's targetTexture, and enables it only in Room or during transition. Do not change this ownership or enabled state.
+- Assets/_MirrorOfLife/Scripts/Runtime/Presentation/MirrorTransition.cs: public static Rect FitView(float imageAspect,float viewAspect), lines 63-68. This is the same centered crop already used by the physical mirror and unfolding sheet.
+- Assets/_MirrorOfLife/Scripts/Runtime/Presentation/PlacementMirrorPreview.cs: LateUpdate, lines 61-66. Existing example of a second consumer: reads mirrorSurface.lossyScale ratio, references the SAME targetTexture, and applies FitView without another camera.
+- Assets/_MirrorOfLife/Art/RenderTextures/RT_Mirror.renderTexture: GUID 305ebc4fa71dd7641b1c7ec4742597e0, 1920x1080, bilinear, clamp, no dynamic scale. Reuse the runtime camera target reference instead of hardcoding this asset, so a legitimate target replacement propagates automatically. Do not change its resolution/filter/wrap/settings.
+- Assets/_MirrorOfLife/Art/Materials/M_MirrorFeed.mat: existing URP Unlit material, texture GUID above. Its saved negative UV scale belongs to the CUBE mirror's reversed front-face UVs. Do not assign this shared material or copy its negative transform onto a standard quad; create a dedicated screen material.
+
+Exact image aspect/crop (critical)
+The task asks for a proportionally smaller version of the MIRROR image, not an independently fitted full 16:9 texture.
+mirrorAspect = abs(session.projection.mirrorSurface.lossyScale.x / session.projection.mirrorSurface.lossyScale.y).
+sourceCrop = MirrorTransition.FitView(mirrorAspect, session.sideCamera.aspect).
+The physical mirror currently measures 6.72 x 3.70, aspect 1.8162162162. The camera/RT native aspect is not necessarily identical to the mirror crop and may change with the game window.
+For a standard quad with UV(0,0)=bottom left, apply POSITIVE _BaseMap_ST=(sourceCrop.width,sourceCrop.height,sourceCrop.x,sourceCrop.y). This matches the mirror's final visible orientation while avoiding its cube-specific 180-degree UV correction. Test readable text/level direction in Play; do not add speculative vertical flips.
+Always use the same mirrorAspect to fit the visible quad into the monitor's inner display rectangle. scale=min(displayWidth/mirrorWidth,displayHeight/mirrorHeight). Quad width=mirrorWidth*scale; quad height=mirrorHeight*scale. Center it; leave small dark side/top bars as needed. Do not stretch to the entire monitor rectangle, and do not recrop to the monitor's own aspect.
+Equivalent physical ratio fit: if displayAspect>mirrorAspect, hold displayHeight and set width=height*mirrorAspect; otherwise hold width and set height=width/mirrorAspect.
+Use MaterialPropertyBlock on the dedicated renderer for _BaseMap/_BaseMap_ST, so neither the mirror material nor any original StudentRoom material is mutated. A component can refresh target/crop/fit during LateUpdate after the existing presentation update, or use a later DefaultExecutionOrder. It must not call SyncMirrorView itself or change camera fields.
+In Side mode the existing mirror camera normally stops rendering because the room is not visible. Keep that behavior. Returning to Room automatically resumes both mirror and screen on the same feed.
+
+Current monitor geometry, from UnityExport/Room_Layout.json
+Source: StudentV2_Monitor_Display
+Unity path: _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Gaming.001/StudentV2_Monitor_Display.001
+Display world bounds:
+ min (-4.6951255798, 1.0632500648, -1.2487492561)
+ max (-4.6911258698, 1.4982500076, -0.4512491822)
+ center (-4.6931257248, 1.2807500362, -0.8499992192)
+ width along world Z = 0.7975000739 m; height world Y = 0.4349999428 m; depth world X = 0.0039997101 m.
+Display faces the room along world +X. For a viewer looking toward -X, image-right is +Z and image-up is +Y.
+A live quad may sit approximately 0.5-1 mm beyond maxX, centered in Y/Z, so it does not z-fight with the original display. Derive from the current mesh/layout, not hardcoded old monitor height. Preserve the enlarged/lowered monitor body and stand.
+At the current mirror aspect, the fitted image is approx 0.790054 x 0.435000 m, scale about 0.1175676 of the large mirror. The unused horizontal margin is about 3.723 mm on each side. A small intentional inset for the display's bevel is fine if the entire image scales uniformly.
+
+UV audit
+Source authoring file ArtSource/SharedRoom/Student/Revision20261022/Study/build_study_revision.py:
+ mesh() lines 59-62 creates meshes with Mesh.from_pydata; box() lines 69-77 constructs all six faces and applies a bevel.
+ Monitor_Display is created at line 282 through this box() function. There is no uv_layers creation in this module or the searched student authoring scripts. Therefore a replacement texture should not depend on existing useful UV coordinates; inspect imported mesh.uv if reusing the old mesh. An explicit quad has predictable orientation and prevents a repeated/blank texture across the beveled six-sided display.
+The original screen image is geometry, not a bitmap:
+ StudentV2_Screen_MountainBack
+ StudentV2_Screen_Platform
+ StudentV2_Screen_Player
+ StudentV2_Screen_PixelCloud_0
+ StudentV2_Screen_PixelCloud_1
+ StudentV2_Screen_PixelCloud_2
+ StudentV2_Screen_Paused
+ StudentV2_Screen_Continue
+ StudentV2_Screen_Save
+All are beneath the same StudentV2_Gaming exported path. StudentV2_Monitor_Brand is below the image and should stay.
+
+Minimum live acceptance, for the implementation owner
+1. Camera count, all existing camera serialized settings, targetTexture identity, and _MirrorWorld snapshot unchanged. Original render texture and M_MirrorFeed asset hashes unchanged; seven pickup roots unchanged.
+2. Dedicated screen renderer samples ReferenceEquals(session.mirrorCamera.targetTexture); no new RenderTexture exists. Its shared material is a distinct dedicated material. Original materials remain unchanged.
+3. Screen image physical aspect equals current mirror physical aspect within tolerance, crop equals FitView(mirrorAspect,sideCamera.aspect), and it lies inside the monitor frame without overlay text or z-fighting.
+4. During normal Room play, visible moving 2D content matches the mirror simultaneously. Confirm orientation with an asymmetric scene/character, not a blank image. One normal mirror round trip preserves the existing transition; no need to alter or rerun unrelated mechanics.
+5. Two window/aspect configurations if practical: the crop follows existing mirror presentation and the screen remains proportionate, with letterboxing rather than distortion. Do not change global quality/AA/lighting as part of this display feature.
+
+This research intentionally adds no production script and makes no claim of completed Unity runtime verification.

@@ -1,0 +1,48 @@
+{
+    "mode": "AdultSelfAudit_Baseline_20261015",
+    "result": "Failed(Child)",
+    "passed": 3,
+    "failed": 4,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.AdultCheckpointAuditPlayTests.ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint",
+            "result": "Failed",
+            "message": "  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultInteractionAuditPlayTests.ClosedDoorDoesNotOfferNearbyGlassThatTheBatCannotReach",
+            "result": "Failed",
+            "message": "  A pane behind the closed gate must not advertise an E interaction that always fails.\r\n  Expected: null\r\n  But was:  <UpperArch_RightGlass (MirrorOfLife.AdultBreakableGlass)>\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.ABookShadowCannotBeRemovedUnderJayButCanBeSwitchedOffAndRestoredFromSafeGround",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.AuthoredRoomToolsAndBothBookStationsAreReachableByTheInteractionRay",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd",
+            "result": "Failed",
+            "message": "  The bat must reach the first glass from the high landing.\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests.DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen",
+            "result": "Failed",
+            "message": "  Jay must actually leave the doorway before checking the suitcase closure guard.\r\n  Expected: greater than 202.099991f\r\n  But was:  200.899994f\r\n"
+        }
+    ]
+}

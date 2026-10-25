@@ -1,0 +1,7 @@
+if(!UnityEditor.EditorApplication.isPlaying)throw new System.Exception("Play Mode required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var level=s.side.transform.parent.Find("Level01_Child");
+var cp=level.Find("Checkpoint_TownMarket").GetComponent<MirrorOfLife.CheckpointPoint>();
+var checkpoint=new{activated=cp.IsActivated,count=cp.ActivationCount,position=s.checkpoints.CurrentPosition.ToString()};
+s.side.Teleport(new UnityEngine.Vector3(291f,3.06f,40));s.side.Tick(0f,false,.02f);
+return new{checkpoint=checkpoint,grounded=s.side.Grounded,schoolGoal=level.Find("Section_02/SchoolNPC").position.ToString()};

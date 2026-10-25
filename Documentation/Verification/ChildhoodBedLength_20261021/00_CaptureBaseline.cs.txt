@@ -1,0 +1,120 @@
+// execute_code method body. CodeDom-compatible lambdas; no local functions.
+// Run ONLY after the gameplay/AA chat has handed Unity back, before copying the new StaticRoom FBX.
+// Reads Unity; writes evidence under Documentation only. Does not save/import/mutate the scene.
+bool finalComparison=false;
+string folder="E:/Portfolio4/Documentation/Verification/ChildhoodBedLength_20261021";
+string baselinePath=System.IO.Path.Combine(folder,"Unity_Baseline.json");
+System.Action<bool,string> require=(ok,message)=>{if(!ok)throw new System.InvalidOperationException(message);};
+require(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode && !UnityEditor.EditorApplication.isCompiling,"Require stopped Edit Mode after ownership handoff and compilation.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity","Expected Level1TestScene.");
+require(finalComparison || !System.IO.File.Exists(baselinePath),"Baseline exists; do not overwrite the approved post-gameplay baseline.");
+require(!finalComparison || System.IO.File.Exists(baselinePath),"Capture the baseline first.");
+var roots=scene.GetRootGameObjects();var all=roots.SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+var components=all.SelectMany(t=>t.GetComponents<UnityEngine.Component>()).Where(c=>c!=null).ToArray();
+System.Func<UnityEngine.Transform,string> pathOf=t=>{
+    var names=new System.Collections.Generic.List<string>();
+    for(var p=t;p!=null;p=p.parent){
+        var siblings=p.parent==null?roots.Select(r=>r.transform).ToArray():p.parent.Cast<UnityEngine.Transform>().ToArray();
+        var same=siblings.Where(x=>x.name==p.name).ToArray();names.Add(p.name+(same.Length>1?"["+System.Array.IndexOf(same,p)+"]":""));
+    }
+    names.Reverse();return string.Join("/",names.ToArray());
+};
+System.Func<UnityEngine.Component,string> key=c=>pathOf(c.transform)+"::"+c.GetType().FullName+"["+System.Array.IndexOf(c.gameObject.GetComponents(c.GetType()),c)+"]";
+System.Func<UnityEngine.Object,string> reference=o=>{
+    if(o==null)return "null";string p=UnityEditor.AssetDatabase.GetAssetPath(o);
+    if(!string.IsNullOrEmpty(p)){string guid;long id;return UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out guid,out id)?"asset:"+p+"#"+guid+":"+id:"asset:"+p+"#"+o.name;}
+    var c=o as UnityEngine.Component;if(c!=null)return "scene:"+key(c);
+    var g=o as UnityEngine.GameObject;if(g!=null)return "scene:"+pathOf(g.transform)+"::GameObject";
+    return "object:"+o.GetType().FullName+":"+o.name;
+};
+System.Func<UnityEngine.Object,Newtonsoft.Json.Linq.JObject> capture=o=>{
+    var raw=Newtonsoft.Json.Linq.JObject.Parse(UnityEditor.EditorJsonUtility.ToJson(o));
+    foreach(var p in raw.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p=>p.Name=="instanceID").ToArray())p.Value=0;
+    var refs=new Newtonsoft.Json.Linq.JObject();var so=new UnityEditor.SerializedObject(o);var it=so.GetIterator();
+    while(it.Next(true))if(it.propertyType==UnityEditor.SerializedPropertyType.ObjectReference)refs[it.propertyPath]=reference(it.objectReferenceValue);
+    return new Newtonsoft.Json.Linq.JObject{["type"]=o.GetType().FullName,["raw"]=raw,["refs"]=refs};
+};
+System.Func<UnityEngine.Vector3,Newtonsoft.Json.Linq.JArray> vec=v=>new Newtonsoft.Json.Linq.JArray(v.x,v.y,v.z);
+System.Func<UnityEngine.Matrix4x4,Newtonsoft.Json.Linq.JArray> matrix=m=>{
+    var value=new Newtonsoft.Json.Linq.JArray();for(int row=0;row<4;++row)value.Add(new Newtonsoft.Json.Linq.JArray(m[row,0],m[row,1],m[row,2],m[row,3]));return value;
+};
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Matrix4x4> readMatrix=t=>{
+    var m=new UnityEngine.Matrix4x4();for(int row=0;row<4;++row)for(int column=0;column<4;++column)m[row,column]=(float)t[row][column];return m;
+};
+System.Func<UnityEngine.Bounds,Newtonsoft.Json.Linq.JObject> pack=b=>new Newtonsoft.Json.Linq.JObject{["min"]=vec(b.min),["max"]=vec(b.max),["size"]=vec(b.size)};
+System.Func<UnityEngine.Transform,UnityEngine.Bounds> bounds=t=>{
+    bool first=true;var b=new UnityEngine.Bounds();
+    foreach(var f in t.GetComponentsInChildren<UnityEngine.MeshFilter>(true))if(f.sharedMesh!=null)
+        foreach(var v in f.sharedMesh.vertices){var point=f.transform.TransformPoint(v);if(first){b=new UnityEngine.Bounds(point,UnityEngine.Vector3.zero);first=false;}else b.Encapsulate(point);}
+    require(!first,"No mesh vertices under "+pathOf(t));return b;
+};
+System.Func<UnityEngine.Vector3,float> maxAbs=v=>UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(v.x),UnityEngine.Mathf.Abs(v.y),UnityEngine.Mathf.Abs(v.z));
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Bounds> sourceBounds=t=>{
+    var lo=t["min"];var hi=t["max"];var b=new UnityEngine.Bounds();
+    b.SetMinMax(new UnityEngine.Vector3((float)lo[0],(float)lo[2],(float)lo[1]),new UnityEngine.Vector3((float)hi[0],(float)hi[2],(float)hi[1]));return b;
+};
+var source=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Source_BedLength.json")));
+require((bool)source["success"] && (bool)source["allOtherObjectWorldMatricesUnchanged"],"Source did not validate.");
+var allowedNames=new[]{"Bed_Main","Child_Rug_Base","Child_Rug_BlueField","Child_Rug_BubblePrint","Child_Rug_RampPrint","Child_Rug_SmallBubblePrint","Child_Rug_SquarePrint"};
+require(new System.Collections.Generic.HashSet<string>(allowedNames).SetEquals(((Newtonsoft.Json.Linq.JObject)source["changedRoots"]).Properties().Select(p=>p.Name)),"Source root change set must be exactly bed plus six rugs.");
+var staticRoom=all.Single(t=>t.name=="StaticRoom" && t.parent!=null && t.parent.name=="_ChildhoodRoom_Model");
+var layout=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("E:/Portfolio4/ArtSource/SharedRoom/Childhood/UnityFullRoom/Room_Layout.json"));
+var targets=new System.Collections.Generic.Dictionary<string,UnityEngine.Transform>();
+foreach(string name in allowedNames){
+    var spec=layout["objects"].Children<Newtonsoft.Json.Linq.JObject>().Single(p=>(string)p["sourceName"]==name);
+    targets[name]=staticRoom.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name==(string)spec["exportName"]);
+}
+if(!finalComparison){
+    var b=bounds(targets["Bed_Main"]);var expected=sourceBounds(source["before"]);
+    require(maxAbs(b.min-expected.min)<.003f && maxAbs(b.max-expected.max)<.003f,"Bed is no longer the pre-lengthening baseline; do not capture after import.");
+}
+var objects=new Newtonsoft.Json.Linq.JObject();
+foreach(var t in all){
+    require(UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject)==0,"Missing script: "+pathOf(t));
+    objects[pathOf(t)+"::GameObject"]=capture(t.gameObject);
+    foreach(var c in t.GetComponents<UnityEngine.Component>())if(c!=null)objects[key(c)]=capture(c);
+}
+var rootPoses=new Newtonsoft.Json.Linq.JObject();
+foreach(var p in targets)rootPoses[p.Key]=new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(p.Value),["transformKey"]=key(p.Value),
+    ["worldMatrix"]=matrix(p.Value.localToWorldMatrix),["worldBounds"]=pack(bounds(p.Value))};
+var nativeGetter=typeof(UnityEngine.RenderSettings).GetMethod("GetRenderSettings",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static,null,System.Type.EmptyTypes,null);
+require(nativeGetter!=null,"Native RenderSettings accessor unavailable.");
+var renderSettings=nativeGetter.Invoke(null,null) as UnityEngine.Object;require(renderSettings!=null,"Native RenderSettings unavailable.");
+var materials=new Newtonsoft.Json.Linq.JObject();
+var protectedFiles=new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+foreach(var r in components.OfType<UnityEngine.Renderer>())foreach(var material in r.sharedMaterials){
+    require(material!=null,"Missing material: "+pathOf(r.transform));string id=reference(material);if(materials[id]==null)materials[id]=capture(material);
+    string p=UnityEditor.AssetDatabase.GetAssetPath(material);if(!string.IsNullOrEmpty(p)&&p.EndsWith(".mat",System.StringComparison.OrdinalIgnoreCase))protectedFiles.Add(p);
+}
+foreach(var animator in components.OfType<UnityEngine.Animator>())if(animator.runtimeAnimatorController!=null){
+    string p=UnityEditor.AssetDatabase.GetAssetPath(animator.runtimeAnimatorController);if(!string.IsNullOrEmpty(p))protectedFiles.Add(p);
+}
+string project=System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+foreach(string path in new[]{"Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity","ProjectSettings/GraphicsSettings.asset","ProjectSettings/QualitySettings.asset"})protectedFiles.Add(path);
+foreach(string folderPath in new[]{"Assets/Settings","Assets/_MirrorOfLife/Data/Rendering","Assets/_MirrorOfLife/Art/Rendering","Assets/_MirrorOfLife/Data/Lighting","Assets/_MirrorOfLife/Scripts","Assets/_MirrorOfLife/Art/ChildhoodRoom/Shaders"}){
+    string absolute=System.IO.Path.Combine(project,folderPath);if(!System.IO.Directory.Exists(absolute))continue;
+    foreach(string file in System.IO.Directory.GetFiles(absolute,"*",System.IO.SearchOption.AllDirectories)){
+        string extension=System.IO.Path.GetExtension(file).ToLowerInvariant();
+        if(new[]{".asset",".cs",".asmdef",".asmref",".shader",".hlsl",".compute",".cginc"}.Contains(extension))protectedFiles.Add(file.Substring(project.Length+1).Replace('\\','/'));
+    }
+}
+System.Func<string,string> hash=p=>{using(var sha=System.Security.Cryptography.SHA256.Create())using(var input=System.IO.File.OpenRead(p))return System.BitConverter.ToString(sha.ComputeHash(input)).Replace("-","").ToLowerInvariant();};
+var hashes=new Newtonsoft.Json.Linq.JObject();
+foreach(string path in protectedFiles.OrderBy(p=>p)){
+    string absolute=System.IO.Path.Combine(project,path);require(System.IO.File.Exists(absolute),"Protected asset missing: "+path);
+    hashes[path]=hash(absolute);if(System.IO.File.Exists(absolute+".meta"))hashes[path+".meta"]=hash(absolute+".meta");
+}
+var result=new Newtonsoft.Json.Linq.JObject{["schema"]=1,["utc"]=System.DateTime.UtcNow.ToString("o"),["scene"]=scene.path,["sceneDirty"]=scene.isDirty,
+    ["unityMutation"]=false,["objects"]=objects,["allowedRootPoses"]=rootPoses,["renderSettings"]=capture(renderSettings),["materials"]=materials,["protectedFileHashes"]=hashes,
+    ["allowedTRSPaths"]=new Newtonsoft.Json.Linq.JArray(targets.Values.Select(t=>pathOf(t)).OrderBy(p=>p)),["furnitureCount"]=components.OfType<MirrorOfLife.AnimatedRoomFurniture>().Count()};
+// Normalize live float values before comparison with parsed JSON numbers; no tolerance is weakened.
+result=Newtonsoft.Json.Linq.JObject.Parse(result.ToString(Newtonsoft.Json.Formatting.None));
+System.IO.Directory.CreateDirectory(folder);
+if(!finalComparison){
+    System.IO.File.WriteAllText(baselinePath,result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+    return Newtonsoft.Json.JsonConvert.SerializeObject(new{success=true,baseline=baselinePath,objects=all.Length,records=objects.Count,allowedRoots=targets.Count,
+        furniture=components.OfType<MirrorOfLife.AnimatedRoomFurniture>().Count(),protectedFiles=hashes.Count,unityMutation=false},Newtonsoft.Json.Formatting.Indented);
+}
+// FINAL_COMPARISON_TAIL
+throw new System.InvalidOperationException("Use 90_CompareBaseline.cs.txt for final comparison.");

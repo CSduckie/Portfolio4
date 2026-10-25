@@ -1,0 +1,7 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var rows=new System.Collections.Generic.List<object>();
+foreach(var b in s.projection.blocks){var mesh=b.GetComponent<UnityEngine.MeshCollider>();rows.Add(new{name=b.name,id=b.blockId,mesh=mesh!=null&&mesh.sharedMesh!=null?mesh.sharedMesh.name:"none",localScale=b.transform.localScale.ToString(),localRotation=b.transform.localEulerAngles.ToString()});}
+var town=s.side.transform.parent.Find("_ChildTown_Level01");var fences=new System.Collections.Generic.List<object>();
+foreach(UnityEngine.Transform t in town)if(t.name.Contains("Fence"))fences.Add(new{name=t.name,position=t.position.ToString()});
+return new{blocks=rows,fences=fences,dirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty,runInBackground=UnityEngine.Application.runInBackground};

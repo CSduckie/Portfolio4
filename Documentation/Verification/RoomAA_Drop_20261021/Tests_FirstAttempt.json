@@ -1,0 +1,98 @@
+{
+    "mode": "Unity",
+    "result": "Failed(Child)",
+    "passed": 7,
+    "failed": 10,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.HeldRotationPlayTests.ReturningWithCRecoversTheOriginalNonIdentityHomeOrientation",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MirrorStoredBlockPlayTests.ConfirmedStorageHidesTheRoomObjectButKeepsItsStablePreviewAndPublishedShape",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MirrorStoredBlockPlayTests.HiddenStoredSourcesStillRejectAnotherPieceInTheirCellButAllowTouchingAdjacentCells",
+            "result": "Failed",
+            "message": "  Expected: False\r\n  But was:  True\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.MirrorStoredBlockPlayTests.RepickingCancellationAndPuzzleResetRestoreStoredBlocksWithoutErasingProgress",
+            "result": "Failed",
+            "message": "  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.MirrorStoredBlockPlayTests.RoomReturnEjectsEveryStoredBlockOutwardWithoutPenetratingTheMirrorOrPlayer",
+            "result": "Failed",
+            "message": "  Expected: 2\r\n  But was:  1\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.OrdinaryHeldBlockHasNoProjectionUntilPlacementAndRepickingOnlyHidesThatBlock",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.PlacementTransitionPlayTests.ConfirmingTheReadyBoardRestoresTheSavedViewAndKeepsSideActorsPausedWhileThePlatformFalls",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.PlacementTransitionPlayTests.DisablingTheTransitionDuringUnfoldReturnsTheBlockAndCleansEveryView",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.PlacementTransitionPlayTests.PlacementUsesTheMirrorAlignmentAndUnfoldWithoutEnteringOrPublishingTheWorld",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.PlacementTransitionPlayTests.RealCCancelsTheUnfoldingEntranceAndRestoresTheOriginalRoomView",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.ACloseWallRejectsXWithoutReleasingTheClippedHeldObjectThroughIt",
+            "result": "Failed",
+            "message": "SetUp :   Expected: 3\r\n  But was:  5\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.CAndXOnTheSameInputFrameReturnsHomeInsteadOfDroppingNearby",
+            "result": "Failed",
+            "message": "SetUp :   Expected: 3\r\n  But was:  5\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.DisabledOptInSideModeAndPlacementDoNotAllowXToReleaseAHeldBlock",
+            "result": "Failed",
+            "message": "SetUp :   Expected: 3\r\n  But was:  5\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.DroppingOneHeldBlockLeavesAnotherStoredBlockAndItsPublishedPlatformIntact",
+            "result": "Failed",
+            "message": "SetUp :   Expected: 3\r\n  But was:  5\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.RealSquareAndTriangleCanDropWithXLandAndBePickedUpAgainWithE",
+            "result": "Failed",
+            "message": "SetUp :   Expected: 3\r\n  But was:  5\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.RepeatedDropAndRepickNeverRewritesTheOriginalHome",
+            "result": "Failed",
+            "message": "SetUp :   Expected: 3\r\n  But was:  5\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem",
+            "result": "Failed",
+            "message": "  Use the actual scene's small room blocks.\r\n  Expected: 0.33750000596046448d +/- 0.0030000000260770321d\r\n  But was:  0.0d\r\n"
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity") throw new System.Exception("Wrong scene");
+var level=UnityEngine.GameObject.Find("_MirrorWorld/Level02_Student");
+var rows=new System.Collections.Generic.List<object>();
+System.Func<UnityEngine.Transform,string> path=null;
+path=t=>t.parent==null?t.name:path(t.parent)+"/"+t.name;
+foreach(var t in level.GetComponentsInChildren<UnityEngine.Transform>(true)) {
+ var cs=t.GetComponents<UnityEngine.Component>(); var types=new System.Collections.Generic.List<string>();
+ foreach(var c in cs) if(c!=null) types.Add(c.GetType().FullName);
+ var box=t.GetComponent<UnityEngine.BoxCollider>();
+ var ren=t.GetComponent<UnityEngine.Renderer>();
+ rows.Add(new{path=path(t),position=t.position,scale=t.lossyScale,active=t.gameObject.activeSelf,layer=t.gameObject.layer,types=types.ToArray(),box=box==null?null:new{center=box.bounds.center,size=box.bounds.size,trigger=box.isTrigger},renderer=ren==null?null:new{enabled=ren.enabled,center=ren.bounds.center,size=ren.bounds.size}});
+}
+var cameras=new System.Collections.Generic.List<object>();
+foreach(var root in scene.GetRootGameObjects()) foreach(var cam in root.GetComponentsInChildren<UnityEngine.Camera>(true)) cameras.Add(new{path=path(cam.transform),position=cam.transform.position,ortho=cam.orthographicSize,far=cam.farClipPlane,mask=cam.cullingMask});
+var output=new {scene=scene.path,dirty=scene.isDirty,objects=rows,cameras=cameras};
+var json=Newtonsoft.Json.JsonConvert.SerializeObject(output,Newtonsoft.Json.Formatting.Indented,new Newtonsoft.Json.JsonSerializerSettings{ReferenceLoopHandling=Newtonsoft.Json.ReferenceLoopHandling.Ignore});
+System.IO.File.WriteAllText("Documentation/Verification/StudentTownLevel02_20261023/Before/LiveLayout.json",json);
+return new {scene=scene.path,dirty=scene.isDirty,objects=rows.Count,cameras=cameras};

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a45c95cfac2e3b14ba7f49530f8f274b, type: 3}
+  m_Name: GameTuning_Prototype
+  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.GameTuning
+  ages:
+  - {fileID: 11400000, guid: 40aaa74a36db1994ab39dde9b8d1fdc0, type: 2}
+  - {fileID: 11400000, guid: 6611472962864904886ce69a5ce51c90, type: 2}
+  - {fileID: 11400000, guid: 0f445cb9d3376894b9821e0f7d0014ff, type: 2}
+  - {fileID: 11400000, guid: bc2c137574b004c4bbb72708ba0379a4, type: 2}
+  roomMoveSpeed: 4
+  mouseSensitivity: 0.12
+  interactionDistance: 3.5
+  mirrorAlignSeconds: 0.32
+  mirrorTravelSeconds: 0.62
+  mirrorRevealSeconds: 0.12
+  mirrorStandOff: 3.8
+  carryOffset: {x: 0.65, y: -0.9, z: 1.6}
+  heldRotationDegreesPerSecond: 90
+  placementDistance: 2.5
+  placementMinDistance: 0.6
+  placementMaxDistance: 5.5
+  placementScrollSpeed: 0.25
+  projectionMaxDistance: 6
+  projectionDepth: 0.6
+  gravity: 22
+  groundSeamHeight: 0.05
+  outOfBoundsY: -8
+  pauseSideWorldInRoom: 1
+  showDiagnostics: 1

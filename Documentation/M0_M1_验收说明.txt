@@ -1,0 +1,211 @@
+《镜中人生》M0 / M1 验收说明
+日期：2026-10-02
+范围：M0 开发准备、M1 基础系统；当前状态为开发验证完成后交付用户验收。
+这是基础系统测试场景，不是 M2 儿童故事关卡或完整游戏。
+
+一、打开与运行
+在 Unity Project 面板打开：
+Assets/_MirrorOfLife/Scenes/Prototype/TestScene.unity
+点击 Play，再点击 Game 画面开始操作。Esc 暂停并释放鼠标，Esc 再次恢复。
+原 SampleScene 保留；新场景已排在 Build Settings 首位。
+房间中的方块和测试代币是 M1 验收装置，不代表新增故事道具。
+
+二、操作
+3D：WASD 移动，鼠标观察，E 交互。
+手持投影：面向左桌前方长方块按 E 拾取；WASD 带到镜前，用站位和鼠标朝向调整镜中投影。对准镜面按 E 进入，投影固定为平台；按住 Q/Z 绕物体局部 Z 轴双向旋转，T/G 为 X 轴，F/H 为 Y 轴；C 将手持方块归还左桌并恢复拾取前朝向。
+旋转/打开：面向左桌后方对应方块按 E，再按一次反向切换。
+镜子：靠近房间正前方镜子，瞄准镜面，E 进入横版世界。
+2D：A/D 移动，Space 跳跃（仅学生与中年），Tab 回到房间。
+R：重置当前未完成谜题并回检查点；不重置已完成谜题、年龄或交付状态。
+Backspace：只回最近检查点，不重置机关。
+F6：验收专用，从检查点上方 5 单位跌落。
+F7：验收专用，进入关卡边界之外，所有年龄应回检查点。
+F6/F7 可通过 GameTuning.showDiagnostics 关闭。
+
+三、推荐验收顺序
+[ ] 1. 在 3D 房间移动并观察镜中 Jay。初始为儿童，右上角显示跳跃次数 0。
+[ ] 2. 操作左桌的“Rotate linked platform”和“Open linked lid”，观察镜中对应物体方向改变。
+[ ] 3. 面向左桌长方块按 E 拾取；走到镜前，横向移动和观察，镜中的琥珀色正交投影应实时跟随。前后距离变化不使投影缩放。
+[ ] 4. 将投影对准缺口并让顶部与地面接齐，再 E 进入。若投影会覆盖 Jay，进入被拒绝，已提交平台不应改变。C 归还手持物不会拆除已提交平台。
+[ ] 5. 进入后琥珀色投影具有真实碰撞，可以站立与步行。儿童和老年需把平台顶部对齐地面；这两种年龄仍不能跳跃。2D 不显示投射阴影或接触阴影。
+[ ] 6. 在任意位置 Tab 返回房间，等候，再 E 回镜中：位置、机关及右上角计时保持，2D 不在后台继续运动。
+[ ] 7. 到桥之前按 R：未完成的当前投影清除，方块回桌，Jay 回检查点。通过完成标记后，再 R 不会拆掉已完成投影；其他年龄投影和交付状态保留。
+[ ] 8. 在右桌取得测试代币（Acquire test token），再到 Delivery station 交付。切换空间、重置或成长后，代币不重新出现。
+[ ] 9. 通过桥和坡道，到达琥珀色成长门：儿童→学生→中年→老年。每个阶段只有到节点才成长，停留不会自动成长。
+[ ] 10. 学生落地后 Space 起跳、空中再按一次 Space，可二段跳；第三次无效。空中 Tab 往返不能刷新剩余次数。
+[ ] 11. 中年按测试配置单跳；儿童和老年禁跳，且不出现年龄主动技能。
+[ ] 12. 老年到斜坡前尝试前进：无拐杖不能上坡。Tab 回房，在右桌 Cane 处 E 使用，再回镜中可以上坡；仍不能跳跃。
+[ ] 13. 儿童或老年按 F6：超过安全落差后回最近检查点。学生和中年不受此项高度限制；F7 对所有年龄都会重置。
+[ ] 14. 最后老年路线显示 M1 完成提示。墓碑、完整人生叙事与结局镜头属于后续里程碑。
+
+四、可编辑配置（建议停止 Play 后修改，再运行验收）
+总配置：
+Assets/_MirrorOfLife/Data/Settings/GameTuning_Prototype.asset
+roomMoveSpeed：3D 速度，测试值 4。
+mouseSensitivity：鼠标灵敏度，测试值 0.12。
+interactionDistance：交互距离，测试值 3.5。
+gravity：重力，测试值 22。
+outOfBoundsY：通用越界高度，测试值 -8。
+pauseSideWorldInRoom：进入 3D 时暂停 2D 模拟，默认开启。
+showDiagnostics：验收诊断信息与 F6/F7 开关。
+
+年龄配置：
+Assets/_MirrorOfLife/Data/AgeProfiles/Age_Child.asset
+Assets/_MirrorOfLife/Data/AgeProfiles/Age_Student.asset
+Assets/_MirrorOfLife/Data/AgeProfiles/Age_Adult.asset
+Assets/_MirrorOfLife/Data/AgeProfiles/Age_Elder.asset
+
+字段                    儿童       学生       中年       老年
+moveSpeed               3          4.8        4          2.5
+jumpHeight              不适用     1.7        1.4        不适用
+实际跳跃次数            0          2          1          0
+maxSlope（度）          35         35         35         28（需拐杖）
+safeDrop                1.5        不启用     不启用     0.8
+limitHighFalls          开启       关闭       关闭       开启
+needsCaneForUphill       关闭       关闭       关闭       开启
+
+这些是用户同意采用的可调原型测试值，不是最终平衡参数。
+儿童/老年禁跳和学生二段跳属于已确认规则，代码保留约束；中年 maxJumps 可在 0–2 内调整。
+学生/中年不启用高度跌落限制；3D 探索不受 2D 年龄通行限制，保证找道具可达。
+用户本轮确认的超限响应：回最近检查点。
+修改数值时同时检查路线可达性；过小坡度可能使现有测试坡道不可通行。
+
+五、目录规范
+Assets/_MirrorOfLife/
+  Scenes/Prototype/               TestScene：后续功能统一开发与验收场景
+  Scripts/Runtime/Core/           年龄配置、会话状态、空间与成长协调
+  Scripts/Runtime/Player/         新输入系统封装、3D 与横版控制器
+  Scripts/Runtime/Interaction/    交互目标、选取与手持物件
+  Scripts/Runtime/Projection/     正交轮廓裁切、投影预览与平台网格/碰撞
+  Scripts/Runtime/World/          明确对象关联、机关状态、检查点、进度标记、暂停时钟
+  Scripts/Runtime/Presentation/   镜头、房间年龄表现、HUD、验收诊断
+  Scripts/Editor/                一次性场景构建器、Unity 测试结果记录
+  Prefabs/Player/                 Jay、第一人称控制器
+  Prefabs/Interactables/          可复用交互方块
+  Prefabs/Projection/             投影平台；运行时共享可见网格与碰撞网格
+  Prefabs/World/                  通用方块、坡道
+  Prefabs/Systems/                系统组件载体
+  Prefabs/UI/                     验收 HUD
+  Data/AgeProfiles/               四年龄配置资源
+  Data/Settings/                  总测试配置
+  Art/Materials/                 占位材质
+  Art/Rendering/                 2D 专属无 SSAO 渲染器
+  Art/Meshes/                    简单坡道网格
+  Art/RenderTextures/             镜中世界画面
+  Tests/EditMode/                 纯状态与规则测试
+  Tests/PlayMode/                 场景、控制器、交互与路线测试
+Documentation/                   项目说明及验证结果，避免导入为游戏资源
+  Verification/                  测试 JSON/XML、截图
+
+新游戏资源统一放在 _MirrorOfLife；Unity 模板的 Settings、InputSystem_Actions 等已存在资源继续复用。
+Runtime、Editor、EditModeTests、PlayModeTests 使用独立程序集，编辑器与测试代码不会混入运行时程序集。
+
+六、实现约定
+1. 2D 世界使用固定 Z 平面的横版控制与正交镜头，底层采用 3D CharacterController/Collider，便于直接复用方块、坡道和房间物体。
+2. 镜子使用专用摄像机与 RenderTexture 显示真实横版世界；不追求物理精确反射。
+3. GameSession 切换摄像机和输入，不卸载或重建角色，因此空中次数、速度与落差峰值不会因往返被清零。
+4. SessionState 保存本次运行的成长、交付和已完成谜题；WorldLink 保存可重置的具体机关姿态。
+5. 高度跌落与通用越界分别判断；只有落地或检查点重生才清理连续空中记录。
+6. 老年上坡权限来自拐杖状态，既不解锁跳跃，也不解除跌落限制。
+7. Unity 当前版本要求 Step Offset 为正，采用 0.001 的最小测试值，并额外检查斜坡及意外向上抬升，不依赖控制器默认吸附放行老年。
+8. 场景搭建脚本通过 MCP 调用 Unity API 生成实际资产。已有场景文件存在时拒绝重建覆盖，后续修改直接编辑当前场景与预制体。
+9. 玩家运行状态目前不跨退出游戏保存，符合首版范围。
+
+七、M0 / M1 对应交付
+T01 连接验证：前轮完成。
+T02 工程盘点：Unity 6000.2.12f1、URP 17.2.0、Input System 1.14.2、Test Framework 1.6.0；原工程仅模板脚本与 SampleScene，未发现已有游戏系统。
+T03 规则与流程：已梳理 M1 验收路线及基础规则，确认跌落响应、第一人称探索、中年测试单跳、切换暂停与可调测试值。
+T04–T06：3D 探索、2D 横版控制、四年龄移动配置。
+T07–T10：镜子切换、3D/2D 对象关联、交互提示、道具取得/使用/交付与年龄判断。
+T11–T13：进度成长、检查点/局部重置、儿童/老年高度跌落响应。
+M2 及以后所需的泡泡、实际游戏机平台操作、老年鼠标范围、正式谜题编排仍留待对应里程碑细化，不在 M1 中擅自定为最终方案。
+
+八、测试与复验
+Unity Test Runner 中分别运行 MirrorOfLife.EditModeTests 和 MirrorOfLife.PlayModeTests。
+结果文件位于 Documentation/Verification。以最近一次 JSON/XML 为准。
+编辑模式测试覆盖年龄规则、二段跳计数、落差记录、交付不可恢复与成长幂等。
+运行模式测试覆盖配置引用、暂停及空中状态保持、碰撞同步、无效投影、局部重置、年龄跌落、老年上坡、进度成长、真实 E 键拾取、携带和投影站立及四年龄路线。
+MCP 的异步测试状态曾在域重载后丢失回调，因此额外保留原生 Unity 测试运行器结果记录；测试仍通过 MCP 触发，并不是用独立模拟程序替代 Unity。
+
+九、当前镜子修正与后续开发约定
+唯一功能开发与验收场景：Assets/_MirrorOfLife/Scenes/Prototype/TestScene.unity。
+原 M1_Foundation 已通过 Unity AssetDatabase 改名并保留 GUID；Build Settings 与测试使用 TestScene。
+后续新增功能统一接入 TestScene。模板 SampleScene 仅保留历史内容。
+
+房间长、宽各扩大 50%：16×14 → 24×21 Unity 单位，层高仍为 5。
+左右桌整体外移，道具与人物保持原尺寸；交互位置、摆放落点同步移动。
+镜面宽度本轮由 2.3 加至 4.8，高度保持 3.7，底座仍接地，整体框宽 5.1。
+
+参考方向：借鉴 Viewfinder 中图像延续成为眼前世界的视觉观念。
+参考开发者介绍：https://blog.zh-hant.playstation.com/2023/08/18/20230710-viewfinder/
+本项目表现：进入时先对正完整镜框，再让镜中实时画面从镜面位置连续展开到全屏，最后交回横版操作。
+返回时，当前横版画面从全屏收回镜框，镜头停在镜前的退出视角；动画完成后将 3D 角色控制器同步到该视角的位置与朝向，并在这个新站位恢复操作。
+HUD 在动画期间暂时淡出，画面展开没有青色描边，结束后恢复操作。
+镜面、展开层和横版世界使用同一个侧视构图；根据矩形比例居中裁切，防止人物拉伸。
+RenderTexture 为 1920×1080；镜面实际比例通过 UV 裁切适配，支持正常游戏窗口宽高比变化。
+旧版雾光遮罩、穿镜 FOV 参数已移除。
+
+过渡期间两个世界的角色模拟、交互、重复 E/Tab、重置及机关计时暂时冻结。
+保留 2D 角色站位、跳跃次数、垂直速度、峰值高度和谜题状态；动画完成后才改变世界模式并提交 3D 角色的新站位。
+取消或禁用过渡组件时，实时画面层清除并恢复当前世界的摄像机与唯一 AudioListener。
+
+可调配置位于 GameTuning_Prototype 的 Mirror image unfolds into the world 分组：
+mirrorAlignSeconds：进入时视角对正时长，默认 0.32 秒。
+mirrorTravelSeconds：镜中画面展开 / 收回时长，默认 0.62 秒。
+mirrorRevealSeconds：全屏画面交接前的短暂停留，默认 0.12 秒。
+mirrorStandOff：镜面前对正的最小距离，默认 3.8；必要时自动拉远以显示完整镜框。
+mirrorFramePixels：动画边界线宽，默认 3 像素；设 0 可关闭。
+mirrorFrameColor：动画边界颜色及透明度。
+默认进入约 1.06 秒，退出约 0.74 秒；建议停止 Play 后修改，再运行验收。
+
+相关文件分类：
+Scripts/Runtime/Presentation/MirrorTransition.cs：实时画面双向展开。
+Scripts/Runtime/Presentation/LabPresentation.cs：镜面与横版镜头构图同步、比例裁切。
+Scripts/Editor/TestSceneUpgrade.cs：场景与预制体升级，重复执行不会再次放大房间。
+Prefabs/Interactables/PF_FloorMirror.prefab：加宽的落地镜及底座。
+Prefabs/Systems/PF_MirrorTransition.prefab：临时镜头与实时画面层。旧边框子对象停用以便回查。
+镜中测试文字使用 MirrorWorldText 层，避免在 3D 房间透过墙壁显示。
+
+本轮验收：
+[ ] 落地镜明显更宽，底座接地，人物与机关比例正常。
+[ ] 从左 / 右侧斜看镜面按 E：先对正完整镜框，再看到镜中画面连续铺满屏幕。
+[ ] 画面交接前后，Jay 和桥的位置连续；画面边界以外仍能看到房间逐渐被覆盖。
+[ ] 在镜中移动至不同位置，再 Tab：画面收回落地镜，角色接住镜前退出视角，从新站位继续 WASD 移动，接管后不跳回旧位置、不下沉。
+[ ] 空中往返不刷新跳跃次数或垂直速度；动画期间连续 E/Tab 不重复触发。
+[ ] 各年龄移动、落差与拐杖规则，左右桌交互和方块摆放仍正常。
+[ ] 修改动画时长后，新配置生效；展开和退出全过程无青色边框。
+
+自动化新增覆盖：镜面投影与实时画面层贴合、展开中无拉伸、全屏构图交接、反向收回期间空中速度冻结、中途禁用清理；原四年龄路线与交互测试继续保留。
+
+最新自动化结果位于 Documentation/Verification/EditMode_Results.json 和 PlayMode_Results.json；实际进入/退出预览位于 Documentation/Verification/TestScene_PortalPreview.gif。
+
+退出位置接管：根据真实 CharacterController 接地结果计算镜头眼位，包含 skinWidth；通过临时无渲染控制器测量，并忽略它与真实角色的碰撞。动画结束才移动真实角色，先同步朝向再补偿实际眼高与镜头偏移，清除 3D 垂直速度和残留鼠标输入。临时测量控制器立即禁用并在同帧结束清理。中途取消退出时，3D 角色保持原位置。退出后向镜面稍前进即可再次出现 E 交互提示（对正距离 3.8，交互距离 3.5）。
+
+历史退出接管验证：12 项 EditMode、21 项 PlayMode 通过；本次携带投影修改以最新 JSON/XML 为准。新增验证包括最终眼位与朝向同步、恢复移动后的接地与镜头稳定、镜头偏移支持、原角色位于出口落点时的碰撞隔离、中途取消及探针清理。实际录制中，退出提交眼位与恢复操作后的眼位均为 (0, 1.747804, 4.599999)。TestScene_PortalPreview.gif 已更新为本次实际运行画面。
+
+十、手持物件正交投影与 2D 表现修订
+现流程取代桌面落点放置：E 拾取 → 带到镜前 → 镜面实时正交轮廓 → E 进入后提交实体平台。原 Linked_Bridge、PlacementSocket/Preview 与过渡 Edge_ 对象保留停用，不参与运行，以便可恢复回查。旋转与打开机关继续使用原 WorldLink。
+投影沿镜面法线将当前方块 Mesh 顶点转换为 XY 凸包，裁切到镜面开口，再按镜面实际 UV 裁切映射到正交 2D 相机。当前是凸形方块原型；后续带孔或凹形美术模型需要补充精确轮廓分解。
+Room 中预览不启用碰撞；请求进入时验证与 Jay 不重叠，冻结当前年龄的轮廓。对正动画不会继续移动投影；完成时一次性提交 MeshRenderer 与 MeshCollider 使用的同一网格。取消进入保留旧平台和手持物。退出后手持物接回房间角色，已提交平台保持世界坐标。
+2D 使用独立 Unlit 材质与 SideWorld_NoEffectsRenderer，不投射/接收阴影、不使用 SSAO、TAA、MotionBlur；3D 房间保留原光照。CharacterController 在 Update 按渲染帧移动，相机在 LateUpdate 跟随，同帧同步镜面。完全进入 2D 后关闭重复 MirrorFeed 渲染。
+可调：GameTuning_Prototype.carryOffset（手持相机局部位置）、heldRotationDegreesPerSecond（每秒旋转角度，默认 90）、projectionMaxDistance（镜前有效正交距离）、projectionDepth（实体平台 Z 厚度）。LabPresentation.cameraFollowSharpness 默认 0 为直接跟随；大于 0 可主动加入镜头缓动。
+新增分类：Scripts/Runtime/Projection/、Prefabs/Projection/PF_ProjectedPlatform、Prefabs/Interactables/PF_CarryableBlock、Prefabs/Systems/PF_MirrorProjection、Art/Materials/MirrorWorld/、Art/Rendering/。
+
+历史投影修订验证：12 项 EditMode、27 项 PlayMode 通过；新胶囊/接触/旋转修订以最新 JSON/XML 为准。实际游戏录制中，儿童从起点走过真实投影平台，到达 x=14.5150 的完成检查点，0 次重生；桥面行走时 grounded=True。录制文件为 Documentation/Verification/TestScene_ProjectionPreview.gif，旧 PortalPreview.gif 同步更新。
+
+十一、胶囊角色、贴墙处理与手持旋转
+Jay 使用单个 CharacterController 胶囊碰撞体，显示网格也改为匹配 height=1.6、radius=0.25 的完整胶囊，不增加第二个 CapsuleCollider/Rigidbody。旧 Head 子对象停用保留。网格为 Art/Meshes/Mesh_JayCapsule.asset；scene 与 PF_Jay 同步。
+角色物理材质为 Art/PhysicsMaterials/PM_Character_NoFriction.physicMaterial，静摩擦、动摩擦、弹性均 0，摩擦合并 Minimum。SideMotor 通过 sphere 定位后用真实表面向下 ray 确认支撑，避免墙角法线被当作地面；空中水平/竖直移动分别解算并合并碰撞标记，持续推墙不消耗下降位移。地面与老年无杖上坡限制保留。
+手持六键连续旋转：T/G 为局部 X 正/负，F/H 为局部 Y 正/负，Q/Z 为局部 Z 正/负。多轴同时操作保持总输入幅度，速度由 GameTuning_Prototype.heldRotationDegreesPerSecond 配置，默认 90 度/秒。镜中轮廓按旋转后的实际 Mesh 更新；进入时冻结，返回后保留手持局部朝向。暂停、2D 和切换动画中不能继续旋转；C 归还恢复拾取前世界朝向。
+验收：学生/中年空中持续向墙移动仍下降，松键与反向可离墙；胶囊外形与碰撞范围一致；手持时六键双向旋转、镜内投影改变、生成平台碰撞匹配；往返/暂停不丢失旋转，C 恢复桌面朝向。
+
+本轮最终验证：12 项 EditMode 与 37 项 PlayMode 全部通过，共 49 项，0 失败、0 跳过。新增覆盖持续贴墙下落、离墙、坡道与年龄规则、胶囊与零摩擦配置、六键真实输入、旋转速度配置、投影平台碰撞、往返冻结和 C 归还朝向。TestScene 已保存，缺失脚本 0，编辑器回到非运行状态。
+本轮实际运行预览：Documentation/Verification/TestScene_HeldRotationPreview.gif（胶囊外形、手持旋转后的正交投影、进入/退出与朝向保留）。旧预览保留作为历史记录。
+
+
+十二、第一关独立场景与最新验证
+第一关内容位于 Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity；TestScene 保留原四年龄路线与房间交互。最新摆放支持多个积木悬空确认；从镜中退出后，2D 投影平台清除、积木恢复重力，取代此前单件持续手持的返回行为。
+镜子预制体为 Prefabs/Interactables/PF_FloorMirror，根 Scale 默认 (1.4,1,1)，可通过 Scale.X 调整宽度。详细操作、可调参数和第一关验收项见 Documentation/Level01_验收说明.txt。
+当前完整回归：12 项 EditMode、60 项 PlayMode 全部通过，共 72 项，0 失败、0 跳过。历史录像与历史测试计数保留。
+
+最新包裹泡泡与摆放辅助验证：12+65项通过，拾取隐藏补测1项通过；详见 Level01_验收说明.txt。TestScene 场景内容保留。

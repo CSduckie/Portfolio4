@@ -1,0 +1,74 @@
+关卡串联与圆形场景过渡
+日期：2026-10-17
+项目：E:/Portfolio4；通过 Unity MCP 检查、开发和验证。
+
+现有串联关系
+- Level1TestScene：儿童 NPC 收取泡泡棒并记录通关；没有配置跨场景出口，当前不会自动进入 Level02。
+- Level02 → Level03：WorkArrival 的 StudentLevelGoal 触发。需持有游戏机、棒球棍、打火机和手提箱；上交游戏机后成长为中年，加载 Level03。
+- Level03：中年完成条件满足后，成长到同一场景中的 ElderArrival。它属于同场景成长，没有独立老年场景，也不经过跨场景过渡。
+- Level2Test 是学生机制测试场景；构建启动项仍为 TestScene。
+本次没有自行添加儿童出口或替换上述关卡结构。新动画覆盖 StageTransfer 的跨场景切换。
+
+过渡流程
+1. 锁定源场景玩家操作，围绕当前 2D 角色模型中心收拢圆形黑幕。
+2. 收拢期间保持旧角色的年龄和库存；完全黑屏后才提交状态并开始异步加载。
+3. 跨场景保留黑幕，等待新 GameSession 初始化、出生点和年龄外观就位，以及 Cinemachine 镜头定位。
+4. 从新 2D 角色模型中心展开圆形窗口，完全展开后恢复操作并移除临时遮罩。
+从 2D 发起的场景切换现在仍以 2D 模式到达；不再默认展示新场景的 3D 房间。Tab 返回房间功能保留。
+库存、已上交道具、完成进度、成长节点通过独立快照继承，不使用新场景的直接进入库存覆盖它们。
+重复触发被阻止；收拢期间取消可以保留原状态；计时使用非缩放时间。
+圆形使用 uGUI 网格，按屏幕像素计算，覆盖 HUD，不依赖美术贴图或额外 Shader。
+
+文件与配置
+预制体：
+Assets/_MirrorOfLife/Prefabs/UI/PF_StageSceneTransition.prefab
+
+脚本：
+Assets/_MirrorOfLife/Scripts/Runtime/Presentation/StageSceneTransition.cs
+Assets/_MirrorOfLife/Scripts/Runtime/Presentation/StageIrisGraphic.cs
+Assets/_MirrorOfLife/Scripts/Runtime/Core/StageTransfer.cs
+GameSession 与 GameTuning 增加了场景过渡锁定、初始化状态和配置字段。
+
+调参位置：
+选择当前离开关卡所用的 GameTuning，在 “Scene change / player-centred iris” 中调整：
+- Stage Close Seconds：收拢，默认 0.55 秒。
+- Stage Black Seconds：加载前最低全黑停留，默认 0.12 秒；实际加载期间持续全黑。
+- Stage Open Seconds：展开，默认 0.70 秒。
+- Stage Transition Prefab：上述预制体引用，已配置到项目的五份 GameTuning。
+Level02 的配置为 Assets/_MirrorOfLife/Data/Level02/GameTuning_Level02.asset。
+不需要手动把过渡预制体放到场景中，切关时自动创建、结束后销毁。
+五份 GameTuning 除上述新增字段外，与修改前逐行比较无差异。没有重建或修改关卡地形。
+
+验收
+在 Level02 收集所需物品，抵达 WorkArrival，按 E 上交游戏机：
+应看到旧角色收圈 → 完全黑屏 → 新中年角色处展开；展开完毕可移动、跳跃与返回房间。
+运行期间已对真实 Level02 → Level03 做了画面检查；截图为：
+Documentation/Verification/StageIris_20261017_Closing.png
+Documentation/Verification/StageIris_20261017_Black.png
+Documentation/Verification/StageIris_20261017_Opening.png
+截图记录使用临时延长的动画时长便于观察，没有保存到玩法配置中。
+
+验证结果
+- 转场专项 PlayMode：11 通过，0 失败。
+- 全部 EditMode：57 通过，0 失败。
+- 全部 PlayMode：353 通过，3 失败，0 跳过。
+- 新增圆形过渡的 4 项 PlayMode 与 4 项网格测试均通过；当前控制台无错误或警告。
+- 全量回归的 3 项失败均指向已有岛屿书本模型偏移，不能将本次全量回归描述为全部通过。
+
+既有失败定位（未在本次转场功能中改动）
+Level03 中 BookProjector_Islands/Book 的局部 X 为 -0.222，根碰撞体中心为 0。
+投影将可视模型偏移放大：0.222 × 7.056 × 2.962963 ≈ 4.64128，正好对应测试失败距离。
+发生于：
+AdultBookTerrainOverlapPlayTests.TerrainAllowancePreservesPlayerMechanismAndOtherBookExclusion
+AdultContinuousRoutePlayTests.InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning
+AdultRoutePlayTests.PhysicalBooksArePlacedAtEachObstacleAndTheirFallingHullsSupportTheRoute
+修改前的 AgeCharacterPrefabs_20261017_232906/Level03_Before.unity 已有相同局部偏移。
+历史 WiderMouseRecess_20261016_Results.json 和 WiderMouseRecess_RouteRetry_20261016_Results.json 已记录相同距离的连续通关失败。
+定位行：Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity:11997。
+后续可核对该局部偏移是否有设计用途；若无，可将该可视子物体的局部位置归零，使其重新对齐根碰撞体。
+
+验证报告
+Documentation/Verification/StageIris_20261017_Focused_PlayMode_Results.json / .xml
+Documentation/Verification/StageIris_20261017_Final_EditMode_Results.json / .xml
+Documentation/Verification/StageIris_20261017_Final_PlayMode_Results.json / .xml
+修改前文件备份：Documentation/Verification/StageIris_20261017_Backup/

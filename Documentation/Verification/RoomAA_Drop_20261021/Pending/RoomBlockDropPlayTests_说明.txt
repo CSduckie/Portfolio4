@@ -1,0 +1,29 @@
+RoomBlockDropPlayTests.cs.txt — 待应用 PlayMode 回归（仅准备，未编译/运行）
+
+目标路径：Assets/_MirrorOfLife/Tests/PlayMode/RoomBlockDropPlayTests.cs
+依赖：待审阅实现已应用，且 Level1TestScene 的 RoomInteractor.allowBlockDrop 显式 true。
+
+6 项测试：
+1. 真实场景 square 与 triangle：E 拾取 → 真实 Keyboard X → 物理落地 → 真实 E 重拾；保留旋转、home 和 5 块总数。
+2. 近墙且手持模型已在墙后：X+E 被扫掠拒绝，pose/parent/kinematic/禁用碰撞状态保留；移除墙后 X 成功。
+3. allowBlockDrop=false、2D、摆放中分别按 X，不释放。
+4. C+X 同输入帧，C 优先回真实 home。
+5. 连续 3 次 X → 落地 → E，不重写 HomePosition / HomeRotation / 序列化 home；最后 C 仍回原位。
+6. 另一真实积木先存入镜中并发布平台；当前块 X+E 成功丢下，另一块存储、隐藏、冻结、平台均保持。
+
+隔离方式：
+加载真实 Level1TestScene，使用其原有 GameSession、RoomInteractor、CharacterController 及全部真实 5 块积木。
+不克隆替代块，不替换 projection.blocks 数组；按 blockId 前缀断言 2 cube_ / 3 ramp_，不以美术模型的碰撞体类型识别形状。
+捕获各 Collider / Renderer 的原始 enabled 状态，释放后逐项比对；保留禁用的旧碰撞体和旧外观组件状态。
+落地检查只读当前启用、非 trigger、activeInHierarchy 的真实碰撞体，不读禁用的旧 BoxCollider。
+把真实 room capsule 与原块临时移动到 (1000,10,1000) 附近的隔离地板；用独立 Camera 仅作交互射线方向。
+RoomMotor/SideMotor/Presentation 在测试期间禁用以防镜头与人物自动移动；实际 RoomInteractor 仍正常 Update。
+活动网格暂时禁用，摆放禁用条件使用真实 BeginPlacement 免费摆放状态；网格动画由既有测试覆盖。
+采用与 ChildhoodRoomInteractionPlayTests / RoomPushPlayTests 相同的动态输入前后钩子。
+清理输入设备与订阅，恢复原 view/组件开关/真实 room pose，所有实际块 ResetHome。
+C 目的地断言临时冻结目标块的 Rigidbody 约束，并在 finally 恢复，避免后台低帧率把回家后的重力位移误判为操作错误。
+首项 X 释放朝向断言只临时 FreezeRotation，并在 finally 还原，防慢帧已落地后的三角块翻转制造假阴性。
+首项落差以 aimCamera.y-blockDropBelowEye 的配置释放高度与最终落地高度比较，不假定 Press 返回时尚在空中。
+X 丢落及落地过程始终允许真实刚体的平移和重力，使用实际 PhysX 与 FixedUpdate，没有替代物理。
+
+没有 Unity 调用，没有 Assets 写入，没有编译或运行。

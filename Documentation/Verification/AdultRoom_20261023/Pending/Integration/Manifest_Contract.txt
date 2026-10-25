@@ -1,0 +1,49 @@
+AdultRoom 最小交接合同（不是已交付资产清单）
+
+沿用当前 Student 的可读 JSON + FBX + 独立材料元数据模式；不要照抄其七学生道具和窗口坐标。以下字段名供预检草稿使用，最终 Blender manifest 若已有等价字段，root 明确适配即可。
+
+1. Layout 根字段
+schemaVersion: 1
+targetScene: Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity
+sourceBlend: 实际已保存 .blend 文件路径（按本轮协调沿用独立 ArtSource/SharedRoom/Adult；不要修改学生源。以最终真实导出清单为准）
+unit: meter
+coordinateNote: 实际 Blender→Unity 转轴说明和缩放；注明导出包裹层是否负责转轴。
+staticModel: 相对 Assets/_MirrorOfLife/Art/AdultRoom 的真实 Models/*.fbx 路径。
+materialsManifest: 成人目录内真实材料 metadata JSON 相对路径。
+bookPolicy: material-only-preserve-original-mesh
+animationManifest: 实际动画清单相对路径；若本次明确没有交互家具则为 ""。未交付不能写成“无动画需求”。
+objects: 下述完整静态对象列表。
+excludedExportPaths: 实际 Blender 镜面预览、展示地板等不进入游戏的精确路径列表；未导出预览时可为空数组。
+pickups: mouse / work_documents / suitcase 三个可替换视觉。两本投影书不交付替换几何。
+
+2. 每个 objects 条目
+exportPath: 相对 FBX 导入模型根的精确路径，禁止依赖模糊重名查找。
+type: MESH 或 EMPTY。
+defaultVisible: true/false，排除的预览项必须 false。
+collider: none / box / mesh；EMPTY/预览为 none。可动抽屉/门与碰撞需单独归入动画 manifest，不能作为静态不可动 MeshCollider 混入。
+boundsUnity.minimumUnity/maximumUnity: {x,y,z}，导入模型局部坐标中的真实几何 AABB。static wrapper 为单位缩放/原点，数值因而等同房间坐标。预检以真实顶点计算；不能用 Blender 未转轴坐标或 Renderer.bounds 估算值。
+所有导出的 MeshFilter 都需被覆盖。镜子玻璃预览不能作为另一个 live mirror 接入；游戏原镜面继续使用原 RenderTexture。
+
+3. 每个 pickups 条目
+itemId: mouse / work_documents / suitcase，各一次。
+rootPath: 精确现有 Unity 路径：
+mouse = _Room3D/AdultSupplies/MousePickup
+work_documents = _Room3D/AdultSupplies/WorkDocuments
+suitcase = _Room3D/StudentSupplies/SuitcasePickup
+model: 本目录真实 Models/*.fbx 相对路径。
+sourceRoot: 该 FBX 内精确包裹/模型根路径。
+localBoundsUnity.minimumUnity/maximumUnity: 视觉在现有道具根局部坐标的真实范围，wrapper 原点/单位缩放，必须能放进原交互碰撞轮廓附近。箱把手可纯视觉伸出，不自动扩大根 Collider。
+三个道具原尺寸 mouse(.35,.16,.48)、资料(.65,.08,.48)、箱(1.2,.8,.7)。保留原根 pose；若新布置必须搬家，另提供 relocation 提案，包含原/目标 transform 和支撑面，不默默写入本预检合同。
+
+4. 材料 metadata
+每个实际 FBX material name 唯一对应颜色（linear 或 sRGB 明确说明）、metallic、roughness、alpha/transmission、emission、贴图路径/色彩空间。输出落入 AdultRoom/Materials。
+复用已有地板等必须给出精确 existing material GUID/path，并标记 readOnly；接入程序只 remap，不重写已有材质。
+投影书材质明确给出 Climb/Islands 的映射；不得附加封皮/页签网格。保持旧 Book MeshFilter/mesh/TRS，islands 的 Book 局部 X=-.222。
+
+5. 动画清单最少信息（由家具交互 agent 负责最终适配）
+每套家具的 FBX 和 exported root；每个运动节点精确路径、闭合姿势、开合轴/位移、动作 clip 名/帧区间或预导出 clip 路径；碰撞、交互目标区域与中文名称；哪些节点为成对柜门同一个 E 动作，哪些为独立抽屉。给出开/关端点、时长、初始 closed 状态。不能凭字段默认值假造已存在的柜子。
+静态主体和运动面板清楚区分，避免把柜门重复烘进静态模型；抽屉内拾取物不要成为动画过程中被重复生成的功能根。
+
+6. 交付证据
+保存的源文件、实际 FBX/JSON 列表、预览图；单元比例、地板高度、原镜子与五道具支持面的对应；镜前可站立/搬放/弹出的空地。当前房间24×21m、墙高5m是现有基线，不要求强行复用学生卧室布局。
+不得宣称清单或模型存在，直到实际路径可读取。所有路径必须在专属成人资产范围，其他阶段只读。

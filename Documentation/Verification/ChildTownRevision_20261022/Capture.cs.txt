@@ -1,0 +1,9 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var names=new[]{"After_BookGate_A","After_Market","After_BookGate_B","After_Gaps","After_School"};
+var xs=new[]{219f,229.5f,244f,258f,282f};
+var ys=new[]{3.2f,3.2f,3.2f,3.2f,4.3f};
+for(int i=0;i<names.Length;i++) {
+var path=MirrorOfLife.Editor.ChildTownBackgroundPass.Capture(names[i],xs[i],ys[i]);
+System.IO.File.Copy(path,"Documentation/Verification/ChildTownRevision_20261022/"+names[i]+".png",true);
+}
+return "Captured 5 revised town views.";

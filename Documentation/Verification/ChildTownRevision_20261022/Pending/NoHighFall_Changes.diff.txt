@@ -1,0 +1,22 @@
+--- Assets/_MirrorOfLife/Data/AgeProfiles/Age_Child_Level01.asset
++++ Age_Child_Level01.asset.txt
+@@ -18,7 +18,7 @@
+   jumpHeight: 1.4
+   maxJumps: 0
+   maxSlope: 45
+-  limitHighFalls: 1
++  limitHighFalls: 0
+   safeDrop: 1.5
+   needsCaneForUphill: 0
+   accent: {r: 0.94, g: 0.65, b: 0.25, a: 1}
+--- Assets/_MirrorOfLife/Scripts/Editor/LevelOneGridBuilder.cs
++++ LevelOneGridBuilder.cs.txt
+@@ -31,7 +31,7 @@
+                 AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(session.tuning),tuningPath);
+             var child=AssetDatabase.LoadAssetAtPath<AgeProfile>(childPath);
+             var tuning=AssetDatabase.LoadAssetAtPath<GameTuning>(tuningPath);
+-            child.maxSlope=45f; tuning.ages[0]=child; session.tuning=tuning;
++            child.maxSlope=45f; child.limitHighFalls=false; tuning.ages[0]=child; session.tuning=tuning;
+             EditorUtility.SetDirty(child);EditorUtility.SetDirty(tuning);
+             var interactor=session.checkpoints.interactor;
+             var grid=interactor.GetComponent<MirrorGridPlacement>();

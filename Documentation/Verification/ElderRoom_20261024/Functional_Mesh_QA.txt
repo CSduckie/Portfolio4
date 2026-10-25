@@ -1,0 +1,30 @@
+Elder functional mesh file QA - 2026-10-24 (final re-export)
+Result: PASS (60/60 checks)
+Scope: two normalized JSON functional meshes and used material records only. No live operations, FBX audit, source or Assets writes.
+Containment uses strict inclusive [-0.5,+0.5] with zero epsilon.
+
+BookAnnotations_Mesh.json
+SHA256 db9c32bb102ac184c56b757245974b473fa6cd5d55ef6fd7ff217dff9f266322
+  1680 vertices / 560 triangles / 5 material slots
+  Bounds [-0.48749998211860657, -0.49999988079071045, -0.4749999940395355] .. [0.4921049475669861, 0.2182551473379135, 0.4749999940395355]
+  Zero-area triangles remaining: 0; source zero-area triangles omitted: 0
+  Original Body scale [0.8, 0.1, 0.6], localPosition zero and identity local rotation preserved.
+  Root relocation [4.95, 0.85, 1.7]; clue/cane homePosition unchanged.
+  Maximum normal unit-length error 8.58858829e-08; all normals finite and winding-compatible; UV finite/in [0,1].
+  Materials: ELDER_Terracotta, ELDER_Ink, ELDER_PaperEdge, ELDER_Walnut, ELDER_Paper
+  Failed checks: []
+
+InheritedBat_WalkingSupport_Mesh.json
+SHA256 76b665db9e1b8a915837c48341b968e7417172ae05c95f4122b09a55a88c33f4
+  4752 vertices / 1584 triangles / 5 material slots
+  Bounds [-0.1956472396850586, -0.5, -0.19294020533561707] .. [0.1956472396850586, 0.4999999403953552, 0.1929430216550827]
+  Zero-area triangles remaining: 0; source zero-area triangles omitted: 16
+  Original Body scale [0.17, 0.75, 0.17], localPosition zero and identity local rotation preserved.
+  Root relocation [4.95, 0.395, 2.75]; clue/cane homePosition unchanged.
+  Maximum normal unit-length error 9.6042698e-08; all normals finite and winding-compatible; UV finite/in [0,1].
+  Materials: STUDENT_Pickup_BatGrip.001, STUDENT_Pickup_Charcoal.001, STUDENT_Pickup_BatEndGrain.001, STUDENT_Pickup_SuitcaseTrim.001, STUDENT_Pickup_BatWarmWood.001
+  Failed checks: []
+
+Both functional visuals are non-projection; projectionProxyRequired=false. Preserve existing Body GO/MeshFilter/MeshRenderer and LabInteractable.visual identity. JSON is already normalized, no FBX conversion or extra scale.
+Do not insert the metre-scale visual-reference FBX below the scaled Body. The two separate projection block Bodies remain material-only under the layout policy.
+Full-room static export changes are not part of this audit hash identity. No live gameplay/import acceptance is claimed.

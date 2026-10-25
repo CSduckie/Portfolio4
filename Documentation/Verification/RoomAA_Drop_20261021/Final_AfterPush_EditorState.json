@@ -1,0 +1,90 @@
+{
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity",
+  "isPlaying": false,
+  "dirty": false,
+  "runInBackground": false,
+  "saved": true,
+  "roomPosition": "(0.000000, 0.095000, -5.416250)",
+  "roomRotation": "(0.000000, 0.000000, 0.000000, 1.000000)",
+  "height": 1.75,
+  "center": "(0.000000, 0.875000, 0.000000)",
+  "radius": 0.3,
+  "skinWidth": 0.08,
+  "stepOffset": 0.2,
+  "viewLocal": "(0.000000, 1.650000, 0.000000)",
+  "pushDynamicBlocks": true,
+  "pushLowBlocksBeforeStep": true,
+  "blockPushForce": 30.0,
+  "blockPushMaxSpeed": 2.5,
+  "allowBlockDrop": true,
+  "cameras": [
+    {
+      "name": "Camera_Transition",
+      "enabled": false,
+      "aa": "None",
+      "quality": "High",
+      "renderer": -1,
+      "postProcessing": false,
+      "shadows": true,
+      "position": "(0.000000, 0.000000, 0.000000)",
+      "rotation": "(0.000000, 0.000000, 0.000000, 1.000000)"
+    },
+    {
+      "name": "Camera_MirrorFeed",
+      "enabled": true,
+      "aa": "None",
+      "quality": "High",
+      "renderer": 1,
+      "postProcessing": false,
+      "shadows": false,
+      "position": "(186.000000, 3.200000, 20.000000)",
+      "rotation": "(0.000000, 0.000000, 0.000000, 1.000000)"
+    },
+    {
+      "name": "Camera_Room",
+      "enabled": true,
+      "aa": "SubpixelMorphologicalAntiAliasing",
+      "quality": "High",
+      "renderer": 2,
+      "postProcessing": true,
+      "shadows": true,
+      "position": "(0.000000, 1.745000, -5.416250)",
+      "rotation": "(0.000000, 0.000000, 0.000000, 1.000000)"
+    },
+    {
+      "name": "Camera_Side",
+      "enabled": false,
+      "aa": "None",
+      "quality": "High",
+      "renderer": 1,
+      "postProcessing": false,
+      "shadows": false,
+      "position": "(186.000000, 3.200000, 20.000000)",
+      "rotation": "(0.000000, 0.000000, 0.000000, 1.000000)"
+    }
+  ],
+  "landmarks": [
+    {
+      "name": "Bed_Main.001",
+      "position": "(-3.335000, 0.025000, 4.111958)",
+      "size": "(2.530000, 1.181804, 3.700000)"
+    },
+    {
+      "name": "07_Courtyard_Preview_Accents",
+      "position": "(199.000000, 0.000000, 40.000000)",
+      "size": "root"
+    },
+    {
+      "name": "_ChildCourtyard_Sample01",
+      "position": "(199.000000, 0.000000, 40.000000)",
+      "size": "root"
+    },
+    {
+      "name": "_DaylightLighting",
+      "position": "(0.000000, 0.000000, 0.000000)",
+      "size": "root"
+    }
+  ],
+  "mirrorWorldColliderCount": 106,
+  "mirrorWorldPhysicsType": "3D Collider components constrained to side-view gameplay"
+}

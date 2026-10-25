@@ -1,0 +1,118 @@
+Saved Unity scene dimension audit — 2026-10-24
+Scope: current saved Level1TestScene.unity, Level02.unity, Level03.unity,
+current Assets model/prefab/importer/Room_Layout files. Read-only; no live
+Editor calls and no Assets/Runtime/Data changes. The pre-repair evidence is
+preserved in Saved_Scenes_Raw.json, Level01_Prefab_Overrides.json,
+Current_Asset_Import_Evidence.json and Current_Architecture_Comparison.json.
+
+Finding
+The saved Level03 room has no additional wrapper/import scale multiplier.
+Its architecture is the Level02 shell with a 90-degree rigid rotation,
+translation and -0.015 m floor-baseline offset. This swaps world X/Z footprint
+dimensions and relocates the door/window/mirror. It is not an enlarged shell.
+63 matching architectural source objects agree after rigid alignment to
+1.543045e-6 in their matrices. The common object scale 1.05 is inherited in
+both exports, not an extra Adult wrapper scale. Level01's current floor/roof
+dimensions and mirror pose use the same axes/baseline as Level02.
+
+Saved wrapper and importer evidence
+All three _Room3D transforms: T1071285649, position(0,0,0), identity quaternion,
+scale(1,1,1). Their model wrapper transforms are also identity:
+  Level01 _ChildhoodRoom_Model: GO1502124243 / T1502124244
+  Level02 _StudentRoom_Model:   GO902959632  / T902959633
+  Level03 _AdultRoom_Model:     GO171447673  / T171447674
+Level01 StaticRoom uses direct FBX instance2134011544.
+Level02 StaticRoom instance1697545634 -> PF_StudentRoom_Static.prefab,
+  GUID8c77b81c156e50544976357e2d3fa91f; prefab rootT7600398578614504989 identity.
+Level03 StaticRoom instance365417111 / strippedT365417112 ->
+  PF_AdultRoom_Static.prefab, GUID53d6c0084686ae449bde3ccb65181d53;
+  prefab rootT2050586706291214239 identity.
+Nested imported model root transforms are overridden to position0/rotation
+identity; there is no extra room-level scale override. Internal FBX AssetRoot
+axis conversion is not a room wrapper and must not be zeroed casually.
+All three FBX .meta importers have globalScale1, useFileScale1,
+bakeAxisConversion1 and preserveHierarchy1. Current Assets static FBX bytes
+equal the corresponding pre-repair ArtSource exported FBX bytes.
+
+Models
+L1 Assets/_MirrorOfLife/Art/ChildhoodRoom/UnityFullRoom/Models/ChildhoodRoom_Static.fbx
+   GUID6119def6ba40ff34799ecad49cd9a8cb
+L2 Assets/_MirrorOfLife/Art/StudentRoom/Models/StudentRoom_Static.fbx
+   GUID2f7993d9368b90e4c9b240e16937f774
+L3 Assets/_MirrorOfLife/Art/AdultRoom/Models/AdultRoom_Static.fbx
+   GUIDaef9d57b019daa94a9e31f849552c3ff
+All assets' source/model hashes are recorded in Current_Asset_Import_Evidence.json.
+
+Geometry (Unity XYZ, metres)
+                                 L1/L2 baseline          L3 saved baseline
+Oak floor X extent               -4.904550..4.904550      -6.562051..5.662051
+Oak floor Z extent               -6.112050..6.112050      -1.167801..8.641300
+Oak floor planar size            9.809099 x 12.224100     12.224102 x 9.809101
+Oak floor topY                   .015                    0
+Room interior X                  -4.90875..4.90875        -6.56625..5.66625
+Room interior Z                  -6.11625..6.11625        -1.172..8.6455
+Roof undersideY                  4.724249                4.709249
+Clear oak-to-roof height          4.709249                4.709249
+Door leaf centre                 (0,1.180500,-6.200250)   (5.750250,1.165500,3.736749)
+Door leaf size                   1.186500x2.383500x.105  same after rotation
+Window glass centre              (-5.076750,2.020500,3.753750)
+                                                        (-4.203751,2.005500,-1.339999)
+Mirror actual surface centre     (4.66325,2.015,-.45)     (0,2,8.4)
+Mirror width x height            6.72 x 3.70             6.72 x 3.70
+Mirror facing                    yaw+90                  yaw0
+Mirror surface thickness scale   .02                     .12
+
+L2 -> L3 Unity mapping: x3=-z2-.45; y3=y2-.015; z3=x2+3.73675.
+Requested inverse repair: new=(oldZ-3.73675,oldY+.015,-oldX-.45),
+left-multiply yaw+90deg; preserve scale. Mirror thickness is a separate
+authored mismatch; a rigid coordinate repair does not change thickness.
+
+Actual functional mirror identity
+Level02/03 FloorMirror GO3991542897668419689 / T3160328343413584437.
+Actual Enter the mirror GO7590560912752551992 / T6255497163212629404.
+MeshRenderer3349117941680893924 is enabled; BoxCollider5481219670331809480;
+LabInteractable8010318981435646899. Level03 root P(0,0,8.4), Qidentity,
+S(1.4,1,1); surface localP(0,2,0), Qidentity, S(4.8,3.7,.12).
+Do not confuse the disabled legacy MirrorFrame with this functional surface.
+Level01 mirror prefab GUID267f9054b0e229e49b6ff3d9a1368735,
+instance4372718837074338816; source surface T7665400463243149724 has scene
+overrides P(4.66325,2.015001,-.45), Qyaw90, S(6.72,3.7,.02).
+
+Legacy geometry and roofs
+Level01 four gray walls and old Floor prefab instances explicitly inactive:
+Wall_Left675345989; Wall_Right915470478; Wall_Front1163687032;
+Floor1508636391; Wall_Back2142413533. Legacy mirror frame/label/feet inactive.
+Level02 old four wall/Floor/mirror frame/feet/BaseRail GameObjects inactive.
+Level03 legacy wall/mirror-frame GameObjects remain active, BUT their
+MeshRenderers and colliders are disabled. Saved state does not render an
+extra gray wall or mirror frame over the imported architecture.
+  Left  GO7216433925177199540, T4478488666818639447
+  Right GO7216433925215995263, T4478488667190884508
+  Front GO7216433925497768329, T4478488665291158634
+  Back  GO7216433926409133868, T4478488666001646287
+  MirrorFrame GO953692275121196850, T6654396617897514776
+Level03 legacy Floor is the exception: renderer3889254487830598795 disabled,
+BoxCollider1263878766427361758 enabled. T4478488665504184053 at(0,-.25,0),
+scale(24,.5,21), so it supplies a broad floor with topY0. Migrate this support
+to topY.015 or replace it with equivalent rebased support; do not enable its
+old renderer.
+Each imported architecture has one Room_Roof_Optional. Level02 ViolinCase_LidRoof
+is a small case lid, not another ceiling. Level03 Office_Ceiling_Left/Back/Right
+are Lights, not mesh ceilings. Lower_ArchRoof / Upper_Arch_Roof / Upper_LongRoof
+belong to _MirrorWorld and must remain untouched.
+
+Migration handoff
+Migration_From_SavedScene.json/.txt contain actual saved IDs and old/new world
+P/Q plus local TRS for 46 transforms, 10 individual root moves, 20 serialized
+field records, and guards for 175 _MirrorWorld transforms/camera components.
+Scene SHA256 at migration generation:
+4883a23ba005d93821d939fb1cb318421f704ebb5dd0ea0c9653ab55e27c62b8
+Key distinction: old furniture metadata is stale (drawer home Z5.815, actual
+current prefab closed Z7.83). Refresh its home/placed fields from the NEW
+DimensionAlignedExport/Furniture_Animations.json closedTransformUnity,
+not D(stale metadata). Current/new effective closed TRS is recorded separately.
+StaticRoom and AnimatedFurniture wrappers stay identity once geometry/motion
+roots are canonicalized. Retire old independent Slippers wrapper because the
+new static includes the recovered slippers. Preserve all 2D transforms and
+camera parameters. No live scene mutation or runtime play verification was
+performed by this audit; coordinator must confirm live before application.

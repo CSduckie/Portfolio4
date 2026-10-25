@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Failed(Child)" total="7" passed="5" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-16 01:19:23Z" end-time="2026-10-16 01:20:05Z" duration="42.2327942">
+  <test-suite type="TestSuite" id="1334" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="280" result="Failed" site="Child" start-time="2026-10-16 01:19:23Z" end-time="2026-10-16 01:20:05Z" duration="42.232794" total="7" passed="5" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1328" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="280" result="Failed" site="Child" start-time="2026-10-16 01:19:23Z" end-time="2026-10-16 01:20:05Z" duration="42.222686" total="7" passed="5" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="44580" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1329" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="280" result="Failed" site="Child" start-time="2026-10-16 01:19:23Z" end-time="2026-10-16 01:20:05Z" duration="42.206350" total="7" passed="5" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1330" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="280" result="Failed" site="Child" start-time="2026-10-16 01:19:23Z" end-time="2026-10-16 01:20:05Z" duration="42.202596" total="7" passed="5" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="AdultCheckpointAuditPlayTests" fullname="MirrorOfLife.Tests.AdultCheckpointAuditPlayTests" classname="MirrorOfLife.Tests.AdultCheckpointAuditPlayTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-16 01:19:23Z" end-time="2026-10-16 01:19:39Z" duration="15.817084" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1002" name="ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint" fullname="MirrorOfLife.Tests.AdultCheckpointAuditPlayTests.ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint" methodname="ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint" classname="MirrorOfLife.Tests.AdultCheckpointAuditPlayTests" runstate="Runnable" seed="1802268213" result="Failed" start-time="2026-10-16 01:19:23Z" end-time="2026-10-16 01:19:39Z" duration="15.803656" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  R reset must not embed Jay in a legitimately placed suitcase.
+  Expected: not collection containing <WorkSuitcase_Inventory (UnityEngine.BoxCollider)>
+  But was:  < <Upper_Base_Left (UnityEngine.BoxCollider)>, <WorkSuitcase_Inventory (UnityEngine.BoxCollider)>, <Jay_Side (UnityEngine.CharacterController)> >
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.AdultCheckpointAuditPlayTests+<ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint>d__0.MoveNext () [0x003f7] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\AdultCheckpointAuditPlayTests.cs:52
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1003" name="AdultInteractionAuditPlayTests" fullname="MirrorOfLife.Tests.AdultInteractionAuditPlayTests" classname="MirrorOfLife.Tests.AdultInteractionAuditPlayTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-16 01:19:39Z" end-time="2026-10-16 01:19:54Z" duration="15.512491" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="ClosedDoorDoesNotOfferNearbyGlassThatTheBatCannotReach" fullname="MirrorOfLife.Tests.AdultInteractionAuditPlayTests.ClosedDoorDoesNotOfferNearbyGlassThatTheBatCannotReach" methodname="ClosedDoorDoesNotOfferNearbyGlassThatTheBatCannotReach" classname="MirrorOfLife.Tests.AdultInteractionAuditPlayTests" runstate="Runnable" seed="2145821880" result="Passed" start-time="2026-10-16 01:19:39Z" end-time="2026-10-16 01:19:54Z" duration="15.503573" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1005" name="AdultManipulationAuditPlayTests" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-16 01:19:54Z" end-time="2026-10-16 01:20:00Z" duration="5.374254" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="ABookShadowCannotBeRemovedUnderJayButCanBeSwitchedOffAndRestoredFromSafeGround" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests.ABookShadowCannotBeRemovedUnderJayButCanBeSwitchedOffAndRestoredFromSafeGround" methodname="ABookShadowCannotBeRemovedUnderJayButCanBeSwitchedOffAndRestoredFromSafeGround" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" seed="1766548780" result="Passed" start-time="2026-10-16 01:19:54Z" end-time="2026-10-16 01:19:55Z" duration="0.265134" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="AuthoredRoomToolsAndBothBookStationsAreReachableByTheInteractionRay" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests.AuthoredRoomToolsAndBothBookStationsAreReachableByTheInteractionRay" methodname="AuthoredRoomToolsAndBothBookStationsAreReachableByTheInteractionRay" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" seed="773642385" result="Passed" start-time="2026-10-16 01:19:55Z" end-time="2026-10-16 01:19:57Z" duration="2.285601" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests.PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn" methodname="PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" seed="1974020459" result="Passed" start-time="2026-10-16 01:19:57Z" end-time="2026-10-16 01:20:00Z" duration="2.523553" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests.TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd" methodname="TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" seed="1724404104" result="Passed" start-time="2026-10-16 01:20:00Z" end-time="2026-10-16 01:20:00Z" duration="0.278702" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1035" name="AdultSuitcaseAuditPlayTests" fullname="MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests" classname="MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-16 01:20:00Z" end-time="2026-10-16 01:20:05Z" duration="5.482073" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1036" name="DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen" fullname="MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests.DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen" methodname="DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen" classname="MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests" runstate="Runnable" seed="1122039422" result="Failed" start-time="2026-10-16 01:20:00Z" end-time="2026-10-16 01:20:05Z" duration="5.476513" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Releasing the button must not activate the closing door inside the redeployed solid suitcase.
+  Expected: False
+  But was:  True
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests+<DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen>d__7.MoveNext () [0x005c8] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\AdultSuitcaseAuditPlayTests.cs:102
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\AdultSelfAudit_Reproduction_20261015_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

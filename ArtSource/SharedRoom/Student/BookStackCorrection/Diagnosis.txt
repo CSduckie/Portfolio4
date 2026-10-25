@@ -1,0 +1,75 @@
+Level02 weight-book-stack: file-only diagnosis
+
+Cause confirmed: the original books have valid proportions. BuildBookStack.cs.txt
+combines four book roots after Unity yaw +90, then applies independent X/Y/Z fit
+ratios to force a (0.52,0.22,0.22)m box. This distorts both covers and printed text.
+
+Direct binary StudentRoom_Static.fbx measurement (40 meshes, 4 roots):
+  Original world XYZ size = (0.339906534,0.213700023,0.436170168)m.
+  After yaw +90 or -90: size = (0.436170168,0.213700023,0.339906534)m.
+  Current fit scale XYZ = (1.192195243,1.029480469,0.647236749).
+  Maximum/minimum scale ratio = 1.841977: this is genuine geometric deformation.
+  Individual source cover dimensions = .30 x .40m, width/length ratio .75.
+  The overall final footprint .22/.52=.423 is much narrower than the original
+  combined .339906534/.436170168=.77930, before considering small book rotations.
+
+Text direction:
+  build_study_revision.py book() creates text in the cover XY plane with identity
+  local rotation: text right = Blender +X, text up = Blender +Y.
+  In Unity that is text right +X, text up +Z. Build's yaw +90 makes text up +X and
+  right -Z. These stacks stand on the west cabinet, with a player viewing them
+  from the room side (+X): the title top points toward the player, so it is upside
+  down. Change canonical turn from Quaternion.Euler(0,90,0) to (0,270,0), i.e.
+  yaw -90. Text top then points -X toward the wall and right points +Z.
+  Rotate all covers/pages/text together. Do not mirror vertices or only rotate
+  title letters. Preserve the existing renderer's FBX axis compensation: the
+  baked -90 X mesh plus existing +90 X renderer cancel correctly.
+
+Recommended 3D construction:
+  Rebuild from the ORIGINAL four source branches, not the already distorted mesh.
+  Let B be the union bounds after desired yaw -90; choose s3=.52/B.size.x.
+  fit3 = Translate(0, s3*B.size.y/2, 0)
+         * Scale(s3,s3,s3) * Translate(-B.center).
+  Expected final size approximately (.5200,.2548,.4052)m; bottom remains Y=0.
+  This keeps the present .52m long dimension while restoring a natural wide book.
+  Existing stack centres have .505m Z spacing, leaving about .100m between these
+  corrected stacks. X bounds remain the same, preserving the present shelf fit.
+  If pickup colliders are meant to cover all visible geometry, the visual's
+  collider needs the corresponding real size and half-height centre. Keep item
+  identity, mass/weight, inventory behaviour, home position and interaction logic.
+  If the coordinator must retain .22m visual height, instead choose s3=.22/B.size.y:
+  final approximate size (.4490,.2200,.3499)m, still a uniform scale. Do not force
+  all three previous dimensions simultaneously; that recreates the distortion.
+
+2D deformation is separate and confirmed:
+  The current code divides canonical XYZ by (.52,.22,.22), converting its bounds
+  to a unit cube, then scales WeightBody by (.96,.52,.44).
+  Relative to the 3D mesh this adds nonuniform scale (1.846154,2.363636,2.000000).
+  Combined direct original-to-2D scaling is again nonuniform, even if the 3D
+  distortion is fixed alone. The 2D version must be rebuilt too.
+
+Recommended 2D treatment, preserving the existing physics envelope:
+  Use the same original corrected-orientation geometry, and a SINGLE fit factor
+  s2=min(.96/B.size.x,.52/B.size.y,1.12/B.size.z). The existing portable collider
+  is (.96,.52,1.12), so width is limiting. Expected visual size is approximately
+  (.9600,.4704,.7481)m. Leave the existing collider and weight physics unchanged.
+  Center the mesh or bottom-align it explicitly to the collider bottom as required
+  by the current runtime; avoid an accidental new vertical pivot offset.
+  A simple representation is unit-scale WeightBody plus a uniformly scaled mesh.
+  If an unchanged nonuniform renderer transform is required, compensate it in
+  the baked local mesh so the EFFECTIVE world scaling is uniform; do not keep a
+  unit-cube mesh and mistake differing per-axis transform values for uniform fit.
+  Keep 2D unlit materials and current disabled cast/receive shadows.
+
+Evidence:
+  Documentation/Verification/StudentWeightVisual_20261024/BuildBookStack.cs.txt
+  InspectBookMeshes_Result.json: four roots, 40 readable meshes, 6082 vertices.
+  Build_Result.json: actual created 3D size (.5199996,.219999984,.2200002).
+  Live_Verification.json: Level02 stack centres (-4.44,1.22436,-3.85/-3.345/-2.84),
+  real 3D bounds and existing collider (.52,.22,.22).
+  Source_Book_Dimensions.json: independent source FBX vertices and title matrices.
+  Caution: Inspect_Result.json reports an earlier Level03 inspection; its graybox
+  dimensions are not evidence for the final Level02 stack.
+
+This diagnosis modified no Unity assets, no .blend and no live application.
+Visual correction and final 3D/2D screenshots belong to the Unity coordinator.

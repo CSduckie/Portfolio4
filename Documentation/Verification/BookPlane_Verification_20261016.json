@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-16",
+  "requirement": "Books in placement mode may move left, right, up and down and rotate; their depth remains fixed.",
+  "uniqueTests": 35,
+  "passed": 35,
+  "failed": 0,
+  "reports": [
+    "BookPlane_Final_20261016_Results.json",
+    "BookPlane_InputRetry_20261016_Results.json"
+  ],
+  "retry": "The initial run had one input timeout during editor unresponsiveness; all 8 book input/workflow cases and continuous route then passed unchanged.",
+  "continuousEvidence": "AdultContinuousRoute_20261016_061016",
+  "screenshot": "BookPlaneOnly_20261016.png",
+  "transformsUnchanged": true,
+  "sceneChanges": [
+    "Fixed placement depth 1.5 on both books",
+    "Updated climb-book control label",
+    "Unity serialized the three existing mouse-block Rigidbody requirements while saving; runtime initialization is unchanged"
+  ],
+  "testMethod": "Real Input System events for scroll/rotation/cancel and camera-ray placement; controller-driven continuous collision/gravity traversal.",
+  "editor": "Level03 edit mode, no unsaved scene changes, original play-mode options restored."
+}

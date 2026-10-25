@@ -1,0 +1,40 @@
+仅 Level1 儿童取消高处落地回点 — 待应用配置与测试（2026-10-22）
+
+已准备，尚未写入 Assets、调用 Unity、编译或运行。
+
+配置改动
+1. Age_Child_Level01.asset.txt：仅 limitHighFalls 从 1 改为 0。
+   safeDrop=1.5 保留为可配置但当前不启用的数值，不使用极大数值冒充关闭。
+2. LevelOneGridBuilder.cs.txt：child.maxSlope=45f 后补 child.limitHighFalls=false，
+   防重新创建或应用第一关专用 profile 时继承旧 Child 的高摔限制。
+
+无需更改 SideMotor / AgeProfile / GameTuning / HUD。
+AgeProfile.HasFallLimit 已由 limitHighFalls 开关控制。
+SideMotor 仅在落地时按 HasFallLimit 检查；独立的 outOfBoundsY 分支保持不变，仍调用 CheckpointService.Respawn。
+LabHud 已在 HasFallLimit=false 时显示 Safe drop Not restricted。
+儿童房中文已有 Not restricted→无限制，因此房间显示“安全落差 无限制”，不会再显示 1.50 米阈值。
+
+作用域证明
+GameTuning_Level01.ages[0] 指向 Age_Child_Level01 GUID 87f56a0dcac010c43ad1a83a81ac866f。
+GameTuning_Prototype.ages[0] 指向 Age_Child GUID 40aaa74a36db1994ab39dde9b8d1fdc0，保持 limitHighFalls=1。
+共享学生/中年/老年 profile 引用和内容均不变；老年 safeDrop=.8 与限制仍在。
+仓库引用检索仅 GameTuning_Level01 使用第一关儿童 profile；该 tuning 的活动场景引用为 Level1TestScene。
+Assets/_Recovery 中还有历史 Level1 恢复场景副本，属于同一 tuning 的历史副本，不是其他年龄配置。
+FoundationPlayTests 已加载独立 TestScene，原儿童高摔与老年回点验收不变。
+NoHighFall_SourceHashes.json 保存原始2个拟改源和10个不改引用文件 SHA256。
+
+应用与静态检查
+重新核对源 SHA256，MCP恢复后通过 Unity MCP 设置第一关专用 profile 的 limitHighFalls=false；
+编辑 Builder 时也只应用此1行新增。不要编辑共享 Age_Child 或全局 SideMotor 判定。
+NoHighFall_Changes.diff.txt 可审阅完整2项差异；完整拟修改文件与原字节副本在本目录。
+改后确认 GameTuning_Level01 仍只替换儿童索引，其他年龄引用与 hash 不变；Prototype 的儿童引用与 hash 不变。
+HUD 源无需改动，运行时看儿童状态栏是否出现 Not restricted / 无限制，且不再有 Safe drop 1.50m。
+
+2项有意义 PlayMode 草稿
+LevelOneNoHighFallPlayTests.cs.txt → Assets/_MirrorOfLife/Tests/PlayMode/LevelOneNoHighFallPlayTests.cs
+加载最新实际 Level1TestScene/profile，关闭自动玩家/相机/交互 Update，用实际 SideMotor.Tick 驱动。
+在 x=1000、z=120 创建明确 16×6m 安全静态地板，避免原场景机关、投影和模型碰撞影响。
+测试1从6m高度落地，实际落差超过旧阈值2m以上，RespawnCount不增，落地点不是检查点，仍无跳跃。
+测试2先保存旧点再保存最新安全点，落到实际 outOfBoundsY 以下且地板范围外；只回最新点一次，不循环回点。
+未改 Age_Child_Level01 的 safeDrop 数值，所以历史关卡路线对安全落差数值的几何度量测试无需整体重写。
+其他年龄及 TestScene 通过引用与 hash 证明隔离，不重复全套验收。

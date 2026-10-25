@@ -1,0 +1,68 @@
+AdultRoom revision 2 / desks-against-side-walls — file QA, 2026-10-23
+RESULT: PASS. Zero blocking export or checked layout findings.
+This is file-level evidence only. No Unity import, live Blender/Unity call, or runtime acceptance was performed.
+The v1 Export_QA.txt and Export_QA_Data.json remain unchanged. This report applies only to the 11 hashes recorded in Export_QA_WallLayout_Data.json.
+
+Scope and method
+  Parsed all 8 binary FBX files and the 3 JSON manifests directly. All inputs remained hash-stable during and after verification.
+  Computed bounds from actual mesh vertices through full FBX TRS hierarchies, including AssetRoot axis conversion, then converted FBX handedness to Unity. Bounds tolerance: 0.0001m.
+  Separately applied each pickup/motion manifest world wrapper TRS. Rotated motion wrappers are now included in the auditor; local animation channels are not mistaken for world movement.
+  Cross-checked support and original gameplay collider dimensions against saved Level03 YAML. No source, export asset, gameplay script or scene file was changed by this audit.
+
+Static geometry / material isolation
+  Exactly 1242 manifest objects and 1206 static meshes; every actual FBX path matches, with no missing/unlisted objects or mesh-bounds failures.
+  No Preview_ mirror/book geometry, separate moving branch, or pickup visual branch leaked into the static FBX. Separate pickup mesh names also have zero overlap with static source names.
+  All vertices are finite, polygon indices valid, and material slot indices valid. All 48 FBX-referenced materials are covered by the 50-entry Materials manifest.
+  The two manifest-only materials remain ADULT_ProjectionBook_Climb and ADULT_ProjectionBook_Islands. Existing projection books receive materials only; no replacement geometry is supplied.
+  All scales are finite and positive. Static/motion models have unit scales. Intentional nested pickup visual scales are fully accounted for in actual local bounds and must not be applied twice.
+  Static collision manifest count remains 67. Adult_Window_Glazing is mesh-collidable; Adult_Ceiling is included and collidable; 10 main chair seat/back pieces are collidable. Wheels and small details remain noncolliding.
+
+Rotated independent animation reconstruction
+  Each of 4 motion FBX files has its exact <id>_Open and <id>_Close takes. Both actual takes run 0..15 at 24fps, duration 0.625s, with 16 sampled keys/channel.
+  Source NLA authoring ranges [1,16] and [33,48] are explicitly separate metadata. Do not crop the exported Close take using the source range 33..48.
+  Only AssetRoot/Motion has varying channels. Other baked channels are constant.
+  Both drawer wrappers have Unity Y+90deg closed orientation; keep that rotation when reconstructing the independent FBX.
+  Lower: closed (5.86000061,0.30500001,1.48500013), open (5.46000051,0.30500001,1.48500013).
+  Upper: closed (5.86000061,0.67500001,1.48500013), open (5.46000051,0.67500001,1.48500013).
+  Actual decoded FBX local Blender Y travel -0.4m becomes Unity WORLD travel (-0.400000006,0.000000065,-0.000000135), matching manifest world -X within 1.35e-7m. Do not write world travel directly into a local-space channel.
+  All independently reconstructed closed mesh bounds match the manifest within 3.17e-7m. All decoded world opened matrices match the declared endpoints within 4.08e-7.
+  Conservative continuous sweep of every drawer mesh over the full closed-to-open translation has ZERO positive AABB overlap with all 1206 static meshes or the original suitcase collider. This checks the whole travel interval, not only sampled frames.
+  Archive door rotations remain left Unity yaw +105deg / right -105deg around the original hinge roots, with zero translation; decoded world endpoints match.
+  Archive doors remain pairId Adult_ArchivePair, one E-toggle pair. The two drawers are independent. All new furniture uses interactionAgeMask=4. Interaction/controller setup remains the Unity owner's verification.
+
+Five original functional roots — precise targets
+  _Room3D/BookProjector_Climb                (-7.35,1.002,3.25)
+  _Room3D/BookProjector_Islands              (-7.35,1.002,4.75)
+  _Room3D/AdultSupplies/MousePickup          (7.35,1.04,3.975)
+  _Room3D/AdultSupplies/WorkDocuments        (7.35,1.00,1.875)
+  _Room3D/StudentSupplies/SuitcasePickup     (5.6,0.45,0.45)
+  All five relocations request homePosition update in stopped Edit Mode before entering Play and initializing CarryableBlock's cached homes.
+  Original root rotation/scale, scripts, IDs, references, colliders and gameplay parameters remain protected. The mouse visual children point toward the new monitor, but its functional root remains identity rotation/scale.
+  Original Book child mesh/scale/rotation remain unchanged. Climb child position is zero; Islands alone keeps child localX=-0.222. Do not turn either book root with its supporting table.
+  Never disable the entire StudentSupplies parent: it contains the one active adult suitcase pickup.
+
+Actual pickup geometry / preserved collision
+  Mouse actual local size (0.290,0.106,0.180), local Y[-0.080,0.026]; world bottom Y=.96. It fits the original centered BoxCollider (.35,.16,.48).
+  Documents actual local size (.650,.080,.480), centered at zero; world bottom Y=.96 and fits its original collider.
+  Suitcase actual local size (.403871,.800,.277607), center approximately (0,-.05,0), local Y[-.45,.35]. At the new root its world bounds are X[5.398065,5.801936], Y[0,.800000], Z[.311197,.588804].
+  The original suitcase collider is intentionally unchanged: world X[5,6.2], Y[.05,.85], Z[.10,.80]. Wheels visually extend .05m below it to meet the floor; do not auto-refit this gameplay collider.
+  All 3 actual FBX local bounds match manifest values within 7.43e-8m. The old suitcase duplicate-translation error has not returned.
+
+Support / walls / circulation
+  All three support surfaces match actual static top geometry at Y=.960000038. The four tabletop functional objects have collider bottom Y=.96; their visuals also meet that surface.
+  Minimum support-footprint margins: Climb .3375m; Islands offset visual .3075m; Mouse .525m; Documents .375m.
+  Work main top: X[6.650001,8.300001], Z[1.025,4.775]. Work return: X[5.200001,6.650001], Z[1.025,1.925].
+  Reading top: X[-8.300001,-6.750000], Z[1.75,5.25]. Both main tops leave .10m to their side wall planes. Right top to dado gap is .0725m.
+  Reading top to window glazing X gap is .223m; top to window sill vertical gap is .115m.
+  Per-mesh desk/chair versus wall/window/glass/sill/trim, and desk versus its matching chair: ZERO positive AABB overlap. AABB separation proves no mesh intersection for these tested pairs; no triangle-level refinement was needed.
+  The five original functional collider boxes and Islands' offset visual have ZERO positive overlap with the new static mesh bounds. Suitcase collider to work return top has .225m Z clearance.
+  Central strip X[-3.8,3.8], Z[-2.25,7.75], Y[.04,1.8] has ZERO static-mesh intrusion; it keeps the approach to the existing mirror clear.
+  Chair/table seat-bay gaps are .329m right and .379m left, smaller than the player's .6m diameter. These are seat bays, not intended walk-through circulation; the central approach is clear.
+
+Integration boundaries and documentation
+  Retire old Desk_LinkedObjects and Desk_State colliders with their old visuals: old table tops are Y1.30 and would obstruct the new lowered books. Validate new wall collision before retiring old greybox walls.
+  Keep the original Floor BoxCollider topY=0; hide only its old renderer. New visual plank topY=0 and substrate topY=-.02 agree with the floor policy.
+  Protect the functional mirror, player/cameras, _MirrorWorld, existing gameplay scripts, other levels and all book projection vertices/parameters. Preview mirror/books must not become extra functional objects.
+  ArtSource/SharedRoom/Adult/HANDOFF.txt was initially stale during this audit, then updated by the model owner to revision2. Re-read confirms all five target positions, home updates, rotated wrappers and world -X drawer travel are now documented.
+  Full inventory, actual mesh bounds/materials, animation curves, continuous drawer sweep results, relocation checks and SHA256 hashes are in Export_QA_WallLayout_Data.json.
+  Unity still needs imported transform/material checks, E toggles and paired doors, pickup hiding, projection preservation, mirror round-trip and protected-scene comparison. This file audit makes no claim those runtime checks have passed.

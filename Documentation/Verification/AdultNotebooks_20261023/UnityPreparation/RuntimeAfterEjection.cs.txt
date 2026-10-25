@@ -1,0 +1,8 @@
+var all=UnityEngine.Object.FindObjectsByType<MirrorOfLife.BookProjectionSource>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None);
+var report=new Newtonsoft.Json.Linq.JArray();
+foreach(var source in all) {
+ var go=source.gameObject; var block=go.GetComponent<MirrorOfLife.CarryableBlock>(); var mesh=go.transform.Find("Book"); var pos=go.transform.position;
+ report.Add(Newtonsoft.Json.Linq.JObject.FromObject(new {name=go.name,state=block.State.ToString(),stored=block.IsStoredInMirror,position=new float[]{pos.x,pos.y,pos.z},meshEnabled=mesh.GetComponent<UnityEngine.MeshRenderer>().enabled,colliderEnabled=go.GetComponent<UnityEngine.BoxCollider>().enabled,gravity=go.GetComponent<UnityEngine.Rigidbody>().useGravity,kinematic=go.GetComponent<UnityEngine.Rigidbody>().isKinematic,proxyHasNoRenderer=mesh.Find("ProjectionShape").GetComponent<UnityEngine.Renderer>()==null}));
+ if(block.IsStoredInMirror || block.State.ToString()!="Dynamic" || !mesh.GetComponent<UnityEngine.MeshRenderer>().enabled || !go.GetComponent<UnityEngine.BoxCollider>().enabled || !go.GetComponent<UnityEngine.Rigidbody>().useGravity)throw new System.Exception("Ejection verification failed");
+}
+System.IO.File.WriteAllText("Documentation/Verification/AdultNotebooks_20261023/UnityPreparation/Runtime_AfterEjection.json",report.ToString());return report;

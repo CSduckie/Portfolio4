@@ -1,0 +1,10 @@
+Focused proposal for ProjectedBlockGravity (not yet verified or applied):
+1. Insert FlushSupportClearance method immediately before Tick(float dt).
+2. In Tick, immediately after the existing downward SweepTestAll foreach, insert the insertion fragment before Collider playerSupport.
+3. Keep Supports including the .003 positive X/Z-overlap checks, PlayerClearance, FollowSupport, and all production parameters unchanged.
+
+Reason: an initially flush convex MeshCollider can be omitted by SweepTestAll. Translating it downward then starts the next sweep inside terrain, so the platform penetrates and eventually expires. The fallback performs exact shape-vs-shape ComputePenetration at an explicit hypothetical downward pose; OverlapBox only obtains candidates. For a support plane the MTD points upward, depth/normal.y is the vertical distance needed to undo overlap, and probe-depth/normal.y-clearance is the permitted actual downward travel (clamped to zero). A flush platform remains at its confirmed pose.
+
+CharacterController is intentionally skipped: its dedicated full-capsule cast still handles Jay. Triggers/checkpoints are already excluded by Supports. Zero horizontal support area is still rejected. No real Rigidbody position, mesh, rendering pose, or collider state is modified by the query; this also avoids temporarily lifting a block into a tight overhead obstacle.
+
+Run first: the existing cell(261,1) checkpoint obstruction and cell(245,1) Door_B diagnostics, then gravity suite including exact adjacent-high-step and capsule-head cases and the original-map tower crossing. Follow with the focused square/triangle initial-flush regressions once staged. This is a narrow candidate pending empirical verification; if PhysX returns unexpected MTD for a specific shape, inspect that query rather than weakening the contact assertion or placing the block above the floor.

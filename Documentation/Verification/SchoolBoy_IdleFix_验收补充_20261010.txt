@@ -1,0 +1,71 @@
+SchoolBoy Idle 后仰与全身参考姿势修正
+日期：2026-10-10
+项目：E:/Portfolio4
+状态：修正完成；本报告替代首次仅校准腿部的修正结论。
+
+问题与原因
+用户截图中的后仰、抬头及踮脚可以在 Unity 中复现。
+上次修正跑步反折时只调整了参考姿势的腿部，却保留了 Running 的躯干、头颈和足部参考。
+把跑步前倾当作中性姿势后，正常待机被重定向成向后仰。
+这属于本次人物接入的导入配置错误及验收遗漏；仅验证膝角不能证明全身动作正确。
+
+最终修正
+通过已登录的 Mixamo 下载 CH36_NONPBR 角色，未选动画，下载设置为 FBX for Unity / T-pose。
+原件：E:/DownLoad/Ch36_nonPBR.fbx。
+项目：Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPose.fbx。
+原件和副本 SHA256 均为：
+A930A0F00CBCB0C7E4D0CE3F6E871A3041A73E60A1D764070007F1C53A9D44BF
+
+共享 CH36_TPoseAvatar.asset 完整复制官方 T-pose Avatar，保留原 GUID。
+BreathingIdle、Running、Jump、FallingIdle 统一 Copy From Other 后重新导入。
+保留 Synty SchoolBoy 原厂骨架和 Avatar，没有运行时旋转躯干或膝盖的补偿代码。
+CH36 模型只作为源 Avatar 参考，不加入关卡。
+没有修改本轮的玩家控制、碰撞体、相机或关卡布置。
+
+直观对照
+相同 Idle 四相位（0、0.25、0.5、0.75），髋到头的矢状面倾角：
+修正前约 -19.36、-20.76、-20.66、-19.58 度。
+修正后约 -1.56、-2.70、-2.45、-2.30 度。
+负值表示向后仰。保留原始呼吸和自然轻微摆动，没有固定成静止姿势。
+SchoolBoy_Idle_Before_20261010.png / SchoolBoy_Idle_After_20261010.png：实际 Unity 渲染对照。
+SchoolBoy_FourStates_After_20261010.png：从左到右为 Idle、Run、Jump、Fall，均为0.25相位。
+已目视检查上述图像，Idle 后仰和踮脚消失，跑步腿部保持正常弯曲。
+
+验证结果
+EditMode：35/35 通过，0失败、0跳过。
+PlayMode 人物专项：5/5 通过，0失败、0跳过。
+本轮共40项；不是重新执行历史228项完整 PlayMode 套件。
+
+新增姿态检查目前共8项：
+1项检查四动作采用同一源 Avatar。
+1项检查共享 Avatar 全部参考骨骼的位置、旋转和缩放与官方 T-pose 一致。
+4项分别对 Idle/Run/Jump/Fall 采样65相位、左右膝共520角度，检查重定向偏差，Run另检查无反折。
+2项分别朝左/朝右采样65相位，独立约束 Idle 躯干倾斜、头颈角度、蒙皮脚底高度及垂直变化。
+独立 T-pose 和绝对姿态约束避免“源和目标同时使用错误 Avatar，彼此比较仍通过”的漏检。
+
+PlayMode覆盖：四场景角色/碰撞引用、Idle/Run实际骨骼播放与根节点不漂移、
+移动转身及碰墙停跑、二段跳/下落/落地、世界暂停及举重物时重力动画。
+
+结果文件
+SchoolBoy_IdleFix_Final_EditMode_20261010_Results.json / .xml
+SchoolBoy_IdleFix_Final_PlayMode_20261010_Results.json / .xml
+控制台最终0错误、0警告；编译通过。
+测试后恢复原输入焦点设置与 Run In Background=false。
+最终返回 Level02 并进入 Play Mode，供用户直接检查。
+
+文件整理
+Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPose.fbx（新增官方全身参考文件与meta）
+Assets/_MirrorOfLife/Art/Animation/Mixamo/CH36_TPoseAvatar.asset（更新内容，保留引用）
+Assets/_MirrorOfLife/Art/Animation/Mixamo/四份动作FBX.meta（统一源Avatar重新导入）
+Assets/_MirrorOfLife/Scripts/Editor/SideCharacterVisualBuilder.cs（可复现导入入口）
+Assets/_MirrorOfLife/Tests/EditMode/HumanoidRetargetingTests.cs（扩展姿态回归）
+资源说明、原验收报告、早期膝部报告和 Level02 文件索引均已更新。
+
+维护入口
+Unity 菜单：Tools > Mirror Of Life > Character > Reimport Mixamo From T-Pose。
+停止 Play Mode 后执行；从官方 T-pose 重建共享 Avatar，并重导入四动作。
+不要用某个动作帧作为 Avatar 中性参考，也不要恢复首次仅腿部校准方案。
+
+人工验收建议
+Level02 中进入2D，分别面朝左右松开方向键，观察完整一次呼吸循环。
+连续执行移动、停止、跳跃、二段跳和落地，确认姿态过渡符合预期。

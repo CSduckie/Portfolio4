@@ -1,0 +1,8 @@
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var status=Newtonsoft.Json.Linq.JObject.Parse(StudentRoomPolishQA.Status());
+if((string)status["status"]!="Idle")return status;
+if(session.State.Mode!=MirrorOfLife.WorldMode.Side)throw new System.Exception("Mirror did not enter side mode");
+var selected=UnityEngine.Object.FindObjectsByType<MirrorOfLife.ChildhoodRoomHighlight>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Count(h=>h.IsSelected);
+if(selected!=0)throw new System.Exception("Room outline active in side mode");
+var cams=new[]{session.roomCamera,session.sideCamera,session.mirrorCamera};
+var result=new{mode=session.State.Mode.ToString(),selected=selected,cameras=cams.Select(c=>new{name=c.name,rendererIndex=new UnityEditor.SerializedObject(c.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()).FindProperty("m_RendererIndex").intValue}).ToArray()};
+StudentRoomPolishQA.Enqueue("[{\"kind\":\"press\",\"key\":\"Tab\"},{\"kind\":\"waitMode\",\"mode\":\"Room\"},{\"kind\":\"capture\",\"name\":\"Mirror_Return_LowNoise\"}]");return result;

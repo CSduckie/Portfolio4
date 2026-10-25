@@ -1,0 +1,16 @@
+ConsoleHud 缓存恢复修复验收（2026-10-22）
+
+原因：Build 原先只依据 cells != null 判断初始化完成。在项目关闭域/场景重载的生命周期里，观察到 cells 为长度0数组、visibility为Unity-null、自身CanvasGroup仍存在且生成子节点为0；Build提前返回使LateUpdate持续访问失效缓存。
+
+修复：在早退前重绑CanvasGroup；要求3个Text及4个Image引用全部有效才跳过构建；按原有名称查找和复用节点，仅缺失节点或Graphic才补建；从真实掌机状态设置显隐。没有更改掌机布局、功能控制、场景或EditorSettings。
+
+生产修改：Assets/_MirrorOfLife/Scripts/Runtime/Presentation/ConsoleHud.cs。
+回归修改：Assets/_MirrorOfLife/Tests/PlayMode/StudentConsolePlayTests.cs。
+
+Unity MCP验证：5/5通过。两新增测试分别模拟空数组加零UI节点，以及缓存丢失/实际Text与Image组件销毁后的恢复；已有真实F进出测试增加visibility单独失效验证；原有选块/旋转/移动/下落测试通过；实际Level1学校至新版正式Level02的圆形黑幕转场通过。
+
+另按原有 DisableDomainReload, DisableSceneReload 设置，连续两次实际Play正式Level02：均自动建立4个预览格、7个唯一子节点，CanvasGroup引用有效，无运行错误。未调用Build来绕过生命周期自动初始化。日志、两次状态及测试XML/JSON见本目录。
+
+保护核查：Level02、Level1TestScene、Level2Test、EditorSettings相对本次修复开始前SHA256均不变。建模聊天已交付的房间、镜子、7件物品和秤砣推动选项保持原状。
+
+最终状态：Level02、Edit Mode、sceneDirty=false、isCompiling=false、missingScripts=0、runInBackground=false，Console error=0。未重跑全部项目测试；测试范围是本次HUD缺陷与既有场景串联。

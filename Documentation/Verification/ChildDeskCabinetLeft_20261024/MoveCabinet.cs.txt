@@ -1,0 +1,42 @@
+if (UnityEditor.EditorApplication.isPlaying) throw new System.Exception("Exit Play Mode first.");
+var activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (activeScene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity" || activeScene.isDirty) throw new System.Exception("Expected clean Level1TestScene.");
+var assetPath = "Assets/_MirrorOfLife/Art/ChildhoodAdditions/Prefabs/StudyDesk.prefab";
+var prefabRoot = UnityEditor.PrefabUtility.LoadPrefabContents(assetPath);
+var moved = new Newtonsoft.Json.Linq.JArray();
+try
+{
+    var main = prefabRoot.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t => t.name == "Desk_Main.001");
+    var cabinet = main.Cast<UnityEngine.Transform>().Where(t => t.name.StartsWith("WritingDesk_Pedestal") || t.name.StartsWith("WritingDesk_Drawer_") || t.name.StartsWith("WritingDesk_Handle_")).ToArray();
+    var legs = main.Cast<UnityEngine.Transform>().Where(t => t.name.StartsWith("WritingDesk_Left_Leg.")).ToArray();
+    var apron = main.Find("WritingDesk_Back_Apron.001");
+    if (cabinet.Length != 12 || legs.Length != 2 || apron == null) throw new System.Exception("Unexpected furniture grouping.");
+    if (Mathf.Abs(main.Find("WritingDesk_Pedestal.001").localPosition.x - .72f) > .001f || legs.Any(t => Mathf.Abs(t.localPosition.x + .90f) > .001f)) throw new System.Exception("Source furniture already moved or changed.");
+    if (prefabRoot.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Length != 0 || prefabRoot.GetComponentsInChildren<UnityEngine.Animator>(true).Length != 0) throw new System.Exception("Unexpected interactions.");
+    var transforms = prefabRoot.GetComponentsInChildren<UnityEngine.Transform>(true);
+    var positions = transforms.ToDictionary(t => t.GetInstanceID(), t => t.localPosition);
+    var rotations = transforms.ToDictionary(t => t.GetInstanceID(), t => t.localRotation);
+    var scales = transforms.ToDictionary(t => t.GetInstanceID(), t => t.localScale);
+    var selected = cabinet.Concat(legs).Concat(new [] { apron }).ToArray();
+    foreach (var tr in selected)
+    {
+        var before = tr.localPosition;
+        var delta = cabinet.Contains(tr) ? -1.44f : (legs.Contains(tr) ? 1.80f : .34f);
+        tr.localPosition = before + new UnityEngine.Vector3(delta, 0, 0);
+        UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(tr);
+        var after = tr.localPosition;
+        moved.Add(new Newtonsoft.Json.Linq.JObject { ["name"] = tr.name, ["before"] = new Newtonsoft.Json.Linq.JArray(before.x,before.y,before.z), ["after"] = new Newtonsoft.Json.Linq.JArray(after.x,after.y,after.z) });
+    }
+    foreach (var tr in transforms)
+    {
+        if (!selected.Contains(tr) && tr.localPosition != positions[tr.GetInstanceID()]) throw new System.Exception("Unrelated position changed.");
+        if (tr.localRotation != rotations[tr.GetInstanceID()] || tr.localScale != scales[tr.GetInstanceID()]) throw new System.Exception("Rotation/scale changed.");
+    }
+    if (cabinet.Any(t => t.GetComponent<UnityEngine.MeshCollider>() == null || !t.GetComponent<UnityEngine.MeshCollider>().enabled)) throw new System.Exception("Cabinet collision missing.");
+    bool saved;
+    UnityEditor.PrefabUtility.SaveAsPrefabAsset(prefabRoot, assetPath, out saved);
+    if (!saved) throw new System.Exception("Prefab save failed.");
+}
+finally { UnityEditor.PrefabUtility.UnloadPrefabContents(prefabRoot); }
+UnityEngine.Physics.SyncTransforms();
+return new Newtonsoft.Json.Linq.JObject { ["savedPrefab"] = assetPath, ["changedTransforms"] = moved, ["sceneDirty"] = activeScene.isDirty }.ToString();

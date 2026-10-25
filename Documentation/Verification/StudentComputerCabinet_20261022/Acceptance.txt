@@ -1,0 +1,37 @@
+电脑桌椅及游戏机柜 — 2026-10-22
+
+交付内容
+1. 西墙电脑桌前新增电脑椅；复用现有低多边形五爪双轮、扶手、网背及头枕造型，原学习桌椅不动。
+2. 桌下北侧新增同色木柜，开放上格存放原GBA，下方为两层紧密贴合的抽屉造型。
+3. 原GBA位置及home更新为Unity(-4.12,.501,-.36)，原旋转、ID、碰撞、视觉资产、运行组件不变。
+4. 原桌底线槽缩短并向南让开，距新柜50毫米。
+5. Blender主源及正式Level02场景已保存。新增柜下抽屉本轮为静态造型，没有添加新的动画或交互。
+
+验证
+Blender：SourceQA/Blender_ComputerCabinetGeometryQA.json，geometryPass=true；1461原对象严格保持。
+椅子十轮落地；柜体与桌腿/后横撑/线槽无真实三角面穿插；GBA支撑及正面九条检测线畅通。
+Unity：Unity_FinalVerification.json，29/29通过，0意外对象修改、0意外资产修改。
+原六件其他拾取、全部材质、2D、镜子、人物/相机、运行脚本均保持。
+GBA_Placement.json：从eye(-3.1,1.665,-.1)瞄准首先命中GameConsole，距离1.461m。
+
+画面
+有效最终Unity截图：04_FinalComputerCorner_AfterRestart.png。
+02与03截图在编辑器发生DX12设备错误期间产生条纹，不能作为成品画面；保留作诊断记录。
+正常退出并重开同项目后画面恢复，未改变项目Graphics设置；重开后Console 0error，0 Missing Script。
+
+实时拾取回归
+“项目功能开发”聊天已完成：8/8步骤通过，0失败/恢复/重生/Console error。
+从正常出生点实际移动，经椅子北侧到(-3.17094,.095,-.101507)，首先瞄准原GameConsole。
+实际单次E将原GBA入库一次，并正确隐藏该物整组Renderer与Collider，其他六件保持Available。
+未传送、授予物品或直接调用Interact；仅辅助设置yaw/pitch瞄准。
+RootQA/Acceptance.txt与Runtime_Acceptance.json记录结果，Journey_20261023_005255_482.json记录8步详情。
+拾取前后游戏截图见RootQA中02_CabinetGBABeforePickup和03_CabinetGBAAfterPickup；条纹未复现。
+测试后已退出Play、删除临时脚本及meta、移除QA输入设备并恢复输入路由。
+最终Level02 Edit clean、compile=false、Missing Script=0、Console error=0，五项文件hash保持不变。
+
+文件
+主源：ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend
+场景：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+一次性编辑脚本：ArtSource/SharedRoom/Student/08_computer_chair_cabinet.py
+导出脚本：ArtSource/SharedRoom/Student/03_export_student_room.py
+各最终文件SHA256见FinalAssetHashes.json；修改前主源、场景、FBX/layout及README保存在Before。

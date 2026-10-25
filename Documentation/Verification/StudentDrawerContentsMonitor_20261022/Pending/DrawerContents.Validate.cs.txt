@@ -1,0 +1,19 @@
+            Require(spec.id == "Drawer_Lower" || spec.id == "Drawer_Upper", "Unexpected drawer id.");
+            var originals = OriginalObjects(spec);
+            Require(spec.closedBoundsUnity != null && spec.objects != null && spec.objects.Length >= originals.Length &&
+                spec.objects.All(o => o != null && !string.IsNullOrEmpty(o.sourceName) && !string.IsNullOrEmpty(o.exportName) &&
+                    !o.exportName.Contains("/") && !o.exportName.Contains("\\") && o.exportName != "." && o.exportName != ".." &&
+                    o.exportPath == "AssetRoot/Motion/" + o.exportName && (o.collider == "none" || o.collider == "mesh")) &&
+                spec.objects.Select(o => o.exportPath).Distinct().Count() == spec.objects.Length &&
+                spec.objects.Select(o => o.sourceName).Distinct().Count() == spec.objects.Length,
+                "Expected unique declared leaf meshes under AssetRoot/Motion.");
+            foreach (var original in originals)
+                Require(spec.objects.Any(o => o.sourceName == original.sourceName && o.exportName == original.exportName &&
+                    o.exportPath == original.exportPath && o.collider == original.collider),
+                    "An original drawer declaration changed or is missing: " + original.sourceName);
+            Require(spec.objects.Where(o => !originals.Any(old => old.sourceName == o.sourceName))
+                    .All(o => o.collider == "none" && !o.exportName.Contains("DrawerFront_") &&
+                        o.sourceName.StartsWith("StudentV7_" + spec.id + "_", StringComparison.Ordinal) &&
+                        o.exportName.StartsWith("StudentV7_" + spec.id + "_", StringComparison.Ordinal)) &&
+                spec.objects.Count(o => o.collider == "mesh") == 5,
+                "Only the original front/back/bottom/two sides may collide; decorative contents must not affect front lookup.");

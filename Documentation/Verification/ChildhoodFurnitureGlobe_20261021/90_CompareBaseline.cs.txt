@@ -1,0 +1,347 @@
+// execute_code METHOD BODY; CodeDom C# 6 compatible. No local functions.
+// Read-only Unity inspection. Writes ONE baseline JSON under Documentation, never Assets.
+// Run in stopped Edit Mode AFTER this furniture/globe pass. Writes verification evidence only.
+// Existing baseline is never overwritten. No migration, rebind, sampling, scene save or asset import.
+bool finalComparison = true; // The companion final draft changes only this switch to true.
+string folder = "E:/Portfolio4/Documentation/Verification/ChildhoodFurnitureGlobe_20261021";
+string baselinePath = System.IO.Path.Combine(folder,"Unity_Baseline.json");
+System.Action<bool,string> require = (ok,message) => { if(!ok) throw new System.InvalidOperationException(message); };
+require(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode && !UnityEditor.EditorApplication.isCompiling,"Require stopped Edit Mode after compilation.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity","Expected Level1TestScene.");
+require(finalComparison || !System.IO.File.Exists(baselinePath),"Baseline already exists; do not overwrite it.");
+require(!finalComparison || System.IO.File.Exists(baselinePath),"Capture the baseline before the final comparison.");
+var roots=scene.GetRootGameObjects();
+var all=roots.SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+var components=all.SelectMany(t=>t.GetComponents<UnityEngine.Component>()).Where(c=>c!=null).ToArray();
+System.Func<UnityEngine.Transform,string> pathOf=t=>{
+    var names=new System.Collections.Generic.List<string>();
+    for(var p=t;p!=null;p=p.parent){
+        var siblings=p.parent==null ? roots.Select(r=>r.transform).ToArray() : p.parent.Cast<UnityEngine.Transform>().ToArray();
+        var same=siblings.Where(x=>x.name==p.name).ToArray();
+        names.Add(p.name+(same.Length>1 ? "["+System.Array.IndexOf(same,p)+"]" : ""));
+    }
+    names.Reverse();return string.Join("/",names.ToArray());
+};
+System.Func<UnityEngine.Component,string> componentKey=c=>pathOf(c.transform)+"::"+c.GetType().FullName+"["+
+    System.Array.IndexOf(c.gameObject.GetComponents(c.GetType()),c)+"]";
+System.Func<UnityEngine.Object,string> reference=o=>{
+    if(o==null)return "null";
+    string asset=UnityEditor.AssetDatabase.GetAssetPath(o);
+    if(!string.IsNullOrEmpty(asset)){
+        string guid;long localId;
+        return UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out guid,out localId) ?
+            "asset:"+asset+"#"+guid+":"+localId : "asset:"+asset+"#"+o.GetType().FullName+":"+o.name;
+    }
+    var c=o as UnityEngine.Component;if(c!=null)return "scene:"+componentKey(c);
+    var g=o as UnityEngine.GameObject;if(g!=null)return "scene:"+pathOf(g.transform)+"::GameObject";
+    return "object:"+o.GetType().FullName+":"+o.name;
+};
+System.Func<UnityEngine.Object,Newtonsoft.Json.Linq.JObject> capture=o=>{
+    var raw=Newtonsoft.Json.Linq.JObject.Parse(UnityEditor.EditorJsonUtility.ToJson(o));
+    // Instance IDs can change after model reimport. The parallel refs map retains exact identities.
+    foreach(var p in raw.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p=>p.Name=="instanceID").ToArray())p.Value=0;
+    var refs=new Newtonsoft.Json.Linq.JObject();
+    var so=new UnityEditor.SerializedObject(o);var it=so.GetIterator();
+    while(it.Next(true))if(it.propertyType==UnityEditor.SerializedPropertyType.ObjectReference)
+        refs[it.propertyPath]=reference(it.objectReferenceValue);
+    return new Newtonsoft.Json.Linq.JObject{["type"]=o.GetType().FullName,["raw"]=raw,["refs"]=refs};
+};
+System.Func<UnityEngine.Vector3,Newtonsoft.Json.Linq.JArray> vec=v=>new Newtonsoft.Json.Linq.JArray(v.x,v.y,v.z);
+System.Func<UnityEngine.Transform,Newtonsoft.Json.Linq.JObject> pose=t=>new Newtonsoft.Json.Linq.JObject{
+    ["path"]=pathOf(t),["position"]=vec(t.position),["rotation"]=new Newtonsoft.Json.Linq.JArray(t.rotation.x,t.rotation.y,t.rotation.z,t.rotation.w),
+    ["lossyScale"]=vec(t.lossyScale),["localPosition"]=vec(t.localPosition),["localScale"]=vec(t.localScale)};
+System.Func<string,string> hash=path=>{using(var sha=System.Security.Cryptography.SHA256.Create())using(var stream=System.IO.File.OpenRead(path))
+    return System.BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant();};
+System.Func<UnityEngine.Transform,string,UnityEngine.Transform> unique=(parent,name)=>{
+    var found=all.Where(t=>t.name==name && (parent==null || t==parent || t.IsChildOf(parent))).ToArray();
+    require(found.Length==1,"Expected one "+name+", found "+found.Length);return found[0];
+};
+var s=components.OfType<MirrorOfLife.GameSession>().Single();
+var room=unique(null,"_Room3D");var mirrorWorld=unique(null,"_MirrorWorld");
+var art=unique(room,"_ChildhoodRoom_Model");var additions=unique(room,"_ChildhoodAdditions");
+var staticRoom=art.Find("StaticRoom");require(staticRoom!=null,"Missing StaticRoom.");
+var furniture=components.OfType<MirrorOfLife.AnimatedRoomFurniture>().ToArray();
+require(furniture.Length==15,"Expected the 15 existing furniture animation components.");
+var music=all.Where(t=>t.name=="MusicStand" && t.IsChildOf(room)).ToArray();
+require(music.Length>=1,"Existing MusicStand missing.");
+// Pick the outer MusicStand wrapper even when its FBX clone has the same name.
+var musicRoot=music.Single(t=>!music.Any(p=>p!=t && t.IsChildOf(p)));
+var fullScene=new Newtonsoft.Json.Linq.JObject();
+foreach(var t in all){
+    require(UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject)==0,"Missing script on "+pathOf(t));
+    fullScene[pathOf(t)+"::GameObject"]=capture(t.gameObject);
+    foreach(var c in t.GetComponents<UnityEngine.Component>())if(c!=null)fullScene[componentKey(c)]=capture(c);
+}
+System.Func<UnityEngine.Transform,Newtonsoft.Json.Linq.JObject> subtree=root=>{
+    var value=new Newtonsoft.Json.Linq.JObject();string prefix=pathOf(root);
+    foreach(var p in fullScene.Properties())if(p.Name.StartsWith(prefix+"/",System.StringComparison.Ordinal)||p.Name.StartsWith(prefix+"::",System.StringComparison.Ordinal))value[p.Name]=p.Value.DeepClone();
+    return value;
+};
+var allow=new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+var allowanceGroups=new Newtonsoft.Json.Linq.JArray();
+System.Action<string,UnityEngine.Transform,bool> allowNode=(reason,t,descendants)=>{
+    require(t!=null,"Missing allowed furniture root: "+reason);
+    var nodes=descendants ? t.GetComponentsInChildren<UnityEngine.Transform>(true) : new[]{t};
+    var paths=new Newtonsoft.Json.Linq.JArray();
+    foreach(var n in nodes){allow.Add(pathOf(n));paths.Add(pathOf(n));}
+    allowanceGroups.Add(new Newtonsoft.Json.Linq.JObject{["reason"]=reason,["root"]=pathOf(t),["allowLocalTRSOnly"]=paths});
+};
+// These are the complete pre-change root categories authorized for this pass.
+// Frozen concrete paths below, not a prefix exemption, govern the final comparison.
+var layout=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("E:/Portfolio4/ArtSource/SharedRoom/Childhood/UnityFullRoom/Room_Layout.json"));
+var staticNames=new[]{"Bed_Main","Child_Bookshelf_Root","Chair_Desk","Child_BedsideSlipper_L","Child_BedsideSlipper_R",
+    "Child_Rug_Base","Child_Rug_BlueField","Child_Rug_BubblePrint","Child_Rug_RampPrint","Child_Rug_SmallBubblePrint","Child_Rug_SquarePrint",
+    "Child_FloorBook_01","Child_FloorBook_02","Child_FloorBook_03_Open","Child_Floor_NewBook_01","Child_Floor_NewBook_02","Child_Floor_NewBook_03","Child_Floor_NewBook_04"};
+foreach(string name in staticNames){
+    var row=layout["objects"].Children<Newtonsoft.Json.Linq.JObject>().Single(x=>(string)x["sourceName"]==name);
+    allowNode(name,unique(staticRoom,(string)row["exportName"]),true);
+}
+allowNode("BedsideTable outer wrapper; local cabinet geometry and action bindings preserved",art.Find("BedsideTable"),false);
+allowNode("GameStorage outer wrapper; local cabinet geometry and action bindings preserved",art.Find("GameStorage"),false);
+allowNode("StudyDesk source geometry/contents re-export",additions.Find("StudyDesk"),true);
+allowNode("Bedside alarm attachment",unique(art.Find("BedsideTable"),"Child_BedsideAlarm_Root.001"),true);
+allowNode("Potted grass attachment",unique(art.Find("GameStorage"),"Child_PottedGrass_Root.001"),true);
+var bindings=new Newtonsoft.Json.Linq.JObject();
+var hashedAssets=new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+foreach(var f in furniture){
+    require(f.animator!=null && f.animator.runtimeAnimatorController!=null,"Missing animation binding: "+pathOf(f.transform));
+    var clips=new Newtonsoft.Json.Linq.JArray();
+    foreach(var clip in f.animator.runtimeAnimatorController.animationClips.Distinct().OrderBy(c=>reference(c))){
+        var curveBindings=new Newtonsoft.Json.Linq.JArray();
+        foreach(var b in UnityEditor.AnimationUtility.GetCurveBindings(clip).OrderBy(b=>b.path+"|"+b.type.FullName+"|"+b.propertyName)){
+            var target=string.IsNullOrEmpty(b.path)?f.animator.transform:f.animator.transform.Find(b.path);
+            require(target!=null,"Broken animation curve target: "+b.path);
+            curveBindings.Add(new Newtonsoft.Json.Linq.JObject{["relativePath"]=b.path,["type"]=b.type.FullName,["property"]=b.propertyName,["target"]=pathOf(target)});
+        }
+        clips.Add(new Newtonsoft.Json.Linq.JObject{["reference"]=reference(clip),["name"]=clip.name,["length"]=clip.length,["frameRate"]=clip.frameRate,["curves"]=curveBindings});
+    }
+    bindings[componentKey(f)]=new Newtonsoft.Json.Linq.JObject{["component"]=capture(f),["animator"]=reference(f.animator),["animatorComponent"]=capture(f.animator),
+        ["controller"]=reference(f.animator.runtimeAnimatorController),["partner"]=reference(f.pairedDoor),["cabinetRoot"]=reference(f.cabinetRoot),["clips"]=clips};
+    string controllerPath=UnityEditor.AssetDatabase.GetAssetPath(f.animator.runtimeAnimatorController);
+    if(!string.IsNullOrEmpty(controllerPath))hashedAssets.Add(controllerPath);
+}
+var rendering=new Newtonsoft.Json.Linq.JObject();var protectedRenderingPoses=new Newtonsoft.Json.Linq.JObject();
+foreach(var c in components){
+    string type=c.GetType().FullName;
+    bool renderComponent=c is UnityEngine.Renderer || c is UnityEngine.Camera || c is UnityEngine.Light ||
+        c is UnityEngine.ReflectionProbe || c is UnityEngine.LightProbeGroup || type=="UnityEngine.Rendering.Volume" ||
+        type.Contains("AdditionalCameraData") || type.Contains("AdditionalLightData") || type.Contains("HDAdditionalReflectionData");
+    if(renderComponent)rendering[componentKey(c)]=capture(c);
+    // Furniture movement may move mesh renderers; light/camera/probe world poses remain protected.
+    if(renderComponent && !(c is UnityEngine.Renderer))protectedRenderingPoses[componentKey(c)]=pose(c.transform);
+}
+var renderAssets=new Newtonsoft.Json.Linq.JObject();
+foreach(var renderer in components.OfType<UnityEngine.Renderer>())foreach(var material in renderer.sharedMaterials){
+    require(material!=null,"Missing material on "+pathOf(renderer.transform));
+    string key=reference(material);if(renderAssets[key]==null)renderAssets[key]=capture(material);
+    string path=UnityEditor.AssetDatabase.GetAssetPath(material);if(!string.IsNullOrEmpty(path) && path.EndsWith(".mat",System.StringComparison.OrdinalIgnoreCase))hashedAssets.Add(path);
+}
+// Current Unity exposes the scene object through RenderSettings.GetRenderSettings(), while
+// Unsupported.GetSerializedAssetInterfaceSingleton("RenderSettings") may legally return null.
+var flags=System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static;
+var settingsGetter=typeof(UnityEngine.RenderSettings).GetMethod("GetRenderSettings",flags,null,System.Type.EmptyTypes,null);
+var nativeRenderSettings=settingsGetter==null ? null : settingsGetter.Invoke(null,null) as UnityEngine.Object;
+if(nativeRenderSettings==null){
+    var unsupported=typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.Unsupported");
+    var method=unsupported==null?null:unsupported.GetMethod("GetSerializedAssetInterfaceSingleton",flags,null,new[]{typeof(string)},null);
+    if(method!=null)nativeRenderSettings=method.Invoke(null,new object[]{"RenderSettings"}) as UnityEngine.Object;
+}
+Newtonsoft.Json.Linq.JObject settings;
+if(nativeRenderSettings!=null)settings=capture(nativeRenderSettings);
+else{
+    // Last-resort evidence retains the complete saved YAML block plus every readable public
+    // static runtime property. This is inspection only; no SaveScene is performed.
+    string yaml=System.IO.File.ReadAllText(scene.path);
+    var block=System.Text.RegularExpressions.Regex.Match(yaml,@"(?ms)^--- !u!104 &[^\r\n]+\r?\n.*?(?=^--- !u!|\z)");
+    require(block.Success,"Native and saved RenderSettings are both unavailable.");
+    var values=new Newtonsoft.Json.Linq.JObject();
+    foreach(var p in typeof(UnityEngine.RenderSettings).GetProperties(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static).OrderBy(p=>p.Name)){
+        if(!p.CanRead || p.GetIndexParameters().Length!=0)continue;
+        var value=p.GetValue(null,null);
+        if(value is UnityEngine.Object)values[p.Name]=reference((UnityEngine.Object)value);
+        else if(value is UnityEngine.Color){var v=(UnityEngine.Color)value;values[p.Name]=new Newtonsoft.Json.Linq.JArray(v.r,v.g,v.b,v.a);}
+        else if(value is UnityEngine.Vector3)values[p.Name]=vec((UnityEngine.Vector3)value);
+        else if(value is UnityEngine.Rendering.SphericalHarmonicsL2){
+            var sh=(UnityEngine.Rendering.SphericalHarmonicsL2)value;var coefficients=new Newtonsoft.Json.Linq.JArray();
+            for(int channel=0;channel<3;++channel)for(int coefficient=0;coefficient<9;++coefficient)coefficients.Add(sh[channel,coefficient]);
+            values[p.Name]=coefficients;
+        }
+        else values[p.Name]=value==null ? Newtonsoft.Json.Linq.JValue.CreateNull() : Newtonsoft.Json.Linq.JToken.FromObject(value);
+    }
+    settings=new Newtonsoft.Json.Linq.JObject{["captureMode"]="CompleteSavedYamlAndPublicRuntimeProperties",["savedSceneBlock"]=block.Value,["runtimeProperties"]=values};
+}
+var calibration=new Newtonsoft.Json.Linq.JObject{
+    ["roomPlayerPose"]=pose(s.room.transform),["viewPose"]=pose(s.room.view),["mirrorPose"]=pose(s.projection.mirrorSurface),
+    ["characterHeight"]=s.room.GetComponent<UnityEngine.CharacterController>().height,["viewLocalY"]=s.room.view.localPosition.y,
+    ["eyeWorldY"]=s.room.view.position.y,["blockGeometryScale"]=s.projection.blockGeometryScale,
+    ["projectionWorldScale"]=s.presentation.projectionWorldScale,["groundAlignedView"]=s.transition.groundAlignedView,
+    ["roomCamera"]=reference(s.roomCamera),["sideCamera"]=reference(s.sideCamera),["mirrorCamera"]=reference(s.mirrorCamera),
+    ["roomMotor"]=capture(s.room),["projection"]=capture(s.projection),["transition"]=capture(s.transition),["presentation"]=capture(s.presentation),
+    ["characterController"]=capture(s.room.GetComponent<UnityEngine.CharacterController>())};
+var rootDir=System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+foreach(string file in new[]{"ProjectSettings/GraphicsSettings.asset","ProjectSettings/QualitySettings.asset","Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity"})hashedAssets.Add(file);
+foreach(string relative in new[]{"Assets/Settings","Assets/_MirrorOfLife/Data/Rendering","Assets/_MirrorOfLife/Art/Rendering","Assets/_MirrorOfLife/Data/Lighting"}){
+    string directory=System.IO.Path.Combine(rootDir,relative);
+    if(System.IO.Directory.Exists(directory))foreach(string absolute in System.IO.Directory.GetFiles(directory,"*.asset",System.IO.SearchOption.AllDirectories))
+        hashedAssets.Add(absolute.Substring(rootDir.Length+1).Replace('\\','/'));
+}
+// Also include volume profiles/pipeline assets referenced anywhere in existing rendering components.
+foreach(var c in components){
+    string type=c.GetType().FullName;
+    if(!(c is UnityEngine.Camera) && !(c is UnityEngine.Light) && type!="UnityEngine.Rendering.Volume" && !type.Contains("AdditionalCameraData"))continue;
+    var it=new UnityEditor.SerializedObject(c).GetIterator();while(it.Next(true))if(it.propertyType==UnityEditor.SerializedPropertyType.ObjectReference && it.objectReferenceValue!=null){
+        string p=UnityEditor.AssetDatabase.GetAssetPath(it.objectReferenceValue);if(!string.IsNullOrEmpty(p)&&p.EndsWith(".asset",System.StringComparison.OrdinalIgnoreCase))hashedAssets.Add(p);
+    }
+}
+var fileHashes=new Newtonsoft.Json.Linq.JObject();
+foreach(string relative in hashedAssets.OrderBy(p=>p)){
+    string absolute=System.IO.Path.Combine(rootDir,relative);require(System.IO.File.Exists(absolute),"Missing protected asset "+relative);
+    fileHashes[relative]=hash(absolute);if(System.IO.File.Exists(absolute+".meta"))fileHashes[relative+".meta"]=hash(absolute+".meta");
+}
+var result=new Newtonsoft.Json.Linq.JObject{
+    ["schema"]=1,["utc"]=System.DateTime.UtcNow.ToString("o"),["scene"]=scene.path,["sceneDirtyAtCapture"]=scene.isDirty,["unityMutation"]=false,
+    ["fullScene"]=fullScene,["mirrorWorld"]=subtree(mirrorWorld),["musicStand"]=subtree(musicRoot),["calibration"]=calibration,
+    ["furnitureBindings"]=bindings,["renderingComponents"]=rendering,["protectedRenderingWorldPoses"]=protectedRenderingPoses,
+    ["materialComponents"]=renderAssets,["renderSettings"]=settings,["protectedFileHashes"]=fileHashes,
+    ["allowedLocalTRSPaths"]=new Newtonsoft.Json.Linq.JArray(allow.OrderBy(p=>p)),["allowanceGroups"]=allowanceGroups,
+    ["newObjectPolicy"]="One static globe decoration tree only. No new gameplay, animation, lights, cameras or volumes. Final source dimensions require separate Source_Furniture_Report.json checks."};
+System.IO.Directory.CreateDirectory(folder);
+if(!finalComparison){
+    System.IO.File.WriteAllText(baselinePath,result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+    return Newtonsoft.Json.JsonConvert.SerializeObject(new{success=true,baseline=baselinePath,scene=scene.path,sceneDirty=scene.isDirty,
+        objects=all.Length,componentRecords=fullScene.Count,furniture=furniture.Length,renderRecords=rendering.Count,materialRecords=renderAssets.Count,
+        allowedTransformPaths=allow.Count,protectedFiles=fileHashes.Count,musicStand=pathOf(musicRoot),unityMutation=false},Newtonsoft.Json.Formatting.Indented);
+}
+// This tail is concatenated with the capture body by its author, not evaluated separately.
+// Match the baseline's JSON number representation: live JValue(float) otherwise compares
+// against a parsed double before the final snapshot is written, producing false differences.
+result=Newtonsoft.Json.Linq.JObject.Parse(result.ToString(Newtonsoft.Json.Formatting.None));
+var before=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(baselinePath));
+var checks=new Newtonsoft.Json.Linq.JArray();var failures=new Newtonsoft.Json.Linq.JArray();
+System.Action<string,bool,Newtonsoft.Json.Linq.JObject> check=(label,pass,details)=>{
+    details["label"]=label;details["pass"]=pass;checks.Add(details);if(!pass)failures.Add(label);
+};
+System.Action<string> sameSection=section=>check(section+" unchanged",Newtonsoft.Json.Linq.JToken.DeepEquals(before[section],result[section]),new Newtonsoft.Json.Linq.JObject());
+foreach(string section in new[]{"mirrorWorld","musicStand","calibration","furnitureBindings","protectedRenderingWorldPoses","renderSettings"})sameSection(section);
+var oldScene=(Newtonsoft.Json.Linq.JObject)before["fullScene"];
+var frozenAllowed=new System.Collections.Generic.HashSet<string>(before["allowedLocalTRSPaths"].Values<string>(),System.StringComparer.Ordinal);
+var newNodes=all.Where(t=>oldScene[pathOf(t)+"::GameObject"]==null).ToArray();
+var newRootNodes=newNodes.Where(t=>t.parent==null || oldScene[pathOf(t.parent)+"::GameObject"]!=null).ToArray();
+var globeRoot=newRootNodes.Length==1 ? newRootNodes[0] : null;
+bool globeRootValid=globeRoot!=null && globeRoot.IsChildOf(room) && globeRoot.name.IndexOf("Globe",System.StringComparison.OrdinalIgnoreCase)>=0;
+check("Only one new static globe subtree",globeRootValid,new Newtonsoft.Json.Linq.JObject{["newRoots"]=new Newtonsoft.Json.Linq.JArray(newRootNodes.Select(t=>pathOf(t)))});
+string globeTransformRef=globeRoot==null?"<missing>":reference(globeRoot);
+System.Func<Newtonsoft.Json.Linq.JObject,bool,Newtonsoft.Json.Linq.JObject> normalizedTransform=(original,allowTRS)=>{
+    var copy=(Newtonsoft.Json.Linq.JObject)original.DeepClone();var raw=(Newtonsoft.Json.Linq.JObject)copy["raw"];var refs=(Newtonsoft.Json.Linq.JObject)copy["refs"];
+    if(allowTRS)foreach(var p in raw.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p=>new[]{"m_LocalPosition","m_LocalRotation","m_LocalScale","m_LocalEulerAnglesHint"}.Contains(p.Name)).ToArray())p.Remove();
+    // Keep the complete order/identity of every old child; only the one new globe root may be appended.
+    var childRefs=refs.Properties().Where(p=>p.Name.StartsWith("m_Children.Array.data[",System.StringComparison.Ordinal))
+        .OrderBy(p=>int.Parse(p.Name.Substring(p.Name.LastIndexOf('[')+1).TrimEnd(']'))).Select(p=>(string)p.Value).Where(v=>v!=globeTransformRef).ToArray();
+    foreach(var p in raw.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p=>p.Name=="m_Children").ToArray())p.Remove();
+    foreach(var p in refs.Properties().Where(p=>p.Name.StartsWith("m_Children.",System.StringComparison.Ordinal)).ToArray())p.Remove();
+    copy["protectedChildOrder"]=new Newtonsoft.Json.Linq.JArray(childRefs);return copy;
+};
+var changedTRS=new Newtonsoft.Json.Linq.JArray();var sceneDifferences=new Newtonsoft.Json.Linq.JArray();
+foreach(var row in oldScene.Properties()){
+    var current=fullScene[row.Name] as Newtonsoft.Json.Linq.JObject;
+    if(current==null){sceneDifferences.Add(new Newtonsoft.Json.Linq.JObject{["key"]=row.Name,["reason"]="Existing object or component missing"});continue;}
+    var prior=(Newtonsoft.Json.Linq.JObject)row.Value;bool transform=(string)prior["type"]=="UnityEngine.Transform";
+    string path=row.Name.Substring(0,row.Name.IndexOf("::",System.StringComparison.Ordinal));bool mayChange=transform && frozenAllowed.Contains(path);
+    if(transform){
+        if(mayChange && !Newtonsoft.Json.Linq.JToken.DeepEquals(prior,current))changedTRS.Add(path);
+        prior=normalizedTransform(prior,mayChange);current=normalizedTransform(current,mayChange);
+    }
+    if(!Newtonsoft.Json.Linq.JToken.DeepEquals(prior,current))sceneDifferences.Add(new Newtonsoft.Json.Linq.JObject{["key"]=row.Name,["reason"]=mayChange?"Non-TRS data changed on an authorized furniture node":"Protected serialized data or stable reference changed"});
+}
+var newComponentFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var c in components.Where(c=>oldScene[componentKey(c)]==null)){
+    bool isGlobe=globeRootValid && (c.transform==globeRoot || c.transform.IsChildOf(globeRoot));
+    bool staticType=c is UnityEngine.Transform || c is UnityEngine.MeshFilter || c is UnityEngine.MeshRenderer || c is UnityEngine.Collider;
+    if(!isGlobe || !staticType)newComponentFailures.Add(componentKey(c));
+}
+check("Existing scene data changed only at explicitly allowed local TRS paths",sceneDifferences.Count==0,new Newtonsoft.Json.Linq.JObject{
+    ["allowedPathCount"]=frozenAllowed.Count,["changedTRSPaths"]=changedTRS,["differences"]=sceneDifferences});
+check("Globe has no gameplay, animation, camera or light components",newComponentFailures.Count==0,new Newtonsoft.Json.Linq.JObject{["unexpected"]=newComponentFailures});
+foreach(string section in new[]{"renderingComponents","materialComponents","protectedFileHashes"}){
+    var changed=new Newtonsoft.Json.Linq.JArray();var old=(Newtonsoft.Json.Linq.JObject)before[section];var now=(Newtonsoft.Json.Linq.JObject)result[section];
+    foreach(var p in old.Properties())if(now[p.Name]==null || !Newtonsoft.Json.Linq.JToken.DeepEquals(p.Value,now[p.Name]))changed.Add(p.Name);
+    check("All pre-existing "+section+" unchanged",changed.Count==0,new Newtonsoft.Json.Linq.JObject{["baselineCount"]=old.Count,["changedOrMissing"]=changed});
+}
+// Geometry checks use real mesh vertices in Edit Mode, matching the Blender source report.
+// Renderer AABBs can overestimate rotated shapes and are deliberately not used here.
+var source=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Source_Furniture_Report.json")));
+var globeSource=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Globe_Source.json")));
+require((bool)source["success"] && (bool)globeSource["success"],"Source reports did not validate.");
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> sourceVector=t=>new UnityEngine.Vector3((float)t[0],(float)t[2],(float)t[1]);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Bounds> sourceBounds=t=>{var b=new UnityEngine.Bounds();b.SetMinMax(sourceVector(t["min"]),sourceVector(t["max"]));return b;};
+System.Func<UnityEngine.Bounds,Newtonsoft.Json.Linq.JObject> pack=b=>new Newtonsoft.Json.Linq.JObject{["min"]=vec(b.min),["max"]=vec(b.max),["size"]=vec(b.size),["center"]=vec(b.center)};
+System.Func<UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Bounds> bounds=(root,exclude)=>{
+    require(root!=null,"Geometry root missing.");bool first=true;var b=new UnityEngine.Bounds();
+    foreach(var f in root.GetComponentsInChildren<UnityEngine.MeshFilter>(true)){
+        if(exclude!=null && (f.transform==exclude || f.transform.IsChildOf(exclude)))continue;
+        if(f.sharedMesh==null)continue;
+        foreach(var v in f.sharedMesh.vertices){var p=f.transform.TransformPoint(v);if(first){b=new UnityEngine.Bounds(p,UnityEngine.Vector3.zero);first=false;}else b.Encapsulate(p);}
+    }
+    require(!first,"No mesh vertices under "+pathOf(root));return b;
+};
+System.Func<UnityEngine.Vector3,float> maxAbs=v=>UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(v.x),UnityEngine.Mathf.Abs(v.y),UnityEngine.Mathf.Abs(v.z));
+var observedBounds=new System.Collections.Generic.Dictionary<string,UnityEngine.Bounds>();
+System.Action<string,UnityEngine.Transform,UnityEngine.Transform,Newtonsoft.Json.Linq.JToken> boundsCheck=(name,target,exclude,expectedToken)=>{
+    var expected=sourceBounds(expectedToken);var actual=bounds(target,exclude);observedBounds[name]=actual;
+    float error=UnityEngine.Mathf.Max(maxAbs(actual.min-expected.min),maxAbs(actual.max-expected.max));
+    check("Source bounds / "+name,error<.005f,new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(target),["excludedSubtree"]=exclude==null?null:pathOf(exclude),
+        ["expected"]=pack(expected),["actual"]=pack(actual),["maximumErrorMeters"]=error,["toleranceMeters"]=.005});
+};
+System.Func<string,UnityEngine.Transform> staticNode=name=>{
+    var row=layout["objects"].Children<Newtonsoft.Json.Linq.JObject>().Single(x=>(string)x["sourceName"]==name);return unique(staticRoom,(string)row["exportName"]);
+};
+foreach(string name in new[]{"Bed_Main","Child_Bookshelf_Root","Chair_Desk","Child_Rug_Base","Child_WindowCurtains_Root","Mirror_WallMount"})
+    boundsCheck(name,staticNode(name),null,source["bounds"][name]);
+foreach(string name in new[]{"Floor_OakPlanks","Room_Roof_Optional"})boundsCheck(name,staticNode(name),null,source["protectedBounds"][name]);
+var alarm=unique(art.Find("BedsideTable"),"Child_BedsideAlarm_Root.001");var grass=unique(art.Find("GameStorage"),"Child_PottedGrass_Root.001");
+boundsCheck("Child_BedsideTable_Root",art.Find("BedsideTable"),alarm,source["bounds"]["Child_BedsideTable_Root"]);
+boundsCheck("Child_BedsideAlarm_Root",alarm,null,source["bounds"]["Child_BedsideAlarm_Root"]);
+boundsCheck("Child_GameCabinet_Root",art.Find("GameStorage"),grass,source["bounds"]["Child_GameCabinet_Root"]);
+boundsCheck("Child_PottedGrass_Root",grass,null,source["bounds"]["Child_PottedGrass_Root"]);
+boundsCheck("Child_Cabinet_Root",art.Find("ToyCabinet"),null,source["bounds"]["Child_Cabinet_Root"]);
+var deskManifest=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("E:/Portfolio4/ArtSource/SharedRoom/Childhood/UnityAdditions/Additions_Manifest.json"))["models"]
+    .Children<Newtonsoft.Json.Linq.JObject>().Single(m=>(string)m["id"]=="StudyDesk");
+foreach(string name in new[]{"Desk_Main","Child_StudyExpansion_Root","Child_LDesk_ReturnTop","Child_SchoolBackpack_Root"}){
+    string exported=(string)deskManifest["sourceExportMappings"][name];
+    boundsCheck(name,unique(additions.Find("StudyDesk"),exported),null,source["bounds"][name]);
+}
+boundsCheck("Child_RoundRug_Root",unique(additions.Find("Decorations"),"Child_RoundRug_Root.001"),null,source["bounds"]["Child_RoundRug_Root"]);
+boundsCheck("Child_MusicStand_Root",musicRoot,null,source["protectedBounds"]["Child_MusicStand_Root"]);
+var gaps=new Newtonsoft.Json.Linq.JObject{
+    ["curtainToBed"]=observedBounds["Bed_Main"].min.x-observedBounds["Child_WindowCurtains_Root"].max.x,
+    ["bedToNightstand"]=observedBounds["Child_BedsideTable_Root"].min.x-observedBounds["Bed_Main"].max.x,
+    ["nightstandToToyCabinet"]=observedBounds["Child_Cabinet_Root"].min.x-observedBounds["Child_BedsideTable_Root"].max.x,
+    ["bedFootToRug"]=observedBounds["Bed_Main"].min.z-observedBounds["Child_Rug_Base"].max.z,
+    ["bookcaseToGameCabinet"]=observedBounds["Child_GameCabinet_Root"].min.z-observedBounds["Child_Bookshelf_Root"].max.z,
+    ["deskReturnToMirror"]=observedBounds["Child_LDesk_ReturnTop"].min.z-observedBounds["Mirror_WallMount"].max.z};
+bool gapsValid=true;foreach(var p in gaps.Properties())gapsValid &= (float)p.Value>0 && UnityEngine.Mathf.Abs((float)p.Value-(float)source["clearancesMeters"][p.Name])<.005f;
+check("Furniture separation matches approved source layout",gapsValid,gaps);
+if(globeRootValid){
+    boundsCheck("Child_Globe_Root",globeRoot,null,globeSource["worldBoundsBlender"]);
+    var g=observedBounds["Child_Globe_Root"];var cabinet=observedBounds["Child_GameCabinet_Root"];var plant=observedBounds["Child_PottedGrass_Root"];
+    float supportGap=g.min.y-cabinet.max.y;float plantGap=g.min.z-plant.max.z;
+    bool fits=g.min.x>=cabinet.min.x-.003f && g.max.x<=cabinet.max.x+.003f && g.min.z>=cabinet.min.z-.003f && g.max.z<=cabinet.max.z+.003f;
+    check("Globe stands beside grass on cabinet top",fits && UnityEngine.Mathf.Abs(supportGap-.001f)<.003f && UnityEngine.Mathf.Abs(plantGap-(float)globeSource["plantGap"])<.005f,
+        new Newtonsoft.Json.Linq.JObject{["cabinetTopGapMeters"]=supportGap,["plantGapMeters"]=plantGap,["containedInCabinetTopXZ"]=fits});
+    var filters=globeRoot.GetComponentsInChildren<UnityEngine.MeshFilter>(true).Where(f=>f.sharedMesh!=null).ToArray();
+    int triangles=filters.Sum(f=>f.sharedMesh.triangles.Length/3);
+    bool visible=globeRoot.GetComponentsInChildren<UnityEngine.Renderer>(true).All(r=>r.enabled && r.gameObject.activeInHierarchy);
+    check("Globe is visible single static mesh with original source triangles",filters.Length==(int)globeSource["meshCount"] && triangles==(int)globeSource["triangleCount"] && visible,
+        new Newtonsoft.Json.Linq.JObject{["meshes"]=filters.Length,["triangles"]=triangles,["visible"]=visible});
+}
+// Verify that the report's full set of changed source roots is exactly the approved list.
+var expectedSourceRoots=new System.Collections.Generic.HashSet<string>(staticNames,System.StringComparer.Ordinal);
+foreach(string name in new[]{"Child_BedsideTable_Root","Child_BedsideAlarm_Root","Child_GameCabinet_Root","Child_PottedGrass_Root","Desk_Main","Child_Study_Root","Child_DeskBookStack_Root","Child_Desk_ExtraBook_04","Child_Desk_NewBook_01","Child_Desk_NewBook_02","Child_Desk_NewBook_03","Child_Desk_NewBook_04","Child_Desk_NewBook_05","Child_Desk_NewBook_06","Child_SchoolBackpack_Root","Child_StudyExpansion_Root"})expectedSourceRoots.Add(name);
+var sourceChanged=((Newtonsoft.Json.Linq.JObject)source["changedRoots"]).Properties().Select(p=>p.Name).ToArray();
+check("All 34 source-root changes are explicitly authorized",expectedSourceRoots.SetEquals(sourceChanged),new Newtonsoft.Json.Linq.JObject{["actualCount"]=sourceChanged.Length,["roots"]=new Newtonsoft.Json.Linq.JArray(sourceChanged)});
+var final=new Newtonsoft.Json.Linq.JObject{["success"]=failures.Count==0,["scene"]=scene.path,["unityMutation"]=false,["sceneDirty"]=scene.isDirty,
+    ["checkCount"]=checks.Count,["checks"]=checks,["failures"]=failures,["utc"]=System.DateTime.UtcNow.ToString("o")};
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json"),result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),final.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return final.ToString(Newtonsoft.Json.Formatting.Indented);

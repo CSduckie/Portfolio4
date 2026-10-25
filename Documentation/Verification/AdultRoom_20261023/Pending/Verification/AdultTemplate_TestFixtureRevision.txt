@@ -1,0 +1,23 @@
+Minimal formal Level03 fixture correction — prepared only, not installed or executed
+
+Root reported 6 / 9 existing tests passed. The other three hit Window_Glass_Closed.001 because their shared approach formula target.z - 1.2 now places the actor outside the template room. The books are at Z=-.29, making that former approach Z=-1.49. Root's actual static preflight already confirmed all five reviewed indoor eye rays first hit their original gameplay colliders.
+
+AdultTemplate_TestFixtureEdits.json contains exact oldText/newText replacements, expected occurrence counts and input SHA256 for two existing test files. Apply through root's MCP workflow only after matching the input hashes. No Assets file was changed while preparing this draft.
+
+Assets/_MirrorOfLife/Tests/PlayMode/AdultBookPlacementPlayTests.cs:
+1. Add AdultBookTestFlow.AuthoredRoomApproach(LabInteractable prop) immediately before Center. It accepts only formal Level03 and _Room3D objects, maps five named authored roots to the verified fixed interior standing points, and fails for unknown props. It never searches directions or relaxes occlusion.
+2. In AimAtPhysicalBook, replace only the actor positioning expression. Keep actual eye-height calculation, collider center aiming, physical floor settling, grounded assertion, first-hit ray and original Lab identity assertion. BeginWithRealInput still presses real Key.E; Q/C/click handling, projection hull, source geometry, renderer/collider hiding and no-duplicate assertions are untouched.
+
+Assets/_MirrorOfLife/Tests/PlayMode/AdultManipulationAuditPlayTests.cs:
+1. Replace only the same actor positioning expression with the shared explicit authored approach.
+2. Rename AimAtRoomPropFromFront to AimAtRoomPropFromAuthoredApproach (declaration and three calls) so its name describes the changed fixture.
+3. Preserve every existing physical-floor/raycast/identity/held-state assertion. This audit already uses prop.Interact after a real ray; it was never a synthetic E-input test. Do not report it as new actual E coverage. The two BookPlacement tests retain their real E input; the separate live smoke supplies broader real E coverage.
+
+Reviewed points (feet Y=.05; eye height remains measured from the live actor):
+  Climb (-5,.05,.6), Islands (-3.4,.05,.6)
+  Mouse (-4.3,.05,3.1), Documents (-4.3,.05,4.9), Suitcase (-2.8,.05,7)
+Source: Documentation/Verification/AdultTemplate_20261023/Export_QA_TemplateRev3_Data.json layoutAndSupportChecks.routeCheck.reachableStandPointsXZ.
+
+Only rerun the three exact names in AdultTemplate_FailedFixtureRerun.json. Do not rerun the six already passing cases solely for this correction. The shared helper affects other cases that call AimAtPhysicalBook if they are run later, but no additional case is requested now.
+
+This remains an isolated interaction fixture using explicit teleport setup. It proves neither continuous room navigation nor a complete level run. The separate Islands projection-center helper issue remains unchanged; no original Islands offset or book mesh is modified to satisfy tests. Production source, scene, collider geometry/layers, interaction range, camera parameters and gameplay state assertions are unchanged.

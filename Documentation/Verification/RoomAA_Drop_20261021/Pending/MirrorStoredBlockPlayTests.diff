@@ -1,0 +1,60 @@
+--- a/Assets/_MirrorOfLife/Tests/PlayMode/MirrorStoredBlockPlayTests.cs
++++ b/Assets/_MirrorOfLife/Tests/PlayMode/MirrorStoredBlockPlayTests.cs
+@@ -1,4 +1,5 @@
+ using System.Collections;
++using System.Collections.Generic;
+ using System.Linq;
+ using NUnit.Framework;
+ using UnityEngine;
+@@ -13,6 +14,7 @@
+         private RoomInteractor user;
+         private MirrorGridPlacement grid;
+         private CarryableBlock square,triangle;
++        private readonly Dictionary<Collider,bool> originalColliderEnabled=new Dictionary<Collider,bool>();
+         private GameObject fixture;
+         private GameTuning originalTuning,testTuning;
+         [UnitySetUp] public IEnumerator Setup()
+@@ -27,8 +29,12 @@
+             session.room.enabled=false;session.side.enabled=false;session.presentation.enabled=false;
+             originalTuning=session.tuning;testTuning=Object.Instantiate(originalTuning);session.tuning=testTuning;
+             testTuning.mirrorAlignSeconds=.08f;testTuning.mirrorTravelSeconds=.18f;testTuning.mirrorRevealSeconds=.06f;
+-            square=session.projection.blocks.First(b=>b.GetComponent<BoxCollider>()!=null);
+-            triangle=session.projection.blocks.First(b=>b.GetComponent<MeshCollider>()!=null);
++            square=session.projection.blocks.First(b=>b.blockId.StartsWith("cube_",System.StringComparison.Ordinal));
++            triangle=session.projection.blocks.First(b=>b.blockId.StartsWith("ramp_",System.StringComparison.Ordinal));
++            originalColliderEnabled.Clear();
++            foreach(var block in new[]{square,triangle})
++                foreach(var collider in block.GetComponentsInChildren<Collider>(true))
++                    originalColliderEnabled.Add(collider,collider.enabled);
+             foreach(var block in session.projection.blocks) if(block!=square && block!=triangle) block.gameObject.SetActive(false);
+             session.projection.blocks=new[]{square,triangle};session.projection.source=square.GetComponent<LabInteractable>();
+             fixture=new GameObject("MirrorStoredBlocks_TestFixture");
+@@ -87,12 +93,17 @@
+             Assert.IsTrue(block.GetComponentsInChildren<Collider>(true).All(c=>!c.enabled),
+                 "Hidden sources must not collide with the room or the next placement.");
+         }
+-        private static void AssertVisibleDynamic(CarryableBlock block)
++        private void AssertVisibleDynamic(CarryableBlock block)
+         {
+             Assert.IsFalse(block.IsStoredInMirror);Assert.AreEqual(CarryableBlockState.Dynamic,block.State);
+             Assert.IsFalse(block.Body.isKinematic);Assert.IsTrue(block.Body.useGravity);
+             Assert.IsTrue(block.GetComponentsInChildren<Renderer>(true).All(r=>r.enabled));
+-            Assert.IsTrue(block.GetComponentsInChildren<Collider>(true).All(c=>c.enabled));
++            foreach(var collider in block.GetComponentsInChildren<Collider>(true))
++            {
++                bool expected;
++                Assert.IsTrue(originalColliderEnabled.TryGetValue(collider,out expected),"Every collider must have a captured authored state.");
++                Assert.AreEqual(expected,collider.enabled,"Dynamic blocks must restore the authored state of "+collider.GetType().Name+".");
++            }
+         }
+         private IEnumerator WaitForCrossing()
+         {
+@@ -146,7 +157,7 @@
+                 AssertVisibleDynamic(block);
+                 Assert.Greater(Vector3.Dot(block.Body.linearVelocity,outward),.1f,"The block must emit from the mirror, not merely resume falling.");
+                 Assert.Greater(Vector3.Dot(block.transform.position-session.projection.mirrorSurface.position,outward),.1f);
+-                foreach(var own in block.GetComponentsInChildren<Collider>())
++                foreach(var own in block.GetComponentsInChildren<Collider>().Where(c=>c.enabled && !c.isTrigger))
+                 foreach(var other in avoid)
+                 {
+                     Vector3 direction;float distance;

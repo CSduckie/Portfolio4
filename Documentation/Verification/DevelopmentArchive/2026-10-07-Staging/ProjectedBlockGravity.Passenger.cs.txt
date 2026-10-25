@@ -1,0 +1,187 @@
+using UnityEngine;
+namespace MirrorOfLife
+{
+    // The same cooked hull is the visible platform, the support collider and the swept shape.
+    // Only vertical translation is integrated; grid quarter-turns remain baked in the mesh.
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(ProjectedPlatform),typeof(Rigidbody))]
+    public sealed class ProjectedBlockGravity : MonoBehaviour
+    {
+        public MirrorProjection Owner { get; private set; }
+        public ProjectedPlatform Platform { get; private set; }
+        public CarryableBlock SourceBlock { get; private set; }
+        public LifeAge Age { get; private set; }
+        public float PlaneZ { get; private set; }
+        public float VerticalSpeed { get; private set; }
+        public bool IsSettled { get; private set; }
+        public bool IsExpired { get; private set; }
+        private Rigidbody body;
+        private Vector2[] localHull;
+        private Quaternion orientation;
+        private Collider support;
+        private Vector3 supportLocalPoint, supportWorldPoint;
+        public Vector2[] WorldHull
+        {
+            get
+            {
+                if(localHull==null || IsExpired || Platform==null || !Platform.HasSnapshot) return new Vector2[0];
+                var result=new Vector2[localHull.Length];
+                Vector2 position=new Vector2(transform.position.x,transform.position.y);
+                for(int i=0;i<result.Length;i++) result[i]=localHull[i]+position;
+                return result;
+            }
+        }
+        public void Initialize(MirrorProjection owner,CarryableBlock source,LifeAge age,Vector2[] hull,float z)
+        {
+            Owner=owner;SourceBlock=source;Age=age;PlaneZ=z;
+            Platform=GetComponent<ProjectedPlatform>();body=GetComponent<Rigidbody>();
+            body.useGravity=false;body.isKinematic=true;
+            body.constraints=RigidbodyConstraints.FreezePositionX|RigidbodyConstraints.FreezePositionZ|RigidbodyConstraints.FreezeRotation;
+            body.interpolation=RigidbodyInterpolation.None;body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
+            body.detectCollisions=true;
+            orientation=transform.rotation;
+            localHull=new Vector2[hull.Length];
+            Vector2 position=new Vector2(transform.position.x,transform.position.y);
+            for(int i=0;i<hull.Length;i++) localHull[i]=hull[i]-position;
+            VerticalSpeed=0f;IsSettled=false;IsExpired=false;support=null;
+            Physics.SyncTransforms();
+        }
+        private bool IsObstacle(Collider collider)
+        {
+            if(collider==null || collider==Platform.solid || collider.isTrigger || !collider.enabled ||
+                !collider.gameObject.activeInHierarchy || collider.GetComponentInParent<CheckpointPoint>()!=null) return false;
+            var marker=collider.GetComponentInParent<ProgressMarker>();
+            if(marker!=null && marker.kind==MarkerKind.Checkpoint) return false;
+            var actor=collider as CharacterController;
+            if(actor!=null) return Owner.session.side!=null && actor==Owner.session.side.GetComponent<CharacterController>();
+            var projected=collider.GetComponentInParent<ProjectedPlatform>();
+            if(projected!=null) return projected.HasSnapshot && projected.solid!=null && projected.solid.enabled;
+            return Owner.session.side!=null && (Owner.session.side.groundMask.value & (1<<collider.gameObject.layer))!=0;
+        }
+        private bool Supports(Collider collider)
+        {
+            if(!IsObstacle(collider)) return false;
+            // Convex sweeps can report an upward normal at a neighbouring cell's
+            // corner. A shared edge has no horizontal support area and must not
+            // suspend the falling block beside a taller step.
+            Bounds own=Platform.solid.bounds,other=collider.bounds;
+            if(Mathf.Min(own.max.x,other.max.x)-Mathf.Max(own.min.x,other.min.x)<=.003f ||
+                Mathf.Min(own.max.z,other.max.z)-Mathf.Max(own.min.z,other.min.z)<=.003f) return false;
+            return true;
+        }
+        private float PlayerClearance(Vector3 direction,float maximum,float clearance,Collider ignored,out Collider obstruction)
+        {
+            obstruction=null;
+            var side=Owner.session.side;
+            var actor=side==null ? null : side.GetComponent<CharacterController>();
+            if(actor==null || actor==ignored || !actor.enabled || !actor.gameObject.activeInHierarchy) return maximum;
+            Bounds bounds=actor.bounds;Vector3 scale=actor.transform.lossyScale;
+            float radius=Mathf.Min(bounds.extents.y,actor.radius*Mathf.Max(Mathf.Abs(scale.x),Mathf.Abs(scale.z)));
+            float straightHalf=Mathf.Max(0f,bounds.extents.y-radius);
+            // Cast the real capsule dimensions towards this block as the symmetric relative
+            // motion. This also works when PhysX omits a CharacterController from SweepTestAll.
+            foreach(var hit in Physics.CapsuleCastAll(bounds.center+Vector3.up*straightHalf,
+                bounds.center-Vector3.up*straightHalf,radius,-direction,maximum+clearance,
+                Physics.AllLayers,QueryTriggerInteraction.Ignore))
+                if(hit.collider==Platform.solid && Vector3.Dot(hit.normal,direction)>.05f)
+                {
+                    float distance=Mathf.Max(0f,hit.distance-clearance);
+                    if(distance<maximum) { maximum=distance;obstruction=actor; }
+                }
+            return maximum;
+        }
+        private void Translate(Vector3 delta)
+        {
+            Vector3 position=body.position+delta;
+            position.z=PlaneZ;
+            body.position=position;body.rotation=orientation;
+            transform.SetPositionAndRotation(position,orientation);
+            Physics.SyncTransforms();
+        }
+        private void RememberSupport(Collider collider)
+        {
+            support=collider;
+            if(support==null) return;
+            supportWorldPoint=body.position;
+            supportLocalPoint=support.transform.InverseTransformPoint(supportWorldPoint);
+        }
+        private void FollowSupport(float clearance)
+        {
+            if(!IsSettled || !IsObstacle(support)) { support=null;return; }
+            Vector3 next=support.transform.TransformPoint(supportLocalPoint);
+            Vector3 delta=next-supportWorldPoint;
+            supportWorldPoint=next;
+            delta.z=0; // Projected geometry remains on the side-world plane.
+            float requested=delta.magnitude;
+            if(requested<=.000001f) return;
+            Vector3 direction=delta/requested;
+            float allowed=requested;
+            var side=Owner.session.side;
+            var rider=side!=null && side.Grounded && side.SupportCollider==Platform.solid ? side : null;
+            Collider passenger=rider==null ? null : rider.GetComponent<CharacterController>();
+            foreach(var hit in body.SweepTestAll(direction,requested+clearance,QueryTriggerInteraction.Ignore))
+            {
+                // The supporting pan has already moved; it can overlap its passenger at the old pose.
+                if(hit.collider==support || hit.collider==passenger || !IsObstacle(hit.collider) || Vector3.Dot(hit.normal,direction)>=-.05f) continue;
+                allowed=Mathf.Min(allowed,Mathf.Max(0f,hit.distance-clearance));
+            }
+            Collider player;
+            allowed=PlayerClearance(direction,allowed,clearance,passenger!=null ? passenger : support,out player);
+            // Lift a rider first so its head clearance limits this block as well. When descending,
+            // move the support away first; otherwise the old top face blocks the controller's descent.
+            if(rider!=null && direction.y>0f && allowed>0f)
+            {
+                Vector3 before=rider.transform.position;
+                rider.ApplyExternalDisplacement(direction*allowed);
+                allowed=Mathf.Min(allowed,Mathf.Max(0f,Vector3.Dot(rider.transform.position-before,direction)));
+            }
+            if(allowed>0f) Translate(direction*allowed);
+            if(rider!=null)
+            {
+                if(direction.y<=0f && allowed>0f) rider.ApplyExternalDisplacement(direction*allowed);
+                rider.SyncSupportPose(Platform.solid);
+            }
+            if(allowed<requested-.000001f) { support=null;IsSettled=false; }
+        }
+        public void Tick(float dt)
+        {
+            if(Owner==null || !Owner.GravityRunning || SourceBlock==null || !SourceBlock.IsSuspended ||
+                Platform==null || !Platform.HasSnapshot || IsExpired || dt<=0f || float.IsNaN(dt) || float.IsInfinity(dt)) return;
+            float clearance=Mathf.Max(.0005f,Owner.projectionGroundClearance);
+            Physics.SyncTransforms();
+            FollowSupport(clearance);
+            VerticalSpeed=Mathf.Max(-Mathf.Max(.1f,Owner.maximumProjectionFallSpeed),
+                VerticalSpeed-Mathf.Max(0f,Owner.projectionGravityAcceleration)*dt);
+            float requested=Mathf.Max(0f,-VerticalSpeed*dt);
+            if(requested<=0f) return;
+            Physics.SyncTransforms();
+            float allowed=requested;
+            Collider landedOn=null;
+            foreach(var hit in body.SweepTestAll(Vector3.down,requested+clearance,QueryTriggerInteraction.Ignore))
+            {
+                // A vertical side wall is not support. Keep triangles and 45-degree terrain exact.
+                if(!Supports(hit.collider) || hit.normal.y<=.05f) continue;
+                float distance=Mathf.Max(0f,hit.distance-clearance);
+                if(distance<allowed) { allowed=distance;landedOn=hit.collider; }
+            }
+            Collider playerSupport;
+            allowed=PlayerClearance(Vector3.down,allowed,clearance,null,out playerSupport);
+            if(playerSupport!=null) landedOn=playerSupport;
+            IsSettled=allowed<requested-.000001f;
+            if(allowed>0f) Translate(Vector3.down*allowed);
+            if(IsSettled) VerticalSpeed=0f;
+            RememberSupport(IsSettled ? landedOn : null);
+            if(Platform.solid.bounds.max.y<Owner.session.tuning.outOfBoundsY)
+            {
+                IsExpired=true;IsSettled=false;VerticalSpeed=0f;support=null;
+                Platform.ClearSnapshot();
+            }
+        }
+        public void Stop()
+        {
+            SourceBlock=null;localHull=null;VerticalSpeed=0f;IsSettled=false;IsExpired=false;support=null;
+            if(Platform==null) Platform=GetComponent<ProjectedPlatform>();
+            if(Platform!=null) Platform.ClearSnapshot();
+        }
+    }
+}

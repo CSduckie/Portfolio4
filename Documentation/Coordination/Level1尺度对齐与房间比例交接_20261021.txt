@@ -1,0 +1,150 @@
+Level1尺度对齐与房间比例交接
+日期：2026-10-21（America/New_York）
+用户授权：先将Level1TestScene的人物高度、视点高度及镜子离地高度对齐Level02，Level02不变；完成后交给Level1建模agent酌情等比例扩大其他物品及房间，并同步template room房间大小。
+
+阶段A：人物与镜子基准对齐
+负责人聊天：项目功能开发 / 01a0fa20-cda9-7653-a67a-35c826cf92de
+状态：2026-10-21约20:50已确认完成；场景保存、Edit Mode、dirty=false，Unity已释放。验收报告为Documentation/Verification/ChildhoodRefinement_20261022/Level02_Parity_Verification.txt。
+完成值：CC高1.75、centerY.875、radius.3、skin.08、step.2；view localY1.65；两关完成地坪上真实稳定眼高均1.73m。Level1地坪worldY.015，eye worldY1.745；镜面中心worldY2.015，下沿离地.15。Room→Side→Room、落地与水平视线验证通过。
+统筹独立核对当前Level02场景SHA256=67E7C7213FB8CDB04D8795A1CEBEED0531AE33A2A4F9068319ED0C3D0939FEF5，与负责人Before/After一致。
+已记录限制：琴盒通过真实TryInteract处理器开关，未模拟E键射线；本轮未重新完整通关。2D和灯光无变化，15个家具绑定保留，控制台0错误/0警告。
+只读参照：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity。
+目标：第一关3D CharacterController世界高1.75m，center.y=.875，根Scale1；view本地Y1.65m；FOV65度。
+镜面有效宽高保持6.72×3.70m；有效镜面下沿距当地实际地面.15m，中心距地面2.00m。外框本体7.14×4.00m。
+注意：当前第一关地板面约世界Y=.015m，不可直接复制Level02镜面worldY；Level02保存初始眼位Y1.70不等于落地后稳定眼高。
+验证：Level02场景及专用配置未变；第一关落地/镜面往返后眼高稳定；有效镜面及显示外框对齐；2D角色/地形/SideCamera不变；1×1投影、家具与琴盒交互保留。
+人物/镜子配置来源和导入工具应保留新数值，避免随后模型同步恢复旧配置。
+完成后保存、退出Play、交还Unity；记录还需建模配合的显示模型同步项。
+
+阶段B：房间和物品比例调整
+负责人聊天：确认房间建模需求 / 01a15bbe-ce72-7e20-8673-c7173f87d03d
+状态：2026-10-21 20:51（America/New_York）已正式发送实施任务到建模聊天。派发内容包括房间/物品比例评估与调整、儿童房/Unity/template尺寸统一、保留校准值、同步新床/PS/新镜框、导入override归一、动画/交互/投影/灯光验证。尚未完成第二阶段制作。
+第一阶段已交还Unity，第二阶段可开始。新镜框外宽7.14×高4.00、新床和PS此前仅在源文件准备好，本阶段一并同步Unity。
+用户允许负责人根据新人物尺度酌情选择比例；不是自动将所有根节点强行同倍缩放。
+扩大房间和选定物品时保持各物件内部等比例，检查通行、家具使用和视觉比例；保持A完成的玩家、视点、镜面宽高和离地高度。
+若地板面变化，应重新计算镜面绝对高度以维持.15m离地值；不要把玩家和镜子跟房间父级一起放大。
+投影道具、交互范围、动画、碰撞、灯光需同步复核，继续保留2D世界和玩法足迹。
+同步Blender儿童房、Unity Level1TestScene，并统一公共模板房间尺寸：ArtSource/SharedRoom/Templates/MirrorOfLife_RoomTemplate.blend。
+Level02始终只读参照。
+
+第二阶段准备约束（只读依赖核对后补充）
+- 房间建筑和选定家具使用明确比例，从A的最终基线一次性应用；保留各装配体内部比例，不能缩放含镜子/玩家的_Room3D或整房Prefab根。
+- 围绕完成地面做缩放；记录最终室内宽、深、墙高，模板使用同一尺寸，不复制儿童房专属装饰。
+- 当前源中已有床/PS十字键等后续改动，须保留最新源，不能从旧扩房备份回退。
+- 柜体、Socket、活动部件、碰撞和动画位移曲线须配套；保留柜门联动、抽屉独立、开放书柜不加动画及琴盒交互。
+- 投影道具若扩大，需校准投影足迹与碰撞；不能仅放大Mesh或修改共享倍率影响其他场景。
+- 室内补光、窗外背景、局部Volume覆盖与灯光范围需随新布局适配，保留稍黄下午光。
+- 不直接重跑依赖旧尺寸的ChildhoodRoomRefinementSync或固定基线旧建模脚本；采用本轮增量同步并记录前后数据。
+- 验收需列明玩家/镜面基准保持、Level02和2D快照未变、投影/往返/家具交互通过、儿童房与模板房间同尺寸、源与导出与Unity已保存。
+
+初始实测（Unity MCP，只读）
+Level02：人物1.75m，view脚底偏移1.65m，镜面下沿离地.15m；FOV65；2D碰撞高1.28m。
+Level1TestScene：人物1.40m，view脚底偏移1.26m，镜面下沿离地约.365m；FOV65；2D碰撞高1.28m。
+两关有效镜面均6.72×3.70m；原外框分别7.14×4.00m与7.00×3.98m。
+
+统筹进度以后续交接补充为准，不将任务派发当成完成。
+建模聊天已于20:51后明确回应“我开始第二阶段”，进入进行中轮次01a16117-8f50-7612-af40-304dda71e359，确认接收。后续派单检查automationId=level1已删除，避免重复派发；第二阶段制作继续在建模聊天进行。
+
+第二阶段中途回报（尚非最终验收）
+来源：建模聊天01a15bbe-ce72-7e20-8673-c7173f87d03d的进度消息，统筹未重新操作编辑器验证。
+- Blender儿童房与template已同步。建筑围绕完成地板整体放大5%，回报最终净尺寸9.8175×12.2325×4.70925m。
+- 主要柜体放大10%，椅子放大15%；床保留已扩大尺寸2.30×2.70m，书桌及投影积木尺寸保持。
+- 镜面保持6.72×3.70m、离地.15m，第一阶段人物与眼高校准固定；镜子只随东墙平移.23375m。
+- 11个模型FBX已沿用原GUID重新导入；现有Prefab/场景的增量Transform同步及运行验收仍进行中。
+- Unity由建模聊天独占，尚未交还灯光聊天。第二阶段尚未最终完成，不把源文件完成或FBX导入当作场景验收完成。
+
+第二阶段后续回报：模型已保存，等待最终灯光适配
+来源：建模聊天后续进度消息；以下为负责人报告的验收结果，非统筹重新运行。
+- Level1TestScene已同步保存；15个动画部件开合通过，关闭节点exact恢复；真实E一次联动打开双门；小提琴相关41个对象排除描边。
+- 已验证投影1×1、90度旋转、真实地面重力、镜子往返与2.2m/s退镜弹出，稳定eye worldY1.745。
+- 2D快照完全一致，Level02文件hash未变。
+- Unity已由建模聊天明确交还“项目功能开发”聊天，完成最后灯光、窗外sky及Volume位置/范围适配并保存。建模聊天等待释放并整理报告，不再同时操作Unity。
+- 当前阶段状态：模型及主要交互验收已报告通过，最终灯光适配和整轮交付尚未完成。
+
+新增请求：画面噪点修复与空位陈设建议（2026-10-21晚间）
+- 用户提供储物柜近景截图，要求修复严重噪点；另询问床脚到游戏机柜之间空位适合什么物件。后者目前仅为方案建议，不视为新增家具制作授权。
+- 已追加派给当前持有Unity的“项目功能开发”聊天：同原生分辨率、同机位逐项对照AO/阴影/后处理，定位并修复颗粒；保存修复前后证据，保持Level02、2D、人物及镜面校准值。
+- 静态初查：PC_Renderer使用BlueNoise SSAO、Medium 8采样、半径.3且实际BlueNoise倍率1.5；材质无颗粒贴图，FilmGrain强度0。此项仅是候选来源，须运行对照后确认。共享Renderer不能直接全局调整影响其他关卡。
+- 床脚到游戏机柜西墙间隔约6m，可用实墙段约4.7m；首选立式钢琴、琴凳和练琴安排表，组合预留约2.0×1.5m，通道约1.0–1.2m。备选阅读椅角或天文兴趣角。未派发该家具建模。
+- 建模聊天另有用户直接追加的小提琴旁斜靠谱架任务，与这里的空位建议不同；继续遵守Unity串行交接。
+
+最终交接：第二阶段灯光适配与新增噪点修复完成
+- “项目功能开发”已完成新房间7盏灯及窗外sky适配，原下午暖光与窗格阴影保持；保存并应用既有灯光Prefab。现有Volume已覆盖新房间，保留其原范围。
+- 原生1920×1080固定机位A/B确认SSAO BlueNoise为主要噪点来源：只关闭AO颗粒消失，仅关闭实时阴影或后处理仍存在。统筹已独立查看A/B/C/D及修复图E、最终全景F。
+- Level1Room_Renderer专用配置使用InterleavedGradient、12采样、Radius .12、Intensity .25、全分辨率High/Bilateral；保留轻微接触暗部。原PC_Renderer与DefaultVolumeProfile逐字节保持。
+- PC_RPAsset仅追加renderer index2，第一关Room相机指定2；默认index0及2D index1不变。MirrorTransition已继承实际源相机Renderer；运行验证进镜/出镜均2、返回房间仍2、grounded=true、eyeY1.74499989。
+- Level02 SHA256再次确认保持67E7C7213FB8CDB04D8795A1CEBEED0531AE33A2A4F9068319ED0C3D0939FEF5。2D两相机仍无阴影、无后处理。
+- FinalState.json确认Level1TestScene已保存、Edit Mode、dirty=false、runInBackground=false；临时测试机位已恢复。负责人报告控制台0错误/0警告，并已释放Unity给建模聊天处理另行获授权的谱架。
+- 本轮噪点修复与第二阶段最终灯光适配已完成。证据：Documentation/Verification/ChildhoodPhase2_20261021/Lighting_Noise_Report.txt、Noise/E_CleanContactAO.png、Noise/F_Room_Final.png、Noise/FinalState.json。
+- 空位立式钢琴方案仍仅为陈设建议，未派发制作。
+
+谱架最终验收及下一轮任务
+- 建模聊天确认谱架穿墙裙问题修复：源整体向室内移动.059m；27个谱架网格与27个墙/墙裙/踢脚线网格AABB无交叠。最终59项几何检查通过、15个动画绑定及既有场景组件保留，Room renderer仍为2。
+- 统筹已核对MusicStand_Unity_Final.json与README：saved=true、dirty=false、play=false、background=false；Level02 SHA256再次核对一致。至此人物/镜子对齐、房间/模板调整、灯光/噪点修复及谱架追加均完成。
+- 用户在统筹聊天新增直接要求：床加长加大；植物旁添加地球仪。
+- 已派给“确认房间建模需求”并确认接收，正在核对间距后实施。要求以现有2.30×2.70m床为基线继续加长、加宽，按布局评估约10–15%增幅；床架/床垫/寝具配套调整，报告最终长宽高。植物旁新增与现有风格一致的低多边形地球仪，作为静态陈设。
+- 此轮同步儿童房源与Unity；仅在template已有同款基础床时同步其床尺寸，不添加儿童房专属地球仪。保持房间壳体、人物/镜子、2D、Level02、谱架修复、独立Renderer和最新灯光/降噪配置。钢琴未获制作授权。
+- 当前状态：床与地球仪新任务进行中，尚未验收完成。
+- 同轮新增范围已从建模聊天原始用户消息01a16149-3d49-73b2-9df1-046bebf24c30核实：“然后让书柜，书桌，床头柜的尺寸也加大。包括游戏机柜”。实施聊天已接收，纳入本轮统一布局，以上四件家具需一起扩大；周边附件配套位置和开合空间以新尺寸重新检查。
+- 只读布局补充已转交：植物实际位于PS/GBA柜顶部，地球仪应优先同柜桌面陈设。床靠窗侧距窗台/窗帘很近，宜固定窗侧与床头、朝室内/床脚扩展，配套床头柜和小地垫；不以旧床中心直接扩大。以上旧尺寸约束仅供参考，以本轮所有家具最终尺寸为准。
+
+后续功能任务：画面锯齿与第一关积木丢落
+- 用户在统筹聊天直接新增：修复严重锯齿；玩家可拿起场景一积木并丢到地上。
+- 已正式派给“项目功能开发”：基于第一关独立Renderer评估空间抗锯齿，原生分辨率同机位验收，保持清晰度、最新AO及下午光，限制第一关3D/过渡；Level02与2D不变。
+- 积木在现有拾取/持有流程新增可发现的丢下操作，待核对冲突后优先空闲键如G；现有C回原位保持。释放后真实重力/碰撞落地、可再次拾取；检查近墙释放、持有状态清理、1×1投影、镜中存取/退镜弹出和ResetHome，限第一关积木。
+- 编辑器顺序已通知双方：建模聊天继续独占完成床/四类家具/地球仪；功能聊天先只读或临时patch准备，避免代码自动编译打断模型同步。建模最终保存验收后明确交还功能聊天，再进行抗锯齿及积木丢落的Editor实施/运行测试。
+- 当前状态：两个新增功能已派发，等待编辑器交接；未宣称已实现。
+
+家具与地球仪验收进度（2026-10-21 22:02）
+- 儿童房源与Unity：床宽2.53×长3.105m，整体高约1.182m（含床头板）；相对上版宽/高×1.10、长度×1.15。窗侧与床头固定，向室内和床脚扩展，床头柜、闹钟、拖鞋和小地垫配套移动。
+- 书柜、床头柜、游戏机柜整体×1.12；L形书桌宽深×1.12，原高度保留。template已有基础床与书桌也同步，房间壳体尺寸不变。
+- 地球仪使用项目已有POLYGON Town低多边形资源，静态陈设，约.235×.281×.45m，柜顶植物旁，间隙约.164m；新增到儿童房，未扩展玩法。
+- 统筹已查看Bed_Nightstand_Final.png和Globe_GameCabinet_Final.png，模型已落入Unity。
+- 初轮验收报告三项false为读取JSON数字与内存float比较引起的格式误报；独立核对三段原始JSON前后完全相同，实际人物/相机校准、15动画绑定及渲染姿态均保持。比较器统一序列化后重新验收，22:02:14报告success=true、36项通过、failures=[]、sceneDirty=false。
+- 三个相关抽屉开合与闭合恢复已获负责人通过回报；等待其最终交接消息后由功能聊天独占进行AA/X丢落验收。
+- 功能方案更新：G已占用，X为空闲丢下键，C仍回原位；复用ReleaseToGravity且只处理当前手持积木。抗锯齿先验证Room SMAA High，PP已启用，过渡补齐AA质量复制；不改共享MSAA或2D设置。代码在Documentation/Verification/RoomAA_Drop_20261021/Pending准备，尚未应用时不视为功能完成。
+- 建模最终明确交还Unity；统筹已读README及Final_Editor_State.json，确认本轮模型全部保存，Edit/dirty=false/background=false，36检查无失败。template基础桌只同步水平尺寸，保留其原高.80；儿童房桌面仍高.88。独立地球仪Prefab已落地。
+- 268个受保护文件、2D、Level02、人物/镜面、谱架和降噪/灯光均保持。当前家具/地球仪任务已完成；后续Unity操作权交由“项目功能开发”处理AA与X丢落。
+
+追加床长与当前功能验收
+- 用户在建模新轮01a1615b-0a4a-7e21-aa23-ca05ee9217a8再次直接要求“床加长一些”。源床已进一步加长至3.40m，宽2.53m保持；小地垫配套移动。此项是对3.105m版本的后续要求，最终交付应以3.40m为准，等待功能聊天交还Unity后同步。
+- AA原生1920×1080固定机位截图已落盘AA_A_None.png/AA_B_SMAA_High.png，统筹已看过，柜沿与细杆明显更平滑。Room与进出镜/网格过渡采用SMAA High、renderer2；Side/MirrorFeed仍AA None、PP/shadow关闭、renderer1。
+- 奖状残留碎点由功能聊天转建模核对是否表面重叠，若确认，可在其下一次独占Unity同步最新床时增量修复。不能重置为功能前旧场景，须保留Room AA/allowBlockDrop等新配置。
+- X丢落代码已应用，释放Dynamic/重力/非kinematic和再拾取的中途记录已通过；当前AA_PlacementAndDrop.json尚有landed=false，已要求负责人用真实地面落地与稳定证据查明并更新，尚未最终验收。
+
+AA、丢落验收与最新串行队列（2026-10-21 22:34，America/New_York）
+- SMAA High与X丢落已实施保存，统筹已读RoomAA_Drop_20261021/README.txt及Final_State.json。新增6项X/E/近墙拒绝/落地再拾取/C优先等测试全部通过；镜中存取、摆放动画和旧持有流程通过。17项选定回归共16项通过，剩余原有小积木推动用例未通过，不能宣称整轮回归全通过。
+- landed=false已查明是探针读取禁用旧BoxCollider造成的误报。有效MeshCollider两次稳定采样底面Y=.0149986、速度0、sleeping=true，实际地面稳定落地并可再次拾取。证据Drop_RoomLanded_Sample1/2.json。
+- 小积木高.16875m，低于校准stepOffset=.2，可能被CC跨过而不产生有效水平碰撞。已要求功能聊天取实际碰撞证据、保持人物/视点/stepOffset/积木尺寸及断言阈值，并以默认关闭、仅Level1启用的局部机制修复；最终验收需包含正常行走推动与站立不推、墙体遮挡、非动态积木排除。
+- 3.40m床版已在儿童房、template和Unity保存；统筹已读ChildhoodBedLength_20261021/README.txt与Final_Editor_State.json。15项检查全过，7个床/地垫根TRS变化，其余5928对象/组件快照、524受保护文件保持，AA/X设置保留。
+- 建模聊天又收到用户原话“床加长30厘米再”（用户消息01a16172-b984-7d81-bf92-0a5f1fb66fbf），最新版目标为宽2.53×长3.70m，正在源/template准备。3.40m不再是最终交付尺寸。
+- 已从2D聊天原始用户消息核实授权：把已获批准的23m庭院样板导入Unity替换对应2D外观，并获“允许发送协调消息”。因此本轮允许新增2D样板可见网格，但保留原地形尺寸、Collider/玩法、相机与机关逻辑，不铺满整关。这是对早先2D完全不变范围的用户追加授权。
+- 当前编辑器队列：梳理项目聊天与2D关卡完成23m样板导入/验收/保存 → 确认房间建模需求同步最新3.70m床并保存 → 项目功能开发以两者最新保存状态为基线修复低积木推动并最终回归。已向三方确认，统筹不操作共享Unity/Blender。
+- 奖状残留碎点只读诊断更支持亚像素细几何欠采样，非已证实重叠：现有图中奖状宽70–110px，.75mm边框不到.2px、整字仅2–3px；文字为无纹理平面网格，纸字有层差，Windows URP默认D32浮点。尚无GPU捕获，不作绝对断言；未保存任何奖状材质/几何改动，不再以“重叠”假设盲目改层距。
+
+串行整合进展（2026-10-21 22:43，America/New_York）
+- 功能聊天曾因模型服务容量中断，统筹已发送恢复原任务消息，已确认继续等待正确交接；已保存的AA/X成果未丢失。
+- Blender与template的3.70m床已保存并重开核对，尺寸2.530000×3.700000×1.181804m，床脚地垫间距.195412m；Unity同步仍等2D交还。
+- 庭院样板已在Unity保存并重开校验：11核心网格、76装饰网格、8门体Renderer、106原碰撞体，collision/room/gameplay保留检查均true。运行开关激活、门视觉隐藏与碰撞关闭、角色grounded、出镜返回及重新入镜保留开启状态均通过。证据Documentation/Verification/ChildCourtyardSample_20261022/Integration_Report.json、Reload_Validation.json、Runtime_Activation.json、Runtime_Reentry.json、Runtime_RoomReturn.json。统筹已看Unity_01_Overview.png。
+- 2D编辑器交还后，建模进行3.70m床增量同步，再交功能做推动收尾。已提醒先交还已保存的编辑器，再离线整理文档，减少等待。
+
+最终床保存与功能接手（2026-10-21 22:46，America/New_York）
+- 宽2.53×长3.70m的床已在Blender儿童房、template与Unity完成保存。统筹已读ChildhoodBedLength370_20261021/README.txt、Unity_FinalVerification.json、Final_Editor_State.json；15项检查通过，failures=[]，6243对象/组件记录仅7个床/地垫根TRS变化，574受保护文件、15家具动画、材质及RenderSettings保持。
+- 最终保存状态Edit/dirty=false/background=false，courtyardPresent=true，Room SMAA High/renderer2与allowBlockDrop=true保持。床脚至地垫净距.195412m；Level02 SHA256再次逐字节一致。
+- 建模已明确释放Unity并交还功能聊天；统筹补充通知功能可独占开始诊断与必要回归。仅剩低积木推动收尾，家具/地球仪/新床/2D样板本轮均已完成。
+
+小积木推动根因已证实（后续修复仍进行中）
+- 功能聊天已独占运行3项诊断；统筹及只读子agent核对真实D/cube、W/triangle报告。真实输入分别行走4.0100m和1.9169m，积木水平位移均0；gate=true且非kinematic/Dynamic，回调存在。
+- Cube 8回调全部顶部法线过滤；Triangle 32回调中31法线、1方向过滤。全部样本hit.moveDirection=(0,-1,0)，但actionMove为正确水平输入；脚底升至积木顶部+skin并走到另一侧。确认角色跨越时返回踩踏接触，原水平推力请求没有入队，并非输入失效、无回调或力不足。
+- 保留stepOffset=.2、人物/镜面校准及积木尺寸，仅Level1显式启用迈步前低区检测，复用原推力队列、质量、速度上限及门控；须排除脚下支撑与墙后块。诊断3项失败用于证明缺口，不是最终修复验收。
+
+最终功能验收完成（2026-10-21 23:05，America/New_York）
+- 低块推动修复已落地，新增pushLowBlocksBeforeStep默认false、只在Level1覆盖true。按真实水平输入、迈步前低区探测登记原推力队列，保留30N、2.5m/s上限、质量响应和每物理步去重。角色height1.75、centerY.875、radius.3、skin.08、stepOffset.2、viewLocalY1.65不变。
+- 正常方块、三角块和丢落后倾斜方块可推动；脚下支撑、隔墙、禁用/非房间、暂停/过渡/网格锁及非Dynamic状态防误推检查通过。未扩展成任意碰撞层配置的通用支持；本关当前碰撞设置经核对适用。
+- 首轮10项推力9过1失败，失败为测试在FixedUpdate后读取Dynamic输入的时序；按下/释放改为确认输入更新消费，保留真实GameInput动作断言与全部位移/速度阈值后重跑。
+- 最终Tests_Final.json/xml：26/26通过，0失败，结束UTC2026-10-22 03:04:06。组成：RoomPush10、RoomBlockDrop6、MirrorStoredBlock4、PlacementTransition4、HeldRotation1、MultiPlacement1。统筹已独立读XML核对，不仅依据聊天回报。
+- 统筹比较BeforePush_Level1TestScene.unity.txt与当前场景，唯一差异为pushLowBlocksBeforeStep=1；新3.70m床、庭院、光照/AA/X、人物与镜面数据均未回退。
+- Final_AfterPush_EditorState.json：saved=true、isPlaying=false、dirty=false、runInBackground=false；出生位置(0,.095,-5.41625)、房间视点worldY1.745和旋转恢复。Room SMAA High/renderer2、allowBlockDrop与低块开关true；Side/MirrorFeed仍renderer1、AA None、PP/阴影关闭。
+- 最终记录再次确认床bounds(2.53,1.181804,3.70)、庭院根和下午光根存在。ProtectedHashes.afterPush.json显示Level02与共享渲染、Volume、第一关AO Renderer、下午光Prefab哈希均保持。
+- 至此本聊天已授权的尺度对齐、房间/template统一、噪点修复、家具/地球仪及最终床、AA、X丢落和本轮碰撞收尾均已保存验收。奖状远处极细印刷几何仍有少量采样碎点，已保留调查结论；未把此局部细节表述为完全消失。钢琴仍仅为早期建议，未制作。
+- 功能负责人随后明确释放Unity，停止本轮Editor/Assets操作；无待修产品功能问题。场景最终SHA256为9250245C2EB45CE0225B0872C965143931DAE7EF77A1C4B570CA6D1A3B8A98EC。镜中世界仍为106个3D Collider（Final状态中的Collider2D=0是组件类型计数，不是碰撞体丢失）；最新bed/template/FBX/meta/layout保护哈希也保持。控制台无项目错误，仅清理已完成孤立测试job的MCP维护警告。

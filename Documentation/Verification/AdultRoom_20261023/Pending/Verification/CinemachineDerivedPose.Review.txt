@@ -1,0 +1,26 @@
+CM_Room derived edit-mode position — exact verification-only correction
+
+Observed evidence
+- Immutable Core_Baseline: CM_Room world/local position (0,1.69999993,-2.25), same as original ViewTarget_Cinemachine.
+- TemplateCore_Saved: live CM_Room world/local position (0,1.69999993,1), same as relocated original ViewTarget. Rotation/scale, GameObject/component identity, CinemachineCamera/Follow/RotateWithFollowTarget entire records remain equal to baseline.
+- TemplateProtection_Saved contains exactly two failures, the same Transform raw record and pose record. No other protected record failed.
+- Saved Level03 YAML Transform fileID 3364004969250127145 still contains original z=-2.25. Its complete normalized-LF block is identical to Level03.Before.unity.txt, SHA256 0450A418529597402B49DF1F6A46A3CD97ABD74DC423FFCFD34EA77ECE7D3156. This is a live derived pose, not a serialized scene-camera relocation.
+
+Local package implementation explains the live state
+Library/PackageCache/com.unity.cinemachine@f3f96bcb59af/Runtime/Behaviours/CinemachineCamera.cs:50 has ExecuteAlways. InternalUpdateCameraState at 208 runs the component pipeline and at 230 pushes RawPosition/RawOrientation back to the Cinemachine GameObject Transform.
+Runtime/Components/CinemachineFollow.cs:76–95 tracks the Follow target and assigns RawPosition=trackedPosition+offset.
+The existing original camera tracks _Room3D/Explorer_Room/ViewTarget_Cinemachine, offset=(0,0,0), position damping=(0,0,0), rotation-follow damping=0. The original player moves by (0,0,3.25), so this same pipeline derives camera z=1.0 without a settings change.
+
+Minimal rule
+Only _Presentation/PF_CinemachineRig/CM_Room Transform is treated as a potential derived output. The current world position must equal either:
+  A. the exact original baseline camera position, before an editor update; or
+  B. baseline original ViewTarget world position + (approved Explorer position - baseline Explorer world position).
+The actual original ViewTarget must itself equal B. The camera must retain the exact original tracking-target reference, zero offset and zero position damping. Existing full component comparison additionally protects enabled flags, all references/IDs, lens, priorities/channels, follow/rotation settings and all other camera components.
+For B only, expected raw localPosition and pose local/world positions are calculated from that target and the protected camera parent. They are not copied from an arbitrary current camera value. Rotation/scale and every other transform remain compared to the original baseline.
+In both cases, the saved CM_Room YAML Transform block must be exactly identical to the immutable original scene backup; this rule permits no serialized camera Transform edit. The helper only reads scene text and reports the matched state; it never moves, saves or edits anything.
+
+Files
+- CinemachineDerivedPose.args.json: 4 exact small apply_text_edits, precondition SHA C688665F91AF1C73518A90513DB98E84E883D572DEB2E85D6D3A933355B55F15.
+- CinemachineDerivedPose.ExactEdits.json: readable old/new source fragments.
+- AdultRoomTemplateVerification.cs.txt: updated complete draft, SHA A365B202E3FF068644C45A58BF08621029C669C6A55457846CBB4F51BDFD4E4B.
+Root applies through MCP, waits for compilation, then reruns only ValidateCurrent(policy,true). No new runtime or regression test is required. Original baseline, scene and all Assets remain untouched by this subagent.

@@ -1,0 +1,23 @@
+学生房屏幕/植物/垃圾篓修订 — 2026-10-22
+
+已完成并同步正式Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity。
+用户追加“电脑不要这么高”已纳入最终版本。
+
+1. 显示器原.690×.414m，宽高等比放大25%至.8625×.5175m，画面与边框同步。
+   再下移.12m并缩短支架；底座保持，屏幕底/顶1.012/1.5295m。
+2. 删除Child_PottedGrass_Root与Child_PottedGrass，原柜顶现在空出。
+3. 篓内35个纸团和2张折皱纸，从底部填至.3903m，略高于篓口；实际顶点不穿出篓壁。
+   地上的原纸团保持；原垃圾篓外观与尺寸保持。
+
+主源ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend保存。
+一次性脚本07_screen_plant_bin.py包含最终降低屏幕要求，后续只用03_export_student_room.py导出。
+Before/保留原主源、场景、静态FBX、prefab和清单；BeforeStaticPrefab/保留接入前静态prefab及meta。
+
+源模型Source_Revision.json：1483对象，13个显示器/支架对象与7旧纸团变换；删除2盆栽对象、新增30纸对象，其余1433对象世界矩阵保持。
+Unity仅经既有静态helper重建静态prefab并替换StaticRoom，恢复原灯光接收bit4；不调用全Integrate、PrepareMaterials或BuildPickupPrefab。
+Unity_FinalVerification.json：18/18检查通过，0意外对象/文件变化；所有7pickup树、姿态、home、碰撞、引用、资产与材质均保持。
+2D、镜子、玩家、相机、共享材质和生产脚本保护比对通过。没有新增运行脚本或临时输入设备。
+静态1411对象、1305mesh、161mesh碰撞；原窗洞安全碰撞与默认可见屋顶保留。
+最终截图01/02/03均为Unity实际场景，已逐张查看；Console0错误。
+FinalEditorState.json：正式Level02已保存，Edit/dirty=false/compiling=false/missingScripts=0，仅原4个相机。
+FinalAssetHashes.json记录最终主源/场景/FBX/prefab。此次纯静态调整未重复上一轮实走拾取流程。

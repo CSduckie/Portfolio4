@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-16",
+  "requirement": "Reduce book shadows another 30 percent and provide a reusable mouse-draggable prefab with editable BoxCollider movement area.",
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity",
+  "shadowMultiplierFromPrevious": 0.7,
+  "physicalBookSize": [
+    0.525,
+    0.084,
+    0.385
+  ],
+  "shadowLengthsMeters": [
+    5.88,
+    10.976
+  ],
+  "sceneChanges": [
+    "Only the two BookProjectionSource projectionScale values and their size labels changed; physical books and authored terrain/doors are unchanged."
+  ],
+  "prefab": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/PF_MouseDraggableBlock.prefab",
+  "guide": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/PF_MouseDraggableBlock_README.txt",
+  "prefabConfiguration": {
+    "blockLocalPosition": [
+      0,
+      0.56,
+      0
+    ],
+    "blockSize": [
+      1.4,
+      1.1,
+      2
+    ],
+    "boundsChild": "MovementBounds",
+    "boundsSize": [
+      12,
+      8,
+      4
+    ],
+    "boundsCenter": [
+      0,
+      2,
+      0
+    ],
+    "trigger": true,
+    "independentSibling": true,
+    "registerAutomatically": true
+  },
+  "behavior": [
+    "All eight solid collider corners must fit inside the configured area. Null area preserves unrestricted drag.",
+    "Offset centers, transforms, scale and rotation are accounted for. Disabled/inactive area colliders still provide geometric configuration.",
+    "Snapping, assisted corners and release recheck boundaries. Invalid slots do not steal a valid unsnapped position.",
+    "The area does not move with the block. The block still falls under gravity and may be dragged back from outside the area.",
+    "Automatic registration appends to existing scene targets and preserves door obstruction safety for disabled scripts."
+  ],
+  "tests": {
+    "passed": 71,
+    "failed": 0,
+    "skipped": 0,
+    "report": "Shadow49_MousePrefab_Attempt1_20261016_Results.json",
+    "prefabSpecificTests": 8,
+    "scope": "Book placement/input/overlap/reset/doors/route; mouse screen input, placement/gravity/doors; actual prefab bounds/lifecycle tests."
+  },
+  "continuousRoute": {
+    "complete": true,
+    "respawns": 0,
+    "simulatedSeconds": 78.58,
+    "evidence": "AdultContinuousRoute_20261016_232142",
+    "mouseReleases": [
+      4,
+      2,
+      2
+    ],
+    "climb": "Short 34-degree ramp followed by a jump to the high platform.",
+    "islands": "Place horizontal book to Island01, return to 3D and collect the same physical book, then place a second 34-degree shadow to cross the remaining islands.",
+    "method": "Controller-driven continuous collision/gravity integration, separate real Input System interaction tests; not a human manual playthrough."
+  },
+  "preview": "Shadow49_Preview_20261016.png",
+  "editor": "Level03 saved and clean, edit mode, prefab selected; original play-mode options and background setting restored.",
+  "finalCopyOnlyChange": "HUD mouse help now says Drag outlined blocks to cover both free and bounded objects; no gameplay logic changed after the passing run."
+}

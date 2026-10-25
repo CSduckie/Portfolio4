@@ -1,0 +1,49 @@
+RoomPushContactDiagnostic.cs.txt — 临时测试诊断补丁（仅 Pending，未应用/编译/运行）
+
+目标：区分小积木没有 OnControllerColliderHit 回调，还是收到回调却被 normal.y / moveDirection / dot / rigidbody 状态过滤。
+
+最小应用
+1. 核对 Assets/_MirrorOfLife/Tests/PlayMode/RoomPushPlayTests.cs SHA256 与 RoomPushContactDiagnostic.hashes.txt 的 Source SHA256 相同。
+2. 建模释放 Editor 后，通过 MCP 将 RoomPushContactDiagnostic.cs.txt 整体覆盖原 RoomPushPlayTests.cs。
+   这是同一测试类的临时替换，不要把该 txt 另存为第二个 Assets C# 文件，否则 RoomPushPlayTests 会重复定义。
+3. Refresh/确认编译后，仅运行：
+   MirrorOfLife.Tests.RoomPushPlayTests.ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem
+   再分别运行两个独立真实按键对照：
+   MirrorOfLife.Tests.RoomPushPlayTests.ActualKeyboardDPushesSmallSquareThroughRoomMotorUpdate
+   MirrorOfLife.Tests.RoomPushPlayTests.ActualKeyboardWPushesSmallTriangleThroughRoomMotorUpdate
+   两个 wrapper 各自独立 Setup、计数和 30 条样本上限，经同一 IEnumerator 持续按 D / W 约 24 个 FixedUpdate；
+   方块失败不会妨碍三角块采样。验证 GameInput.Move 真正读到方向；
+   不手工调用 controller.Move，仅由真实 RoomMotor.Update 负责移动，仍保留积木位移 > .12 的断言。
+4. 无需变更正式 RoomMotor 或场景；临时 probe 只 AddComponent 到测试 fixture actor。
+
+输出
+Documentation/Verification/RoomAA_Drop_20261021/RoomPushContactDiagnostic_<测试名>.json
+每个测试最多保留 30 条 CarryableBlock 接触样本；不记录地板/墙等无 CarryableBlock 的回调，不打印逐帧 Console 日志。
+总 callback 和各过滤计数不截断，0 callback 也会在 teardown 写出 JSON。
+ActualSmall 测试行走结束、断言之前先保存一次；UnityTearDown 会再次保存最终快照，即使断言失败也保留诊断。
+
+字段
+完整 CharacterController height/center/radius/skin/step/slope、真实 feet 与 transform.position、grounded。
+累计行走请求数、请求水平距离、第一/最后一次请求前 feet、最后请求方向。
+每个样本含 normal、moveDirection、moveLength、point、actorfeet、实际命中 collider bounds/type，
+attached Rigidbody 名称/质量/位置/速度/重力/kinematic、block State 和理论各过滤结果。
+driveMode 区分直接调用 fixture 与真实 W/D 输入；每个 callback 的 actionMove 记录实际 GameInput.Move。
+真实输入在 Approach 后、设按键前记录 inputStartActorPosition / inputStartActorFeet / inputStartFrame。
+最终 actorPosition / actorFeet 与 inputActorDisplacement / inputFeetDisplacement 可直接比较实际行程，不以 fixedDelta 估算行程。
+heldFixedTicks 只是持续等待计数；moveAttempts / requestedHorizontalDistance 只统计原直接 Move fixture 的显式请求。
+每个 callback 通过 reflection 只读调用真实 private CanPushBlocks，记录 gateAvailable / canPushBlocks / gateError。
+firstReject 严格按产品判定顺序 gating → normal → direction → dot → body 标示首个不通过条件。
+theoretical*Rejects 是各谓词独立理论失败计数，并非真实执行分支数；firstReject* 是按顺序推断的计数，未改产品实现。
+初始及结束的 CarryableBlock 实际启用 collider 合并 bounds；不会读禁用的旧 BoxCollider。
+
+判断
+carryableCallbacks=0 且直接测试 moveAttempts=24（或真实输入 heldFixedTicks=24）、actor实际已跨过积木：原生 CC 确实未把小积木当侧面障碍回调，优先查 stepOffset/skin/脚下扫掠。
+carryableCallbacks>0、canPushBlocks=true 且 firstReject=normal 多：接触满足现有 normal.y>.5 的排除条件。
+normalPass=true 但 dotPass=false：检查小凸体边缘法线和移动方向之间夹角。
+全部过滤均通过却没有水平速度：检查 CanPushBlocks 的整体 gating、FixedUpdate 排队冲量及碰撞约束。
+
+还原
+诊断后通过 MCP 把 RoomPushPlayTests.original.cs.txt 原字节内容恢复至同一 Assets 文件并刷新编译。
+不使用 git checkout，以免丢掉父任务之前对新模型 ID / 活动 Collider 的修正。
+恢复后校验 SHA256 等于 Source SHA256；RoomPushContactDiagnosticProbe 类会随文件恢复消失。
+保留本目录 txt / diff / 输出 JSON 作证据即可，不把 probe 带入正式代码。

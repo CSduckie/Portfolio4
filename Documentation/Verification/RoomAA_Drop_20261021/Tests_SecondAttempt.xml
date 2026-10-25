@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Failed(Child)" total="17" passed="16" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:40Z" duration="12.4234068">
+  <test-suite type="TestSuite" id="1507" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="427" result="Failed" site="Child" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:40Z" duration="12.423407" total="17" passed="16" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1501" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="427" result="Failed" site="Child" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:40Z" duration="12.415738" total="17" passed="16" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="47292" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1502" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="427" result="Failed" site="Child" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:40Z" duration="12.414356" total="17" passed="16" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1503" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="427" result="Failed" site="Child" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:40Z" duration="12.412490" total="17" passed="16" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1291" name="HeldRotationPlayTests" fullname="MirrorOfLife.Tests.HeldRotationPlayTests" classname="MirrorOfLife.Tests.HeldRotationPlayTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:28Z" duration="0.426340" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1296" name="ReturningWithCRecoversTheOriginalNonIdentityHomeOrientation" fullname="MirrorOfLife.Tests.HeldRotationPlayTests.ReturningWithCRecoversTheOriginalNonIdentityHomeOrientation" methodname="ReturningWithCRecoversTheOriginalNonIdentityHomeOrientation" classname="MirrorOfLife.Tests.HeldRotationPlayTests" runstate="Runnable" seed="1629824385" result="Passed" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:28Z" duration="0.415684" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1353" name="MirrorStoredBlockPlayTests" fullname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests" classname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:31Z" duration="2.341014" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1354" name="ConfirmedStorageHidesTheRoomObjectButKeepsItsStablePreviewAndPublishedShape" fullname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests.ConfirmedStorageHidesTheRoomObjectButKeepsItsStablePreviewAndPublishedShape" methodname="ConfirmedStorageHidesTheRoomObjectButKeepsItsStablePreviewAndPublishedShape" classname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests" runstate="Runnable" seed="565206425" result="Passed" start-time="2026-10-22 02:23:28Z" end-time="2026-10-22 02:23:29Z" duration="0.900318" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 64 to make 2 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1357" name="HiddenStoredSourcesStillRejectAnotherPieceInTheirCellButAllowTouchingAdjacentCells" fullname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests.HiddenStoredSourcesStillRejectAnotherPieceInTheirCellButAllowTouchingAdjacentCells" methodname="HiddenStoredSourcesStillRejectAnotherPieceInTheirCellButAllowTouchingAdjacentCells" classname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests" runstate="Runnable" seed="2139787244" result="Passed" start-time="2026-10-22 02:23:29Z" end-time="2026-10-22 02:23:29Z" duration="0.284613" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1356" name="RepickingCancellationAndPuzzleResetRestoreStoredBlocksWithoutErasingProgress" fullname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests.RepickingCancellationAndPuzzleResetRestoreStoredBlocksWithoutErasingProgress" methodname="RepickingCancellationAndPuzzleResetRestoreStoredBlocksWithoutErasingProgress" classname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests" runstate="Runnable" seed="1939628825" result="Passed" start-time="2026-10-22 02:23:29Z" end-time="2026-10-22 02:23:30Z" duration="0.287358" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1355" name="RoomReturnEjectsEveryStoredBlockOutwardWithoutPenetratingTheMirrorOrPlayer" fullname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests.RoomReturnEjectsEveryStoredBlockOutwardWithoutPenetratingTheMirrorOrPlayer" methodname="RoomReturnEjectsEveryStoredBlockOutwardWithoutPenetratingTheMirrorOrPlayer" classname="MirrorOfLife.Tests.MirrorStoredBlockPlayTests" runstate="Runnable" seed="1539332770" result="Passed" start-time="2026-10-22 02:23:30Z" end-time="2026-10-22 02:23:31Z" duration="0.864665" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 64 to make 2 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 64 to make 2 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1358" name="MultiPlacementPlayTests" fullname="MirrorOfLife.Tests.MultiPlacementPlayTests" classname="MirrorOfLife.Tests.MultiPlacementPlayTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-22 02:23:31Z" end-time="2026-10-22 02:23:31Z" duration="0.346261" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1367" name="OrdinaryHeldBlockHasNoProjectionUntilPlacementAndRepickingOnlyHidesThatBlock" fullname="MirrorOfLife.Tests.MultiPlacementPlayTests.OrdinaryHeldBlockHasNoProjectionUntilPlacementAndRepickingOnlyHidesThatBlock" methodname="OrdinaryHeldBlockHasNoProjectionUntilPlacementAndRepickingOnlyHidesThatBlock" classname="MirrorOfLife.Tests.MultiPlacementPlayTests" runstate="Runnable" seed="798425339" result="Passed" start-time="2026-10-22 02:23:31Z" end-time="2026-10-22 02:23:31Z" duration="0.342467" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1369" name="PlacementTransitionPlayTests" fullname="MirrorOfLife.Tests.PlacementTransitionPlayTests" classname="MirrorOfLife.Tests.PlacementTransitionPlayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-22 02:23:31Z" end-time="2026-10-22 02:23:35Z" duration="3.912261" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1373" name="ConfirmingTheReadyBoardRestoresTheSavedViewAndKeepsSideActorsPausedWhileThePlatformFalls" fullname="MirrorOfLife.Tests.PlacementTransitionPlayTests.ConfirmingTheReadyBoardRestoresTheSavedViewAndKeepsSideActorsPausedWhileThePlatformFalls" methodname="ConfirmingTheReadyBoardRestoresTheSavedViewAndKeepsSideActorsPausedWhileThePlatformFalls" classname="MirrorOfLife.Tests.PlacementTransitionPlayTests" runstate="Runnable" seed="409561131" result="Passed" start-time="2026-10-22 02:23:31Z" end-time="2026-10-22 02:23:32Z" duration="1.300511" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 64 to make 2 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1372" name="DisablingTheTransitionDuringUnfoldReturnsTheBlockAndCleansEveryView" fullname="MirrorOfLife.Tests.PlacementTransitionPlayTests.DisablingTheTransitionDuringUnfoldReturnsTheBlockAndCleansEveryView" methodname="DisablingTheTransitionDuringUnfoldReturnsTheBlockAndCleansEveryView" classname="MirrorOfLife.Tests.PlacementTransitionPlayTests" runstate="Runnable" seed="1720250938" result="Passed" start-time="2026-10-22 02:23:32Z" end-time="2026-10-22 02:23:33Z" duration="0.654566" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 64 to make 2 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1370" name="PlacementUsesTheMirrorAlignmentAndUnfoldWithoutEnteringOrPublishingTheWorld" fullname="MirrorOfLife.Tests.PlacementTransitionPlayTests.PlacementUsesTheMirrorAlignmentAndUnfoldWithoutEnteringOrPublishingTheWorld" methodname="PlacementUsesTheMirrorAlignmentAndUnfoldWithoutEnteringOrPublishingTheWorld" classname="MirrorOfLife.Tests.PlacementTransitionPlayTests" runstate="Runnable" seed="506399843" result="Passed" start-time="2026-10-22 02:23:33Z" end-time="2026-10-22 02:23:34Z" duration="1.290748" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 64 to make 2 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1371" name="RealCCancelsTheUnfoldingEntranceAndRestoresTheOriginalRoomView" fullname="MirrorOfLife.Tests.PlacementTransitionPlayTests.RealCCancelsTheUnfoldingEntranceAndRestoresTheOriginalRoomView" methodname="RealCCancelsTheUnfoldingEntranceAndRestoresTheOriginalRoomView" classname="MirrorOfLife.Tests.PlacementTransitionPlayTests" runstate="Runnable" seed="397368389" result="Passed" start-time="2026-10-22 02:23:34Z" end-time="2026-10-22 02:23:35Z" duration="0.662148" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 64 to make 2 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1392" name="RoomBlockDropPlayTests" fullname="MirrorOfLife.Tests.RoomBlockDropPlayTests" classname="MirrorOfLife.Tests.RoomBlockDropPlayTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-22 02:23:35Z" end-time="2026-10-22 02:23:39Z" duration="4.605517" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1394" name="ACloseWallRejectsXWithoutReleasingTheClippedHeldObjectThroughIt" fullname="MirrorOfLife.Tests.RoomBlockDropPlayTests.ACloseWallRejectsXWithoutReleasingTheClippedHeldObjectThroughIt" methodname="ACloseWallRejectsXWithoutReleasingTheClippedHeldObjectThroughIt" classname="MirrorOfLife.Tests.RoomBlockDropPlayTests" runstate="Runnable" seed="1129875230" result="Passed" start-time="2026-10-22 02:23:35Z" end-time="2026-10-22 02:23:35Z" duration="0.355512" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1396" name="CAndXOnTheSameInputFrameReturnsHomeInsteadOfDroppingNearby" fullname="MirrorOfLife.Tests.RoomBlockDropPlayTests.CAndXOnTheSameInputFrameReturnsHomeInsteadOfDroppingNearby" methodname="CAndXOnTheSameInputFrameReturnsHomeInsteadOfDroppingNearby" classname="MirrorOfLife.Tests.RoomBlockDropPlayTests" runstate="Runnable" seed="1401714221" result="Passed" start-time="2026-10-22 02:23:35Z" end-time="2026-10-22 02:23:36Z" duration="0.316063" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1395" name="DisabledOptInSideModeAndPlacementDoNotAllowXToReleaseAHeldBlock" fullname="MirrorOfLife.Tests.RoomBlockDropPlayTests.DisabledOptInSideModeAndPlacementDoNotAllowXToReleaseAHeldBlock" methodname="DisabledOptInSideModeAndPlacementDoNotAllowXToReleaseAHeldBlock" classname="MirrorOfLife.Tests.RoomBlockDropPlayTests" runstate="Runnable" seed="1532989501" result="Passed" start-time="2026-10-22 02:23:36Z" end-time="2026-10-22 02:23:36Z" duration="0.353125" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1398" name="DroppingOneHeldBlockLeavesAnotherStoredBlockAndItsPublishedPlatformIntact" fullname="MirrorOfLife.Tests.RoomBlockDropPlayTests.DroppingOneHeldBlockLeavesAnotherStoredBlockAndItsPublishedPlatformIntact" methodname="DroppingOneHeldBlockLeavesAnotherStoredBlockAndItsPublishedPlatformIntact" classname="MirrorOfLife.Tests.RoomBlockDropPlayTests" runstate="Runnable" seed="798336725" result="Passed" start-time="2026-10-22 02:23:36Z" end-time="2026-10-22 02:23:36Z" duration="0.319912" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1393" name="RealSquareAndTriangleCanDropWithXLandAndBePickedUpAgainWithE" fullname="MirrorOfLife.Tests.RoomBlockDropPlayTests.RealSquareAndTriangleCanDropWithXLandAndBePickedUpAgainWithE" methodname="RealSquareAndTriangleCanDropWithXLandAndBePickedUpAgainWithE" classname="MirrorOfLife.Tests.RoomBlockDropPlayTests" runstate="Runnable" seed="1651831783" result="Passed" start-time="2026-10-22 02:23:36Z" end-time="2026-10-22 02:23:38Z" duration="1.373295" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+            <test-case id="1397" name="RepeatedDropAndRepickNeverRewritesTheOriginalHome" fullname="MirrorOfLife.Tests.RoomBlockDropPlayTests.RepeatedDropAndRepickNeverRewritesTheOriginalHome" methodname="RepeatedDropAndRepickNeverRewritesTheOriginalHome" classname="MirrorOfLife.Tests.RoomBlockDropPlayTests" runstate="Runnable" seed="1922348945" result="Passed" start-time="2026-10-22 02:23:38Z" end-time="2026-10-22 02:23:39Z" duration="1.883240" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1399" name="RoomPushPlayTests" fullname="MirrorOfLife.Tests.RoomPushPlayTests" classname="MirrorOfLife.Tests.RoomPushPlayTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-22 02:23:39Z" end-time="2026-10-22 02:23:40Z" duration="0.777964" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1400" name="ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem" fullname="MirrorOfLife.Tests.RoomPushPlayTests.ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem" methodname="ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem" classname="MirrorOfLife.Tests.RoomPushPlayTests" runstate="Runnable" seed="1121977468" result="Failed" start-time="2026-10-22 02:23:39Z" end-time="2026-10-22 02:23:40Z" duration="0.773674" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Real CharacterController collision must push the BuildingBlock_Cube_01.
+  Expected: greater than 0.119999997f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.RoomPushPlayTests+<ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem>d__24.MoveNext () [0x00181] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\RoomPushPlayTests.cs:152
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[Reduced additional punctual light shadows resolution by 32 to make 1 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\Unity_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

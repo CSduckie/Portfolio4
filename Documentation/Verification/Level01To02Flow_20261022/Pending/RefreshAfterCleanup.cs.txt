@@ -1,0 +1,3 @@
+if (UnityEditor.EditorApplication.isPlaying) throw new System.InvalidOperationException("Requires Edit Mode.");
+UnityEditor.AssetDatabase.Refresh();
+return "Requested refresh after temporary QA script removal.";

@@ -1,0 +1,80 @@
+// Execute as a Unity MCP CodePath body. Preview-only sampling; no Assets/live scene writes.
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required");
+var ids=new[]{"Adult_Archive_Door_Left","Adult_Archive_Door_Right","Adult_WorkDesk_Drawer_Lower","Adult_WorkDesk_Drawer_Upper"};
+var rows=new System.Collections.Generic.List<Newtonsoft.Json.Linq.JObject>();
+var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+try
+{
+    foreach(var id in ids)
+    {
+        string modelPath="Assets/_MirrorOfLife/Art/AdultRoom/Models/"+id+".fbx";
+        var model=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(modelPath);
+        var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_"+id+".prefab");
+        if(model==null||prefab==null) throw new System.Exception("Missing asset: "+id);
+        var source=UnityEngine.Object.Instantiate(model);
+        var retained=UnityEngine.Object.Instantiate(prefab);
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(source,preview);
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(retained,preview);
+        try
+        {
+            foreach(var a in source.GetComponentsInChildren<UnityEngine.Animator>(true)) a.enabled=false;
+            foreach(var a in retained.GetComponentsInChildren<UnityEngine.Animator>(true)) a.enabled=false;
+            var sourceMotion=source.transform.Find("AssetRoot/Motion");
+            var retainedRoot=retained.transform.Find("AssetRoot");
+            var retainedMotion=retainedRoot.Find("Motion");
+            if(sourceMotion==null||retainedMotion==null) throw new System.Exception("Missing Motion");
+            var assets=UnityEditor.AssetDatabase.LoadAllAssetsAtPath(modelPath);
+            foreach(string suffix in new[]{"Open","Close"})
+            {
+                UnityEngine.AnimationClip imported=null;
+                int count=0;
+                foreach(var asset in assets)
+                {
+                    var c=asset as UnityEngine.AnimationClip;
+                    if(c!=null && (c.name==id+"_"+suffix||c.name.EndsWith("|"+id+"_"+suffix,System.StringComparison.Ordinal))) { imported=c; count++; }
+                }
+                var clip=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.AnimationClip>("Assets/_MirrorOfLife/Art/AdultRoom/AnimatedFurniture/Animations/"+id+"_"+suffix+".anim");
+                if(count!=1||clip==null) throw new System.Exception("Unexpected take: "+id+" "+suffix);
+                for(int frame=0;frame<=15;frame++)
+                {
+                    float t=frame/24f; imported.SampleAnimation(source,t); clip.SampleAnimation(retainedRoot.gameObject,t);
+                    var a=sourceMotion.localRotation;var b=retainedMotion.localRotation;
+                    double ax=a.x,ay=a.y,az=a.z,aw=a.w,bx=b.x,by=b.y,bz=b.z,bw=b.w;
+                    double an=System.Math.Sqrt(ax*ax+ay*ay+az*az+aw*aw),bn=System.Math.Sqrt(bx*bx+by*by+bz*bz+bw*bw);
+                    if(an<1e-12||bn<1e-12||double.IsNaN(an)||double.IsNaN(bn)) throw new System.Exception("Invalid quaternion norm");
+                    double raw=ax*bx+ay*by+az*bz+aw*bw;
+                    double normalizedDot=raw/(an*bn);
+                    double acosDegrees=2*System.Math.Acos(System.Math.Min(1,System.Math.Abs(normalizedDot)))*180/System.Math.PI;
+                    double sign=raw<0?-1:1;
+                    double dx=ax/an-sign*bx/bn,dy=ay/an-sign*by/bn,dz=az/an-sign*bz/bn,dw=aw/an-sign*bw/bn;
+                    double sx=ax/an+sign*bx/bn,sy=ay/an+sign*by/bn,sz=az/an+sign*bz/bn,sw=aw/an+sign*bw/bn;
+                    // Unit quaternion chord gives a stable rotation angle, including identical/non-unit float inputs.
+                    double chordDegrees=4*System.Math.Atan2(System.Math.Sqrt(dx*dx+dy*dy+dz*dz+dw*dw),System.Math.Sqrt(sx*sx+sy*sy+sz*sz+sw*sw))*180/System.Math.PI;
+                    var ap=sourceMotion.localPosition;var bp=retainedMotion.localPosition;
+                    var asc=sourceMotion.localScale;var bsc=retainedMotion.localScale;
+                    float positionError=UnityEngine.Vector3.Distance(ap,bp),scaleError=UnityEngine.Vector3.Distance(asc,bsc);
+                    float unityAngle=UnityEngine.Quaternion.Angle(a,b);
+                    rows.Add(new Newtonsoft.Json.Linq.JObject {
+                        ["id"]=id,["take"]=suffix,["frame"]=frame,["seconds"]=t,
+                        ["sourcePosition"]=new Newtonsoft.Json.Linq.JArray(ap.x,ap.y,ap.z),["retainedPosition"]=new Newtonsoft.Json.Linq.JArray(bp.x,bp.y,bp.z),["positionError"]=positionError,
+                        ["sourceScale"]=new Newtonsoft.Json.Linq.JArray(asc.x,asc.y,asc.z),["retainedScale"]=new Newtonsoft.Json.Linq.JArray(bsc.x,bsc.y,bsc.z),["scaleError"]=scaleError,
+                        ["sourceQuaternionXYZW"]=new Newtonsoft.Json.Linq.JArray(ax,ay,az,aw),["retainedQuaternionXYZW"]=new Newtonsoft.Json.Linq.JArray(bx,by,bz,bw),
+                        ["sourceQuaternionNorm"]=an,["retainedQuaternionNorm"]=bn,["rawDotDouble"]=raw,["unityRawDotFloat"]=UnityEngine.Quaternion.Dot(a,b),
+                        ["normalizedDotDouble"]=normalizedDot,["unityAngleDegrees"]=unityAngle,["normalizedAcosAngleDegrees"]=acosDegrees,["normalizedChordAngleDegrees"]=chordDegrees,
+                        ["rawQuaternionComponentsExactlyEqual"]=(ax==bx&&ay==by&&az==bz&&aw==bw),
+                        ["oldProbeWouldFail"]=!(positionError<.0001f&&unityAngle<.01f&&scaleError<.0001f),
+                        ["normalizedSameToleranceWouldFail"]=!(positionError<.0001f&&chordDegrees<.01&&scaleError<.0001f)
+                    });
+                }
+            }
+        }
+        finally { UnityEngine.Object.DestroyImmediate(source);UnityEngine.Object.DestroyImmediate(retained); }
+    }
+}
+finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview); }
+var oldFailures=new Newtonsoft.Json.Linq.JArray();var normalizedFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var r in rows) { if((bool)r["oldProbeWouldFail"]) oldFailures.Add(r.DeepClone());if((bool)r["normalizedSameToleranceWouldFail"]) normalizedFailures.Add(r.DeepClone()); }
+var report=new Newtonsoft.Json.Linq.JObject { ["previewOnly"]=true,["sampleCount"]=rows.Count,["oldFailureCount"]=oldFailures.Count,["normalizedSameToleranceFailureCount"]=normalizedFailures.Count,["samples"]=new Newtonsoft.Json.Linq.JArray(rows),["oldFailures"]=oldFailures,["normalizedFailures"]=normalizedFailures };
+var output="Documentation/Verification/AdultCorner_20261023/UnityPreparation/FurnitureMotionQuaternionDiagnostic.json";
+System.IO.File.WriteAllText(output,report.ToString(Newtonsoft.Json.Formatting.Indented));
+return new { path=output,samples=rows.Count,oldFailureCount=oldFailures.Count,normalizedSameToleranceFailureCount=normalizedFailures.Count,firstOldFailure=oldFailures.Count>0?oldFailures[0]:null,firstNormalizedFailure=normalizedFailures.Count>0?normalizedFailures[0]:null };

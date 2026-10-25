@@ -1,0 +1,177 @@
+// REVIEWABLE DRAFT: C# METHOD BODY for execute_code. Not an Assets script.
+// Execute only after Phase 2 art/prefab placement sync, in Edit Mode. Does not save the scene.
+// All eight placements are absolute targets derived from the immutable pre-Phase-2 baseline.
+// Repeating this body cannot add the source deltas twice; unknown intermediate poses fail validation.
+string label = "Sync childhood phase 2 gameplay placements";
+string folder = System.IO.Path.Combine(System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName,
+    "Documentation/Verification/ChildhoodPhase2_20261021");
+System.Action<bool,string> require = (ok,message) => { if (!ok) throw new System.InvalidOperationException(message); };
+require(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode && !UnityEditor.EditorApplication.isCompiling,
+    "Require Edit Mode after compilation; moving live CarryableBlock caches is not supported.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path == "Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity", "Expected Level1TestScene.");
+var s = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var room = scene.GetRootGameObjects().Single(r => r.name == "_Room3D").transform;
+var mirrorWorld = scene.GetRootGameObjects().Single(r => r.name == "_MirrorWorld").transform;
+var baseline = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Unity_Baseline.json")));
+var source = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Source_Phase2_Report.json")));
+require((bool)source["success"] && (bool)source["bedAndDeskAndPuzzleSizesPreserved"], "Source 48 report did not validate protected toy sizes.");
+string baselineYaml = System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"Level1_Baseline.unity.txt"));
+var yamlDocuments = System.Text.RegularExpressions.Regex.Matches(baselineYaml,
+    @"(?ms)^--- !u!\d+ &[^\r\n]+\r?\n.*?(?=^--- !u!|\z)").Cast<System.Text.RegularExpressions.Match>().Select(m => m.Value).ToArray();
+var culture = System.Globalization.CultureInfo.InvariantCulture;
+System.Func<string,string,string> documentFor = (property,value) => {
+    string pattern = @"(?m)^\s+propertyPath: " + System.Text.RegularExpressions.Regex.Escape(property) +
+        @"\r?\n\s+value: " + System.Text.RegularExpressions.Regex.Escape(value) + @"\r?$";
+    var matches = yamlDocuments.Where(d => System.Text.RegularExpressions.Regex.IsMatch(d,pattern)).ToArray();
+    require(matches.Length == 1, "Expected one baseline prefab document for " + property + "=" + value);
+    return matches[0];
+};
+System.Func<string,string,float> propertyFloat = (document,property) => {
+    string pattern = @"(?m)^\s+propertyPath: " + System.Text.RegularExpressions.Regex.Escape(property) + @"\r?\n\s+value: ([^\r\n]+)\r?$";
+    var matches = System.Text.RegularExpressions.Regex.Matches(document,pattern);
+    require(matches.Count == 1, "Missing or ambiguous baseline property " + property);
+    return float.Parse(matches[0].Groups[1].Value.Trim(),culture);
+};
+System.Func<string,UnityEngine.Vector3> baselineHome = document => new UnityEngine.Vector3(
+    propertyFloat(document,"homePosition.x"),propertyFloat(document,"homePosition.y"),propertyFloat(document,"homePosition.z"));
+System.Func<string,UnityEngine.Vector3> stringVector = text => {
+    var numbers = text.Trim().Trim('(',')').Split(','); require(numbers.Length == 3,"Invalid baseline vector.");
+    return new UnityEngine.Vector3(float.Parse(numbers[0],culture),float.Parse(numbers[1],culture),float.Parse(numbers[2],culture));
+};
+System.Func<string,UnityEngine.Vector3> translation = sourceName => {
+    var matches = source["groups"].Children<Newtonsoft.Json.Linq.JObject>().Where(g => g["roots"].Values<string>().Contains(sourceName)).ToArray();
+    require(matches.Length == 1,"Expected one source transform group for " + sourceName);
+    var group = matches[0]; require(UnityEngine.Mathf.Abs((float)group["scale"] - 1f) < .00001f,
+        sourceName + " must be translation-only; do not scale gameplay objects.");
+    var d = group["deltaBlender"]; require(d != null && d.Count() == 3,"Missing translation for " + sourceName);
+    // Export convention: Blender XYZ -> Unity XZY, with no sign inversion.
+    return new UnityEngine.Vector3((float)d[0],(float)d[2],(float)d[1]);
+};
+System.Func<UnityEngine.Transform,string> pathOf = t => {
+    var names = new System.Collections.Generic.List<string>(); for(var p=t;p!=null;p=p.parent) names.Add(p.name);
+    names.Reverse(); return string.Join("/",names.ToArray());
+};
+System.Func<UnityEngine.Vector3,Newtonsoft.Json.Linq.JObject> vectorJson = v => new Newtonsoft.Json.Linq.JObject { ["x"]=v.x,["y"]=v.y,["z"]=v.z };
+System.Func<UnityEngine.Transform,string> snapshot = root => string.Join("\n", root.GetComponentsInChildren<UnityEngine.Transform>(true)
+    .SelectMany(t => t.GetComponents<UnityEngine.Component>().Where(c => c != null)
+    .Select(c => c.GetInstanceID() + ":" + UnityEditor.EditorJsonUtility.ToJson(c))).OrderBy(row => row).ToArray());
+System.Action<UnityEngine.Object> dirty = target => {
+    UnityEditor.EditorUtility.SetDirty(target);
+    if(UnityEditor.PrefabUtility.IsPartOfPrefabInstance(target)) UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(target);
+};
+var cc = s.room.GetComponent<UnityEngine.CharacterController>();
+require(UnityEngine.Mathf.Abs(cc.height - (float)baseline["height"]) < .00001f && UnityEngine.Mathf.Abs(cc.height - 1.75f) < .00001f,
+    "Protected CharacterController height changed.");
+require(UnityEngine.Mathf.Abs(s.room.view.localPosition.y - (float)baseline["viewY"]) < .00001f &&
+    UnityEngine.Mathf.Abs(s.room.view.localPosition.y - 1.65f) < .00001f,"Protected local eye height changed.");
+require(s.room.view.localPosition.x*s.room.view.localPosition.x + s.room.view.localPosition.z*s.room.view.localPosition.z < .000001f,
+    "The player baseline assumes a centred view mount.");
+var mirror = s.projection.mirrorSurface;
+require(mirror == s.transition.mirrorSurface && mirror == s.presentation.mirrorSurfaceRenderer.transform,"Mirror references differ.");
+require(UnityEngine.Vector3.Distance(mirror.lossyScale,stringVector((string)baseline["mirrorScale"])) < .0001f,
+    "Protected mirror aperture changed.");
+require(UnityEngine.Mathf.Abs(s.projection.blockGeometryScale-2f)<.00001f &&
+    UnityEngine.Mathf.Abs(s.presentation.projectionWorldScale-2.962964f)<.00001f,"Protected projection calibration changed.");
+var allProps = room.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true);
+var allLinks = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.WorldLink>(true)).ToArray();
+var furniture = room.GetComponentsInChildren<MirrorOfLife.AnimatedRoomFurniture>(true);
+require(furniture.Length == 15,"Expected 15 existing furniture controls.");
+var idToSource = new System.Collections.Generic.Dictionary<string,string> {
+    {"cube_0","Child_Block_Cube_01"},{"cube_1","Child_Block_Cube_02"},
+    {"ramp_4","Child_Block_Ramp_01"},{"ramp_5","Child_Block_Ramp_02"},{"ramp_6","Child_Block_Ramp_03"}
+};
+require(s.projection.blocks != null && s.projection.blocks.Length == 5 && s.projection.blocks.All(b => b != null && idToSource.ContainsKey(b.blockId)) &&
+    s.projection.blocks.Select(b => b.blockId).Distinct().Count() == 5,"Expected the five existing calibrated blocks.");
+// (transform, baseline absolute world position, final absolute world position, audit id).
+var placements = new System.Collections.Generic.List<System.Tuple<UnityEngine.Transform,UnityEngine.Vector3,UnityEngine.Vector3,string>>();
+var homes = new System.Collections.Generic.Dictionary<MirrorOfLife.LabInteractable,UnityEngine.Vector3>();
+foreach(var block in s.projection.blocks) {
+    var prop=block.GetComponent<MirrorOfLife.LabInteractable>(); var old=baselineHome(documentFor("blockId",block.blockId));
+    var target=old+translation(idToSource[block.blockId]);
+    require(prop.session==s && prop.kind==MirrorOfLife.InteractionKind.Move,"Unexpected gameplay block binding: "+block.blockId);
+    placements.Add(System.Tuple.Create(block.transform,old,target,block.blockId)); homes.Add(prop,target);
+    require(UnityEngine.Vector3.Distance(prop.homePosition,old)<.002f || UnityEngine.Vector3.Distance(prop.homePosition,target)<.002f,
+        "Block home is neither baseline nor Phase 2 target: "+block.blockId);
+}
+var wand = allProps.Single(p => p.itemId == "bubble_wand");
+require(wand.GetComponent<MirrorOfLife.CarryableBlock>() == null && wand.session == s,"Unexpected bubble wand binding.");
+var oldWand = baselineHome(documentFor("m_Name","BubbleWand")); var newWand=oldWand+translation("Child_BubbleWand");
+placements.Add(System.Tuple.Create(wand.transform,oldWand,newWand,"bubble_wand")); homes.Add(wand,newWand);
+require(UnityEngine.Vector3.Distance(wand.homePosition,oldWand)<.002f || UnityEngine.Vector3.Distance(wand.homePosition,newWand)<.002f,
+    "Wand home is neither baseline nor Phase 2 target.");
+var oldMirror=stringVector((string)baseline["mirrorPosition"]); var mirrorDelta=translation("Mirror_WallMount");
+require(UnityEngine.Vector3.Distance(mirrorDelta,new UnityEngine.Vector3(.23375f,0,0))<.00001f,"Unexpected mirror source delta.");
+var newMirror=oldMirror+mirrorDelta;
+placements.Add(System.Tuple.Create(mirror,oldMirror,newMirror,"functional_mirror"));
+homes.Add(mirror.GetComponent<MirrorOfLife.LabInteractable>(),newMirror);
+var baselineEye=stringVector((string)baseline["eye"]);
+var playerDelta=translation("Anchor_PlayerStart");
+require(UnityEngine.Vector3.Distance(playerDelta,new UnityEngine.Vector3(0,0,-.29125f))<.00001f,"Unexpected player source delta.");
+// Preserve the current grounded body Y and full view-local pose; only the authored start XZ moves.
+var oldPlayer=new UnityEngine.Vector3(baselineEye.x,s.room.transform.position.y,baselineEye.z);
+var newPlayer=oldPlayer+playerDelta;
+placements.Add(System.Tuple.Create(s.room.transform,oldPlayer,newPlayer,"room_player_start"));
+foreach(var row in placements) require(UnityEngine.Vector3.Distance(row.Item1.position,row.Item2)<.002f ||
+    UnityEngine.Vector3.Distance(row.Item1.position,row.Item3)<.002f,
+    "Unknown intermediate placement; review before applying: "+row.Item4+" at "+row.Item1.position.ToString("F6"));
+// Art sync owns cabinet transforms. Only align the existing interaction-home metadata with their new poses.
+foreach(var prop in allProps.Where(p => p.GetComponent<MirrorOfLife.AnimatedRoomFurniture>() != null ||
+    p.GetComponent<MirrorOfLife.ChildhoodGameConsole>() != null)) {
+    require(prop.session==s,"Furniture or console session binding changed: "+pathOf(prop.transform));
+    homes[prop]=prop.transform.position;
+}
+string worldBefore=snapshot(mirrorWorld);
+string linksBefore=string.Join("\n",allLinks.Select(l=>l.GetInstanceID()+":"+UnityEditor.EditorJsonUtility.ToJson(l)).OrderBy(v=>v).ToArray());
+System.Func<string> stageSnapshot=()=>string.Join("\n",allProps.Select(p=>p.GetInstanceID()+":"+
+    string.Join(",",(p.stageLinks ?? new MirrorOfLife.WorldLink[0]).Select(l=>l==null?"null":l.GetInstanceID().ToString()).ToArray())).OrderBy(v=>v).ToArray());
+string stagesBefore=stageSnapshot();
+string furnitureBefore=string.Join("\n",furniture.Select(f=>f.GetInstanceID()+":"+UnityEditor.EditorJsonUtility.ToJson(f)).OrderBy(v=>v).ToArray());
+string projectionBefore=UnityEditor.EditorJsonUtility.ToJson(s.projection), presentationBefore=UnityEditor.EditorJsonUtility.ToJson(s.presentation);
+string ccBefore=UnityEditor.EditorJsonUtility.ToJson(cc), viewBefore=UnityEditor.EditorJsonUtility.ToJson(s.room.view);
+string sideCameraBefore=UnityEditor.EditorJsonUtility.ToJson(s.sideCamera)+UnityEditor.EditorJsonUtility.ToJson(s.sideCamera.transform);
+float eyeYBefore=s.room.view.position.y;
+var originalScales=placements.ToDictionary(r=>r.Item1,r=>r.Item1.localScale);
+var originalRotations=placements.ToDictionary(r=>r.Item1,r=>r.Item1.rotation);
+var reportMoves=new Newtonsoft.Json.Linq.JArray(); var reportHomes=new Newtonsoft.Json.Linq.JArray();
+UnityEditor.Undo.IncrementCurrentGroup(); int undoGroup=UnityEditor.Undo.GetCurrentGroup(); UnityEditor.Undo.SetCurrentGroupName(label);
+try {
+    foreach(var row in placements) {
+        var t=row.Item1; var before=t.position; bool changed=UnityEngine.Vector3.Distance(before,row.Item3)>.000001f;
+        if(changed) { UnityEditor.Undo.RecordObject(t,label); t.position=row.Item3; dirty(t); }
+        reportMoves.Add(new Newtonsoft.Json.Linq.JObject { ["id"]=row.Item4,["path"]=pathOf(t),["baseline"]=vectorJson(row.Item2),
+            ["before"]=vectorJson(before),["target"]=vectorJson(row.Item3),["deltaFromBaseline"]=vectorJson(row.Item3-row.Item2),["changed"]=changed });
+    }
+    foreach(var row in homes) {
+        var prop=row.Key; var before=prop.homePosition; bool changed=UnityEngine.Vector3.Distance(before,row.Value)>.000001f;
+        if(changed) { UnityEditor.Undo.RecordObject(prop,label); prop.homePosition=row.Value; dirty(prop); }
+        reportHomes.Add(new Newtonsoft.Json.Linq.JObject { ["path"]=pathOf(prop.transform),["before"]=vectorJson(before),["target"]=vectorJson(row.Value),["changed"]=changed });
+    }
+    // Refresh only the 3D camera pose. No rig.Bind/ManualUpdate/side-camera operation is performed.
+    var rig=s.presentation.cameraRig;
+    require(rig!=null && rig.roomVirtualCamera!=null && s.roomCamera!=null,"Missing room camera rig.");
+    UnityEditor.Undo.RecordObject(rig.roomVirtualCamera.transform,label); UnityEditor.Undo.RecordObject(s.roomCamera.transform,label);
+    rig.roomVirtualCamera.ForceCameraPosition(s.room.view.position,s.room.view.rotation);
+    rig.roomVirtualCamera.CancelDamping(true);
+    s.roomCamera.transform.SetPositionAndRotation(s.room.view.position,s.room.view.rotation);
+    dirty(rig.roomVirtualCamera.transform); dirty(s.roomCamera.transform);
+    UnityEngine.Physics.SyncTransforms();
+    require(worldBefore==snapshot(mirrorWorld),"2D world changed unexpectedly.");
+    require(linksBefore==string.Join("\n",allLinks.Select(l=>l.GetInstanceID()+":"+UnityEditor.EditorJsonUtility.ToJson(l)).OrderBy(v=>v).ToArray()) &&
+        stagesBefore==stageSnapshot(),"WorldLink or stageLinks changed unexpectedly.");
+    require(furnitureBefore==string.Join("\n",furniture.Select(f=>f.GetInstanceID()+":"+UnityEditor.EditorJsonUtility.ToJson(f)).OrderBy(v=>v).ToArray()),"Furniture animation bindings changed.");
+    require(projectionBefore==UnityEditor.EditorJsonUtility.ToJson(s.projection) && presentationBefore==UnityEditor.EditorJsonUtility.ToJson(s.presentation),"Projection settings/references changed.");
+    require(ccBefore==UnityEditor.EditorJsonUtility.ToJson(cc) && viewBefore==UnityEditor.EditorJsonUtility.ToJson(s.room.view),"Player height or local eye pose changed.");
+    require(UnityEngine.Mathf.Abs(s.room.view.position.y-eyeYBefore)<.00001f,"Grounded world eye Y changed.");
+    require(sideCameraBefore==UnityEditor.EditorJsonUtility.ToJson(s.sideCamera)+UnityEditor.EditorJsonUtility.ToJson(s.sideCamera.transform),"Side camera changed.");
+    foreach(var row in placements) require(UnityEngine.Vector3.Distance(row.Item1.localScale,originalScales[row.Item1])<.000001f &&
+        UnityEngine.Quaternion.Angle(row.Item1.rotation,originalRotations[row.Item1])<.0001f,"Scale/rotation changed: "+row.Item4);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    var result=new Newtonsoft.Json.Linq.JObject { ["success"]=true,["sceneSaved"]=false,["absoluteBaselinePlacement"]=true,
+        ["sourceReport"]="Source_Phase2_Report.json",["mirrorWorldPreserved"]=true,["linksPreserved"]=true,
+        ["physicalToyScalePreserved"]=true,["characterHeight"]=cc.height,["viewLocalY"]=s.room.view.localPosition.y,
+        ["eyeWorldY"]=s.room.view.position.y,["moves"]=reportMoves,["homes"]=reportHomes };
+    System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_Phase2Gameplay_Report.json"),result.ToString());
+    UnityEditor.Undo.CollapseUndoOperations(undoGroup);
+    return result.ToString();
+} catch { UnityEditor.Undo.RevertAllDownToGroup(undoGroup); throw; }

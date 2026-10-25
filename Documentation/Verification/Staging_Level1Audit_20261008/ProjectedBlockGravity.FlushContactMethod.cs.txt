@@ -1,0 +1,25 @@
+        private float FlushSupportClearance(float maximum, float clearance, out Collider obstruction)
+        {
+            obstruction = null;
+            float probe = maximum + clearance;
+            Collider solid = Platform.solid;
+            Bounds swept = solid.bounds;
+            swept.Encapsulate(swept.min + Vector3.down * probe);
+            swept.Expand(.006f);
+            Vector3 proposed = solid.transform.position + Vector3.down * probe;
+            foreach (var candidate in Physics.OverlapBox(swept.center, swept.extents,
+                Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore))
+            {
+                // CharacterController clearance uses the separate full-capsule cast.
+                if (candidate is CharacterController || !Supports(candidate)) continue;
+                Vector3 normal; float depth;
+                // Check the real convex shape at a hypothetical lower pose. No body,
+                // renderer or collider is temporarily moved during this fallback.
+                if (!Physics.ComputePenetration(solid, proposed, solid.transform.rotation,
+                    candidate, candidate.transform.position, candidate.transform.rotation,
+                    out normal, out depth) || normal.y <= .05f) continue;
+                float distance = Mathf.Max(0f, probe - depth / normal.y - clearance);
+                if (distance < maximum) { maximum = distance; obstruction = candidate; }
+            }
+            return maximum;
+        }

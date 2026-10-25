@@ -1,0 +1,307 @@
+{
+  "description": "Offline read-only extraction of archived Unity YAML; not a live Editor or test result.",
+  "baselineScene": "E:\\Portfolio4\\Documentation\\Verification\\AdultRoom_20261023\\Level03.Before.unity.txt",
+  "baselineSha256": "21183FFFC98B6D75C563460CCDF828FCA3805FD6CE237E28F02F69ACD2FF8C99",
+  "currentSceneSha256": "21183FFFC98B6D75C563460CCDF828FCA3805FD6CE237E28F02F69ACD2FF8C99",
+  "parsedYamlDocuments": 1188,
+  "parsedTransforms": 292,
+  "unresolvedPrefabTransforms": 4,
+  "measuredHierarchyObjects": 363,
+  "roomHierarchyObjects": 78,
+  "roomBindings": [
+    {
+      "path": "_Room3D/BookProjector_Climb",
+      "gameObjectFileId": "488131842",
+      "transformFileId": "488131843",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "488131843",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 488131842}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: -5.4, y: 1.46, z: 1.8}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 2106865517}\n  m_Father: {fileID: 1071285649}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 65,
+          "fileId": "488131848",
+          "body": "BoxCollider:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 488131842}\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_IsTrigger: 0\n  m_ProvidesContacts: 0\n  m_Enabled: 1\n  serializedVersion: 3\n  m_Size: {x: 0.525, y: 0.084, z: 0.385}\n  m_Center: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "488131847",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 488131842}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 25852d36cdbe8ac4ca39b065c08a74d6, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\n  session: {fileID: 7230124061846645248}\n  kind: 1\n  displayName: Pick up the climbing book\n  description: Pick up, aim and rotate the book. The right panel shows its actual\n    mirror projection.\n  itemId: book\n  requiredItemId: \n  ageMask: 4\n  stageLinks: []\n  homePosition: {x: -5.4, y: 1.46, z: 1.8}\n  placedPosition: {x: 0, y: 0, z: 0}\n  visual: {fileID: 2106865518}\n"
+        },
+        {
+          "classId": 54,
+          "fileId": "488131846",
+          "body": "Rigidbody:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 488131842}\n  serializedVersion: 5\n  m_Mass: 0.5\n  m_LinearDamping: 0\n  m_AngularDamping: 0.05\n  m_CenterOfMass: {x: 0, y: 0, z: 0}\n  m_InertiaTensor: {x: 1, y: 1, z: 1}\n  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ImplicitCom: 1\n  m_ImplicitTensor: 1\n  m_UseGravity: 1\n  m_IsKinematic: 0\n  m_Interpolate: 0\n  m_Constraints: 0\n  m_CollisionDetection: 2\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "488131845",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 488131842}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 80816df98301b904c85e5c2606e367e1, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.CarryableBlock\n  blockId: adult_book_climb\n  puzzleId: adult_BeforeBookClimb\n  ejectOutwardSpeed: 2.2\n  ejectUpwardSpeed: 1.4\n  ejectSpinSpeed: 2.5\n  ejectClearance: 0.08\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "488131844",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 488131842}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 49fc770e5ecb4cb4bc4ede6daa12bdd2, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.BookProjectionSource\n  projectionScale: {x: 3.78, y: 0.39375, z: 0.7}\n  worldUnitsPerSourceUnit: 2.962963\n  previewOrthographicSize: 12.5\n  placementMirrorDistance: 1.5\n  storeInMirror: 1\n"
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/BookProjector_Climb/Book",
+      "gameObjectFileId": "2106865516",
+      "transformFileId": "2106865517",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "2106865517",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2106865516}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 0.525, y: 0.084, z: 0.385}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 488131843}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 33,
+          "fileId": "2106865519",
+          "body": "MeshFilter:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2106865516}\n  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}\n"
+        },
+        {
+          "classId": 23,
+          "fileId": "2106865518",
+          "body": "MeshRenderer:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2106865516}\n  m_Enabled: 1\n  m_CastShadows: 1\n  m_ReceiveShadows: 1\n  m_DynamicOccludee: 1\n  m_StaticShadowCaster: 0\n  m_MotionVectors: 1\n  m_LightProbeUsage: 1\n  m_ReflectionProbeUsage: 1\n  m_RayTracingMode: 2\n  m_RayTraceProcedural: 0\n  m_RayTracingAccelStructBuildFlagsOverride: 0\n  m_RayTracingAccelStructBuildFlags: 1\n  m_SmallMeshCulling: 1\n  m_ForceMeshLod: -1\n  m_MeshLodSelectionBias: 0\n  m_RenderingLayerMask: 1\n  m_RendererPriority: 0\n  m_Materials:\n  - {fileID: 2100000, guid: fce3421fc9f8974479b1258dc104badd, type: 2}\n  m_StaticBatchInfo:\n    firstSubMesh: 0\n    subMeshCount: 0\n  m_StaticBatchRoot: {fileID: 0}\n  m_ProbeAnchor: {fileID: 0}\n  m_LightProbeVolumeOverride: {fileID: 0}\n  m_ScaleInLightmap: 1\n  m_ReceiveGI: 1\n  m_PreserveUVs: 1\n  m_IgnoreNormalsForChartDetection: 0\n  m_ImportantGI: 0\n  m_StitchLightmapSeams: 1\n  m_SelectedEditorRenderState: 3\n  m_MinimumChartSize: 4\n  m_AutoUVMaxDistance: 0.5\n  m_AutoUVMaxAngle: 89\n  m_LightmapParameters: {fileID: 0}\n  m_GlobalIlluminationMeshLod: 0\n  m_SortingLayerID: 0\n  m_SortingLayer: 0\n  m_SortingOrder: 0\n  m_AdditionalVertexStreams: {fileID: 0}\n"
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/BookProjector_Islands",
+      "gameObjectFileId": "73526477",
+      "transformFileId": "73526478",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "73526478",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 73526477}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: -3.9, y: 1.46, z: 1.8}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 1432793414}\n  m_Father: {fileID: 1071285649}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 65,
+          "fileId": "73526483",
+          "body": "BoxCollider:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 73526477}\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_IsTrigger: 0\n  m_ProvidesContacts: 0\n  m_Enabled: 1\n  serializedVersion: 3\n  m_Size: {x: 0.525, y: 0.084, z: 0.385}\n  m_Center: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "73526482",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 73526477}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 25852d36cdbe8ac4ca39b065c08a74d6, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\n  session: {fileID: 7230124061846645248}\n  kind: 1\n  displayName: Pick up the island book\n  description: Pick up, aim and rotate the book. The right panel shows its actual\n    mirror projection.\n  itemId: book\n  requiredItemId: \n  ageMask: 4\n  stageLinks: []\n  homePosition: {x: -3.9, y: 1.46, z: 1.8}\n  placedPosition: {x: 0, y: 0, z: 0}\n  visual: {fileID: 1432793415}\n"
+        },
+        {
+          "classId": 54,
+          "fileId": "73526481",
+          "body": "Rigidbody:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 73526477}\n  serializedVersion: 5\n  m_Mass: 0.5\n  m_LinearDamping: 0\n  m_AngularDamping: 0.05\n  m_CenterOfMass: {x: 0, y: 0, z: 0}\n  m_InertiaTensor: {x: 1, y: 1, z: 1}\n  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ImplicitCom: 1\n  m_ImplicitTensor: 1\n  m_UseGravity: 1\n  m_IsKinematic: 0\n  m_Interpolate: 0\n  m_Constraints: 0\n  m_CollisionDetection: 2\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "73526480",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 73526477}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 80816df98301b904c85e5c2606e367e1, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.CarryableBlock\n  blockId: adult_book_islands\n  puzzleId: adult_BeforeIslands\n  ejectOutwardSpeed: 2.2\n  ejectUpwardSpeed: 1.4\n  ejectSpinSpeed: 2.5\n  ejectClearance: 0.08\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "73526479",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 73526477}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 49fc770e5ecb4cb4bc4ede6daa12bdd2, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.BookProjectionSource\n  projectionScale: {x: 7.056, y: 0.39375, z: 0.7}\n  worldUnitsPerSourceUnit: 2.962963\n  previewOrthographicSize: 12.5\n  placementMirrorDistance: 1.5\n  storeInMirror: 1\n"
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/BookProjector_Islands/Book",
+      "gameObjectFileId": "1432793413",
+      "transformFileId": "1432793414",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "1432793414",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1432793413}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: -0.222, y: 0, z: 0}\n  m_LocalScale: {x: 0.525, y: 0.084, z: 0.385}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 73526478}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 33,
+          "fileId": "1432793416",
+          "body": "MeshFilter:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1432793413}\n  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}\n"
+        },
+        {
+          "classId": 23,
+          "fileId": "1432793415",
+          "body": "MeshRenderer:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1432793413}\n  m_Enabled: 1\n  m_CastShadows: 1\n  m_ReceiveShadows: 1\n  m_DynamicOccludee: 1\n  m_StaticShadowCaster: 0\n  m_MotionVectors: 1\n  m_LightProbeUsage: 1\n  m_ReflectionProbeUsage: 1\n  m_RayTracingMode: 2\n  m_RayTraceProcedural: 0\n  m_RayTracingAccelStructBuildFlagsOverride: 0\n  m_RayTracingAccelStructBuildFlags: 1\n  m_SmallMeshCulling: 1\n  m_ForceMeshLod: -1\n  m_MeshLodSelectionBias: 0\n  m_RenderingLayerMask: 1\n  m_RendererPriority: 0\n  m_Materials:\n  - {fileID: 2100000, guid: fce3421fc9f8974479b1258dc104badd, type: 2}\n  m_StaticBatchInfo:\n    firstSubMesh: 0\n    subMeshCount: 0\n  m_StaticBatchRoot: {fileID: 0}\n  m_ProbeAnchor: {fileID: 0}\n  m_LightProbeVolumeOverride: {fileID: 0}\n  m_ScaleInLightmap: 1\n  m_ReceiveGI: 1\n  m_PreserveUVs: 1\n  m_IgnoreNormalsForChartDetection: 0\n  m_ImportantGI: 0\n  m_StitchLightmapSeams: 1\n  m_SelectedEditorRenderState: 3\n  m_MinimumChartSize: 4\n  m_AutoUVMaxDistance: 0.5\n  m_AutoUVMaxAngle: 89\n  m_LightmapParameters: {fileID: 0}\n  m_GlobalIlluminationMeshLod: 0\n  m_SortingLayerID: 0\n  m_SortingLayer: 0\n  m_SortingOrder: 0\n  m_AdditionalVertexStreams: {fileID: 0}\n"
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/AdultSupplies/MousePickup",
+      "gameObjectFileId": "1015985627",
+      "transformFileId": "1015985628",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "1015985628",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1015985627}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 4.9, y: 1.5, z: 1.9}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 196532573}\n  m_Father: {fileID: 1653072738}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 65,
+          "fileId": "1015985630",
+          "body": "BoxCollider:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1015985627}\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_IsTrigger: 0\n  m_ProvidesContacts: 0\n  m_Enabled: 1\n  serializedVersion: 3\n  m_Size: {x: 0.35, y: 0.16, z: 0.48}\n  m_Center: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "1015985629",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1015985627}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 25852d36cdbe8ac4ca39b065c08a74d6, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\n  session: {fileID: 7230124061846645248}\n  kind: 4\n  displayName: Pick up the computer mouse\n  description: \n  itemId: mouse\n  requiredItemId: \n  ageMask: 4\n  stageLinks: []\n  homePosition: {x: 0, y: 0, z: 0}\n  placedPosition: {x: 0, y: 0, z: 0}\n  visual: {fileID: 196532574}\n"
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/AdultSupplies/WorkDocuments",
+      "gameObjectFileId": "1817930371",
+      "transformFileId": "1817930372",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "1817930372",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1817930371}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 7, y: 1.47, z: 1.9}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 453404124}\n  m_Father: {fileID: 1653072738}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 65,
+          "fileId": "1817930374",
+          "body": "BoxCollider:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1817930371}\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_IsTrigger: 0\n  m_ProvidesContacts: 0\n  m_Enabled: 1\n  serializedVersion: 3\n  m_Size: {x: 0.65, y: 0.08, z: 0.48}\n  m_Center: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "1817930373",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1817930371}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 25852d36cdbe8ac4ca39b065c08a74d6, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\n  session: {fileID: 7230124061846645248}\n  kind: 4\n  displayName: Pack work files into the suitcase\n  description: \n  itemId: work_documents\n  requiredItemId: suitcase\n  ageMask: 4\n  stageLinks: []\n  homePosition: {x: 0, y: 0, z: 0}\n  placedPosition: {x: 0, y: 0, z: 0}\n  visual: {fileID: 453404125}\n"
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/StudentSupplies/SuitcasePickup",
+      "gameObjectFileId": "1878240345",
+      "transformFileId": "1878240346",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "1878240346",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1878240345}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 7, y: 0.45, z: 0.9}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 1952055814}\n  - {fileID: 1587707441}\n  m_Father: {fileID: 447682192}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 65,
+          "fileId": "1878240348",
+          "body": "BoxCollider:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1878240345}\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_IsTrigger: 0\n  m_ProvidesContacts: 0\n  m_Enabled: 1\n  serializedVersion: 3\n  m_Size: {x: 1.2, y: 0.8, z: 0.7}\n  m_Center: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "1878240347",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1878240345}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 25852d36cdbe8ac4ca39b065c08a74d6, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\n  session: {fileID: 7230124061846645248}\n  kind: 4\n  displayName: Pick up the work suitcase\n  description: \n  itemId: suitcase\n  requiredItemId: \n  ageMask: 4\n  stageLinks: []\n  homePosition: {x: 0, y: 0, z: 0}\n  placedPosition: {x: 0, y: 0, z: 0}\n  visual: {fileID: 1952055815}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "1878240349",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1878240345}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 916c15b774764858a6a76075d9e7338f, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.AdultSuitcasePickup\n  session: {fileID: 7230124061846645248}\n  owner: {fileID: 7230124061846645253}\n"
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror",
+      "gameObjectFileId": "3991542897668419689",
+      "transformFileId": "3160328343413584437",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "3160328343413584437",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 3991542897668419689}\n  serializedVersion: 2\n  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 8.4}\n  m_LocalScale: {x: 1.4, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6255497163212629404}\n  - {fileID: 6654396617897514776}\n  - {fileID: 815635276575774851}\n  - {fileID: 7937063115070554645}\n  - {fileID: 7266811722814137258}\n  - {fileID: 8345673456484633809}\n  m_Father: {fileID: 1071285649}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror/Enter the mirror",
+      "gameObjectFileId": "7590560912752551992",
+      "transformFileId": "6255497163212629404",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "6255497163212629404",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 7590560912752551992}\n  serializedVersion: 2\n  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}\n  m_LocalPosition: {x: 0, y: 2, z: 0}\n  m_LocalScale: {x: 4.8, y: 3.7, z: 0.12}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 3160328343413584437}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 33,
+          "fileId": "1254529464822533687",
+          "body": "MeshFilter:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 7590560912752551992}\n  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}\n"
+        },
+        {
+          "classId": 65,
+          "fileId": "5481219670331809480",
+          "body": "BoxCollider:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 7590560912752551992}\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_IsTrigger: 0\n  m_ProvidesContacts: 0\n  m_Enabled: 1\n  serializedVersion: 3\n  m_Size: {x: 1, y: 1, z: 1}\n  m_Center: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 23,
+          "fileId": "3349117941680893924",
+          "body": "MeshRenderer:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 7590560912752551992}\n  m_Enabled: 1\n  m_CastShadows: 1\n  m_ReceiveShadows: 1\n  m_DynamicOccludee: 1\n  m_StaticShadowCaster: 0\n  m_MotionVectors: 1\n  m_LightProbeUsage: 1\n  m_ReflectionProbeUsage: 1\n  m_RayTracingMode: 2\n  m_RayTraceProcedural: 0\n  m_RayTracingAccelStructBuildFlagsOverride: 0\n  m_RayTracingAccelStructBuildFlags: 1\n  m_SmallMeshCulling: 1\n  m_ForceMeshLod: -1\n  m_MeshLodSelectionBias: 0\n  m_RenderingLayerMask: 1\n  m_RendererPriority: 0\n  m_Materials:\n  - {fileID: 2100000, guid: e6c9fc05e8c8c8a4683da5da9e3b1d06, type: 2}\n  m_StaticBatchInfo:\n    firstSubMesh: 0\n    subMeshCount: 0\n  m_StaticBatchRoot: {fileID: 0}\n  m_ProbeAnchor: {fileID: 0}\n  m_LightProbeVolumeOverride: {fileID: 0}\n  m_ScaleInLightmap: 1\n  m_ReceiveGI: 1\n  m_PreserveUVs: 1\n  m_IgnoreNormalsForChartDetection: 0\n  m_ImportantGI: 0\n  m_StitchLightmapSeams: 1\n  m_SelectedEditorRenderState: 3\n  m_MinimumChartSize: 4\n  m_AutoUVMaxDistance: 0.5\n  m_AutoUVMaxAngle: 89\n  m_LightmapParameters: {fileID: 0}\n  m_GlobalIlluminationMeshLod: 0\n  m_SortingLayerID: 0\n  m_SortingLayer: 0\n  m_SortingOrder: 0\n  m_AdditionalVertexStreams: {fileID: 0}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "8010318981435646899",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 7590560912752551992}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 25852d36cdbe8ac4ca39b065c08a74d6, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\n  session: {fileID: 7230124061846645248}\n  kind: 0\n  displayName: Enter Adult Level 03\n  description: \n  itemId: \n  requiredItemId: \n  ageMask: 15\n  stageLinks: []\n  homePosition: {x: 0, y: 2, z: 8.4}\n  placedPosition: {x: 0, y: 0, z: 0}\n  visual: {fileID: 3349117941680893924}\n"
+        }
+      ]
+    },
+    {
+      "path": "_Systems",
+      "gameObjectFileId": "1625960273367134363",
+      "transformFileId": "4590322543392194495",
+      "components": [
+        {
+          "classId": 4,
+          "fileId": "4590322543392194495",
+          "body": "Transform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 3996590171798446130}\n  m_Father: {fileID: 0}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "7230124061846645248",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: aafd7163b9f72194eb705cd4617ca2d8, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.GameSession\n  tuning: {fileID: 11400000, guid: fc5f9f8cf61696346b3c83db431b7a8e, type: 2}\n  startingAge: 2\n  initialInventory:\n  - game_console\n  - baseball_bat\n  - lighter\n  - suitcase\n  input: {fileID: 3943314142230262912}\n  side: {fileID: 6703575561271388018}\n  room: {fileID: 4725368675738152346}\n  sideCamera: {fileID: 1992235050}\n  roomCamera: {fileID: 2919060971050763787}\n  mirrorCamera: {fileID: 256868660}\n  checkpoints: {fileID: 2346324369678664848}\n  presentation: {fileID: 1842397930}\n  transition: {fileID: 2782013267044472978}\n  projection: {fileID: 7663630328689203879}\n  bubbles: {fileID: 0}\n  sideInteractor: {fileID: 1823451589}\n  studentConsole: {fileID: 0}\n  suitcase: {fileID: 0}\n  weights: {fileID: 0}\n  adultMouse: {fileID: 7230124061846645254}\n  adultSuitcase: {fileID: 7230124061846645253}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "3943314142230262912",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 282876c4f67384544a848d8913b086e3, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.GameInput\n  source: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "2346324369678664848",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 4b9a51e1ffc7cc14ab0dfd072b3c34c9, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.CheckpointService\n  session: {fileID: 7230124061846645248}\n  stageSpawns:\n  - {fileID: 336293833}\n  - {fileID: 336293833}\n  - {fileID: 336293833}\n  - {fileID: 2107736340}\n  links: []\n  interactor: {fileID: 1205014603}\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "7230124061846645249",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 0\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: dd13dca6dc3c97f4bb8494cba883b69e, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.StudentConsoleController\n  session: {fileID: 7230124061846645248}\n  itemId: game_console\n  zones: []\n  useKey: 20\n  cycleKey: 31\n  rotateKey: 37\n  dropKey: 1\n  leftKey: 15\n  rightKey: 18\n  moveRepeatDelay: 0.24\n  moveRepeatInterval: 0.1\n  cameraBlendSeconds: 0.5\n  cameraDistance: 20\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "7230124061846645251",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 16ee3e1312b0d894b8f367ab1d69437b, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.BatController\n  session: {fileID: 7230124061846645248}\n  itemId: baseball_bat\n  allowedAgeMask: 4\n  strikeKey: 21\n  range: 8\n  cooldown: 0.35\n  castRadius: 0.06\n  strikeHeight: 0.8\n  collisionMask:\n    serializedVersion: 2\n    m_Bits: 307\n  strikeVisual: {fileID: 0}\n  strikeMaterial: {fileID: 2100000, guid: 27a506cdcf6fccc4bba7fa9c44bf88b7, type: 2}\n  showStrike: 1\n  flashDuration: 0.08\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "7230124061846645250",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 0\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: c13916686c53e5a4cb22a7cb7381fb69, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.SuitcaseController\n  session: {fileID: 7230124061846645248}\n  suitcasePrefab: {fileID: 868224502798208235, guid: db5a98e4c7d6ecc4fbb4c85a6d0f22f1, type: 3}\n  itemId: suitcase\n  deployKey: 36\n  liftKey: 19\n  openKey: 20\n  leftKey: 15\n  rightKey: 18\n  upKey: 37\n  downKey: 33\n  rotateLeftKey: 31\n  rotateRightKey: 19\n  confirmKey: 0\n  useMouseConfirm: 1\n  confirmMouseButton: 0\n  maxHoldDistance: 5.5\n  moveSpeed: 2.5\n  rotateSpeed: 60\n  deployDistance: 2\n  deployClearance: 0.02\n  obstacleMask:\n    serializedVersion: 2\n    m_Bits: 4294967291\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "7230124061846645252",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 0\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 68c0cf4bd6b95e64693e08da378cf2f5, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.WeightInventoryController\n  session: {fileID: 7230124061846645248}\n  weightPrefab: {fileID: 2548146829637649563, guid: 8ca25ebbc5f663341a85a592895ad493, type: 3}\n  itemIds:\n  - student_weight_1\n  - student_weight_2\n  - student_weight_3\n  deployKey: 16\n  recallKey: 19\n  leftKey: 15\n  rightKey: 18\n  upKey: 37\n  downKey: 33\n  rotateLeftKey: 31\n  rotateRightKey: 19\n  confirmKey: 0\n  useMouseConfirm: 1\n  confirmMouseButton: 0\n  maxHoldDistance: 5.5\n  moveSpeed: 2.5\n  rotateSpeed: 60\n  deployDistance: 1.8\n  deployClearance: 0.04\n  obstacleMask:\n    serializedVersion: 2\n    m_Bits: 4294967291\n  gravity: 22\n  maximumFallSpeed: 14\n  groundClearance: 0.002\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "7230124061846645253",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 4c853f83a129b084bb144e4feb243833, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.AdultSuitcaseController\n  session: {fileID: 7230124061846645248}\n  inventorySuitcase: {fileID: 1781350977}\n  pickupPuzzleId: adult_suitcase_collected\n  suitcaseItemId: suitcase\n  documentsItemId: work_documents\n  deployDistance: 1\n  deployClearance: 0.02\n  maxHoldDistance: 6\n  moveSpeed: 3\n  gravity: 22\n  collisionMask:\n    serializedVersion: 2\n    m_Bits: 4294967291\n"
+        },
+        {
+          "classId": 114,
+          "fileId": "7230124061846645254",
+          "body": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1625960273367134363}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: eb6e3213c7964e4fa25851a508b4aa3f, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.AdultMouseController\n  session: {fileID: 7230124061846645248}\n  itemId: mouse\n  allowedAgeMask: 4\n  obstacleMask:\n    serializedVersion: 2\n    m_Bits: 4294967291\n  targets:\n  - {fileID: 1010873237}\n  - {fileID: 1857804464}\n  - {fileID: 1206152398}\n"
+        }
+      ]
+    }
+  ],
+  "unresolvedAdultAssetDelivery": [
+    "ArtSource/AdultRoom",
+    "Assets/_MirrorOfLife/Art/AdultRoom"
+  ]
+}

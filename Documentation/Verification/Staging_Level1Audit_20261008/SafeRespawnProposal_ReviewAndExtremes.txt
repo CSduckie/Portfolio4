@@ -1,0 +1,35 @@
+Safe respawn staged final proposal and focused regressions
+2026-10-08
+
+CheckpointService.SafeRespawnProposal.cs.txt is a current service snapshot for diff review.
+Merge only the Respawn change and private helpers; preserve any later M2 service edits.
+No Assets were written, and this agent did not compile, refresh, play or change editor state.
+
+Behavior:
+- Full CapsuleCollider + ComputePenetration validates genuine geometry (threshold .003m), matching the project's established full-capsule query approach.
+- Clear CurrentPosition remains exact. Blocked position first searches its same X/Z column for the lowest supported clear height; a capsule cast bounds the search below an overhead collider.
+- Nearby fallback searches X +/- .25 to 4m and support surfaces within Y +/- 8m, on exactly the stored Z plane. Checkpoint markers/triggers and temporary query shapes do not obstruct this search.
+- If that finite local search fails, Respawn tries TryResolveRespawnPosition at stageSpawns[(int)Age].position only when its Z matches CurrentPosition within .003m, and forces the resolved Z to the exact stored plane.
+- Successful stage fallback increments RespawnCount once, Teleports safely, retains CurrentPosition/CurrentPuzzle/SafePosition and platforms, and reports Checkpoint blocked.
+- This prevents a safe-stage scenario from leaving Jay in void and repeatedly retrying the obstructed checkpoint every Tick.
+- If there is no same-plane stage spawn, or the stage spawn is also obstructed throughout its own bounded search, the resolver still fails explicitly instead of inventing another plane or an embedded pose. Normal stage configuration must provide a safe same-plane spawn.
+- Temporary query shape is disabled and destroyed in finally for every search attempt, including both attempts of stage fallback.
+
+SafeRespawnRegressionPlayTests.cs.txt contains 2 actual PlayMode regressions:
+1. ObstructedCheckpointUnderLowRoofUsesNearbyGroundWithoutTeleportingOntoRoof:
+   Loads real Level1 actor, profile, island and authored checkpoint; adds production ProjectedPlatform.Configure 1x1 convex square and roof X260.8..262.2/Y2.20..2.35/Z39..41.
+   Full-capsule preconditions prove saved pose intersects both solids. Respawn must land at nearest side column X260.5 on actual island, never roof; native Tick must remain grounded without extra respawns. The original checkpoint and existing mesh snapshot remain intact.
+2. FullySealedCheckpointFromVoidReturnsToSamePlaneStageStartOnceAndKeepsSavedCheckpoint:
+   Seal covers X256.5..265.5/Y-10..18/Z39..41, exhausting all local candidates. Actual actor starts below outOfBoundsY at X251, and real SideMotor.Tick triggers its normal Respawn call.
+   Must land at the real same-plane Level1 spawn precisely, show blocked, preserve checkpoint/puzzle/platform/inventory/growth/completion, and remain grounded with RespawnCount unchanged over 20 further Ticks.
+Both check temporary query GameObjects disappear after a rendered frame.
+
+These 2 resolver fixtures deliberately isolate gravity: the convex square is configured directly with the production ProjectedPlatform API, while real room confirmation, ramp gravity and checkpoint activation remain covered by LevelOneCheckpointObstructionRegressionPlayTests. No triangle gravity assumption can prevent the safety search extremes from running.
+
+Root has now runtime reproduced that first real checkpoint case before resolver:
+immediate full-capsule penetration .03080m; after20Ticks nativeRecovery=True.
+Describe the observed defect as initial embedding, not a verified permanent softlock.
+The staged immediate-clearance regression keeps later skin-width overlap observational, preserving SideMotor's movement contract.
+
+Run unchanged CheckpointPointPlayTests for exact unobstructed/rotated SafePosition compatibility.
+ResetCurrentPuzzle's existing pre-clear Teleport and SideMotor.Teleport contract remain outside this proposal.

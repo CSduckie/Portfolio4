@@ -1,0 +1,40 @@
+if(UnityEditor.EditorApplication.isPlaying)throw new System.Exception("Edit Mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity" || scene.isDirty)throw new System.Exception("Expected clean Level02.");
+var meshFolder="Assets/_MirrorOfLife/Art/StudentRoom/BookStackWeight/Meshes/";
+var canonical=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(meshFolder+"SM_StudentWeight_BookStack.asset");
+var fbx=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(meshFolder+"SM_StudentWeight_BookStack_FBXAxes.asset");
+var side=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(meshFolder+"SM_StudentWeight_BookStack_2D.asset");
+if((canonical.bounds.size-new UnityEngine.Vector3(.52f,.22f,.22f)).sqrMagnitude>.000001f)throw new System.Exception("Unexpected canonical baseline; do not apply correction twice.");
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Art/StudentRoom/Models/StudentRoom_Static.fbx");
+var books=source.GetComponentsInChildren<UnityEngine.Transform>(true).Where(t=>System.Text.RegularExpressions.Regex.IsMatch(t.name,@"^StudentV2_FloorTextbook_0[0-3]\.001$")).ToArray();
+if(books.Length!=4)throw new System.Exception("Expected four source books.");
+var turn=UnityEngine.Matrix4x4.Rotate(UnityEngine.Quaternion.Euler(0,90,0));
+var points=books.SelectMany(b=>b.GetComponentsInChildren<UnityEngine.MeshFilter>(true)).SelectMany(f=>f.sharedMesh.vertices.Select(v=>(turn*f.transform.localToWorldMatrix).MultiplyPoint3x4(v))).ToArray();
+var sourceBounds=new UnityEngine.Bounds(points[0],UnityEngine.Vector3.zero);foreach(var p in points)sourceBounds.Encapsulate(p);
+var planRatio=sourceBounds.size.z/sourceBounds.size.x;
+var depth=.52f*planRatio;
+System.Func<UnityEngine.Mesh,UnityEngine.Matrix4x4,UnityEngine.Mesh> transformed=(input,matrix)=>{
+ var output=UnityEngine.Object.Instantiate(input);output.name=input.name;
+ output.vertices=input.vertices.Select(v=>matrix.MultiplyPoint3x4(v)).ToArray();
+ var normalMatrix=matrix.inverse.transpose;
+ output.normals=input.normals.Select(n=>normalMatrix.MultiplyVector(n).normalized).ToArray();
+ var tangents=input.tangents;
+ if(tangents.Length==input.vertexCount)output.tangents=tangents.Select(t=>{var v=matrix.MultiplyVector(new UnityEngine.Vector3(t.x,t.y,t.z)).normalized;return new UnityEngine.Vector4(v.x,v.y,v.z,t.w);}).ToArray();
+ output.RecalculateBounds();return output;
+};
+var canonicalNew=transformed(canonical,UnityEngine.Matrix4x4.Rotate(UnityEngine.Quaternion.Euler(0,180,0))*UnityEngine.Matrix4x4.Scale(new UnityEngine.Vector3(1,1,depth/.22f)));
+var fbxNew=transformed(canonicalNew,UnityEngine.Matrix4x4.Rotate(UnityEngine.Quaternion.Euler(-90,0,0)));fbxNew.name=fbx.name;
+var sideNew=transformed(canonicalNew,UnityEngine.Matrix4x4.Scale(new UnityEngine.Vector3(1/.52f,1/.22f,1/depth))*UnityEngine.Matrix4x4.Translate(new UnityEngine.Vector3(0,-.11f,0)));sideNew.name=side.name;
+foreach(var pair in new[]{new[]{canonical,canonicalNew},new[]{fbx,fbxNew},new[]{side,sideNew}}){UnityEditor.Undo.RecordObject(pair[0],"Correct book stack proportions");UnityEditor.EditorUtility.CopySerialized(pair[1],pair[0]);UnityEditor.EditorUtility.SetDirty(pair[0]);UnityEngine.Object.DestroyImmediate(pair[1]);}
+var path="Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_PortableWeight.prefab";
+var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+try{
+ var body=root.transform.Find("WeightBody");
+ if((body.localScale-new UnityEngine.Vector3(.96f,.52f,.44f)).sqrMagnitude>.000001f)throw new System.Exception("Unexpected 2D scale baseline.");
+ if(root.GetComponent<UnityEngine.BoxCollider>().size!=new UnityEngine.Vector3(.96f,.52f,1.12f))throw new System.Exception("Unexpected 2D physics bounds.");
+ body.localScale=new UnityEngine.Vector3(.96f,.52f,.96f*planRatio);
+ bool saved;UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path,out saved);if(!saved)throw new System.Exception("Failed to save visual depth.");
+}finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneView.RepaintAll();
+return new Newtonsoft.Json.Linq.JObject{["sourcePlanRatio"]=planRatio,["size3D"]=new Newtonsoft.Json.Linq.JArray(canonical.bounds.size.x,canonical.bounds.size.y,canonical.bounds.size.z),["size2D"]=new Newtonsoft.Json.Linq.JArray(.96f,.52f,.96f*planRatio),["turnedVisual180"]=true,["vertices"]=canonical.vertexCount,["submeshes"]=canonical.subMeshCount,["sceneDirty"]=scene.isDirty}.ToString();

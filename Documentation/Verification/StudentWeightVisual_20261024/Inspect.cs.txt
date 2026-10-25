@@ -1,0 +1,24 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var report=new Newtonsoft.Json.Linq.JObject { ["scene"]=scene.path,["dirty"]=scene.isDirty,["playing"]=UnityEditor.EditorApplication.isPlaying };
+var all=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+System.Func<UnityEngine.Transform,string> pathOf=t=>{ var p=t.name; var n=t.parent; while(n!=null){p=n.name+"/"+p;n=n.parent;} return p; };
+var pickups=new Newtonsoft.Json.Linq.JArray();
+foreach(var go in all.Where(t=>t.name.StartsWith("WeightPickup_")))
+{
+ var rows=new Newtonsoft.Json.Linq.JArray();
+ foreach(var mf in go.GetComponentsInChildren<UnityEngine.MeshFilter>(true))
+ {
+  var mr=mf.GetComponent<UnityEngine.MeshRenderer>();var mesh=mf.sharedMesh; if(mr==null || mesh==null) continue; var p=mf.transform.position;var s=mf.transform.lossyScale;var q=mf.transform.rotation;var b=mr.bounds;
+  rows.Add(new Newtonsoft.Json.Linq.JObject { ["path"]=pathOf(mf.transform),["mesh"]=mesh.name,["meshAsset"]=UnityEditor.AssetDatabase.GetAssetPath(mesh),["vertices"]=mesh.vertexCount,["readable"]=mesh.isReadable,["meshCenter"]=new Newtonsoft.Json.Linq.JArray(mesh.bounds.center.x,mesh.bounds.center.y,mesh.bounds.center.z),["meshSize"]=new Newtonsoft.Json.Linq.JArray(mesh.bounds.size.x,mesh.bounds.size.y,mesh.bounds.size.z),["position"]=new Newtonsoft.Json.Linq.JArray(p.x,p.y,p.z),["rotation"]=new Newtonsoft.Json.Linq.JArray(q.x,q.y,q.z,q.w),["scale"]=new Newtonsoft.Json.Linq.JArray(s.x,s.y,s.z),["boundsMin"]=new Newtonsoft.Json.Linq.JArray(b.min.x,b.min.y,b.min.z),["boundsMax"]=new Newtonsoft.Json.Linq.JArray(b.max.x,b.max.y,b.max.z),["materials"]=new Newtonsoft.Json.Linq.JArray(mr.sharedMaterials.Select(m=>new Newtonsoft.Json.Linq.JObject{["name"]=m.name,["path"]=UnityEditor.AssetDatabase.GetAssetPath(m),["shader"]=m.shader.name,["supported"]=m.shader.isSupported,["color"]=m.HasProperty("_BaseColor")?m.GetColor("_BaseColor").ToString():""})) });
+ }
+ pickups.Add(new Newtonsoft.Json.Linq.JObject { ["path"]=pathOf(go),["renderers"]=rows });
+}
+report["pickups"]=pickups;
+var violin=new Newtonsoft.Json.Linq.JArray();
+foreach(var tr in all.Where(t=>t.name.IndexOf("Violin",System.StringComparison.OrdinalIgnoreCase)>=0 && (t.name.Contains("Root") || t.GetComponents<UnityEngine.MonoBehaviour>().Length>0 || t.name.Contains("Lid"))))
+{
+ var p=tr.position; var renderers=tr.GetComponentsInChildren<UnityEngine.Renderer>(true);var bounds=new UnityEngine.Bounds(p,UnityEngine.Vector3.zero);if(renderers.Length>0){bounds=renderers[0].bounds;foreach(var r in renderers)bounds.Encapsulate(r.bounds);}
+ violin.Add(new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(tr),["active"]=tr.gameObject.activeSelf,["position"]=new Newtonsoft.Json.Linq.JArray(p.x,p.y,p.z),["prefab"]=UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(tr.gameObject),["rendererCount"]=renderers.Length,["colliderCount"]=tr.GetComponentsInChildren<UnityEngine.Collider>(true).Length,["boundsMin"]=new Newtonsoft.Json.Linq.JArray(bounds.min.x,bounds.min.y,bounds.min.z),["boundsMax"]=new Newtonsoft.Json.Linq.JArray(bounds.max.x,bounds.max.y,bounds.max.z),["behaviours"]=new Newtonsoft.Json.Linq.JArray(tr.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Select(c=>new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(c.transform),["type"]=c.GetType().FullName,["json"]=UnityEditor.EditorJsonUtility.ToJson(c)}))});
+}
+report["violin"]=violin;
+return report.ToString();

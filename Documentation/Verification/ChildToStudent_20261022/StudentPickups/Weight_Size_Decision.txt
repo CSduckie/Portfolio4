@@ -1,0 +1,28 @@
+Final choice — 2026-10-22
+
+Three Student 3D weight visuals remain 0.25 m wide x 0.28 m high x 0.25 m deep.
+Their local origin remains bottom-center, with identity roots. Collider center in
+Unity coordinates is (0, 0.14, 0) before any gameplay-root placement/rotation.
+
+The attempted 1.44 mesh enlargement produced 0.36 x 0.4032 x 0.36 m weights. This
+did not fix the real keyboard pushing problem: the enlarged resting dimension
+exceeded the existing low-block push fallback's 0.30 m threshold.
+
+Functional owner confirmed the correct scene-scoped fix: restore original 3D
+geometry and enable Level02's existing pushLowBlocksBeforeStep. Shared RoomMotor
+thresholds and the 2D prefabs are unchanged. This module task performs only the
+geometry restoration, not the Unity scene setting.
+
+StudentPickups.blend was restored byte-for-byte from the original verified backup.
+Other four visual geometry/UV/TRS/material-slot hashes and every assigned material
+were compared before restoration and confirmed unchanged. The saved file was
+reopened and all three weights matched the original geometry exactly.
+
+build_student_pickups.py no longer applies the 1.44 final bake. The module Manifest
+and Source_And_Dimensions.json now contain the original sizes. The rejected resize
+migration was moved to this verification folder as historical evidence; it must not
+be used as the current module generator. Weight_Resize_1p44.json records the prior
+experiment; Weight_Restore_Original.json is the current result.
+
+No live Blender/Unity calls, Unity Assets, shared gameplay scripts, or main Student
+and Childhood source files were changed by this restoration.

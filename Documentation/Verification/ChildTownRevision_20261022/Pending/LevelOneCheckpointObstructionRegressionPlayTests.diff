@@ -1,0 +1,16 @@
+--- Assets\_MirrorOfLife\Tests\PlayMode\LevelOneCheckpointObstructionRegressionPlayTests.cs
++++ Documentation\Verification\ChildTownRevision_20261022\Pending\LevelOneCheckpointObstructionRegressionPlayTests.cs.txt
+@@ -39,7 +39,12 @@
+             point.enabled=false; // Activate only after the actual capsule has settled on the ramp.
+             Assert.Less(Vector3.Distance(point.RespawnPosition,new Vector3(261,1.06f,40)),.003f,
+                 "This diagnostic targets the original island checkpoint, without moving its safe child.");
+-            triangle=session.projection.blocks.First(block=>block.GetComponent<MeshCollider>()!=null);
++            triangle=session.projection.blocks.SingleOrDefault(block=>block!=null && block.blockId=="ramp_4");
++            Assert.IsNotNull(triangle,"The authored ramp_4 supply block must exist uniquely.");
++            var rampCollider=triangle.GetComponent<MeshCollider>();
++            Assert.IsNotNull(rampCollider,"The selected triangle must retain its production MeshCollider.");
++            Assert.IsTrue(rampCollider.enabled && rampCollider.convex && rampCollider.sharedMesh!=null,
++                "The selected triangle must use its active, convex production mesh.");
+             var actor=session.side.GetComponent<CharacterController>();
+             Assert.AreEqual(.25f,actor.radius,.001f);
+             referenceObject=new GameObject("CheckpointCapsuleContact_Reference",typeof(CapsuleCollider));

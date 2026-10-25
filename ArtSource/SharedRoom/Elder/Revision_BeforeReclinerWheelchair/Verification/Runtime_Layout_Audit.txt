@@ -1,0 +1,230 @@
+Level04 template room: runtime and layout audit
+Date: 2026-10-24. File-only review; no Unity/Blender commands and no Assets changes.
+
+Sources
+- Documentation/Verification/ElderRoom_20261024/Modeling_Handoff_ReadOnly.txt
+- ArtSource/SharedRoom/Templates/README.txt
+- Documentation/Verification/AdultTemplate_20261023/Template_Inventory.json
+- Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity (current saved scene)
+- Assets/_MirrorOfLife/Data/Level04/GameTuning_Level04.asset
+- Runtime: ElderCaneController, ElderBookClue, CarryableBlock, RoomInteractor,
+  MirrorGridPlacement, MirrorProjection, MirrorTransition, LabPresentation, LabInteractable.
+- ArtSource/SharedRoom/Student/UnityExport/Room_Layout.json (existing bat asset bounds).
+
+1. Coordinates and retained template furniture
+All coordinates below are Unity (X, height Y, depth Z), metres.
+Template Blender to final room uses M = T(-.45,3.73675,-.015) * Rz(90 degrees),
+then Blender (x,depth,height) to Unity (x,height,depth).
+Explicit point formula: Unity = (-Blender.y-.45, Blender.z-.015, Blender.x+3.73675).
+Finished floor is Y=0. Interior X[-6.56625,5.66625], Z[-1.172,8.6455].
+Mirror surface centre (0,2,8.4), size 6.72 x 3.70; frame outer size 7.14 x 4.00.
+
+Keep the template bed and white desk in their existing positions after M only:
+- Desk_Main aggregate bounds: min(-6.370830,0,5.622401), max(-5.380917,.800000,8.148000).
+- Bed_Main: min(-6.240661,.010000,-.808250), max(-2.540662,1.191804,1.721750).
+- Chair_Desk: min(-5.313248,.010000,6.652290), max(-4.739252,1.107675,7.238710).
+The transformed original bed occupies the front-left corner, and the white desk is
+at the rear-left side wall. The source furniture non-unit transforms must be retained.
+
+2. Four functional placements (accepted by root agent)
+All original root rotations remain identity and scales remain (1,1,1).
+Do not put functional objects inside imported static furniture or instantiate duplicates.
+
+Path prefix: _Room3D/ElderSupplies/
+
+ProjectionBlock_Long
+  New root and LabInteractable.homePosition = (-5.85,.86,6.10).
+  Support: retained Desk_Main, top .80. Original block bottom = .86-.06=.80.
+  Actual footprint X[-6.25,-5.45], Z[5.875,6.325].
+  Suggested standing root (-4.30,.05,6.10); eye approximately(-4.30,1.70,6.10).
+  Aim at source centre; distance approximately1.76m, below interactionDistance3.5m.
+  Approach from centre aisle along Z6.10, before original chair's front edge.
+
+ProjectionBlock_Longer
+  New root and homePosition = (-5.85,.86,7.65).
+  Support: retained Desk_Main, top .80; same bottom and X range as Long.
+  Actual footprint Z[7.425,7.875].
+  Suggested standing root (-4.30,.05,7.65); eye(-4.30,1.70,7.65).
+  Approach from centre aisle along Z7.65, behind original chair's rear edge.
+  Desk rear remaining margin .273m; no overlap with mirror frame at X[-3.57,3.57].
+
+BookAnnotations
+  New root=(4.95,.85,1.70). Preserve existing homePosition=(0,0,0): this is Inspect,
+  not Move, and changing its homePosition is unnecessary.
+  New open support cabinet bounds X[4.45,5.50], Z[.90,2.50], topY=.80.
+  Original collider=.8 x .10 x .6; bottom=.80; footprint X[4.55,5.35], Z[1.40,2.00].
+  Standing root=(3.15,.05,1.70), eye=(3.15,1.70,1.70), facing down/right toward book.
+  Centre distance approximately1.99m. Do not add a glass door or blocking ornament
+  between this eye and the book. ElderBookClue independently checks the first actual
+  Physics.Raycast hit, not merely player distance.
+  Preserve four screenshot pages, order/text, clueId, reader/session references.
+
+InheritedBat_WalkingSupport
+  New root=(4.95,.395,2.75). Preserve homePosition=(0,0,0), kind=Cane, itemId=baseball_bat.
+  Original collider=.17 x .75 x .17. Bottom=.02; world bounds:
+  X[4.865,5.035], Y[.020,.770], Z[2.665,2.835].
+  Suggested standing root=(3.80,.05,2.70), eye=(3.80,1.70,2.70).
+  Centre distance approximately1.74m; aim down at the visible bat.
+  This toggles equipment for the inherited baseball_bat; no inventory acquisition or
+  separate cane item is permitted. It has no Rigidbody/CarryableBlock/projection source.
+
+All standing points are proposals from static bounds, not claims of an executed walk/raycast.
+Final imported collision and actual controls require Unity verification.
+
+3. Exact preserved functional mesh structure
+All four functional roots currently have a single child named Body, active, Cube mesh
+(builtin fileID10202, GUID0000000000000000e000000000000000), child position0/rotationidentity.
+Body scales:
+  InheritedBat_WalkingSupport: (.17,.75,.17)
+  BookAnnotations: (.8,.10,.6)
+  ProjectionBlock_Long: (.8,.12,.45)
+  ProjectionBlock_Longer: (.8,.12,.45)
+All root BoxColliders match these dimensions, centre0. No extra Body colliders exist.
+
+Original serialized object/component identities:
+  Long rootGO366380754 / Transform366380755 / BoxCollider366380760;
+    BodyGO1527305033 / Transform1527305034 / Renderer1527305035 / Filter1527305036.
+  Longer rootGO2031784883 / Transform2031784884 / BoxCollider2031784889;
+    BodyGO1857623652 / Transform1857623653 / Renderer1857623654 / Filter1857623655.
+  Book rootGO508572413 / Transform508572414 / BoxCollider508572417;
+    BodyGO872065082 / Transform872065083 / Renderer872065084 / Filter872065085.
+  Bat rootGO572444250 / Transform572444251 / BoxCollider572444254;
+    BodyGO64956645 / Transform64956646 / Renderer64956647 / Filter64956648.
+LabInteractable.visual points to each original Body Renderer.
+
+4. Bat appearance reuse
+The Level04 Body is still a vertical rectangular Cube, not a baseball-bat mesh.
+Its world bounds and rotation exactly match the .75m collider; no leaning angle exists.
+Existing real bat asset: Assets/_MirrorOfLife/Art/StudentRoom/Models/Pickup_baseball_bat.fbx.
+Source: ArtSource/SharedRoom/Student/UnityExport/Models/Pickup_baseball_bat.fbx.
+Source local Unity bounds min(-.039911307,0,-.039361089),
+max(.039911307,.900000036,.039361089). Bottom-centred origin, upright +Y.
+Independent visual directly under the functional root: uniform scale=5/6,
+localPosition=(0,-.375,0), rotationidentity -> visible height .75m, bottom .02m.
+Do NOT use that transform under Body, whose existing .17/.75/.17 scale would rescale it again.
+Result stays inside original collider, preserves recognizable wood/barrel/grip detail,
+and preserves the inherited-object identity. No projection proxy is needed for this root.
+Alternative: combine the bat into a normalized mesh for the existing Body Filter/Renderer,
+by inverse-transforming into original Body local coordinates. This preserves visual reference.
+If adding an independent multi-mesh visual, explicitly retire the old Cube geometry and
+retarget visual to a suitable new Renderer. Merely disabling the old Renderer is insufficient:
+LabInteractable.Refresh reenables visual. Preserve original objects/components when feasible.
+
+5. Projection source guardrails
+Root agent chose material-only replacement on both existing Body renderers. This is the
+lowest-risk path: no new proxy is necessary, no Mesh/TRS/Collider changes, no duplicate mesh.
+Keep projectionScale Long=(2.1093748,.50625,.7), Longer=(2.6367185,.50625,.7),
+worldUnitsPerSourceUnit=2.962963, previewOrthographicSize=10, storeInMirror=true.
+Default projected lengths remain 5m / 6.25m; heights .18m. Do not restore old8m/10m values.
+IDs remain elder_long_block / elder_longer_block, puzzleId=elder_projection.
+
+MirrorProjection.cs453-466 enumerates all active descendant MeshFilters, transforms every
+vertex to root local, applies projectionScale, and forms a convex hull. Renderer.enabled
+does not exclude geometry. MirrorGridPlacement.cs125-133 also samples MeshFilter vertices.
+CarryableBlock.cs120-123 and RoomInteractor.cs190-193 include inactive MeshFilters when
+computing ejection/drop radius. Extra decorative meshes outside the original cube change play.
+If later approved for a detailed visual, explicitly deliver and verify the proxy design;
+all visible points must remain inside the old geometry envelope and original8extreme corners
+must remain represented. Renderer-less active MeshFilter proxies are sampled but not drawn.
+Do not put such a proxy outside the original Body transform or mark it EditorOnly/DontSave.
+Two source blocks are NOT BookAnnotations and must never share its reading behaviour.
+
+6. Door, mirror and circulation
+Right wall door opening Z[3.15925,4.31425]; full jamb range approximately[3.05425,4.41925].
+Reserve doorway approach X[3.7,5.6], Z[3.0,4.5] from solid furniture.
+Right bookcase proposal X[4.7,5.4],Z[4.7,5.7] is clear of upper door jamb by .28075m.
+Access it from X approximately3.8, Z5.2 after first moving left from the doorway.
+Reading armchair proposed X[3.6,4.8],Z[5.9,7.2] overlaps the reserved mirror zone by .10m.
+Recommended pure translation +X .25: final X[3.85,5.05], Z[5.9,7.2].
+Keep its ottoman, lamp bases and any collision outside X<=3.7 in this rear zone as well.
+
+Main mirror empty zone: X[-3.7,3.7], Z[4.3,8.3], vertical standing clearance at least2m.
+Keep centre approach X[-.8,.8], Z[2.5,8.3] empty as well: mirror transition alignment is
+calculated using camera FOV/aspect, not always exactly mirrorStandOff3.8m.
+Current saved Camera_Room and CM_Room FOV=65. At16:9, full-mirror width fit produces about
+3.80347m standoff, so eye/return near Z4.59653; narrower aspect ratios may need more distance.
+Do not move the actual mirror or change camera/tuning to make furniture fit.
+Book source placement plane is controlled by BookProjectionSource; keep front mirror space
+clear for rotating/moving blocks, room return and source ejection.
+
+Original player spawn(0,.05,-2.25) is outside the template front wall Z=-1.172.
+Suggested new physical spawn=(3.85,.05,3.70), inside the door approach, looking into room.
+Any chosen spawn must be included in explicit Unity relocation handoff, not hidden in art.
+Retain CharacterController height1.75/radius.3/centre(0,.875,0), eye localY1.65.
+Walk route from suggested spawn: first move toward centre at Z3.70, then fan to right-front
+clue/bat, left desk approaches, or central mirror. Never require crossing the retained bed.
+
+7. Exact old visual retirement candidates (Unity integrator owns changes)
+Retain original objects/references where practical; disable retired Renderer AND Collider
+if it is solid. Do not deactivate _Room3D, ElderSupplies, FloorMirror or functional roots.
+
+Pure old furniture, Renderer+Collider retirement:
+  _Room3D/ElderSupplies/ElderProjectionDesk
+  _Room3D/Desk_LinkedObjects
+  _Room3D/Desk_State
+Old mirror backing/base/feet, Renderer+Collider retirement:
+  _Room3D/FloorMirror/MirrorFrame
+  _Room3D/FloorMirror/BaseRail
+  _Room3D/FloorMirror/Foot_Left
+  _Room3D/FloorMirror/Foot_Right
+KEEP _Room3D/FloorMirror/Enter the mirror, including its original surface, Renderer,
+Collider, LabInteractable and every session/transition/projection reference.
+Exclude imported template Mirror_Surface to avoid a duplicate opaque mirror.
+
+Old texts, Renderer-only retirement:
+  _Room3D/ElderSupplies/ProjectionInstructions
+  _Room3D/ElderSupplies/ElderSuppliesLabel
+  _Room3D/AgeTitle
+  _Room3D/DeskLabel
+  _Room3D/StateLabel
+  _Room3D/FloorMirror/MirrorLabel
+Other old decorative geometry, Renderer+Collider retirement where present:
+  _Room3D/AgeAccent
+  _Room3D/FloorGuide_0 through FloorGuide_4
+  _Room3D/Dressing_Elder/MemoryBlock_0 through MemoryBlock_4
+Other age dressing roots are pre-existing references and should not be deleted.
+LabPresentation.ApplyAge reenables Dressing_Elder at runtime: disabling only its parent
+is not a stable retirement method. Disable its exact MemoryBlock leaf renderers/colliders.
+LabPresentation also rewrites roomTitle text: disable its Renderer rather than only emptying text.
+
+Architecture:
+  _Room3D/Wall_Front, Wall_Back, Wall_Left, Wall_Right may retire after real template walls
+  and collision are installed. Original Floor Collider is atY0 and may remain as stable floor;
+  turn off only its old Renderer if the new floor is visual-only. Avoid duplicate floor solids.
+  _Room3D/PlacementPreview is runtime-controlled and MUST NOT be retired as decoration.
+  _Room3D/StudentSupplies may be an empty leftover; preserve rather than broad-delete roots.
+
+8. Minimum independent checks after final manifest/import
+- Confirm template floor0, original bed/desk/roof, no duplicate preview mirror or cameras/lights.
+- Check four exact root positions, original script/ID/Collider/reference data, and only the two
+  Move roots' homePosition relocation. Clue and Cane homePosition need no change.
+- Confirm two original Body cube vertices/transforms/material-only intent and 5m/6.25m hulls.
+- Physics checks: spawn capsule, standing capsules, continuous walk to all4and mirror,
+  first ray hit at each target, and no old retired solid blocking the new space.
+- Real E cane equip/unequip preserves inventory; real E book reads four pages in order.
+- Real pickup/rotate/place/enter/return/eject with both projection sources, no invented jumps.
+- Preserve Level04 2D geometry, slope/jump/fall settings, camera parameters, transitions,
+  inherited baseball_bat/lighter/mouse state, and all other scenes.
+- Old tests may place an eye at BookAnnotations+(0,.3,-1.25), which can be inside furniture
+  after relocation. Diagnose using valid current room standpoints; do not distort game physics
+  to satisfy an obsolete fixture. This audit is not an executed Unity acceptance report.
+
+Static ray arithmetic sanity check (not Unity physics):
+Using the above standing eyes, root collider AABBs and conservative solid support AABBs,
+target/support entry distances are Long1.6371/1.8889m, Longer1.6371/1.8889m,
+Book1.8735/2.1077m, Bat1.6115/no-console-hit. All target colliders precede their support,
+and all distances are below3.5m. This excludes unmodeled decorations and imported colliders.
+
+Final delivery addendum (2026-10-24; supersedes preliminary furniture/approach suggestions):
+See Integration_Checks.txt and Manifest_Independent_QA.json for the final43/43 file-only
+checks and hashes of all8delivery files. Final door approach is X[3.7,5.30],Z[3.0,4.5],
+avoiding the retained original door jamb. Final armchair solid bounds are approximately
+X[3.825,4.99],Z[6.1,7.5] and are clear of the mirror zone. The bookshelf Case is a mesh collider.
+The static manifest contains78declared mesh colliders; Geometry_QA's64are only the subset
+overlapping the player-height walk band. Both counts are correct and serve different purposes.
+Two projection sources remain material-only. Clue/bat JSON meshes replace existing Body mesh
+and materials without changing Body TRS/Renderer identity; no projection proxy is used.
+Final normalized meshes: clue560triangles, bat1584triangles, zero degenerate triangles.
+The manifest now contains22exact Renderer+Collider retirement paths and7Renderer-only paths;
+use those final lists with the safety/reference constraints above. Unity runtime remains untested
+by this agent;27/27Geometry_QA and43/43manifest checks are offline evidence only.

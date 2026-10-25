@@ -1,0 +1,73 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.name != "Level03" || scene.isDirty)
+    throw new System.InvalidOperationException("Requires clean Level03 in edit mode.");
+var prefabPath = "Assets/_MirrorOfLife/Prefabs/Levels/Level03/PF_MouseDraggableBlock.prefab";
+var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabPath);
+if (prefab == null) throw new System.InvalidOperationException("Missing prefab.");
+var oldBlocks = UnityEngine.Object.FindObjectsByType<MirrorOfLife.AdultDraggableBlock>(UnityEngine.FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Where(b => b.gameObject.scene == scene).OrderBy(b => b.name).ToArray();
+var controller = UnityEngine.Object.FindObjectsByType<MirrorOfLife.AdultMouseController>(UnityEngine.FindObjectsSortMode.None).Single(c => c.gameObject.scene == scene);
+if (oldBlocks.Length != 3) throw new System.InvalidOperationException("Expected exactly three original blocks.");
+for (int i = 0; i < 3; i++) {
+    var b = oldBlocks[i];
+    if (b.name != "MouseBlock_0" + (i + 1) || b.solid == null || b.placementSlots.Length != 1 || b.placementSlots[0] == null ||
+        b.transform.lossyScale != UnityEngine.Vector3.one || UnityEngine.Quaternion.Angle(b.transform.rotation, UnityEngine.Quaternion.identity) > .001f ||
+        UnityEditor.PrefabUtility.IsPartOfPrefabInstance(b))
+        throw new System.InvalidOperationException("Unexpected original configuration " + b.name);
+}
+var centers = new UnityEngine.Vector3[] { new UnityEngine.Vector3(230,2,40), new UnityEngine.Vector3(243.5f,2.25f,40), new UnityEngine.Vector3(264,2.75f,40) };
+var sizes = new UnityEngine.Vector3[] { new UnityEngine.Vector3(12,7,3), new UnityEngine.Vector3(10,7.5f,3), new UnityEngine.Vector3(14,8.5f,3) };
+var replacements = new MirrorOfLife.AdultDraggableBlock[3];
+UnityEditor.Undo.IncrementCurrentGroup();
+int group = UnityEditor.Undo.GetCurrentGroup();
+UnityEditor.Undo.SetCurrentGroupName("Replace Level03 mouse blocks with bounded prefab instances");
+try {
+    for (int i = 0; i < 3; i++) {
+        var old = oldBlocks[i];
+        var root = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, old.transform.parent);
+        UnityEditor.Undo.RegisterCreatedObjectUndo(root, "Create mouse block prefab");
+        root.name = old.name + "_Prefab";
+        root.transform.position = old.transform.position;
+        root.transform.rotation = UnityEngine.Quaternion.identity;
+        root.transform.localScale = UnityEngine.Vector3.one;
+        root.transform.SetSiblingIndex(old.transform.GetSiblingIndex());
+        var b = root.GetComponentInChildren<MirrorOfLife.AdultDraggableBlock>(true);
+        replacements[i] = b;
+        b.name = old.name;
+        b.gameObject.layer = old.gameObject.layer;
+        b.gameObject.tag = old.gameObject.tag;
+        b.transform.localPosition = UnityEngine.Vector3.zero;
+        b.transform.localRotation = UnityEngine.Quaternion.identity;
+        b.transform.localScale = UnityEngine.Vector3.one;
+        b.solid.size = old.solid.size; b.solid.center = old.solid.center;
+        b.solid.sharedMaterial = old.solid.sharedMaterial;
+        b.session = old.session;
+        b.placementSlots = (UnityEngine.Transform[])old.placementSlots.Clone();
+        b.slotTolerance = old.slotTolerance; b.snapToSlots = old.snapToSlots;
+        b.showOutline = old.showOutline; b.outlineColor = old.outlineColor;
+        b.gravity = old.gravity; b.maximumFallSpeed = old.maximumFallSpeed; b.groundClearance = old.groundClearance;
+        var visual = b.transform.Find("Visual");
+        visual.localPosition = b.solid.center; visual.localScale = b.solid.size;
+        var area = b.movementBounds;
+        area.transform.position = centers[i];
+        area.center = UnityEngine.Vector3.zero; area.size = sizes[i];
+        area.isTrigger = true; area.gameObject.layer = 2;
+        foreach (var t in root.GetComponentsInChildren<UnityEngine.Transform>(true)) {
+            UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(t);
+            UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(t.gameObject);
+        }
+        foreach (var component in root.GetComponentsInChildren<UnityEngine.Component>(true))
+            if (!(component is UnityEngine.Transform)) UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(component);
+        if (!b.IsWithinMovementBounds(b.transform.position,b.transform.rotation) || !b.IsWithinMovementBounds(b.placementSlots[0].position,b.transform.rotation))
+            throw new System.InvalidOperationException("Home or slot outside bounds: " + b.name);
+    }
+    UnityEditor.Undo.RecordObject(controller, "Reconnect mouse block targets");
+    controller.targets = controller.targets.Select(b => { int i = System.Array.IndexOf(oldBlocks,b); return i >= 0 ? replacements[i] : b; }).ToArray();
+    UnityEditor.EditorUtility.SetDirty(controller);
+    foreach (var old in oldBlocks) UnityEditor.Undo.DestroyObjectImmediate(old.gameObject);
+    UnityEngine.Physics.SyncTransforms();
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new System.InvalidOperationException("Save failed.");
+    UnityEditor.Undo.CollapseUndoOperations(group);
+    UnityEditor.Selection.objects = replacements.Select(b => (UnityEngine.Object)b.transform.parent.gameObject).ToArray();
+    return string.Join("\n", replacements.Select(b => b.name + " prefab=" + UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(b) + " home=" + b.transform.position.ToString("F3") + " size=" + b.solid.size.ToString("F3") + " slot=" + b.placementSlots[0].position.ToString("F3") + " bounds=" + b.movementBounds.bounds.min.ToString("F3") + ".." + b.movementBounds.bounds.max.ToString("F3")));
+} catch { UnityEditor.Undo.RevertAllDownToGroup(group); throw; }

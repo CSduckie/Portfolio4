@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="41" result="Failed(Child)" total="41" passed="34" failed="7" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-07 06:14:56Z" end-time="2026-10-07 06:15:18Z" duration="22.1020577">
+  <test-suite type="TestSuite" id="1189" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="160" result="Failed" site="Child" start-time="2026-10-07 06:14:56Z" end-time="2026-10-07 06:15:18Z" duration="22.102058" total="41" passed="34" failed="7" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1183" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="160" result="Failed" site="Child" start-time="2026-10-07 06:14:56Z" end-time="2026-10-07 06:15:18Z" duration="22.092003" total="41" passed="34" failed="7" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28924" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1184" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="160" result="Failed" site="Child" start-time="2026-10-07 06:14:56Z" end-time="2026-10-07 06:15:18Z" duration="22.088982" total="41" passed="34" failed="7" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1185" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="160" result="Failed" site="Child" start-time="2026-10-07 06:14:56Z" end-time="2026-10-07 06:15:18Z" duration="22.083733" total="41" passed="34" failed="7" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="BalancePlatformPlayTests" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-07 06:14:56Z" end-time="2026-10-07 06:14:57Z" duration="1.232296" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="HeldDisabledAndOrdinaryPhysicsObjectsDoNotCountAsWeights" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.HeldDisabledAndOrdinaryPhysicsObjectsDoNotCountAsWeights" methodname="HeldDisabledAndOrdinaryPhysicsObjectsDoNotCountAsWeights" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="1742850279" result="Passed" start-time="2026-10-07 06:14:56Z" end-time="2026-10-07 06:14:57Z" duration="0.414116" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="MetadataWeightsLowerTheHeavierPanAndRespectTravelLimits" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.MetadataWeightsLowerTheHeavierPanAndRespectTravelLimits" methodname="MetadataWeightsLowerTheHeavierPanAndRespectTravelLimits" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="865910856" result="Passed" start-time="2026-10-07 06:14:57Z" end-time="2026-10-07 06:14:57Z" duration="0.276852" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="PlayerRidesThePanButJumpAndLiftKeepAirborneState" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.PlayerRidesThePanButJumpAndLiftKeepAirborneState" methodname="PlayerRidesThePanButJumpAndLiftKeepAirborneState" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="1752894202" result="Passed" start-time="2026-10-07 06:14:57Z" end-time="2026-10-07 06:14:57Z" duration="0.260910" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="RoomPauseAndConsoleFreezeTheBalanceWithoutResettingIt" fullname="MirrorOfLife.Tests.BalancePlatformPlayTests.RoomPauseAndConsoleFreezeTheBalanceWithoutResettingIt" methodname="RoomPauseAndConsoleFreezeTheBalanceWithoutResettingIt" classname="MirrorOfLife.Tests.BalancePlatformPlayTests" runstate="Runnable" seed="114087228" result="Passed" start-time="2026-10-07 06:14:57Z" end-time="2026-10-07 06:14:57Z" duration="0.269326" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1062" name="GrassUpdraftPlayTests" fullname="MirrorOfLife.Tests.GrassUpdraftPlayTests" classname="MirrorOfLife.Tests.GrassUpdraftPlayTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-07 06:14:57Z" end-time="2026-10-07 06:14:59Z" duration="1.817015" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1068" name="EscapePausesAndResumesTheSameBurnTimer" fullname="MirrorOfLife.Tests.GrassUpdraftPlayTests.EscapePausesAndResumesTheSameBurnTimer" methodname="EscapePausesAndResumesTheSameBurnTimer" classname="MirrorOfLife.Tests.GrassUpdraftPlayTests" runstate="Runnable" seed="318266384" result="Passed" start-time="2026-10-07 06:14:57Z" end-time="2026-10-07 06:14:58Z" duration="0.357398" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="ExpirationCooldownReuseAndResetNeverConsumeTheLighterOrCreateASolidWall" fullname="MirrorOfLife.Tests.GrassUpdraftPlayTests.ExpirationCooldownReuseAndResetNeverConsumeTheLighterOrCreateASolidWall" methodname="ExpirationCooldownReuseAndResetNeverConsumeTheLighterOrCreateASolidWall" classname="MirrorOfLife.Tests.GrassUpdraftPlayTests" runstate="Runnable" seed="374517718" result="Passed" start-time="2026-10-07 06:14:58Z" end-time="2026-10-07 06:14:58Z" duration="0.286865" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="RealERequiresTheLighterAndIgnitesWithoutConsumingIt" fullname="MirrorOfLife.Tests.GrassUpdraftPlayTests.RealERequiresTheLighterAndIgnitesWithoutConsumingIt" methodname="RealERequiresTheLighterAndIgnitesWithoutConsumingIt" classname="MirrorOfLife.Tests.GrassUpdraftPlayTests" runstate="Runnable" seed="43072967" result="Passed" start-time="2026-10-07 06:14:58Z" end-time="2026-10-07 06:14:58Z" duration="0.300816" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="RoomReturnAndConsoleOperationFreezeRemainingTimeAndDoNotAddLift" fullname="MirrorOfLife.Tests.GrassUpdraftPlayTests.RoomReturnAndConsoleOperationFreezeRemainingTimeAndDoNotAddLift" methodname="RoomReturnAndConsoleOperationFreezeRemainingTimeAndDoNotAddLift" classname="MirrorOfLife.Tests.GrassUpdraftPlayTests" runstate="Runnable" seed="1957180879" result="Passed" start-time="2026-10-07 06:14:58Z" end-time="2026-10-07 06:14:59Z" duration="0.314090" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1064" name="UpdraftLiftsTheStudentWithoutResettingJumpsAndStopsApplyingOutsideItsBox" fullname="MirrorOfLife.Tests.GrassUpdraftPlayTests.UpdraftLiftsTheStudentWithoutResettingJumpsAndStopsApplyingOutsideItsBox" methodname="UpdraftLiftsTheStudentWithoutResettingJumpsAndStopsApplyingOutsideItsBox" classname="MirrorOfLife.Tests.GrassUpdraftPlayTests" runstate="Runnable" seed="446120689" result="Passed" start-time="2026-10-07 06:14:59Z" end-time="2026-10-07 06:14:59Z" duration="0.292122" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1065" name="UpdraftUsesCharacterCollisionAndCannotPushTheStudentThroughACeiling" fullname="MirrorOfLife.Tests.GrassUpdraftPlayTests.UpdraftUsesCharacterCollisionAndCannotPushTheStudentThroughACeiling" methodname="UpdraftUsesCharacterCollisionAndCannotPushTheStudentThroughACeiling" classname="MirrorOfLife.Tests.GrassUpdraftPlayTests" runstate="Runnable" seed="71912664" result="Passed" start-time="2026-10-07 06:14:59Z" end-time="2026-10-07 06:14:59Z" duration="0.255337" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1091" name="LevelTwoScenePlayTests" fullname="MirrorOfLife.Tests.LevelTwoScenePlayTests" classname="MirrorOfLife.Tests.LevelTwoScenePlayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-07 06:14:59Z" end-time="2026-10-07 06:15:03Z" duration="3.704642" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1093" name="MirrorRoundTripPreservesTheOneRemainingStudentAirJump" fullname="MirrorOfLife.Tests.LevelTwoScenePlayTests.MirrorRoundTripPreservesTheOneRemainingStudentAirJump" methodname="MirrorRoundTripPreservesTheOneRemainingStudentAirJump" classname="MirrorOfLife.Tests.LevelTwoScenePlayTests" runstate="Runnable" seed="2032762841" result="Passed" start-time="2026-10-07 06:14:59Z" end-time="2026-10-07 06:15:02Z" duration="3.094763" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1095" name="PuzzleResetRestoresStudentCheckpointWithoutCreatingGrowth" fullname="MirrorOfLife.Tests.LevelTwoScenePlayTests.PuzzleResetRestoresStudentCheckpointWithoutCreatingGrowth" methodname="PuzzleResetRestoresStudentCheckpointWithoutCreatingGrowth" classname="MirrorOfLife.Tests.LevelTwoScenePlayTests" runstate="Runnable" seed="314613825" result="Passed" start-time="2026-10-07 06:15:02Z" end-time="2026-10-07 06:15:02Z" duration="0.200288" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="StudentCanLandFromSixMetresButVoidStillRestoresTheCheckpoint" fullname="MirrorOfLife.Tests.LevelTwoScenePlayTests.StudentCanLandFromSixMetresButVoidStillRestoresTheCheckpoint" methodname="StudentCanLandFromSixMetresButVoidStillRestoresTheCheckpoint" classname="MirrorOfLife.Tests.LevelTwoScenePlayTests" runstate="Runnable" seed="1739539063" result="Passed" start-time="2026-10-07 06:15:02Z" end-time="2026-10-07 06:15:03Z" duration="0.202547" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="StudentStartsDirectlyWithSharedSystemsAndNoStoryRoute" fullname="MirrorOfLife.Tests.LevelTwoScenePlayTests.StudentStartsDirectlyWithSharedSystemsAndNoStoryRoute" methodname="StudentStartsDirectlyWithSharedSystemsAndNoStoryRoute" classname="MirrorOfLife.Tests.LevelTwoScenePlayTests" runstate="Runnable" seed="487675442" result="Passed" start-time="2026-10-07 06:15:03Z" end-time="2026-10-07 06:15:03Z" duration="0.199060" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1128" name="ProjectedSupportPlayTests" fullname="MirrorOfLife.Tests.ProjectedSupportPlayTests" classname="MirrorOfLife.Tests.ProjectedSupportPlayTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-07 06:15:03Z" end-time="2026-10-07 06:15:04Z" duration="1.239508" total="6" passed="0" failed="6" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1130" name="BalancePansCarryBothProjectedWeightsThroughTheirFullTravel" fullname="MirrorOfLife.Tests.ProjectedSupportPlayTests.BalancePansCarryBothProjectedWeightsThroughTheirFullTravel" methodname="BalancePansCarryBothProjectedWeightsThroughTheirFullTravel" classname="MirrorOfLife.Tests.ProjectedSupportPlayTests" runstate="Runnable" seed="1095710090" result="Failed" start-time="2026-10-07 06:15:03Z" end-time="2026-10-07 06:15:03Z" duration="0.211858" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[NullReferenceException: Object reference not set to an instance of an object
+MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></output>
+            </test-case>
+            <test-case id="1131" name="CarriedProjectionStopsBelowACeilingInsteadOfPassingThroughIt" fullname="MirrorOfLife.Tests.ProjectedSupportPlayTests.CarriedProjectionStopsBelowACeilingInsteadOfPassingThroughIt" methodname="CarriedProjectionStopsBelowACeilingInsteadOfPassingThroughIt" classname="MirrorOfLife.Tests.ProjectedSupportPlayTests" runstate="Runnable" seed="1729573207" result="Failed" start-time="2026-10-07 06:15:03Z" end-time="2026-10-07 06:15:03Z" duration="0.202081" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[NullReferenceException: Object reference not set to an instance of an object
+MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></output>
+            </test-case>
+            <test-case id="1132" name="CarrySweepProtectsThePlayerEvenOutsideTheGroundMask" fullname="MirrorOfLife.Tests.ProjectedSupportPlayTests.CarrySweepProtectsThePlayerEvenOutsideTheGroundMask" methodname="CarrySweepProtectsThePlayerEvenOutsideTheGroundMask" classname="MirrorOfLife.Tests.ProjectedSupportPlayTests" runstate="Runnable" seed="1872038773" result="Failed" start-time="2026-10-07 06:15:03Z" end-time="2026-10-07 06:15:04Z" duration="0.198559" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[NullReferenceException: Object reference not set to an instance of an object
+MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></output>
+            </test-case>
+            <test-case id="1129" name="SettledProjectionFollowsPanUpDownAndSidewaysThenFallsWhenSupportDisappears" fullname="MirrorOfLife.Tests.ProjectedSupportPlayTests.SettledProjectionFollowsPanUpDownAndSidewaysThenFallsWhenSupportDisappears" methodname="SettledProjectionFollowsPanUpDownAndSidewaysThenFallsWhenSupportDisappears" classname="MirrorOfLife.Tests.ProjectedSupportPlayTests" runstate="Runnable" seed="1528858754" result="Failed" start-time="2026-10-07 06:15:04Z" end-time="2026-10-07 06:15:04Z" duration="0.207233" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[NullReferenceException: Object reference not set to an instance of an object
+MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></output>
+            </test-case>
+            <test-case id="1134" name="StopAndRepublishForgetThePreviousSupportAnchor" fullname="MirrorOfLife.Tests.ProjectedSupportPlayTests.StopAndRepublishForgetThePreviousSupportAnchor" methodname="StopAndRepublishForgetThePreviousSupportAnchor" classname="MirrorOfLife.Tests.ProjectedSupportPlayTests" runstate="Runnable" seed="709547678" result="Failed" start-time="2026-10-07 06:15:04Z" end-time="2026-10-07 06:15:04Z" duration="0.210516" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[NullReferenceException: Object reference not set to an instance of an object
+MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></output>
+            </test-case>
+            <test-case id="1133" name="StudentRoomPausesGravityAndSupportMotionUntilSideWorldResumes" fullname="MirrorOfLife.Tests.ProjectedSupportPlayTests.StudentRoomPausesGravityAndSupportMotionUntilSideWorldResumes" methodname="StudentRoomPausesGravityAndSupportMotionUntilSideWorldResumes" classname="MirrorOfLife.Tests.ProjectedSupportPlayTests" runstate="Runnable" seed="284290891" result="Failed" start-time="2026-10-07 06:15:04Z" end-time="2026-10-07 06:15:04Z" duration="0.203894" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[NullReferenceException: Object reference not set to an instance of an object
+MirrorOfLife.LabInteractable.Start () (at Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs:81)
+
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1159" name="StudentConsolePlayTests" fullname="MirrorOfLife.Tests.StudentConsolePlayTests" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-07 06:15:04Z" end-time="2026-10-07 06:15:16Z" duration="11.726500" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1165" name="ConsoleEntryConsumesCompetingGlobalShortcutsAndSupportsAReboundUseKey" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.ConsoleEntryConsumesCompetingGlobalShortcutsAndSupportsAReboundUseKey" methodname="ConsoleEntryConsumesCompetingGlobalShortcutsAndSupportsAReboundUseKey" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="126959854" result="Passed" start-time="2026-10-07 06:15:04Z" end-time="2026-10-07 06:15:06Z" duration="1.739149" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1166" name="EscapePausesDescentAndAllConsoleControlsThenResumesTheSamePiece" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.EscapePausesDescentAndAllConsoleControlsThenResumesTheSamePiece" methodname="EscapePausesDescentAndAllConsoleControlsThenResumesTheSamePiece" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="903706700" result="Passed" start-time="2026-10-07 06:15:06Z" end-time="2026-10-07 06:15:08Z" duration="1.622112" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1167" name="ExitFreezesTheBoardAndReentryResumesWithoutDiscardingTheFallingPiece" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.ExitFreezesTheBoardAndReentryResumesWithoutDiscardingTheFallingPiece" methodname="ExitFreezesTheBoardAndReentryResumesWithoutDiscardingTheFallingPiece" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="1642951450" result="Passed" start-time="2026-10-07 06:15:08Z" end-time="2026-10-07 06:15:10Z" duration="2.581370" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1168" name="LandedCellsRemainSolidPlatformsAfterLeavingTheConsole" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.LandedCellsRemainSolidPlatformsAfterLeavingTheConsole" methodname="LandedCellsRemainSolidPlatformsAfterLeavingTheConsole" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="1763915423" result="Passed" start-time="2026-10-07 06:15:10Z" end-time="2026-10-07 06:15:11Z" duration="1.223727" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1162" name="MovingResizingAndDisablingTheInspectorVolumeChangesWhereUseIsAllowed" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.MovingResizingAndDisablingTheInspectorVolumeChangesWhereUseIsAllowed" methodname="MovingResizingAndDisablingTheInspectorVolumeChangesWhereUseIsAllowed" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="16643267" result="Passed" start-time="2026-10-07 06:15:11Z" end-time="2026-10-07 06:15:12Z" duration="0.706086" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1163" name="RealFEntersBoardViewAndReturnsCameraWhileConsoleInputCannotMoveTheActor" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.RealFEntersBoardViewAndReturnsCameraWhileConsoleInputCannotMoveTheActor" methodname="RealFEntersBoardViewAndReturnsCameraWhileConsoleInputCannotMoveTheActor" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="1162181425" result="Passed" start-time="2026-10-07 06:15:12Z" end-time="2026-10-07 06:15:13Z" duration="1.276401" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1164" name="RealKeysCycleRotateMoveAndStartNormalDescentWithoutAnInstantDrop" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.RealKeysCycleRotateMoveAndStartNormalDescentWithoutAnInstantDrop" methodname="RealKeysCycleRotateMoveAndStartNormalDescentWithoutAnInstantDrop" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="1334001346" result="Passed" start-time="2026-10-07 06:15:13Z" end-time="2026-10-07 06:15:14Z" duration="0.921252" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1160" name="RoomPickupIsUniqueAndSurvivesMirrorSwitchingAndPuzzleReset" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.RoomPickupIsUniqueAndSurvivesMirrorSwitchingAndPuzzleReset" methodname="RoomPickupIsUniqueAndSurvivesMirrorSwitchingAndPuzzleReset" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="770013863" result="Passed" start-time="2026-10-07 06:15:14Z" end-time="2026-10-07 06:15:14Z" duration="0.216453" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1169" name="UseAreaOverlappingTheBoardCannotBuildBlocksThroughTheFrozenPlayer" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.UseAreaOverlappingTheBoardCannotBuildBlocksThroughTheFrozenPlayer" methodname="UseAreaOverlappingTheBoardCannotBuildBlocksThroughTheFrozenPlayer" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="1612475399" result="Passed" start-time="2026-10-07 06:15:14Z" end-time="2026-10-07 06:15:15Z" duration="0.721334" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1161" name="UseRequiresOwnedConsoleStudentAgeSideWorldGroundAndConfiguredZone" fullname="MirrorOfLife.Tests.StudentConsolePlayTests.UseRequiresOwnedConsoleStudentAgeSideWorldGroundAndConfiguredZone" methodname="UseRequiresOwnedConsoleStudentAgeSideWorldGroundAndConfiguredZone" classname="MirrorOfLife.Tests.StudentConsolePlayTests" runstate="Runnable" seed="1543691675" result="Passed" start-time="2026-10-07 06:15:15Z" end-time="2026-10-07 06:15:16Z" duration="0.709981" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1170" name="StudentGoalPlayTests" fullname="MirrorOfLife.Tests.StudentGoalPlayTests" classname="MirrorOfLife.Tests.StudentGoalPlayTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-07 06:15:16Z" end-time="2026-10-07 06:15:17Z" duration="1.260729" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1174" name="AdultGrowthRejectsPlaceholderSpawnThenUsesOnlyTheExplicitAdultSlot" fullname="MirrorOfLife.Tests.StudentGoalPlayTests.AdultGrowthRejectsPlaceholderSpawnThenUsesOnlyTheExplicitAdultSlot" methodname="AdultGrowthRejectsPlaceholderSpawnThenUsesOnlyTheExplicitAdultSlot" classname="MirrorOfLife.Tests.StudentGoalPlayTests" runstate="Runnable" seed="1725746263" result="Passed" start-time="2026-10-07 06:15:16Z" end-time="2026-10-07 06:15:16Z" duration="0.203934" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1173" name="AllConfiguredSwitchesMustBeReadyBeforeConsoleIsConsumed" fullname="MirrorOfLife.Tests.StudentGoalPlayTests.AllConfiguredSwitchesMustBeReadyBeforeConsoleIsConsumed" methodname="AllConfiguredSwitchesMustBeReadyBeforeConsoleIsConsumed" classname="MirrorOfLife.Tests.StudentGoalPlayTests" runstate="Runnable" seed="1713248379" result="Passed" start-time="2026-10-07 06:15:16Z" end-time="2026-10-07 06:15:16Z" duration="0.209045" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1171" name="DeliveryNeedsOwnedConsoleAndAValidSideInteraction" fullname="MirrorOfLife.Tests.StudentGoalPlayTests.DeliveryNeedsOwnedConsoleAndAValidSideInteraction" methodname="DeliveryNeedsOwnedConsoleAndAValidSideInteraction" classname="MirrorOfLife.Tests.StudentGoalPlayTests" runstate="Runnable" seed="305211627" result="Passed" start-time="2026-10-07 06:15:16Z" end-time="2026-10-07 06:15:16Z" duration="0.205010" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1175" name="ExistingDistinctAdultSpawnWorksWithoutAnOverride" fullname="MirrorOfLife.Tests.StudentGoalPlayTests.ExistingDistinctAdultSpawnWorksWithoutAnOverride" methodname="ExistingDistinctAdultSpawnWorksWithoutAnOverride" classname="MirrorOfLife.Tests.StudentGoalPlayTests" runstate="Runnable" seed="1070166153" result="Passed" start-time="2026-10-07 06:15:16Z" end-time="2026-10-07 06:15:17Z" duration="0.213208" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1172" name="HandInCompletesOnceRemovesConsoleAndSurvivesPuzzleReset" fullname="MirrorOfLife.Tests.StudentGoalPlayTests.HandInCompletesOnceRemovesConsoleAndSurvivesPuzzleReset" methodname="HandInCompletesOnceRemovesConsoleAndSurvivesPuzzleReset" classname="MirrorOfLife.Tests.StudentGoalPlayTests" runstate="Runnable" seed="1528825364" result="Passed" start-time="2026-10-07 06:15:17Z" end-time="2026-10-07 06:15:17Z" duration="0.210474" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1176" name="MissingGrowthNodeRejectsDeliveryWithoutChangingAdultSpawn" fullname="MirrorOfLife.Tests.StudentGoalPlayTests.MissingGrowthNodeRejectsDeliveryWithoutChangingAdultSpawn" methodname="MissingGrowthNodeRejectsDeliveryWithoutChangingAdultSpawn" classname="MirrorOfLife.Tests.StudentGoalPlayTests" runstate="Runnable" seed="456856062" result="Passed" start-time="2026-10-07 06:15:17Z" end-time="2026-10-07 06:15:17Z" duration="0.213615" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1177" name="WeightedPressurePlatePlayTests" fullname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests" classname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-07 06:15:17Z" end-time="2026-10-07 06:15:18Z" duration="1.096781" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1178" name="DesignatedWeightWithoutRigidbodyLatchesDoorsAndRepeatedPressNeverTogglesThem" fullname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests.DesignatedWeightWithoutRigidbodyLatchesDoorsAndRepeatedPressNeverTogglesThem" methodname="DesignatedWeightWithoutRigidbodyLatchesDoorsAndRepeatedPressNeverTogglesThem" classname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests" runstate="Runnable" seed="876569267" result="Failed" start-time="2026-10-07 06:15:17Z" end-time="2026-10-07 06:15:17Z" duration="0.206877" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: RGBA(0.240, 0.900, 0.400, 1.000)
+  But was:  RGBA(0.240, 0.900, 0.400, 1.000)
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.WeightedPressurePlatePlayTests.AssertColor (UnityEngine.Color expected) [0x00019] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\WeightedPressurePlatePlayTests.cs:110
+at MirrorOfLife.Tests.WeightedPressurePlatePlayTests+<DesignatedWeightWithoutRigidbodyLatchesDoorsAndRepeatedPressNeverTogglesThem>d__16.MoveNext () [0x00114] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\WeightedPressurePlatePlayTests.cs:128
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1180" name="HeldDisabledAndSideBrushingWeightsDoNotActivateThePlate" fullname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests.HeldDisabledAndSideBrushingWeightsDoNotActivateThePlate" methodname="HeldDisabledAndSideBrushingWeightsDoNotActivateThePlate" classname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests" runstate="Runnable" seed="2054371716" result="Passed" start-time="2026-10-07 06:15:17Z" end-time="2026-10-07 06:15:18Z" duration="0.215673" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1179" name="MultipleCollidersCountOnceAndUnspecifiedWeightsCanCombineTheirMass" fullname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests.MultipleCollidersCountOnceAndUnspecifiedWeightsCanCombineTheirMass" methodname="MultipleCollidersCountOnceAndUnspecifiedWeightsCanCombineTheirMass" classname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests" runstate="Runnable" seed="1489763047" result="Passed" start-time="2026-10-07 06:15:18Z" end-time="2026-10-07 06:15:18Z" duration="0.217860" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1181" name="PlayerIsOptionalAndReturningDoorsWaitUntilEveryOpeningIsSafe" fullname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests.PlayerIsOptionalAndReturningDoorsWaitUntilEveryOpeningIsSafe" methodname="PlayerIsOptionalAndReturningDoorsWaitUntilEveryOpeningIsSafe" classname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests" runstate="Runnable" seed="1161498881" result="Passed" start-time="2026-10-07 06:15:18Z" end-time="2026-10-07 06:15:18Z" duration="0.219179" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1182" name="SideWorldPauseFreezesDetectionAndDisabledSensorReleasesNonlatchedDoor" fullname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests.SideWorldPauseFreezesDetectionAndDisabledSensorReleasesNonlatchedDoor" methodname="SideWorldPauseFreezesDetectionAndDisabledSensorReleasesNonlatchedDoor" classname="MirrorOfLife.Tests.WeightedPressurePlatePlayTests" runstate="Runnable" seed="205346413" result="Passed" start-time="2026-10-07 06:15:18Z" end-time="2026-10-07 06:15:18Z" duration="0.231098" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\M2_Route_Components_PlayMode_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

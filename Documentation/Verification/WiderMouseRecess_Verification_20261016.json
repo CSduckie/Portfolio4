@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-16",
+  "request": "Enlarge the first mouse-block recess in the adult level so the block fits more easily.",
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity",
+  "before": {
+    "recessWidth": 2.7,
+    "blockWidth": 2.7,
+    "horizontalClearancePerSide": 0
+  },
+  "after": {
+    "recessWidth": 3.2,
+    "blockWidth": 2.7,
+    "horizontalClearancePerSide": 0.25,
+    "recessMinX": 228.65,
+    "recessMaxX": 231.85,
+    "floorY": -1.1,
+    "slot": [
+      230.25,
+      -0.55,
+      40
+    ]
+  },
+  "sceneEdits": [
+    "01_UpperRoute/Upper_Base_Left Transform X position and X scale",
+    "01_UpperRoute/Upper_Base_Depression Transform X scale",
+    "01_UpperRoute/Upper_Base_Right Transform X position and X scale"
+  ],
+  "preserved": "Only those three serialized scene Transform records differ from the turn baseline. Block, slot, prefab linkage, area, other terrain, doors, books and scripts were preserved.",
+  "backup": "Level03_BeforeWiderMouseRecess_20261016.unity",
+  "validation": {
+    "requestedChange": {
+      "passed": 6,
+      "failed": 0,
+      "checks": [
+        "Real click/preview/cancel",
+        "Diagonal placement into recess",
+        "Offset snap into recess",
+        "Free placement, gravity and re-drag",
+        "Shift placement without snapping",
+        "Player walks across filled recess without jumping"
+      ]
+    },
+    "collisionProbe": "Full block at slot x offsets -0.2m / 0 / +0.2m and y+0.004m: inside area, no solid penetrations >0.001m.",
+    "report": "WiderMouseRecess_20261016_Results.json",
+    "extraContinuousRoute": {
+      "complete": false,
+      "mouseReleases": [
+        4,
+        2,
+        2
+      ],
+      "respawns": 0,
+      "climbPassed": true,
+      "stage": "First island book placement",
+      "failure": "Physical book aim missed its route projection; distance 4.64129639m.",
+      "evidence": "AdultContinuousRoute_20261017_022158",
+      "retryReport": "WiderMouseRecess_RouteRetry_20261016_Results.json",
+      "cause": "The existing island book child mesh has localPosition.x=-0.222, already present in the before-widening backup. Projected mesh offset is 0.222*7.056*2.962963=4.641280m, matching the 4.641296m failed aim assertion. The route test assumes a centered mesh. No book changes were made in this turn."
+    }
+  },
+  "screenshot": "AdultContinuousRoute_20261017_022158/02_repeated_mouse_recess.png",
+  "editor": "Level03 saved and clean, first recess selected; original play-mode/background settings restored."
+}

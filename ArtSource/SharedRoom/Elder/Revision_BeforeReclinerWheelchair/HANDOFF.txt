@@ -1,0 +1,72 @@
+Level04 老年房 / Blender 独立美术交付 / 2026-10-24
+
+目标场景：Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity。
+本交付尚未修改 Unity。由“项目功能开发”协调聊天负责备份、受保护导入和实机验收。
+
+1. 文件与设计
+源文件：ArtSource/SharedRoom/Elder/MirrorOfLife_ElderRoom.blend
+固定导出：本目录 UnityExport/（3 FBX、2 个规范化网格 JSON、3 个清单 JSON）。
+预览：Previews/Elder_Overview.png、Elder_Reading.png、Elder_Clues.png、Elder_Interior.png。
+源自正式 Templates/MirrorOfLife_RoomTemplate.blend，保留全部94个原房间网格及其网格、UV、modifier、材质；模板本身未写入。
+床和基础白桌、椅子沿用 template 原位置与原非单位缩放，仅应用整个房间的刚体变换。
+沿用奶油白/浅蓝墙、暖木地板，加入软扶手椅、格纹毯、阅读灯、茶具、书柜、窗帘、床头柜、时钟、收音机、眼镜、相框和小幅风景画。
+所有新增装饰均无新玩法；家具在此版本静态关闭，不新增柜门/抽屉E交互。
+
+2. 位置和镜子
+template native Blender → final Blender：T(-.45,3.73675,-.015) × Rz(+90°)。
+final Blender (x,depth,height) → Unity (x,height,depth)。FBX使用项目既有 -Z forward / Y up convention，保留 AssetRoot 轴转换，外层wrapper identity。
+净室内 Unity X[-6.56625,5.66625], Z[-1.172,8.6455], floorY=0, ceilingY=4.70925。
+保留原 _Room3D/FloorMirror root (0,0,8.4)、scale(1.4,1,1)。
+功能镜面中心(0,2,8.4)，尺寸6.72×3.70；装饰镜框外尺寸7.14×4.00。
+不要覆盖 Enter the mirror 物体、Renderer/Collider/LabInteractable 或任何镜子引用。
+Mirror_Surface仅Blender预览，不在静态FBX里。屋顶在游戏默认显示，Blender视口隐藏但渲染显示。
+
+3. 四个现有功能根（Unity XYZ，米）
+全部在 _Room3D/ElderSupplies 下。保留根/Body物体和组件身份、ID、脚本、Collider、根旋转/缩放、session与visual引用。
+
+ProjectionBlock_Long：(-5.85,.86,6.10)；homePosition 同步该位置。
+ProjectionBlock_Longer：(-5.85,.86,7.65)；homePosition 同步该位置。
+两块均落原白桌 topY=.80，Body/Cube及(.8,.12,.45)尺度原样，仅换材质：ELDER_ProjectionBlock_Long / ELDER_ProjectionBlock_Longer。
+保持5m / 6.25m投影、projectionScale、units、elder_projection与elder_long_block/elder_longer_block。无新增proxy。
+
+BookAnnotations：(4.95,.85,1.70)，打开批注书底Y=.80，贴门旁矮柜顶。
+InheritedBat_WalkingSupport：(4.95,.395,2.75)，复用学生阶段棒球棍，底Y=.02、顶Y=.77。
+这两个非Move根的homePosition保持原值。
+
+BookAnnotations_Mesh.json / InheritedBat_WalkingSupport_Mesh.json 是权威 Body-local Unity XYZ 网格：
+  直接构建可读Mesh，替换原 Body 的 MeshFilter.sharedMesh 和 MeshRenderer 的材质数组。
+  保留原Body组件身份、localPosition=0、rotation=identity、scale分别(.8,.10,.6)/(.17,.75,.17)。
+  保留 LabInteractable.visual 指向该原Renderer。所有新顶点在原Cube[-.5,.5]范围内。
+  书560三角，棒球棍1584三角（导出时剔除了原复用模型16个零面积三角）。无需投影proxy。
+  对应FBX仅为米制独立视觉参考，不能再直接放进已缩放Body，否则二次缩放。
+  不要再生成额外拾取物/拐杖；保持 inherited baseball_bat 的 E 装备/收起行为。
+  书保留现有四张线索截图、顺序、阅读界面和 elder_book_clue，与两块投影物分别独立。
+
+4. 出生点、支撑和交互
+旧出生点Z=-2.25在template外，建议 Explorer_Room 移到(3.85,.05,3.70)。保持角色控制器和相机参数/局部眼高，面朝室内。
+站位（根Y=.05、眼Y=1.70）：
+  Long (-4.30,.05,6.10)，Longer (-4.30,.05,7.65)，书(3.15,.05,1.70)，棍(3.8,.05,2.7)。
+镜前 X[-3.7,3.7],Z[4.3,8.3] 无实体家具；中心 X[-.8,.8],Z[2.5,8.3] 保持通畅。
+门内净通道 X[3.7,5.30],Z[3.0,4.5] 避开原门框实体，原门洞及门框不改。
+保留旧Floor Collider topY=0，只隐藏旧地面Renderer。新地板模型为纯视觉，避免重复地面碰撞。
+按 Room_Layout.json 每项 collider 字段导入；Geometry_QA中的64是高度过滤后的行走障碍数量，不是全部Collider数量。
+
+5. 退役旧灰盒与保护边界
+Room_Layout.json 已提供 retireRendererAndColliderPaths 和 retireRendererOnlyPaths。
+必须组件级处理 Dressing_Elder/MemoryBlock_0..4，LabPresentation 会重新激活 Dressing_Elder 父物体；AgeTitle也会被重写，应关旧文字Renderer。
+不要删除或关闭整个 ElderSupplies、FloorMirror、Explorer_Room、PlacementPreview。
+准确退役依据见 Documentation/Verification/ElderRoom_20261024/Runtime_Layout_Audit.txt。
+不修改2D世界、镜头参数、移动/跳跃/坡面/坠落数值、流程/继承、截图线索、其他场景或 Runtime/Data。
+Level03→04 的 baseball_bat/lighter/mouse 继承原样，不添加新打火机/鼠标拾取物。
+
+6. 核验边界
+Template_Inheritance.json / Elder_Template_QA：原template94网格保留、93个导出，模板和Adult冻结包未变。
+Geometry_QA.json：Blender评估后网格检查27项通过，四个第一命中射线、道具支撑、旧Collider包络、.3m半径保守网格连通、镜前净区通过。
+该检查不是Unity运行验收。请真实走到四物品，验证E、四页线索、5m/6.25m投影、进入/返回/推出、镜前站位与继承。
+旧测试的书本固定观察点可能落入新家具，请使用实际有效站位判断；不能为旧fixture改变功能或物理参数。
+Blender预览灯光仅用于展示，不导出灯光/相机；Unity打光由协调聊天沿现有场景策略安排。
+
+7. 可复现构建说明
+先独立打开正式template，再运行01_build_template.py；运行02_elder_decor.py的build(C,root)；02b_finishing.py；03_preview_setup.py的setup()；06_refine_reuse.py；07_bookshelf_facing.py；04_export_room.py的run()；05_geometry_qa.py。
+这些脚本含阶段重复执行断言，不能对最终源重复构建。最终源是正式交付，原模板只读。
+03_preview_setup.py的prepare(view)会临时隐藏切面墙用于Overview；完成后restore()恢复屋顶/墙渲染并保存。

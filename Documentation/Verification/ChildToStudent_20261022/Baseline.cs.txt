@@ -1,0 +1,12 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="Level1TestScene")throw new System.Exception("Level1 required");
+string folder="Documentation/Verification/ChildToStudent_20261022/";
+if(System.IO.File.Exists(folder+"Before_Level1.unity.txt"))throw new System.Exception("Baseline already exists");
+bool dirty=scene.isDirty;if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new System.Exception("Cannot save baseline");
+System.IO.File.Copy(scene.path,folder+"Before_Level1.unity.txt");
+System.IO.File.Copy("Assets/_MirrorOfLife/Scripts/Runtime/World/LevelGoal.cs",folder+"Before_LevelGoal.cs.txt");
+System.IO.File.Copy("Assets/_MirrorOfLife/Scripts/Editor/LevelOneBuilder.cs",folder+"Before_LevelOneBuilder.cs.txt");
+System.IO.File.Copy("Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity",folder+"Before_Level02.unity.txt");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var goal=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.LevelGoal>();
+var rows=new System.Collections.Generic.List<object>();foreach(var b in UnityEditor.EditorBuildSettings.scenes)rows.Add(new{path=b.path,enabled=b.enabled});
+return new{hadUnsavedChanges=dirty,goal=UnityEngine.JsonUtility.ToJson(goal),goalPosition=goal.transform.position.ToString(),tuning=UnityEditor.AssetDatabase.GetAssetPath(s.tuning),iris=UnityEditor.AssetDatabase.GetAssetPath(s.tuning.stageTransitionPrefab),close=s.tuning.stageCloseSeconds,black=s.tuning.stageBlackSeconds,open=s.tuning.stageOpenSeconds,buildScenes=rows};

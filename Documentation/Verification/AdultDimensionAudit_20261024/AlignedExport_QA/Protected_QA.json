@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "baselinePath": "Documentation/Verification/AdultDimensionAudit_20261024/AlignedExport_QA/Protected_Baseline.json",
+  "baselineSHA256": "71bbcb46ac473fdfc977bf0bc626929488b2ee0354e9eca0a9f3520ebc31732f",
+  "protectedFileCount": 20,
+  "protectedFilesUnchanged": true,
+  "protectedInventoryUnchanged": true,
+  "inputFilesStable": true,
+  "inputSHA256": {
+    "ArtSource/SharedRoom/Adult/NotebookPatch/Climb_Mesh.json": "eaa4e9e8bb64d6df6496895a4b28155a8b834ad9f465981b8815aab66dc94f14",
+    "ArtSource/SharedRoom/Adult/NotebookPatch/HANDOFF.txt": "4465af675bf8e525fcdd1576b5a34028b37904aab9364d2d4154276be5a73176",
+    "ArtSource/SharedRoom/Adult/NotebookPatch/Islands_Mesh.json": "82492372f1cd85549e473adec1577e246df6a66b3748c4796d0020c173d2c3b5",
+    "ArtSource/SharedRoom/Adult/NotebookPatch/Materials.json": "fe82623303e11e5e55148da5809e13978df7ea336c6d78f5f09b6bae95540757",
+    "ArtSource/SharedRoom/Adult/NotebookPatch/Notebook_Climb.fbx": "b376d79bc305ef491ca9f19b9c3c657b8c77cb897502e9d2c06ef8014ebbe792",
+    "ArtSource/SharedRoom/Adult/NotebookPatch/Notebook_Islands.fbx": "5802bae14028348bc5098f657afacc222470129d443dc43c554a5698214bc55a",
+    "ArtSource/SharedRoom/Adult/NotebookPatch/Notebook_Manifest.json": "ffc3c8402cab5d5b3fd2e04038292e3bfb7a6a0275112d4dfbfdd559b6e70c1a",
+    "ArtSource/SharedRoom/Adult/NotebookPatch/Reading_Notebooks.png": "407c8bf18e4971972787b947568a5e5d248badb40e39214c5a55b0af5284ff2e",
+    "ArtSource/SharedRoom/Adult/SlippersPatch/Source_Sync.json": "e5872adfd5a0276353e366e423f05c4ee3d782a09b39d5bd469eeaa7f179d85a",
+    "ArtSource/SharedRoom/Adult/UnityExport/Furniture_Animations.json": "bde80d096f5f244c7be0160e340859636a14d37fcf4bf199b06c4591403902a5",
+    "ArtSource/SharedRoom/Adult/UnityExport/Materials.json": "e40a71d01aa2a3577d34ae490aa23c997e4bf869fecca12c97bf0f73c7b9baaf",
+    "ArtSource/SharedRoom/Adult/UnityExport/Models/AdultRoom_Static.fbx": "30cbaae4cadefc03ec2a71e22e1e5ea61408770f05aac4d2393fa174cc26c5e7",
+    "ArtSource/SharedRoom/Adult/UnityExport/Models/Adult_Archive_Door_Left.fbx": "0cbc08374a2c02f6579e0b56c4db882c714e38a2ba6014d839ce59d09676873d",
+    "ArtSource/SharedRoom/Adult/UnityExport/Models/Adult_Archive_Door_Right.fbx": "6539499df5f85f7ccd53ed9a92df9c01ab6bc908cf989d51c85c2e96eec5458a",
+    "ArtSource/SharedRoom/Adult/UnityExport/Models/Adult_WorkDesk_Drawer_Lower.fbx": "8edbc3fbf0241303b914490e63bf30f02894e92a6d43b43836ec209d4f709e09",
+    "ArtSource/SharedRoom/Adult/UnityExport/Models/Adult_WorkDesk_Drawer_Upper.fbx": "eec96c1addafe3ca5baa51e5b927aae919e2294fb8e65782ef46fe16b18cb2b6",
+    "ArtSource/SharedRoom/Adult/UnityExport/Models/Pickup_mouse.fbx": "c251936829a38e0639d3629be277fb3c8b06b8434c17b501ded7d76fef743b98",
+    "ArtSource/SharedRoom/Adult/UnityExport/Models/Pickup_suitcase.fbx": "260454cc8d41249b741afde108cc3948fd48619cf778d8764abb102de11dd35b",
+    "ArtSource/SharedRoom/Adult/UnityExport/Models/Pickup_work_documents.fbx": "3feaa0d4a3f559f15a054bb63580e682b7283f67a7467a76379e1a23942d724a",
+    "ArtSource/SharedRoom/Adult/UnityExport/Room_Layout.json": "c0034cf8fb17e526c456a460ed1cfedbd0a6e0047d1ed8496252caffb5d7f352",
+    "ArtSource/SharedRoom/Adult/DimensionAlignedExport/Room_Layout.json": "92d2a5f0a0ee618eee42cd8dd303af7384ff6c21f495d02b358d86346546e0c2"
+  },
+  "newAlignedExportInspected": true,
+  "referencedNotebookPatchManifests": [
+    {
+      "manifestField": "$.notebookPatch.manifest",
+      "resolvedPath": "ArtSource/SharedRoom/Adult/NotebookPatch/Notebook_Manifest.json",
+      "entryCount": 2
+    }
+  ],
+  "normalizedNotebookReferences": [
+    {
+      "manifestField": "$.notebookPatch.manifest->entries[0].meshFile",
+      "reference": "Climb_Mesh.json",
+      "resolvedPath": "ArtSource/SharedRoom/Adult/NotebookPatch/Climb_Mesh.json",
+      "kind": "Climb",
+      "bookLocalDataUnchanged": true,
+      "changedFields": []
+    },
+    {
+      "manifestField": "$.notebookPatch.manifest->entries[1].meshFile",
+      "reference": "Islands_Mesh.json",
+      "resolvedPath": "ArtSource/SharedRoom/Adult/NotebookPatch/Islands_Mesh.json",
+      "kind": "Islands",
+      "bookLocalDataUnchanged": true,
+      "changedFields": []
+    }
+  ],
+  "notebookComparisonPolicy": "Compare original Book-local arrays/TRS/proxy fields only; do not compare or transform room/world poses against old local data.",
+  "issues": []
+}

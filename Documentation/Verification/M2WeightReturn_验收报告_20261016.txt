@@ -1,0 +1,62 @@
+学生时代重物退出镜面 / 验收报告
+日期：2026-10-16
+工程：E:/Portfolio4；Unity 6000.2.12f1
+开发方式：通过本机 Unity MCP 创建、修改脚本、编译并运行测试；子审查只读源代码及准备临时测试草稿。
+
+已确认的需求
+按Tab退出2D后，已确认放置的重物像第一关积木一样弹回3D房间，玩家需重新拾取。
+这是对此前“回房保留2D重物并冻结”的行为变更；不是继续保留原位置。
+
+实现行为
+1. 退出动画期间，已放重物仍留在2D且暂停；动画完成、房间玩家位置恢复后才交还到3D。
+2. 已落地和下落中的重物均会弹出。复用原WeightPickup_1/2/3、第一关CarryableBlock的镜口避让与向外/向上/旋转运动。
+3. 2D实例停用并从部署列表移除，对应库存由Owned变成Available。3D对准重物按E重新拾取后才能再按B使用。
+4. 沿用同一ID和缓存2D实例，重复进出与重复拾取不新增道具副本。
+5. 尚未确认的B摆放预览取消回背包；未部署的库存重物仍持有。菜单、游戏机、普通复位与重生保持各自原行为。
+6. 移走重物不会关闭已触发的永久机关门。天平再次运行时按剩余载荷计算。
+7. 源拾取物在拥有期间隐藏、停止刚体运动；不会在不可见时持续下落。
+8. 缺少对应3D拾取物，或镜口及回退位置无法容纳时，安全退回物品栏。房间内弹出物越界后回初始位置；该位置被占用则退回库存。
+
+文件梳理
+新增 Assets/_MirrorOfLife/Scripts/Runtime/Items/StudentWeightRoomPickup.cs
+  原3D拾取物包装：初始化物理、拥有时隐藏/冻结、镜面弹出、房间越界恢复。
+修改 Assets/_MirrorOfLife/Scripts/Runtime/Items/WeightInventoryController.cs
+  Awake自动注册房间源物；EjectPlacedWeights在退出提交时批量交还；保留2D实例缓存。
+修改 Assets/_MirrorOfLife/Scripts/Runtime/Core/SessionState.cs
+  ReturnToWorld仅允许Owned→Available；不会恢复已交付物品，也不重复库存条目。
+修改 Assets/_MirrorOfLife/Scripts/Runtime/Core/GameSession.cs
+  Room切换提交点调用批量交还，并显示重新拾取提示。
+新增 Assets/_MirrorOfLife/Tests/PlayMode/M2WeightRoomReturnPlayTests.cs
+  正式Level02原拾取物/真实重物prefab、真实Tab动画与E射线拾取、重复往返、永久门、边界回收。
+修改 Tests/EditMode/StateRuleTests.cs
+  库存交还、再拾取、克隆独立与永久交付保护。
+修改 Tests/PlayMode/WeightInventoryPlayTests.cs、LevelTwoRoutePlayTests.cs、LevelTwoMechanismPlayTests.cs
+  更新旧“回房冻结保留”语义和源物配置断言，保留菜单/游戏机暂停与机关回归。
+更新 Documentation/Level02_使用说明.txt、Level02_文件索引.txt。
+未修改关卡场景、预制体、通用CarryableBlock、角色碰撞体或摄像机配置；源物包装在运行开始时自动注册。
+
+验证记录
+最终EditMode：41/41通过，0失败、0跳过，包含新增库存交还规则测试。
+首次新增场景专项：5/5通过，0失败、0跳过。
+最终新增场景专项：6/6通过，包含越界且供给位置被占用的安全回收；0失败、0跳过。
+相关PlayMode回归：74/74通过，0失败、0跳过。涵盖物品栏重物、第二关机关与路线、天平、压力板、行李箱、第一关镜面弹出、物品栏分组、学生终点及跨阶段交接。
+最新证据共覆盖80项PlayMode和41项EditMode，合计121项唯一测试通过。
+74项相关回归完成后，仅补齐了房间重物越界且回退点被占用的处理；随后重跑6项受影响专项及全部41项EditMode。
+最终Unity控制台0错误、0警告，无编译错误。已恢复接手时的Level03非运行场景，场景无未保存修改，后台运行关闭，输入焦点与Play Mode选项恢复。已通知中年任务释放共享编辑器。
+
+证据（同目录）
+M2WeightReturn_EditMode_20261016_Results.json / .xml
+M2WeightReturn_FirstPlayMode_20261016_Results.json / .xml
+M2WeightReturn_RegressionPlayMode_20261016_Results.json / .xml
+M2WeightReturn_FinalEditMode_20261016_Results.json / .xml
+M2WeightReturn_FinalPlayMode_20261016_Results.json / .xml
+
+人工验收步骤
+1. 打开正式Level02并Play，3D对准粉色重物按E拾取，进镜。
+2. 按B，WASD移到玩家旁边，左键确认；可同时放下多只，也可在一只下落时退出。
+3. 按Tab，观察退出动画结束后重物从镜面向房间弹出，2D部署数量归零。
+4. 不重新拾取就入镜：已弹出的重物不能直接B使用；房间内重新按E拾取后才可再次部署。
+5. 用重物压开永久门再退出：重新进入2D后，门仍保持开启。
+
+范围说明
+本轮为功能自动化及场景回归，未生成独立Windows发布包，也未重新执行整个工程的全部测试。

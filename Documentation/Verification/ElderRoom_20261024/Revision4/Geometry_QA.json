@@ -1,0 +1,568 @@
+{
+  "revision": 4,
+  "scope": "Fresh Blender evaluated geometry, declared imported collider meshes, conservative AABB capsule walk graph and ray-vs-original-box. Unity execution is still required.",
+  "passed": true,
+  "issues": [],
+  "checks": [
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.63705307081563,
+        "furnitureDistance": 1.8889073133468628,
+        "furniture": "WritingDesk_Top"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long bottom on desk .8",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.63705307081563,
+        "furnitureDistance": 1.8889076709747314,
+        "furniture": "WritingDesk_Top"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer bottom on desk .8",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.8735084055255335,
+        "furnitureDistance": 2.107696771621704,
+        "furniture": "Elder_Reuse_Child_GameCabinet_Body"
+      }
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport first ray reaches original collider before imported furniture",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.6115042275563238,
+        "furnitureDistance": null,
+        "furniture": null
+      }
+    },
+    {
+      "check": "Spawn standing capsule conservative horizontal clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorReturn standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorNear standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "WheelchairViewingPoint standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "RockingChairViewingPoint standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "ComputerDeskViewingPoint standing capsule conservative clearance",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Long connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/ProjectionBlock_Longer connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/BookAnnotations connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorReturn connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "MirrorNear connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "WheelchairViewingPoint connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "RockingChairViewingPoint connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "ComputerDeskViewingPoint connected to spawn in conservative 10cm walk grid",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Reserved area clear: mirror",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Reserved area clear: central_approach",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Reserved area clear: door_approach",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "BookAnnotations visual contained in original collider",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": -0.38999998569488525,
+          "y": -0.049999989569187164,
+          "z": -0.2849999964237213
+        },
+        "maximumUnity": {
+          "x": 0.3936839699745178,
+          "y": 0.02182551473379135,
+          "z": 0.2849999964237213
+        },
+        "centerUnity": {
+          "x": 0.0018419921398162842,
+          "y": -0.014087237417697906,
+          "z": 0.0
+        },
+        "sizeUnity": {
+          "x": 0.7836839556694031,
+          "y": 0.07182550430297852,
+          "z": 0.5699999928474426
+        }
+      }
+    },
+    {
+      "check": "InheritedBat_WalkingSupport visual contained in original collider",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": -0.033260032534599304,
+          "y": -0.375,
+          "z": -0.03279983624815941
+        },
+        "maximumUnity": {
+          "x": 0.033260032534599304,
+          "y": 0.3749999403953552,
+          "z": 0.03280031308531761
+        },
+        "centerUnity": {
+          "x": 0.0,
+          "y": -2.9802322387695312e-08,
+          "z": 2.384185791015625e-07
+        },
+        "sizeUnity": {
+          "x": 0.06652006506919861,
+          "y": 0.7499999403953552,
+          "z": 0.06560014933347702
+        }
+      }
+    },
+    {
+      "check": "Open clue book sits exactly on cabinet top",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "No duplicate functional mirror in static export",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Roof renders by default",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Desk tabletop both horizontal dimensions increased exactly 20%",
+      "passed": true,
+      "data": {
+        "before": {
+          "minimumUnity": {
+            "x": -6.370829105377197,
+            "y": 0.7299999594688416,
+            "z": 5.622401714324951
+          },
+          "maximumUnity": {
+            "x": -5.385228633880615,
+            "y": 0.800000011920929,
+            "z": 8.148001670837402
+          },
+          "centerUnity": {
+            "x": -5.878028869628906,
+            "y": 0.7649999856948853,
+            "z": 6.885201692581177
+          },
+          "sizeUnity": {
+            "x": 0.985600471496582,
+            "y": 0.0700000524520874,
+            "z": 2.525599956512451
+          }
+        },
+        "after": {
+          "minimumUnity": {
+            "x": -6.3708295822143555,
+            "y": 0.7299999594688416,
+            "z": 5.117281913757324
+          },
+          "maximumUnity": {
+            "x": -5.188108444213867,
+            "y": 0.800000011920929,
+            "z": 8.148001670837402
+          },
+          "centerUnity": {
+            "x": -5.779469013214111,
+            "y": 0.7649999856948853,
+            "z": 6.632641792297363
+          },
+          "sizeUnity": {
+            "x": 1.1827211380004883,
+            "y": 0.0700000524520874,
+            "z": 3.030719757080078
+          }
+        }
+      }
+    },
+    {
+      "check": "Desk top remains at .80m",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Desk chair has at least 10cm from enlarged table edge",
+      "passed": true,
+      "data": 0.11486101150512695
+    },
+    {
+      "check": "All four functional positions and home policies unchanged from revision1",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Wheelchair collider aggregate covers complete visible envelope including footrests/push handles",
+      "passed": true,
+      "data": {
+        "visible": {
+          "minimumUnity": {
+            "x": -6.448538780212402,
+            "y": -9.835062764196323e-10,
+            "z": 2.9060001373291016
+          },
+          "maximumUnity": {
+            "x": -5.140159606933594,
+            "y": 1.096713662147522,
+            "z": 3.8940000534057617
+          },
+          "centerUnity": {
+            "x": -5.794349193572998,
+            "y": 0.5483568305820079,
+            "z": 3.4000000953674316
+          },
+          "sizeUnity": {
+            "x": 1.3083791732788086,
+            "y": 1.0967136631310281,
+            "z": 0.9879999160766602
+          }
+        },
+        "colliders": {
+          "minimumUnity": {
+            "x": -6.448538780212402,
+            "y": -9.835062764196323e-10,
+            "z": 2.9060001373291016
+          },
+          "maximumUnity": {
+            "x": -5.140159606933594,
+            "y": 1.096713662147522,
+            "z": 3.8940000534057617
+          },
+          "centerUnity": {
+            "x": -5.794349193572998,
+            "y": 0.5483568305820079,
+            "z": 3.4000000953674316
+          },
+          "sizeUnity": {
+            "x": 1.3083791732788086,
+            "y": 1.0967136631310281,
+            "z": 0.9879999160766602
+          }
+        }
+      }
+    },
+    {
+      "check": "Wheelchair wheels touch finished floor",
+      "passed": true,
+      "data": -9.835062764196323e-10
+    },
+    {
+      "check": "Wheelchair stays at least 25cm clear of bed",
+      "passed": true,
+      "data": 1.1842491626739502
+    },
+    {
+      "check": "Elder_RockingChair_Root fits outside mirror corridor and inside wall",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": 3.8480000495910645,
+          "y": 0.0,
+          "z": 6.375
+        },
+        "maximumUnity": {
+          "x": 4.851999759674072,
+          "y": 1.1998969316482544,
+          "z": 7.925000190734863
+        },
+        "centerUnity": {
+          "x": 4.349999904632568,
+          "y": 0.5999484658241272,
+          "z": 7.150000095367432
+        },
+        "sizeUnity": {
+          "x": 1.0039997100830078,
+          "y": 1.1998969316482544,
+          "z": 1.5500001907348633
+        }
+      }
+    },
+    {
+      "check": "Recliner removed and replaced by rocking chair",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Rocking chair has compact footprint without recliner legrest",
+      "passed": true,
+      "data": 1.5500001907348633
+    },
+    {
+      "check": "Wheelchair parked against left wall with 8-20cm rear clearance",
+      "passed": true,
+      "data": 0.1177112197875978
+    },
+    {
+      "check": "Wheelchair front faces into room (+X)",
+      "passed": true,
+      "data": [
+        1.0,
+        -4.371138828673793e-08,
+        0.0
+      ]
+    },
+    {
+      "check": "Rocking chair has two curved wooden rocking rails",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Elder_RockingChair_CurvedRunner_-1 rests on floor and is collidable",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": 3.884999990463257,
+          "y": 0.0,
+          "z": 6.375
+        },
+        "maximumUnity": {
+          "x": 3.9649999141693115,
+          "y": 0.22626058757305145,
+          "z": 7.925000190734863
+        },
+        "centerUnity": {
+          "x": 3.924999952316284,
+          "y": 0.11313029378652573,
+          "z": 7.150000095367432
+        },
+        "sizeUnity": {
+          "x": 0.07999992370605469,
+          "y": 0.22626058757305145,
+          "z": 1.5500001907348633
+        }
+      }
+    },
+    {
+      "check": "Elder_RockingChair_CurvedRunner_1 rests on floor and is collidable",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": 4.734999656677246,
+          "y": 0.0,
+          "z": 6.375
+        },
+        "maximumUnity": {
+          "x": 4.815000057220459,
+          "y": 0.22626058757305145,
+          "z": 7.925000190734863
+        },
+        "centerUnity": {
+          "x": 4.7749998569488525,
+          "y": 0.11313029378652573,
+          "z": 7.150000095367432
+        },
+        "sizeUnity": {
+          "x": 0.08000040054321289,
+          "y": 0.22626058757305145,
+          "z": 1.5500001907348633
+        }
+      }
+    },
+    {
+      "check": "Elder_RockingChair_Root avoids solid intersection with Elder_Bookshelf",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Elder_RockingChair_Root avoids solid intersection with Elder_TeaTable_Root",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Elder_RockingChair_Root avoids solid intersection with Elder_FloorLamp_Root",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Computer desk has exactly one reused tabletop",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Computer desk tabletop is 78cm high",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": 0.9749998450279236,
+          "y": 0.731249988079071,
+          "z": -0.9500000476837158
+        },
+        "maximumUnity": {
+          "x": 3.2249999046325684,
+          "y": 0.7800000309944153,
+          "z": -0.14999951422214508
+        },
+        "centerUnity": {
+          "x": 2.099999874830246,
+          "y": 0.7556250095367432,
+          "z": -0.5499997809529305
+        },
+        "sizeUnity": {
+          "x": 2.2500000596046448,
+          "y": 0.04875004291534424,
+          "z": 0.8000005334615707
+        }
+      }
+    },
+    {
+      "check": "Computer desk tabletop is 2.25m wide and .80m deep",
+      "passed": true,
+      "data": {
+        "x": 2.2500000596046448,
+        "y": 0.04875004291534424,
+        "z": 0.8000005334615707
+      }
+    },
+    {
+      "check": "Computer desk clears front-wall skirting",
+      "passed": true,
+      "data": -0.9500000476837158
+    },
+    {
+      "check": "Computer chair wheels rest on floor",
+      "passed": true,
+      "data": {
+        "minimumUnity": {
+          "x": 1.6836910247802734,
+          "y": -1.094719426220081e-09,
+          "z": 0.2515670359134674
+        },
+        "maximumUnity": {
+          "x": 2.5163090229034424,
+          "y": 1.3991423845291138,
+          "z": 1.048431634902954
+        },
+        "centerUnity": {
+          "x": 2.100000023841858,
+          "y": 0.6995711917171972,
+          "z": 0.6499993354082108
+        },
+        "sizeUnity": {
+          "x": 0.832617998123169,
+          "y": 1.3991423856238332,
+          "z": 0.7968645989894867
+        }
+      }
+    },
+    {
+      "check": "Computer chair stays outside main route",
+      "passed": true,
+      "data": 1.048431634902954
+    },
+    {
+      "check": "New computer furniture avoids all pre-existing solid imported meshes",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Computer has no duplicated mirror-feed surface or binding",
+      "passed": true,
+      "data": null
+    }
+  ],
+  "walkGridReachableCells": 7231,
+  "standingHeightObstacleCount": 170,
+  "declaredMeshColliderCount": 184,
+  "unityTested": false
+}

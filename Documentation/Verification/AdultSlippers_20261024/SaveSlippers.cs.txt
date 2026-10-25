@@ -1,0 +1,7 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var report=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/AdultSlippers_20261024/Protection_Current.json"));
+if(!(bool)report["passed"] || UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity")throw new System.Exception("Not ready to save");
+var cm=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Transform>(true)).Single(t=>UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(t).targetObjectId==3364004969250127145UL);
+var live=cm.localPosition;var rot=cm.localRotation;cm.localPosition=new UnityEngine.Vector3(0,1.6999999f,-2.25f);cm.localRotation=UnityEngine.Quaternion.identity;
+UnityEditor.Undo.FlushUndoRecordObjects();if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new System.Exception("Save failed");cm.localPosition=live;cm.localRotation=rot;
+return new {saved=true,dirty=scene.isDirty,scene=scene.path};

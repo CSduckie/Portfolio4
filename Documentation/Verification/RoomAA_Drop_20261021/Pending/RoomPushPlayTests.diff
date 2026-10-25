@@ -1,0 +1,261 @@
+--- a/Assets/_MirrorOfLife/Tests/PlayMode/RoomPushPlayTests.cs
++++ b/Assets/_MirrorOfLife/Tests/PlayMode/RoomPushPlayTests.cs
+@@ -20,6 +20,7 @@
+         private Keyboard keyboard;
+         private Key[] requestedKeys=new Key[0];
+         private int inputFrames;
++        private Vector2 dynamicMove;
+         private GameTuning temporaryTuning,originalTuning;
+         [UnitySetUp] public IEnumerator Setup()
+         {
+@@ -48,7 +49,10 @@
+             var eye=new GameObject("View");eye.transform.SetParent(actor.transform,false);
+             eye.transform.localPosition=new Vector3(0,1.55f,0);
+             motor=actor.AddComponent<RoomMotor>();motor.session=session;motor.view=eye.transform;
+-            keyboard=InputSystem.AddDevice<Keyboard>();requestedKeys=new Key[0];inputFrames=0;
++            motor.pushDynamicBlocks=session.room.pushDynamicBlocks;
++            motor.pushLowBlocksBeforeStep=session.room.pushLowBlocksBeforeStep;
++            motor.blockPushForce=session.room.blockPushForce;motor.blockPushMaxSpeed=session.room.blockPushMaxSpeed;
++            keyboard=InputSystem.AddDevice<Keyboard>();requestedKeys=new Key[0];inputFrames=0;dynamicMove=Vector2.zero;
+             InputSystem.onBeforeUpdate+=PushInput;InputSystem.onAfterUpdate+=SelectKeyboard;
+             Physics.SyncTransforms();yield return null;
+         }
+@@ -75,7 +79,10 @@
+         private void SelectKeyboard()
+         {
+             if(keyboard!=null && InputState.currentUpdateType==InputUpdateType.Dynamic)
+-            { keyboard.MakeCurrent();inputFrames++; }
++            {
++                keyboard.MakeCurrent();inputFrames++;
++                dynamicMove=session!=null && session.input!=null ? session.input.Move : Vector2.zero;
++            }
+         }
+         private IEnumerator Press(Key key)
+         {
+@@ -120,7 +127,8 @@
+             else position.z=bounds.min.z-controller.radius-.07f;
+             controller.enabled=false;controller.transform.position=position;controller.enabled=true;Physics.SyncTransforms();
+         }
+-        private IEnumerator WalkAgainst(Vector3 direction,int frames)
++        // Explicit Controller.Move exercises the legacy collision callback, not the low-block input sweep.
++        private IEnumerator MoveThroughControllerCallback(Vector3 direction,int frames)
+         {
+             for(int i=0;i<frames;i++)
+             {
+@@ -129,18 +137,88 @@
+                 yield return new WaitForFixedUpdate();
+             }
+         }
+-        private IEnumerator AssertNoPush(CarryableBlock block,int frames=6)
+-        {
+-            block.Body.linearVelocity=Vector3.zero;
+-            Vector3 start=block.Body.position;Approach(block,Vector3.right);
+-            yield return WalkAgainst(Vector3.right,frames);
++        private string MoveInputDiagnostic(Key key,string phase,string context,int confirmed)
++        {
++            return phase+" ["+context+"] key="+key+", inputFrames="+inputFrames+", confirmedFrames="+confirmed+
++                ", dynamicMove="+dynamicMove+", liveMove="+session.input.Move+
++                ", keyDown="+(keyboard!=null && keyboard[key].isPressed)+
++                ", testKeyboardCurrent="+(Keyboard.current==keyboard)+
++                ", keyboards="+InputSystem.devices.OfType<Keyboard>().Count();
++        }
++        private IEnumerator WaitForReleasedMove(Key key,string context)
++        {
++            requestedKeys=new Key[0];
++            int observed=inputFrames,stableFrames=0;
++            float deadline=Time.realtimeSinceStartup+5f;
++            while(stableFrames<2 && Time.realtimeSinceStartup<deadline)
++            {
++                yield return null;
++                if(inputFrames==observed) continue;
++                observed=inputFrames;
++                stableFrames=dynamicMove.sqrMagnitude<.0001f ? stableFrames+1 : 0;
++            }
++            Assert.GreaterOrEqual(stableFrames,2,MoveInputDiagnostic(key,"Move did not release",context,stableFrames));
++        }
++        private IEnumerator WalkWithMoveInput(Key key,int frames,string context="movement")
++        {
++            Vector2 expected=key==Key.D ? Vector2.right : Vector2.up;
++            yield return WaitForReleasedMove(key,context+" / before press");
++            requestedKeys=new[]{key};
++            int initialFrames=inputFrames,observed=inputFrames,heldFrames=0;
++            float deadline=Time.realtimeSinceStartup+5f;
++            try
++            {
++                // Count only actual matching Dynamic samples. Startup latency is not held input.
++                // Retain a physics step per confirmed sample so faster render rates do not shorten the push.
++                while(heldFrames<frames && Time.realtimeSinceStartup<deadline)
++                {
++                    yield return null;
++                    if(inputFrames==observed) continue;
++                    observed=inputFrames;
++                    if(Vector2.Dot(dynamicMove,expected)>.99f)
++                    {
++                        heldFrames++;
++                        yield return new WaitForFixedUpdate();
++                    }
++                    else heldFrames=0;
++                }
++                Assert.Greater(inputFrames,initialFrames,"The input system must actually process the held key.");
++                Assert.GreaterOrEqual(heldFrames,frames,MoveInputDiagnostic(key,"Move did not remain active",context,heldFrames));
++            }
++            finally { requestedKeys=new Key[0]; }
++            yield return WaitForReleasedMove(key,context+" / after release");
++            yield return new WaitForFixedUpdate();
++        }
++        private IEnumerator IdleWithNoInput(int frames)
++        {
++            requestedKeys=new Key[0];
++            for(int i=0;i<frames;i++)
++            {
++                yield return null;
++                yield return new WaitForFixedUpdate();
++            }
++            Assert.Less(session.input.Move.sqrMagnitude,.0001f);
++        }
++        private static void AssertNoHorizontalPush(CarryableBlock block,Vector3 start)
++        {
+             Assert.Less(Vector2.Distance(new Vector2(start.x,start.z),
+                 new Vector2(block.Body.position.x,block.Body.position.z)),.015f,"Blocked modes must not apply a hidden horizontal impulse.");
+             Assert.Less(new Vector2(block.Body.linearVelocity.x,block.Body.linearVelocity.z).magnitude,.02f);
+         }
++        private IEnumerator AssertNoPush(CarryableBlock block,int frames=6)
++        {
++            block.Body.linearVelocity=Vector3.zero;
++            Vector3 start=block.Body.position;Approach(block,Vector3.right);
++            yield return MoveThroughControllerCallback(Vector3.right,frames);
++            AssertNoHorizontalPush(block,start);
++            Approach(block,Vector3.right);
++            yield return WalkWithMoveInput(Key.D,frames);
++            AssertNoHorizontalPush(block,start);
++        }
+         [UnityTest] public IEnumerator ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem()
+         {
+             Assert.AreEqual(.2f,controller.stepOffset,.001f);
++            Assert.IsTrue(motor.pushLowBlocksBeforeStep,"Level1 must explicitly enable low-block pushing.");
+             foreach(var template in new[]{squareTemplate,triangleTemplate})
+             {
+                 var block=Block(template);
+@@ -148,24 +226,48 @@
+                 yield return new WaitForFixedUpdate();yield return null;
+                 Vector3 direction=template==squareTemplate ? Vector3.right : Vector3.forward;
+                 Approach(block,direction);Vector3 start=block.Body.position;
+-                yield return WalkAgainst(direction,24);
+-                Assert.Greater(Vector3.Dot(block.Body.position-start,direction),.12f,"Real CharacterController collision must push the "+template.name+".");
++                yield return WalkWithMoveInput(template==squareTemplate ? Key.D : Key.W,24);
++                Assert.Greater(Vector3.Dot(block.Body.position-start,direction),.12f,"Real movement input must push the "+template.name+".");
+                 Assert.LessOrEqual(new Vector2(block.Body.linearVelocity.x,block.Body.linearVelocity.z).magnitude,motor.blockPushMaxSpeed+.05f);
+                 Assert.AreEqual(start.y,block.Body.position.y,.04f,"Horizontal pushing must preserve resting height.");
+                 Assert.AreEqual(CarryableBlockState.Dynamic,block.State);Assert.IsFalse(block.Body.isKinematic);
+                 block.gameObject.SetActive(false);Object.Destroy(block.gameObject);
+             }
+         }
++        [UnityTest] public IEnumerator ActualRotatedSmallSquareMovesWhenTheRoomCapsuleWalksIntoIt()
++        {
++            Assert.IsTrue(motor.pushLowBlocksBeforeStep,"Level1 must explicitly enable low-block pushing.");
++            var block=Block(squareTemplate);
++            Quaternion rotation=Quaternion.Euler(35,25,45);
++            block.transform.rotation=rotation;block.Body.rotation=rotation;
++            Physics.SyncTransforms();
++            block.Body.position+=Vector3.up*(.015f-ActiveColliderBounds(block).min.y);
++            Physics.SyncTransforms();
++            Assert.AreEqual(RigidbodyConstraints.FreezeRotation,block.Body.constraints);
++            yield return new WaitForFixedUpdate();yield return null;
++            Approach(block,Vector3.right);Vector3 start=block.Body.position;
++            yield return WalkWithMoveInput(Key.D,24);
++            Assert.Greater(block.Body.position.x-start.x,.12f,"Real movement input must push an arbitrarily rotated small square.");
++            Assert.LessOrEqual(new Vector2(block.Body.linearVelocity.x,block.Body.linearVelocity.z).magnitude,motor.blockPushMaxSpeed+.05f);
++            Assert.AreEqual(start.y,block.Body.position.y,.04f,"Horizontal pushing must preserve the rotated block's resting height.");
++            Assert.AreEqual(CarryableBlockState.Dynamic,block.State);Assert.IsFalse(block.Body.isKinematic);
++        }
+         [UnityTest] public IEnumerator PushForceRespectsMassAndCapsSpeedWithoutReplacingVerticalVelocity()
+         {
+             var light=Block(squareTemplate,PlaneZ);var heavy=Block(squareTemplate,PlaneZ+4);
+             light.Body.useGravity=false;heavy.Body.useGravity=false;
+             light.Body.mass=1;heavy.Body.mass=8;motor.blockPushMaxSpeed=.8f;
++            // Keep the real small meshes, but raise them to the capsule's straight side so this
++            // separate test exercises the shared callback/FixedUpdate impulse queue directly.
++            light.Body.position+=Vector3.up*.8f;heavy.Body.position+=Vector3.up*.8f;
+             light.Body.linearVelocity=Vector3.up*.1f;heavy.Body.linearVelocity=Vector3.up*.1f;
+-            yield return null;
+-            Approach(light,Vector3.right);controller.Move(Vector3.right*.2f);
+-            Approach(heavy,Vector3.right);controller.Move(Vector3.right*.2f);
+-            yield return new WaitForFixedUpdate();yield return null;
++            Physics.SyncTransforms();yield return null;
++            for(int pulse=0;pulse<2;pulse++)
++            {
++                Approach(light,Vector3.right);controller.Move(Vector3.right*.2f);
++                Approach(heavy,Vector3.right);controller.Move(Vector3.right*.2f);
++                yield return new WaitForFixedUpdate();yield return null;
++            }
+             float lightSpeed=light.Body.linearVelocity.x,heavySpeed=heavy.Body.linearVelocity.x;
+             Assert.Greater(lightSpeed,0f);Assert.Greater(heavySpeed,0f);
+             Assert.LessOrEqual(lightSpeed,.81f);
+@@ -179,13 +281,48 @@
+             var bounds=ActiveColliderBounds(block);
+             controller.enabled=false;controller.transform.position=new Vector3(bounds.center.x,bounds.max.y+.03f,bounds.center.z);controller.enabled=true;
+             Physics.SyncTransforms();Vector3 start=block.Body.position;
+-            for(int i=0;i<16;i++)
+-            {
+-                yield return null;controller.Move(Vector3.down*.08f);yield return new WaitForFixedUpdate();
+-            }
++            // RoomMotor.Update supplies gravity; there is no synthetic Controller.Move or movement key.
++            yield return IdleWithNoInput(16);
+             Assert.IsTrue(controller.isGrounded);
+             Assert.Less(Vector3.Distance(start,block.Body.position),.005f);
+             Assert.Less(block.Body.linearVelocity.magnitude,.005f,"Gravity-only capsule contact must not inject any push impulse.");
++        }
++        [UnityTest] public IEnumerator LowBlocksAreNotPushedByMoveInputWhenTheSceneOptInIsOff()
++        {
++            var block=Block(squareTemplate);block.Body.useGravity=false;
++            motor.pushLowBlocksBeforeStep=false;
++            Approach(block,Vector3.right);Vector3 start=block.Body.position;
++            yield return WalkWithMoveInput(Key.D,24);
++            AssertNoHorizontalPush(block,start);
++        }
++        [UnityTest] public IEnumerator MoveInputCannotPushALowBlockThroughAStaticWall()
++        {
++            Assert.IsTrue(motor.enabled && session.RoomInputActive && motor.pushLowBlocksBeforeStep,
++                "The wall must block an otherwise enabled low-block input sweep.");
++            var block=Block(squareTemplate);block.Body.useGravity=false;
++            var bounds=ActiveColliderBounds(block);
++            var wall=GameObject.CreatePrimitive(PrimitiveType.Cube);wall.name="RoomPush_ForwardBlocker";
++            wall.transform.SetParent(fixture.transform);
++            wall.transform.position=new Vector3(bounds.min.x-.04f,.8f,bounds.center.z);
++            wall.transform.localScale=new Vector3(.04f,1.6f,2f);
++            Physics.SyncTransforms();
++            Approach(block,Vector3.right);Vector3 start=block.Body.position;
++            yield return WalkWithMoveInput(Key.D,24);
++            AssertNoHorizontalPush(block,start);
++        }
++        [UnityTest] public IEnumerator WalkingOffABlockDoesNotKickTheSupportingBlock()
++        {
++            var block=Block(squareTemplate);block.Body.useGravity=false;
++            var bounds=ActiveColliderBounds(block);
++            controller.enabled=false;
++            controller.transform.position=new Vector3(bounds.center.x,bounds.max.y+.03f,bounds.center.z);
++            controller.enabled=true;Physics.SyncTransforms();
++            yield return IdleWithNoInput(8);Assert.IsTrue(controller.isGrounded);
++            Vector3 start=block.Body.position,actorStart=controller.transform.position;
++            yield return WalkWithMoveInput(Key.D,16);
++            Assert.Greater(controller.transform.position.x-actorStart.x,.12f,"The actor must actually walk off its support.");
++            Assert.Less(Vector3.Distance(start,block.Body.position),.005f);
++            Assert.Less(block.Body.linearVelocity.magnitude,.005f,"Walking off must not kick the block under the feet.");
+         }
+         [UnityTest] public IEnumerator HeldPlacingSuspendedAndEntryFrozenBlocksCannotBePushed()
+         {
+@@ -199,9 +336,13 @@
+                 else if(state==2) block.Suspend();
+                 else block.FreezeForEntry();
+                 Vector3 start=block.Body.position;Approach(bounds,Vector3.right);
+-                yield return WalkAgainst(Vector3.right,6);
++                yield return MoveThroughControllerCallback(Vector3.right,6);
+                 Assert.IsTrue(block.Body.isKinematic);
+                 Assert.Less(Vector3.Distance(start,block.Body.position),.005f,"Only ordinary dynamic room blocks may move.");
++                Approach(bounds,Vector3.right);
++                yield return WalkWithMoveInput(Key.D,6,"carryable state="+state);
++                Assert.IsTrue(block.Body.isKinematic);
++                Assert.Less(Vector3.Distance(start,block.Body.position),.005f,"Actual movement input must not push held, placing, suspended or entry-frozen blocks.");
+             }
+         }
+         [UnityTest] public IEnumerator DisabledPushAndSideModeCannotApplyPhysicalPushes()

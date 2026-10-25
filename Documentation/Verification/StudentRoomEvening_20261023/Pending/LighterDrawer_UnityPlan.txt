@@ -1,0 +1,91 @@
+打火机放入哑铃柜左下抽屉：Unity 实现草案（2026-10-23）
+定点安装草案已按最终 FBX/清单核对并离线编译。本代理未操作 live Unity/Blender，未修改 Assets；主代理已安装 runtime 并验证 Unity 编译，Editor 草案待主代理审核安装。
+
+一、沿用现有行为和明确边界
+1. 左抽屉独立 id：Drawer_GameCabinet_Left。面对柜子时的左下抽屉就是原 Child_GameCabinet_Drawer_00，闭合世界根位置约 (-4.445534, 0.341480, -3.681226)。右抽屉不改；两个电脑桌抽屉不改。
+2. 沿用 AnimatedRoomFurniture + LabInteractable(kind=Open) + Animator(IsOpen) 的 E 开关路径，年龄 mask=2、doorRole=None、pairedDoor=null、stageLinks=[]。不新增输入系统。
+3. 沿用已验证的 Closed → Opening → OpenIdle → Closing 控制器模式及真实导出动画。IsOpen 是“希望打开”布尔值，不代表动画已经打开；只有 IsOpen=true、Animator 已初始化、当前状态为 OpenIdle 且不在 transition 才允许拾取。
+4. 碰撞保持原真实箱体：前、后、两侧、底板加拉手共六个 mesh collider，符合最终清单及原柜子碰撞；托盘仅装饰，无单独 Rigidbody。移动部件全部归 Motion；不在房间 StaticRoom 保留重叠的旧左抽屉或旧托盘。
+5. 保留唯一原 _Room3D/StudentSupplies/GameLighter 的 GameObject、LabInteractable、根 BoxCollider、全部 StudentVisual 及其材质。只改变父级/柜内局部位置、homePosition，并增加可选的抽屉门控组件。不要实例化第二个 lighter，不修改 itemId、ageMask、session、拾取外观或其他六个库存物。
+
+二、Blender/Unity 交接契约
+建议新独立清单 SupplyCabinet_Drawer.json；不要将第三抽屉塞进现有 Drawer_Animations.json（其当前集成器明确只接受两个电脑抽屉）。
+模型 Models/Drawer_GameCabinet_Left.fbx；内部：
+  AssetRoot
+    Motion
+      [原前/后/底/左侧/右侧板、拉手、移动托盘等逐项mesh]
+      PickupAnchor_Lighter [EMPTY，仅锚点，不含真实打火机几何]
+动画 take：StudentSupply_Drawer_Left_Open、StudentSupply_Drawer_Left_Close。
+  - 默认闭合；Motion 初始 localPosition=0；只让 Motion 做平移。
+  - 建模已确认世界位移沿 +X 0.32 m；最终清单/FBX须实际匹配。
+  - Open 起点=Close 终点；Open 终点=Close 起点；非循环，无缩放/旋转变化，无其他家具或锚点自身动画曲线。
+  - 建模已确认 Open/Close 各 0.625 s；最终 durationSeconds 要与 FBX take 时长一致。
+  - 保留 AssetRoot 的 FBX 轴转换；不要为追求Unity local +X而错误旋转整个柜子。
+清单需提供：schemaVersion、id、sourceRoot、model、motionPath、openTake、closeTake、durationSeconds、travelUnity、闭合 wrapper positionUnity/rotationUnity/scaleUnity、closedBoundsUnity、逐mesh sourceName/exportPath/collider、锚点 exportPath/localPosition/localRotation/localScale 和闭合世界 position/rotation、打开世界 position/rotation。
+锚点固定路径为 AssetRoot/Motion/PickupAnchor_Lighter；其 pose 代表原 GameLighter 根（视觉底部），不是模型几何中心。
+  - 当前 lighter 本体高 0.12 m，局部 bounds y=[0,0.12]，宽约0.0473、厚约0.0295 m。
+  - 提供锚点朝向；Unity保持原 GameLighter localScale=1。不能通过放大缩小打火机迎合抽屉。
+  - 托盘上表面到打火机根底部留约 0.002 m；关抽屉时整个 lighter 都处于箱体内部，不穿底/侧/背板，顶部不碰上层隔板。
+  - 打开后从房间内正常站位能看见并射线点到 lighter；建议放在抽屉靠前的中部，不挤进把手或前板。
+  - 托盘随 Motion，真实打火机不烘入静态 FBX/抽屉 FBX；Unity现有唯一功能物体替代它。
+同时交付：精确移除的旧左抽屉 mesh/empty 清单；旧上层 StudentV2_LighterTray 的移除/移动清单；Room_Layout.json 中lighter闭合位置与锚点一致；源/导出SHA。其余静态房间、右抽屉、三个哑铃、电脑抽屉和屏幕保持不变。
+
+三、建议层级与资产归类
+场景新独立容器：_Room3D/_StudentRoom_Model/AnimatedSupplyCabinet/Drawer_GameCabinet_Left/AssetRoot/Motion。
+保留现有 AnimatedDrawers 容器及其两只电脑抽屉完全不变，避免旧 SyncContents/Integrate 的两子节点约束冲突。
+新 prefab：Assets/_MirrorOfLife/Prefabs/Rooms/Student/AnimatedDrawers/PF_Student_Drawer_GameCabinet_Left.prefab。
+新动画/controller：Assets/_MirrorOfLife/Art/StudentRoom/AnimatedDrawers/Animations|Controllers/Drawer_GameCabinet_Left_*。
+新 runtime：Assets/_MirrorOfLife/Scripts/Runtime/Interaction/DrawerContainedPickup.cs。
+新定点 editor：Assets/_MirrorOfLife/Scripts/Editor/StudentSupplyCabinetDrawerIntegration.cs。
+可复用旧集成器的 PrepareModel/Extract/ValidateEndpoints/Pose/BuildController/BuildPrefab 算法，使用独立id和manifest验证；不要直接调用 StudentComputerDrawerIntegration.Integrate()，它会替换两电脑抽屉容器。
+
+四、最小运行组件与拾取门控
+新增 DrawerContainedPickup 只挂在现有 GameLighter 上。序列化字段：
+  requiredDrawer: 新 Motion 上 AnimatedRoomFurniture
+  pickupAnchor: 新 PickupAnchor_Lighter
+  collectedParent: 原 _Room3D/StudentSupplies
+  storedLocalPosition/Rotation/Scale: 安装时记录，通常为0/identity/原scale
+  openIdleStateName: OpenIdle（使用同一既有控制器约定）
+只读属性：IsConfigured、IsDrawerAccessible、CanAcquire(RoomInteractor)、当前是否仍在抽屉内，供验证读取。
+IsDrawerAccessible 必须 fail closed：组件/抽屉/Animator启用、session同属、锚点确实在该Motion下、IsOpen=true、Animator已初始化、当前 OpenIdle、不在 transition。绑定缺失/关闭/正在开合都不可拾取。
+CanAcquire 另外核对同一个session、RoomInputActive、玩家未摆放、物品Available和允许年龄。接近距离/第一射线命中继续由现有 RoomInteractor 负责。
+
+LabInteractable 仅添加可选组件分支，无此组件的现有所有物品行为完全不变：
+ A. Prompt 的 Acquire 分支：若有门控组件但抽屉未就绪，显示“先打开抽屉”。
+ B. Interact 的 Acquire case、State.Acquire 调用前：若 gate != null && !gate.CanAcquire(user)，提示并 return false。
+ C. Refresh 的根 collider.enabled 最终条件增加 gate == null || gate.IsDrawerAccessible；库存不可用时照旧禁用。渲染器仍只受 Available 控制，不因关抽屉而假隐藏。
+必须有 B 的硬门控：单纯关闭 Collider 不够，LabInteractable.Refresh 在 session.Notify 时可能重启碰撞，外部调用 Interact 也可能绕过射线。必须同时有 C，避免隔着缝隙出现物品提示或射线目标。
+新组件在 Start/状态事件及自然 LateUpdate 观察可拾取条件变化；仅在门控/库存状态改变时调用一次现有 Refresh，不每帧修改动画。IsOpen变为false时，既有家具TryInteract会立即session.Notify，拾取立即锁住；Opening完成进入OpenIdle后由自然帧开启。
+不增大射线距离，不屏蔽柜体碰撞，不穿墙搜索物品，不依赖 Rigidbody/动力学让小打火机偶然跟随。
+
+五、跟随、脱离及重置语义
+Available：原 GameLighter 作为 pickupAnchor 子物体，保存柜内局部 pose，自然跟随 Motion。
+Owned/Delivered：由现有 SessionState 管理库存，原 Renderer/Collider 隐藏；新组件把原 GameLighter 脱离到 collectedParent（worldPositionStays=true），不再跟随抽屉。仍是同一个对象，不销毁重建，不创建手持替身。
+如未来合法 ReturnToWorld 将该物品恢复 Available：同一原物体重新挂回锚点，恢复存储局部 pose；如果抽屉关闭，继续无法射线拾取。当前 lighter 没有掉落玩法，不新增掉落输入。
+homePosition 在安装时设为锚点闭合世界根位置；不得每帧写成抽屉打开位置。LabInteractable 对 Acquire 从不按 homePosition 传送，所以跟随必须靠父级/锚点，不能靠 homePosition 驱动。
+R/回检查点保持现有语义：CheckpointService.ResetCurrentPuzzle 重置未完成 WorldLink/投影，不清空inventory，也没有重置家具Animator。未拿时仍在该抽屉；已拿时不重生、不重复入库，不因Notify重新显示。无需为这项需求修改CheckpointService或强行关全部柜门。
+入镜/出镜不改变lighter所有权；新场景冷启动从闭合抽屉开始，已有跨关库存带lighter时隐藏且脱离。应测试关闭DomainReload的连续两轮Play，防止事件残留。
+
+六、安装前/后保护与最小验收
+安装：核对用户已授权的精确FBX/清单SHA → 导入单个新drawer并点更新StaticRoom删除旧重复mesh → 创建新独立prefab/controller/clips → 绑定scene session → 找到唯一原lighter并记录原instance IDs/碰撞/材质 → 挂锚点、设置closed home、加门控 → 保存正式Level02。
+本轮保护基线：Documentation/Verification/StudentRoomEvening_20261023/BeforeContentsRevision/Unity_Baseline.json，包含已完成的傍晚灯光/天花板matte，不能退回旧光照。
+已只读核验此基线：旧左抽屉有6个启用MeshCollider（Front、Back、Base、Side_-1、Side_1、Pull），都在 Child_GameCabinet_Drawer_00.001 分支；柜体Body和MidShelf各有独立MeshCollider；右抽屉另有6个，必须保留。StaticRoom下唯一独立BoxCollider是Student_WindowSafetyCollider，未发现柜前Box挡板，但安装后仍要枚举所有静态Collider确认。
+删除/替换旧左抽屉时必须同步去除它的6个旧Collider及可能的prefab orphan overrides；仅隐藏Renderer不合格。新抽屉五面及拉手共6个真实Collider取代它们；保留柜体Body、MidShelf、右抽屉和窗口碰撞。打开后验证第一射线命中不再是旧static front/pull，不得禁用整个柜体。
+未授权差异一律失败：2D、镜子/RT/监视器、相机、玩家、其他六道具、右抽屉、两电脑抽屉、原材质/灯光；当前主任务灯光变更应使用本次集成前新基线保护，不能拿旧灯光快照误判。
+真实输入：闭合时对柜前按E只打开抽屉，lighter仍Available；开合中多次E不获得；OpenIdle后正常瞄准lighter按E → Owned只出现1次、所有其子Renderer及Collider禁用、离开anchor；关闭再开无残影/复制品。单独再跑未拾取开/关往返，证明打火机和托盘全程随动、右抽屉不动。
+专项行为测试应覆盖：直接调用lighter.Interact也不能在Closed/Opening/Closing获得；OpenIdle才可成功；Notify/Refresh不能重启关闭状态的Collider；R/镜子往返后不重生；fresh session配置闭合正常。
+帧/物理检查：新抽屉位移与manifest一致，至少观察一个中间帧；前/底/两侧/背真实碰撞完整；所有closed/open pose中的打火机/托盘不穿板。最终edit干净保存、零console错误和missing scripts，清理临时QA。
+
+七、最终交付兼容与验证（2026-10-23）
+SupplyCabinet_Drawer.json SHA256：c2c4d92d7c116a1eb54b8647c889969db66920cd457be742ed0c6b43c68ec95e。
+Drawer_GameCabinet_Left.fbx SHA256：3ad0fd1862c0bc2d9e3a1082750430622da911e67ebecfe27946413b0b457dde。
+最终 pickupAnchor 与 removedStaticExportPaths 位于 drawers[0] 下；安装器通过小型附加字段解析器读取，旧顶层形式仅为兼容 fallback，不改变既有 DrawerSpec。
+权威 objects 共8项：7个 mesh + EMPTY PickupAnchor_Lighter。只在内存复制的 helper 输入排除 EMPTY 记录；FBX 空锚点保留并验证仅 Transform、无子物体。保留6个已声明 collider（含原拉手），不修改源文件或 SHA。
+BuildPrefab 的 displayName 在内存设为“储物柜左侧抽屉”，避免既有电脑抽屉 helper 的默认文本。
+闭合几何用每个 MeshFilter 的实际 vertices 乘 localToWorldMatrix 后计算 world tight bounds，不能合并 Renderer.bounds（旋转拉手会产生膨胀的 AABB）。安装报告记录顶点数、min/max、8声明/7mesh/6collider 和适配 policy。
+OfflineCompile/Editor.rsp 已在当前项目引用下编译 StudentSupplyCabinetDrawerIntegration.cs.txt，退出码0，无诊断；此为离线编译结果，运行验收由主代理通过 Unity MCP 执行。
+
+八、已观测 FBX EMPTY 轴补偿与中断恢复
+首次运行实际测得锚点世界 rotation = manifest.closedRotationUnity × Rx90；位置和 scale 正确。新 prefab 的 EMPTY anchor 允许仅在匹配该已观测关系时，把 rotation 改为 manifest 值并保存。该对象必须只有 Transform、无子级；不改 FBX/mesh/其他 Transform，后续原姿态与实际顶点 bounds 校验继续执行。
+入口新增可选参数 resumeGeneratedAssets=false。失败回滚留下完整 prefab/controller/4 clips 时，可显式传 true；只允许该 ID 的完整六资产集合，要求7个mesh来自权威drawerFBX、无已绑定pickup gate、动画仅有Motion Transform曲线；依旧要求Level02已保存、无AnimatedSupplyCabinet、原lighter未改。不会删除资产，不覆盖既有电脑抽屉。
+轴补偿版本已再次离线编译，exit 0，无诊断；由主代理安装后通过MCP验证。

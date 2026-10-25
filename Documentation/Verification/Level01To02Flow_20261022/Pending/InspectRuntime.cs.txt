@@ -1,0 +1,24 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var all = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+var session = all.SelectMany(t => t.GetComponents<MirrorOfLife.GameSession>()).Single();
+if (!session.HasStarted || session.State == null) throw new System.InvalidOperationException("Wait for session Start.");
+System.Func<UnityEngine.Vector3,Newtonsoft.Json.Linq.JArray> vec = v => new Newtonsoft.Json.Linq.JArray(v.x,v.y,v.z);
+System.Func<UnityEngine.Transform,string> path = t => { var list = new System.Collections.Generic.List<string>(); for(var q=t;q!=null;q=q.parent)list.Add(q.name); list.Reverse(); return string.Join("/",list.ToArray()); };
+var room = new Newtonsoft.Json.Linq.JArray();
+foreach(var p in all.SelectMany(t=>t.GetComponents<MirrorOfLife.LabInteractable>())) {
+ var solids=p.GetComponentsInChildren<UnityEngine.Collider>(true).Where(c=>c.enabled&&c.gameObject.activeInHierarchy&&!c.isTrigger).ToArray();
+ room.Add(new Newtonsoft.Json.Linq.JObject { ["path"]=path(p.transform), ["name"]=p.displayName, ["id"]=p.itemId, ["kind"]=p.kind.ToString(), ["position"]=vec(p.transform.position), ["active"]=p.gameObject.activeInHierarchy,
+ ["solids"]=new Newtonsoft.Json.Linq.JArray(solids.Select(c=>new Newtonsoft.Json.Linq.JObject { ["path"]=path(c.transform),["center"]=vec(c.bounds.center),["size"]=vec(c.bounds.size) })) });
+}
+var side = new Newtonsoft.Json.Linq.JArray();
+var origin = MirrorOfLife.SideInteractor.InteractionOrigin(session);
+foreach(var p in all.SelectMany(t=>t.GetComponents<MirrorOfLife.SideInteractable>())) {
+ var sw=p as MirrorOfLife.LevelSwitch;
+ side.Add(new Newtonsoft.Json.Linq.JObject { ["path"]=path(p.transform),["position"]=vec(p.InteractionPosition),["distance"]=UnityEngine.Vector3.Distance(origin,p.InteractionPosition),["radius"]=p.interactionRadius,["canInteract"]=p.CanInteract(session),["switchOn"]=sw!=null?(Newtonsoft.Json.Linq.JToken)sw.IsOn:Newtonsoft.Json.Linq.JValue.CreateNull() });
+}
+var ri=session.room.GetComponent<MirrorOfLife.RoomInteractor>();
+UnityEngine.RaycastHit hit;
+bool ray=UnityEngine.Physics.Raycast(ri.view.transform.position,ri.view.transform.forward,out hit,session.tuning.interactionDistance,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore);
+return new Newtonsoft.Json.Linq.JObject { ["scene"]=scene.name,["mode"]=session.State.Mode.ToString(),["roomPosition"]=vec(session.room.transform.position),["eye"]=vec(ri.view.transform.position),["rayHit"]=ray?path(hit.collider.transform):null,
+ ["sidePosition"]=vec(session.side.transform.position),["sideOrigin"]=vec(origin),["sideSupport"]=session.side.SupportCollider!=null?path(session.side.SupportCollider.transform):null,
+ ["checkpoint"]=vec(session.checkpoints.CurrentPosition),["respawns"]=session.checkpoints.RespawnCount,["sideTargets"]=side,["roomTargets"]=room,["mirror"]=path(session.transition.mirrorSurface),["message"]=session.Message }.ToString(Newtonsoft.Json.Formatting.Indented);

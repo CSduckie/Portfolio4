@@ -1,0 +1,42 @@
+Student room revision — source QA, final post-correction pass
+
+Independent background Blender 5.2.3 LTS, 82_RevisionGeometryOnly.py.
+Main source contains 1302 objects and all seven pickup IDs.
+SHA-256 before/after: 31fda739063ad57e3525315c30c50c6445009a43ee0aade4c93146c598e72724.
+Source was read only; no save, live Blender, Unity, or Assets operation occurred.
+Detailed evidence: Blender_RevisionGeometryQA.json.
+
+RESULT: all specified SOURCE GEOMETRY checks pass after the owner's tray-normal correction.
+Final rerun also includes 05_finish_surface_normals.py corrections to screen mountain
+faces and the old archive/file closed meshes. The 82 script criteria are unchanged.
+This rerun refreshes only source geometry/hash evidence; it does not repeat Unity QA.
+
+- All seven pickups have zero evaluated BVH surface intersections with other
+  export-relevant room/prop meshes. The lighter's cabinet-body AABB candidate is
+  expected: it sits inside the cabinet envelope, with no actual triangle crossing.
+- Three dumbbells: two actual endplate contact groups each, all supported by
+  Child_GameCabinet_Body with approximately 1.99 mm gap. Local X long axis follows
+  cabinet depth, and normal resting height is .22 m. No handle-centre void was used.
+- Suitcase: four actual caster contact groups, each supported by Floor_OakPlanks
+  with approximately 1.99 mm gap. No empty case-centre probe was used.
+- Lighter: inside Child_GameCabinet_Root envelope, top .40736 m below cabinet top.
+  Nine actual bottom probes hit StudentV2_LighterTray at Z=.693010; lighter bottom
+  Z=.695 gives approximately 1.99 mm gap. There is no geometric penetration.
+  Tray top normals are now (0,0,1); all nine probes pass the upward-support guard.
+  The owner corrected the newly authored cube normals and generator before this
+  rerun. The QA support-name whitelist explicitly includes LighterTray.
+- Violin case: bottom Z=.017 above Floor_OakPlanks by approximately 1.99 mm,
+  no evaluated external surface intersections. It sits beside the bed with .206 m
+  X gap between bed max X and case min X. Dust visibility still needs Unity imagery.
+- Console and baseball bat have correct real bottom support and no intersections.
+
+Initial failure evidence is retained in Blender_RevisionGeometryQA_InitialTrayNormalIssue.json.
+That initial version had inward cube winding in 04_revise_student_room.py. The
+owner recalculated seven new cabinet-content mesh normals and corrected the source
+helper. The QA tool itself never changes source normals or saves the source.
+Complete_Room and viewport mesh evaluation are temporarily enabled only in this
+background process, avoiding the hidden-roof stale identity-matrix evaluation issue.
+
+Scope limits: source geometry proves support/intersections, not imported collider
+behavior, real camera reach, E input, natural returned-object pushing, or 2D isolation.
+Those remain separate entries in Acceptance_Results.txt and RootQA_Checklist.txt.

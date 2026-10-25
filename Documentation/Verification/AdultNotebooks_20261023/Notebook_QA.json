@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "scope": "File-only normalized mesh JSON and preview FBX checks; no Unity import/runtime validation.",
+  "issueCount": 0,
+  "issues": [],
+  "entries": [
+    {
+      "kind": "Climb",
+      "vertices": 19008,
+      "triangles": 6336,
+      "submeshes": [
+        {
+          "material": "ADULT_ProjectionBook_Climb",
+          "triangles": 88
+        },
+        {
+          "material": "ADULT_Paper",
+          "triangles": 88
+        },
+        {
+          "material": "ADULT_Walnut",
+          "triangles": 112
+        },
+        {
+          "material": "ADULT_PaperEdge",
+          "triangles": 168
+        },
+        {
+          "material": "ADULT_Ink",
+          "triangles": 5748
+        },
+        {
+          "material": "ADULT_Navy",
+          "triangles": 132
+        }
+      ],
+      "strictCubeContainment": true,
+      "bottomNormalizedY": -0.5,
+      "finiteUnitNormals": true,
+      "normalLengthMaxError": 1.110343919030754e-07,
+      "normalizedBounds": {
+        "min": [
+          -0.5,
+          -0.5,
+          -0.4999999701976776
+        ],
+        "max": [
+          0.4999999701976776,
+          -0.16428571939468384,
+          0.4999999701976776
+        ]
+      },
+      "physicalSizeMeters": [
+        0.5249999843537808,
+        0.02819999957084656,
+        0.3849999770522118
+      ],
+      "worldBoundsMaxError": 2.861022947442393e-07,
+      "previewFbxTriangles": 6336,
+      "previewFbxSizeMeters": [
+        0.5250000059604645,
+        0.028200027420572926,
+        0.38499999460143725
+      ],
+      "originalBookLocalPosition": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "Islands",
+      "vertices": 19008,
+      "triangles": 6336,
+      "submeshes": [
+        {
+          "material": "ADULT_ProjectionBook_Islands",
+          "triangles": 88
+        },
+        {
+          "material": "ADULT_Paper",
+          "triangles": 88
+        },
+        {
+          "material": "ADULT_Walnut",
+          "triangles": 112
+        },
+        {
+          "material": "ADULT_PaperEdge",
+          "triangles": 168
+        },
+        {
+          "material": "ADULT_Ink",
+          "triangles": 5748
+        },
+        {
+          "material": "ADULT_Navy",
+          "triangles": 132
+        }
+      ],
+      "strictCubeContainment": true,
+      "bottomNormalizedY": -0.5,
+      "finiteUnitNormals": true,
+      "normalLengthMaxError": 1.110343919030754e-07,
+      "normalizedBounds": {
+        "min": [
+          -0.5,
+          -0.5,
+          -0.4999999701976776
+        ],
+        "max": [
+          0.4999999701976776,
+          -0.16428571939468384,
+          0.4999999701976776
+        ]
+      },
+      "physicalSizeMeters": [
+        0.5249999843537808,
+        0.02819999957084656,
+        0.3849999770522118
+      ],
+      "worldBoundsMaxError": 4.5013427740769885e-07,
+      "previewFbxTriangles": 6336,
+      "previewFbxSizeMeters": [
+        0.5250000059604645,
+        0.028200027420572926,
+        0.38499999460143725
+      ],
+      "originalBookLocalPosition": [
+        -0.222,
+        0,
+        0
+      ]
+    }
+  ],
+  "geometryIdenticalBetweenNotebooks": true,
+  "onlyPrimaryMaterialDiffers": true,
+  "frozenRev4ElevenFilesUnchanged": true,
+  "patchFilesStableDuringAudit": true,
+  "sha256": {
+    "Climb_Mesh.json": "eaa4e9e8bb64d6df6496895a4b28155a8b834ad9f465981b8815aab66dc94f14",
+    "HANDOFF.txt": "4465af675bf8e525fcdd1576b5a34028b37904aab9364d2d4154276be5a73176",
+    "Islands_Mesh.json": "82492372f1cd85549e473adec1577e246df6a66b3748c4796d0020c173d2c3b5",
+    "Materials.json": "fe82623303e11e5e55148da5809e13978df7ea336c6d78f5f09b6bae95540757",
+    "Notebook_Climb.fbx": "b376d79bc305ef491ca9f19b9c3c657b8c77cb897502e9d2c06ef8014ebbe792",
+    "Notebook_Islands.fbx": "5802bae14028348bc5098f657afacc222470129d443dc43c554a5698214bc55a",
+    "Notebook_Manifest.json": "ffc3c8402cab5d5b3fd2e04038292e3bfb7a6a0275112d4dfbfdd559b6e70c1a",
+    "Reading_Notebooks.png": "407c8bf18e4971972787b947568a5e5d248badb40e39214c5a55b0af5284ff2e"
+  },
+  "projectionCondition": "The approved active identity child with the ORIGINAL Cube MeshFilter preserves the original projection convex hull because every new visible vertex lies inside that Cube. Child must have no Renderer/Collider/scripts; original Book TRS including Islands localX -.222 stays unchanged.",
+  "authoritativeUnityInput": "Use mesh JSON directly as Book-local XYZ; never rescale/axis-convert it again or substitute raw preview FBX mesh."
+}

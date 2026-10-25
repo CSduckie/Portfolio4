@@ -1,0 +1,48 @@
+{
+    "mode": "Level1Audit_20261008_RespawnAndContact",
+    "result": "Failed(Child)",
+    "passed": 6,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.LevelOneCheckpointObstructionRegressionPlayTests.GroundedOnConfirmedRampMustNotRespawnInsideThatRampAtAuthoredCheckpoint",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests.BubbleDoorTopAndConfirmedSquareCanReachDoorRightWithoutSwitchOrRespawn",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests.NpcKeepsWandWhileRequiredSwitchesAreClosed_InteractionIsolationOnly",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneFlushPlacementGravityPlayTests.DefaultTriangleConfirmedFlushWithTheRealSecondIslandKeepsItsSupport",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneFlushPlacementGravityPlayTests.SquareConfirmedFlushWithTheRealDoorPlatformKeepsItsSupport",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.SafeRespawnRegressionPlayTests.FullySealedCheckpointFromVoidReturnsToSamePlaneStageStartOnceAndKeepsSavedCheckpoint",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.SafeRespawnRegressionPlayTests.ObstructedCheckpointUnderLowRoofUsesNearbyGroundWithoutTeleportingOntoRoof",
+            "result": "Failed",
+            "message": "  Expected: True\r\n  But was:  False\r\n"
+        }
+    ]
+}

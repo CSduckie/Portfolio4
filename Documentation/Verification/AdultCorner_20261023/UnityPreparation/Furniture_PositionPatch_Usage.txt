@@ -1,0 +1,128 @@
+Adult furniture revision 3 -> revision 4: minimum safe update
+2026-10-23. Prepared offline; this agent did not invoke Unity/Blender or edit Assets.
+
+POST-DIAGNOSTIC ACCEPTANCE CORRECTION
+The original native-imported-versus-generated 128-frame equality premise was incorrect for the existing door
+quaternion animation pipeline. Root's actual diagnostic found up to 1.863145 degrees during door motion,
+including after making a fresh transient clip through the exact original production Extract method. The 8 new
+production extractions have precisely identical bindings and all 332 key records (time/value/tangents/weights/
+modes) to the retained clips. The protected 16 animation and 4 controller asset bytes remain unchanged from
+revision3. Both door endpoints agree; all drawer samples agree. This establishes that revision4 placement does
+not introduce a production animation change. The exact Unity internal source of transient-versus-persistent
+sampling is not established and is not represented as solved.
+The replacement probe therefore asserts exact extracted curve data + protected original asset/meta hashes +
+48 world endpoints, reports 128 samples only as finite, asserts unchanged original equality tolerances on
+64 drawer samples, and reports the other 64 door samples as diagnostics only (not equivalence PASS).
+No production clip is regenerated, no tolerance is enlarged, and no previous failed diagnostic is overwritten.
+
+Conclusion
+Existing 16 generated .anim clips, 4 .controller assets and all runtime interactions can remain unchanged.
+Both drawer wrappers move from z=5.8150000572 to z=7.8299999237 (delta 2.0149998665).
+Use the final manifest position directly (x also has a 9.54e-7 export rounding difference).
+Lower closed = (-4.0249991417, .3050000072, 7.8299999237).
+Upper closed = (-4.0249991417, .6750000119, 7.8299999237).
+Drawer yaw remains -90 degrees, world opening travel +X .4. Do not change local Motion or AssetRoot.
+Both archive doors are unchanged in position, rotation, meshes, local transforms and every animation channel.
+
+Offline evidence
+Furniture_Delta_Evidence.json was generated from old imported Assets FBX versus frozen source rev4 FBX.
+All four exact model path sets, 49 mesh geometry payloads and material assignments are identical.
+All 8 actual FBX Open/Close Motion tracks, including full key times/values/attributes, are exactly identical.
+The lower/upper drawer FBXs have static child translations differing by at most 4.768371582e-7.
+Their corresponding constant FBX child channels differ by the same export rounding. Existing Extract discards
+all constant channels outside Motion, so this does not require new generated animation clips.
+The existing prefabs contain cloned transforms with direct references to FBX Mesh subassets; they are not
+nested FBX model instances. Retaining the old cloned child transforms is acceptable within the existing .001
+endpoint/bounds validation tolerance, and avoids broad hierarchy/controller rewrites.
+All takes remain frame 0..15 at 24 fps, length .625 seconds.
+Local FBX varying channels: Left door Z rotation 0 -> -105.0000076; right 0 -> +105.0000076;
+drawers Y translation 0 -> -.400000006. Close takes reverse these endpoints.
+After retained AssetRoot axis conversion and wrapper yaw, the drawer world opening is +X .4.
+
+Important condition before a position-only update
+All four re-exported FBXs changed internal Model and Geometry IDs. Unity imported Mesh localFileID stability
+cannot be established by offline source names alone. Preserve each FBX .meta and importer/remaps, reimport,
+then check all old MeshFilter.sharedMesh and MeshCollider.sharedMesh references against the freshly imported
+model at the exact manifest exportPath. A non-null but mismatched mesh also fails this check.
+If they resolve correctly, no mesh rebind is necessary. If not, stop the position-only flow; root must authorize
+the bounded reference update described below. This is a concrete source-ID change, not a hypothetical concern.
+
+Read-only Unity probe draft
+AdultCornerFurnitureProbe.cs.txt may be installed by root via Unity MCP into an appropriate Editor directory.
+Call before positions are changed:
+  AdultCornerFurnitureProbe.Validate(GameObject.Find("_Room3D/_AdultRoom_Model").transform, false)
+It requires frozen rev4 source manifest SHA and four imported FBX byte hashes. It checks individual part prefabs,
+assembly nested prefabs and scene wrappers: 147 MeshFilter refs, 36 collider refs (49/12 across three representations).
+On preview copies only it applies prospective final wrapper poses and validates 48 world endpoint samples via
+the existing public AdultRoomFurnitureIntegration.ValidateEndpoints. It invokes the same production Extract in
+memory, requires 8 exact extracted curve sets/332 key records, and protects all original 20 animation/controller
+assets and their .meta SHA. It checks all 128 sampled poses for finiteness and checks 64 drawer samples at the
+original tolerances. The 64 door intermediate samples are reported diagnostically, never as matching samples.
+All transient clips and preview copies are destroyed afterward.
+It does not call BuildAndAttach/RebuildAndAttach, mutate a live scene, import, save, or regenerate any resource.
+This draft has been source-reviewed only; compilation and actual probe execution belong to root's Unity MCP.
+
+Exact position-only write set
+1. Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_WorkDesk_Drawer_Lower.prefab
+   Change only its root Transform.position to the lower closedTransformUnity.positionUnity.
+2. Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_WorkDesk_Drawer_Upper.prefab
+   Change only its root Transform.position to the upper closedTransformUnity.positionUnity.
+3. Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab
+   Change the root wrapper position overrides for:
+     Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower
+     Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper
+4. Loaded formal Level03: same two wrappers under
+   _Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/...
+   Update/record only the necessary position prefab overrides, preserving runtime components, session bindings,
+   outline configuration, room localizer and all other scene content.
+
+Why include individual part prefabs?
+Scene plus assembly positions alone will work for the current assembly, but each part prefab currently stores its
+old world placement as its default root transform. Updating the two canonical part roots prevents future direct
+instantiation from returning to the old desk. This does not require changing either archive-door prefab.
+
+Minimal root-side operation recipe (reviewable snippet; use existing rollback wrapper)
+  var manifest = JsonUtility.FromJson<AdultRoomFurnitureIntegration.Manifest>(File.ReadAllText(sourceManifest));
+  foreach (var spec in manifest.parts.Where(p => p.kind == "translation")) {
+      string path = prefabDirectory + "/PF_" + spec.id + ".prefab";
+      var contents = PrefabUtility.LoadPrefabContents(path);
+      try {
+          contents.transform.position = spec.closedTransformUnity.positionUnity;
+          PrefabUtility.SaveAsPrefabAsset(contents, path); // original path and .meta/GUID
+      } finally { PrefabUtility.UnloadPrefabContents(contents); }
+  }
+  // Load the one existing assembly after the part saves; set those two wrapper positions explicitly because
+  // assembly already contains old root position overrides. SaveAsPrefabAsset at original assembly path.
+  // Then set/record the two scene wrapper positions (Undo.RecordObjects first). Do not apply all overrides.
+
+Root transaction requirements
+Before any write, preserve exact bytes and .meta of the three allowed prefab paths and capture their GUIDs;
+record the two live wrapper poses and a scoped Unity Undo group. Compare current generated resources to
+GeneratedAssets_BeforePositionPatch.json; reject unexpected changes instead of overriding them.
+The expected source manifest is SHA256 bde80d096f5f244c7be0160e340859636a14d37fcf4bf199b06c4591403902a5.
+Source freeze is Export_Freeze_Rev4.json. Do not run the old strict-revision3 RebuildAndAttach.
+Keep all 16 clips, 4 controllers, 2 archive-door prefabs byte-identical and every generated .meta/GUID intact.
+On failure revert only scoped scene modifications and restore the exact three captured prefab byte files; force
+reimport only those paths. No recursive deletes, asset recreation, broad scene regeneration or whole-root replacement.
+Recheck all protected generated hashes after successful writes; Unity may serialize nested property changes,
+so inspect the three allowed prefab diffs and reject unrelated controller/component/renderer changes.
+
+Conditional mesh rebind only if the probe fails reference checks after FBX reimport
+Do not regenerate animation assets or replace gameplay objects. For each affected part prefab, map the exact
+manifest exportPath to its newly imported MeshFilter.sharedMesh. Assign that Mesh to the old same-path
+MeshFilter and to a same-path MeshCollider only where collider="mesh". Retain material refs and transforms.
+This expands the allowed prefab write set from the two drawers to whichever of all four part prefabs really
+have changed/unresolved Mesh refs. Root must record those exact mesh-reference exceptions in baseline QA.
+Reload assembly and scene dependency state, recheck references, and require the probe before position saves.
+Mesh updates may propagate automatically to instances; do not blanket-apply other prefab overrides.
+
+After positions are applied
+Call AdultCornerFurnitureProbe.Validate(roomRoot, true). Require all 147 mesh references, 36 collider refs,
+8 exact production-extracted curve sets, unchanged 20 original animation/controller assets/meta, 128 finite
+samples, 64 matching drawer samples and 48 world endpoints. Door mid-motion differences remain explicitly
+reported only. Require room meshes still 49 and colliders12 per
+furniture instance, drawers independent, archive pair reciprocal, ageMask4, Chinese labels and thin outline intact.
+In Play Mode use real E to open and close lower then upper drawer; each travels toward room +X .4 and the
+other stays closed. Use E on each archive-door target and verify both doors open/close together.
+Check desk fit at closed and open positions, player access in the corner, and no new collider obstruction.
+Exit Play Mode, save only after successful validation, then compare all protected scene/gameplay baselines.

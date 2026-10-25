@@ -1,0 +1,43 @@
+{
+    "mode": "Unity",
+    "result": "Failed(Child)",
+    "passed": 5,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.FinalSegmentUsesProjectedDescentBatDoorAndRequiredHandoverToReachEnd",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.LowerEntrySegmentUsesTwoRealProjectionPlacementsToDescendAndCrossTheCutout",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.MouseRampSegmentRejectsOutsideAndCancelThenWalksTheConfirmedRotatedRamp",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.OriginalSpawnToEndReusesPhysicalProjectionsAndScreenDragsRampWithoutTeleportJumpOrRespawn",
+            "result": "Failed",
+            "message": "The authored side camera did not settle before projection placement."
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.OriginalSpawnUsesRoomBatAndBookThenWalksAcrossUpperProjectionToLowerEntryWithoutJumping",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.RealScreenMouseCancelsThenPlacesTheRotatedRampAndAllowsWalkingAcrossIt",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!="Level1TestScene")throw new System.Exception("Level1 required");
+var folder="Documentation/Verification/ChildTownRevision_20261022/Pending/";
+var mapping=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(folder+"NoHighFall_SourceHashes.json"));
+using(var sha=System.Security.Cryptography.SHA256.Create()) {
+ foreach(var name in new[]{"Age_Child_Level01.asset.txt","LevelOneGridBuilder.cs.txt"}) {
+  var row=mapping[name];var target=(string)row["source"];
+  var current=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(target))).Replace("-","");
+  if(current!=(string)row["source_sha256"]&&current!=(string)row["pending_sha256"])throw new System.Exception("Changed outside task: "+target);
+  var draft=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(folder+name))).Replace("-","");
+  if(draft!=(string)row["pending_sha256"])throw new System.Exception("Unexpected draft: "+name);
+ }
+}
+foreach(var name in new[]{"Age_Child_Level01.asset.txt","LevelOneGridBuilder.cs.txt"})System.IO.File.Copy(folder+name,(string)mapping[name]["source"],true);
+System.IO.File.Copy(folder+"ChildTownPlayabilityRevision.cs.txt","Assets/_MirrorOfLife/Scripts/Editor/ChildTownPlayabilityRevision.cs",true);
+System.IO.File.Copy(folder+"LevelOneNoHighFallPlayTests.cs.txt","Assets/_MirrorOfLife/Tests/PlayMode/LevelOneNoHighFallPlayTests.cs",true);
+System.IO.File.Copy(folder+"ChildTownRevisionPlayTests.cs.txt","Assets/_MirrorOfLife/Tests/PlayMode/ChildTownRevisionPlayTests.cs",true);
+UnityEditor.AssetDatabase.Refresh();
+return "Imported Level1 profile, builder persistence, incremental town pass and regression tests via MCP.";

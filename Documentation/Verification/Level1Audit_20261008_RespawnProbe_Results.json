@@ -1,0 +1,18 @@
+{
+    "mode": "Level1Audit_20261008_RespawnProbe",
+    "result": "Failed(Child)",
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.SafeRespawnRegressionPlayTests.ObstructedCheckpointUnderLowRoofUsesNearbyGroundWithoutTeleportingOntoRoof",
+            "result": "Failed",
+            "message": "  Obstruction fixture: shapeHeight=1.28, radius=0.25, actorBounds=Center: (251.00, 1.70, 40.00), Extents: (0.25, 0.64, 0.25), cubeBounds=Center: (261.50, 1.50, 40.00), Extents: (0.50, 0.50, 0.30), snapshot=True, safe=(261.00, 1.06, 40.00), depth=6.656168E-43\r\n  Expected: True\r\n  But was:  False\r\n"
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+Student room lighting draft — 2026-10-22
+
+File: StudentRoomLighting.cs
+Editor helper, no automatic execution. Compile into an Editor context, then call:
+MirrorOfLife.EditorDrafts.StudentRoomLighting.Apply(studentArtRoot, sevenPickupVisualRoots, runtimeMirrorSurfaceRenderer)
+
+Inputs: active imported Student art Transform beneath _Room3D; all seven independent
+pickup VISUAL Transforms (not the gameplay roots if they include original proxy art);
+the pre-existing gameplay mirror's Surface Renderer. The method never saves the scene.
+
+Isolation: rendering-layer INDEX 2, numeric mask 4. Receiver masks become oldMask | 4,
+so existing Default mask 1 becomes 5. New lights use rendering mask 4 exclusively.
+Their GameObject culling mask is the union of supplied visual layers, currently Default.
+No GameObject layer / TagManager / camera / Cinemachine / renderer-data / pipeline
+asset / RenderSettings / material changes. The actual mirror Renderer is excluded.
+
+The window glass was intentionally excluded from the export. The method instead
+derives its aperture center from Wall_West_BelowWindow and Wall_West_AboveWindow
+Renderer bounds. Current exported source center: (-5.07675, 2.0205, 3.75375).
+If a glass Renderer is later imported, only its cast-shadow flag is switched off.
+The roof must be present and is enabled with shadow casting.
+
+Four realtime lights are created under _Room3D/_StudentRoomLighting:
+- Warm west-window spot uses the verified current Level1 daylight sun parameters.
+- Cool window-side and warm door-side point fills, no shadows.
+- Soft downward ceiling spot, no shadows.
+No Volume/postprocessing or exterior scenery is copied from Level1.
+
+Level02 baseline has only shared _Lighting/Key_Directional (intensity 1.6, mask 1).
+It is deliberately preserved because it also illuminates 2D. No room-parented
+lights were found in the current saved baseline: expected disabled count is zero.
+If import creates bounded legacy room lights, the helper disables them only after
+conservatively proving their culling/rendering masks and range cannot affect 2D.
+If proof fails, Apply throws before edits. No directional room light is disabled.
+
+Room Camera already supports shadows and uses the existing PC renderer. No camera
+or AA change is necessary for this lighting implementation. Existing PC URP supports
+light layers, additional-light shadows, and per-pixel lights; Apply requires these
+capabilities instead of modifying settings. Existing 2D cameras remain unchanged.
+
+Return JSON reports all receiver mask deltas, roof/glass previous state, legacy
+lights disabled, new light settings, inferred aperture center, and preservation
+checks. Vector/Quaternion/Color values are plain arrays to avoid JSON self-reference.
+Protected-state assertions cover all existing components except the explicit
+Renderer changes, roof activation, and proven room-only Light.enabled changes.
+Exceptions roll back the helper's Undo group. Review the returned evidence and
+visual output, then the caller may save the scene.
+
+Validation at handoff: file/API review only, no live Unity execution or screenshot
+tuning. Parent is responsible for compilation, running Apply, and visual acceptance.

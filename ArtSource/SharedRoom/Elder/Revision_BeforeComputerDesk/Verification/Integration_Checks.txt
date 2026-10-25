@@ -1,0 +1,14 @@
+Revision3 integration checks — independent file audit
+
+PASS: Template_QA.json, Export_QA.json, Functional_Manifest_QA.json. All new audit scripts/reports are in Revision3; v2 evidence remains untouched.
+Actual binary static FBX: 412 nodes, 383 meshes, 62 material records. All paths and bounds agree with manifest; maximum bounds error 0.000002319 m. 151 declared mesh colliders; do not automatically add colliders to visual-only meshes.
+
+Revision delta: 37 recliner branch objects removed, 32 rocking-chair branch objects added. All 70 retained wheelchair objects follow the same approved rigid transform: Blender root(-5.83,3.40,0), rotation Z=-90 degrees; Unity front is +X. All other retained static manifest records are identical to frozen v2. Actual FBX wheelchair root delta verified. Wheelchair left-wall clearance is 0.117711 m. Rocker and wheelchair remain outside mirror, central, door reserved areas and all four standing capsules.
+
+Template: all 94 inherited object records—including original data hashes, v2 world transforms, materials/UV/modifiers and export flags—are identical to frozen v2. 93 inherited meshes occur once in actual FBX. Canonical template SHA256 and all 20 protected source-file hashes remain unchanged. The authorized v2 17-piece desk planar enlargement and chair translation are preserved.
+
+Four original functional roots, relocations/home policies, Body scales/rotation declarations, mirror, floor, spawn proposal, supports, retirement instructions and protected runtime policies are unchanged. Furniture_Animations.json and both functional normalized-mesh JSON files are byte-identical to frozen v2. Book remains560 triangles; bat remains1584; both are within the original normalized Body cube, with no degenerate triangles or projection proxy. Existing retained material records are unchanged; only an unused old material is dropped.
+
+Import only into formal Level04. Preserve original functional root/Body GameObject, MeshFilter/MeshRenderer/component references and colliders. The two projection-block Cube meshes stay original; no added projection source. New rocker and wheelchair are static scenery, with no sitting/pushing/E interactions or new animation. Keep mirror/2D/runtime/camera/tuning unchanged.
+
+File auditing does not establish Unity runtime success. Coordinator should recheck imported collision, four E interactions, clue pages/bat equip-stow, block projections and mirror enter-return/eject in Unity. Keep the exact inputSHA256 and inputFilesStable evidence from Export_QA.json when freezing this delivery.

@@ -1,0 +1,7 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+string folder="Documentation/Verification/ChildToStudent_20261022/";
+var source=new[]{"Assets/_MirrorOfLife/Scripts/Runtime/World/LevelGoal.cs","Assets/_MirrorOfLife/Scripts/Editor/LevelOneBuilder.cs"};
+var names=new[]{"LevelGoal","LevelOneBuilder"};
+for(int i=0;i<source.Length;i++)if(System.IO.File.ReadAllText(source[i])!=System.IO.File.ReadAllText(folder+"Before_"+names[i]+".cs.txt"))throw new System.Exception("Source changed: "+source[i]);
+for(int i=0;i<source.Length;i++)System.IO.File.Copy(folder+"Pending/"+names[i]+".cs.txt",source[i],true);
+UnityEditor.AssetDatabase.Refresh();return "Imported opt-in child-to-student handoff and Level1 builder binding.";

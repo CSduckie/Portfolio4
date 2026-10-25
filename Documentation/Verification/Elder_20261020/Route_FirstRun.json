@@ -1,0 +1,48 @@
+{
+    "mode": "Unity",
+    "result": "Failed(Child)",
+    "passed": 3,
+    "failed": 4,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.FinalSegmentProjectsToRoofHitsDoorReturnsAndDescendsWithRequiredHandover",
+            "result": "Failed",
+            "message": "  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.LowerEntrySegmentUsesTwoRealProjectionPlacementsToDescendAndCrossTheCutout",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.MouseRampSegmentRejectsOutsideAndCancelThenWalksTheConfirmedRotatedRamp",
+            "result": "Failed",
+            "message": "  The free bridge pose must pass the actual box sweep and overlap checks.\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.OriginalSpawnReadsEveryBookPageClicksThreePassagesAndWalksThroughWithoutJumpOrRespawn",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.OriginalSpawnToEndReusesPhysicalProjectionsAndScreenDragsRampWithoutTeleportJumpOrRespawn",
+            "result": "Failed",
+            "message": "  The real screen pointer must reach the free bridge pose: (471.12000, 2.16758, 40.00000); Blocked path / Move clear of obstacles   SHIFT / No snap   C / Cancel\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.RealScreenMouseCancelsThenPlacesTheRotatedRampAndAllowsWalkingAcrossIt",
+            "result": "Failed",
+            "message": "  The real screen pointer must reach the free bridge pose: (471.12000, 2.16758, 40.00000); Blocked path / Move clear of obstacles   SHIFT / No snap   C / Cancel\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderRoutePlayTests.UpperProjectionSegmentWalksFromHandoverAcrossIslandIntoFourthPassage",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

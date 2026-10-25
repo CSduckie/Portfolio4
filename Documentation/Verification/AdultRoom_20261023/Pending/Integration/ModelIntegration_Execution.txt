@@ -1,0 +1,38 @@
+AdultRoomModelIntegration — 模板 revision 3 执行顺序
+
+唯一适用交付：revision=3，layoutRevision=template-inherited-room。
+冻结凭据 Documentation/Verification/AdultTemplate_20261023/Export_Freeze.json；11 个源文件与 Assets 副本逐 SHA256 匹配。
+本稿仅在 Documentation 准备；没有操作 Unity、编译或写 Assets。root 已完成冻结输入复制，负责最终安装、执行与验收。
+
+前提：正式 Level03 单独打开，原灰盒干净，Edit Mode，无导入/编译进行中。保存过的原场景备份和完整对象基线保持不可变。
+
+MCP 调用顺序：
+1. AdultRoomModelIntegration.Preflight()
+   只读冻结交付、schema 和原场景绑定检查。
+2. AdultRoomModelIntegration.PrepareAssets()
+   受控 revision 2→3 资源重建：40 旧材质原位更新，17 新模板材质，4 原位静态/拾取 prefab，全部 8 FBX 基础导入。
+   4 动件 Generic/importAnimation=true，保留实际 takes；动画控制器由家具工具负责。
+   静态 936 objects/910 mesh/90 Collider；外层 identity，内部原模板非单位 scale 全保留。
+   先按 immutable Revision2AssetBackup 校验所有受控旧文件、GUID、内存 dirty；其余 10 旧材质及 25 家具资产字节不动。
+   8 FBX meta 接受复制后自动导入的当前内容，但要求原 GUID；失败只恢复进入时精确目标内容，17 个新路径仅在进入时缺席条件下可清理。
+   成功写 Prepared_AdultAssets.json。此入口成功后重复调用会拒绝旧基线不一致，不应再次运行；后续仅用 ValidatePreparedAssets。
+3. AdultRoomModelIntegration.ValidatePreparedAssets()
+   只读核对冻结指纹、57 材质映射、90 静态碰撞、3 个纯视觉拾取 prefab 及真实顶点范围。
+4. AdultRoomModelIntegration.IntegrateStatic()
+   单一 Undo 组、不保存场景。5 原功能根/homePosition 按 frozen relocations 移动；Explorer_Room 父节点到 (0,.05,1)。
+   三拾取 AdultVisual 重新绑定；两书仅换材质，原网格和 Islands 子 Book X=-.222 保留。
+   Floor Collider 保留；四旧镜装饰仅 Renderer/Collider 禁用；真实镜面、相机引用/参数/子节点 local TRS、2D、系统保持。
+   对每个旧 GO/Component 做精确字段保护，失败场景 Undo 回滚。实际 capsule、桌面支撑、地板和镜中心无遮挡检查通过后才返回。
+5. var root = UnityEngine.GameObject.Find("_Room3D/_AdultRoom_Model").transform;
+   AdultRoomFurnitureIntegration.RebuildAndAttach(root, AdultRoomModelIntegration.LoadMaterials())
+   家具工具单独重建 25 旧资源并保留 GUID，接收所有 57 材质，key 与 Material.name 相同且全部 AdultRoom 独立资产。
+6. root 的 AdultRoomLighting.Apply → AdultRoomTemplateVerification 全基线验证 → 场景保存与 Play/真实输入/可达性验收。
+
+固定输出：
+Art/AdultRoom/Materials/{源材质名}.mat（允许 ADULT/MOL/Synty 实际名，独立成人实例）
+Prefabs/Rooms/Adult/PF_AdultRoom_Static.prefab
+Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_{mouse,work_documents,suitcase}.prefab
+场景静态 _Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot
+三拾取各自原 Acquire 根下 AdultVisual；模板床 Bed_Main.001 内部 scale 不调整。
+
+最终编译与运行证据由 root MCP 提供。静态检查、资源准备不代表 Play 验收通过；不得运行旧整关 Builder。

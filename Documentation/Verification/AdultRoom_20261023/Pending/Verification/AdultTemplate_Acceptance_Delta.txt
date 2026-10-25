@@ -1,0 +1,87 @@
+Adult template revision 3 — final frozen-input verification handoff
+
+Final status: root announced revision 3 / template-inherited-room frozen. This agent read the final HANDOFF, Room_Layout, Furniture_Animations and Export_Freeze and independently matched all 11 source file SHA256 values. AdultTemplate_Policy.rev3.json is the completed policy; AdultTemplate_Policy.pending.json is retained as the pre-freeze record and must not be used for execution.
+No Unity/Blender operation or Assets write was performed by this agent. Installation, compilation, current-scene validation, physics and real-input checks are pending root execution. Existing baseline and prior evidence are unchanged.
+
+Exact execution:
+  MirrorOfLife.Editor.AdultRoomTemplateVerification.ValidateCurrent("Documentation/Verification/AdultRoom_20261023/Pending/Verification/AdultTemplate_Policy.rev3.json", false)
+  // After root saves and verifies the scene:
+  MirrorOfLife.Editor.AdultRoomTemplateVerification.ValidateCurrent("Documentation/Verification/AdultRoom_20261023/Pending/Verification/AdultTemplate_Policy.rev3.json", true)
+  // Fresh formal Level03 Play, Adult / Room, initialized closed furniture:
+  AdultRoomVisualQA.Begin("Documentation/Verification/AdultRoom_20261023/Pending/Verification/AdultTemplate_Policy.rev3.json")
+  AdultRoomVisualQA.FurnitureSegments()
+
+Install AdultRoomTemplateVerification.cs.txt as a new AdultRoomTemplateVerification.cs; its class is independent from AdultRoomVerification. Install AdultRoomTemplateVisualQA.cs.txt over the existing temporary AdultRoomVisualQA.cs; its class and constructor are AdultRoomVisualQA, so do not install both QA drafts together.
+
+Frozen exact facts:
+  Layout SHA256 ad2bd943ed493ba4fb8d92c40a06a2103b06efb1ef262f8904ef1779cc06f07d
+  Animation SHA256 fecbf90b1e47cad6f5bbaeb8859ea120a0c95eceb2ec271c790e2b6b8b3949b2
+  936 static manifest paths / 910 meshes / 90 static colliders / 57 materials.
+  4 moving parts, 3 pickup visuals; original template 94 meshes retained in source, 93 exported, Mirror_Surface preview-only.
+  Bed scene path _Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/Bed_Main.001.
+  Bed world minimum (2.934999704360962,.010000000707805157,-.9500002861022949), maximum (5.465000152587891,1.1918039321899414,2.749999761581421).
+  Spawn exact integration candidate (0,.05,1); real capsule/support/return safety remains a separate Unity acceptance step.
+  Climb (-4.60,.842,-.29), Islands (-3.40,.842,-.29), Mouse (-5.515,1.04,3.325), Documents (-5.515,1,5.425), Suitcase (-3.85,.45,7.03); all five update homePosition and preserve original rotation/scale/identity/collider dimensions.
+  Drawers wrapper yaw -90 degrees, world +X opening .4m; archive door endpoints are taken directly from pinned Furniture_Animations.
+  Preserve original nonunit furniture scales. Wooden finish top Y=0; original Floor BoxCollider remains the support.
+
+The strategy below was prepared before freeze and remains applicable. The former pending fields are now filled in AdultTemplate_Policy.rev3.json; the outstanding work is Unity execution, not more policy design.
+
+Read sources:
+  Documentation/Verification/AdultTemplate_20261023/Template_Inventory.json
+  ArtSource/SharedRoom/Templates/README.txt
+  Original UnityPreparation/Core_Baseline.json and existing verification/source drafts.
+These sources were used before freeze. Final UnityExport was read only after root's explicit freeze notification.
+
+Files prepared:
+  AdultRoomTemplateVerification.cs.txt: sibling of the revision-2 verifier; preserves the old verifier and evidence.
+  AdultTemplate_Policy.pending.json: preserved incomplete pre-freeze policy; use AdultTemplate_Policy.rev3.json now.
+  AdultRoomTemplateVisualQA.cs.txt: sibling of the prior real-input helper; reads the final pinned animation manifest and regenerates focused furniture segments after a fresh Begin. No stale revision-2 four-part count/IDs/endpoint values are used.
+
+Root installs/compiles only after the template export is frozen. API:
+  MirrorOfLife.Editor.AdultRoomTemplateVerification.ValidateCurrent(policyPath, false)
+  MirrorOfLife.Editor.AdultRoomTemplateVerification.ValidateCurrent(policyPath, true)
+  AdultRoomVisualQA.Begin(policyPath)
+  AdultRoomVisualQA.FurnitureSegments()
+The latter returns input segments; it does not perform them or move the player. Existing Enqueue/Status/RecordExternalSetup/Finish APIs remain.
+
+Pre-freeze fields, now populated in the revision-3 policy:
+1. layoutSha256 — actual final imported Room_Layout.json SHA256.
+2. animationSha256 — actual final imported Furniture_Animations.json SHA256.
+3. layoutRevision and revision — exact final manifest values.
+4. explorerPositionUnity — final physically clear in-room spawn after capsule/support checks. (0,.05,1) remains a candidate, not accepted proof.
+5. retainedBedScenePath — exact imported scene path corresponding to source Bed_Main under _Room3D/_AdultRoom_Model/StaticRoom.
+6. retainedBedBoundsUnity — final mapped minimumUnity/maximumUnity from reviewed export, to compare against true imported world vertices.
+7. reviewedFinalDelivery=true after root has filled and checked those facts. This is an internal technical review flag, not a request for additional user permission.
+No further generic policy extensions are needed before the concrete delivery arrives. Any schema mismatch should be adapted to the actual frozen files, not guessed.
+
+Exact new original-scene exceptions
+- _Room3D/Explorer_Room: ONLY Transform localPosition/worldPosition translated to reviewed policy position. Preserve rotation, scale, GameObject identity, motor/CharacterController fields and references.
+- _Room3D/Explorer_Room/Camera_Room and /ViewTarget_Cinemachine: ONLY derived worldPosition can follow that parent translation. Keep local position (0,1.65,0), local/world orientation, scale, camera lens/culling/URP/Cinemachine components and references exactly as baseline. No general camera exception.
+- _Room3D/FloorMirror/MirrorFrame, /Foot_Left, /Foot_Right and /BaseRail: original Renderer.enabled=false and Collider.enabled=false. Keep original GO/component IDs, mesh, material refs and TRS. These retire the former freestanding graybox decoration only.
+- Functional _Room3D/FloorMirror/Enter the mirror remains fully protected, including 6.72×3.70 aperture, transform, mesh/collider, live material/RenderTexture, interaction and projection/transition references. FloorMirror root itself is not relocated.
+- Existing exact prop relocation/visual exceptions are sourced only from the final manifest. Unmoved props cannot gain arbitrary movement or homePosition changes. Both books keep original root rotation/scale and exact child geometry, including Islands local X=-.222.
+- Original Floor collider remains fully protected. Root's source handoff says finished wood top will map to Unity Y=0; verify that after import. No duplicate new floor collider should be introduced merely to conceal a height mismatch.
+All previous system/2D/other-scene/runtime hash protections remain. Reports use TemplateCore_*/TemplateProtection_* and never overwrite Core_Baseline or revision-2 proof.
+
+Template detail and bed retention
+Stable template source SHA256 is 52d008545f2f9633fc2a80e4646858c7401cbe47549df72b1c48e95733363114. Source file must remain unchanged.
+README specifies four walls, retained door/window detail, visible roof, warm wooden floor, mounted mirror with brass/wood frame and no freestanding base. Bed_Main remains 2.53×3.70 m with source foot Z=.025 and source total height about1.181804 m; do not replace the bed with office furniture. Its source position/orientation may be rigidly mapped with the room, so do not directly compare source Blender AABB coordinates to Unity world coordinates.
+The verifier requires the retained bed visible and compares its actual readable mesh world bounds with the final reviewed mapped bounds. Bounds alone do not prove detailed topology. Use Blender's final template-inheritance audit and rendered/Play visual comparison for retained mesh details; do not claim topology preservation from this inventory-only check.
+The Blender template Mirror_Surface is preview-only; only the original live Unity surface should show the 2D world. Inspect the narrow edge around the replacement decorative frame for seams/z-fighting and verify no new frame collider covers the aperture.
+
+Idempotent rebuild check after final delivery
+Root begins from the restored clean original Level03, not the discarded unsaved revision-2 installation. Build once from frozen files, compare original protected records and confirm unique adult container/three visual branches/final furniture inventory. Run the intended second build/no-op path against the SAME frozen source; there must be no duplicate objects/controllers/pickups, no appended animation components, no new old-revision remains, and no change to protected original IDs/refs/TRS. Retain the two reports before allowing a save.
+Do not run a rebuild during Play or an active input smoke. New input Begin reads current final manifest and closed real geometry afresh; it records the manifest SHA and live furniture instance identities. Changed source or rebuilt parts during the smoke are rejected rather than silently continuing with stale endpoints. FurnitureSegments derives independent parts and explicit two-door pairs from the final manifest. Retain assertions for unaffected parts staying closed.
+
+Focused real-input acceptance after rebuild
+1. Fresh Play from reviewed actual spawn. With the original controller dimensions/eye height, walk to bed foot and both sides, desks, cabinet/drawer approaches, window edge and mirror. Confirm solid walls/glass and no invisible old table/frame collision; floor remains supporting Y=0. Capture the retained bed and template windows/roof detail. A focused teleport may stage a later interaction test only if declared; it does not prove the walking route.
+2. Run the generated drawer and paired-door E segments from physically clear ordinary standing locations. Validate real first-hit ray, input delivery, independent/paired state and actual endpoints from final manifest, with thin white outline and Chinese prompts. Template room entrance door is not automatically a new E mechanic: only final declared animated furniture receives this test.
+3. Reach each original mouse/documents/suitcase with E. Preserve prerequisites. All visual descendants and root collision hide after pickup; repeated E and return/reentry cannot duplicate inventory or restore old primitives. Check physical suitcase collection separately from inherited ownership.
+4. Reach both original books from the new furniture's actual aisle; pick, carry along a real free path to the mirror, place/rotate/confirm, enter, return and observe safe single-source ejection. Repeat cancel/re-pick; retain exact Islands offset. Avoid old fixed Z-1.2 test approach if final desk rotation makes it lie under the desk. Do not remove collision or enlarge interaction distance to satisfy that helper.
+5. Mirror entry and TAB exit must clear the replacement frame/bed/furniture and use existing aligned transition. Check Camera_Room and ViewTarget follow actual player without local/lens changes. Reenter after return to catch unstable spawn/return geometry. Check book drop/ejection paths as well as the player's capsule.
+6. Run the existing focused formal Level03 regressions once when the final scene is ready; report fixture approach issues independently. Use actual AdultArrival→Level04 with real E for focused iris smoke, declaring any route-progress setup. Require black coverage at load, outgoing adult/incoming elder centers, preserved lighter, supported arrival and input release. This is not a claimed full manual route.
+7. Stop Play, restore clean routing/devices, save only after protection success; then run saved comparison, console and file-hash checks. Keep original baseline immutable.
+
+Existing evidence is preserved, not overstated:
+Root's FontScopeRegression_2.xml reports the two exact EditMode font-isolation tests passed at21:56:37Z despite MCP tracker initialization timeout; this was independently cross-checked in FontScopeRegression_Result.txt. Root also reports the existing highlight Play test passed and its tracker was cleared. Neither result is template-room runtime acceptance, and no redundant rerun is proposed solely because the tracker timed out.

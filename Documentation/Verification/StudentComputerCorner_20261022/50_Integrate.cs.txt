@@ -1,0 +1,13 @@
+var report=MirrorOfLife.Editor.StudentRoomModelIntegration.Integrate();
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/StudentComputerCorner_20261022/Unity_Integration.json",report);
+var room=UnityEngine.GameObject.Find("_Room3D");
+var art=room.transform.Find("_StudentRoom_Model");
+var receivers=art.GetComponentsInChildren<UnityEngine.Renderer>(true).Concat(room.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true).Where(p=>p.kind==MirrorOfLife.InteractionKind.Acquire&&p.transform.Find("StudentVisual")!=null).SelectMany(p=>p.transform.Find("StudentVisual").GetComponentsInChildren<UnityEngine.Renderer>(true))).ToArray();
+foreach(var renderer in receivers){renderer.renderingLayerMask|=4;UnityEditor.EditorUtility.SetDirty(renderer);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);}
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(!session.room.pushLowBlocksBeforeStep)throw new System.Exception("Existing low-block push must remain enabled");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new System.Exception("Scene save failed");
+return new{report,lightReceivers=receivers.Length,scene=scene.path,saved=!scene.isDirty};
+

@@ -1,0 +1,117 @@
+using System.Collections;
+using System.Text;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace MirrorOfLife.Tests
+{
+    // Temporary diagnostic, not a claim that the map needs an extra island.
+    // The result intentionally logs either outcome without requiring a safe bare crossing.
+    public sealed class LevelOneOriginalGapDiagnosticPlayTests
+    {
+        [UnityTest] public IEnumerator OriginalEightMetreGapLogsBareBubbleFallAndCheckpointTiming()
+        {
+            yield return SceneManager.LoadSceneAsync("Level1TestScene");
+            yield return null;
+            yield return null;
+            var session = Object.FindFirstObjectByType<GameSession>();
+            var level = Object.FindFirstObjectByType<LevelOneController>();
+            Assert.IsNotNull(session);
+            Assert.IsNotNull(level);
+            var bubbles = session.bubbles;
+            Assert.IsNotNull(bubbles);
+            session.room.enabled = false;
+            session.side.enabled = false;
+            session.presentation.enabled = false;
+            bubbles.enabled = false; // Tick below is the sole carrier/cooldown driver.
+            session.CompleteTransition(WorldMode.Side);
+            Assert.IsTrue(session.SideInputActive);
+            Assert.IsNull(level.transform.Find("Section_02/BubbleIsland_Middle"),
+                "Run this diagnostic on the original map; do not add an island first.");
+            var first = level.transform.Find("Section_02/BubbleIsland_01").GetComponent<Collider>();
+            var second = level.transform.Find("Section_02/BubbleIsland_02").GetComponent<Collider>();
+            Physics.SyncTransforms();
+            Assert.AreEqual(8, second.bounds.min.x - first.bounds.max.x, .001f);
+            Assert.AreEqual(1, first.bounds.max.y, .001f);
+            Assert.AreEqual(1, second.bounds.max.y, .001f);
+            foreach (var block in session.projection.blocks) Assert.IsFalse(block.IsSuspended,
+                "This is the bare bubble control; the tower regression uses real confirmed blocks.");
+            Assert.IsTrue(session.State.Acquire("bubble_wand"));
+            session.Notify();
+            var departure = new Vector3(251.7f, 1.06f, first.bounds.center.z);
+            session.side.Teleport(departure);
+            session.side.Tick(0, false, .02f);
+            Assert.IsTrue(session.side.Grounded);
+            session.checkpoints.SetCheckpoint(departure, "level1_blocks");
+            int originalRespawns = session.checkpoints.RespawnCount;
+            Vector3 priorCheckpoint = session.checkpoints.CurrentPosition;
+            var journal = new StringBuilder();
+            journal.AppendLine("Authored tuning: rise=" + bubbles.tuning.riseSpeed +
+                ", lifetime=" + bubbles.tuning.lifetimeSeconds +
+                ", cooldown=" + bubbles.tuning.useCooldown +
+                ", safeDrop=" + session.Profile.safeDrop);
+            Assert.IsTrue(bubbles.TryUse());
+            float peakFeetY = session.side.transform.position.y;
+            float maxX = session.side.transform.position.x;
+            float maxLandingDrop = 0;
+            float elapsed = 0;
+            bool reachedTarget = false;
+            bool completedObservation = false;
+            try
+            {
+                for (int step = 0; step < 400; step++)
+                {
+                    float direction = session.side.transform.position.x < 261 ? 1 : 0;
+                    bubbles.TickCooldown(.02f);
+                    session.side.Tick(direction, false, .02f);
+                    elapsed += .02f;
+                    peakFeetY = Mathf.Max(peakFeetY, session.side.transform.position.y);
+                    maxX = Mathf.Max(maxX, session.side.transform.position.x);
+                    maxLandingDrop = Mathf.Max(maxLandingDrop, session.side.LastLandingDrop);
+                    reachedTarget |= session.side.transform.position.x >= 260;
+                    // Stop immediately after a respawn so the next grounded tick cannot
+                    // overwrite LastLandingDrop with a new zero-height landing.
+                    if (session.checkpoints.RespawnCount > originalRespawns)
+                    {
+                        journal.AppendLine("RESPAWN at t=" + elapsed.ToString("0.00") +
+                            ", lastLandingDrop=" + session.side.LastLandingDrop.ToString("0.000"));
+                        completedObservation = true;
+                        break;
+                    }
+                    // Keep the production checkpoint Update/LateUpdate alive. The old
+                    // marker can save during the descent before an unsafe landing.
+                    yield return null;
+                    if ((priorCheckpoint - session.checkpoints.CurrentPosition).sqrMagnitude > .000001f)
+                    {
+                        priorCheckpoint = session.checkpoints.CurrentPosition;
+                        journal.AppendLine("CHECKPOINT changed at t=" + elapsed.ToString("0.00") +
+                            ", feet=" + session.side.transform.position +
+                            ", grounded=" + session.side.Grounded +
+                            ", carryingBubble=" + bubbles.IsCarrying +
+                            ", saved=" + priorCheckpoint);
+                    }
+                    if (reachedTarget && !bubbles.IsCarrying && session.side.Grounded)
+                    {
+                        completedObservation = true;
+                        break;
+                    }
+                }
+                journal.AppendLine("RESULT: maxX=" + maxX.ToString("0.000") +
+                    ", peakFeetY=" + peakFeetY.ToString("0.000") +
+                    ", maxLandingDrop=" + maxLandingDrop.ToString("0.000") +
+                    ", LastLandingDrop=" + session.side.LastLandingDrop.ToString("0.000") +
+                    ", RespawnCountDelta=" + (session.checkpoints.RespawnCount - originalRespawns) +
+                    ", checkpoint=" + session.checkpoints.CurrentPosition +
+                    ", reachedSecondIslandX=" + reachedTarget +
+                    ", observationCompleted=" + completedObservation);
+                string report = "[Level1 original gap audit]\n" + journal;
+                TestContext.WriteLine(report);
+                Debug.Log(report);
+                Assert.IsTrue(completedObservation, "The bounded diagnostic must observe a landing or a respawn.");
+            }
+            finally { bubbles.ClearBubble(); }
+        }
+    }
+}

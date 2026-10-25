@@ -1,0 +1,154 @@
+{
+  "45_bed_enlarge.py": {
+    "success": true,
+    "before": {
+      "min": [
+        -4.295000076293945,
+        3.049412488937378,
+        0.02500000037252903
+      ],
+      "max": [
+        -2.194999933242798,
+        5.499412536621094,
+        1.0993671417236328
+      ],
+      "size": [
+        2.1000001430511475,
+        2.450000047683716,
+        1.0743671413511038
+      ]
+    },
+    "after": {
+      "min": [
+        -4.345000267028809,
+        2.799412488937378,
+        0.02500000037252903
+      ],
+      "max": [
+        -2.0450000762939453,
+        5.499412536621094,
+        1.0993671417236328
+      ],
+      "size": [
+        2.3000001907348633,
+        2.700000047683716,
+        1.0743671413511038
+      ]
+    },
+    "targetWidth": 2.3,
+    "targetLength": 2.7,
+    "heightUnchanged": true,
+    "headboardEdgeYUnchanged": true,
+    "growthLeft": 0.05,
+    "growthRight": 0.15,
+    "movedRoots": {
+      "Child_BedsideTable_Root": [
+        0.15,
+        0,
+        0
+      ],
+      "Child_BedsideAlarm_Root": [
+        0.15,
+        0,
+        0
+      ],
+      "Child_BedsideSlipper_L": [
+        0.15,
+        -0.25,
+        0
+      ],
+      "Child_BedsideSlipper_R": [
+        0.15,
+        -0.25,
+        0
+      ],
+      "Child_Rug_Base": [
+        0,
+        -0.25,
+        0
+      ],
+      "Child_Rug_BlueField": [
+        0,
+        -0.25,
+        0
+      ],
+      "Child_Rug_BubblePrint": [
+        0,
+        -0.25,
+        0
+      ],
+      "Child_Rug_RampPrint": [
+        0,
+        -0.25,
+        0
+      ],
+      "Child_Rug_SmallBubblePrint": [
+        0,
+        -0.25,
+        0
+      ],
+      "Child_Rug_SquarePrint": [
+        0,
+        -0.25,
+        0
+      ]
+    },
+    "clearancesMeters": {
+      "bedToCurtainX": 0.034999847412109375,
+      "bedToBedsideX": 0.0900000572204589,
+      "bedsideToToyCabinetX": 0.3088000774383546,
+      "headboardToNorthWall": 0.3255874633789064,
+      "bedFootToSmallRugY": 0.18441247940063477
+    },
+    "bedMeshIntersections": [],
+    "meshCollisionCandidates": [
+      "Window_InnerSill"
+    ],
+    "materialsUnchanged": [
+      "MOL_WarmOak",
+      "MOL_HoneyOak",
+      "MOL_SagePaint",
+      "MOL_IvoryTrim",
+      "CHILD_Textile_SkyBlue"
+    ],
+    "bedTexturedMaterials": [],
+    "UVsUnchanged": true,
+    "templateUnchanged": true,
+    "animationKeysAndDrawerTravelUnchanged": true,
+    "centralRoundRugUnchanged": true,
+    "unityIntegration": "Re-export static bed/alarm/slippers/small rug; translate the independent BedsideTable wrapper +0.15m in Unity X. Drawer animation assets need no change."
+  },
+  "46_ps_dpad_repair.py": {
+    "success": true,
+    "object": "Child_PS_ControllerBody",
+    "correctedFace": 16,
+    "cause": "A top shell triangle beside the D-pad was assigned charcoal instead of light grey.",
+    "materialBefore": 1,
+    "materialAfter": 0,
+    "retainedDpadParts": [
+      "Child_PS_DPad_V",
+      "Child_PS_DPad_H"
+    ],
+    "geometryAndControlsUnchanged": true,
+    "remainingCharcoalFaceIndices": [
+      31,
+      35,
+      36,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      89,
+      93,
+      94,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101
+    ]
+  }
+}

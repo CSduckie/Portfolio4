@@ -1,0 +1,135 @@
+{
+  "sourceSHA256": "ba9e72e8f3dc996ee7e1f787df1f7d4ef76fd8365ffc703aae82b00f88b81ea1",
+  "filesToCopy": [
+    {
+      "path": "Models/StudentRoom_Static.fbx",
+      "sha256": "00027cb4506f6708b1c7fc2212f10e407cc02f84efb468076833fea1a4a404b9"
+    },
+    {
+      "path": "Room_Layout.json",
+      "sha256": "89c3a9659032fa4a432794ee307013fe1e35696847982195c7707e99e7d409ea"
+    },
+    {
+      "path": "Materials.json",
+      "sha256": "b4f351c87c5947d9071d11e87073f4ac43a8b23091fbc8f5a5ac9ecbfe588aa8"
+    }
+  ],
+  "oldLayoutRecordChanges": [],
+  "headphones": [
+    {
+      "sourceName": "StudentV8_ComputerDesk_Headphones",
+      "exportName": "StudentV8_ComputerDesk_Headphones.001",
+      "exportPath": "AssetRoot/StudentV3_ComputerDesk_Root.001/StudentV3_ComputerDesk_Frame_Root.001/StudentV8_ComputerDesk_Headphones.001",
+      "type": "MESH",
+      "defaultVisible": true,
+      "collider": "none",
+      "boundsUnity": {
+        "minimumUnity": {
+          "x": -4.4679670333862305,
+          "y": 0.8955000042915344,
+          "z": -0.3425964415073395
+        },
+        "maximumUnity": {
+          "x": -4.142997741699219,
+          "y": 0.9415000081062317,
+          "z": -0.09673094749450684
+        },
+        "centerUnity": {
+          "x": -4.305482387542725,
+          "y": 0.9185000061988831,
+          "z": -0.21966369450092316
+        },
+        "sizeUnity": {
+          "x": 0.3249692916870117,
+          "y": 0.046000003814697266,
+          "z": 0.24586549401283264
+        }
+      },
+      "positionUnity": {
+        "x": -4.355000019073486,
+        "y": 0.8955000042915344,
+        "z": -0.20999999344348907
+      },
+      "rotationUnity": {
+        "x": 0.0,
+        "y": 0.10452848672866821,
+        "z": 0.0,
+        "w": 0.9945218563079834
+      },
+      "scaleUnity": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "yawDegreesUnity": 12.000002895251361,
+      "worldMatrixBlender": [
+        [
+          0.9781476259231567,
+          0.20791171491146088,
+          0.0,
+          -4.355000019073486
+        ],
+        [
+          -0.20791171491146088,
+          0.9781476259231567,
+          0.0,
+          -0.20999999344348907
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.8955000042915344
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "headphoneMaterials": [
+    "StudentV2_Ink",
+    "StudentV2_SteelHighlight",
+    "StudentV2_Rubber",
+    "StudentV2_Steel",
+    "StudentV2_Ochre"
+  ],
+  "wall": {
+    "material": "STUDENT_MOL_PowderBlue_Wall",
+    "unityMaterial": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/STUDENT_MOL_PowderBlue_Wall.mat",
+    "oldLinear": [
+      0.105,
+      0.24,
+      0.285,
+      1
+    ],
+    "targetHexSRGB": "#304E6E",
+    "targetSRGB": [
+      0.18823529411764706,
+      0.3058823529411765,
+      0.43137254901960786,
+      1
+    ],
+    "targetLinear": [
+      0.02955683507025242,
+      0.07618538290262222,
+      0.15592646598815918,
+      1.0
+    ],
+    "users": [
+      "Dado_North",
+      "Dado_West_Solid",
+      "Dado_West_Solid.001",
+      "Dado_UnderWindow",
+      "Dado_East",
+      "Dado_South",
+      "Dado_South.001"
+    ],
+    "roughness": 0.7200000286102295
+  },
+  "preview": "Blender_Navy_Headphones_Preview.png",
+  "note": "Copy only listed 3 exports and update the one wall material BaseColor/_Color from targetSRGB. Preserve all existing material properties and GUID. Do not copy scene, other FBXs or redraw animation resources. MirrorFeed slot binding and all lighting are Unity-owned and must be retained."
+}

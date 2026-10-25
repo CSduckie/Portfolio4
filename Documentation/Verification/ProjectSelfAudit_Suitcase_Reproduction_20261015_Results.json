@@ -1,0 +1,33 @@
+{
+    "mode": "ProjectSelfAudit_Suitcase_Reproduction_20261015",
+    "result": "Failed(Child)",
+    "passed": 0,
+    "failed": 4,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.SuitcasePlayTests.LandingOnAnAlreadyHeldSuitcaseCannotCarryJayHorizontally",
+            "result": "Failed",
+            "message": "  Landing on a suitcase after lifting it must not turn held movement into player transport.\r\n  Expected: less than 0.00999999978f\r\n  But was:  0.479999542f\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.SuitcasePlayTests.SuitcaseBehindAWallIsNotOfferedAsUsableTarget",
+            "result": "Failed",
+            "message": "  A suitcase blocked by a wall must not advertise an impossible lift.\r\n  Expected: False\r\n  But was:  True\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.SuitcasePlayTests.SuitcaseSupportingJayDoesNotHideTheNextUsableGrassPrompt",
+            "result": "Failed",
+            "message": "  An unliftable suitcase must not hide the next usable target.\r\n  Expected: same as <NextUsableGrass (MirrorOfLife.BurnableGrass)>\r\n  But was:  <Suitcase_Active (MirrorOfLife.PortableSuitcase)>\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.SuitcasePlayTests.SuitcaseUnderAWeightCannotCarryItsRiderWhileBeingAdjusted",
+            "result": "Failed",
+            "message": "  A held suitcase must not move Jay through a settled weight support chain; hold began=True\r\n  Expected: less than 0.00999999978f\r\n  But was:  0.479999542f\r\n"
+        }
+    ]
+}

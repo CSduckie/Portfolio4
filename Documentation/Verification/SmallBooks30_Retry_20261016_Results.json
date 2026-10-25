@@ -1,0 +1,68 @@
+{
+    "mode": "SmallBooks30_Retry_20261016",
+    "result": "Failed(Child)",
+    "passed": 9,
+    "failed": 2,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.ASecondBookCannotOverlapTheFirstProjectionAndCancellingItKeepsTheFirstStored",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.ParallelAndBackwardCameraRaysKeepTheLastValidBookPlacement",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealCancelReturnsThePhysicalSourceAndARealSecondPickupDoesNotDuplicateIt",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealConfirmAcceptsStaticTerrainOverlapAndEntryKeepsTheEmbeddedBookStable",
+            "result": "Failed",
+            "message": "  Projection overlaps Door_B.\r\n  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealConfirmStillRejectsJayWhenStaticTerrainOverlapIsAllowed",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealScrollCameraTranslationAndFourWayAimKeepTheBookAtFixedDepth",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealThreeAxisRotationAndCancelThenReenterPreserveFixedDepth",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RoomReturnClearsTheProjectionEjectsTheBookAndAllowsTheSameSourceToBePickedUpAgain",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookResetPlayTests.ResetWhileStandingOnTheCurrentPuzzleBookReturnsBothSourceAndProjectionConsistently",
+            "result": "Failed",
+            "message": "  After R: source=Suspended, stored=True, gravityPresent=True, snapshot=False, solid=False, actor=(280.00, 0.86, 40.00), checkpoint=(280.00, 0.86, 40.00)\nA cleared shadow must not retain an unreachable gravity record for a still-stored source.\nReset must return the source as well as clearing its shadow.\nThe reset source must be Dynamic.\nThe source must return home.\nThe source must be visible.\nThe source colliders must be enabled.\nThe source must regain room gravity.\nThe source body must regain room physics.\r\n  Expected: 0\r\n  But was:  8\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultContinuousRoutePlayTests.InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var result=new System.Collections.Generic.List<string>();
+float[] xs={190f,229f,283f};
+for(int i=0;i<xs.Length;i++) {
+ var go=new UnityEngine.GameObject("TemporaryStudentReview"){hideFlags=UnityEngine.HideFlags.HideAndDontSave};
+ var camera=go.AddComponent<UnityEngine.Camera>();camera.CopyFrom(session.sideCamera);camera.enabled=false;
+ camera.transform.SetPositionAndRotation(new UnityEngine.Vector3(xs[i],3.2f,20f),UnityEngine.Quaternion.identity);camera.orthographic=true;
+ camera.orthographicSize=5.6f;camera.aspect=16f/9f;camera.targetTexture=null;
+ var data=go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();data.SetRenderer(1);data.renderShadows=false;data.renderPostProcessing=false;
+ var rt=new UnityEngine.RenderTexture(1280,720,24,UnityEngine.RenderTextureFormat.ARGB32);
+ var texture=new UnityEngine.Texture2D(1280,720,UnityEngine.TextureFormat.RGBA32,false);
+ try {
+  rt.Create();camera.targetTexture=rt;
+  UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera,new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest{destination=rt});
+  var read=UnityEngine.Rendering.AsyncGPUReadback.Request(rt,0,UnityEngine.TextureFormat.RGBA32);read.WaitForCompletion();
+  if(read.hasError)throw new System.Exception("Capture failed");
+  texture.LoadRawTextureData(read.GetData<byte>());texture.Apply();
+  string path="Documentation/Verification/StudentTownLevel02_20261023/Before/Section_"+i+".png";
+  System.IO.File.WriteAllBytes(path,texture.EncodeToPNG());result.Add(path);
+ } finally {camera.targetTexture=null;UnityEngine.Object.DestroyImmediate(texture);rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(go);}
+}
+return result.ToArray();

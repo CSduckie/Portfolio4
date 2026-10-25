@@ -1,0 +1,26 @@
+Adult room revision 2 staging — superseded by user template request
+2026-10-23
+
+Completed through real Unity MCP
+- Copied frozen desks-against-side-walls revision 2: 8 FBX + 3 JSON, 11 hashes match Blender final delivery receipt.
+- Installed Adult-specific Editor import, furniture, lighting and verification tools; no compile errors.
+- Added default-false adult outline / room-font opt-ins to ChildhoodRoomHighlight and ChildhoodRoomChinese. Exact before/after sources and MCP evidence retained in UnityPreparation.
+- PrepareAssets and ValidatePreparedAssets passed: 50 independent materials, 67 static colliders, static room + 3 pure-visual pickup prefabs.
+- IntegrateStatic passed: 5 original roots/homePosition updated from final manifest, book geometry preserved, original live mirror unchanged, exact graybox retirement only.
+- Furniture BuildAndAttach passed: 4 motion prefabs + assembly, exact actual imported clip samples, closed/open endpoints, mesh bounds and 12 moving colliders. All source endpoint checks true.
+- Protection_Current passed against immutable Core_Baseline: 1356 original records; no unapproved change; scene not saved.
+
+Lighting attempt
+AdultRoomLighting.Apply created local lights but its JSON return tried serializing Unity Vector3 directly and threw a self-referencing-loop exception. Its catch reverted the lighting Undo group; inspected art root had no _AdultRoomLighting. Draft now returns a float array; production Editor script still needs that one-line synchronization before future use. No successful lighting/visual acceptance is claimed.
+
+User direction changed
+Via authorized Blender chat, user requested building from existing Templates/MirrorOfLife_RoomTemplate.blend because architectural details were missing. Revision 2 was not accepted as final. Stopped further final lighting/Play acceptance.
+After another protection pass, only the verified unsaved revision 2 scene staging was discarded by reopening the original formal Level03 through MCP. No other scene was reverted. Assets and reusable code remain.
+Final formal Level03 file SHA256 remains 21183FFFC98B6D75C563460CCDF828FCA3805FD6CE237E28F02F69ACD2FF8C99; restored Edit Mode, isDirty=false.
+Do not describe this revision as a completed/accepted adult room. No new-room Play or end-to-end scene-transfer test was run.
+
+Next template integration
+Wait for an explicitly frozen template-based export, new revision/hash/object/material/collider inventory, and exact 5-root relocation manifest from original graybox baseline. Preserve template architectural details and bed; keep both desks against walls.
+Template proposed rigid transform preserves live mirror at(0,2,8.4), effective6.72x3.70; original character spawnZ=-2.25 is outside the smaller template, so move only the room actor start into a verified interior clearance. Its camera/CM target follow the parent without parameter or binding changes.
+Retire only old nonfunctional mirror frame/base/feet Renderer+Collider and use template wall frame; keep original live mirror surface fully intact. Expand protection policy with these exact reviewed exceptions only after final manifest.
+Generated adult resources currently belong to revision 2. Do not stack a new room on them or blindly call first-install with new sources; preserve a revision backup and explicitly rebuild the dedicated adult generated assets from the final delivery.

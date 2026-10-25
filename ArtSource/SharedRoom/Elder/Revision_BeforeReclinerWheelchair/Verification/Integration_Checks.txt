@@ -1,0 +1,92 @@
+Level04 elder room - coordinator integration checks
+2026-10-24. Independent file-only review of final UnityExport/Room_Layout.json.
+No Unity/Blender operations and no Assets changes were performed for this review.
+
+Disposition: ready for controlled Level04 art integration. Runtime acceptance remains pending.
+Final independent audit:43/43 checks passed,0issues; see Manifest_Independent_QA.json,
+which records SHA256 for all8final delivery files. Reviewed Room_Layout.json SHA256:
+a60bdd5486e823f75c05d7d171b11f19635192e38e8073cb9fafeadb3f4065a6.
+Authoritative delivery: ArtSource/SharedRoom/Elder/UnityExport/Room_Layout.json.
+Full rationale/old object paths: Runtime_Layout_Audit.txt in this directory.
+
+1. Import static room under a new identity wrapper in _Room3D. Keep the FBX AssetRoot
+   coordinate conversion. Do not apply the template rotation/translation a second time.
+   Current static manifest:346 nodes =318 mesh +28 empty;78 declared mesh colliders.
+   Geometry_QA reports64 because its walk obstacles exclude objects outside player height;
+   it is NOT the total collider import count. Add colliders only where declared 'mesh'.
+   No new Rigidbody or interactive furniture is requested; Furniture_Animations has no parts.
+   Import/copy materials into this room's own asset namespace; reused ADULT/STUDENT material
+   names must not overwrite another room's assets. Keep supplied material-slot order.
+
+2. Preserve all original four functional roots/components/IDs/Collider/body transforms.
+   Explicit root relocations (Unity XYZ):
+   ProjectionBlock_Long    (-5.85,.86,6.10)  update homePosition to same value
+   ProjectionBlock_Longer  (-5.85,.86,7.65)  update homePosition to same value
+   BookAnnotations         (4.95,.85,1.70)  preserve original homePosition
+   InheritedBat_WalkingSupport (4.95,.395,2.75) preserve original homePosition
+   Original root rotations/scales remain identity/one. Move Explorer_Room explicitly to
+   (3.85,.05,3.70); old Z=-2.25 is outside the template. Keep controller/camera parameters.
+
+3. Two projection sources: replace only materials using ELDER_ProjectionBlock_Long/Longer.
+   Keep each original Body Cube, localPosition0, rotationidentity, scale(.8,.12,.45),
+   root Collider(.8,.12,.45), existing script references, block/puzzle IDs and projection data.
+   No projection proxy and no decorative child mesh should be introduced for these two.
+   Preserve projected lengths5m/6.25m, not historical8m/10m. Do not rerun full level builders.
+
+4. BookAnnotations and inherited bat: authoritative files are BookAnnotations_Mesh.json
+   and InheritedBat_WalkingSupport_Mesh.json. Create readable Unity Mesh assets directly
+   from these already normalized Body-local vertices/normals/UV/submesh triangle arrays.
+   Assign only sharedMesh and the matching ordered material array on each ORIGINAL Body
+   MeshFilter/MeshRenderer. Keep original LabInteractable.visual and component identities.
+   Body scale stays(.8,.10,.6) for clue book and(.17,.75,.17) for bat; child position0/rotationidentity.
+   Do NOT apply FBX axis conversion or additional normalization/scale to the JSON.
+   The separate functional FBXs are metre-scale reference visuals, NOT prefabs to insert
+   beneath the scaled Body. Do not import both FBX visuals and JSON meshes into the scene.
+   Do not add a Collider/Renderer proxy. Original colliders remain authoritative.
+   Book actual bottom .800m; bat actual bottom .020m/top .770m. Both fit original colliders.
+   Independent vertex reconstruction agrees with manifest world bounds within4e-7m.
+
+5. Preserve FloorMirror root at(0,0,8.4), scale(1.4,1,1), actual Enter the mirror identity,
+   size6.72x3.70, centre(0,2,8.4), material/Collider/LabInteractable and all runtime references.
+   Imported template Mirror_Surface and preview cameras/lights are excluded already.
+   Retire old MirrorFrame/BaseRail/Foot_Left/Foot_Right Renderer+Collider, NOT the mirror root.
+   Retain existing Floor Collider topY0; disable only old floor visual. New floor layers
+   are visual-only. Roof is visible by default, despite its hidden Blender viewport state.
+
+6. Old room retirement must be explicit; use the manifest's final22
+   retireRendererAndColliderPaths and7retireRendererOnlyPaths. All29paths exist in the
+   current saved Level04 and exclude protected roots, actual mirror and PlacementPreview.
+   Runtime_Layout_Audit explains these paths and relevant runtime references.
+   Disable solid grey desk Renderer+Collider, not just visuals. Do not delete ElderSupplies.
+   Disable Dressing_Elder/MemoryBlock_0..4 leaf Renderer/Collider because LabPresentation
+   reenables the parent. Disable AgeTitle Renderer because its text is rewritten at runtime.
+   Keep PlacementPreview: it is a runtime-controlled object, not stale decoration.
+
+7. Final geometry supersedes initial layout suggestions in Runtime_Layout_Audit section6:
+   Door approach X[3.7,5.30], Z[3.0,4.5] (reducedX max avoids unchanged original jamb).
+   Actual armchair solid minimumX3.825, maximumX4.99, depthZ[6.1,7.5]; frame/blanket
+   visible maximumX about5.0022. It is outside mirror reservedX<=3.7 by at least.125m.
+   Right bookshelf Case is now a declared mesh collider. Do not leave it walk-through.
+   Mirror zone X[-3.7,3.7],Z[4.3,8.3] and centre approach X[-.8,.8],Z[2.5,8.3] are clear.
+   Final manifest and all three zones were independently checked for AABB contradictions.
+
+8. Required Unity acceptance, using real scene flow:
+   - Original serialized identity/reference diff; only reviewed art replacements/relocations
+     and obsolete visual/collision retirement are permitted. No Runtime/Data/2D/other-scene edits.
+   - Spawn capsule, actual continuous walks to all four documented standing points and mirror.
+   - First-hit interaction rays and actual E: bat equips/stows inherited baseball_bat without
+     inventory acquisition/consumption; clue opens the existing ordered four-page reader.
+   - Both original blocks: pickup, rotate, place, enter, return/eject, correct5m/6.25m hulls,
+     reset/home lifecycle and unobstructed mirror return. Preserve all2D slope/jump/fall rules.
+   - Existing Level03-to04 transition and inherited baseball_bat/lighter/mouse states.
+   If an older test uses a hardcoded eye now inside furniture, diagnose its fixture before
+   changing production colliders or gameplay to satisfy it.
+
+Offline evidence: Geometry_QA.json reports27/27 checks,8063 reachable10cm-grid cells,
+unityTested=false. This is Blender BVH ray / original collider-box and conservative .3m-radius
+walk-space evidence, not a substitute for Unity physics or PlayMode acceptance.
+
+Final normalized geometry: book560triangles and bat1584triangles. The16degenerate bat
+triangles found in the first review have been removed by the exporter. Final audit confirms
+zero degenerate triangles, valid indices, unit normals with consistent winding, complete
+material mappings and unchanged approved bounds. No remaining delivery issue was found.

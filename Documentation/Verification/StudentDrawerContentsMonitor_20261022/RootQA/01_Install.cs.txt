@@ -1,0 +1,30 @@
+// MCP execute_code method body. This reads the already reviewed, previously executed driver;
+// only its identity, evidence folder, and initial scene/age/inventory guard are adapted.
+if (UnityEditor.EditorApplication.isPlaying || UnityEditor.EditorApplication.isCompiling) throw new System.InvalidOperationException("Requires idle Edit Mode.");
+if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty) throw new System.InvalidOperationException("Save authored work before temporary QA installation.");
+var sourcePath = "Documentation/Verification/Level01To02Flow_20261022/Pending/RootJourneyQA.cs.txt";
+var targetPath = "Assets/_MirrorOfLife/Scripts/Editor/RootDrawerContentsQA.cs";
+var observerPath = "Assets/_MirrorOfLife/Scripts/Editor/RootDrawerContentsObserver.cs";
+if (System.IO.File.Exists(observerPath)) throw new System.InvalidOperationException("Temporary observer exists; inspect before replacing.");
+if (System.IO.File.Exists(targetPath)) throw new System.InvalidOperationException("Temporary driver exists; inspect and clean it before replacing.");
+string sha;
+using (var hash = System.Security.Cryptography.SHA256.Create()) sha = System.BitConverter.ToString(hash.ComputeHash(System.IO.File.ReadAllBytes(sourcePath))).Replace("-", "");
+if (sha != "238E6BD9928DA242AF63DB82DC17F710771AA2A3ABC9F3D6444A59E14B7C9E78") throw new System.InvalidOperationException("Reviewed source changed. Re-review rather than applying an uncertain adaptation.");
+var source = System.IO.File.ReadAllText(sourcePath);
+var replacements = new System.Collections.Generic.Dictionary<string, string> {
+    { "RootJourneyQA", "RootDrawerContentsQA" },
+    { "E:/Portfolio4/Documentation/Verification/Level01To02Flow_20261022", "E:/Portfolio4/Documentation/Verification/StudentDrawerContentsMonitor_20261022/RootQA" },
+    { "SceneManager.GetActiveScene().name == \"Level1TestScene\"", "SceneManager.GetActiveScene().path == \"Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity\"" },
+    { "session.State.Age == LifeAge.Child", "session.State.Age == LifeAge.Student" },
+    { "session.State.Item(\"bubble_wand\") == ItemStatus.Available", "new[] { \"game_console\", \"lighter\", \"baseball_bat\" }.All(id => session.State.Item(id) == ItemStatus.Available)" },
+    { "Begin requires initialized Level1TestScene / Room / Child / wand Available, no menu or transition.", "Begin requires initialized formal Level02 / Room / Student / console, lighter, bat Available, no menu or transition." }
+};
+foreach (var pair in replacements) {
+    if (!source.Contains(pair.Key)) throw new System.InvalidOperationException("Missing expected adaptation anchor: " + pair.Key);
+    source = source.Replace(pair.Key, pair.Value);
+}
+if (source.Contains("Level1TestScene") || source.Contains("RootJourneyQA")) throw new System.InvalidOperationException("Unexpected leftover source guard or identity.");
+System.IO.File.WriteAllText(targetPath, source, new System.Text.UTF8Encoding(false));
+System.IO.File.WriteAllText(observerPath, System.IO.File.ReadAllText("Documentation/Verification/StudentDrawerContentsMonitor_20261022/RootQA/DrawerContentsObserver.cs.txt"), new System.Text.UTF8Encoding(false));
+UnityEditor.AssetDatabase.Refresh();
+return "Adapted temporary Editor input driver installed; wait for compilation and read Console before Play.";

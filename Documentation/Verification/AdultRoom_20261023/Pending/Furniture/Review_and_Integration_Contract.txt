@@ -1,0 +1,207 @@
+Level03 adult furniture — read-only source audit and pending integration contract
+Date: 2026-10-23
+Status: PREPARATION ONLY. No AdultRoom model or animation manifest is assumed to exist.
+This task has not used Unity/Blender, changed Assets, bound scene objects, or run Play tests.
+
+1. Runtime reuse and actual blockers
+
+AnimatedRoomFurniture is reusable despite its Childhood menu/enum names. Set BOTH
+LabInteractable.ageMask=4 and AnimatedRoomFurniture.interactionAgeMask=4 on each new
+adult furniture target. Default furniture mask=1 would silently deny Adult interaction.
+The LabInteractable must reference the same GameSession as the RoomInteractor; kind
+must be Open; itemId and requiredItemId empty; stageLinks empty. Do not attach furniture
+logic to the five existing gameplay roots or the functional mirror surface.
+
+Each drawer has its own Animator/controller IsOpen bool and its own Motion
+LabInteractable. doorRole=None, pairedDoor=null, cabinetRoot=null. E on one drawer
+changes that drawer only, including a drawer inside a cabinet with paired doors.
+
+Each paired door has a DISTINCT Animator. Both furniture components point to each
+other; their cabinetRoot is the same actual furniture ancestor, and both are its
+descendants. For an adult paired cabinet, reuse legacy WardrobeLeft/WardrobeRight enum
+values as left/right roles; these are structural pair tags, not a gameplay age rule.
+Using None roles with pairedDoor assigned FAILS current ValidPair. No new enum or
+runtime framework is needed. Several cabinets may reuse these tags: references and
+cabinetRoot isolate each pair. Never infer pairs from a shared parent alone.
+
+The existing shader supports thin WHITE outlines at 1.25 pixels. But
+ChildhoodRoomHighlight.OwnsHighlight is hard-coded to Child + Level1TestScene, so it
+does NOT work in formal Level03 as-is. LabInteractable would fall back to cyan
+emission. Pending/ChildhoodRoomHighlight.AdultOptIn.patch.txt is a minimal default-off
+opt-in, preserving all old scene behavior. Bind only new furniture initially; copying
+meshes for outlines does not alter source geometry, book projections or colliders.
+Use existing shader Assets/_MirrorOfLife/Art/ChildhoodRoom/Shaders/
+ChildhoodInteractionOutline.shader. Imported rigid meshes must be readable. This
+renderer does not support skinned meshes. Exclude decorative contents where needed;
+nested pickups already exclude themselves via nearest-LabInteractable filtering.
+
+Furniture prompts are already Chinese: "E / 打开…", "E / 关闭…" and configuration errors.
+However ChildhoodRoomChinese currently supports Child and explicit Student only.
+AdultStageHud is currently English and uses ordinary UI fonts; no .ttf/.otf CJK font
+asset was found under Assets during this audit. Adding Chinese strings alone may
+produce missing glyphs. The optional minimal patch keeps the existing adult English
+HUD strings, but enables the existing font provider/discovery for Adult Room only.
+It is NOT a full adult HUD translation and must not be described as one. If a reviewed
+packaged CJK font is provided, that asset is preferable to the existing OS-font fallback.
+
+2. Existing pickup gate is NOT automatically safe for every adult prop
+
+DrawerContainedPickup can be reused for ordinary Acquire objects such as mouse or
+work_documents IF a separately approved layout explicitly moves one into a drawer.
+Do not move either by default or add a new prerequisite as part of art replacement.
+The existing work_documents.requiredItemId=suitcase check must remain intact.
+
+Requirements for a contained normal Acquire pickup:
+- Keep original object/component identity and original single root collider.
+- Empty pickupAnchor is a strict descendant of the drawer Motion, not Motion itself;
+  not a descendant of the pickup. Its basis must compensate the observed FBX matrix,
+  not blindly discard the FBX rotation/scale.
+- collectedParent is the existing stable gameplay parent outside the drawer subtree.
+- storedLocalScale records the desired original scale; gate currently restores stored
+  local position to zero and rotation to identity, so anchor owns pickup orientation.
+- openIdleStateName=OpenIdle; gate enables the collider only after that state is reached,
+  with no transition and IsOpen=true. During Opening and immediately after requested
+  closing, the pickup is inaccessible. Model content colliders must not block the ray.
+- Close/open, room/2D return, reset and already-collected state must never duplicate it.
+
+Do NOT apply this component to the 3D suitcase without a separate fix: in
+LabInteractable.Interact, AdultSuitcasePickup.TryCollect executes BEFORE the ordinary
+Acquire switch and therefore bypasses DrawerContainedPickup.CanAcquire. Collider
+gating alone is not a complete interaction invariant. Keeping the current accessible
+case outside a drawer avoids introducing that issue.
+
+Do NOT apply it to either physical book. They are Move + CarryableBlock +
+BookProjectionSource, not ordinary Acquire; DrawerContainedPickup.IsConfigured rejects
+them. Preserve each existing true mesh hull, source transform, material-only visual
+upgrade and the Islands book's -0.222 local X offset.
+
+3. Blender export contract — final manifest is authoritative
+
+Do not guess a furniture count, furniture names, animation travel, hinges or pickup
+contents. The following is required data, not a fabricated model inventory. Adult
+exports belong under ArtSource/AdultRoom and Assets/_MirrorOfLife/Art/AdultRoom.
+
+Existing formats reviewed:
+A. Childhood UnityIndependent/Independent_Animations.json schemaVersion=1:
+   groups[] { id, model, sourceRoot, sourceWorldMatrixBlender,
+     expectedBoundsCenterUnity, expectedBoundsSizeUnity, attachments[],
+     components[] { id, model, socket, motion, openTake, closeTake,
+       durationSeconds, closedLocalMatrixBlender, sourceChannels[] } }
+   Source channels state Blender path/axis/endpoints/frame range. Each moving part
+   exports a dedicated component FBX. Independent importer retains the imported
+   matrix and socket mounting, and generates four clips/states.
+B. Student Drawer_Animations.json schemaVersion=1:
+   drawers[] { id, sourceRoot, model, motionPath=AssetRoot/Motion,
+     openTake, closeTake, durationSeconds, travelUnity,
+     positionUnity, rotationUnity, scaleUnity, closedBoundsUnity,
+     objects[] { sourceName, exportName, exportPath, collider } }
+   Optional pickupAnchor is explicit and separate from mesh declarations.
+
+Prefer continuing the existing independent moving-part structure. A final adult
+manifest or a Unity-owned reviewed binding sidecar MUST provide, for each actual part:
+- Stable unique ID and containing cabinet/group ID; declared kind drawer or door;
+  Chinese displayName. For paired doors: pair ID and side Left/Right. Drawers have no
+  pair ID. Exactly two complementary door parts per pair; same cabinet and duration.
+- Relative model path and SHA256 (also manifest hash recorded at review), source name,
+  exact imported Motion path, Animator root path, clip take names, units/metres, FPS,
+  duration and expected closed/open TRS or matrix. No wildcard/suffix guessing.
+- Exact mesh export paths, material mapping, explicit collider=none/box/mesh. Define
+  front/handle ray target and outline exclusion paths. No whole-cabinet solid box that
+  prevents reaching its door/drawer; decorate contents with collider=none.
+- Closed and opened bounds/travel (actual vertices, not inflated renderer bounds),
+  hinge location, world-space assembly transform and per-part mounting/socket matrix.
+- Any approved pickup anchor by exact path and intended existing item/root identity.
+  Default is no pickup attachment, no duplicate gameplay object in FBX.
+- Static shell excludes moving door/drawer copies and preview mirror plane.
+  Moving model must not animate room/cabinet/other part transforms, cameras, lighting,
+  collider enabled flags or component properties. No animation events or root motion.
+
+Unity-generated controller contract:
+single base layer; bool IsOpen=false; states Closed, Opening, OpenIdle, Closing;
+Closed -> Opening on true; Opening -> OpenIdle on end;
+OpenIdle -> Closing on false; Closing -> Closed on end;
+four clips: Open, Close, constant ClosedPose, constant OpenPose; no loops/events.
+The existing implementation finishes an in-flight segment before honoring the new
+target (last E wins). It does NOT guarantee immediate velocity-continuous reversal;
+do not misreport that behavior or silently rebuild it for this task.
+Animator applyRootMotion=false; AlwaysAnimate. Preserve effective imported basis.
+
+4. Adult-only binding adapter, after final model handoff
+
+No executable installer is written yet: the real Adult model hierarchy and final
+manifest are not available. A premature guessed adapter would either silently skip
+parts or bind the wrong roots. Use the following small binding pass after the art
+integrator has generated reviewed adult-only prefab/controller assets:
+
+Preflight ALL entries before writing:
+- Idle Edit Mode, active saved Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity.
+- Manifest and model hashes equal reviewed values, schema known, IDs/path names unique;
+  all model paths normalize inside AdultRoom (no absolute paths or .. escapes).
+- Explicit adult art container under _Room3D, and one matching GameSession. No scene
+  switching, name-only broad scans, whole-level builders, or old Student installer.
+- Exact part/animator/cabinet/renderers/colliders exist inside that art container;
+  no existing LabInteractable, AnimatedRoomFurniture or other gameplay component on
+  the target. Each animator controls only its own declared Motion. Imported meshes
+  are readable and exact unique paths; no undeclared child collider.
+- Pair IDs resolve exactly two doors, same cabinet, distinct animators; no pair on a
+  drawer. Controller states/parameters/clips and declared pose endpoints validated.
+- Snapshot all existing scene components and asset hashes; permitted new components
+  are only on declared new furniture. Any pickup-root move needs separate explicit
+  exception from the art integration task. Source shared materials/controllers stay
+  unchanged. Missing/ambiguous entry aborts BEFORE mutation, never partial success.
+
+Then one Undo group, no auto-save:
+- Add LabInteractable + AnimatedRoomFurniture at Motion, wire explicit controller,
+  GameSession, masks=4, names, kind Open, empty IDs/links and representative Renderer.
+- Wire pairs by manifest identity. Add default-off adult highlight opt-in on these
+  exact targets, session, shared shader, width=1.25 and reviewed excluded renderers.
+- Ensure dynamic parts are not static; colliders are children moving with the part,
+  raycast-enabled/non-trigger, compatible with RoomInteractor.DefaultRaycastLayers.
+- If optional adult-room font opt-in is selected, bind existing AdultStageHud and
+  only this room root. Preserve layout, text source strings, camera and 2D labels.
+- Validate masks, reciprocal references, source hashes and all protected snapshots;
+  rollback the Undo group on any failure. Mark dirty only after success. Root performs
+  Play acceptance and final scene save. Save reusable prefab components with session
+  null; keep live GameSession references on the formal-scene instance override only.
+
+5. Focused acceptance (not run by this audit)
+
+Edit checks:
+- Number of Animators / parts / independent drawers / paired cabinets matches final
+  manifest; each controller exact IsOpen + four states; no missing references/scripts.
+- Closed/open endpoint sample matches Blender true bounds; no duplicate static doors,
+  hidden leftover drawer solids, wall intersections or collider-covered handles.
+- All five original gameplay roots, mirror, player/cameras, 2D route and transfer
+  configuration unchanged; no extra suitcase or inventory object; other levels hash
+  identical. Retain source Level03 and adult asset hashes in integration report.
+
+Play using real RoomInteractor ray + E (not only Animator.SetBool):
+1. Start adult room. Aim each handle/front within interactionDistance. Chinese prompt
+   readable, white outline 1–1.5 px, no cyan emission fallback, no entire cabinet or
+   contained-pickup outline leakage. Move focus away: outline disappears.
+2. E opens only that drawer; second E closes; surrounding drawers unchanged. Repeated
+   E while Opening/Closing eventually matches final requested state and exact pose.
+3. Aim left then right door: E from either toggles both once and together; cabinet
+   drawer and every other cabinet remain unaffected. No duplicated E consumption.
+4. Pause, enter mirror and during transitions: cannot toggle room furniture or draw
+   outlines into 2D/mirror feed. Return room: interaction resumes and pose coherent.
+5. Walk room paths and mirror approach/return. Test no closed furniture pass-through,
+   no moving collider sticking, and no permanent inaccessible E handle when opened.
+6. If explicitly approved ordinary contained pickup: closed/opening/closing cannot
+   collect even direct Interact invocation; OpenIdle enables real E pickup; collected
+   item remains absent through room return/reset and does not return in drawer.
+7. Mouse, work documents (case prerequisite), one case and both original books remain
+   visible/reachable; mirror placement and existing Adult gameplay suites unchanged.
+
+Existing ChildhoodRoomInteractionPlayTests covers shared independent/pair behavior
+but loads Level1TestScene and uses isolated fixture controllers. It can regress any
+shared runtime patch; it does NOT prove real AdultRoom asset/scene binding. Real
+Level03 ray/animation/outline captures are still required after import.
+
+Decisions for coordinator (no user re-approval needed for authorized scope):
+A. Integrate the minimal default-off outline extension, since thin white adult
+   furniture outline is explicitly part of delegated scope.
+B. Decide whether to use optional font-only Adult Room extension or assign a reviewed
+   packaged CJK font. Do not expand this into whole-adult-stage translation by default.
+C. Wait for exact Blender animation inventory. No model is ready at this audit time;
+   no missing furniture names/counts should be guessed or reported as installed.

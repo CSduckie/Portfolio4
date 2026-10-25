@@ -1,0 +1,190 @@
+// execute_code METHOD BODY, C# 6 / CodeDom compatible: delegates only, no local functions.
+// Parent first copies the new FBX + manifest to the package below and releases Editor ownership.
+// Creates one new prefab/scene wrapper. Never rebuilds any existing room object or saves the scene.
+// The new FBX's importer settings/remaps are the only pre-existing asset file changed by this body.
+System.Action<bool,string> Require = (ok,message) => { if(!ok) throw new System.InvalidOperationException(message); };
+System.Func<string,string> Absolute = path => System.IO.Path.Combine(System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName,path);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> Vec = token => new UnityEngine.Vector3((float)token["x"],(float)token["y"],(float)token["z"]);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> BlenderVec = token => new UnityEngine.Vector3((float)token[0],(float)token[2],(float)token[1]);
+System.Func<string,string> Canonical = name => name.Length>4 && name[name.Length-4]=='.' &&
+    char.IsDigit(name[name.Length-3]) && char.IsDigit(name[name.Length-2]) && char.IsDigit(name[name.Length-1]) ? name.Substring(0,name.Length-4) : name;
+const string package = "Assets/_MirrorOfLife/Art/ChildhoodAdditions/MusicStand";
+const string modelPath = package+"/Models/MusicStand.fbx";
+const string prefabPath = package+"/Prefabs/MusicStand.prefab";
+const string sourceReportPath = "Documentation/Verification/ChildhoodPhase2_20261021/MusicStand_Source.json";
+const string layoutPath = "Assets/_MirrorOfLife/Art/ChildhoodRoom/UnityFullRoom/Room_Layout.json";
+Require(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode && !UnityEditor.EditorApplication.isCompiling,"Run in idle Edit Mode.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+Require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity","Expected Level1TestScene.");
+UnityEngine.Transform room = null;
+foreach(var root in scene.GetRootGameObjects()) if(root.name=="_Room3D") { Require(room==null,"Duplicate _Room3D.");room=root.transform; }
+Require(room!=null,"Missing _Room3D.");
+var container = room.Find("_ChildhoodAdditions");
+var staticRoom = room.Find("_ChildhoodRoom_Model/StaticRoom");
+Require(container!=null && staticRoom!=null,"Missing existing additive/static room roots.");
+Require(container.position.sqrMagnitude<.000001f && UnityEngine.Quaternion.Angle(container.rotation,UnityEngine.Quaternion.identity)<.001f &&
+    UnityEngine.Vector3.Distance(container.lossyScale,UnityEngine.Vector3.one)<.0001f,"Additions container must have identity world placement.");
+Require(container.Find("MusicStand")==null && !System.IO.File.Exists(Absolute(prefabPath)),"MusicStand already exists; inspect it instead of overwriting it.");
+var furniture = room.GetComponentsInChildren<MirrorOfLife.AnimatedRoomFurniture>(true);
+Require(furniture.Length==15,"Expected the existing 15 animation bindings.");
+var manifest = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(Absolute(package+"/MusicStand_Manifest.json")));
+var source = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(Absolute(sourceReportPath)));
+Require((string)manifest["id"]=="MusicStand" && (string)manifest["sourceRoot"]=="Child_MusicStand_Root" &&
+    (string)manifest["model"]=="Models/MusicStand.fbx" && !(bool)manifest["animated"] && (int)manifest["meshCount"]==27,"Unexpected music-stand manifest.");
+Require((bool)source["success"] && (int)source["objectCount"]==28 && ((Newtonsoft.Json.Linq.JArray)source["wallDadoSkirtingOverlaps"]).Count==0,"Source verification did not pass.");
+var placement = Vec(manifest["positionUnity"]);
+var qr = manifest["rotationUnity"];
+var rotation = new UnityEngine.Quaternion((float)qr["x"],(float)qr["y"],(float)qr["z"],(float)qr["w"]).normalized;
+var scale = Vec(manifest["scaleUnity"]);
+Require(UnityEngine.Vector3.Distance(scale,UnityEngine.Vector3.one)<.0001f,"Unexpected music-stand world scale.");
+var expectedMin = BlenderVec(source["worldBoundsBlender"]["min"]);
+var expectedMax = BlenderVec(source["worldBoundsBlender"]["max"]);
+
+// Snapshot every existing scene component, including the 2D world, player, runtime mirror,
+// lights and animation references. Only the additions parent's child list may grow.
+UnityEngine.GameObject created = null;
+System.Func<string> Snapshot = () => {
+    var records = new System.Collections.Generic.SortedDictionary<int,string>();
+    foreach(var root in scene.GetRootGameObjects()) foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true)) {
+        if(created!=null && (t==created.transform || t.IsChildOf(created.transform))) continue;
+        records[t.gameObject.GetInstanceID()] = UnityEditor.EditorJsonUtility.ToJson(t.gameObject);
+        foreach(var component in t.GetComponents<UnityEngine.Component>()) if(component!=null) {
+            records[component.GetInstanceID()] = component==container ? Newtonsoft.Json.JsonConvert.SerializeObject(new {
+                parent=container.parent==null?0:container.parent.GetInstanceID(),
+                position=new[]{container.localPosition.x,container.localPosition.y,container.localPosition.z},
+                rotation=new[]{container.localRotation.x,container.localRotation.y,container.localRotation.z,container.localRotation.w},
+                scale=new[]{container.localScale.x,container.localScale.y,container.localScale.z} }) : UnityEditor.EditorJsonUtility.ToJson(component);
+        }
+    }
+    return Newtonsoft.Json.JsonConvert.SerializeObject(records);
+};
+string sceneBefore = Snapshot();
+var materialPaths = new System.Collections.Generic.Dictionary<string,string> {
+    {"CHADD_Violin_Strings","Assets/_MirrorOfLife/Art/ChildhoodAdditions/Materials/CHADD_Violin_Strings.mat"},
+    {"CHILD_GameConsole_Charcoal","Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_GameConsole_Charcoal.mat"},
+    {"MOL_BrushedBrass","Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/MOL_BrushedBrass.mat"}
+};
+var materials = new System.Collections.Generic.Dictionary<string,UnityEngine.Material>();
+var materialSnapshots = new System.Collections.Generic.Dictionary<string,string>();
+Require(((Newtonsoft.Json.Linq.JArray)manifest["materials"]).Count==3,"Expected exactly three reused materials.");
+foreach(var row in manifest["materials"]) {
+    string name=(string)row["name"];Require(materialPaths.ContainsKey(name),"Unexpected material "+name);
+    var material=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(materialPaths[name]);
+    Require(material!=null && material.name==name,"Missing existing material "+name);
+    materials.Add(name,material);materialSnapshots.Add(name,UnityEditor.EditorJsonUtility.ToJson(material));
+}
+UnityEditor.AssetDatabase.ImportAsset(modelPath,UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var importer = UnityEditor.AssetImporter.GetAtPath(modelPath) as UnityEditor.ModelImporter;
+Require(importer!=null,"Missing imported FBX.");
+importer.materialImportMode=UnityEditor.ModelImporterMaterialImportMode.ImportStandard;
+importer.preserveHierarchy=true;importer.bakeAxisConversion=true;importer.isReadable=true;importer.optimizeGameObjects=false;
+importer.globalScale=1;importer.useFileScale=true;importer.useFileUnits=true;importer.importAnimation=false;
+importer.importCameras=false;importer.importLights=false;importer.generateSecondaryUV=true;
+foreach(var entry in materials) importer.AddRemap(new UnityEditor.AssetImporter.SourceAssetIdentifier(typeof(UnityEngine.Material),entry.Key),entry.Value);
+importer.SaveAndReimport();
+var model = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(modelPath);
+Require(model!=null && model.GetComponentsInChildren<UnityEngine.MeshFilter>(true).Length==27,"Expected 27 imported meshes.");
+Require(model.GetComponentsInChildren<UnityEngine.Animator>(true).Length==0 && model.GetComponentsInChildren<UnityEngine.Animation>(true).Length==0,"Unexpected animation component.");
+
+var expectedNames = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal) { "Child_MusicStand_Root" };
+foreach(string name in new[] {"LowerTube","TelescopicUpper","HeightClamp","HeightThumbScrew","ThumbWheel","TripodCollar",
+    "RestLip","RestFront","FrameTop","FrameLeft","FrameRight","BackCross_L","BackCross_R","FrameMid","HeadPivot","HeadScrew","PageClip_L","PageClip_R"})
+    expectedNames.Add("Child_MusicStand_"+name);
+for(int index=0;index<3;index++) foreach(string part in new[]{"Leg_","Foot_","Brace_"}) expectedNames.Add("Child_MusicStand_"+part+index.ToString("00"));
+var importedNames = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+int sourceNodes=0;
+foreach(var t in model.GetComponentsInChildren<UnityEngine.Transform>(true)) {
+    if(t==model.transform || (t.parent==model.transform && t.name=="AssetRoot")) continue;
+    string name=Canonical(t.name);Require(importedNames.Add(name),"Duplicate imported source node: "+name);sourceNodes++;
+    Require(name=="Child_MusicStand_Root" ? t.GetComponent<UnityEngine.MeshFilter>()==null : t.GetComponent<UnityEngine.MeshFilter>()!=null,"Unexpected node type: "+name);
+}
+Require(sourceNodes==28 && importedNames.SetEquals(expectedNames),"The 28 Blender source objects do not match the imported nodes.");
+foreach(var renderer in model.GetComponentsInChildren<UnityEngine.Renderer>(true)) foreach(var material in renderer.sharedMaterials)
+    Require(material!=null && materials.ContainsKey(material.name) && materials[material.name]==material,"Material remap mismatch at "+renderer.name);
+
+System.Func<UnityEngine.MeshFilter,UnityEngine.Matrix4x4,UnityEngine.Bounds> MeshBounds = (filter,basis) => {
+    Require(filter.sharedMesh!=null && filter.sharedMesh.isReadable,"Unreadable mesh: "+filter.name);
+    var vertices=filter.sharedMesh.vertices;Require(vertices.Length>0,"Empty mesh: "+filter.name);
+    var matrix=basis*filter.transform.localToWorldMatrix;
+    var bounds=new UnityEngine.Bounds(matrix.MultiplyPoint3x4(vertices[0]),UnityEngine.Vector3.zero);
+    for(int i=1;i<vertices.Length;i++) bounds.Encapsulate(matrix.MultiplyPoint3x4(vertices[i]));
+    return bounds;
+};
+System.Func<UnityEngine.Transform,UnityEngine.Matrix4x4,UnityEngine.Bounds> AllBounds = (root,basis) => {
+    var filters=root.GetComponentsInChildren<UnityEngine.MeshFilter>(true);Require(filters.Length==27,"Music-stand mesh count changed.");
+    var bounds=MeshBounds(filters[0],basis);for(int i=1;i<filters.Length;i++) bounds.Encapsulate(MeshBounds(filters[i],basis));return bounds;
+};
+var barriers = new System.Collections.Generic.Dictionary<string,UnityEngine.Bounds>();
+var layout = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(Absolute(layoutPath)));
+foreach(var row in layout["objects"]) {
+    string name=(string)row["sourceName"];
+    if((string)row["type"]!="MESH" || !(name.StartsWith("Wall_",System.StringComparison.Ordinal) ||
+        name.StartsWith("Dado_",System.StringComparison.Ordinal) || name.StartsWith("Skirting_",System.StringComparison.Ordinal))) continue;
+    var t=staticRoom.Find((string)row["exportPath"]);Require(t!=null,"Missing room barrier "+name);
+    var filter=t.GetComponent<UnityEngine.MeshFilter>();Require(filter!=null,"Missing barrier mesh "+name);
+    barriers.Add(name,MeshBounds(filter,UnityEngine.Matrix4x4.identity));
+}
+foreach(string name in new[]{"Wall_South.001","Dado_South.001","Dado_Cap_South.001","Skirting_South.001"})
+    Require(barriers.ContainsKey(name),"Required nearby wall/dado/skirting was not checked: "+name);
+
+var preview = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+UnityEngine.Bounds verifiedWorld = new UnityEngine.Bounds();
+int collisions=0;
+try {
+    var wrapper=new UnityEngine.GameObject("MusicStand");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(wrapper,preview);
+    var copy=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(model,preview);
+    UnityEditor.PrefabUtility.UnpackPrefabInstance(copy,UnityEditor.PrefabUnpackMode.Completely,UnityEditor.InteractionMode.AutomatedAction);
+    copy.transform.SetParent(wrapper.transform,false); // Keep the imported AssetRoot axis correction.
+    foreach(var t in wrapper.GetComponentsInChildren<UnityEngine.Transform>(true))
+        UnityEditor.GameObjectUtility.SetStaticEditorFlags(t.gameObject,UnityEditor.StaticEditorFlags.BatchingStatic |
+            UnityEditor.StaticEditorFlags.ContributeGI | UnityEditor.StaticEditorFlags.ReflectionProbeStatic);
+    foreach(var filter in copy.GetComponentsInChildren<UnityEngine.MeshFilter>(true)) {
+        var collider=filter.gameObject.AddComponent<UnityEngine.MeshCollider>();
+        collider.sharedMesh=filter.sharedMesh;collider.convex=false;collider.isTrigger=false;
+    }
+    var local=AllBounds(wrapper.transform,wrapper.transform.worldToLocalMatrix);
+    Require(UnityEngine.Vector3.Distance(local.center,Vec(manifest["expectedBounds"]["centerUnity"]))<.002f &&
+        UnityEngine.Vector3.Distance(local.size,Vec(manifest["expectedBounds"]["sizeUnity"]))<.002f,"Imported local vertex bounds differ from Blender.");
+    wrapper.transform.SetPositionAndRotation(placement,rotation);wrapper.transform.localScale=scale;
+    verifiedWorld=AllBounds(wrapper.transform,UnityEngine.Matrix4x4.identity);
+    Require(UnityEngine.Vector3.Distance(verifiedWorld.min,expectedMin)<.002f && UnityEngine.Vector3.Distance(verifiedWorld.max,expectedMax)<.002f,
+        "World vertex bounds differ from MusicStand_Source.json.");
+    foreach(var filter in copy.GetComponentsInChildren<UnityEngine.MeshFilter>(true)) {
+        var bounds=MeshBounds(filter,UnityEngine.Matrix4x4.identity);
+        foreach(var barrier in barriers) {
+            var overlap=UnityEngine.Vector3.Min(bounds.max,barrier.Value.max)-UnityEngine.Vector3.Max(bounds.min,barrier.Value.min);
+            if(overlap.x>.00001f && overlap.y>.00001f && overlap.z>.00001f) { collisions++;throw new System.InvalidOperationException(filter.name+" intersects "+barrier.Key+" by AABB "+overlap); }
+        }
+    }
+    Require(wrapper.GetComponentsInChildren<UnityEngine.Collider>(true).Length==27 &&
+        wrapper.GetComponentsInChildren<UnityEngine.BoxCollider>(true).Length==0,"Expected only 27 precise static mesh colliders.");
+    Require(wrapper.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Length==0,"A static decoration must not acquire gameplay/highlight components.");
+    Require(sceneBefore==Snapshot(),"An existing scene component changed during import.");
+    foreach(var entry in materials)Require(materialSnapshots[entry.Key]==UnityEditor.EditorJsonUtility.ToJson(entry.Value),"Existing material changed: "+entry.Key);
+    // Prefab stores local geometry at identity; only the scene wrapper receives world placement.
+    wrapper.transform.SetLocalPositionAndRotation(UnityEngine.Vector3.zero,UnityEngine.Quaternion.identity);wrapper.transform.localScale=UnityEngine.Vector3.one;
+    if(!UnityEditor.AssetDatabase.IsValidFolder(package+"/Prefabs"))UnityEditor.AssetDatabase.CreateFolder(package,"Prefabs");
+    bool saved=false;var prefab=UnityEditor.PrefabUtility.SaveAsPrefabAsset(wrapper,prefabPath,out saved);Require(saved && prefab!=null,"Could not save the new music-stand prefab.");
+    UnityEditor.Undo.IncrementCurrentGroup();int undo=UnityEditor.Undo.GetCurrentGroup();UnityEditor.Undo.SetCurrentGroupName("Add static music stand");
+    try {
+        created=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,scene);
+        UnityEditor.Undo.RegisterCreatedObjectUndo(created,"Add static music stand");UnityEditor.Undo.SetTransformParent(created.transform,container,"Add static music stand");
+        created.name="MusicStand";created.transform.SetPositionAndRotation(placement,rotation);created.transform.localScale=scale;
+        UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(created.transform);
+        var finalBounds=AllBounds(created.transform,UnityEngine.Matrix4x4.identity);
+        Require(UnityEngine.Vector3.Distance(finalBounds.min,expectedMin)<.002f && UnityEngine.Vector3.Distance(finalBounds.max,expectedMax)<.002f,"Scene placement bounds changed.");
+        Require(room.GetComponentsInChildren<MirrorOfLife.AnimatedRoomFurniture>(true).Length==15 && sceneBefore==Snapshot(),
+            "An existing animation, 2D, player, mirror, lighting or other scene component changed.");
+        UnityEngine.Physics.SyncTransforms();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.Undo.CollapseUndoOperations(undo);
+    }
+    catch {UnityEditor.Undo.RevertAllDownToGroup(undo);throw;}
+}
+finally {UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}
+return Newtonsoft.Json.JsonConvert.SerializeObject(new {
+    success=true, sceneSaved=false, scene=scene.path, prefab=prefabPath, wrapper="_Room3D/_ChildhoodAdditions/MusicStand",
+    sourceObjectsMatched=sourceNodes, meshCount=27, staticMeshColliders=27, boxColliders=0, addedInteractions=0, addedAnimators=0,
+    worldVertexMinimum=new[]{verifiedWorld.min.x,verifiedWorld.min.y,verifiedWorld.min.z},
+    worldVertexMaximum=new[]{verifiedWorld.max.x,verifiedWorld.max.y,verifiedWorld.max.z},
+    wallDadoSkirtingMeshesChecked=barriers.Count, wallDadoSkirtingAabbOverlaps=collisions,
+    existingAnimationBindingsPreserved=15, allExistingSceneComponentsPreserved=true, reusedMaterialPaths=materialPaths
+},Newtonsoft.Json.Formatting.Indented);

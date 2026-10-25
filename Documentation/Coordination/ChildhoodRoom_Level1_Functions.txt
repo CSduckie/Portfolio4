@@ -1,0 +1,78 @@
+儿童房第一关功能协作入口
+更新日期：2026-10-21
+负责人：项目功能开发（01a0fa20-cda9-7653-a67a-35c826cf92de）
+当前状态：功能脚本与绑定帮助器已完成，独立编译通过；等待房间导入协调任务刷新 Unity、绑定、保存并运行测试。本任务未修改 .unity、现有 prefab，未进入共享编辑器 PlayMode。
+
+MCP 状态
+原生工具入口初次初始化失败；用户启用 MCP 后，已复用 Temp/MOLUnityBridge/Call-MOLUnityMcp.ps1 通过 JSON-RPC 成功读取 editor/state 与 read_console。
+端点：http://127.0.0.1:8080/mcp；实例 Portfolio4@f27d81d42747aeb6；Unity 6000.2.12f1；Level1TestScene；Edit Mode。
+最近读取显示 external_changes_dirty=true；控制台仍有上一轮中间态的 roomRoot 缺失编译错误。最终源码已有 roomRoot/hud，离线完整编译已通过，需协调任务执行刷新后再次确认控制台。本任务未擅自刷新或清空日志。
+
+最新用户范围
+只修改 Level1TestScene 的 3D 房间与房间交互 UI。2D 世界暂时不作任何修改，包括关卡结构、物体、文字和玩法。
+中文呈现组件只扫描显式 roomRoot 下的 TextMesh、关联 LabHud 中的 Text 和房间字幕。只在 Child + Room 模式启用；进入 Side 后恢复原文和字体，不扫描 2D 标牌。没有修改 LabHud 原始输出或 GameSession.Message。
+
+最终接口
+1. MirrorOfLife.AnimatedRoomFurniture
+   挂在单个活动部件 Motion 上，与 LabInteractable 同物体；public Animator animator 指向 Motion 的父级 Animator。
+   public string openParameter="IsOpen"、displayName；只改该部件的 bool，不 Play/Crossfade，不写 Transform，不影响兄弟部件。
+   public bool IsConfigured / IsOpen；public string Prompt；public bool TryInteract(RoomInteractor user)。
+   复用 RoomInteractor 的 E；再次 E 切换期望开合状态。动画中再次操作由导入控制器完成当前动作后转向，遵守原包状态机。
+2. MirrorOfLife.ChildhoodGameConsole
+   与 LabInteractable 同物体；public session、subtitle、displayName、messageSeconds（默认 4 秒，可调）。
+   public const string DenialMessage="你现在没做完作业，不可以玩。"；public bool TryInteract(RoomInteractor user)。
+   PS/GBA 对准后按 E 显示底部小字；不会走 Acquire，不添加/消费库存，不触发学生时期游戏机功能。
+3. MirrorOfLife.ChildhoodRoomSubtitle
+   绑定在 GameSession 同物体；public session、font、fontSize=22、bottomMargin=100（1920×1080 基准）。DefaultBottomMargin 常量为 100；Binder 也会把现有组件的旧边距更新为该值。字幕高 44，位于常规底部提示上方。EnsureUI 再次调用会同步已创建字幕的位置。此布局修订待协调任务退出 PlayMode 后统一应用和截图验收，本任务未 live 刷新或运行测试。
+   static For(GameSession)、Show(string,float=4)、EnsureUI()；Label / IsVisible 可用于验证。
+   延迟创建独立透明 Canvas，一行白字小阴影，没有背景框；非房间/暂停/转场时隐藏，按 unscaledTime 到期。
+4. MirrorOfLife.ChildhoodRoomChinese
+   绑定 GameSession 同物体；public GameSession session、Transform roomRoot、LabHud hud、Font chineseFont。
+   static Translate(session, original)、TranslateLabel(original)、ResolveFont(session)，以及 RefreshPresentation(bool discoverNow=false)。
+   未识别的自定义文案保留；仅修改显示层。字体优先 chineseFont，否则运行时使用已安装中文字体。项目暂无内置 CJK 字体，最终画面请确认字形；如需跨机器打包，可在此显式指定随项目导入的字体。
+5. MirrorOfLife.Editor.ChildhoodRoomInteractionBinder
+   public static string Bind(GameSession session, Transform roomRoot, GameObject psConsole=null, GameObject gbaConsole=null)
+   public static string FindConsoleRoots(Transform roomRoot, out GameObject psConsole, out GameObject gbaConsole)
+   只允许已加载的 Level1TestScene 场景实例，拒绝 prefab 资源与 PlayMode。支持 Undo，重复执行不会重复加组件，不自动保存。
+   roomRoot 必须是纯 3D 房间根节点，且包含希望翻译的房间标牌（不要传整场景根节点或包含 2D 的根）。
+   Bind 会找同场景关联该 session 的唯一 LabHud，绑定 chinese.roomRoot/hud。
+   Subtitle / Chinese 必须位于 session.gameObject，若别处已有组件会明确报错要求迁移。
+   14 个独立动画部件采用各网格局部包围盒碰撞体，保留已有 solid，不对整个家具加大盒子。
+   返回绑定计数、缺失编号、未知/重复名称、祖先或停用碰撞体等诊断；请确认 14 个部件、2 个游戏机并处理遮挡提示。
+
+协调任务调用示例（先确保导入、刷新和编译完成）
+GameObject ps, gba;
+var discovery = MirrorOfLife.Editor.ChildhoodRoomInteractionBinder.FindConsoleRoots(roomRoot, out ps, out gba);
+var result = MirrorOfLife.Editor.ChildhoodRoomInteractionBinder.Bind(session, roomRoot, ps, gba);
+UnityEngine.Debug.Log(discovery + "\n" + result);
+// 协调任务检查结果后自行保存场景。
+FindConsoleRoots 去除单个末尾 Blender .ddd 三位 ASCII 数字后缀后，精确匹配 Child_PS_Console / Child_GBA_Handheld（包括实际导出的 .001）。仍要求唯一；原名与带后缀名同时存在也按重名处理，其他库存 game_console 不匹配。缺失或重名时请显式传正确实例。本次后缀修订只做静态检查，未刷新或启动 Unity 测试。
+也可选中 roomRoot 后使用 Tools > Mirror Of Life > Childhood Room > Bind Selected Room Interactions。
+
+修改清单
+新增 Runtime/Interaction/AnimatedRoomFurniture.cs、ChildhoodGameConsole.cs。
+新增 Runtime/Presentation/ChildhoodRoomSubtitle.cs、ChildhoodRoomChinese.cs。
+新增 Editor/ChildhoodRoomInteractionBinder.cs。
+修改 Runtime/Interaction/LabInteractable.cs：路由新部件；Refresh 跳过动画控制的 Motion，防止旧 WorldLink 45° 旋转覆盖。
+修改 Runtime/Interaction/RoomInteractor.cs：统一使用 RoomInputActive 输入门控。
+新增 Tests/PlayMode/ChildhoodRoomInteractionPlayTests.cs（4 项），Tests/EditMode/ChildhoodChineseTextTests.cs（14 项，含 11 个字符串用例）。
+Tests/PlayMode/MirrorOfLife.PlayModeTests.asmdef 添加 UnityEngine.UI 引用（程序集名，不是 Unity.ugui 包名）。
+以上脚本路径前缀均为 Assets/_MirrorOfLife/Scripts/；测试路径前缀为 Assets/_MirrorOfLife/。新增脚本有对应 .meta。
+
+已完成验证
+使用 Unity 自带 Roslyn 与项目当前 Bee 引用，在 Temp/ChildhoodRoomCompile 独立输出，编译 Runtime、Editor、EditModeTests、PlayModeTests 四个程序集，全部 exit 0，无编译输出。没有覆盖 Library 里的 Unity 程序集。
+离线纯 C# 翻译器的 11 个参数化用例通过，含数字保留与重复翻译幂等。
+静态核对全部 14 个部件编号；脚本无场景/预制体保存和全场景中文字扫描。
+这些结果不等于 Unity PlayMode 验收通过；本任务未运行 Unity 测试或操作场景。
+
+请协调任务执行
+1. 刷新脚本，待编译/域重载结束并读取控制台；确认最终版本没有编译错误。
+2. 调用 Binder，确认 14 部件 + 2 游戏机，检查祖先实体碰撞体不会挡住开门后的箱内物件。
+3. 运行 EditMode: MirrorOfLife.Tests.ChildhoodChineseTextTests。
+4. 运行 PlayMode: MirrorOfLife.Tests.ChildhoodRoomInteractionPlayTests（4 项真实 E / 动画 / 库存隔离 / 输入限制回归）。这些测试会重新加载 Level1TestScene，先保存场景。
+5. 场景中实际验收：门/抽屉/盒盖能独立 E 开合；PS/GBA 底部字幕逐字正确且不乱码；进入和退出镜子后 2D 文案与物体保持不变；3D 标牌、HUD、摆放与暂停提示为中文。
+6. 标牌/字幕最终位置与中文字体视觉检查由协调任务统一完成；本文不把未运行项目写为已通过。
+
+分工
+本任务：Runtime 交互、字幕、中文 UI、绑定帮助器及必要测试。
+确认房间建模需求任务：模型导出/导入、场景替换、布局、灰盒移除、镜子与积木/泡泡棒连接、最终保存和运行验证。

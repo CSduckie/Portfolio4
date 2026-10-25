@@ -1,0 +1,37 @@
+Portfolio4 统筹更新：学生房交接
+记录日期：2026-10-22（America/New_York）
+适用范围：本次学生房交接及已核实的前置关卡串联；不是对所有聊天和全工程的重新验收。
+
+一、直接用户授权及基线变更
+已读取“项目功能开发”原始用户消息01a16550-798d-77c3-b669-493fad19966b：第一关接入原关卡跳转和转场效果，完成后向建模聊天派发第二关3D房间建模。
+因此10月21日“Level02保持不变”的约束是上一轮第一关改造范围，不能用旧hash判定本次获准学生房改造为回退。
+本次学生房最终Level02 SHA256：7575D346D8A423B1EF1362C092045EB142263FB9371E989BA50998B4A33026DE，统筹已对磁盘文件核对。
+本轮秤砣最终使用原尺寸.25×.28×.25m，仅在Level02启用现有pushLowBlocksBeforeStep；早期放大版本不是交付基线。
+
+二、已核实的前置任务
+Documentation/Verification/ChildToStudent_20261022/Acceptance.txt确认：第一关打开两门并持有泡泡棒，在学校NPC按E交付后进入正式Level02。
+采用既有圆幕收缩、黑屏加载、学生出生点展开流程。所选21项测试累计通过；其中旧泡泡棒获取用例修正为实际柜门/盒子流程后单独复跑通过，不是全项目444项测试全部通过，也不是整关人工通关。
+此后建模聊天已制作并接入正式学生3D房间，未重复派发。
+
+三、学生房交付和证据
+源：ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend。
+Unity资源：Assets/_MirrorOfLife/Art/StudentRoom/。
+正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity。
+房间净尺寸9.8175×12.2325×4.70925m；镜面6.72×3.70m，人物与视点尺度保持。
+证据目录：Documentation/Verification/StudentRoom_20261022/。
+Unity_FinalVerification.json在2026-10-22T21:22:40Z记录17条编辑态保护/配置检查全部true，包含2D整树、相机、原七拾取根/功能绑定、人物尺度、镜面引用、获准低块推力开关及受保护文件；不是17个PlayMode测试。
+ProtectedSources_Final.json确认相对学生房开工基线，Level1TestScene、Level03、TestScene、Level2Test、儿童源及公共template未变。
+Final_Editor_State.json记录Level02已保存、非播放/编译、runInBackground=false、missingScripts=0、无temporaryQA。
+Runtime_ReturnedWeights_PushAndPickup.json最终success=true，3个返回秤砣通过RoomMotor自然推动并E回收，teleport=false、injectedForce=false；每个库存仅1份，回收后可见模型和碰撞体均为0。
+运行使用合成键盘输入驱动真实控制器；不表述成人工整关游玩。
+只读独立复核补充：最终Runtime_AutomatedTraversal_20261022_211803.json共25/25步骤成功，含七件实际射线/E拾取和普通RoomMotor走近镜面进入Side；无传送或直接授予库存。FinalWeightsLanded记录三个原尺寸秤砣已静止落在Floor_OakPlanks，FinalReacquired七物件各1份且部署列表为空。六个受保护文件当前实际hash也与交付记录一致。
+本轮结论限于“学生房美术接入及指定运行路径验收通过”，没有重测掌机2D使用区、箱子展开/回收、所有返还时序分支或第一至第三关整段连续游玩。早期返还轨迹文件不能替代最终尺寸的全分支测试。
+
+四、文档证据注意事项
+Acceptance_Draft.txt与Functional_Audit_and_Runtime_QA.txt含早期草稿/未执行计划；Unity_FinalVerification.json也仍保留runtimeAcceptanceStillRequired=true的旧标记。运行通过结论应来自较新的实际Runtime记录，不能只看文件名含Final或success总字段。
+Runtime_LowBlockOption_PushAndPickup.json保留早期失败，不能冒充最终通过；最终三秤砣依据17:19美东时间生成的ReturnedWeights记录和FinalReacquired快照。
+
+五、编辑器归属与未完成事项
+“确认房间建模需求”已明确释放Unity，不再占用；“项目功能开发”当前已接手HUD缓存恢复健壮性修复。
+HUD问题：热重载后cells长度0却被初始化判断视为可用；功能聊天正在补恢复逻辑并验证重复初始化/掌机界面进出。当前仅确认其已开始，未宣称修复完成。
+统筹只读核对并更新本记录，没有操作Unity/Blender，没有新增或重复派发任务，也未恢复旧心跳。

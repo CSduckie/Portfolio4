@@ -1,0 +1,94 @@
+// execute_code method body. Parent runs after 00 baseline and copying only revised static FBX/layout.
+// Uses existing private helpers through reflection; never invokes Integrate/PrepareMaterials/BuildPickupPrefab.
+System.Action<bool,string> require=(ok,message)=>{if(!ok)throw new System.InvalidOperationException(message);};
+require(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode&&!UnityEditor.EditorApplication.isCompiling&&!UnityEditor.EditorApplication.isUpdating,"Require stopped Edit Mode and idle import/compilation.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity"&&!scene.isDirty,"Require saved clean formal Level02.");
+string project=System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+string folder=System.IO.Path.Combine(project,"Documentation/Verification/StudentComputerCabinet_20261022");
+require(System.IO.File.Exists(System.IO.Path.Combine(folder,"Unity_Baseline.json")),"Capture this round's baseline before importing revised art.");
+string art="Assets/_MirrorOfLife/Art/StudentRoom";
+string modelPath=art+"/Models/StudentRoom_Static.fbx";
+string prefabPath="Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab";
+var layout=UnityEngine.JsonUtility.FromJson<MirrorOfLife.Editor.StudentRoomModelIntegration.Layout>(System.IO.File.ReadAllText(System.IO.Path.Combine(project,art+"/Room_Layout.json")));
+require(layout!=null&&layout.schemaVersion==1&&layout.staticModel=="Models/StudentRoom_Static.fbx"&&layout.objects!=null&&layout.objects.Length>0,"Unexpected static layout/schema.");
+require(layout.objects.GroupBy(o=>o.sourceName).All(g=>g.Count()==1)&&layout.objects.All(o=>o.collider=="none"||o.collider=="mesh"||o.collider=="box"),"Duplicate source names or invalid collider declarations.");
+var roots=scene.GetRootGameObjects();
+var room=roots.Single(r=>r.name=="_Room3D").transform;
+var world=roots.Single(r=>r.name=="_MirrorWorld").transform;
+var artRoot=room.Find("_StudentRoom_Model");
+require(artRoot!=null,"Missing current student art container.");
+var oldStatic=artRoot.Find("StaticRoom");
+require(oldStatic!=null&&UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(oldStatic.gameObject)==prefabPath,"Existing StaticRoom is not the dedicated prefab.");
+require(oldStatic.localPosition.sqrMagnitude<.000001f&&UnityEngine.Quaternion.Angle(oldStatic.localRotation,UnityEngine.Quaternion.identity)<.001f&&UnityEngine.Vector3.Distance(oldStatic.localScale,UnityEngine.Vector3.one)<.0001f,"Keep identity static wrapper.");
+var session=roots.SelectMany(r=>r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+require(session.room!=null&&session.transition!=null&&session.transition.mirrorSurface!=null,"Missing current player/mirror bindings.");
+var expectedIds=new[]{"game_console","lighter","baseball_bat","suitcase","student_weight_1","student_weight_2","student_weight_3"};
+var pickupRoots=expectedIds.Select(id=>room.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true).Single(p=>p.kind==MirrorOfLife.InteractionKind.Acquire&&p.itemId==id).transform).ToArray();
+var helper=typeof(MirrorOfLife.Editor.StudentRoomModelIntegration);
+var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static;
+var prepareModel=helper.GetMethod("PrepareModel",flags,null,new[]{typeof(string),typeof(System.Collections.Generic.Dictionary<string,UnityEngine.Material>)},null);
+var buildRoom=helper.GetMethod("BuildRoomPrefab",flags,null,new[]{typeof(MirrorOfLife.Editor.StudentRoomModelIntegration.Layout),typeof(int)},null);
+var validate=helper.GetMethod("ValidateSceneGeometry",flags,null,new[]{typeof(MirrorOfLife.Editor.StudentRoomModelIntegration.Layout),typeof(UnityEngine.Transform),typeof(UnityEngine.Transform),typeof(UnityEngine.Transform)},null);
+var snapTree=helper.GetMethod("SnapshotHierarchy",flags,null,new[]{typeof(UnityEngine.Transform)},null);
+var snapCamera=helper.GetMethod("CameraSnapshot",flags,null,new[]{typeof(UnityEngine.SceneManagement.Scene)},null);
+require(new[]{prepareModel,buildRoom,validate,snapTree,snapCamera}.All(m=>m!=null),"Production helper signatures changed; inspect before use.");
+System.Func<UnityEngine.Transform,string> snapshot=t=>(string)snapTree.Invoke(null,new object[]{t});
+var protectedRoots=pickupRoots.Concat(new[]{world,session.room.transform,session.transition.mirrorSurface.parent}).ToArray();
+var protectedBefore=protectedRoots.Select(t=>snapshot(t)).ToArray();
+string cameraBefore=(string)snapCamera.Invoke(null,new object[]{scene});
+string sessionBefore=UnityEditor.EditorJsonUtility.ToJson(session);
+string transitionBefore=UnityEditor.EditorJsonUtility.ToJson(session.transition);
+string projectionBefore=UnityEditor.EditorJsonUtility.ToJson(session.projection);
+string presentationBefore=UnityEditor.EditorJsonUtility.ToJson(session.presentation);
+
+// Existing materials only. Never regenerate colors/roughness/emission or save material assets.
+var materials=new System.Collections.Generic.Dictionary<string,UnityEngine.Material>(System.StringComparer.Ordinal);
+foreach(string guid in UnityEditor.AssetDatabase.FindAssets("t:Material",new[]{art+"/Materials"})){
+    string path=UnityEditor.AssetDatabase.GUIDToAssetPath(guid);var m=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(path);
+    require(m!=null&&!materials.ContainsKey(m.name),"Missing or duplicate dedicated material name: "+path);materials.Add(m.name,m);
+}
+foreach(string guid in new[]{"4a3efaeb496a1e046a5edb6b77ad6b78","8bf3ddafe35352641a634d9117c50b5e","283911f70c1d4524693d40689c698289","210a210cb08fd0c4ea77b01e66a530da","03bb971c8cea08541bfccc61d7ab8f54","549e038fbc2e501488cfac618ca69a8b"}){
+    var m=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));require(m!=null,"Missing shared floor material: "+guid);materials[m.name]=m;
+}
+var materialBefore=materials.Values.Distinct().ToDictionary(m=>m,m=>UnityEditor.EditorJsonUtility.ToJson(m));
+System.Func<UnityEngine.Transform,UnityEngine.Transform,string> relative=(t,parent)=>{var names=new System.Collections.Generic.List<string>();for(var p=t;p!=null&&p!=parent;p=p.parent)names.Add(p.name);names.Reverse();return string.Join("/",names.ToArray());};
+var previousMasks=oldStatic.GetComponentsInChildren<UnityEngine.Renderer>(true).ToDictionary(r=>relative(r.transform,oldStatic),r=>r.renderingLayerMask,System.StringComparer.Ordinal);
+int sibling=oldStatic.GetSiblingIndex();
+string beforeDir=System.IO.Path.Combine(folder,"BeforeStaticPrefab");System.IO.Directory.CreateDirectory(beforeDir);
+foreach(string suffix in new[]{"",".meta"}){string source=System.IO.Path.Combine(project,prefabPath+suffix);string backup=System.IO.Path.Combine(beforeDir,"PF_StudentRoom_Static.prefab"+suffix);require(System.IO.File.Exists(source),"Missing existing static prefab file: "+source);if(!System.IO.File.Exists(backup))System.IO.File.Copy(source,backup,false);}
+
+// Asset mutation is limited to the static FBX importer and dedicated static prefab.
+prepareModel.Invoke(null,new object[]{modelPath,materials});
+var prefab=buildRoom.Invoke(null,new object[]{layout,room.gameObject.layer}) as UnityEngine.GameObject;
+require(prefab!=null,"Static helper did not return a prefab.");
+UnityEditor.Undo.IncrementCurrentGroup();int undoGroup=UnityEditor.Undo.GetCurrentGroup();
+UnityEditor.Undo.SetCurrentGroupName("Add student computer chair and storage cabinet");
+UnityEngine.Transform replacement=null;
+try{
+    var instance=UnityEditor.PrefabUtility.InstantiatePrefab(prefab,artRoot) as UnityEngine.GameObject;
+    require(instance!=null,"Cannot instantiate dedicated static prefab.");
+    UnityEditor.Undo.RegisterCreatedObjectUndo(instance,"Replace student static art");
+    instance.name="StaticRoom";replacement=instance.transform;
+    replacement.localPosition=UnityEngine.Vector3.zero;replacement.localRotation=UnityEngine.Quaternion.identity;replacement.localScale=UnityEngine.Vector3.one;
+    replacement.SetSiblingIndex(sibling);
+    foreach(var r in replacement.GetComponentsInChildren<UnityEngine.Renderer>(true)){
+        uint previous;string rp=relative(r.transform,replacement);r.renderingLayerMask=previousMasks.TryGetValue(rp,out previous)?previous|4u:r.renderingLayerMask|4u;
+        UnityEditor.EditorUtility.SetDirty(r);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+    }
+    UnityEditor.Undo.RecordObject(oldStatic.gameObject,"Disable old student static art before geometry validation");oldStatic.gameObject.SetActive(false);
+    UnityEngine.Physics.SyncTransforms();
+    validate.Invoke(null,new object[]{layout,replacement,session.transition.mirrorSurface,session.room.transform});
+    for(int i=0;i<protectedRoots.Length;i++)require(protectedBefore[i]==snapshot(protectedRoots[i]),"A protected pickup/2D/player/mirror tree changed: "+protectedRoots[i].name);
+    require(cameraBefore==(string)snapCamera.Invoke(null,new object[]{scene}),"Camera configuration changed.");
+    require(sessionBefore==UnityEditor.EditorJsonUtility.ToJson(session)&&transitionBefore==UnityEditor.EditorJsonUtility.ToJson(session.transition)&&projectionBefore==UnityEditor.EditorJsonUtility.ToJson(session.projection)&&presentationBefore==UnityEditor.EditorJsonUtility.ToJson(session.presentation),"Existing gameplay/mirror configuration changed.");
+    require(materialBefore.All(kv=>kv.Key!=null&&kv.Value==UnityEditor.EditorJsonUtility.ToJson(kv.Key)),"Existing material settings changed.");
+    UnityEditor.Undo.DestroyObjectImmediate(oldStatic.gameObject);
+    require(artRoot.Cast<UnityEngine.Transform>().Count(t=>t.name=="StaticRoom")==1,"Expected exactly one final StaticRoom.");
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    UnityEditor.Undo.CollapseUndoOperations(undoGroup);
+}catch{UnityEditor.Undo.RevertAllDownToGroup(undoGroup);throw;}
+var report=new{success=true,scene=scene.path,sceneSaved=false,onlyStaticRoomReplaced=true,pickupTreesUnchanged=7,sharedMaterialsUnchanged=true,camerasAndMirrorUnchanged=true,renderers=replacement.GetComponentsInChildren<UnityEngine.Renderer>(true).Length,meshColliders=replacement.GetComponentsInChildren<UnityEngine.MeshCollider>(true).Length,allRenderersReceiveBit4=replacement.GetComponentsInChildren<UnityEngine.Renderer>(true).All(r=>(r.renderingLayerMask&4u)!=0),staticPrefabBackup=beforeDir,notes="Parent must save the reviewed scene, then run 90. Scene Undo does not roll back FBX or prefab asset files."};
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"StaticOnly_Integration.json"),Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return report;
+

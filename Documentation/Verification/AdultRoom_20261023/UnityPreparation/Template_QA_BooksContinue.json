@@ -1,0 +1,22 @@
+[
+ {"kind":"press","key":"Q"},
+ {"kind":"press","key":"MouseLeft"},
+ {"kind":"assertBook","target":"_Room3D/BookProjector_Climb","state":"StoredInMirror"},
+ {"kind":"capture","name":"Book_Climb_Stored"},
+ {"kind":"roomWalk","x":0,"z":1.4},
+ {"kind":"roomWalk","x":-3.4,"z":1.4},
+ {"kind":"roomWalk","x":-3.4,"z":0.6},
+ {"kind":"roomInteract","target":"_Room3D/BookProjector_Islands"},
+ {"kind":"assertBook","target":"_Room3D/Explorer_Room/Camera_Room/BookProjector_Islands","state":"Held"},
+ {"kind":"press","key":"C"},
+ {"kind":"assertBook","target":"_Room3D/BookProjector_Islands","state":"Dynamic"},
+ {"kind":"roomInteract","target":"_Room3D/BookProjector_Islands"},
+ {"kind":"assertBook","target":"_Room3D/Explorer_Room/Camera_Room/BookProjector_Islands","state":"Held"},
+ {"kind":"roomWalk","x":-3.4,"z":1.4},
+ {"kind":"roomWalk","x":0,"z":1.4},
+ {"kind":"roomWalk","x":0,"z":5},
+ {"kind":"roomLook","x":-1.8,"y":2.6,"z":6.9},
+ {"kind":"press","key":"MouseLeft"},
+ {"kind":"assertBook","target":"_Room3D/BookProjector_Islands","state":"Placing"},
+ {"kind":"capture","name":"Book_Islands_Placing"}
+]

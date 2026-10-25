@@ -1,0 +1,20 @@
+Level 01 audit: preserve the original map until the combination route is checked.
+
+Preferred candidate (no terrain changes):
+- Use the real room grid and gravity: square at world column 260 falls onto second-island floor 1; a second square stacks to top 3.
+- Rotate a triangle with Z once and place it in column 261; it falls onto floor 1, providing a descending surface from 2 to 1.
+- Bubble from first island x251.7 to x260.2 and press SPACE to land on tower top 3. Expected rise before popping is about 2.66 seconds plus the .285 metre initial enclosure lift; descent to 3 is about .95 metre.
+- Move to x261.3, stop steering until landing on the high part of the triangle, then walk down toward unchanged WallApproach floor 0. Each descent remains below safeDrop 1.5.
+- This uses two squares and one triangle, leaving two triangles. Confirmed platforms must retain production gravity; no test-only static cubes, suspended bridge, or tuning changes.
+- A flat bridge in the eight-metre void is not supported under current rules: unit pieces occupy integer cells, gravity rejects zero horizontal overlap, and only five pieces are available. Raising the receiving island is a different, plausible combined use of blocks and bubbles.
+
+The user's drawing marks this region with bubbles, not explicit yellow block outlines. The brief also says the child route combines the two tools and needs safe landings. Therefore the tower is a candidate to verify, not an assertion about the user's intended solution.
+
+Fallback only if the confirmed tower route is not viable or the design calls for a bubble-only segment:
+- Keep both existing islands and all authored bubble/fall values.
+- Add a two-metre-wide top-1 landing at world x255..257 (Level01 root-local x75..77, centre 76/0/0, scale 2/2/2).
+- This creates two three-metre gaps and still needs timed SPACE to descend safely.
+- Do not add it merely to make the earlier staged test pass. That proposed test has been removed from the importable checkpoint staging file.
+
+Separate confirmed issue:
+The real Level1 checkpoints currently use ProgressMarker's permanent visited flag and broad airborne range. Import only the two component-independent checkpoint regressions after upgrading these three map points; preserve TestScene's legacy logic and all original map-point positions.

@@ -1,0 +1,11 @@
+if(UnityEditor.EditorApplication.isPlaying)throw new System.Exception("Edit Mode required.");
+var folder="Assets/_MirrorOfLife/Art/StudentRoom/BookStackWeight/Meshes/";
+foreach(var name in new[]{"SM_StudentWeight_BookStack","SM_StudentWeight_BookStack_FBXAxes","SM_StudentWeight_BookStack_2D"}){
+ var path=folder+name+".asset";var mesh=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(path);
+ mesh.vertices=mesh.vertices;mesh.normals=mesh.normals;
+ if(mesh.tangents.Length==mesh.vertexCount)mesh.tangents=mesh.tangents;
+ mesh.RecalculateBounds();mesh.UploadMeshData(false);UnityEditor.EditorUtility.SetDirty(mesh);
+ UnityEditor.AssetDatabase.SaveAssetIfDirty(mesh);UnityEditor.AssetDatabase.ImportAsset(path,UnityEditor.ImportAssetOptions.ForceUpdate);
+}
+UnityEditor.SceneView.RepaintAll();
+return "Refreshed native mesh vertex buffers after serialized mesh replacement.";

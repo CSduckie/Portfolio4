@@ -1,0 +1,95 @@
+最新验收：2026-10-09，M2功能与头顶重物修订通过。
+重物默认头顶取出，宽1.2→0.96，高0.52、厚1.12、质量2；摆放预览不推挤或承托玩家。菱形按用户确认改接Door_F，保留Door_E的删除。
+最终223项PlayMode、27项EditMode全部通过，合计250项。Cinemachine延迟验收同时补完。
+当前完整报告：Documentation/Verification/M2_功能验收报告_20261009.txt。
+以下为此前重物与天平修订的历史记录，测试数量、尺寸和场景哈希描述属于当时版本。
+
+第二关 Level02 / M2 重物与天平修订验收报告
+日期：2026-10-08
+工程：E:/Portfolio4
+本报告替代2026-10-07报告中的重物与天平设计。旧报告保存在DevelopmentArchive/2026-10-07-Reports。
+开发方式：通过Unity MCP修改正式脚本、预制体与场景，并调用Unity Test Runner验证。
+
+一、本次修订
+1. 重物进入物品栏
+3D供给桌上的三个粉色重物按E拾取，每个重物对应一个独立库存ID。
+取消Level02的3D搬运/镜面网格投影流程；其他场景使用的原投影系统保留。
+
+2. B进入行李箱式摆放
+进入2D后按B取出重物并立即进入摆放状态。
+WASD移动、Q/E旋转、鼠标左键确认；确认前悬停且不向机关传重，确认后自然下落。
+重物不包含行李箱的展开操作。两套控制器键位独立配置，默认移动与旋转操作相同。
+最大操作半径5.5，检查取出路径、移动扫掠、旋转、地形和玩家碰撞。
+再次按B取消未确认摆放；靠近已放重物按E收回。回收检查距离与实体遮挡。
+同一个库存ID最多同时部署一个重物；物品栏标记PLACING/PLACED，显示可用与部署数量。
+
+3. 状态切换与输入
+摆放重物时锁定角色操作，2D世界继续运行。
+Tab回房、R复位、Backspace重生取消未确认摆放，并执行对应全局操作。
+同时按B/V/F/E不会让多个道具争夺控制；回收使用的E不会误触下一个交互目标。
+已确认重物在3D、菜单、游戏机模式冻结，恢复2D后继续；掉出关卡下界自动回收到库存。
+
+4. 玩家和重物驱动天平
+两组天平均开启玩家承重，默认玩家质量1、每个重物质量2。
+同一盘上的玩家与重物质量相加；已落稳的重物堆叠可向下传递载荷。
+较重侧下降、另一侧上升，等重返回平衡位置；跳起或侧面擦碰不计玩家载荷。
+平台和重物支撑玩家随动，保持跳跃状态。承载玩家上升时，头顶空间不足会限制两盘共同位移；阻挡移除后继续。
+默认最大行程1.55、速度0.8；可配置玩家质量、重物质量和差重对应行程。
+压力板仍按既定设计只由重物触发，门仍永久开启。
+
+二、验证结果
+最终全量PlayMode：204通过，0失败，0跳过。
+最终全量EditMode：27通过，0失败，0跳过。合计231项。
+重物、天平和实景路线专项32项全部通过；专项已包含于全量结果，不重复计数。
+覆盖实际B/WASD/QE/鼠标输入、近距E回收、有限库存、薄墙及玩家碰撞、暂停/回房/游戏机冻结、同时按键取消、头顶支撑、出界恢复、玩家和重物共同承重、上升顶棚限制。
+实景数值：Balance_01左盘玩家+重物总质量3，右盘0，行程1.55；重物底面0.3824、盘面0.3800，玩家保持接地。
+回收该重物后，左盘剩玩家质量1；玩家离开后两盘质量均0，Offset恢复0。
+Pressure_A上的重物自然落稳，底面Y约0.0922，按钮锁定且Door_A开启。
+已检查1280×720画面：房间桌面重物、七物品背包、PLACING/PLACED提示、压板开门、玩家+重物与玩家单独承重，以及空载回平。
+场景最终审计：256对象，0 Missing Script，0断开引用；6门、5压力板，两天平玩家质量均配置为1，旧重物投影引用为空。
+Level02已保存并退出Play，无未保存场景修改。Level2Test场景文件哈希保持不变。
+
+最终证据：
+Documentation/Verification/Level02_WeightRevision_Final_PlayMode_Results.json / .xml
+Documentation/Verification/Level02_WeightRevision_Final_EditMode_Results.json / .xml
+Documentation/Verification/Level02_WeightRevision_Focused_E_Results.json / .xml
+Documentation/Verification/Level02_WeightRevision_SceneAudit.txt
+Documentation/Verification/Level02_WeightRevision_ManualBalance.txt
+Documentation/Verification/Level02_WeightRevision_LiveSmoke.txt
+Documentation/Verification/Level02_WeightRevision_FileHashes.json
+Documentation/Verification/Level02_WeightRevision_Screenshots/
+
+工具记录：并发冲突和中断的测试不计入结论，早期Focused_B/C失败报告保留供追溯。
+最终测试完成后的自动截图工具出现PlayerLoop递归错误，堆栈指向MCP ScreenshotUtility.cs:197；已保存工具记录，随后正常Play通过生产Update完成落地，控制台错误和警告均为0。
+详情见Documentation/Verification/Level02_WeightRevision_ToolingNotes.txt。
+
+三、配置与文件
+场景：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+独立功能测试场景Level2Test.unity文件保持本轮开始时哈希。
+正式运行时代码：
+Assets/_MirrorOfLife/Scripts/Runtime/Items/WeightInventoryController.cs
+Assets/_MirrorOfLife/Scripts/Runtime/Items/PortableWeight.cs
+Assets/_MirrorOfLife/Scripts/Runtime/World/BalancePlatform.cs
+预制体：
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_StudentWeight.prefab（3D拾取）
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_PortableWeight.prefab（2D重物）
+场景升级工具：Assets/_MirrorOfLife/Scripts/Editor/LevelTwoWeightBuilder.cs
+控制器在_Systems；三个拾取物在_Room3D/StudentSupplies/WeightPickup_1、_2、_3。
+使用说明：Documentation/Level02_使用说明.txt
+文件索引：Documentation/Level02_文件索引.txt
+开发草稿及修改前场景文本：Documentation/Verification/DevelopmentArchive/2026-10-08-WeightRevision/
+
+四、人工验收步骤
+1. 打开Level02并Play，在供给桌按E拾取三个粉色重物，入镜后检查物品栏。
+2. 空旷处按B，验证WASD移动、Q/E旋转、距离和碰撞限制；左键确认后观察自然下落，靠近E回收。
+3. 在Pressure_A右侧门前取出，抬高后向左移到按钮上方确认，观察门永久打开；回收后门保持开启。
+4. 先只站天平一侧，观察该侧下降；再加入重物或站到重物上，比较两边总质量与升降。
+5. 跳离天平或收回重物，观察载荷变化；暂停/回房后确认冻结与恢复。
+6. 同时按取消快捷键和道具键，确认取消、回房或复位只执行一次。
+
+五、范围与限制
+本次针对库存重物和天平修订，原路线、游戏机、行李箱、打火机、球棒及成年交接继续通过回归检查。
+自动路线测试从各测试段起点设置后使用真实控制器运行，不代表真人从头到尾连续通关录像。
+天平使用可调行程的对向升降模型；当前头顶保护覆盖承载玩家的支撑链，并非任意移动物体的完整挤压求解器。
+布置无玩家的重物堆时仍需给天平行程留出空间。
+背包与永久机关状态仅保存在本次运行内；本次未增加跨运行存档或完整M3关卡。

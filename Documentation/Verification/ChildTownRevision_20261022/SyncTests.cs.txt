@@ -1,0 +1,5 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+System.IO.File.Copy("Documentation/Verification/ChildTownRevision_20261022/Pending/ChildTownRevisionPlayTests.cs.txt","Assets/_MirrorOfLife/Tests/PlayMode/ChildTownRevisionPlayTests.cs",true);
+UnityEditor.AssetDatabase.ImportAsset("Assets/_MirrorOfLife/Tests/PlayMode/ChildTownRevisionPlayTests.cs");
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+return "Synchronized final regression fixture.";

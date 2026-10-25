@@ -1,0 +1,3 @@
+StudentRoomPolishQA.Enqueue("[{\"kind\":\"roomAim\",\"target\":\"_Room3D/_StudentRoom_Model/AnimatedSupplyCabinet/Drawer_GameCabinet_Left/AssetRoot/Motion\"},{\"kind\":\"capture\",\"name\":\"Drawer_Open_Contents_Unoutlined\"},{\"kind\":\"press\",\"key\":\"E\"},{\"kind\":\"wait\",\"seconds\":0.8}]");
+var p=UnityEngine.Object.FindObjectsByType<MirrorOfLife.LabInteractable>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Single(x=>x.kind==MirrorOfLife.InteractionKind.Mirror);
+return new{pos=new[]{p.transform.position.x,p.transform.position.y,p.transform.position.z},bounds=p.GetComponent<UnityEngine.Collider>().bounds.ToString()};

@@ -1,0 +1,82 @@
+AdultRoom revision 3 — template-inherited-room — file QA, 2026-10-23
+RESULT: PASS for file-level delivery. 0 blocking findings; 1 nonblocking submillimetre contact noted below.
+This is NOT Unity import or runtime acceptance. No live Blender/Unity calls were made by this audit.
+Only the new AdultTemplate_20261023 verification scripts/evidence were written. Original template, source, exports, Assets, v1/v2 auditors and reports were not modified.
+
+Final input identity
+  Audited the frozen 8 FBX + 3 JSON files in ArtSource/SharedRoom/Adult/UnityExport after the previousVersionPositionUnity metadata correction.
+  Room_Layout revision=3, layoutRevision=template-inherited-room, target formal Level03.
+  All11 input SHA256 hashes stayed unchanged through the final audit. Full hashes are in Export_QA_TemplateRev3_Data.json.
+  Final QA hashes also exactly match the owner's Export_Freeze.json and the current11 files.
+  The five previousVersionPositionUnity entries now exactly equal the actual revision2 target positions in Revision_BeforeTemplate/UnityExport/Room_Layout.json.
+  Current HANDOFF begins revision3, identifies template inheritance, retained nonunit transforms, accurate motion directions and the new player-start proposal.
+
+Canonical template inheritance
+  Canonical file: ArtSource/SharedRoom/Templates/MirrorOfLife_RoomTemplate.blend.
+  Current SHA256 remains 52d008545f2f9633fc2a80e4646858c7401cbe47549df72b1c48e95733363114, matching the saved bed-length370 baseline.
+  All94 original room meshes are retained: 65 architecture/detail +10 mirror +17 original white desk +Bed_Main +Chair_Desk.
+  Exactly93 inherited meshes are present in the actual static FBX. Only Mirror_Surface is preview-only; Bed_Main is preserved.
+  Source rebase before-states match both the historical canonical inventory and the newly captured Template_Inventory.json; fresh-inventory maximum matrix/bounds difference is0.
+  For every94 objects, the source report's before/after mesh, UV, modifier, material and combined data hashes agree. This preservation evidence is from the source owner's recorded hashes; the file audit independently verifies canonical file identity and actual exported geometry placement.
+  All75 shell/mirror mesh matrices follow common Blender M=Rz90 +(-.45,3.73675,-.015), without scale/shear changes.
+  Bed, chair and17 desk parts only have proper rigid placement deltas. All17 desk parts share one delta within3.71e-7; the desk has not been dismantled or reshaped.
+  Every93 inherited FBX mesh's true transformed vertex bounds matches its source-after bounds within1.86e-6m.
+  Bed target bounds Blender X[2.935,5.465], Y[-.95,2.75], Z[.01,1.191804] are correct. The original headboard edge maps to the new minY/front edge; it is not accidentally reversed.
+  Original doors, jambs, panels, stop/threshold/handle, divided glazing, window sills, wall panels/caps, skirting, cornices, plank geometry/UV, mirror wood/brass and roof are inherited rather than rebuilt as simplified boxes.
+
+Room / mirror / floor
+  Interior Unity X[-6.56625,5.66625], Z[-1.172,8.6455]; finished floorY=0, roof undersideY=4.7092495.
+  Source Mirror_Surface center Blender(0,8.4,2), equivalent Unity(0,2,8.4), within1e-6m. Effective aperture6.72x3.70; lower edge.15 above finished floor.
+  Surface preview is absent from every export. The original functional Unity mirror remains the one intended surface; imported template frame/back panel must be aligned around it.
+  Roof and closed window glass are present and mesh-collidable. Roof default visibility=true. Floor_OakPlanks/Substrate/Fascia are visual only; retain the original Floor collider with topY=0.
+  The old spawn(0,.05,-2.25) is outside the new template shell. Manifest proposes(0,.05,1); file-level clearance passes there. Unity owner must apply/validate it while preserving camera settings, character dimensions and references.
+
+Actual binary FBX completeness
+  Static:936 exact manifest object paths,910 meshes; zero missing/unlisted models, zero per-mesh bounds failures.
+  All8 FBX total979 meshes. Every vertex is finite, polygon index valid, material assignment present and slot index valid.
+  All54 material names actually referenced by FBX are covered by the57-entry manifest. Three unused-by-FBX entries are intentional: ADULT_ProjectionBook_Climb, ADULT_ProjectionBook_Islands, MOL_Mirror_Preview.
+  The two projection books receive materials only. No exported preview book geometry, preview mirror, pickup branch or moving branch leaks into the static FBX.
+  Static contains82 nonunit transform records inherited from the template. These are valid original scales, verified through source matrices and actual vertex bounds; do not normalize them or multiply their scale into another wrapper.
+  All transform scales are finite and positive. Retain FBX AssetRoot axis conversion; do not apply an extra100x unit multiplier or swap vertex axes again.
+  Static collision manifest contains90 collider meshes. Preview lights/cameras are not exported as room geometry.
+
+Four independent motions
+  All4 motion FBX files contain exactly their declared <id>_Open and <id>_Close takes.
+  Both takes in every file are0..15 at24fps, .625 seconds;16 sampled keys/channel. Source NLA authoring ranges1..16 /33..48 remain separate metadata, not Unity clip crop ranges.
+  Only AssetRoot/Motion has varying channels. Actual local curve endpoints, closed geometry bounds and world opened transforms all match the manifest.
+  Archive left/right wrappers: Unity closed yaw+90deg; centers approximately(4.752,.278,6.674)/(4.752,.278,4.647). Hinge deltas are left+105deg/right-105deg, yielding world yaw195/-15deg.
+  Drawer lower/upper: closed(-4.025,.305/.675,5.815), wrapper yaw-90deg, open(-3.625,.305/.675,5.815).
+  Actual decoded drawer travel is WORLD(+.400000006,~0,~0). Revision2's opposite direction must not be reused. Local FBX Blender Y still travels-.4.
+  Closed independent-mesh bounds agree within5.58e-7m; opened world matrix errors are at most5.32e-7.
+  Both drawers' conservative continuous per-mesh full-translation envelopes have zero overlap with all910 static meshes.
+  Both archive doors' conservative continuous rotation envelopes have zero overlap with every static mesh outside their own archive branch; the two entire door envelopes remain separated by.0154275m at all timing combinations.
+  Additional actual-FBX per-mesh tests at106 angular poses (one degree increments) include the own cabinet/hinges and report zero positive AABB overlap. This sampled own-cabinet check is not a continuous triangle-level collision proof.
+  Archive doors remain one paired E toggle; drawers remain independent; interactionAgeMask=4. Controller/E behavior has not been run by this file audit.
+
+Functional items / support / collision
+  Climb original root ->(-4.6,.842,-.29); Islands ->(-3.4,.842,-.29). Both collider bottomsY=.800 meet the inherited reading desk topY=.800000012.
+  Mouse ->(-5.515,1.04,3.325); Documents ->(-5.515,1.00,5.425). Both visual/collider bottomsY=.960 meet worktopY=.960000038.
+  Suitcase ->(-3.85,.45,7.03); actual visual bottomY≈0, top≈.8. Its intentionally unchanged centered original collider spansY[.05,.85]; visible wheels extend.05 below it to the floor.
+  Actual pickup local dimensions: Mouse(.290,.106,.180), Documents(.650,.080,.480), Suitcase(.403871,.800,.277607). Every local bound matches its manifest within5.31e-7m.
+  Original gameplay roots, IDs, scripts, colliders, root rotations/scales and projection parameters must be preserved. Apply each approved position AND homePosition before entering Play.
+  Preserve original Book child meshes/TRS: only Islands keeps localX=-.222. No decoration mesh may be added under a projection root.
+  Minimum supported footprint margins: both books.098145m; mouse.525m; documents.375m.
+  All5 original collider boxes and Islands' offset visual have zero positive overlap with the static mesh bounds. Bed/desks/chairs have zero overlap with the checked wall/window/door/trim bounds.
+  Retire original invisible greybox desks/walls only after replacement collision is validated. Retain original Floor collider. Do not disable the StudentSupplies parent containing the unique adult suitcase.
+
+Conservative route and sight-line check (files, not runtime)
+  Used radius.38m (.30 capsule+.08 skin), vertical rangeY[.05,1.8],10cm four-neighbour grid.
+  Blocked all90 static colliders, all5 original functional collider boxes, original mirror box, BOTH full door rotation envelopes and BOTH full drawer travel envelopes simultaneously.
+  SpawnXZ(0,1) is clear;6061 free cells form one connected component. Reachable stand points exist for every pickup, doors, drawers, entry and mirror.
+  Central corridor X[-2.4,2.4], Z[1,7.95], Y[.05,1.8] has zero obstacle intersections even with all movement envelopes blocked.
+  EyeY1.7-to-item-root distances at selected reachable points are1.299/1.236/1.401/1.497/1.633m for Climb/Islands/Mouse/Documents/Suitcase; the five sight lines hit no static collider AABBs.
+  These checks establish conservative geometric access. They do not replace Unity raycast, gravity, pickup state, E interaction or transition tests.
+
+Nonblocking contact
+  Adult_Archive_Back/Divider/LeftSide/RightSide touch Dado_Cap_South.001 behind the cabinet by roughly.000250–.000254m (0.25mm), confirmed in actual-FBX convex-axis checks.
+  The cap has collider=none. This hidden submillimetre contact does not obstruct drawers/doors, pickup access or circulation. Recorded as cosmetic; no source change/re-export requested for it.
+
+Remaining Unity acceptance
+  Verify imported materials/axis/scale, correct visible roof and unique functional mirror, proposal spawn grounding, all5 pickup hides/home resets, both original book projections, paired doors and separate drawers, mirror round-trip and protected2D/other-level hashes.
+  No Unity import or runtime success is claimed here.
+  Full per-file hashes, actual vertex bounds, material names, animation channels, template94 records, geometry sweeps, support/routes and the one nonblocking finding are in Export_QA_TemplateRev3_Data.json.

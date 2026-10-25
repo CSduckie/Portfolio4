@@ -1,0 +1,193 @@
+// execute_code METHOD BODY. Runtime only; run in Level1TestScene Play Mode after startup.
+// Requires an idle child-room player, an enabled GameInput action, and a closed paired cabinet.
+// Injects one E press through a temporary Input System keyboard, then invokes the actual
+// RoomInteractor.Update exactly once. No LabInteractable.Interact/TryInteract/SetBool shortcuts.
+// Leaves the verified pair open so its normal Animator can finish. Restores camera/focus/input.
+// This checks input dispatch and both IsOpen targets; the existing animation test checks endpoints.
+void Require(bool value, string message) { if (!value) throw new System.InvalidOperationException(message); }
+string Hierarchy(UnityEngine.Transform item)
+{
+    var names = new System.Collections.Generic.List<string>();
+    for (var t = item; t != null; t = t.parent) names.Add(t.name);
+    names.Reverse(); return string.Join("/", names);
+}
+Require(UnityEngine.Application.isPlaying, "This verification is runtime-only; enter Play Mode first.");
+Require(UnityEngine.InputSystem.InputSystem.settings.updateMode == UnityEngine.InputSystem.InputSettings.UpdateMode.ProcessEventsInDynamicUpdate,
+    "This snippet expects the project's normal Dynamic input-update mode and will not change it.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+Require(scene.name == "Level1TestScene", "Expected active Level1TestScene.");
+MirrorOfLife.GameSession session = null;
+UnityEngine.Transform roomRoot = null;
+foreach (var root in scene.GetRootGameObjects())
+{
+    if (root.name == "_Room3D") roomRoot = root.transform;
+    foreach (var found in root.GetComponentsInChildren<MirrorOfLife.GameSession>(true))
+    { Require(session == null, "Multiple GameSessions in the active scene."); session = found; }
+}
+Require(session != null && session.HasStarted && session.room != null && session.input != null && roomRoot != null,
+    "Room/session startup is incomplete.");
+Require(session.State.Age == MirrorOfLife.LifeAge.Child && session.RoomInputActive,
+    "Leave menus, transitions and the mirror naturally before running this check; guards are not overridden.");
+var user = session.room.GetComponent<MirrorOfLife.RoomInteractor>();
+Require(user != null && user.isActiveAndEnabled && user.view != null && !user.IsHolding && !user.IsPlacing,
+    "Expected the active, empty-handed room interactor.");
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+var update = typeof(MirrorOfLife.RoomInteractor).GetMethod("Update", flags);
+var focusField = typeof(MirrorOfLife.RoomInteractor).GetField("focus", flags);
+var promptField = typeof(MirrorOfLife.RoomInteractor).GetField("<Prompt>k__BackingField", flags);
+var inputField = typeof(MirrorOfLife.GameInput).GetField("interact", flags);
+Require(update != null && focusField != null && promptField != null && inputField != null, "Runtime reflection fields changed.");
+// In this installed Input System package Update(InputUpdateType) is internal. The public
+// parameterless overload chooses Editor buffers when the Game view is unfocused. Invoke
+// the existing overload explicitly so this QA exercises the actual Dynamic player buffers.
+var inputUpdate = typeof(UnityEngine.InputSystem.InputSystem).GetMethod("Update",
+    System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic, null,
+    new[] { typeof(UnityEngine.InputSystem.LowLevel.InputUpdateType) }, null);
+Require(inputUpdate != null, "Explicit Dynamic InputSystem.Update overload is unavailable.");
+void UpdatePlayerInput() { inputUpdate.Invoke(null, new object[] { UnityEngine.InputSystem.LowLevel.InputUpdateType.Dynamic }); }
+var inputAction = inputField.GetValue(session.input) as UnityEngine.InputSystem.InputAction;
+Require(inputAction != null && inputAction.enabled && !inputAction.IsPressed(), "Interact is disabled or already held; release E/controller interact first.");
+
+var view = user.view.transform;
+var oldViewPosition = view.position;
+var oldViewRotation = view.rotation;
+var oldBodyPosition = session.room.transform.position;
+var oldBodyRotation = session.room.transform.rotation;
+var oldFocus = focusField.GetValue(user) as MirrorOfLife.LabInteractable;
+var oldPrompt = promptField.GetValue(user);
+var oldKeyboard = UnityEngine.InputSystem.Keyboard.current;
+MirrorOfLife.AnimatedRoomFurniture target = null;
+UnityEngine.RaycastHit chosenHit = default(UnityEngine.RaycastHit);
+UnityEngine.Vector3 origin = UnityEngine.Vector3.zero;
+UnityEngine.Vector3 direction = UnityEngine.Vector3.forward;
+UnityEngine.Physics.SyncTransforms();
+var furniture = roomRoot.GetComponentsInChildren<MirrorOfLife.AnimatedRoomFurniture>(true);
+foreach (var wanted in new[] { MirrorOfLife.ChildhoodCabinetDoor.WardrobeLeft, MirrorOfLife.ChildhoodCabinetDoor.WardrobeRight,
+    MirrorOfLife.ChildhoodCabinetDoor.ToyCabinetLeft, MirrorOfLife.ChildhoodCabinetDoor.ToyCabinetRight })
+{
+    if (target != null) break;
+    foreach (var candidate in furniture)
+    {
+        if (candidate.doorRole != wanted || !candidate.isActiveAndEnabled || !candidate.IsConfigured || candidate.IsOpen ||
+            candidate.pairedDoor == null || !candidate.pairedDoor.IsConfigured || candidate.pairedDoor.IsOpen || candidate.cabinetRoot == null) continue;
+        var prop = candidate.GetComponent<MirrorOfLife.LabInteractable>();
+        if (prop == null || prop.session != session || !prop.AgeAllowed) continue;
+        var outward = roomRoot.position - candidate.cabinetRoot.position; outward.y = 0f;
+        if (outward.sqrMagnitude < .001f) continue;
+        outward.Normalize();
+        var tangent = UnityEngine.Vector3.Cross(UnityEngine.Vector3.up, outward);
+        var solids = new System.Collections.Generic.List<UnityEngine.Collider>(candidate.GetComponentsInChildren<UnityEngine.Collider>(true));
+        solids.Sort((a,b) => b.bounds.size.sqrMagnitude.CompareTo(a.bounds.size.sqrMagnitude));
+        foreach (var solid in solids)
+        {
+            if (target != null) break;
+            if (!solid.enabled || solid.isTrigger || !solid.gameObject.activeInHierarchy ||
+                solid.GetComponentInParent<MirrorOfLife.LabInteractable>() != prop) continue;
+            foreach (float lateral in new[] { 0f, .25f, -.25f })
+            {
+                if (target != null) break;
+                foreach (float distance in new[] { .85f, 1.15f, 1.55f })
+                {
+                    var aim = solid.bounds.center;
+                    var eye = aim + (outward + tangent * lateral).normalized * distance;
+                    eye.y = oldViewPosition.y; // Keep the calibrated standing eye level.
+                    if (UnityEngine.Physics.CheckSphere(eye, .07f, UnityEngine.Physics.DefaultRaycastLayers, UnityEngine.QueryTriggerInteraction.Ignore)) continue;
+                    var rayDirection = (aim-eye).normalized;
+                    UnityEngine.RaycastHit hit;
+                    if (!UnityEngine.Physics.Raycast(eye, rayDirection, out hit, session.tuning.interactionDistance,
+                        UnityEngine.Physics.DefaultRaycastLayers, UnityEngine.QueryTriggerInteraction.Ignore)) continue;
+                    if (hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>() != prop) continue;
+                    target = candidate; chosenHit = hit; origin = eye; direction = rayDirection; break;
+                }
+            }
+        }
+        if (target != null) break;
+    }
+}
+Require(target != null, "No unobstructed visible closed wardrobe/toy-cabinet door was found at standing eye level; no input was injected.");
+var pair = target.pairedDoor;
+Require(pair != target && pair.pairedDoor == target && pair.cabinetRoot == target.cabinetRoot, "Door pair is not reciprocal.");
+Require(!target.IsOpen && !pair.IsOpen, "Both doors must begin closed.");
+UnityEngine.InputSystem.Keyboard keyboard = null;
+int roomUpdateCalls = 0;
+bool actionPressed = false, firstOpened = false, secondOpened = false;
+bool inputReleased = false, inputDeviceRestored = false, viewRestored = false;
+string hitPath = Hierarchy(chosenHit.collider.transform);
+string targetPath = Hierarchy(target.transform), pairPath = Hierarchy(pair.transform);
+string failure = null;
+try
+{
+    view.SetPositionAndRotation(origin, UnityEngine.Quaternion.LookRotation(direction, UnityEngine.Vector3.up));
+    UnityEngine.RaycastHit actualHit;
+    Require(UnityEngine.Physics.Raycast(view.position, view.forward, out actualHit, session.tuning.interactionDistance,
+        UnityEngine.Physics.DefaultRaycastLayers, UnityEngine.QueryTriggerInteraction.Ignore) &&
+        actualHit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>() == target.GetComponent<MirrorOfLife.LabInteractable>(),
+        "The exact RoomInteractor ray did not hit the selected door.");
+    hitPath = Hierarchy(actualHit.collider.transform);
+    keyboard = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("MOL_QA_PairedDoor_E");
+    keyboard.MakeCurrent();
+    UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard, new UnityEngine.InputSystem.LowLevel.KeyboardState());
+    UpdatePlayerInput();
+    bool resolvesE = false;
+    foreach (var control in inputAction.controls) if (control == keyboard.eKey) resolvesE = true;
+    Require(resolvesE && !inputAction.IsPressed(), "The live GameInput Interact action did not resolve the temporary keyboard E control.");
+    UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,
+        new UnityEngine.InputSystem.LowLevel.KeyboardState(UnityEngine.InputSystem.Key.E));
+    UpdatePlayerInput();
+    actionPressed = session.input.InteractPressed;
+    Require(keyboard.eKey.wasPressedThisFrame && actionPressed, "E did not pass through the actual GameInput.InteractPressed action.");
+    roomUpdateCalls++;
+    update.Invoke(user, null); // The sole dispatch: normal ray -> focus -> E -> interaction -> paired doors.
+    Require((focusField.GetValue(user) as MirrorOfLife.LabInteractable) == target.GetComponent<MirrorOfLife.LabInteractable>(), "Interactor focused a different object.");
+    firstOpened = target.IsOpen; secondOpened = pair.IsOpen;
+    Require(firstOpened && secondOpened, "One E press did not open both doors.");
+}
+catch (System.Exception error)
+{
+    var invocation = error as System.Reflection.TargetInvocationException;
+    failure = (invocation != null && invocation.InnerException != null ? invocation.InnerException : error).ToString();
+}
+finally
+{
+    // Clear the temporary E edge before returning to the real player loop, so it cannot
+    // trigger a second normal Update and close the pair again. Never reset a real device.
+    try
+    {
+        if (keyboard != null && keyboard.added)
+        {
+            try
+            {
+                UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard, new UnityEngine.InputSystem.LowLevel.KeyboardState());
+                UpdatePlayerInput();
+            }
+            finally { UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard); }
+        }
+        if (oldKeyboard != null && oldKeyboard.added) oldKeyboard.MakeCurrent();
+        UpdatePlayerInput();
+        inputReleased = !session.input.InteractPressed;
+        inputDeviceRestored = UnityEngine.InputSystem.Keyboard.current == oldKeyboard;
+    }
+    finally
+    {
+        if (oldKeyboard != null && oldKeyboard.added) oldKeyboard.MakeCurrent();
+        view.SetPositionAndRotation(oldViewPosition, oldViewRotation);
+        var currentFocus = focusField.GetValue(user) as MirrorOfLife.LabInteractable;
+        if (currentFocus != null && currentFocus != oldFocus) currentFocus.Highlight(false);
+        focusField.SetValue(user, oldFocus); promptField.SetValue(user, oldPrompt);
+        if (oldFocus != null) oldFocus.Highlight(true);
+        viewRestored = UnityEngine.Vector3.Distance(view.position, oldViewPosition) < .000001f &&
+            UnityEngine.Quaternion.Angle(view.rotation, oldViewRotation) < .001f;
+    }
+}
+bool bodyUnchanged = UnityEngine.Vector3.Distance(session.room.transform.position, oldBodyPosition) < .000001f &&
+    UnityEngine.Quaternion.Angle(session.room.transform.rotation, oldBodyRotation) < .001f;
+return Newtonsoft.Json.JsonConvert.SerializeObject(new {
+    success = failure == null && firstOpened && secondOpened && roomUpdateCalls == 1 && inputReleased && inputDeviceRestored && viewRestored && bodyUnchanged,
+    failure, target = targetPath, pairedDoor = pairPath, rayHit = hitPath, hitDistance = chosenHit.distance,
+    temporaryCameraOrigin = new[] { origin.x, origin.y, origin.z },
+    inputPath = "Temporary Keyboard E -> InputSystem.Update -> live GameInput.InteractPressed -> RoomInteractor.Update -> raycast target",
+    actionPressed, roomInteractorUpdateCalls = roomUpdateCalls, directInteractionCalls = 0,
+    firstDoorIsOpen = firstOpened, secondDoorIsOpen = secondOpened,
+    secondDoorDirectlyInvoked = false, inputReleased, inputDeviceRestored, viewRestored, bodyUnchanged,
+    persistedChanges = false, pairLeftOpenForNormalAnimation = firstOpened && secondOpened
+}, Newtonsoft.Json.Formatting.Indented);

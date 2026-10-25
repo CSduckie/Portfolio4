@@ -1,0 +1,638 @@
+{
+  "scene": "MOL_ChildhoodBedroom",
+  "fps": 24.0,
+  "preview_frames": {
+    "closed": 1,
+    "open": 36,
+    "hold": 60,
+    "closed_again": 95
+  },
+  "clip_frames": [
+    1,
+    36
+  ],
+  "bookcase_animation": false,
+  "groups": {
+    "Child_BedsideTable_Root": [
+      {
+        "object": "Child_BedsideTable_Drawer",
+        "group": "Child_BedsideTable_Root",
+        "channels": [
+          {
+            "path": "location",
+            "axis": 1,
+            "closed": 0.0,
+            "opened": -0.27,
+            "open_start": 1,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_BedsideTable_Drawer_Open",
+            "slot": "OBChild_BedsideTable_Drawer",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_BedsideTable_Drawer_Close",
+            "slot": "OBChild_BedsideTable_Drawer",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_BedsideTable_Drawer_Preview",
+            "slot": "OBChild_BedsideTable_Drawer",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      }
+    ],
+    "Child_GameCabinet_Root": [
+      {
+        "object": "Child_GameCabinet_Drawer_00",
+        "group": "Child_GameCabinet_Root",
+        "channels": [
+          {
+            "path": "location",
+            "axis": 1,
+            "closed": -0.008,
+            "opened": -0.288,
+            "open_start": 1,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_GameCabinet_Drawer_00_Open",
+            "slot": "OBChild_GameCabinet_Drawer_00",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_GameCabinet_Drawer_00_Close",
+            "slot": "OBChild_GameCabinet_Drawer_00",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_GameCabinet_Drawer_00_Preview",
+            "slot": "OBChild_GameCabinet_Drawer_00",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      },
+      {
+        "object": "Child_GameCabinet_Drawer_01",
+        "group": "Child_GameCabinet_Root",
+        "channels": [
+          {
+            "path": "location",
+            "axis": 1,
+            "closed": -0.008,
+            "opened": -0.288,
+            "open_start": 1,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_GameCabinet_Drawer_01_Open",
+            "slot": "OBChild_GameCabinet_Drawer_01",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_GameCabinet_Drawer_01_Close",
+            "slot": "OBChild_GameCabinet_Drawer_01",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_GameCabinet_Drawer_01_Preview",
+            "slot": "OBChild_GameCabinet_Drawer_01",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      }
+    ],
+    "Child_Cabinet_Root": [
+      {
+        "object": "Child_Cabinet_Door_L",
+        "group": "Child_Cabinet_Root",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 2,
+            "closed": 0.0,
+            "opened": -1.8325957145940461,
+            "open_start": 1,
+            "open_end": 14
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_Cabinet_Door_L_Open",
+            "slot": "OBChild_Cabinet_Door_L",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_Cabinet_Door_L_Close",
+            "slot": "OBChild_Cabinet_Door_L",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_Cabinet_Door_L_Preview",
+            "slot": "OBChild_Cabinet_Door_L",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": "Child_Cabinet_OpenClose_L"
+      },
+      {
+        "object": "Child_Cabinet_Door_R",
+        "group": "Child_Cabinet_Root",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 2,
+            "closed": 0.0,
+            "opened": 1.8325957145940461,
+            "open_start": 1,
+            "open_end": 14
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_Cabinet_Door_R_Open",
+            "slot": "OBChild_Cabinet_Door_R",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_Cabinet_Door_R_Close",
+            "slot": "OBChild_Cabinet_Door_R",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_Cabinet_Door_R_Preview",
+            "slot": "OBChild_Cabinet_Door_R",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": "Child_Cabinet_OpenClose_R"
+      }
+    ],
+    "Child_Wardrobe_Root": [
+      {
+        "object": "Child_Wardrobe_Door_L",
+        "group": "Child_Wardrobe_Root",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 2,
+            "closed": 0.0,
+            "opened": -1.6929693744344996,
+            "open_start": 1,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_Wardrobe_Door_L_Open",
+            "slot": "OBChild_Wardrobe_Door_L",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_Wardrobe_Door_L_Close",
+            "slot": "OBChild_Wardrobe_Door_L",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_Wardrobe_Door_L_Preview",
+            "slot": "OBChild_Wardrobe_Door_L",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": "Child_Wardrobe_OpenClose_L"
+      },
+      {
+        "object": "Child_Wardrobe_Door_R",
+        "group": "Child_Wardrobe_Root",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 2,
+            "closed": 0.0,
+            "opened": 1.6929693744344996,
+            "open_start": 1,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_Wardrobe_Door_R_Open",
+            "slot": "OBChild_Wardrobe_Door_R",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_Wardrobe_Door_R_Close",
+            "slot": "OBChild_Wardrobe_Door_R",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_Wardrobe_Door_R_Preview",
+            "slot": "OBChild_Wardrobe_Door_R",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": "Child_Wardrobe_OpenClose_R"
+      },
+      {
+        "object": "Child_Wardrobe_Drawer",
+        "group": "Child_Wardrobe_Root",
+        "channels": [
+          {
+            "path": "location",
+            "axis": 1,
+            "closed": 0.0,
+            "opened": -0.36,
+            "open_start": 1,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_Wardrobe_Drawer_Open",
+            "slot": "OBChild_Wardrobe_Drawer",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_Wardrobe_Drawer_Close",
+            "slot": "OBChild_Wardrobe_Drawer",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_Wardrobe_Drawer_Preview",
+            "slot": "OBChild_Wardrobe_Drawer",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": "Child_Wardrobe_DrawerOpenClose"
+      }
+    ],
+    "Child_Box_Blocks": [
+      {
+        "object": "Child_BlockBox_Flap_Front",
+        "group": "Child_Box_Blocks",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 0,
+            "closed": 0.0,
+            "opened": 3.0543261909900767,
+            "open_start": 15,
+            "open_end": 27
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_BlockBox_Flap_Front_Open",
+            "slot": "OBChild_BlockBox_Flap_Front",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_BlockBox_Flap_Front_Close",
+            "slot": "OBChild_BlockBox_Flap_Front",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_BlockBox_Flap_Front_Preview",
+            "slot": "OBChild_BlockBox_Flap_Front",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      },
+      {
+        "object": "Child_BlockBox_Flap_Back",
+        "group": "Child_Box_Blocks",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 0,
+            "closed": 0.0,
+            "opened": -1.4835298641951802,
+            "open_start": 15,
+            "open_end": 27
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_BlockBox_Flap_Back_Open",
+            "slot": "OBChild_BlockBox_Flap_Back",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_BlockBox_Flap_Back_Close",
+            "slot": "OBChild_BlockBox_Flap_Back",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_BlockBox_Flap_Back_Preview",
+            "slot": "OBChild_BlockBox_Flap_Back",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      },
+      {
+        "object": "Child_BlockBox_Flap_Left",
+        "group": "Child_Box_Blocks",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 1,
+            "closed": 0.0,
+            "opened": -1.3962634015954636,
+            "open_start": 28,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_BlockBox_Flap_Left_Open",
+            "slot": "OBChild_BlockBox_Flap_Left",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_BlockBox_Flap_Left_Close",
+            "slot": "OBChild_BlockBox_Flap_Left",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_BlockBox_Flap_Left_Preview",
+            "slot": "OBChild_BlockBox_Flap_Left",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      },
+      {
+        "object": "Child_BlockBox_Flap_Right",
+        "group": "Child_Box_Blocks",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 1,
+            "closed": 0.0,
+            "opened": 1.3962634015954636,
+            "open_start": 28,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_BlockBox_Flap_Right_Open",
+            "slot": "OBChild_BlockBox_Flap_Right",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_BlockBox_Flap_Right_Close",
+            "slot": "OBChild_BlockBox_Flap_Right",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_BlockBox_Flap_Right_Preview",
+            "slot": "OBChild_BlockBox_Flap_Right",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      }
+    ],
+    "Child_Box_04_Coral": [
+      {
+        "object": "Child_BubbleBox_Flap_Front",
+        "group": "Child_Box_04_Coral",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 0,
+            "closed": 0.0,
+            "opened": 3.0543261909900767,
+            "open_start": 15,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_BubbleBox_Flap_Front_Open",
+            "slot": "OBChild_BubbleBox_Flap_Front",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_BubbleBox_Flap_Front_Close",
+            "slot": "OBChild_BubbleBox_Flap_Front",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_BubbleBox_Flap_Front_Preview",
+            "slot": "OBChild_BubbleBox_Flap_Front",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      },
+      {
+        "object": "Child_BubbleBox_Flap_Back",
+        "group": "Child_Box_04_Coral",
+        "channels": [
+          {
+            "path": "rotation_euler",
+            "axis": 0,
+            "closed": 0.0,
+            "opened": -1.4835298641951802,
+            "open_start": 15,
+            "open_end": 36
+          }
+        ],
+        "actions": {
+          "Open": {
+            "name": "Child_BubbleBox_Flap_Back_Open",
+            "slot": "OBChild_BubbleBox_Flap_Back",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Close": {
+            "name": "Child_BubbleBox_Flap_Back_Close",
+            "slot": "OBChild_BubbleBox_Flap_Back",
+            "frames": [
+              1,
+              36
+            ],
+            "independent": true
+          },
+          "Preview": {
+            "name": "Child_BubbleBox_Flap_Back_Preview",
+            "slot": "OBChild_BubbleBox_Flap_Back",
+            "frames": [
+              1,
+              95
+            ]
+          }
+        },
+        "previous_action_preserved": null
+      }
+    ]
+  },
+  "component_count": 14,
+  "independent_unity_package": "UnityIndependent",
+  "standalone_motion_frames": [
+    1,
+    36
+  ],
+  "timing_note": "channels open_start/open_end describe Preview staging only; standalone Open/Close each move over full 1-36."
+}

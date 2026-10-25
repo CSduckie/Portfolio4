@@ -1,0 +1,123 @@
+[
+  {
+    "kind": "capture",
+    "name": "FreshStudentRoom"
+  },
+  {
+    "kind": "roomWalk",
+    "x": 0.0,
+    "z": -0.2,
+    "tolerance": 0.1,
+    "timeout": 20
+  },
+  {
+    "kind": "roomWalk",
+    "x": -3.2,
+    "z": -0.2,
+    "tolerance": 0.1,
+    "timeout": 20
+  },
+  {
+    "kind": "roomAim",
+    "target": "game_console"
+  },
+  {
+    "kind": "capture",
+    "name": "game_console_BeforePickup"
+  },
+  {
+    "kind": "roomInteract",
+    "target": "game_console",
+    "expectedItem": "game_console"
+  },
+  {
+    "kind": "capture",
+    "name": "game_console_AfterPickup"
+  },
+  {
+    "kind": "roomWalk",
+    "x": -3.2,
+    "z": -3.345,
+    "tolerance": 0.1,
+    "timeout": 20
+  },
+  {
+    "kind": "roomAim",
+    "target": "lighter"
+  },
+  {
+    "kind": "capture",
+    "name": "lighter_BeforePickup"
+  },
+  {
+    "kind": "roomInteract",
+    "target": "lighter",
+    "expectedItem": "lighter"
+  },
+  {
+    "kind": "capture",
+    "name": "lighter_AfterPickup"
+  },
+  {
+    "kind": "roomWalk",
+    "x": -3.2,
+    "z": -2.05,
+    "tolerance": 0.1,
+    "timeout": 20
+  },
+  {
+    "kind": "roomAim",
+    "target": "baseball_bat"
+  },
+  {
+    "kind": "capture",
+    "name": "baseball_bat_BeforePickup"
+  },
+  {
+    "kind": "roomInteract",
+    "target": "baseball_bat",
+    "expectedItem": "baseball_bat"
+  },
+  {
+    "kind": "capture",
+    "name": "baseball_bat_AfterPickup"
+  },
+  {
+    "kind": "roomWalk",
+    "x": 0.0,
+    "z": -2.05,
+    "tolerance": 0.1,
+    "timeout": 20
+  },
+  {
+    "kind": "roomWalk",
+    "x": 0.0,
+    "z": -0.45,
+    "tolerance": 0.1,
+    "timeout": 20
+  },
+  {
+    "kind": "roomWalk",
+    "x": 2.6,
+    "z": -0.45,
+    "tolerance": 0.1,
+    "timeout": 20
+  },
+  {
+    "kind": "roomInteract",
+    "target": "_Room3D/FloorMirror/Enter the mirror"
+  },
+  {
+    "kind": "waitMode",
+    "mode": "Side",
+    "timeout": 12
+  },
+  {
+    "kind": "wait",
+    "seconds": 0.5
+  },
+  {
+    "kind": "capture",
+    "name": "EnteredMirrorWithConsoleLighterBat"
+  }
+]

@@ -1,0 +1,23 @@
+// Draft MCP METHOD BODY. Install ONLY after model handoff, authored scene saved, and exclusive Unity ownership.
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling) throw new System.InvalidOperationException("Idle Edit Mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity" || scene.isDirty) throw new System.InvalidOperationException("Saved formal Level02 required.");
+string sourcePath="Documentation/Verification/Level01To02Flow_20261022/Pending/RootJourneyQA.cs.txt";
+string targetPath="Assets/_MirrorOfLife/Scripts/Editor/RootEveningRoomQA.cs";
+if (System.IO.File.Exists(targetPath) || System.IO.File.Exists(targetPath+".meta")) throw new System.InvalidOperationException("Review/remove old temporary driver before installing.");
+string sha;using(var hash=System.Security.Cryptography.SHA256.Create())sha=System.BitConverter.ToString(hash.ComputeHash(System.IO.File.ReadAllBytes(sourcePath))).Replace("-", "");
+if(sha!="238E6BD9928DA242AF63DB82DC17F710771AA2A3ABC9F3D6444A59E14B7C9E78")throw new System.InvalidOperationException("Reviewed source changed; re-review before adapting.");
+string source=System.IO.File.ReadAllText(sourcePath);
+var edits=new System.Collections.Generic.Dictionary<string,string>{
+    {"RootJourneyQA","RootEveningRoomQA"},
+    {"E:/Portfolio4/Documentation/Verification/Level01To02Flow_20261022","E:/Portfolio4/Documentation/Verification/StudentRoomEvening_20261023/RootQA"},
+    {"SceneManager.GetActiveScene().name == \"Level1TestScene\"","SceneManager.GetActiveScene().path == \"Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity\""},
+    {"session.State.Age == LifeAge.Child","session.State.Age == LifeAge.Student"},
+    {"session.State.Item(\"bubble_wand\") == ItemStatus.Available","new[] { \"lighter\", \"suitcase\" }.All(id => session.State.Item(id) == ItemStatus.Available)"},
+    {"Begin requires initialized Level1TestScene / Room / Child / wand Available, no menu or transition.","Begin requires initialized formal Level02 / Room / Student / lighter and suitcase Available, no menu or transition."}
+};
+foreach(var edit in edits){if(!source.Contains(edit.Key))throw new System.InvalidOperationException("Missing adaptation anchor: "+edit.Key);source=source.Replace(edit.Key,edit.Value);}
+if(source.Contains("RootJourneyQA") || source.Contains("Level1TestScene"))throw new System.InvalidOperationException("Unadapted identity/guard remains.");
+System.IO.File.WriteAllText(targetPath,source,new System.Text.UTF8Encoding(false));
+UnityEditor.AssetDatabase.ImportAsset(targetPath);
+return "Installed temporary RootEveningRoomQA; await compilation, inspect Console, then fresh Play and Begin().";

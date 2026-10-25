@@ -1,0 +1,72 @@
+Level03 成人房交接 — revision 4 / template-desks-in-corners / 2026-10-23
+
+本版：两桌分别贴前左窗角、后左墙角；行李箱视觉等比例加大20%，落地高度不变。
+基于已验收的template继承房间局部调整；正式模板文件未修改。
+94个模板房间mesh全部保留（65建筑细节、10镜子、17白色书桌、床、椅）。
+mesh/UV/modifier/material逐项哈希保持；原家具只刚体搬移，建筑不拉伸。
+Mirror_Surface仅Blender预览，其余93个模板mesh导出。
+
+文件
+ArtSource/SharedRoom/Adult/MirrorOfLife_AdultOffice.blend
+11_corner_suitcase.py：在revision3源文件上执行本版布局修改。
+10_template_rebase.py：从原模板重建revision3；不得执行旧05_build_room.py替代本版。
+06_export_room.py：导出当前成品。07_previews.py：预览，restore()恢复frame1。
+UnityExport/Models内8 FBX（静态1、家具4、拾取视觉3）＋3份JSON。
+Revision_BeforeCorner完整保留已验收revision3；更早备份不覆盖。
+本版证据：Documentation/Verification/AdultCorner_20261023。
+
+桌角布局：Blender(x,depth,height)，Unity(x,height,depth)，单位米
+原白桌/椅/两功能书整体世界X -1m；白桌顶部X[-6.4428,-3.9172]，depth[-.985,.00065]。
+L办公桌主组、办公椅、鼠标、工作文件整体depth +2.265m。
+主桌顶部X[-6.465,-4.815]，depth[4.79,8.54]，高.96。
+L支台/柜体/2抽屉/Return_*桌面物相对主组depth -.25m。
+L台X[-4.815,-3.365]，depth[7.39,8.29]，距镜框前面约5.05cm。
+隐藏裙板长轴2.83→2.58m，中心额外depth -.125，避开调整后的柜壳。
+阅读台灯转向桌内并前移15cm，避开墙裙压条和窗台；吊灯随对应桌子平移。
+书桌、椅子、床保持原模板几何和比例。中央、门口和镜前保留通道。
+
+五个原功能根：revision3 → revision4，Unity(x,y,z)
+_Room3D/BookProjector_Climb: (-4.60,.842,-.29) → (-5.60,.842,-.29)
+_Room3D/BookProjector_Islands: (-3.40,.842,-.29) → (-4.40,.842,-.29)
+_Room3D/AdultSupplies/MousePickup: (-5.515,1.04,3.325) → (-5.515,1.04,5.590)
+_Room3D/AdultSupplies/WorkDocuments: (-5.515,1.00,5.425) → (-5.515,1.00,7.690)
+_Room3D/StudentSupplies/SuitcasePickup: (-3.85,.45,7.03) → 原位
+仅按记录改原根位置及LabInteractable.homePosition，保留旋转、缩放、ID和脚本引用。
+两功能书的最新外观见 NotebookPatch/HANDOFF.txt 与 Notebook_Manifest.json：
+原Book对象/TRS/组件保持，只将可见sharedMesh/材质替换为薄纸质笔记本；
+Book/ProjectionShape子节点仅保留原Cube MeshFilter，维持原投影凸包，无Renderer/Collider。
+原根Collider及投影参数保留；Islands/Book localX=-.222不变。
+12_notebook_visuals.py构建此独立外观补丁；原revision4 UnityExport十一文件不覆盖。
+鼠标/资料/箱替换独立视觉；不新增功能根、不禁用StudentSupplies组。
+
+行李箱
+视觉以其脚下地面为中心等比1.2倍；原功能根保持(-3.85,.45,7.03)、scale1。
+实际视觉Unity world bounds约[-4.092322,0,6.863436]..[-3.607677,.960000,7.196565]。
+视觉local bounds约[-.242322,-.45,-.166564]..[.242323,.510000,.166565]。
+复用原BoxCollider组件和flags，将center设(0,.04,0)、size设(.505,.98,.354)。
+此box底面为0，贴合新箱体并略留余量；旧1.2×.8×.7宽box会伸进新位置办公椅。
+不得scale整个功能根，不得再次scale导出的视觉（FBX内已包含1.2）。
+
+动画
+4个家具FBX各有AssetRoot/Motion与独立Open/Close，共8take；24fps，0..15帧，.625秒。
+源NLA Open1..16、Close33..48不是FBX裁切帧段。
+下抽屉closed(-4.025,.305,7.830)→open(-3.625,.305,7.830)。
+上抽屉closed(-4.025,.675,7.830)→open(-3.625,.675,7.830)。
+两个wrapper Unity yaw=-90°；世界+X行程.4m，分别E开关；保留局部动画轨道。
+档案左门原铰链(4.752,.278,6.674)，yaw+90°→-165°，相对+105°。
+右门原铰链(4.752,.278,4.647)，yaw+90°→-15°，相对-105°。
+pairId=Adult_ArchivePair，一次E切换双门；ageMask4。把手、内容、Collider随Motion。
+白色模板桌抽屉仍保持静态造型；只调整原4可动部件位置，不新增交互类型。
+
+保持已验收设置
+室内X[-6.56625,5.66625]、Z[-1.172,8.6455]，宽12.2325、深9.8175、净高4.70925。
+地板顶Y=0；旧Floor Collider不变。屋顶Unity默认显示，Blender仅视口隐藏。
+床在右前角，原3.70m长度；文件高柜右后、低兴趣柜前墙。
+FloorMirror原root(0,0,8.4)/scale(1.4,1,1)，镜面中心(0,2,8.4)、6.72×3.70。
+保留原镜面功能、Collider、ID、RenderTexture和投影引用；不重复导出功能面。
+Explorer_Room及相机使用revision3已验收位置/设置，不重新运行出生点调整。
+936静态对象、910mesh、90静态碰撞mesh、57材质；依据manifest精确exportPath含.001后缀。
+保留FBX AssetRoot坐标转换，forward=-Z/up=Y；不再手动交换顶点轴。
+模板原家具非单位缩放不能强制归1；不修改其他关卡共享材质。
+Unity仅由「项目功能开发」执行增量接入；复核桌上拾取、homePosition、独立抽屉、箱拾取和镜子。
+2D、库存逻辑、中文UI、镜头参数及3→4转场保持原样；不运行整关Builder。

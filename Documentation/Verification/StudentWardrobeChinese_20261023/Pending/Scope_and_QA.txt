@@ -1,0 +1,46 @@
+Level02 中文显示草案 / 2026-10-23
+
+复用 Level01 的 ChildhoodRoomChinese 显示层：原儿童关卡默认值及仅3D范围保持不变。仅在正式 Level02 添加/绑定该组件并开启 includeStudentStage 后，学生篇3D/2D的可见文字才进入新增词表。没有新增通用多语言系统。
+
+运行文件（主代理已安装当前草案，后续修改须明确通知）：
+1. Assets/_MirrorOfLife/Scripts/Runtime/Presentation/ChildhoodRoomChinese.cs
+   增加 includeStudentStage（默认false）、studentHud、studentWorldRoot。复用现有 LateUpdate(20000)、字体选择、原文缓存和禁用恢复。已绑定 StudentTestHud 的子树包含 ConsoleHud 与动态库存 Text；只读取显式 roomRoot/studentWorldRoot 下的 TextMesh。
+2. Assets/_MirrorOfLife/Scripts/Runtime/Presentation/StudentChineseText.cs（新增纯文本工具）
+   只列出既有 Level02 作者文案及有限动态模板；公共/儿童文案调用原 TranslateLabel。不写任何游戏状态；动态键和数字保留。方块 I/O/T/S/Z/J/L、门/联动标识 F 不翻译成动作。未知自定义文案保留。中文反复呈现幂等。
+3. Assets/_MirrorOfLife/Scripts/Runtime/Presentation/StudentTestHud.cs
+   在原 preferredHeight 排版之前调用启用的中文显示组件，避免按英文长度计算中文消息面板。原LateUpdate仍处理后更新的ConsoleHud和库存。
+
+覆盖：
+- 标题、3D/2D操作说明、悬停拾取、已持有/上交、衣柜/抽屉已有中文提示。
+- 暂停菜单、模式/跳跃/速度/落差/检查点/计时/哑铃数量状态。
+- 游戏机未获得/使用区/未落地/操作/下落/退出/重置/受阻提示，以及独立ConsoleHud。
+- 行李箱搬起/展开/合上/放下/收回与空间不足；哑铃摆放/取消/下落/回收与动态按键。
+- 草堆上升气流、倒计时、冷却、打火机要求；球棒开关与附加伸展距离提示。
+- 离关上交游戏机、缺少物品中文名单、开关前置条件与跳关失败提示。
+- 正式Level02已存的2D路线标牌、3D镜子牌及房间道具牌。
+- 库存仍保持“图标方格+数量/状态”，只翻译已有 PLACING/PLACED/秒数；不添加边框或道具名称UI。
+
+不变：GameSession.Message原始值、ID、动画状态/参数名、输入绑定、库存逻辑、年龄/物理/碰撞/变换、相机、材质、光照、其他场景绑定。中文字体仍优先 Inspector chineseFont，否则使用 Level01 相同的本机中文字体候选；未新增字体下载。
+模型上已经烘焙为 mesh 的海报/纸张字样不属于此Text/TextMesh显示分支；本次只覆盖玩家UI与已有标牌组件。
+
+绑定：Bind_Level02.cs.txt，使用Unity MCP在正式Level02执行。仅增加/配置GameSession上的显示组件；不要运行旧全场景builder。该片段不保存场景、不在Edit改写原文，最终保存由主代理与衣柜集成统一完成。
+
+验证状态：
+- Runtime.rsp 当前项目引用下离线编译成功，exit 0，无诊断。
+- VerifyText.ps1 使用纯字符串函数离线执行48个用例；48/48正确且重复翻译幂等。包含非默认按键、I/T形状标识、F门号、库存多行数量、缺物品名单、混合公共/学生文案、未知自定义文本及内部ID保留。未调用Unity。
+- 结果：OfflineCompile/TextResults.json。以上不是live渲染/输入验收。
+
+主代理最小MCP运行验收：
+1. Level02绑定开启、Student年龄：房间标题/操作/初始消息及镜子、游戏机、哑铃、打火机悬停提示中文，无缺字。
+2. 新衣柜 E 开合：提示中文且与实际打开/关闭对应；既有电脑/哑铃柜抽屉逻辑不变。
+3. 进入2D：HUD/路线牌、状态、暂停菜单中文；PLACING/PLACED数量及草堆倒计时显示正确。
+4. 使用游戏机：ConsoleHud两行键位、当前形状、受阻/下落/暂停中文，形状字母与真实配置键保留。
+5. 搬运行李箱和哑铃：操作说明中文且不遮挡库存；按键保持实际配置。离关缺物品名单中文。
+6. 返回房间：信息中文、库存ID/数目不变。禁用localizer时原文/字体恢复；切回Level01仍默认仅儿童房3D翻译。
+7. 控制台0错误；最后Edit保存干净，场景保护差异仅允许显示组件及已授权衣柜变更。
+
+Live QA 后修订（主代理已收到应用通知）：
+- 初版 live 已确认中文字体、衣柜提示、2D HUD/8路牌、暂停菜单、拾取/进镜无错误；但房间完整控制句被公共译文先拆分，残留 Interact / Release cursor。
+- 只改 StudentChineseText.cs.txt 和 StudentTestHud.cs.txt。明确学生控制模板优先于公共回退；MOUSE显示为鼠标，数值状态单位改为米/秒、米、秒。
+- 标题仅在Student中文启用时增加到 ceil(preferredHeight+1)，关闭中文或非Student恢复Awake原高度；不改年龄色条或其他布局。当前高度50、preferred54.166时新高56；标题顶-39、色条顶-96，保留1px间隔。
+- 完整房间控制块、完整2D控制块与3条单位新增回归，现为53/53且幂等；再次离线Runtime编译exit0。等待主代理停Play后应用并复验；本代理未写Assets。

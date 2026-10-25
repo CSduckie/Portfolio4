@@ -1,0 +1,81 @@
+Level03 成人办公房 — Blender 资源交接（2026-10-23，revision 2：两桌靠墙）
+
+负责范围
+此包只包含 Blender 制作/导出；未由建模聊天导入 Unity、修改正式场景或执行 Play。
+Unity 实时操作/接入/交互/验收由「项目功能开发」统一执行。
+不要把 Blender 预览镜面接成第二个镜面；不要重建关卡。
+
+实际资源
+源文件：ArtSource/SharedRoom/Adult/MirrorOfLife_AdultOffice.blend
+可重建：adult_common.py、01_architecture.py、02_desks.py、03_archive.py、04_props_reuse.py、05_build_room.py、08_wall_layout.py
+导出：06_export_room.py；预览：07_previews.py
+交付目录：ArtSource/SharedRoom/Adult/UnityExport
+建议 Unity 独立目标：Assets/_MirrorOfLife/Art/AdultRoom
+拷贝 UnityExport 下 Models、Room_Layout.json、Materials.json、Furniture_Animations.json 至独立目标再适配。
+不要覆盖 StudentRoom/Childhood 模型或共享材质。
+
+单位 / 轴 / 包裹层
+米，Blender Z-up，Unity=(Blender X,Z,Y)。FBX forward=-Z/up=Y。
+保留 FBX AssetRoot 的转轴层，外部新建 wrapper 单位缩放/原点；不要再手动交换顶点轴。
+Room_Layout.objects 记录真实 exportPath、geometry bounds、世界 transform、逐对象 collider。
+模型路径包含 FBX 中真实 .001 名称后缀，按 manifest 精确解析，不模糊查找。
+静态 FBX 1242 个 manifest 对象、1206 个 Mesh；另有 3 个拾取视觉 FBX、4 个动件 FBX。
+50 份专属成人材质 metadata，所有颜色明确为 linear/sRGB。书本纯材质映射也在表内。
+全部复用资产来自本项目已完成的学生房，复制进成人源；未修改学生源。
+
+空间 / 支撑
+室内宽 16.8m、深 14.15m（X=-8.4..8.4，Unity Z=-4.6..9.55），墙高4.6m。
+可见地板Y=0；屋顶游戏中显示。源文件闭合姿态frame1，Blender里仅隐藏屋顶便于检查。
+原 Floor BoxCollider 顶Y=0可保留，仅关闭旧地板Renderer；新Adult_Floor_Substrate为视觉，顶Y=-.02，下方承接木板。
+旧 Desk_LinkedObjects / Desk_State 桌体及其Collider必须停用，否则旧桌顶Y1.30会与新物品重叠。
+旧灰盒墙碰撞需在新墙完整核验后停用，不能同时留下旧不可见桌/墙障碍。
+窗玻璃已明确mesh collider，防止搬运书穿过窗洞；两椅座面/主要背框有collider，脚轮/网格细线不逐个碰撞。
+阅读桌后边贴左侧窗墙，办公桌后边贴右侧墙；L形侧桌向室内伸，椅子位于室内侧。
+桌后沿分别X=-8.30/+8.30，与粉刷墙8.40之间留0.10m布线间隙（护墙板内边距离更小）。
+中央无家具，镜前宽度至少7.6m；镜子位置、尺寸及碰撞/投影引用保持原样。
+
+五个既有功能物品（不替换原根/脚本/ID/原Collider）
+1. MousePickup，ID mouse：灰盒(4.9,1.5,1.9)→(7.35,1.04,3.975)，桌面.96。
+2. WorkDocuments，ID work_documents：灰盒(7,1.47,1.9)→(7.35,1.00,1.875)，桌面.96。
+3. SuitcasePickup，ID suitcase：灰盒(7,.45,.9)→(5.6,.45,.45)，源中视觉局部底Y=-.45，世界底0。
+   来源仍为学生房同一行李箱的复制视觉，统一缩到约.8m高以贴合成人交互范围；原根/原Box不动。
+4. BookProjector_Climb：灰盒(-5.4,1.46,1.8)→(-7.35,1.002,3.25)。
+5. BookProjector_Islands：灰盒(-3.9,1.46,1.8)→(-7.35,1.002,4.75)，Book子localX=-.222必须保留。
+在Edit Mode更新移动的五个原根位置及LabInteractable.homePosition，然后再进入Play，使CarryableBlock初始化缓存一致。
+Root旋转/缩放保持原值，特别是两本书不要随桌子转90°。源中的书预览保持此约定。
+Room_Layout.relocations列出灰盒原位置、previousVersionPositionUnity（v1桌子位置）、v2目标与支撑面。
+两本功能书只提供ADULT_ProjectionBook_Climb/Islands材质；没有导出替换几何。
+保留原Cube的真实顶点/mesh/TRS/Collider/projectionScale，不把普通装饰书并入投影根。
+唯一有效3D行李箱仍在StudentSupplies下，不得整体关闭该组；2D库存箱、鼠标机关和其余2D树不动。
+
+动画与交互（准确路径见Furniture_Animations.json）
+4个独立FBX，各自AssetRoot/Motion，初始closed，0.625s，interactionAgeMask=4。
+每个文件两条实际take：<部件名>_Open / <部件名>_Close。
+FBX每条take的本地帧范围均为0..15、24fps（0..0.625s）。
+源Blender NLA Open在1..16、Close在33..48，仅用于源时间轴，不可按33..48裁切FBX Close。
+
+Adult_WorkDesk_Drawer_Lower：Unity closed (5.86,.305,1.485) → open(5.46,.305,1.485)。
+Adult_WorkDesk_Drawer_Upper：Unity closed (5.86,.675,1.485) → open(5.46,.675,1.485)。
+两抽屉各自E开关；父桌向东墙转90°后，沿世界Unity -X拉出.4m（局部轴仍为原来FBX的-Y/转轴后-Z）。
+closedTransformUnity的wrapper旋转为Unity Y+90°，不能把其rotation强制归零，不能直接把world travelUnity写到local空间。
+内容/把手/标签随各自Motion。L形侧桌/柜体向室内侧延伸，整行程保守AABB检查无柜体或新箱Collider穿模，depth间隔约.333m。
+
+Adult_Archive_Door_Left / Right：pairId=Adult_ArchivePair，左右side准确列出，按一次E同时切换两门。
+左门Blender Z=-105°→Unity Y=+105°；右门相反，都是局部铰链，闭合根零旋转。
+closed/openedTransformUnity列出实际世界端点，绑定后以实测端点核对FBX轴转换，不要把世界Y旋转误写到转轴层下局部Y。
+动件未烘进静态FBX。Collider随动，不将面板做成残留静态Collider。细白描边复用既有Unity实现，源模型没有额外描边壳。
+
+视觉说明
+暖灰石膏、鼠尾草绿、浅橡木、石墨色金属，窗外简化办公楼；百叶窗、完整屋顶、三盏线形灯。
+右侧沿墙L桌办公屏、文件托和归档资料；左窗边阅读桌和少量普通书；后侧归档柜与旧爱好低柜。
+镜面在Blender仅为颜色占位。Unity继续使用原实时镜面，尺寸6.72×3.70、root(0,0,8.4)/scale(1.4,1,1)。
+可将原镜框的实例材质覆写为本包ADULT_Walnut/Brass以协调配色；不修改它原先共享的材质资产。
+源灯光只用于预览，未导出灯光或改Unity全局渲染。场景灯光由Unity负责方按已有分层设置适配。
+
+证据
+Previews/Adult_Overview.png：去顶/前墙的布局图，左右墙保留以确认桌子靠墙（只影响渲染预览，不是出口缺墙）。
+Previews/Adult_WorkDesk.png：办公桌近景。
+Previews/Adult_ArchiveOpen.png：双门打开及内部文件。
+其余预览见Previews。新版文件级QA见Documentation/Verification/AdultRoom_20261023/Export_QA_WallLayout.txt。
+旧版blend/导出/预览保存在Revision_BeforeWallLayout，仅用于回看，不应继续接入旧桌子位置。
+正式Unity可达、拾取、双门/抽屉E交互、物品开合随动、镜前摆放/弹出、2D/库存/转场保护仍须由Unity负责人实测。

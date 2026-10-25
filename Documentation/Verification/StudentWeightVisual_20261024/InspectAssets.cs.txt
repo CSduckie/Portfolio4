@@ -1,0 +1,10 @@
+var report=new Newtonsoft.Json.Linq.JObject();
+var root=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab");
+var all=root.GetComponentsInChildren<UnityEngine.Transform>(true);
+System.Func<UnityEngine.Transform,string> pathOf=t=>{var p=t.name;var n=t.parent;while(n!=null){p=n.name+"/"+p;n=n.parent;}return p;};
+var violin=all.Where(t=>t.name.Contains("Violin") && (t.name.Contains("Root") || t.name.Contains("Lid"))).ToArray();
+report["violin"]=new Newtonsoft.Json.Linq.JArray(violin.Select(t=>new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(t),["active"]=t.gameObject.activeSelf,["renderers"]=t.GetComponentsInChildren<UnityEngine.Renderer>(true).Length,["colliders"]=t.GetComponentsInChildren<UnityEngine.Collider>(true).Length,["scripts"]=new Newtonsoft.Json.Linq.JArray(t.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Select(c=>c.GetType().FullName))}));
+report["staticScripts"]=new Newtonsoft.Json.Linq.JArray(root.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Select(c=>new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(c.transform),["type"]=c.GetType().FullName}));
+report["bookCandidates"]=new Newtonsoft.Json.Linq.JArray(all.Where(t=>t.name.IndexOf("book",System.StringComparison.OrdinalIgnoreCase)>=0 && (t.childCount>0 || t.GetComponent<UnityEngine.MeshFilter>()!=null)).Take(65).Select(t=>new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(t),["children"]=t.childCount,["mesh"]=t.GetComponent<UnityEngine.MeshFilter>()!=null?t.GetComponent<UnityEngine.MeshFilter>().sharedMesh.name:"",["components"]=new Newtonsoft.Json.Linq.JArray(t.GetComponents<UnityEngine.Component>().Select(c=>c.GetType().Name))}));
+return report.ToString();
+

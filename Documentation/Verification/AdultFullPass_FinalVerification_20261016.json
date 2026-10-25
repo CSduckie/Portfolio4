@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-16",
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity",
+  "unityVersion": "6000.2.12f1",
+  "verificationType": "Unity PlayMode controller-driven continuous integration with real collision, gravity, pickup reach/rays and mirror transitions; not a manual keyboard recording.",
+  "result": "Passed",
+  "finalRun": {
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "report": "AdultFullPass_Final_20261016_Results.json",
+    "jobId": "55613ace793242b98bbc2b7083240486"
+  },
+  "continuous": {
+    "reportDirectory": "AdultContinuousRoute_20261016_055657",
+    "routeTrace": "AdultContinuousRoute_20261016_055657/route-trace.txt",
+    "fromAuthoredSpawn": true,
+    "testActorTeleports": 0,
+    "respawns": 0,
+    "simulatedSeconds": 68.12,
+    "mouseBlockReleases": {
+      "MouseBlock_01": 4,
+      "MouseBlock_02": 2,
+      "MouseBlock_03": 2
+    },
+    "suitcaseGates": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "books": [
+      "BookProjector_Climb",
+      "BookProjector_Islands"
+    ],
+    "goalCompleted": true,
+    "screenshotCount": 7
+  },
+  "fixedBug": {
+    "file": "Assets/_MirrorOfLife/Scripts/Runtime/World/LockedDoor.cs",
+    "description": "Closing doors now wait while a confirmed solid projected platform overlaps the doorway. Clearing the shadow lets the pressure plate retry closure. Unconfirmed preview remains non-blocking.",
+    "beforeReport": "AdultFullPass_BookDoorBeforeFix_20261016_Results.json",
+    "before": {
+      "passed": 1,
+      "failed": 1
+    },
+    "after": {
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "scenePreservation": {
+    "baseline": "AdultFullPass_BeforeSceneHashes_20261016.json",
+    "allFivePrototypeSceneHashesUnchanged": true,
+    "level03SHA256": "41C179AD7B83158852738C3627D66C77F71BE7A6BD8F5768B08BAE8C01F3D2A7"
+  },
+  "editorRestored": {
+    "scene": "Level03",
+    "playing": false,
+    "sceneDirty": false,
+    "runInBackground": false,
+    "enterPlayModeOptions": 0,
+    "consoleErrors": 0
+  },
+  "notes": [
+    "Existing scene loading warnings auto-add the required Rigidbody on the three mouse blocks; current gravity and repeated dragging tests pass.",
+    "The route uses public gameplay controller methods, with separate real screen-input tests for mouse drag, cancel, drop, snap and re-grab.",
+    "The continuous fixture does not teleport the actor, disable colliders, grant items directly or force doors open. Normal goal progression moves to the authored elder arrival."
+  ]
+}

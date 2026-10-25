@@ -1,0 +1,30 @@
+DRAFT ONLY — not applied; never import this .txt as a script.
+Baseline source SHA256:
+333E1EBC0F4AE2E4EADC128BCFAD3DE93708916CC2D84D441D55D418CE72A9ED
+Target: Assets/_MirrorOfLife/Scripts/Runtime/Presentation/ChildhoodRoomHighlight.cs
+
+Minimal default-off reuse. Existing Child/Level1TestScene behavior is unchanged.
+Adult-only Editor binder sets includeAdultRoom=true on declared new furniture.
+No runtime test has been run for this draft.
+
+@@ after public float widthPixels = 1.25f;
++        [Tooltip("Explicit opt-in for furniture in the formal Level03 adult room; old scenes retain their existing scope.")]
++        public bool includeAdultRoom;
+
+@@ public bool OwnsHighlight
+         {
+-            get { return isActiveAndEnabled && session != null && session.State != null &&
+-                session.State.Age == LifeAge.Child && gameObject.scene == session.gameObject.scene &&
+-                gameObject.scene.name == "Level1TestScene"; }
++            get
++            {
++                if (!isActiveAndEnabled || session == null || session.State == null ||
++                    gameObject.scene != session.gameObject.scene) return false;
++                return (session.State.Age == LifeAge.Child && gameObject.scene.name == "Level1TestScene") ||
++                    (includeAdultRoom && session.State.Age == LifeAge.Adult && gameObject.scene.name == "Level03");
++            }
+         }
+
+Keep IsSelected's existing session.RoomInputActive gate, camera-specific DrawMesh,
+readable source mesh copying, excludedRenderers and cleanup unchanged.
+Do not expose all ages/scenes by replacing the gate with true or a generic default.

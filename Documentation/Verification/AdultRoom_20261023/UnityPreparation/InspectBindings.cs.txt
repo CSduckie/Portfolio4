@@ -1,0 +1,15 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Read-only baseline requires Edit Mode");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || scene.isDirty)throw new System.Exception("Clean formal Level03 required");
+var room=UnityEngine.GameObject.Find("_Room3D").transform;
+string[] paths={"BookProjector_Climb","BookProjector_Islands","AdultSupplies/MousePickup","AdultSupplies/WorkDocuments","StudentSupplies/SuitcasePickup","FloorMirror/Enter the mirror"};
+var rows=new Newtonsoft.Json.Linq.JArray();
+foreach(var p in paths){var t=room.Find(p);if(t==null)throw new System.Exception("Missing original root "+p);
+var prop=t.GetComponent<MirrorOfLife.LabInteractable>();var row=new Newtonsoft.Json.Linq.JObject();
+row["path"]="_Room3D/"+p;row["instanceId"]=t.gameObject.GetInstanceID();row["position"]=new Newtonsoft.Json.Linq.JArray(t.position.x,t.position.y,t.position.z);row["scale"]=new Newtonsoft.Json.Linq.JArray(t.lossyScale.x,t.lossyScale.y,t.lossyScale.z);
+row["components"]=new Newtonsoft.Json.Linq.JArray(t.GetComponents<UnityEngine.Component>().Select(c=>c==null?"Missing":c.GetType().FullName));
+row["itemId"]=prop.itemId;row["kind"]=prop.kind.ToString();row["ageMask"]=prop.ageMask;
+row["active"]=t.gameObject.activeInHierarchy;
+var book=t.Find("Book");if(book!=null){var m=book.GetComponent<UnityEngine.MeshFilter>();row["bookLocalPosition"]=new Newtonsoft.Json.Linq.JArray(book.localPosition.x,book.localPosition.y,book.localPosition.z);row["bookVertexCount"]=m.sharedMesh.vertexCount;row["bookReadable"]=m.sharedMesh.isReadable;}
+rows.Add(row);}
+return rows.ToString();

@@ -1,0 +1,24 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling)throw new System.Exception("Edit Mode required.");
+var prefix="Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/";
+var art=UnityEngine.GameObject.Find("_Room3D/_AdultRoom_Model").transform;
+var priorProbe=MirrorOfLife.Editor.AdultCornerFurnitureProbe.Validate(art,false);
+var manifest=UnityEngine.JsonUtility.FromJson<MirrorOfLife.Editor.AdultRoomFurnitureIntegration.Manifest>(System.IO.File.ReadAllText("Assets/_MirrorOfLife/Art/AdultRoom/Furniture_Animations.json"));
+var parts=manifest.parts.Where(p=>p.kind=="translation").ToArray();if(parts.Length!=2)throw new System.Exception("Expected two drawers.");
+var paths=parts.Select(p=>prefix+"PF_"+p.id+".prefab").Concat(new[]{prefix+"PF_Adult_AnimatedFurniture.prefab"}).ToArray();
+var bytes=paths.ToDictionary(p=>p,p=>System.IO.File.ReadAllBytes(p));
+var meta=paths.ToDictionary(p=>p,p=>System.IO.File.ReadAllBytes(p+".meta"));
+var wrappers=parts.Select(p=>art.Find("AnimatedFurniture/Adult_WorkDeskDrawers/"+p.id)).ToArray();
+var oldRot=wrappers.Select(t=>t.localRotation).ToArray();var oldScale=wrappers.Select(t=>t.localScale).ToArray();
+var ids=wrappers.Select(t=>UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(t).ToString()).ToArray();
+UnityEditor.Undo.IncrementCurrentGroup();int group=UnityEditor.Undo.GetCurrentGroup();UnityEditor.Undo.SetCurrentGroupName("Move adult desk drawer mountings to corner");
+try {
+ foreach(var part in parts){var path=prefix+"PF_"+part.id+".prefab";var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);try{root.transform.position=part.closedTransformUnity.positionUnity;if(UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path)==null)throw new System.Exception("Prefab save failed");}finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}}
+ var assembly=UnityEditor.PrefabUtility.LoadPrefabContents(paths[2]);
+ try{foreach(var part in parts){var t=assembly.transform.Find("Adult_WorkDeskDrawers/"+part.id);t.position=part.closedTransformUnity.positionUnity;UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(t);}if(UnityEditor.PrefabUtility.SaveAsPrefabAsset(assembly,paths[2])==null)throw new System.Exception("Assembly save failed");}finally{UnityEditor.PrefabUtility.UnloadPrefabContents(assembly);}
+ for(int i=0;i<parts.Length;i++){var t=wrappers[i];UnityEditor.Undo.RecordObject(t,"Move original drawer wrapper");t.position=parts[i].closedTransformUnity.positionUnity;UnityEditor.EditorUtility.SetDirty(t);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(t);if(t.localRotation!=oldRot[i]||t.localScale!=oldScale[i]||UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(t).ToString()!=ids[i])throw new System.Exception("Unexpected wrapper identity/rotation/scale change");}
+ foreach(var path in paths)if(!System.IO.File.ReadAllBytes(path+".meta").SequenceEqual(meta[path]))throw new System.Exception("Prefab meta changed");
+ var probe=MirrorOfLife.Editor.AdultCornerFurnitureProbe.Validate(art,true);
+ UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());UnityEditor.Undo.CollapseUndoOperations(group);
+ System.IO.File.WriteAllText("Documentation/Verification/AdultCorner_20261023/UnityPreparation/FurnitureFinalProbe.txt",probe);
+ return new { success=true, changedPrefabs=paths, probe=probe,sceneSaved=false };
+} catch {UnityEditor.Undo.RevertAllDownToGroup(group);foreach(var row in bytes){System.IO.File.WriteAllBytes(row.Key,row.Value);UnityEditor.AssetDatabase.ImportAsset(row.Key,UnityEditor.ImportAssetOptions.ForceUpdate|UnityEditor.ImportAssetOptions.ForceSynchronousImport);}throw;}

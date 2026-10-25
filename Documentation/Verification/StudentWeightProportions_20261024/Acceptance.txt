@@ -1,0 +1,31 @@
+2026-10-24 / Level02 weight book-stack visual correction
+
+Implemented and verified through the existing Unity MCP connection.
+
+Cause: the original four-book stack was independently fitted on each axis from (.436170578,.213700,.339906216) to (.52,.22,.22). This distorted cover proportions. The original Y+90 combination also faced the cover lettering away from the accessible cabinet-front side.
+
+Final choice: restore the source X:Z cover proportion while retaining the gameplay-aligned stack height. 3D size is (.52,.22,.4052346), bottom Y0. Only the canonical visual is turned Y180; FBX-axis compensation remains Rx(-90), so all original pickup Transform and Renderer references are preserved. No further height change to the optional .254772 uniform-scale proposal was needed for the reported cover direction/width issue.
+
+2D visual remains width .96 and height .52, with depth .74812466 derived from the same source plan ratio. Its page-edge side faces the 2D camera for clear identification. Unit-mesh normalization is compensated by the final instance dimensions; it does not squeeze the cover aspect ratio again.
+
+Assets changed in place:
+- SM_StudentWeight_BookStack.asset
+- SM_StudentWeight_BookStack_FBXAxes.asset
+- SM_StudentWeight_BookStack_2D.asset
+- PF_PortableWeight.prefab: only WeightBody.localScale.z .44 -> .74812466.
+Native mesh vertex buffers were explicitly refreshed after CopySerialized so live renderers display the modified geometry.
+
+Protection/validation:
+- All four scene files and all three pickup visual prefab files retain their pre-edit hashes.
+- Original root/component identities, materials, IDs, weight 2, pickup/carry/pressure logic and physical colliders remain unchanged.
+- The 2D prefab text comparison shows exactly one depth-scale line change; gameplay component serialization is unchanged.
+- 3D physics bounds stay (.52,.22,.22); the newly widened visible books extend .092617m beyond the old collider on each Z side. This intentional visual-only change was checked against the actual cabinet: no visible overhang/intersection, adjacent stacks retain ~.099765m clearance.
+- Live Level02: all 3 pickup renderer references and meshes valid, correct 2D unlit/no-shadow configuration, scene clean, Console 0 errors.
+- This correction changes only mesh data and one visual scale. Existing interaction tests from StudentWeightVisual_20261024 remain recorded; they were not rerun for this visual-only correction. No full gameplay walkthrough claimed.
+
+Final images:
+BookStack_Room_Corrected_1.png = verified final 3D cabinet-front closeup; cover text reads normally and the three stacks fit the cabinet.
+BookStack_2D_Corrected.png = final isolated orthographic render of the production PF_PortableWeight prefab with page edges facing the camera.
+IMPORTANT: BookStack_Room_Corrected.png is the earlier stale-buffer capture, not final. manage_camera auto-suffixed the new screenshot to _1 rather than overwriting it. Always use the path returned in Room_Screenshot.json.
+
+Further verification: Final_Verification.json, Final_Console.json, ProtectedHashes.json, Before/, Correction_Result.json.

@@ -1,0 +1,7 @@
+积木重力与 Cinemachine 验证（2026-10-05）
+最终 13 项 EditMode、119 项 PlayMode 全部通过，0失败、0跳过。
+报告：Documentation/Verification/EditMode_Results.json/xml；PlayMode_GravityCinemachine_Acceptance_Results.json/xml。
+覆盖确认即下落、旋转保持、地形支撑、积木堆叠与移除支撑、角色胶囊头顶接触、真实穿透拒绝、相邻高台侧边不产生支撑、45°儿童行走、暂停及出入镜、三个 Cinemachine 输出与镜面同步，以及原库存/泡泡/检查点等回归。
+实景：Level1TestScene 默认三角块在(185,3)确认，1×1轮廓自动从底部y=2.999999落至y=0.002340，右侧Step_01仅边缘接触不会挂住积木。进入镜子保留落点，相机正交尺寸5.6，镜面与2D相机位置误差0。退出后平台数0，实体积木恢复Dynamic、可见且useGravity=true，3D玩家视点与相机位置/角度误差0。
+截图：Level1_Gravity_Cinemachine_Placement.png、Level1_Gravity_Cinemachine_Settled.png、Level1_Gravity_Cinemachine_Exit.png（Documentation/Verification）。
+已退出Play Mode，恢复原焦点、后台运行与输入设置。当前Level1TestScene无未保存更改，选中CM_Side便于调参；TestScene原内容保留。

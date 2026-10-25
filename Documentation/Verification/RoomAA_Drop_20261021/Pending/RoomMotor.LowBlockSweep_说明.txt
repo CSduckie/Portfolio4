@@ -1,0 +1,30 @@
+RoomMotor.LowBlockSweep.cs.txt — 供运行验证的第一迭代（仅 Pending，未应用/编译/运行）
+
+当前产品源 SHA256 和拟稿 SHA256 在 RoomMotor.LowBlockSweep.hashes.txt。
+原字节备份为 RoomMotor.LowBlockSweep.original.cs.txt，差异为 RoomMotor.LowBlockSweep.diff.txt。
+
+字段：public bool pushLowBlocksBeforeStep 默认 false。仅在 Level1TestScene 的真实 RoomMotor 启用。
+测试临时 actor 应从 session.room 的 RoomMotor 复制该开关；旧 direct Move 无输入测试不触发此路径。
+
+运行证据表明正常 D/W 输入跨过模型时，原生回调全为向下移动，几乎都被 normal.y 过滤。
+本迭代于 RoomMotor.Update 算出最终 horizontalMove 后、controller.Move 之前做低位查询；
+只有本帧非零真实水平输入和现有 CanPushBlocks 门控全部通过时才登记推动。
+没有改变角色 height / center / skin / radius / stepOffset，没有改 2D 格子或平台。
+
+实测几何：grounded feet=+.08，r=.3，skin=.08。
+q=max(.02,r-skin-.015)=.205；origin=feet+q，底缘就在 feet，能扫到 top=.16875 的新模型。
+range=本帧水平位移+(r-q)+skin+.03。
+支撑判定以物理 sole=feet-skin 为基准，bounds.max.y<=sole+.03 时拒绝。
+角色站块上时 feet≈blockTop+skin，会拒绝踢走支撑块；前方 .169 块仍高于地板 sole+.03，可侧推。
+
+OverlapSphere 先处理起点重叠；外部静态/冻结实体立即阻挡。
+SphereCastAll 包括全部层非 trigger；距离排序，只考虑第一实体，遮挡不跳过；玩家自身被排除。
+只支持普通 Dynamic、非 kinematic、非 EntryFrozen 的 CarryableBlock。
+按实际启用 collider 合并 bounds 检查高度 <= world stepOffset+.02，保留禁用的旧 BoxCollider 状态。
+候选最近实体点必须在输入方向前方，避免把身后或正脚底物件当成前向目标。
+
+最终仅登记现有 requestedPushes，同 body 去重；质量响应、限速、垂直速度、FixedUpdate 单次冲量保持原路径。
+三角块和墙角若几何遮挡不明确，会保守不触发 fallback，仍由原生 CC/PhysX 处理。
+
+重点验证：真实 D/W 的方块/三角块位移 > .12，支撑块不踢、无输入不推、墙后不推、开关关闭不推，
+质量/限速/垂直速度保持；原测试诊断 probe 读取完后还原，不随产品保留。

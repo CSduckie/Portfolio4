@@ -1,0 +1,184 @@
+// Paste inside StudentTownLevelIntegration. Pure visual scenery: no gameplay bindings,
+// scene settings, camera settings or source-prefab changes. Helpers supplied by host:
+// Place(asset,name,parent,x,floor,frontZ,height,angle,haze), Box, Material, Sign, NewGroup.
+// Positions verified against StudentWardrobeChinese_20261023/Before/Unity_FinalSnapshot.json.
+
+static Bounds SceneryBounds(GameObject go)
+{
+    var renderers = go.GetComponentsInChildren<Renderer>(true);
+    if (renderers.Length == 0) throw new InvalidOperationException("Scenery has no renderers: " + go.name);
+    var b = renderers[0].bounds;
+    for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
+    return b;
+}
+
+static void CompressSceneryDepth(GameObject go, float frontZ, float maximumDepth)
+{
+    // All authored yaw angles below are cardinal. Compress the local depth axis only,
+    // preserving the X/Y silhouette; never grow a shallow native model in depth.
+    var b = SceneryBounds(go);
+    if (b.size.z > maximumDepth)
+    {
+        var axis = go.transform.InverseTransformDirection(Vector3.forward);
+        var scale = go.transform.localScale;
+        float factor = maximumDepth / b.size.z;
+        if (Mathf.Abs(axis.x) > Mathf.Abs(axis.z)) scale.x *= factor;
+        else scale.z *= factor;
+        go.transform.localScale = scale;
+    }
+    b = SceneryBounds(go);
+    go.transform.position += Vector3.forward * (frontZ - b.min.z);
+}
+
+static Transform SceneryLayer(string name, Transform parent, float followX, float followY)
+{
+    var group = NewGroup(name, parent);
+    var parallax = group.gameObject.AddComponent<ChildTownParallaxLayer>();
+    parallax.cameraTransform = session.sideCamera.transform;
+    parallax.followFactor = new Vector2(followX, followY);
+    parallax.referenceCameraPosition = session.sideCamera.transform.position;
+    parallax.referenceWorldPosition = group.position;
+    return group;
+}
+
+static GameObject GroundedSceneryBuilding(string asset, string name, Transform group,
+    float x, float floor, float frontZ, float height, float angle, float haze, bool distant)
+{
+    // Native house presets contain a grey foundation skirt. Sink it behind a matching
+    // ground plane in the SAME parallax group so it cannot separate while scrolling.
+    bool house = asset.Contains("House_Preset");
+    float burial = house ? height * .105f : .025f;
+    var go = Place(asset, name, group, x, floor - burial, frontZ, height, angle, haze);
+    CompressSceneryDepth(go, frontZ, distant ? .62f : 2.4f);
+    var b = SceneryBounds(go);
+    float groundFront = frontZ - .035f;
+    Box(name + "_Ground", group, new Vector3(b.center.x, floor - 4f, groundFront),
+        new Vector3(b.size.x + .22f, 8f, .04f),
+        Material("SceneryGround_" + Mathf.RoundToInt(haze * 100), new Color(.49f, .60f, .43f), haze));
+    return go;
+}
+
+static void BuildStudentBackground()
+{
+    var background = NewGroup("06_BackgroundParallax", root);
+    var sky = SceneryLayer("01_Sky", background, 1f, 1f);
+    var hills = SceneryLayer("02_DistantHills", background, .85f, .12f);
+    var far = SceneryLayer("03_FarNeighborhood", background, .60f, .10f);
+    var near = SceneryLayer("04_BackStreet", background, .32f, .05f);
+    var clouds = SceneryLayer("05_Clouds", background, .92f, .25f);
+
+    Box("StudentSky", sky, new Vector3(242, 11, 54.8f), new Vector3(360, 90, .08f),
+        Material("StudentSky", new Color(.57f, .79f, .87f)));
+    Box("FarNeighborhoodGround", far, new Vector3(240, -6.7f, 52.35f),
+        new Vector3(300, 12, .04f), Material("FarGround", new Color(.51f, .62f, .46f), .53f));
+    Box("BackStreetGround", near, new Vector3(240, -6.6f, 50.75f),
+        new Vector3(300, 12, .04f), Material("BackStreetGround", new Color(.48f, .61f, .43f), .36f));
+
+    for (int i = 0; i < 7; i++)
+    {
+        var hill = Place("Generic/SM_Generic_Mountains_Soft_01", "SoftHill_" + i, hills,
+            135 + i * 30f, -2.7f, 53.8f, 7.2f + (i % 3) * 1.15f, 180, .62f);
+        CompressSceneryDepth(hill, 53.8f, .65f);
+    }
+    string[] houses = {
+        "Buildings/Presets/SM_Bld_House_Preset_05",
+        "Buildings/Presets/SM_Bld_House_Preset_09",
+        "Buildings/SM_Bld_Shop_03",
+        "Buildings/Presets/SM_Bld_House_Preset_10",
+        "Buildings/Presets/SM_Bld_House_Preset_01",
+        "Buildings/Presets/SM_Bld_House_Preset_Garage_01",
+        "Buildings/SM_Bld_GardenShed_01",
+        "Buildings/SM_Bld_Shop_01"
+    };
+    float[] angles = { 90, 0, 180, 180, 90, 90, 180, 180 };
+    for (int i = 0; i < 18; i++)
+    {
+        int kind = (i * 3 + 1) % houses.Length;
+        float height = kind == 5 || kind == 6 ? 1.65f : kind == 1 || kind == 3 ? 3.15f : 2.35f;
+        GroundedSceneryBuilding(houses[kind], "FarBuilding_" + i, far,
+            135 + i * 10.6f, -.7f, 52.4f, height, angles[kind], .53f, true);
+    }
+    for (int i = 0; i < 17; i++)
+    {
+        int kind = (i * 5 + 4) % houses.Length;
+        float height = kind == 5 || kind == 6 ? 2f : kind == 1 || kind == 3 ? 3.85f : 3.1f;
+        GroundedSceneryBuilding(houses[kind], "BackStreetBuilding_" + i, near,
+            144 + i * 11.9f, -.6f, 50.8f, height, angles[kind], .36f, true);
+    }
+    for (int i = 0; i < 15; i++)
+    {
+        var cloud = Place("Generic/SM_Generic_Cloud_0" + (i % 3 + 1), "StudentCloud_" + i, clouds,
+            138 + i * 13.4f, 7.4f + (i % 3) * .72f, 53.5f, .58f + (i % 3) * .12f, 180, .15f);
+        CompressSceneryDepth(cloud, 53.5f, .35f);
+        var drift = cloud.AddComponent<ChildTownCloudDrift>();
+        drift.speed = -(.18f + (i % 4) * .04f);
+        drift.useLocalSpace = true;
+        // Parent origin need not be world zero: convert authoring extents to local X.
+        drift.minX = clouds.InverseTransformPoint(new Vector3(124, 0, 0)).x;
+        drift.maxX = clouds.InverseTransformPoint(new Vector3(348, 0, 0)).x;
+    }
+}
+
+static void BuildStudentStreetScenery()
+{
+    var homes = NewGroup("01_ResidentialStreet", root);
+    var campus = NewGroup("02_CampusBookshops", root);
+    var park = NewGroup("03_ParkAndWindGardens", root);
+    var travel = NewGroup("04_TravelAndStudentWorkshop", root);
+    var office = NewGroup("05_WorkArrival", root);
+
+    GroundedSceneryBuilding("Buildings/Presets/SM_Bld_House_Preset_01", "StudentHome", homes,
+        182.8f, 0, 45.6f, 4.2f, 180, .05f, false);
+    GroundedSceneryBuilding("Buildings/Presets/SM_Bld_House_Preset_10", "StudentResidence", homes,
+        192.1f, 0, 46.5f, 5.15f, 180, .10f, false);
+    Place("Props/SM_Prop_LetterBox_01", "HomeLetterbox", homes, 185.1f, 0, 43.7f, .86f);
+    Place("Environment/SM_Env_Tree_01", "HomeGardenTree", homes, 188.1f, 1.56f, 46.4f, 3.25f, 180, .08f);
+    Place("Props/SM_Prop_PotPlant_02", "ResidencePlant", homes, 194.2f, 0, 43.9f, .64f);
+    Place("Props/SM_Prop_Streetlamp_01", "ResidentialLamp", homes, 198.8f, 0, 44.1f, 3.2f);
+
+    GroundedSceneryBuilding("Buildings/SM_Bld_Shop_01", "CampusBookshop", campus,
+        202.7f, 0, 45.5f, 3.8f, 180, .035f, false);
+    Sign("BookshopSign", "校园书店", campus, 202.7f, 2.95f, 45.42f, 3.6f, .055f);
+    GroundedSceneryBuilding("Buildings/SM_Bld_Shop_03", "StudentCafe", campus,
+        209.2f, 0, 46.1f, 4.25f, 180, .07f, false);
+    Sign("CafeSign", "课间咖啡", campus, 209.2f, 3.25f, 46.02f, 3.6f, .055f);
+    Place("Props/SM_Prop_BikeStand_01", "CampusBikeStand", campus, 207.1f, 0, 43.9f, .68f);
+    Place("Props/SM_Prop_Outdoor_Table_01", "CafeTable", campus, 211.1f, 0, 44.3f, .78f);
+    Place("Props/SM_Prop_Chair_03", "CafeChair", campus, 210.2f, 0, 44.25f, .82f);
+    Place("Props/SM_Prop_PotPlant_01", "BookshopPlant", campus, 203.9f, 0, 43.65f, .68f);
+
+    // Keep the two moving balance silhouettes, floating pressure perch and both
+    // grass/updraft volumes clear. Park trees are recessed, soft and off their axes.
+    Place("Props/SM_Prop_ParkBench_01", "ParkEntryBench", park, 215.6f, 0, 44.5f, .76f);
+    Place("Environment/SM_Env_Tree_Tall_01", "ParkEntryTree", park, 216f, 0, 47.6f, 4.8f, 180, .24f);
+    Place("Environment/SM_Env_Tree_02", "WindGardenTreeA", park, 224.3f, 0, 47.5f, 3.55f, 180, .25f);
+    Place("Environment/SM_Env_Tree_Tall_02", "WindGardenTreeB", park, 232.5f, 0, 47.7f, 4.0f, 180, .28f);
+    Place("Props/SM_Prop_ParkBench_01", "GardenExitBench", park, 240.4f, 3f, 44.8f, .72f);
+    Place("Props/SM_Prop_Streetlamp_02", "GardenExitLamp", park, 242.8f, 0, 44.6f, 2.8f);
+    Sign("GardenName", "校园花园", park, 224.2f, 1.6f, 45.0f, 2.7f, .045f);
+    Box("GardenNamePost", park, new Vector3(224.2f, .65f, 45.04f), new Vector3(.09f, 1.3f, .10f),
+        Material("ParkSignPost", new Color(.32f, .38f, .32f)));
+
+    // The suitcase opening [247.30,250.72] and stair board [264.34,267.34] receive
+    // no false foreground bridge, canopy or decorative obstacle.
+    Place("Props/SM_Prop_Sign_BusStop_01", "CampusBusStop", travel, 253.35f, 0, 44.2f, 2.15f);
+    Place("Props/SM_Prop_ParkBench_01", "BusStopBench", travel, 255.15f, 0, 44.1f, .78f);
+    GroundedSceneryBuilding("Buildings/SM_Bld_Shop_02", "StudentWorkshop", travel,
+        257.0f, 0, 46.3f, 4.7f, 180, .11f, false);
+    Sign("WorkshopSign", "创作工坊", travel, 257f, 3.35f, 46.22f, 3.9f, .055f);
+    Place("Environment/SM_Env_Tree_Tall_01", "WorkshopTree", travel, 260.1f, 2.7f, 47.5f, 3.0f, 180, .23f);
+    Place("Props/SM_Prop_PotPlant_03", "WorkshopTerracePlant", travel, 268.5f, 4.56f, 44.6f, .62f);
+    Place("Props/SM_Prop_Streetlamp_01", "WorkshopTerraceLamp", travel, 269.8f, 4.56f, 45.6f, 2.7f, 180, .13f);
+    Place("Environment/SM_Env_Tree_02", "OfficeApproachTree", travel, 276f, 3.24f, 47.4f, 3.0f, 180, .24f);
+
+    // Main office facade is behind the goal. Underpass clearances and the physical
+    // counter/person remain owned by gameplay; this method adds neither actors nor gates.
+    GroundedSceneryBuilding("Buildings/SM_Bld_Shop_Concrete_01", "CareerCenter", office,
+        296.1f, 0, 46.2f, 5.2f, 180, .07f, false);
+    Sign("CareerCenterSign", "职业发展中心", office, 296.1f, 4.1f, 46.12f, 5.0f, .055f);
+    Place("Props/SM_Prop_Streetlamp_02", "ArrivalLamp", office, 293.5f, 0, 44.2f, 3.0f);
+    Place("Props/SM_Prop_PotPlant_03", "OfficeDoorPlanter", office, 297.8f, 0, 44.1f, .95f);
+    Place("Props/SM_Prop_ParkBench_01", "ArrivalBench", office, 301f, 0, 44.6f, .8f);
+    Place("Environment/SM_Env_Tree_Tall_02", "ArrivalTree", office, 302.1f, 0, 47.2f, 4.4f, 180, .15f);
+    BuildStudentBackground();
+}

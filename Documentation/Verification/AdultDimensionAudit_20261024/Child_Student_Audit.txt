@@ -1,0 +1,29 @@
+Child / Student actual binary FBX architecture audit
+Result: room shell and overall mirror dimensions match. Mirror bevel geometry, UV/material representation and selected static objects differ.
+Input files remained unchanged during audit: True
+
+Inputs:
+ArtSource/SharedRoom/Childhood/UnityFullRoom/Room_Layout.json SHA256 977c5947b07570f14919727bcebe4362a611e9721a28d8250840fc0e5b010f3d
+ArtSource/SharedRoom/Childhood/UnityFullRoom/Models/ChildhoodRoom_Static.fbx SHA256 ab376d7523c1500f0915aa400031c022c5929193b4c317ab6a30b1be40bf3bdd
+ArtSource/SharedRoom/Student/UnityExport/Room_Layout.json SHA256 8bd92787d4c3f0e88e4a31775f8d07b6b629cf9e76e94c8da4510ca77a3b1802
+ArtSource/SharedRoom/Student/UnityExport/Models/StudentRoom_Static.fbx SHA256 bf411101c38a7fe428db9b4a6efff250244b70f51deb44257eb8a4bd1d65ab73
+
+Structural interior: approximately 9.81750 X by 12.23250 Z; floor top Y 0.01500 and roof underside Y 4.72425, clear height 4.70925.
+Actual wood-floor mesh footprint: 9.80910 X by 12.22410 Z.
+Actual roof: 10.38450 X by 12.69450 Z, thickness 0.16800.
+Both exports: UnitScaleFactor 100, AssetRoot scale 1 and rotation X -90.0000093347 deg; shell nodes local scale 1.049999952 on all axes.
+Door leaf: 1.18650 X by 2.38350 Y by 0.10500 Z; center approximately (0, 1.18050, -6.20025).
+West structural window opening: 3.78000 Z by 2.04750 Y; window frame placement and geometry match.
+Mirror oak frame exterior: 7.14000 horizontal Z by 4.00000 Y, depth 0.21000 X; frame bottom Y 0.01500. Child surface: 6.72000 Z by 3.70000 Y.
+
+Matched 73 architecture nodes / 72 meshes:
+- 63 non-mirror meshes: world matrices and vertex sets exactly equal. 62 also have raw vertices and polygon indices exactly equal; the roof has only vertex/index permutation for geometry.
+- 9 mirror meshes: world bounds maximum difference 8.139863636458244e-07. Bevel vertices differ: Euclidean Hausdorff back panel 0.04242685, oak frame approximately 0.03889141, brass approximately 0.00424336. Their outer dimensions stay the same.
+- Mirror mesh local scale Child 1 / Student 0.5, compensated raw mesh coordinates; empty origin Y 2.015 / 0.89. Do not align visible mirrors using that empty origin alone.
+- 34 matched meshes have UV array differences; 69 have different material names.
+
+Child-only static objects: Door_Handle, Door_Knob_Neck, Door_Knob_Root, Door_Knob_Rose, Mirror_Surface, Window_Glass_Closed
+Student-only architecture objects: none.
+
+Files audited only. No Blender/Unity live access, scene/import scale audit, Assets/source writes or evidence about replacement objects.
+JSON includes exact sourceName-to-exportPath mapping, raw mesh field hashes, actual local scales, full world matrices, world bounds and per-node difference metrics.

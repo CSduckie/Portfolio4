@@ -1,0 +1,200 @@
+Adult furniture implementation handoff — pending formal-scene execution
+
+REVISION NOTE: The first revision-2 invocation was reported successful by root, then
+the live scene was restored to original Level03 at the user's template-change request.
+The existing generated furniture assets are intentionally retained. A strictly scoped
+RebuildAndAttach flow is now drafted below. The final frozen revision-3 template export
+has now been read and its schema/poses checked. All 11 source hashes match the freeze;
+actual Unity import and runtime rebuilding remain root's work through MCP.
+
+Source draft:
+  AdultRoomFurnitureIntegration.cs.txt
+Intended production path (ROOT installs through MCP after review):
+  Assets/_MirrorOfLife/Scripts/Editor/AdultRoomFurnitureIntegration.cs
+No Unity/Blender operation or Assets edit has been performed by this subtask.
+
+Prerequisites:
+1. Use the final revision-3/template-inherited-room freeze, then the integration task copies
+   final AdultRoom exports and runs its PrepareAssets() to create/remap adult materials
+   and import all eight FBXs. This furniture class does not copy/import/reimport FBXs.
+2. Root applies the two minimal default-off opt-in patches: ChildhoodRoomHighlight
+   includeAdultRoom; ChildhoodRoomChinese includeAdultRoomFont and adultHud. No full
+   adult HUD translation, gameplay item gating or extra runtime furniture framework.
+3. Root runs static adult room integration, which creates identity
+   _Room3D/_AdultRoom_Model in formal Level03. Scene may be dirty because static work
+   is in the same integration transaction; this method never saves or switches it.
+
+Call after successful compilation/import through Unity MCP execute_code:
+  var root = UnityEngine.GameObject.Find("_Room3D/_AdultRoom_Model").transform;
+  return MirrorOfLife.Editor.AdultRoomFurnitureIntegration.BuildAndAttach(
+      root, MirrorOfLife.Editor.AdultRoomModelIntegration.LoadMaterials());
+
+Confirmed independent interface with model integration agent:
+  public static string BuildAndAttach(Transform adultRoomRoot,
+      Dictionary<string, Material> materials)
+No compile-time dependency on the model integration class is present in furniture
+source. All materials are read-only existing entries from that prepared dictionary.
+
+Outputs, only dedicated adult folders:
+  Art/AdultRoom/AnimatedFurniture/Animations: 16 .anim assets
+  Art/AdultRoom/AnimatedFurniture/Controllers: 4 .controller assets
+  Prefabs/Rooms/Adult/AnimatedFurniture: 4 independent part prefabs plus
+    PF_Adult_AnimatedFurniture.prefab with nested part prefab references and paired doors.
+
+Scene hierarchy under _Room3D/_AdultRoom_Model:
+  AnimatedFurniture (connected assembly prefab; added scene font-only localizer)
+    Adult_ArchivePair
+      Adult_Archive_Door_Left/AssetRoot/Motion
+      Adult_Archive_Door_Right/AssetRoot/Motion
+    Adult_WorkDeskDrawers
+      Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion
+      Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion
+
+On each AssetRoot: Animator, no root motion, AlwaysAnimate; imported effective basis
+retained exactly. Each Motion has LabInteractable(Open, ageMask4),
+AnimatedRoomFurniture(interactionAgeMask4), ChildhoodRoomHighlight(1.25px, Adult opt-in).
+Four controllers: IsOpen bool false + Closed/Opening/OpenIdle/Closing, using source
+Open/Close takes at 0..15/24fps. No guessed NLA crop. Last E wins after active segment
+finishes, consistent with the existing shared controller logic.
+Door pair references are reciprocal, cabinetRoot=Adult_ArchivePair, distinct Animators;
+legacy WardrobeLeft/Right role tags only. Drawers retain None/null pair metadata.
+12 explicit moving mesh colliders: one per door panel, five per drawer box. No extra
+content collision, pickup gate or inventory object. Drawer decorative contents are
+excluded from their container outline but remain visible and animated.
+
+Scene-only GameSession references bind all four LabInteractable/highlight components.
+New ChildhoodRoomChinese is on AnimatedFurniture, NOT _Systems. It binds the existing
+GameSession/AdultStageHud and new adultRoomRoot; Adult ROOM font-only opt-in, no Student
+scope. Original HUD text/layout and original 2D labels remain unchanged. Returning to
+2D restores fonts by the existing localizer lifecycle.
+
+Safety and endpoint preflight:
+- Exact final four IDs, 4 adult masks, paired membership, takes, frame ranges and
+  declared imported mesh paths/collider counts validated. New transforms always read
+  final closedTransformUnity/openedTransformUnity. No old furniture coordinates are
+  hard-coded; final template placement and wrapper rotation are retained.
+- Four part copies in PreviewScene are validated BEFORE any new asset/scene writes.
+  Every relevant source curve preserved/rebound only from the imported Motion to
+  AssetRoot's Motion; changing non-Motion curves is rejected.
+- Public ValidateEndpoints(wrapper, assetRoot, Part, open, close) samples Open start,
+  Open end, Close start, Close end on the TEMPORARY clone. To compare with manifest's
+  world pose, it removes the constant imported REST BASIS from the sampled logical
+  frame mathematically; it never changes that FBX basis or swaps vertex axes. It also
+  validates actual closed mesh vertices against manifest bounds and checks all other
+  transforms untouched. Finally restores all transforms even on failure.
+- Original scene components (except the new art root's appended child list) and
+  prepared materials are compared before/after; root pose is separately protected.
+  Original five pickups, mirror, 2D, Systems and camera refs are untouched.
+- No automatic scene save. Scene creation is a single Undo group; failure reverts it
+  and cleans up only exact new asset paths created by the failing invocation. Existing
+  generated furniture assets are refused rather than replaced automatically.
+
+Use returned JSON as endpoint/asset evidence only. It is NOT Play acceptance. Root/QA
+must perform real aim + E tests, drawer independence, pair toggles from each door,
+Chinese glyph/white-outline captures and adult gameplay/regression checks afterward.
+
+Controlled rebuild after template revision freezes
+------------------------------------------------
+The original BuildAndAttach remains creation-only and rejects pre-existing output.
+Explicit replacement entry point is:
+  return MirrorOfLife.Editor.AdultRoomFurnitureIntegration.RebuildAndAttach(
+      root, MirrorOfLife.Editor.AdultRoomModelIntegration.LoadMaterials());
+
+It is a single reviewed revision-2 -> new-template migration, not an unrestricted
+upsert. Exactly the original 25 paths may be rewritten: 16 clips, 4 controllers,
+4 part prefabs and PF_Adult_AnimatedFurniture.prefab. No whole-folder deletion, no
+source FBX/material/static-room writes, no asset rename or expansion into new paths.
+The class still requires the four existing part IDs; final template changes to count,
+IDs or animation layout must be reviewed separately rather than inferred/ignored.
+
+Ownership prerequisites:
+- Live Level03 must not contain the old AnimatedFurniture instance. Root restored
+  the original scene; integrate the new static room first, then this furniture pass.
+- No controlled prefab may be instantiated in ANY loaded non-preview scene. The
+  preflight rejects such instances instead of silently updating their asset links.
+- Immutable ownership evidence:
+  Pending/Integration/Revision2AssetBackup/Backup_Manifest.json
+  SHA256 88B403EDB1C2FF9F5FEFA7B697CBC4BBD63B607C155C411F148BE974006B60C5
+- All 25 current asset files and 25 .meta files must match their backup hashes and
+  GUIDs exactly; backup copies must also verify. A user/agent edit after this snapshot
+  is a hard stop. The model task's other 65 owned assets are outside this flow.
+- Any dirty in-memory main asset or subasset also aborts. A matching saved file hash
+  must not conceal unsaved user/controller edits that a rebuild would overwrite/save.
+- Existing controllers must still contain the same known four states/edges and clip
+  paths; changed controller behavior is rejected before mutation.
+- Current bytes are copied into an in-memory rollback set. After final-model copies
+  have passed endpoint/bounds preflight, all 50 files are rechecked before first write.
+
+Write behavior and identity:
+- Clips: EditorUtility.CopySerialized into each loaded existing AnimationClip, then
+  SaveAssetIfDirty; keep original .meta/GUID and main asset identity.
+- Controllers: retain existing AnimatorController, states and transitions rather than
+  destroying/recreating the graph; set four state's motion references to updated clip
+  objects, preserve writeDefaultValues=false and save that existing asset.
+- Prefabs: SaveAsPrefabAsset at the exact existing path. Stable part/hierarchy names
+  are retained. Unity preserves the asset .meta/GUID; paired door overrides remain
+  inside the total assembly prefab, session references remain scene-only.
+- At completion every old .meta SHA and AssetDatabase GUID is checked unchanged.
+  Returned report identifies rebuiltExistingAssets and ownedGuidsPreserved explicitly.
+
+Failure behavior:
+- Undo only this invocation's newly created scene hierarchy.
+- Close temporary preview copies before rollback.
+- Restore exactly the 50 original asset/meta byte arrays and synchronously reimport
+  only the 25 controlled asset paths. Verify restored bytes/GUIDs. No old asset is
+  deleted; new-file cleanup is limited to assets actually created by this invocation.
+- If rollback verification itself fails, stop and retain the exception; restore from
+  the immutable backup before a retry. Do not report partial rebuild as successful.
+
+Risks and limits requiring post-freeze verification:
+- Successful rebuild changes the 25 content hashes, so this SAME revision-2 baseline
+  intentionally refuses a second successful rebuild. Another revision needs a new
+  reviewed snapshot and explicit scope update, not weakened hash checks.
+- Prefab .meta/GUID preservation does not promise every child/component file ID across
+  different hierarchies. Exact names should retain mapping; newly modeled mesh paths
+  still require root/QA to verify nested overrides and pairedDoor/cabinetRoot references.
+  The new actual scene cannot be saved until those checks and real E tests pass.
+- The runtime fallback font and shader opt-ins remain default-off outside this new
+  furniture container. Rebuild does not localize the entire Adult HUD.
+- No new export coordinates, furniture inventory or motion timings were guessed while
+  Blender was revising the source. The final frozen manifest retains the four-part
+  contract; its revised poses are documented in the final check below.
+
+Final revision-3 check and source-freeze gate
+-------------------------------------------
+Reviewed HANDOFF revision3/template-inherited-room and the immutable 11-file table:
+  Documentation/Verification/AdultTemplate_20261023/Export_Freeze.json
+  SHA256 9F13776D95E408C09732EDDD7C12023CE9031BA32C434CA2E8B07B589285B9CC
+
+BuildAndAttach/RebuildAndAttach now additionally reject mixed revisions before asset
+mutation: verify the frozen table, then exact source AND Assets copy SHA for the four
+moving FBXs, Furniture_Animations.json and Materials.json. Require the entire prepared
+57-entry name-to-material dictionary to match final Materials.json; arbitrary material
+name prefixes are not imposed. All entries remain independent AdultRoom/Materials
+assets. Current names include the inherited MOL_* entries; do not redirect them to
+Level01/02 shared assets or normalize suffixes. Full static export verification and
+all eight base imports are owned by the model integration task.
+
+Confirmed final independent part poses (exact floats are read from manifest):
+  Lower drawer: closed(-4.025,.305,5.815), opened(-3.625,.305,5.815), yaw=-90deg.
+  Upper drawer: closed(-4.025,.675,5.815), opened(-3.625,.675,5.815), yaw=-90deg.
+  Left door: hinge(4.752,.278,6.674), closed yaw+90deg, relative opening+105deg.
+  Right door: hinge(4.752,.278,4.647), closed yaw+90deg, relative opening-105deg.
+Actual same four IDs, 49 moving meshes, 12 colliders, two independent drawers and one
+door pair; exact source takes still 0..15 at24fps/.625s. Decorative drawers in the
+template's white desk are static art and are NOT added to this interaction inventory.
+
+No placement-math change was necessary. The new owned organizer _AdultRoom_Model
+must still be identity, but this is NOT a rule that template furniture/child scales
+are one. PreparePart preserves the imported AssetRoot effective matrix, every cloned
+descendant TRS and actual manifest wrapper scale. It never traverses or normalizes
+StaticRoom's inherited nonunit transforms. ValidateEndpoints compares sampled
+M_motion * inverse(M_wrapper^-1 * M_motionClosed) with the manifest world pose;
+the wrapper's -90/+90 rotations are retained, converting drawer local-Z -.4 to
+world+X .4 without altering the source curve axis.
+
+The existing binary-FBX file audit (Export_QA_TemplateRev3_Data.json) agrees with the
+frozen hashes and verifies all four actual varying channels stay on Motion, matching
+closed geometry and world endpoints. Its evidence remains file-only. This draft still
+performs its independent imported-Unity SampleAnimation preflight before rewriting
+the 25 existing assets; source evidence alone is not substituted for it.

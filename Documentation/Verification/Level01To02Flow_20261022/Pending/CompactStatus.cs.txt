@@ -1,0 +1,4 @@
+var status=Newtonsoft.Json.Linq.JObject.Parse(RootJourneyQA.Status());
+status["captureCount"]=status["screenshots"].Count();
+status.Remove("screenshots");
+return status.ToString(Newtonsoft.Json.Formatting.None);

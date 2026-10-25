@@ -1,0 +1,112 @@
+AdultRoom / formal Level03 — read-only integration audit
+Date: 2026-10-23. Source: current saved Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity and runtime/editor/tests.
+No Unity/Blender operations or tests were run. This document is a source audit, not a runtime acceptance result.
+
+1. Safe scope and target
+Create dedicated ArtSource/SharedRoom/Adult, Assets/_MirrorOfLife/Art/AdultRoom, and a dedicated adult static prefab/container, e.g. _Room3D/_AdultRoom_Model. Do not edit/reuse StudentRoom model or generated assets in place. Keep _Room3D identity; protect the complete _MirrorWorld tree, _Systems, gameplay component references, HUD, camera/Cinemachine settings, pipeline/render settings and other levels.
+Never run LevelThreeRouteBuilder, LevelThreeInventoryRevision, AdultBookSceneMigration or a previous whole-level builder. Those are construction/migration code, not safe art refresh APIs. StudentRoomModelIntegration.Integrate is specifically Level02 and must not run on Level03.
+
+2. Actual saved gameplay: five room props, not the obsolete projection stations
+There are ZERO AdultBookProjection components in the current saved Level03. That class's roomBook/projectedPlatform/roomLamp/lightBeam adjustment workflow is obsolete for this scene. The current two books use LabInteractable + CarryableBlock + BookProjectionSource, referenced by MirrorProjection.blocks.
+
+Preserve these existing roots and their component/file-ID identity:
+  _Room3D/BookProjector_Climb
+  _Room3D/BookProjector_Islands
+  _Room3D/AdultSupplies/MousePickup
+  _Room3D/AdultSupplies/WorkDocuments
+  _Room3D/StudentSupplies/SuitcasePickup
+IMPORTANT: StudentSupplies contains the ACTIVE adult suitcase despite its inherited name. Do not disable/delete that parent. Other old student tools are currently inactive; keep them inactive rather than enabling or duplicating them.
+
+Current original room-space pose / root BoxCollider size (Unity X,Y,Z):
+  Climb:     (-5.4,1.46,1.8); (.525,.084,.385), center zero, root scale one.
+  Islands:   (-3.9,1.46,1.8); (.525,.084,.385), center zero, root scale one.
+  Mouse:     (4.9,1.5,1.9); (.35,.16,.48), center zero, root scale one.
+  Documents: (7,1.47,1.9); (.65,.08,.48), center zero, root scale one.
+  Suitcase:  (7,.45,.9); (1.2,.8,.7), center zero, root scale one.
+Root rotations are identity. New furniture must support the real collider footprint and permit walking/aiming at all five. If the approved new layout requires relocation, move only the original root and explicitly update its LabInteractable.homePosition before Play; do not replace its script/collider identity. CarryableBlock caches HomePosition, HomeRotation and RoomParent at initialization, so do not move homes after entering Play.
+
+3. Books — actual vertices, offset and parameters are gameplay geometry
+Both Book children use the built-in readable Cube mesh (fileID 10202; Unity built-in GUID 0000000000000000e000000000000000), local scale (.525,.084,.385), identity rotation.
+  Climb/Book localPosition = (0,0,0).
+  Islands/Book localPosition = (-.222,0,0). ONLY Islands has this offset.
+Thus root-local visual bounds are:
+  Climb X[-.2625,.2625], Y[-.042,.042], Z[-.1925,.1925].
+  Islands X[-.4845,.0405], Y[-.042,.042], Z[-.1925,.1925].
+The Islands root BoxCollider remains centered at zero. Preserve this existing mismatch; do not silently recenter the visual or fit its collider to the visual.
+
+Exact book bindings/configuration to preserve:
+  Climb: CarryableBlock.blockId adult_book_climb; puzzleId adult_BeforeBookClimb;
+         BookProjectionSource.projectionScale (3.78,.39375,.7).
+  Islands: blockId adult_book_islands; puzzleId adult_BeforeIslands;
+           projectionScale (7.056,.39375,.7).
+  Both: itemId book; kind Move; ageMask 4; stageLinks empty;
+        worldUnitsPerSourceUnit 2.962963; previewOrthographicSize 12.5;
+        placementMirrorDistance 1.5; storeInMirror true;
+        Rigidbody mass .5, useGravity true, nonkinematic, ContinuousDynamic;
+        ejectOutwardSpeed 2.2, ejectUpwardSpeed 1.4, ejectSpinSpeed 2.5, ejectClearance .08.
+  MirrorProjection.blocks keeps the same two CarryableBlock references; confirmedPlatformsUseGravity true;
+  gravityOnlyInSide true; acceleration 22; max fall speed 14; ground clearance .002.
+
+MirrorProjection.TryProjectBook (MirrorProjection.cs:436) iterates every active descendant MeshFilter's sharedMesh.vertices, including meshes whose Renderer is disabled. It transforms each vertex to the original prop-root space, applies projectionScale, transforms its vector with the root, and projects it onto mirror.right/up with worldUnitsPerSourceUnit. The root maps the projection anchor through the mirror aperture/camera crop. Renderer.bounds or the BoxCollider is NOT the projection source. Non-book blockGeometryScale is bypassed for books.
+CarryableBlock.EjectFromMirror and RoomInteractor.TryFindBlockDropPosition also scan real mesh vertices (including inactive descendants) to determine the object's radius. Keeping an old hidden mesh plus new arbitrary geometry is therefore not a safe visual replacement.
+
+Safest visual improvement: retain each original Book MeshFilter/mesh/TRS and root collider, use a dedicated adult material/texture for covers and page edges. Do not add protruding page/label/outline meshes below a book root. If a bespoke book mesh is essential, preserve the exact original root-space 3D convex hull/extreme corners and offset, readable vertices, hierarchy scale, and root collider; verify projected hulls before/after at representative roll/pitch/yaw, not just one AABB. Extra vertices strictly inside that original hull cannot expand the silhouette, but material-only is the narrowest change.
+Nominal zero-roll widths from current settings are 5.88m (Climb) and 10.976m (Islands). Islands' -.222 root-local X offset additionally shifts a same-orientation projection by approx -4.64128m; do not mistake it for harmless decoration. Some existing test helpers assume the hull center matches the root-mapped center: record a baseline test failure separately if observed; do not remove the authored offset to make a test pass during art integration.
+
+4. Mouse/documents/3D suitcase — visual replacement is separate from gameplay
+Permitted visual-only child branches:
+  MousePickup/Body; WorkDocuments/Body; SuitcasePickup/Shell and /Handle.
+Retain original root, original single root collider, LabInteractable and referenced ownership/session configuration. Prefer fitting a new local visual to those original interaction dimensions rather than changing gameplay bounds. Keep imported visual children free of Colliders/Rigidbodies/MonoBehaviours. A large handle can remain visual-only, as in the current suitcase.
+LabInteractable.Refresh enables/disables ALL descendant Renderers for Acquire/AdultSuitcasePickup but only its root Collider. Therefore: new visual children inherit inventory hiding correctly; adding child colliders would leave invisible obstacles. Old visuals cannot be hidden solely via Renderer.enabled, because Refresh reenables them. Remove only verified visual-only branches, or clear their MeshFilter.sharedMesh and renderer materials while retaining component identities, then bind prop.visual to a new representative Renderer.
+
+Exact room bindings:
+  MousePickup: kind Acquire, itemId mouse, ageMask 4, requiredItemId empty, stageLinks empty.
+  WorkDocuments: Acquire, itemId work_documents, requiredItemId suitcase, ageMask 4, links empty.
+  SuitcasePickup: Acquire, itemId suitcase, ageMask 4, links empty; AdultSuitcasePickup.session = existing session;
+                  AdultSuitcasePickup.owner = _Systems.AdultSuitcaseController.
+The current three Acquire homePosition values are zero; if relocation is approved, keep the update explicit rather than silently normalizing all serialized fields.
+
+5. Adult suitcase and mouse in 2D: entirely protected
+_Systems.AdultSuitcaseController references the SINGLE reusable inactive
+  _MirrorWorld/Level03_Adult/WorkSuitcase_Inventory.
+Preserve inventorySuitcase, pickupPuzzleId adult_suitcase_collected, suitcaseItemId suitcase, documentsItemId work_documents, deployDistance 1, deployClearance .02, maxHoldDistance 6, moveSpeed 3, gravity 22, collisionMask 4294967291.
+The 2D case has BoxCollider (1.4,.25,1.2), center zero; AdultWorkSuitcase.filledMass 3, interactionRadius 2, StudentWeight and its weightColliders binding. Its initial GameObject active=false is required. Do not replace this 2D visual with the new room case, alter its collider, create another inventory case, or pre-complete the pickup puzzle. Owning the inherited suitcase is distinct from collecting this room's suitcase; work_documents are also required before deployment.
+
+_Systems.AdultMouseController: itemId mouse, allowedAgeMask 4, obstacleMask 4294967291, three exact target references. Preserve the connected PF_MouseDraggableBlock instances, their Mesh/collider/Rigidbody configuration, movementBounds/placementSlots and every transform:
+  MouseBlock_01: world (227.25,.56,40), size (2.7,1.1,2).
+  MouseBlock_02: world (242.25,.61,40), size (.95,1.2,2).
+  MouseBlock_03: world (259.25,3.86,40), size (1.4,1.1,2).
+Their MovementBounds are independent sibling objects, Trigger, layer 2; must not become children that move with the blocks. Mouse room art has no reason to touch those assets/trees.
+
+6. Mirror/player/camera protection
+Existing functional mirror path is _Room3D/FloorMirror/Enter the mirror (NOT named Surface).
+Keep the same MeshFilter/Renderer/BoxCollider/LabInteractable and references from projection, transition and presentation, original mirror material/RenderTexture, and its effective aperture 6.72x3.70. Saved FloorMirror root is (0,0,8.4), scale(1.4,1,1); surface local (0,2,0), scale(4.8,3.7,.12), world center(0,2,8.4). Its mesh and collider are centered unit cubes.
+Do not mechanically apply StudentRoomModelIntegration's 1x1x1 mirror-parent assumptions. A dedicated visual frame can surround the existing live surface; exclude the Blender preview surface and frame colliders that cover the aperture. Keep mirror pose unchanged unless a separately reviewed room-layout relocation explicitly requires it; moving/rotating it changes the book placement plane and room return mapping.
+Explorer_Room has height1.75, radius.3, centerY.875, stepOffset.2, skinWidth.08, local eye1.65. Current spawn(0,.05,-2.25). Keep controller/camera/motor config; an approved spawn translation must be an explicit transform-only exception. Preserve presentation.projectionWorldScale 2.9629629, side follow/bounds and all 2D/mirror-camera settings. Do not copy Student grounding/room-dimension calibration as an unsolicited gameplay change.
+
+7. Incremental integration pattern to reuse, not the Student entry point
+StudentRoomModelIntegration contains useful patterns:
+  PrepareModel(string, Dictionary<string,Material>): preserveHierarchy, bakeAxisConversion, isReadable and explicit material remap.
+  BuildRoomPrefab(Layout,int): temporary PreviewScene, manifest-resolved objects, explicit colliders, then dedicated prefab.
+  GeometryBounds(IEnumerable<MeshFilter>,Matrix4x4): actual transformed vertices, not oversized renderer bounds.
+  CapturePickup / ValidatePickupIdentity: preserve original object/component identity and behavior fields.
+  Scene Undo + no automatic scene save; validate before marking complete.
+Do NOT invoke its Integrate/ValidateManifest/ReplacePickup/BuildRoomPrefab against adult files: hard-coded Level02 paths, seven student IDs, student floor/window dimensions, shared floor material list and player/mirror relocation are inappropriate here. PrepareMaterials rewrites existing materials; use new AdultRoom material assets or explicit read-only remaps to shared assets, and do not run PrepareMaterials over existing Student/Child materials.
+The prior Documentation/Verification/StudentScreenBin_20261022/StaticOnly_Integration.cs.txt demonstrates a narrow static replacement and preservation snapshots. Adapt the pattern into a dedicated Adult implementation with explicit adult paths; do not execute that Level02 script unchanged.
+Before removing legacy room meshes, inventory descendants for gameplay components. Never blanket-clear _Room3D or AdultSupplies/StudentSupplies. Target exact static graybox names only, and keep presentation's bound accent/dressing objects or explicitly reviewed visual-only handling. Disable old floor/wall colliders when their replacements are validated to avoid duplicate surfaces. Use a dedicated room render-layer/light mask if adding room lighting; do not change global settings or 2D lights/camera to light adult furniture.
+
+8. Minimal evidence and meaningful validation
+Before import: full _MirrorWorld component/tree snapshot; original five room-root component IDs/serialized data and true mesh geometry; functional mirror/player/cameras; _Systems and progression/initialInventory; file hashes for Level01/02/04, runtime scripts, gameplay prefabs/tuning/render configs and existing shared materials. Only new AdultRoom assets, explicitly listed legacy static art, approved source root/home translations and visual references are allowable exceptions.
+After import: compare protected snapshots/hashes, no duplicate five functional roots or inventory case; all original colliders/IDs/book parameters and book root-local hulls unchanged; original three Acquire props hide every visual and root collider after pickup; inspect standing routes, support surfaces, mirror aperture and room return/drop clearance. Do not claim baseline or runtime tests passed without executing them.
+Relevant existing focused tests (reuse; no redundant new tests needed):
+  AdultRoutePlayTests.AuthoredAdultSceneUsesIndependentReferencesAndAllConfirmedMechanisms
+  AdultManipulationAuditPlayTests.AuthoredRoomToolsAndBothPhysicalBooksAreReachableByTheInteractionRay
+  AdultBookPlacementPlayTests.RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull
+  AdultBookPlacementPlayTests.RealCancelReturnsThePhysicalSourceAndARealSecondPickupDoesNotDuplicateIt
+  AdultSceneMousePrefabAssetTests.SavedLevelContainsThreeConnectedPrefabInstancesWithIndependentAreasAndSerializedTargets
+  AdultSceneMousePrefabPlayTests.AllThreeRuntimeBlocksPreserveAuthoredGeometryRegionsAndUniqueRegistration
+  AdultSceneMousePrefabPlayTests.ActualRoomPickupUnlocksTheSceneInstancesAndOutsideDropsRollBackWithoutMovingTheirAreas
+  AdultSuitcaseInventoryPlayTests.RoomPickupIsSingleUseAndFilesAreRequiredBeforeDeploying
+  AdultSuitcaseInventoryPlayTests.FreshPreviewReturnsToInventoryOnCancelRoomReturnResetAndRespawn
+  AdultSuitcaseInventoryPlayTests.PlacedCaseSurvivesRoomAndRespawnThenRecallsFromBeyondItsOpenDoor
+The existing full-route test AdultContinuousRoutePlayTests.InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning is optional broader acceptance only if a route concern warrants it; record the current Islands-offset baseline separately.

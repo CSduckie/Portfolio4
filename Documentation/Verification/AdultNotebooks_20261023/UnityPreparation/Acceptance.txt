@@ -1,0 +1,35 @@
+Adult paper notebook integration — completed 2026-10-23 local / 2026-10-24 UTC
+
+User intent verified in modeling chat: replace the two desk book blocks with PAPER notebooks. The lamp remains. Source receipt: Notebook_Freeze.json (paper-notebooks-v1, eight files). Formal destination: Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity.
+
+Delivered
+- Imported exactly the normalized Book-local JSON meshes, not the metre-scale FBX previews: two readable 19,008-vertex/6,336-triangle meshes, six submeshes each.
+- Seven isolated materials and two meshes under Assets/_MirrorOfLife/Art/AdultRoom/NotebookPatch/{Materials,Meshes}.
+- Reused the original Book MeshFilter/MeshRenderer objects. Added one active rendererless original-Cube MeshFilter child at Book/ProjectionShape for each book.
+- Preserved root identities/TRS, homePosition, original BoxColliders, pickup/state components and projection magnification. Preserved Islands Book local X=-0.222. Visible thickness is about 2.82 cm; the pre-existing 8.4 cm collision envelope is intentionally preserved.
+- Existing lamp, room/furniture, other pickups, 2D geometry, lighting, authored CM_Room camera pose and other scenes remain protected.
+
+Performance correction found during QA
+The unoptimized visual mesh made the real TryProjectBook method take 6.77–8.72 ms per call in an idle Editor measurement. The original method enumerated decorative cover letters and page details on every placement preview update.
+A small explicit opt-in was added: BookProjectionSource.projectionShape. TryProjectBook uses that MeshFilter only when it is an active readable descendant with a valid mesh; null/invalid references retain the original child-mesh path. Only the two Level03 books opt in. No naming inference and no CarryableBlock change.
+The original-Cube proxies preserve the original shape exactly. The optimized 14-case measurement was <=0.02691 ms average per measured case, including reflection. This is synchronous Editor method timing, not a frame-rate guarantee.
+
+Verification evidence
+- Notebook_Protection_Current.json and Notebook_Protection_Saved.json: PASS. All 5,519 original object/component records protected; exactly six new records (two GameObjects, two Transforms, two MeshFilters), total5,525. Only eight original records have exact allowed differences: two meshes, two material arrays, two child references and two source proxy references.
+- Original file/dependency hashes remain protected, except the two explicitly reviewed Runtime files below. No broad folder exemptions. The eight frozen notebook inputs and eleven accepted adult-room export files remain identical.
+- Play/AdultNotebooks_20261024_030457_652.json:83/83 real keyboard/mouse steps, ten native GameView captures, no failures, no teleport, no inventory grant, no production-door API, no manual physics ticking, zero console errors. Both books: E pickup, C return, E pickup again, walking to mirror, placement, Q/T/F rotation, confirmation/storage, E entry, Tab exit, Dynamic assertion. Runtime_AfterEjection.json independently confirms both renderers/colliders/gravity restored and both rendererless proxies remain invisible. This smoke was run before the subsequent projection-only optimization. It is not a complete Level03 traversal claim.
+- Optimize_UnityResults.xml / .json: after the optimization, all three existing PlayMode tests PASS (2026-10-24 03:12:37–03:12:40 UTC): RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull; RealThreeAxisRotationAndCancelThenReenterPreserveFixedDepth; RoomReturnClearsTheProjectionEjectsTheBookAndAllowsTheSameSourceToBePickedUpAgain.
+- ProjectionEquivalence_20261024_031214_870.json: after optimization,14/14 cases (two books × identity, X90, Y90, Z90,37/53/71,12/135/250,270/180/90). Actual production method invoked; old clones have null proxy, new clones reference their own Cube. Maximum boundary, area and radius differences all0. Temporary PreviewScene closed; formal scene not dirty.
+- The first MCP test attempt hit its default initialization timeout; retained Tests_InitializationTimeout.json. A subsequent run reported3/3 passed. After the performance change the durable Unity result recorded3/3 passed while the MCP job callback was lost across domain reload. The stale job was cleared only after Unity was idle and the timestamped passed XML was preserved. No test failure was suppressed.
+- FinalVerification.json: PASS, clean saved formal Level03, Edit Mode, runInBackground=false, temporary VisualQA script removed. Editor uses Direct3D11; project graphics settings unchanged.
+
+Final key SHA256
+Level03.unity:4E8A9E94456568AFC42E1B2673651EAD9E2C7A9D0B75EA15079D28E6E6E4D15A
+BookProjectionSource.cs:05E495E137369B9754EA32D88093B28AE0F4E57E41ADDF27914200AE00548A3E
+MirrorProjection.cs:0321856B109EFAA95075653DBEB94557987B7E24A817219C0292AF8943B72C9F
+Unchanged Level02.unity:077D79081904457BA2C13FE27B974CEFE20C6796B6E961BD510C3941FA1B9F62
+Unchanged Level1TestScene.unity:EEBF0E4EDCDFFFEFD52A11718BCA52F24C23C513921D01BD4BD2A82CE2B9EFAD
+Unchanged PF_StudentRoom_Static.prefab:CAC04C4028E4E9EEE396DF7E1FF38A56FFF77FF97BD31035F9077EDCC978D6B0
+
+Reproducibility
+AdultNotebookVerification remains an Editor-only read-only checker; ValidateCurrent(true) writes its report without changing the scene. Frozen inputs, original scene/source backups, normalized imports and temporary QA drafts are retained in this verification folder. No temporary input driver remains in Assets.

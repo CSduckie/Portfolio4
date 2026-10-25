@@ -1,0 +1,694 @@
+diff --git a/Documentation/Verification/StudentRoomPolish_20261023/Before/Level02.unity.bak b/Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+index 373d382..5cfdd2e 100644
+--- a/Documentation/Verification/StudentRoomPolish_20261023/Before/Level02.unity.bak
++++ b/Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+@@ -1381,6 +1381,11 @@ MeshFilter:
+   m_PrefabAsset: {fileID: 0}
+   m_GameObject: {fileID: 213969557}
+   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &233406875 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 1587518618141735008, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++  m_PrefabInstance: {fileID: 2005278305}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!114 &255352509
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@ -2322,6 +2327,11 @@ Transform:
+   - {fileID: 2005278306}
+   m_Father: {fileID: 902959633}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!23 &357742270 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 5926071920219346335, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++  m_PrefabInstance: {fileID: 872107487}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &358314753
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -2649,6 +2659,11 @@ MeshRenderer:
+   m_SortingLayer: 0
+   m_SortingOrder: 0
+   m_AdditionalVertexStreams: {fileID: 0}
++--- !u!23 &400767481 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 2219400987057089875, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++  m_PrefabInstance: {fileID: 2005278305}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1001 &411657302
+ PrefabInstance:
+   m_ObjectHideFlags: 0
+@@ -3618,6 +3633,29 @@ BoxCollider:
+   serializedVersion: 3
+   m_Size: {x: 0.8, y: 2, z: 2}
+   m_Center: {x: 0, y: 0.9, z: 0}
++--- !u!1 &556952248 stripped
++GameObject:
++  m_CorrespondingSourceObject: {fileID: 6816759587111593301, guid: 8c77b81c156e50544976357e2d3fa91f, type: 3}
++  m_PrefabInstance: {fileID: 1697545634}
++  m_PrefabAsset: {fileID: 0}
++--- !u!114 &556952256
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 556952248}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!1 &566065525
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -3975,6 +4013,11 @@ LineRenderer:
+   m_UseWorldSpace: 0
+   m_Loop: 0
+   m_ApplyActiveColorSpace: 1
++--- !u!23 &625650464 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 7633777507478076091, guid: f24419dca21cee343bc1a6827fdd2202, type: 3}
++  m_PrefabInstance: {fileID: 1244005397}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &626413056
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -4197,6 +4240,16 @@ MeshFilter:
+   m_PrefabAsset: {fileID: 0}
+   m_GameObject: {fileID: 626509665}
+   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!1 &649437034 stripped
++GameObject:
++  m_CorrespondingSourceObject: {fileID: 101234784543314232, guid: b7f647e1b966f2142b3502642b0a285c, type: 3}
++  m_PrefabInstance: {fileID: 1468648074}
++  m_PrefabAsset: {fileID: 0}
++--- !u!23 &656124013 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 1129038433807888138, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++  m_PrefabInstance: {fileID: 872107487}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &665845958
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -5141,6 +5194,7 @@ GameObject:
+   - component: {fileID: 828633241}
+   - component: {fileID: 828633240}
+   - component: {fileID: 828633242}
++  - component: {fileID: 828633243}
+   m_Layer: 0
+   m_Name: GameLighter
+   m_TagString: Untagged
+@@ -5227,6 +5281,24 @@ MonoBehaviour:
+   collectedParent: {fileID: 447682192}
+   storedLocalScale: {x: 1, y: 1, z: 1}
+   openIdleStateName: OpenIdle
++--- !u!114 &828633243
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 828633238}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!1 &848093281
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -5695,7 +5767,10 @@ PrefabInstance:
+     m_RemovedComponents: []
+     m_RemovedGameObjects: []
+     m_AddedGameObjects: []
+-    m_AddedComponents: []
++    m_AddedComponents:
++    - targetCorrespondingSourceObject: {fileID: 4961719254716434413, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++      insertIndex: -1
++      addedObject: {fileID: 1737992035}
+   m_SourcePrefab: {fileID: 100100000, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
+ --- !u!4 &872107488 stripped
+ Transform:
+@@ -5968,6 +6043,11 @@ MeshFilter:
+   m_PrefabAsset: {fileID: 0}
+   m_GameObject: {fileID: 928327289}
+   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &936423402 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 5746358961448140545, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++  m_PrefabInstance: {fileID: 872107487}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &953172976
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -6583,6 +6663,11 @@ Transform:
+   - {fileID: 1416250463}
+   m_Father: {fileID: 1071285649}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!23 &1002287968 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 5729300314833244399, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++  m_PrefabInstance: {fileID: 872107487}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &1008922868
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -6701,6 +6786,36 @@ Transform:
+   - {fileID: 1386250954}
+   m_Father: {fileID: 717560483}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!1 &1042906914 stripped
++GameObject:
++  m_CorrespondingSourceObject: {fileID: 4355333776863245469, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++  m_PrefabInstance: {fileID: 2005278305}
++  m_PrefabAsset: {fileID: 0}
++--- !u!114 &1042906918
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1042906914}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers:
++  - {fileID: 400767481}
++  - {fileID: 1941771489}
++  - {fileID: 1891812876}
++  - {fileID: 233406875}
++  - {fileID: 1106553288}
++  - {fileID: 2101332079}
++  - {fileID: 1113055296}
+ --- !u!1 &1043610417
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -7647,6 +7762,16 @@ MeshFilter:
+   m_PrefabAsset: {fileID: 0}
+   m_GameObject: {fileID: 1100373221}
+   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &1106553288 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 5489904021943010609, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++  m_PrefabInstance: {fileID: 2005278305}
++  m_PrefabAsset: {fileID: 0}
++--- !u!23 &1113055296 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 5501226454500501473, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++  m_PrefabInstance: {fileID: 2005278305}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1001 &1137740733
+ PrefabInstance:
+   m_ObjectHideFlags: 0
+@@ -8368,6 +8493,29 @@ Transform:
+   - {fileID: 4478488665249886178}
+   m_Father: {fileID: 1071285649}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!1 &1214827467 stripped
++GameObject:
++  m_CorrespondingSourceObject: {fileID: 2167900186990566430, guid: 8c77b81c156e50544976357e2d3fa91f, type: 3}
++  m_PrefabInstance: {fileID: 1697545634}
++  m_PrefabAsset: {fileID: 0}
++--- !u!114 &1214827475
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1214827467}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!1 &1224194338
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -8993,7 +9141,10 @@ PrefabInstance:
+     - targetCorrespondingSourceObject: {fileID: 6283956442403378019, guid: f24419dca21cee343bc1a6827fdd2202, type: 3}
+       insertIndex: -1
+       addedObject: {fileID: 828633239}
+-    m_AddedComponents: []
++    m_AddedComponents:
++    - targetCorrespondingSourceObject: {fileID: 8395164475092054751, guid: f24419dca21cee343bc1a6827fdd2202, type: 3}
++      insertIndex: -1
++      addedObject: {fileID: 1542231937}
+   m_SourcePrefab: {fileID: 100100000, guid: f24419dca21cee343bc1a6827fdd2202, type: 3}
+ --- !u!4 &1244005398 stripped
+ Transform:
+@@ -9010,7 +9161,7 @@ MonoBehaviour:
+   m_CorrespondingSourceObject: {fileID: 7549939914968659741, guid: f24419dca21cee343bc1a6827fdd2202, type: 3}
+   m_PrefabInstance: {fileID: 1244005397}
+   m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 0}
++  m_GameObject: {fileID: 1542231934}
+   m_Enabled: 1
+   m_EditorHideFlags: 0
+   m_Script: {fileID: 11500000, guid: 5753c7a840ac71b48b81b161e1a935a9, type: 3}
+@@ -9677,7 +9828,7 @@ MonoBehaviour:
+   m_RequiresOpaqueTextureOption: 2
+   m_CameraType: 0
+   m_Cameras: []
+-  m_RendererIndex: -1
++  m_RendererIndex: 2
+   m_VolumeLayerMask:
+     serializedVersion: 2
+     m_Bits: 1
+@@ -10562,6 +10713,11 @@ MeshFilter:
+   m_PrefabAsset: {fileID: 0}
+   m_GameObject: {fileID: 1386250953}
+   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &1388188615 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 1061308228489616645, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++  m_PrefabInstance: {fileID: 872107487}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &1398204515
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -11439,13 +11595,34 @@ PrefabInstance:
+     - targetCorrespondingSourceObject: {fileID: 67058504855394896, guid: b7f647e1b966f2142b3502642b0a285c, type: 3}
+       insertIndex: -1
+       addedObject: {fileID: 1598265754}
+-    m_AddedComponents: []
++    m_AddedComponents:
++    - targetCorrespondingSourceObject: {fileID: 101234784543314232, guid: b7f647e1b966f2142b3502642b0a285c, type: 3}
++      insertIndex: -1
++      addedObject: {fileID: 1468648078}
+   m_SourcePrefab: {fileID: 100100000, guid: b7f647e1b966f2142b3502642b0a285c, type: 3}
+ --- !u!4 &1468648075 stripped
+ Transform:
+   m_CorrespondingSourceObject: {fileID: 67058504855394896, guid: b7f647e1b966f2142b3502642b0a285c, type: 3}
+   m_PrefabInstance: {fileID: 1468648074}
+   m_PrefabAsset: {fileID: 0}
++--- !u!114 &1468648078
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 649437034}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!1 &1476667875
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -12162,6 +12339,30 @@ LineRenderer:
+   m_UseWorldSpace: 0
+   m_Loop: 0
+   m_ApplyActiveColorSpace: 1
++--- !u!1 &1542231934 stripped
++GameObject:
++  m_CorrespondingSourceObject: {fileID: 8395164475092054751, guid: f24419dca21cee343bc1a6827fdd2202, type: 3}
++  m_PrefabInstance: {fileID: 1244005397}
++  m_PrefabAsset: {fileID: 0}
++--- !u!114 &1542231937
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1542231934}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers:
++  - {fileID: 625650464}
+ --- !u!1 &1544921943
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -13612,6 +13813,11 @@ MeshFilter:
+   m_PrefabAsset: {fileID: 0}
+   m_GameObject: {fileID: 1628006711}
+   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &1637997841 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 9093900920678716933, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++  m_PrefabInstance: {fileID: 872107487}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &1646077063
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -19772,7 +19978,13 @@ PrefabInstance:
+     m_RemovedComponents: []
+     m_RemovedGameObjects: []
+     m_AddedGameObjects: []
+-    m_AddedComponents: []
++    m_AddedComponents:
++    - targetCorrespondingSourceObject: {fileID: 2167900186990566430, guid: 8c77b81c156e50544976357e2d3fa91f, type: 3}
++      insertIndex: -1
++      addedObject: {fileID: 1214827475}
++    - targetCorrespondingSourceObject: {fileID: 6816759587111593301, guid: 8c77b81c156e50544976357e2d3fa91f, type: 3}
++      insertIndex: -1
++      addedObject: {fileID: 556952256}
+   m_SourcePrefab: {fileID: 100100000, guid: 8c77b81c156e50544976357e2d3fa91f, type: 3}
+ --- !u!4 &1697545635 stripped
+ Transform:
+@@ -19897,6 +20109,36 @@ BoxCollider:
+   serializedVersion: 3
+   m_Size: {x: 0.85, y: 0.32, z: 1.8}
+   m_Center: {x: 0, y: 0.16, z: 0}
++--- !u!1 &1737992031 stripped
++GameObject:
++  m_CorrespondingSourceObject: {fileID: 4961719254716434413, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++  m_PrefabInstance: {fileID: 872107487}
++  m_PrefabAsset: {fileID: 0}
++--- !u!114 &1737992035
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1737992031}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers:
++  - {fileID: 1637997841}
++  - {fileID: 936423402}
++  - {fileID: 357742270}
++  - {fileID: 1878000603}
++  - {fileID: 1002287968}
++  - {fileID: 1388188615}
++  - {fileID: 656124013}
+ --- !u!1 &1746341332
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -21660,6 +21902,11 @@ Transform:
+   - {fileID: 4478488666221309343}
+   m_Father: {fileID: 1071285649}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!23 &1878000603 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 5887811693916330164, guid: d32789a3c18518e499aaf37b959650b3, type: 3}
++  m_PrefabInstance: {fileID: 872107487}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &1878240345
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -21671,6 +21918,7 @@ GameObject:
+   - component: {fileID: 1878240346}
+   - component: {fileID: 1878240348}
+   - component: {fileID: 1878240347}
++  - component: {fileID: 1878240349}
+   m_Layer: 0
+   m_Name: SuitcasePickup
+   m_TagString: Untagged
+@@ -21740,6 +21988,29 @@ BoxCollider:
+   serializedVersion: 3
+   m_Size: {x: 0.6720002, y: 1.3799999, z: 0.40800026}
+   m_Center: {x: 0.00000008940697, y: 0.68999994, z: 0.00000023841858}
++--- !u!114 &1878240349
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1878240345}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
++--- !u!23 &1891812876 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 862627580551865561, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++  m_PrefabInstance: {fileID: 2005278305}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &1895951007
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -22049,6 +22320,11 @@ Transform:
+   - {fileID: 1329362833}
+   m_Father: {fileID: 1183493887}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!23 &1941771489 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 9114187185670660810, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++  m_PrefabInstance: {fileID: 2005278305}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &1952055813
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -22621,7 +22897,10 @@ PrefabInstance:
+     m_RemovedComponents: []
+     m_RemovedGameObjects: []
+     m_AddedGameObjects: []
+-    m_AddedComponents: []
++    m_AddedComponents:
++    - targetCorrespondingSourceObject: {fileID: 4355333776863245469, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++      insertIndex: -1
++      addedObject: {fileID: 1042906918}
+   m_SourcePrefab: {fileID: 100100000, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
+ --- !u!4 &2005278306 stripped
+ Transform:
+@@ -23415,6 +23694,7 @@ GameObject:
+   - component: {fileID: 2077890483}
+   - component: {fileID: 2077890485}
+   - component: {fileID: 2077890484}
++  - component: {fileID: 2077890486}
+   m_Layer: 0
+   m_Name: BaseballBat
+   m_TagString: Untagged
+@@ -23484,6 +23764,24 @@ BoxCollider:
+   serializedVersion: 3
+   m_Size: {x: 0.079822615, y: 0.9, z: 0.078722194}
+   m_Center: {x: 0, y: 0.45, z: 0.00000009313226}
++--- !u!114 &2077890486
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2077890482}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!114 &2081593833
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@ -23531,6 +23829,11 @@ Transform:
+   - {fileID: 29220426}
+   m_Father: {fileID: 717560483}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!23 &2101332079 stripped
++MeshRenderer:
++  m_CorrespondingSourceObject: {fileID: 5255241805128039749, guid: 8483d74c6d04e9642a06a2281c596a70, type: 3}
++  m_PrefabInstance: {fileID: 2005278305}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &2105725406
+ GameObject:
+   m_ObjectHideFlags: 0
+@@ -25435,6 +25738,7 @@ GameObject:
+   - component: {fileID: 1965376060103691137}
+   - component: {fileID: 2525927039427148124}
+   - component: {fileID: 8697954140131589189}
++  - component: {fileID: 8697954140131589190}
+   m_Layer: 0
+   m_Name: WeightPickup_1
+   m_TagString: Untagged
+@@ -26192,7 +26496,7 @@ Transform:
+   m_PrefabAsset: {fileID: 0}
+   m_GameObject: {fileID: 2325347248823276221}
+   serializedVersion: 2
+-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+   m_LocalPosition: {x: 0, y: 1.65, z: 0}
+   m_LocalScale: {x: 1, y: 1, z: 1}
+   m_ConstrainProportionsScale: 0
+@@ -29601,6 +29905,7 @@ GameObject:
+   - component: {fileID: 7256215523783182328}
+   - component: {fileID: 6699332927602816293}
+   - component: {fileID: 522555799279661116}
++  - component: {fileID: 7256215523783182329}
+   m_Layer: 0
+   m_Name: WeightPickup_2
+   m_TagString: Untagged
+@@ -30455,6 +30760,8 @@ MonoBehaviour:
+   includeStudentStage: 1
+   studentHud: {fileID: 6876526872334553091}
+   studentWorldRoot: {fileID: 1555077528}
++  includeAdultRoomFont: 0
++  adultHud: {fileID: 0}
+ --- !u!222 &7246265802473768048
+ CanvasRenderer:
+   m_ObjectHideFlags: 0
+@@ -30484,6 +30791,24 @@ BoxCollider:
+   serializedVersion: 3
+   m_Size: {x: 0.52, y: 0.22, z: 0.22}
+   m_Center: {x: 0, y: 0.11, z: 0.000000014901161}
++--- !u!114 &7256215523783182329
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 7014504269130528538}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!4 &7266811722814137258
+ Transform:
+   m_ObjectHideFlags: 0
+@@ -30615,6 +30940,7 @@ GameObject:
+   - component: {fileID: 5481219670331809480}
+   - component: {fileID: 3349117941680893924}
+   - component: {fileID: 8010318981435646899}
++  - component: {fileID: 8010318981435646900}
+   m_Layer: 0
+   m_Name: Enter the mirror
+   m_TagString: Untagged
+@@ -30761,6 +31087,7 @@ GameObject:
+   - component: {fileID: 7583700970491574676}
+   - component: {fileID: 5869660934049172297}
+   - component: {fileID: 778432189875916368}
++  - component: {fileID: 7842297743041530231}
+   m_Layer: 0
+   m_Name: WeightPickup_3
+   m_TagString: Untagged
+@@ -30768,6 +31095,24 @@ GameObject:
+   m_NavMeshLayer: 0
+   m_StaticEditorFlags: 0
+   m_IsActive: 1
++--- !u!114 &7842297743041530231
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 7842297743041530230}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!4 &7937063115070554645
+ Transform:
+   m_ObjectHideFlags: 0
+@@ -30825,6 +31170,24 @@ MonoBehaviour:
+   homePosition: {x: 4.66325, y: 2.015, z: -0.45}
+   placedPosition: {x: 0, y: 0, z: 0}
+   visual: {fileID: 3349117941680893924}
++--- !u!114 &8010318981435646900
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 7590560912752551992}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!65 &8052654483372250139
+ BoxCollider:
+   m_ObjectHideFlags: 0
+@@ -31111,6 +31474,24 @@ MonoBehaviour:
+   homePosition: {x: -4.44, y: 1.22436, z: -3.85}
+   placedPosition: {x: 0, y: 0, z: 0}
+   visual: {fileID: 1796179389}
++--- !u!114 &8697954140131589190
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2210613173674867555}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 52f0461727593cd40932433a83ba0031, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: MirrorOfLife.Runtime::MirrorOfLife.ChildhoodRoomHighlight
++  session: {fileID: 7230124061846645248}
++  outlineShader: {fileID: 4800000, guid: 8ec41b6012419d846b30666459010e41, type: 3}
++  widthPixels: 1.25
++  includeAdultRoom: 0
++  includeStudentRoom: 1
++  excludedRenderers: []
+ --- !u!1 &8719381681124479530
+ GameObject:
+   m_ObjectHideFlags: 0

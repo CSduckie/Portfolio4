@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-16 01:27:03Z" end-time="2026-10-16 01:27:03Z" duration="0.5909977">
+  <test-suite type="TestSuite" id="1336" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="281" result="Failed" site="Child" start-time="2026-10-16 01:27:03Z" end-time="2026-10-16 01:27:03Z" duration="0.590998" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1330" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="281" result="Failed" site="Child" start-time="2026-10-16 01:27:03Z" end-time="2026-10-16 01:27:03Z" duration="0.579978" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="44580" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1331" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="281" result="Failed" site="Child" start-time="2026-10-16 01:27:03Z" end-time="2026-10-16 01:27:03Z" duration="0.576353" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1332" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="281" result="Failed" site="Child" start-time="2026-10-16 01:27:03Z" end-time="2026-10-16 01:27:03Z" duration="0.564123" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1003" name="AdultCheckpointFallbackAuditPlayTests" fullname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests" classname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-16 01:27:03Z" end-time="2026-10-16 01:27:03Z" duration="0.556491" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1004" name="StageFallbackDoesNotLetTheRealStartMarkerReplaceTheSavedCheckpointOnFollowingFrames" fullname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests.StageFallbackDoesNotLetTheRealStartMarkerReplaceTheSavedCheckpointOnFollowingFrames" methodname="StageFallbackDoesNotLetTheRealStartMarkerReplaceTheSavedCheckpointOnFollowingFrames" classname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests" runstate="Runnable" seed="1898393437" result="Failed" start-time="2026-10-16 01:27:03Z" end-time="2026-10-16 01:27:03Z" duration="0.541471" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Fallback was overwritten by a live marker on frame 0; start activations 1 -> 2; player=(182.00, 0.02, 40.00)
+  Expected: (192.50, 0.06, 40.00)
+  But was:  (182.00, 0.06, 40.00)
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests+<StageFallbackDoesNotLetTheRealStartMarkerReplaceTheSavedCheckpointOnFollowingFrames>d__8.MoveNext () [0x00403] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\AdultCheckpointFallbackAuditPlayTests.cs:118
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\AdultSelfAudit_FallbackBaseline_20261015_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

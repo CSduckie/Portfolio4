@@ -1,0 +1,32 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)
+    throw new System.InvalidOperationException("Require idle clean Edit Mode.");
+string folder = "Assets/_MirrorOfLife/Art/AdultRoom/Materials/";
+string backup = "Documentation/Verification/AdultRoom_20261023/Pending/Integration/Revision2AssetBackup/";
+string evidence = "Documentation/Verification/AdultRoom_20261023/UnityPreparation/ImportFloatSerialization/";
+string[] names = { "ADULT_ProjectionBook_Climb", "ADULT_ProjectionBook_Islands", "ADULT_Teal" };
+string[] knownCurrent = {
+    "    - _Color: {r: 0.7647059, g: 0.654902, b: 0.4078431, a: 1}",
+    "    - _Color: {r: 0.6392157, g: 0.41568625, b: 0.2980392, a: 1}",
+    "    - _Color: {r: 0.35294116, g: 0.52156854, b: 0.5137254, a: 1}" };
+var receipt = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(backup + "Backup_Manifest.json"))["files"].ToDictionary(t => (string)t["path"], t=>t);
+System.Func<string, string> hash = p => { using (var sha=System.Security.Cryptography.SHA256.Create()) return System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-", "").ToLowerInvariant(); };
+var rows = new System.Collections.Generic.List<object>();
+for(int i=0;i<names.Length;i++) {
+    string p = folder + names[i] + ".mat";
+    var oldLines=System.IO.File.ReadAllLines(backup+p); var nowLines=System.IO.File.ReadAllLines(p);
+    if(oldLines.Length!=nowLines.Length || hash(backup+p)!=((string)receipt[p]["sha256"]).ToLowerInvariant()) throw new System.InvalidOperationException("Original material baseline differs.");
+    var differences=System.Linq.Enumerable.Range(0,oldLines.Length).Where(n=>oldLines[n]!=nowLines[n]).ToArray();
+    if(differences.Length!=1 || !oldLines[differences[0]].StartsWith("    - _Color: ") || nowLines[differences[0]]!=knownCurrent[i]) throw new System.InvalidOperationException("Unreviewed material edit: "+p);
+    var mat=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(p);
+    if(mat==null || UnityEditor.EditorUtility.IsDirty(mat)) throw new System.InvalidOperationException("Unreviewed in-memory edits: "+p);
+    rows.Add(new { path=p, oldLine=oldLines[differences[0]], currentLine=nowLines[differences[0]], currentSha256=hash(p), restoredSha256=hash(backup+p) });
+}
+System.IO.Directory.CreateDirectory(evidence);
+System.IO.File.WriteAllText(evidence+"ReviewedDifferences.json", Newtonsoft.Json.JsonConvert.SerializeObject(rows, Newtonsoft.Json.Formatting.Indented));
+foreach(var name in names) {
+    string p=folder+name+".mat";
+    System.IO.File.Copy(p,evidence+name+".BeforeRestore.mat.txt",false);
+    System.IO.File.WriteAllBytes(p,System.IO.File.ReadAllBytes(backup+p));
+    if(hash(p)!=hash(backup+p)) throw new System.InvalidOperationException("Restore failed.");
+}
+return "Restored exactly three reviewed _Color floating-point serialization variants; original .meta unchanged. Current variants preserved in evidence. No scene changes.";

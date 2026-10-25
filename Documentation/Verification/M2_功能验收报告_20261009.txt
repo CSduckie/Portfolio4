@@ -1,0 +1,80 @@
+M2 学生时代 / 功能验收报告
+日期：2026-10-09
+工程：E:/Portfolio4
+结论：本轮修改与回归验收通过。正式源码、预制体、场景和运行验证均通过Unity MCP完成。
+
+一、交付行为
+1. B取出重物默认位于角色正上方，X/Z与角色对齐，不依赖朝向。
+   默认高于角色胶囊中心1.8单位；按角色和重物高度保证头顶间隙。上方或取出路径被挡住时取消取出，库存不减少。
+2. 在上一版基础上仅横向缩小20%：宽1.2→0.96，高0.52、厚1.12保持不变。
+   PortableWeight.size、BoxCollider和WeightBody视觉尺寸一致；质量仍为2。
+3. 摆放移动和旋转不会推动、抬升玩家，也不会通过托住另一个重物间接带动玩家。
+   预览保持悬停且不承担物理支撑；移动、旋转仍检查地形、玩家和5.5单位操作范围。
+   确认前使用完整重物轮廓检查玩家接触，禁止利用地形微小容差在玩家体内确认。
+   左键确认后恢复实体碰撞和正常重力；落地后仍可支撑玩家、压板开门、参与天平承重。
+4. 按用户确认保留Door_E的删除，Diamond_HitSwitch改为控制Door_F。
+   原Pressure_OnBalance也继续控制F门，任一机关成功触发即可永久开门。
+   空载永久压力板不会关闭其他机关打开的门；非永久压力板和显式TryReset仍保留原行为。
+5. 上轮Cinemachine延迟验收已补完：侧视阻尼(0.35,0.25,0)，移动后逐步追随、停下后收敛；瞬移对齐，镜面与最终输出同步。
+
+二、自动验证
+最终完整PlayMode：223通过、0失败、0跳过。
+最终完整EditMode：27通过、0失败、0跳过。共250项。
+最终重物/压力板/实景机关专项：25通过；这些测试已经包含在完整回归中，不重复计数。
+
+主要覆盖：
+真实B/WASD/QE/鼠标输入、默认头顶位置、有限库存与E回收、低顶与薄墙阻挡、操作半径限制。
+预览贴近玩家反复移动/旋转不推人，预览不能承托重物与玩家，极小边界相交拒绝确认，移开确认后不挤开角色。
+确认后的自然下落、头顶支撑、落地堆叠、出界回收，玩家和重物共同驱动天平及上方空间限制。
+菱形真实瞄准/直接远程击打打开F门，空载压力板与回房/入镜后仍保持开启；压板自身触发与显式复位。
+游戏机进出视角、切换/旋转/下落方块、实体阶梯，行李箱举起/移动/展开与路线，草堆气流、球棒、成年交接。
+Cinemachine正常阻尼、瞬移恢复、镜面构图、房间与2D切换，以及共享玩家/投影/检查点系统回归。
+
+三、Level02实景核对
+正常Play中通过生产摆放接口取出重物，随后由正常Update执行重力；已查看1920×1080游戏画面。
+角色位置(181.50,0.04,40.00)，头顶预览(181.50,2.48,40.00)：横向对齐误差0，头顶净间隙约0.9。
+预览尺寸(0.96,0.52,1.12)，trigger=true，有效质量0。
+向右移1.5后确认，正常下落至(183.00,0.26,40.00)，底面Y=0.00330，支撑为Upper_Ground_01。
+落稳后trigger=false，有效质量2；角色XY位移均为0。
+画面已核对头顶预览、PLACING/PLACED状态、落地实体和回收提示。
+
+四、最终编辑器状态
+已退出Play，停在已保存的Level02，场景dirty=false。
+255个对象、5扇门、0 Missing Script、0断开序列化引用。
+菱形与天平压力板均关联Door_F；Door_E未恢复。
+控制台错误0、警告0。原后台运行与输入焦点设置已恢复。
+使用说明已更新：Documentation/Level02_使用说明.txt。
+
+五、证据文件
+Documentation/Verification/M2_OverheadWeight_Final_PlayMode_20261009_Results.json
+Documentation/Verification/M2_OverheadWeight_Final_PlayMode_20261009_Results.xml
+Documentation/Verification/M2_OverheadWeight_Final_EditMode_20261009_Results.json
+Documentation/Verification/M2_OverheadWeight_Final_EditMode_20261009_Results.xml
+Documentation/Verification/M2_OverheadWeight_Focused_C_20261009_Results.json
+Documentation/Verification/M2_OverheadWeight_Focused_C_20261009_Results.xml
+Documentation/Verification/M2_OverheadWeight_SceneAudit_20261009.txt
+Documentation/Verification/M2_OverheadWeight_LiveSmoke_20261009.txt
+Documentation/Verification/M2_OverheadWeight_Preview_20261009.png
+Documentation/Verification/M2_OverheadWeight_Settled_20261009.png
+
+六、本轮正式文件
+Assets/_MirrorOfLife/Scripts/Runtime/Items/WeightInventoryController.cs：头顶生成、完整玩家轮廓阻挡。
+Assets/_MirrorOfLife/Scripts/Runtime/Items/PortableWeight.cs：较窄尺寸、预览与确认后的碰撞切换。
+Assets/_MirrorOfLife/Scripts/Runtime/Player/SideMotor.cs：拒绝trigger作为移动支撑。
+Assets/_MirrorOfLife/Scripts/Runtime/World/WeightedPressurePlate.cs：永久机关共享门兼容。
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_PortableWeight.prefab：新视觉和碰撞尺寸。
+Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity：菱形改接F门。
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoWeightBuilder.cs：较窄重物默认值。
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoPuzzleBuilder.cs：新建路线保留删除E门、菱形接F门的设计。
+Assets/_MirrorOfLife/Tests/PlayMode/WeightInventoryPlayTests.cs：头顶取出、防推挤、确认边界与现有操作回归。
+Assets/_MirrorOfLife/Tests/PlayMode/WeightedPressurePlatePlayTests.cs：共享门永久开启。
+Assets/_MirrorOfLife/Tests/PlayMode/LevelTwoMechanismPlayTests.cs：新尺寸与实景F门联动。
+
+七、人工复验
+打开Level02，3D按E拾取重物，入镜后按B观察正上方较窄的粉色重物。
+WASD移动、QE旋转，贴近角色测试阻挡；角色不应被推走或托起。移到旁侧后左键确认，观察正常落地，靠近E收回。
+将重物放到压力板和天平，检查永久开门、玩家1+重物2的承重与升降。
+拾取球棒，鼠标瞄准菱形按G，确认F门开启，未踩天平压力板时也保持开启。
+
+范围说明：自动路线验证覆盖各实景片段和控制器，不等同于真人连续通关录像。原有运行内进度和M3成年入口范围保持既定设计。
+开发过程的失败报告保留在Documentation/Verification/DevelopmentArchive/2026-10-09-M2-Validation/；最终结论以本报告列出的最终结果为准。

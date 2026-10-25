@@ -1,0 +1,5 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var roots = scene.GetRootGameObjects();
+var names = new System.Collections.Generic.List<string>();
+foreach (var root in roots) names.Add(root.name);
+return new { scene = scene.path, dirty = scene.isDirty, playing = UnityEditor.EditorApplication.isPlaying, compiling = UnityEditor.EditorApplication.isCompiling, roots = names.ToArray() };

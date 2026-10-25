@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="47" result="Passed" total="47" passed="47" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:57:21Z" duration="28.0503529">
+  <test-suite type="TestSuite" id="1381" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="320" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:57:21Z" duration="28.050353" total="47" passed="47" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1375" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="320" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:57:21Z" duration="28.040115" total="47" passed="47" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="55268" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1376" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="320" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:57:21Z" duration="28.035567" total="47" passed="47" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1377" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="320" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:57:21Z" duration="28.028378" total="47" passed="47" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="AdultBookDoorSafetyPlayTests" fullname="MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests" classname="MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:56:53Z" duration="0.696816" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears" fullname="MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears" methodname="AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears" classname="MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests" runstate="Runnable" seed="121725491" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:56:53Z" duration="0.417651" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1003" name="AnUnconfirmedBookPreviewDoesNotReserveTheDoorOpening" fullname="MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AnUnconfirmedBookPreviewDoesNotReserveTheDoorOpening" methodname="AnUnconfirmedBookPreviewDoesNotReserveTheDoorOpening" classname="MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests" runstate="Runnable" seed="156930467" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:56:53Z" duration="0.265466" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1004" name="AdultBookPlacementPlayTests" fullname="MirrorOfLife.Tests.AdultBookPlacementPlayTests" classname="MirrorOfLife.Tests.AdultBookPlacementPlayTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:56:56Z" duration="2.485260" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="ASecondBookCannotOverlapTheFirstProjectionAndCancellingItKeepsTheFirstStored" fullname="MirrorOfLife.Tests.AdultBookPlacementPlayTests.ASecondBookCannotOverlapTheFirstProjectionAndCancellingItKeepsTheFirstStored" methodname="ASecondBookCannotOverlapTheFirstProjectionAndCancellingItKeepsTheFirstStored" classname="MirrorOfLife.Tests.AdultBookPlacementPlayTests" runstate="Runnable" seed="774719365" result="Passed" start-time="2026-10-16 05:56:53Z" end-time="2026-10-16 05:56:54Z" duration="0.667364" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1006" name="RealCancelReturnsThePhysicalSourceAndARealSecondPickupDoesNotDuplicateIt" fullname="MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealCancelReturnsThePhysicalSourceAndARealSecondPickupDoesNotDuplicateIt" methodname="RealCancelReturnsThePhysicalSourceAndARealSecondPickupDoesNotDuplicateIt" classname="MirrorOfLife.Tests.AdultBookPlacementPlayTests" runstate="Runnable" seed="1580829441" result="Passed" start-time="2026-10-16 05:56:54Z" end-time="2026-10-16 05:56:54Z" duration="0.484701" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1007" name="RealConfirmRejectsProjectedTerrainOverlapAndKeepsTheBookAvailableToCancel" fullname="MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealConfirmRejectsProjectedTerrainOverlapAndKeepsTheBookAvailableToCancel" methodname="RealConfirmRejectsProjectedTerrainOverlapAndKeepsTheBookAvailableToCancel" classname="MirrorOfLife.Tests.AdultBookPlacementPlayTests" runstate="Runnable" seed="1714860971" result="Passed" start-time="2026-10-16 05:56:54Z" end-time="2026-10-16 05:56:55Z" duration="0.444812" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1005" name="RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull" fullname="MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull" methodname="RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull" classname="MirrorOfLife.Tests.AdultBookPlacementPlayTests" runstate="Runnable" seed="1497640049" result="Passed" start-time="2026-10-16 05:56:55Z" end-time="2026-10-16 05:56:55Z" duration="0.458167" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1008" name="RoomReturnClearsTheProjectionEjectsTheBookAndAllowsTheSameSourceToBePickedUpAgain" fullname="MirrorOfLife.Tests.AdultBookPlacementPlayTests.RoomReturnClearsTheProjectionEjectsTheBookAndAllowsTheSameSourceToBePickedUpAgain" methodname="RoomReturnClearsTheProjectionEjectsTheBookAndAllowsTheSameSourceToBePickedUpAgain" classname="MirrorOfLife.Tests.AdultBookPlacementPlayTests" runstate="Runnable" seed="367981574" result="Passed" start-time="2026-10-16 05:56:55Z" end-time="2026-10-16 05:56:56Z" duration="0.419943" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="AdultCheckpointAuditPlayTests" fullname="MirrorOfLife.Tests.AdultCheckpointAuditPlayTests" classname="MirrorOfLife.Tests.AdultCheckpointAuditPlayTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-16 05:56:56Z" end-time="2026-10-16 05:56:56Z" duration="0.250526" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1011" name="ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint" fullname="MirrorOfLife.Tests.AdultCheckpointAuditPlayTests.ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint" methodname="ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint" classname="MirrorOfLife.Tests.AdultCheckpointAuditPlayTests" runstate="Runnable" seed="1535261144" result="Passed" start-time="2026-10-16 05:56:56Z" end-time="2026-10-16 05:56:56Z" duration="0.243933" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1012" name="AdultCheckpointFallbackAuditPlayTests" fullname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests" classname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-16 05:56:56Z" end-time="2026-10-16 05:56:57Z" duration="0.841548" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1014" name="PuzzleResetStageFallbackKeepsTheSavedCheckpointWithoutCountingADeath" fullname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests.PuzzleResetStageFallbackKeepsTheSavedCheckpointWithoutCountingADeath" methodname="PuzzleResetStageFallbackKeepsTheSavedCheckpointWithoutCountingADeath" classname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests" runstate="Runnable" seed="1439809007" result="Passed" start-time="2026-10-16 05:56:56Z" end-time="2026-10-16 05:56:56Z" duration="0.419763" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1013" name="StageFallbackDoesNotLetTheRealStartMarkerReplaceTheSavedCheckpointOnFollowingFrames" fullname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests.StageFallbackDoesNotLetTheRealStartMarkerReplaceTheSavedCheckpointOnFollowingFrames" methodname="StageFallbackDoesNotLetTheRealStartMarkerReplaceTheSavedCheckpointOnFollowingFrames" classname="MirrorOfLife.Tests.AdultCheckpointFallbackAuditPlayTests" runstate="Runnable" seed="696832900" result="Passed" start-time="2026-10-16 05:56:56Z" end-time="2026-10-16 05:56:57Z" duration="0.415163" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1015" name="AdultContinuousRoutePlayTests" fullname="MirrorOfLife.Tests.AdultContinuousRoutePlayTests" classname="MirrorOfLife.Tests.AdultContinuousRoutePlayTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-16 05:56:57Z" end-time="2026-10-16 05:57:10Z" duration="12.869029" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1016" name="InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning" fullname="MirrorOfLife.Tests.AdultContinuousRoutePlayTests.InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning" methodname="InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning" classname="MirrorOfLife.Tests.AdultContinuousRoutePlayTests" runstate="Runnable" seed="20492082" result="Passed" start-time="2026-10-16 05:56:57Z" end-time="2026-10-16 05:57:10Z" duration="12.862893" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1017" name="AdultFreeBlockDoorPlayTests" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-10-16 05:57:10Z" end-time="2026-10-16 05:57:13Z" duration="3.522237" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1020" name="DragPausesAFallingSourceAndCancelResumesItsSavedFall" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.DragPausesAFallingSourceAndCancelResumesItsSavedFall" methodname="DragPausesAFallingSourceAndCancelResumesItsSavedFall" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="1519791659" result="Passed" start-time="2026-10-16 05:57:10Z" end-time="2026-10-16 05:57:10Z" duration="0.250856" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="FallingBlocksRespectThePlayerEvenOutsideTheObstacleMask" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.FallingBlocksRespectThePlayerEvenOutsideTheObstacleMask" methodname="FallingBlocksRespectThePlayerEvenOutsideTheObstacleMask" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="124556896" result="Passed" start-time="2026-10-16 05:57:10Z" end-time="2026-10-16 05:57:10Z" duration="0.226432" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="FallingOntoAClosedDoorStopsAtItsTopWithoutEmbedding" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.FallingOntoAClosedDoorStopsAtItsTopWithoutEmbedding" methodname="FallingOntoAClosedDoorStopsAtItsTopWithoutEmbedding" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="1159915741" result="Passed" start-time="2026-10-16 05:57:10Z" end-time="2026-10-16 05:57:10Z" duration="0.223268" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="GravityEntersAFlushWidthRecessAndThePlayerCannotDragItsOwnSupport" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.GravityEntersAFlushWidthRecessAndThePlayerCannotDragItsOwnSupport" methodname="GravityEntersAFlushWidthRecessAndThePlayerCannotDragItsOwnSupport" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="356713901" result="Passed" start-time="2026-10-16 05:57:10Z" end-time="2026-10-16 05:57:11Z" duration="0.221643" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="LostBlockReturnsToClearHomeAndRemainsTheSameDraggableInstance" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.LostBlockReturnsToClearHomeAndRemainsTheSameDraggableInstance" methodname="LostBlockReturnsToClearHomeAndRemainsTheSameDraggableInstance" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="293196456" result="Passed" start-time="2026-10-16 05:57:11Z" end-time="2026-10-16 05:57:11Z" duration="0.226957" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="OccupiedRecoveryAreaWaitsThenRestoresTheSameVisibleSolidWhenClear" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.OccupiedRecoveryAreaWaitsThenRestoresTheSameVisibleSolidWhenClear" methodname="OccupiedRecoveryAreaWaitsThenRestoresTheSameVisibleSolidWhenClear" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="384959256" result="Passed" start-time="2026-10-16 05:57:11Z" end-time="2026-10-16 05:57:11Z" duration="0.221819" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="OnlyConfirmedBlocksFallOntoAThinFloorAndCanBeDraggedAgain" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.OnlyConfirmedBlocksFallOntoAThinFloorAndCanBeDraggedAgain" methodname="OnlyConfirmedBlocksFallOntoAThinFloorAndCanBeDraggedAgain" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="968076770" result="Passed" start-time="2026-10-16 05:57:11Z" end-time="2026-10-16 05:57:11Z" duration="0.224767" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="PlacedBlockDelaysClosingAndMovingItAwayLetsThePlateRetry" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.PlacedBlockDelaysClosingAndMovingItAwayLetsThePlateRetry" methodname="PlacedBlockDelaysClosingAndMovingItAwayLetsThePlateRetry" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="940933733" result="Passed" start-time="2026-10-16 05:57:11Z" end-time="2026-10-16 05:57:12Z" duration="0.221496" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="PreviewInsideDoorDoesNotHoldItOpenAndCannotCommitAfterItCloses" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.PreviewInsideDoorDoesNotHoldItOpenAndCannotCommitAfterItCloses" methodname="PreviewInsideDoorDoesNotHoldItOpenAndCannotCommitAfterItCloses" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="1765610126" result="Passed" start-time="2026-10-16 05:57:12Z" end-time="2026-10-16 05:57:12Z" duration="0.222844" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="RealMenuInputFreezesGravityAndUnpausingResumesIt" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.RealMenuInputFreezesGravityAndUnpausingResumesIt" methodname="RealMenuInputFreezesGravityAndUnpausingResumesIt" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="1066477864" result="Passed" start-time="2026-10-16 05:57:12Z" end-time="2026-10-16 05:57:12Z" duration="0.290794" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="RoomAndMirrorTransitionFreezeFallingBlocks" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.RoomAndMirrorTransitionFreezeFallingBlocks" methodname="RoomAndMirrorTransitionFreezeFallingBlocks" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="732510855" result="Passed" start-time="2026-10-16 05:57:12Z" end-time="2026-10-16 05:57:13Z" duration="0.962085" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="SourceSolidHoldsDoorOpenWhilePreviewLeavesEvenWithThePlayerColliderDisabled" fullname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.SourceSolidHoldsDoorOpenWhilePreviewLeavesEvenWithThePlayerColliderDisabled" methodname="SourceSolidHoldsDoorOpenWhilePreviewLeavesEvenWithThePlayerColliderDisabled" classname="MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests" runstate="Runnable" seed="1859167921" result="Passed" start-time="2026-10-16 05:57:13Z" end-time="2026-10-16 05:57:13Z" duration="0.221679" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1032" name="AdultManipulationAuditPlayTests" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-16 05:57:13Z" end-time="2026-10-16 05:57:14Z" duration="0.987210" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1035" name="ARealBookSupportsJayThenRoomReturnClearsItsHullAndEjectsItsSource" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests.ARealBookSupportsJayThenRoomReturnClearsItsHullAndEjectsItsSource" methodname="ARealBookSupportsJayThenRoomReturnClearsItsHullAndEjectsItsSource" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" seed="1543447837" result="Passed" start-time="2026-10-16 05:57:13Z" end-time="2026-10-16 05:57:14Z" duration="0.255683" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1033" name="AuthoredRoomToolsAndBothPhysicalBooksAreReachableByTheInteractionRay" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests.AuthoredRoomToolsAndBothPhysicalBooksAreReachableByTheInteractionRay" methodname="AuthoredRoomToolsAndBothPhysicalBooksAreReachableByTheInteractionRay" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" seed="1859755352" result="Passed" start-time="2026-10-16 05:57:14Z" end-time="2026-10-16 05:57:14Z" duration="0.237721" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1034" name="PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests.PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn" methodname="PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" seed="1482312779" result="Passed" start-time="2026-10-16 05:57:14Z" end-time="2026-10-16 05:57:14Z" duration="0.247052" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1036" name="TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd" fullname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests.TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd" methodname="TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd" classname="MirrorOfLife.Tests.AdultManipulationAuditPlayTests" runstate="Runnable" seed="459557397" result="Passed" start-time="2026-10-16 05:57:14Z" end-time="2026-10-16 05:57:14Z" duration="0.240284" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1051" name="AdultMouseInputPlayTests" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-16 05:57:14Z" end-time="2026-10-16 05:57:16Z" duration="2.176946" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1053" name="DiagonalScreenDropGuidesTheBlockOverTheRimBeforeSnapping" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.DiagonalScreenDropGuidesTheBlockOverTheRimBeforeSnapping" methodname="DiagonalScreenDropGuidesTheBlockOverTheRimBeforeSnapping" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="1867825086" result="Passed" start-time="2026-10-16 05:57:14Z" end-time="2026-10-16 05:57:15Z" duration="0.316856" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1056" name="HoldingShiftDuringARealScreenDropKeepsThePointerPositionInsteadOfSnapping" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.HoldingShiftDuringARealScreenDropKeepsThePointerPositionInsteadOfSnapping" methodname="HoldingShiftDuringARealScreenDropKeepsThePointerPositionInsteadOfSnapping" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="1964843783" result="Passed" start-time="2026-10-16 05:57:15Z" end-time="2026-10-16 05:57:15Z" duration="0.323865" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1052" name="ScreenClickStartsDragMovesVisiblePreviewAndCCancelsWithoutMovingTheSolid" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenClickStartsDragMovesVisiblePreviewAndCCancelsWithoutMovingTheSolid" methodname="ScreenClickStartsDragMovesVisiblePreviewAndCCancelsWithoutMovingTheSolid" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="1510177767" result="Passed" start-time="2026-10-16 05:57:15Z" end-time="2026-10-16 05:57:15Z" duration="0.326182" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1055" name="ScreenDragPlacesOutsideSlotsAndFormerBoundsThenRedragsTheSameBlock" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenDragPlacesOutsideSlotsAndFormerBoundsThenRedragsTheSameBlock" methodname="ScreenDragPlacesOutsideSlotsAndFormerBoundsThenRedragsTheSameBlock" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="1685542637" result="Passed" start-time="2026-10-16 05:57:15Z" end-time="2026-10-16 05:57:16Z" duration="0.870949" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1054" name="ScreenDropWithinTheAuthoredSlotToleranceSnapsIntoTheEqualSizedRecess" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenDropWithinTheAuthoredSlotToleranceSnapsIntoTheEqualSizedRecess" methodname="ScreenDropWithinTheAuthoredSlotToleranceSnapsIntoTheEqualSizedRecess" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="103977478" result="Passed" start-time="2026-10-16 05:57:16Z" end-time="2026-10-16 05:57:16Z" duration="0.333277" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1065" name="AdultRoutePlayTests" fullname="MirrorOfLife.Tests.AdultRoutePlayTests" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-16 05:57:16Z" end-time="2026-10-16 05:57:18Z" duration="1.996021" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1069" name="ArchLuggageGalleryStepAndSectionDescentHaveRealPlayerClearance" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.ArchLuggageGalleryStepAndSectionDescentHaveRealPlayerClearance" methodname="ArchLuggageGalleryStepAndSectionDescentHaveRealPlayerClearance" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="1000788072" result="Passed" start-time="2026-10-16 05:57:16Z" end-time="2026-10-16 05:57:17Z" duration="0.248971" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1066" name="AuthoredAdultSceneUsesIndependentReferencesAndAllConfirmedMechanisms" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.AuthoredAdultSceneUsesIndependentReferencesAndAllConfirmedMechanisms" methodname="AuthoredAdultSceneUsesIndependentReferencesAndAllConfirmedMechanisms" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="1573295665" result="Passed" start-time="2026-10-16 05:57:17Z" end-time="2026-10-16 05:57:17Z" duration="0.234895" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1073" name="CompletingOnlyTheBossHandsOffToExplicitSafeElderGround" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.CompletingOnlyTheBossHandsOffToExplicitSafeElderGround" methodname="CompletingOnlyTheBossHandsOffToExplicitSafeElderGround" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="613335879" result="Passed" start-time="2026-10-16 05:57:17Z" end-time="2026-10-16 05:57:17Z" duration="0.230037" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1070" name="MouseRecessIsFlushAndCrossableWithoutJumping" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.MouseRecessIsFlushAndCrossableWithoutJumping" methodname="MouseRecessIsFlushAndCrossableWithoutJumping" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="118163678" result="Passed" start-time="2026-10-16 05:57:17Z" end-time="2026-10-16 05:57:17Z" duration="0.233479" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1071" name="MouseStairAndLowerMouseStepProvideReachableLandings" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.MouseStairAndLowerMouseStepProvideReachableLandings" methodname="MouseStairAndLowerMouseStepProvideReachableLandings" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="928871102" result="Passed" start-time="2026-10-16 05:57:17Z" end-time="2026-10-16 05:57:18Z" duration="0.241249" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1068" name="OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors" methodname="OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="310232652" result="Passed" start-time="2026-10-16 05:57:18Z" end-time="2026-10-16 05:57:18Z" duration="0.291116" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1067" name="OrdinaryApproachStepsFitTheAdultsSingleJump" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.OrdinaryApproachStepsFitTheAdultsSingleJump" methodname="OrdinaryApproachStepsFitTheAdultsSingleJump" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="1651366929" result="Passed" start-time="2026-10-16 05:57:18Z" end-time="2026-10-16 05:57:18Z" duration="0.230080" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1072" name="PhysicalBooksArePlacedAtEachObstacleAndTheirFallingHullsSupportTheRoute" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.PhysicalBooksArePlacedAtEachObstacleAndTheirFallingHullsSupportTheRoute" methodname="PhysicalBooksArePlacedAtEachObstacleAndTheirFallingHullsSupportTheRoute" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="993845868" result="Passed" start-time="2026-10-16 05:57:18Z" end-time="2026-10-16 05:57:18Z" duration="0.278617" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1074" name="AdultSuitcaseAuditPlayTests" fullname="MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests" classname="MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-16 05:57:18Z" end-time="2026-10-16 05:57:19Z" duration="0.557434" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1075" name="DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen" fullname="MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests.DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen" methodname="DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen" classname="MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests" runstate="Runnable" seed="1943269234" result="Passed" start-time="2026-10-16 05:57:18Z" end-time="2026-10-16 05:57:19Z" duration="0.551484" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1076" name="AdultSuitcaseInventoryPlayTests" fullname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests" classname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-16 05:57:19Z" end-time="2026-10-16 05:57:21Z" duration="1.609415" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1081" name="ACaseForcedBelowTheWorldReturnsToTheSameInventoryInstance" fullname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.ACaseForcedBelowTheWorldReturnsToTheSameInventoryInstance" methodname="ACaseForcedBelowTheWorldReturnsToTheSameInventoryInstance" classname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests" runstate="Runnable" seed="789790525" result="Passed" start-time="2026-10-16 05:57:19Z" end-time="2026-10-16 05:57:19Z" duration="0.242505" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1079" name="FreshPreviewReturnsToInventoryOnCancelRoomReturnResetAndRespawn" fullname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.FreshPreviewReturnsToInventoryOnCancelRoomReturnResetAndRespawn" methodname="FreshPreviewReturnsToInventoryOnCancelRoomReturnResetAndRespawn" classname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests" runstate="Runnable" seed="1620300795" result="Passed" start-time="2026-10-16 05:57:19Z" end-time="2026-10-16 05:57:19Z" duration="0.252262" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1077" name="InheritedOwnershipAndPackedDocumentsDoNotBypassThePhysicalRoomPickup" fullname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.InheritedOwnershipAndPackedDocumentsDoNotBypassThePhysicalRoomPickup" methodname="InheritedOwnershipAndPackedDocumentsDoNotBypassThePhysicalRoomPickup" classname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests" runstate="Runnable" seed="1755852744" result="Passed" start-time="2026-10-16 05:57:19Z" end-time="2026-10-16 05:57:20Z" duration="0.231282" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1080" name="PlacedCaseSurvivesRoomAndRespawnThenRecallsFromBeyondItsOpenDoor" fullname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.PlacedCaseSurvivesRoomAndRespawnThenRecallsFromBeyondItsOpenDoor" methodname="PlacedCaseSurvivesRoomAndRespawnThenRecallsFromBeyondItsOpenDoor" classname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests" runstate="Runnable" seed="2097041783" result="Passed" start-time="2026-10-16 05:57:20Z" end-time="2026-10-16 05:57:20Z" duration="0.246280" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1082" name="RealVDoesNotLeakIntoInteractConfirmOrResetShortcutsInTheSameFrame" fullname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.RealVDoesNotLeakIntoInteractConfirmOrResetShortcutsInTheSameFrame" methodname="RealVDoesNotLeakIntoInteractConfirmOrResetShortcutsInTheSameFrame" classname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests" runstate="Runnable" seed="338213586" result="Passed" start-time="2026-10-16 05:57:20Z" end-time="2026-10-16 05:57:20Z" duration="0.399436" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+]]></output>
+            </test-case>
+            <test-case id="1078" name="RoomPickupIsSingleUseAndFilesAreRequiredBeforeDeploying" fullname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests.RoomPickupIsSingleUseAndFilesAreRequiredBeforeDeploying" methodname="RoomPickupIsSingleUseAndFilesAreRequiredBeforeDeploying" classname="MirrorOfLife.Tests.AdultSuitcaseInventoryPlayTests" runstate="Runnable" seed="688789734" result="Passed" start-time="2026-10-16 05:57:20Z" end-time="2026-10-16 05:57:21Z" duration="0.230516" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_01.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_02.
+Creating missing Rigidbody component for AdultDraggableBlock in MouseBlock_03.
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\AdultFullPass_Final_20261016_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

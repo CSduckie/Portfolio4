@@ -1,0 +1,13 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit mode required");
+string source="Documentation/Verification/StudentTownLevel02_20261023/Pending/StudentTownVerification.cs.txt";
+string destination="Assets/_MirrorOfLife/Scripts/Editor/Verification/StudentTownVerification.cs";
+if(System.IO.File.Exists(destination))throw new System.Exception("Audit already installed; review before replacement");
+byte[] bytes=System.IO.File.ReadAllBytes(source);
+using(var hash=System.Security.Cryptography.SHA256.Create()) {
+ string digest=System.BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","");
+ if(digest!="1ADDDD4E4BFE604593D0DDF554F76EEB1D5BE54CE1538A94183AEBBB63FDE678")throw new System.Exception("Draft hash changed");
+}
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(destination));
+System.IO.File.WriteAllBytes(destination,bytes);
+UnityEditor.AssetDatabase.ImportAsset(destination,UnityEditor.ImportAssetOptions.ForceUpdate);
+return destination;

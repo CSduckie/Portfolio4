@@ -1,0 +1,19 @@
+*** Begin Patch
+*** Update File: Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs
+@@
+                 if (kind == InteractionKind.Acquire && session.State.Item(itemId) != ItemStatus.Available) return displayName + " / " + session.State.Item(itemId);
++                var containedPickup = kind == InteractionKind.Acquire ? GetComponent<DrawerContainedPickup>() : null;
++                if (containedPickup != null && !containedPickup.IsDrawerAccessible) return containedPickup.BlockedPrompt;
+@@
+                 case InteractionKind.Acquire:
++                    var containedPickup = GetComponent<DrawerContainedPickup>();
++                    if (containedPickup != null && !containedPickup.CanAcquire(user))
++                    { session.Tell(containedPickup.BlockedPrompt); return false; }
+                     if (!string.IsNullOrEmpty(requiredItemId) && !session.State.CanUse(requiredItemId))
+@@
+-                var c = GetComponent<Collider>(); if (c != null) c.enabled = available && !IsHeld;
++                var containedPickup = kind == InteractionKind.Acquire ? GetComponent<DrawerContainedPickup>() : null;
++                var c = GetComponent<Collider>();
++                if (c != null) c.enabled = available && !IsHeld &&
++                    (containedPickup == null || containedPickup.IsDrawerAccessible);
+*** End Patch

@@ -1,0 +1,54 @@
+// Starts a short natural W input burst through existing GameInput -> RoomMotor ->
+// CharacterController collision -> existing FixedUpdate push. No AddForce, Tick, teleport,
+// fake collision or script/scene edits. Returns immediately; callbacks self-clean by .7s.
+// Parent must first walk the real player into a clear side approach and face the returned body.
+// Poll 70 after >=1 normal real-time second; inspect output report. This is synthetic input.
+string itemId="student_weight_1";
+double seconds=.30; // bounded to <= .45; room movement speed is unchanged
+string folder="E:/Portfolio4/Documentation/Verification/StudentRoom_20261022";
+System.Action<bool,string> require=(ok,message)=>{if(!ok)throw new System.InvalidOperationException(message);};
+require(UnityEditor.EditorApplication.isPlaying,"Play Mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity","Formal Level02 only.");
+var session=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+require(session.HasStarted&&session.RoomInputActive&&!session.IsTransitioning,"Require stable ordinary Room input.");
+var pickup=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true)).Single(p=>p.itemId==itemId&&p.kind==MirrorOfLife.InteractionKind.Acquire);
+var body=pickup.GetComponent<UnityEngine.Rigidbody>();var motion=pickup.GetComponent<MirrorOfLife.CarryableBlock>();var solid=pickup.GetComponent<UnityEngine.Collider>();
+require(session.State.Item(itemId)==MirrorOfLife.ItemStatus.Available&&body!=null&&!body.isKinematic&&body.useGravity&&motion!=null&&motion.State==MirrorOfLife.CarryableBlockState.Dynamic,"Require a naturally returned dynamic room weight.");
+require(solid!=null&&solid.enabled&&!solid.isTrigger,"Missing active root collision.");
+var player=session.room.transform;var towards=pickup.transform.position-player.position;towards.y=0;
+require(towards.magnitude>.1f&&towards.magnitude<1.6f,"Walk within 1.6m of the body before this bounded push.");
+var forward=UnityEngine.Vector3.ProjectOnPlane(player.forward,UnityEngine.Vector3.up).normalized;
+require(UnityEngine.Vector3.Dot(towards.normalized,forward)>.9f,"Face the target body from the side before W burst.");
+UnityEngine.RaycastHit approachHit;var approachOrigin=new UnityEngine.Vector3(player.position.x,solid.bounds.center.y,player.position.z);
+require(UnityEngine.Physics.Raycast(approachOrigin,towards.normalized,out approachHit,towards.magnitude+solid.bounds.extents.magnitude,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore)&&approachHit.collider.transform.IsChildOf(pickup.transform),"Approach to body is obstructed; walk to a clear side.");
+require(!UnityEngine.InputSystem.InputSystem.devices.Any(d=>d.name=="StudentRoomQA_Keyboard"),"A bounded QA key action is already running; wait for cleanup.");
+seconds=System.Math.Max(.05,System.Math.Min(.45,seconds));
+var before=pickup.transform.position;var beforePlayer=player.position;int beforeFrame=UnityEngine.Time.frameCount;
+var previous=UnityEngine.InputSystem.Keyboard.current;
+var keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("StudentRoomQA_Keyboard");
+double deadline=UnityEditor.EditorApplication.timeSinceStartup+seconds,cleanupDeadline=deadline+.25;
+System.Action beforeUpdate=null,afterUpdate=null,editorUpdate=null;bool cleaned=false;int dynamicUpdates=0;
+System.Action cleanup=()=>{
+    if(cleaned)return;cleaned=true;
+    UnityEngine.InputSystem.InputSystem.onBeforeUpdate-=beforeUpdate;UnityEngine.InputSystem.InputSystem.onAfterUpdate-=afterUpdate;UnityEditor.EditorApplication.update-=editorUpdate;
+    if(keyboard!=null&&keyboard.added)UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);
+    if(previous!=null&&previous.added)previous.MakeCurrent();
+    var report=new{itemId,beforeFrame,afterFrame=UnityEngine.Time.frameCount,dynamicUpdates,syntheticInput=true,physicsForceInjected=false,transformsTeleported=false,keyboardCleaned=true,
+        before=new[]{before.x,before.y,before.z},after=pickup!=null?new[]{pickup.transform.position.x,pickup.transform.position.y,pickup.transform.position.z}:null,
+        horizontalDisplacement=pickup!=null?UnityEngine.Vector3.ProjectOnPlane(pickup.transform.position-before,UnityEngine.Vector3.up).magnitude:0f,
+        playerBefore=new[]{beforePlayer.x,beforePlayer.y,beforePlayer.z},playerAfter=player!=null?new[]{player.position.x,player.position.y,player.position.z}:null};
+    System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Runtime_Push_"+itemId+"_"+beforeFrame+".json"),Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+};
+beforeUpdate=()=>{
+    if(UnityEngine.InputSystem.LowLevel.InputState.currentUpdateType!=UnityEngine.InputSystem.LowLevel.InputUpdateType.Dynamic)return;
+    var keys=UnityEditor.EditorApplication.timeSinceStartup<deadline?new[]{UnityEngine.InputSystem.Key.W}:new UnityEngine.InputSystem.Key[0];
+    if(keyboard!=null&&keyboard.added)UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys));
+};
+afterUpdate=()=>{
+    if(UnityEngine.InputSystem.LowLevel.InputState.currentUpdateType!=UnityEngine.InputSystem.LowLevel.InputUpdateType.Dynamic)return;
+    dynamicUpdates++;if(keyboard!=null&&keyboard.added)keyboard.MakeCurrent();
+};
+editorUpdate=()=>{if(!UnityEditor.EditorApplication.isPlaying||UnityEditor.EditorApplication.timeSinceStartup>=cleanupDeadline)cleanup();};
+UnityEngine.InputSystem.InputSystem.onBeforeUpdate+=beforeUpdate;UnityEngine.InputSystem.InputSystem.onAfterUpdate+=afterUpdate;UnityEditor.EditorApplication.update+=editorUpdate;
+return Newtonsoft.Json.JsonConvert.SerializeObject(new{started=true,itemId,seconds,cleanupWithinSeconds=seconds+.25,naturalRoomMotor=true,instruction="Return immediately; allow normal frames. Read Runtime_Push report and capture 70 after about one second."});

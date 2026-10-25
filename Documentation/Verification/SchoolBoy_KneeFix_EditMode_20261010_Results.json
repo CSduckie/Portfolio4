@@ -1,0 +1,173 @@
+{
+    "mode": "SchoolBoy_KneeFix_EditMode_20261010",
+    "result": "Failed(Child)",
+    "passed": 28,
+    "failed": 4,
+    "skipped": 0,
+    "testInputRouting": false,
+    "backgroundBehavior": "ResetAndDisableNonBackgroundDevices",
+    "editorInputBehavior": "PointersAndKeyboardsRespectGameViewFocus",
+    "runInBackground": false,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.HumanoidRetargetingTests.EveryMixamoClipUsesTheCalibratedSourceAvatar",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.HumanoidRetargetingTests.RetargetedKneesPreserveSourceBendThroughoutTheClip(\"Idle\",\"BreathingIdle\")",
+            "result": "Failed:Error",
+            "message": "System.NullReferenceException : Object reference not set to an instance of an object"
+        },
+        {
+            "name": "MirrorOfLife.Tests.HumanoidRetargetingTests.RetargetedKneesPreserveSourceBendThroughoutTheClip(\"Run\",\"Running\")",
+            "result": "Failed:Error",
+            "message": "System.NullReferenceException : Object reference not set to an instance of an object"
+        },
+        {
+            "name": "MirrorOfLife.Tests.HumanoidRetargetingTests.RetargetedKneesPreserveSourceBendThroughoutTheClip(\"Jump\",\"Jump\")",
+            "result": "Failed:Error",
+            "message": "System.NullReferenceException : Object reference not set to an instance of an object"
+        },
+        {
+            "name": "MirrorOfLife.Tests.HumanoidRetargetingTests.RetargetedKneesPreserveSourceBendThroughoutTheClip(\"Fall\",\"FallingIdle\")",
+            "result": "Failed:Error",
+            "message": "System.NullReferenceException : Object reference not set to an instance of an object"
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries(Child,0,True)",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries(Student,2,False)",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries(Adult,1,False)",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries(Elder,0,True)",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.CanePermissionDoesNotCarryToNewAge",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.DefaultSessionStillStartsAsChildInTheRoom",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.DeliveryIsPermanentForTheRun",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.FallTrackingUsesTheAirbornePeak",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.GrowthRequiresExpectedAgeAndRunsOnce",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.InventoryListsOwnedItemsInPickupOrderAndRemovesDeliveredItems",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.StudentFallRuleCannotBeAccidentallyEnabled",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.StudentGetsExactlyOneAdditionalAirJump",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.StudentStartDoesNotFabricateProgressAndUsesNormalGrowthRules",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.WalkingOffAnEdgeDoesNotGrantAFirstAirJump",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.StateRuleTests.WorldSwitchDoesNotTouchAirborneState",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.AuthoredObstacleSupportsThePieceAndThinObstacleTravelIsAlsoRejected",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.CycleVisitsAllSevenTypesAndReturnsToTheFirstReadyPiece",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.FullBoardRejectsTheNextDropAndResetRecoversWithoutAutomaticFalling",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.HorizontalMovementStopsAtBothBoardEdgesWithoutChangingTheRejectedPose",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.InitialTopRotationAndRightWallRotationUseSmallLegalKicks",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.LandedPiecesStackWithoutOverwritingCellsAndNextPieceNeedsAnotherDrop",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.NewObstacleInsideAFallingPieceBlocksSafelyWithoutLockingIntersectingCells",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.ObstructedRotationKeepsTheOriginalPieceAndOrientation",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.OptionalClearRemovesTwoAdjacentFullRowsInOneLock",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.PuzzleDefaultKeepsFullRowsWhileOptionalRowClearingRemovesThem",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.ReadyPieceDoesNotDescendUntilSpaceStartsItAndCannotBeReplacedDuringFall",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.TetrominoGridTests.SevenShapesHaveFourConnectedCellsAndReturnAfterFourTurns",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

@@ -1,0 +1,3 @@
+var result=Newtonsoft.Json.Linq.JObject.Parse(RootJourneyQA.Enqueue(System.IO.File.ReadAllText("Documentation/Verification/Level01To02Flow_20261022/Pending/Next.steps.json")));
+result.Remove("screenshots");
+return result.ToString(Newtonsoft.Json.Formatting.None);

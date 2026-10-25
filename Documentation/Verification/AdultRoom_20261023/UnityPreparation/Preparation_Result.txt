@@ -1,0 +1,32 @@
+Level03 成人房间 Unity 接入准备结果
+2026-10-23
+
+范围
+Level02 学生关卡已完成并另有 StudentTownLevel02_20261023/Acceptance.txt 验收报告。
+本轮完成成人房间三个子任务分派与接入准备；没有安装 Pending 草稿、导入成人模型、修改 Assets 或保存场景。
+Blender 聊天仍在制作成人房间。真实模型、材质、动画与布局 manifest 尚待交付。
+
+准备交付
+Pending/Integration：只读预检草稿、模型清单契约、原绑定提取、接入顺序。
+Pending/Furniture：复用 AnimatedRoomFurniture 的交互契约、成人描边 opt-in 补丁及可选中文字体补丁，均仅为草稿。
+Pending/Verification：正式 Level03 测试筛选、只读快照与实际交互验收路线。
+主聊天独占实时 Unity 操作；子任务仅操作各自 Documentation 草稿目录。
+
+实际 Unity MCP 基线验证
+9 项正式 Level03 PlayMode 测试：9 Passed / 0 Failed / 0 Skipped。
+证据：BaselinePlayTests_9.xml、BaselinePlayTestsMcpResult.json。
+1 项 EditMode 原场景预制体引用测试：1 Passed / 0 Failed。
+证据：BaselineEditTest_1.xml，Unity 原生报告开始时间 2026-10-23 21:19:30Z。
+MCP get_test_job 报该 EditMode job 启动超时，但原生 XML 中名称、时间、结果与本次单项请求一致；按原生报告记录通过，同时保留 BaselineEditTestMcpResult.json 中的 MCP 回调异常，不把它掩盖为 MCP job 成功。
+这些是现有功能的接入前基线测试，不是成人新模型或新家具的验收，不等同全关手动通关。
+
+保护与状态
+Core_Baseline.json：1356 条对象/组件记录、363 个姿势、417 个保护文件、两本书真实局部顶点快照。
+ProtectedFileHashes.Final.json：318 个预先选定文件均未变化。
+Bindings.Final.json：原五个功能道具及镜面存在；读取脚本要求正式 Level03、Edit Mode 且 scene.isDirty=false，已成功执行。
+ConsoleErrors.Final.json：0 条错误。
+EditorState.Final.json：正式 Level03，Edit Mode，空闲，无编译、导入或测试运行。
+
+待模型交付后执行
+依真实 manifest 适配只读预检；审核有必要的道具位置调整；构建独立成人资源与预制体；复用柜门/抽屉逻辑；对比基线并进行真实交互和关卡转场验证。
+不得用学生整套接入器替换成人场景，不得改变两本书原有几何和 Islands 局部偏移，不得改动成人 2D 世界或其它阶段。

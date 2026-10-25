@@ -1,0 +1,13 @@
+if (!UnityEditor.EditorApplication.isPlaying) throw new System.Exception("Play required");
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var motor=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.RoomMotor>();
+var cc=motor.GetComponent<UnityEngine.CharacterController>();
+cc.enabled=false; motor.transform.position=new UnityEngine.Vector3(3.9f,.095f,-3.6f); cc.enabled=true;
+motor.AlignView(UnityEngine.Quaternion.Euler(0,180,0));
+typeof(MirrorOfLife.RoomMotor).GetField("pitch",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(motor,8f);
+motor.view.localRotation=UnityEngine.Quaternion.Euler(8,0,0);
+typeof(MirrorOfLife.RoomMotor).GetMethod("SyncCamera",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(motor,new object[]{true});
+var doors=UnityEngine.Object.FindObjectsByType<MirrorOfLife.LabInteractable>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Where(x=>x.name=="Child_Wardrobe_Door_L.001"||x.name=="Child_Wardrobe_Door_R.001").ToArray();
+foreach(var door in doors) door.Interact(motor.GetComponent<MirrorOfLife.RoomInteractor>());
+UnityEngine.Application.runInBackground=true;
+return new {setup="Scoped visual A/B only: player teleported; existing wardrobe Interact API used; not full traversal",doors=doors.Length,mode=session.State.Mode.ToString()};

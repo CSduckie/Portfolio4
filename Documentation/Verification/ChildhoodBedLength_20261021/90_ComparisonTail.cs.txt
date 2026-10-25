@@ -1,0 +1,81 @@
+// Authoring fragment, already included in the complete 90_CompareBaseline.cs.txt method body.
+var baseline=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(baselinePath));
+var checks=new Newtonsoft.Json.Linq.JArray();var failures=new Newtonsoft.Json.Linq.JArray();
+System.Action<string,bool,Newtonsoft.Json.Linq.JObject> check=(label,pass,data)=>{
+    data["label"]=label;data["pass"]=pass;checks.Add(data);if(!pass)failures.Add(label);
+};
+var oldObjects=(Newtonsoft.Json.Linq.JObject)baseline["objects"];var newObjects=(Newtonsoft.Json.Linq.JObject)result["objects"];
+var allowed=new System.Collections.Generic.HashSet<string>(baseline["allowedTRSPaths"].Values<string>(),System.StringComparer.Ordinal);
+var differences=new Newtonsoft.Json.Linq.JArray();var changedRoots=new Newtonsoft.Json.Linq.JArray();
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JObject> withoutTRS=token=>{
+    var copy=(Newtonsoft.Json.Linq.JObject)token.DeepClone();var raw=(Newtonsoft.Json.Linq.JObject)copy["raw"];
+    foreach(var p in raw.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p=>new[]{"m_LocalPosition","m_LocalRotation","m_LocalScale","m_LocalEulerAnglesHint"}.Contains(p.Name)).ToArray())p.Remove();
+    return copy;
+};
+foreach(var p in oldObjects.Properties()){
+    var current=newObjects[p.Name];if(current==null){differences.Add("Missing old component/object: "+p.Name);continue;}
+    bool transform=(string)p.Value["type"]=="UnityEngine.Transform";
+    string path=p.Name.Substring(0,p.Name.IndexOf("::",System.StringComparison.Ordinal));bool mayChange=transform&&allowed.Contains(path);
+    if(mayChange && !Newtonsoft.Json.Linq.JToken.DeepEquals(p.Value,current))changedRoots.Add(path);
+    bool equal=mayChange?Newtonsoft.Json.Linq.JToken.DeepEquals(withoutTRS(p.Value),withoutTRS(current)):Newtonsoft.Json.Linq.JToken.DeepEquals(p.Value,current);
+    if(!equal)differences.Add((mayChange?"Non-TRS data changed: ":"Protected component changed: ")+p.Name);
+}
+foreach(var p in newObjects.Properties())if(oldObjects[p.Name]==null)differences.Add("Unexpected new component/object: "+p.Name);
+check("All existing components and references unchanged except seven allowed root TRS",differences.Count==0,
+    new Newtonsoft.Json.Linq.JObject{["baselineRecords"]=oldObjects.Count,["currentRecords"]=newObjects.Count,["changedAllowedRoots"]=changedRoots,["differences"]=differences});
+foreach(string section in new[]{"renderSettings","materials","protectedFileHashes","furnitureCount","allowedTRSPaths"}){
+    bool equal=Newtonsoft.Json.Linq.JToken.DeepEquals(baseline[section],result[section]);var changed=new Newtonsoft.Json.Linq.JArray();
+    if(section=="protectedFileHashes"){
+        var old=(Newtonsoft.Json.Linq.JObject)baseline[section];var now=(Newtonsoft.Json.Linq.JObject)result[section];
+        foreach(var p in old.Properties())if(now[p.Name]==null || !Newtonsoft.Json.Linq.JToken.DeepEquals(p.Value,now[p.Name]))changed.Add(p.Name);
+        foreach(var p in now.Properties())if(old[p.Name]==null)changed.Add("new: "+p.Name);
+    }
+    check(section+" unchanged",equal,new Newtonsoft.Json.Linq.JObject{["changedFiles"]=changed});
+}
+var swap=UnityEngine.Matrix4x4.zero;swap[0,0]=1;swap[1,2]=1;swap[2,1]=1;swap[3,3]=1;
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Bounds> storedBounds=t=>{
+    var lo=t["min"];var hi=t["max"];var b=new UnityEngine.Bounds();
+    b.SetMinMax(new UnityEngine.Vector3((float)lo[0],(float)lo[1],(float)lo[2]),new UnityEngine.Vector3((float)hi[0],(float)hi[1],(float)hi[2]));return b;
+};
+System.Func<UnityEngine.Bounds,UnityEngine.Matrix4x4,UnityEngine.Bounds> transformedBounds=(b,m)=>{
+    var transformed=new UnityEngine.Bounds(m.MultiplyPoint3x4(b.min),UnityEngine.Vector3.zero);
+    for(int x=0;x<2;++x)for(int y=0;y<2;++y)for(int z=0;z<2;++z)transformed.Encapsulate(m.MultiplyPoint3x4(new UnityEngine.Vector3(x==0?b.min.x:b.max.x,y==0?b.min.y:b.max.y,z==0?b.min.z:b.max.z)));
+    return transformed;
+};
+foreach(string name in allowedNames){
+    var sourceRow=source["changedRoots"][name];var prior=baseline["allowedRootPoses"][name];var t=targets[name];
+    // Unity XZY conversion is applied to the source delta, not guessed from FBX node pivots.
+    var affine=swap*readMatrix(sourceRow["afterWorldBlender"])*readMatrix(sourceRow["beforeWorldBlender"]).inverse*swap;
+    var expectedMatrix=affine*readMatrix(prior["worldMatrix"]);float matrixError=0;
+    for(int row=0;row<4;++row)for(int column=0;column<4;++column)matrixError=UnityEngine.Mathf.Max(matrixError,UnityEngine.Mathf.Abs(t.localToWorldMatrix[row,column]-expectedMatrix[row,column]));
+    var expectedBounds=transformedBounds(storedBounds(prior["worldBounds"]),affine);var actualBounds=bounds(t);
+    float boundsError=UnityEngine.Mathf.Max(maxAbs(actualBounds.min-expectedBounds.min),maxAbs(actualBounds.max-expectedBounds.max));
+    check("Source TRS and real mesh bounds / "+name,matrixError<.00005f && boundsError<.003f,
+        new Newtonsoft.Json.Linq.JObject{["path"]=pathOf(t),["matrixMaxAbsError"]=matrixError,["boundsMaxErrorMeters"]=boundsError,
+            ["actualWorldMatrix"]=matrix(t.localToWorldMatrix),["expectedWorldMatrix"]=matrix(expectedMatrix),["actualBounds"]=pack(actualBounds),["expectedBounds"]=pack(expectedBounds)});
+}
+var bed=bounds(targets["Bed_Main"]);var rug=bounds(targets["Child_Rug_Base"]);var sourceBed=sourceBounds(source["after"]);var sourceRug=sourceBounds(source["rugBoundsAfter"]);
+bool bedExact=maxAbs(bed.min-sourceBed.min)<.003f && maxAbs(bed.max-sourceBed.max)<.003f;
+bool rugExact=maxAbs(rug.min-sourceRug.min)<.003f && maxAbs(rug.max-sourceRug.max)<.003f;
+float gap=bed.min.z-rug.max.z;
+check("Final bed dimensions, fixed headboard, unchanged width/height and rug clearance",bedExact && rugExact && UnityEngine.Mathf.Abs(gap-(float)source["bedFootToRugGap"])<.003f,
+    new Newtonsoft.Json.Linq.JObject{["bed"]=pack(bed),["rug"]=pack(rug),["bedFootToRugGap"]=gap,["expectedBedLength"]=3.4,["expectedBedWidth"]=2.53,
+        ["expectedBedHeadZ"]=(float)source["after"]["max"][1],["expectedBedHeight"]=(float)source["after"]["size"][2]});
+var colliders=targets["Bed_Main"].GetComponentsInChildren<UnityEngine.Collider>(true);var colliderRows=new Newtonsoft.Json.Linq.JArray();
+bool colliderValid=colliders.Length>0;
+foreach(var collider in colliders){
+    var meshCollider=collider as UnityEngine.MeshCollider;var filter=collider.GetComponent<UnityEngine.MeshFilter>();
+    bool sameMesh=meshCollider!=null && filter!=null && meshCollider.sharedMesh!=null && meshCollider.sharedMesh==filter.sharedMesh;
+    bool active=collider.enabled && !collider.isTrigger && collider.gameObject.activeInHierarchy;
+    var expected=filter==null?new UnityEngine.Bounds():bounds(filter.transform);var observed=collider.bounds;
+    float error=filter==null?float.PositiveInfinity:UnityEngine.Mathf.Max(maxAbs(observed.min-expected.min),maxAbs(observed.max-expected.max));
+    bool valid=sameMesh&&active&&error<.003f;colliderValid &= valid;
+    colliderRows.Add(new Newtonsoft.Json.Linq.JObject{["path"]=key(collider),["pass"]=valid,["sameRenderMesh"]=sameMesh,["activeNonTrigger"]=active,
+        ["boundsErrorMeters"]=error,["colliderBounds"]=pack(observed),["meshBounds"]=pack(expected)});
+}
+check("Existing bed collider remains active and matches lengthened visual mesh",colliderValid,new Newtonsoft.Json.Linq.JObject{["colliders"]=colliderRows});
+var report=new Newtonsoft.Json.Linq.JObject{["success"]=failures.Count==0,["scene"]=scene.path,["checkCount"]=checks.Count,["checks"]=checks,["failures"]=failures,
+    ["unityMutation"]=false,["sceneSaved"]=false,["utc"]=System.DateTime.UtcNow.ToString("o")};
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json"),result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),report.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return report.ToString(Newtonsoft.Json.Formatting.Indented);

@@ -1,0 +1,159 @@
+{
+  "task": "Level1人物高度与镜子规格严格参照Level02；由建模聊天修改儿童房及template模型",
+  "units": "metres, Unity units = 1 metre",
+  "referenceScene": "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity",
+  "targetScene": "Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity",
+  "referenceEvidence": [
+    "Level02_EditParity.json",
+    "Level02_SettledReference.json",
+    "Level02_ReturnSupport.json",
+    "Level02_ReturnSupport.txt",
+    "Level02_SourceHash.txt",
+    "Level1TestScene_RuntimeParity.json",
+    "Parity_FinalState.json"
+  ],
+  "playerReferenceAndAppliedSceneOverrides": {
+    "characterControllerHeight": 1.75,
+    "characterControllerCenter": [
+      0,
+      0.875,
+      0
+    ],
+    "radius": 0.3,
+    "skinWidth": 0.08,
+    "stepOffset": 0.2,
+    "slopeLimit": 45,
+    "minMoveDistance": 0.001,
+    "playerWorldScale": [
+      1,
+      1,
+      1
+    ],
+    "viewTargetLocalPosition": [
+      0,
+      1.65,
+      0
+    ],
+    "roomCameraLocalPosition": [
+      0,
+      1.65,
+      0
+    ],
+    "roomCameraFovDegrees": 65,
+    "cinemachineRoomFovDegrees": 65,
+    "nearClip": 0.05,
+    "farClip": 40,
+    "referenceSpawnRootHeightAboveFloor": 0.05,
+    "referenceMeasuredStandingEyeAboveFloor": 1.73,
+    "targetFloorWorldY": 0.015,
+    "targetSpawnRootWorldY": 0.095000446,
+    "targetMeasuredStandingEyeWorldY": 1.74500036,
+    "targetMeasuredStandingEyeAboveFloor": 1.73,
+    "status": "第一阶段已完成并保存。Level1使用Level02相同Controller参数及view局部Y1.65，使用实际落地解算，稳定眼高1.73（相对完成地坪）。Level02未修改。",
+    "referenceSettledRootHeightAboveFloor": 0.08,
+    "referenceInitialSpawnEyeAboveFloor": 1.7
+  },
+  "mirrorReference": {
+    "effectiveApertureWidth": 6.72,
+    "effectiveApertureHeight": 3.7,
+    "referenceParentScale": [
+      1.4,
+      1,
+      1
+    ],
+    "referenceSurfaceLocalScale": [
+      4.8,
+      3.7,
+      0.12
+    ],
+    "referenceSurfaceWorldScale": [
+      6.72,
+      3.7,
+      0.12
+    ],
+    "referenceCenterWorldY": 2,
+    "referenceFloorWorldY": 0,
+    "referenceApertureBottomAboveFloor": 0.15,
+    "referenceApertureTopAboveFloor": 3.85,
+    "activeFrameOuterWidth": 7.14,
+    "activeFrameOuterHeight": 4,
+    "frameBottomAboveFloor": 0,
+    "frameTopAboveFloor": 4
+  },
+  "modelingRequirements": {
+    "targets": [
+      "Childhood room Blender model",
+      "Template room Blender model"
+    ],
+    "apertureWidth": 6.72,
+    "apertureHeight": 3.7,
+    "apertureAction": "当前有效孔径已一致，不再扩大或缩小。",
+    "frameOuterWidth": 7.14,
+    "frameOuterHeight": 4,
+    "frameAction": "只调整框条与背板外轮廓；不要整体缩放镜子父物体，否则已正确的孔径会跟着改变。保持墙挂风格，不添加或复制灰盒7.42米底座。",
+    "installationCenterAboveFinishedFloor": 2,
+    "installationRule": "镜面与镜框中心重合；以完成地坪为基准。Level1地坪Y=.015，因此目标世界中心Y=2.015；template使用其自身地坪高度+2.0。",
+    "targetFunctionalSurfaceCenterUnity": [
+      4.4295,
+      2.015,
+      -0.45
+    ],
+    "currentFunctionalSurfaceCenterUnity": [
+      4.4295,
+      2.01500082,
+      -0.45
+    ],
+    "targetVerticalTranslationUnity": -0.215,
+    "targetApertureBottomWorldY": 0.165,
+    "targetApertureTopWorldY": 3.865,
+    "targetFrameBottomWorldY": 0.015,
+    "targetFrameTopWorldY": 4.015,
+    "coordinateMapping": "导出脚本明确使用Unity(x,y,z)=Blender(x,z,y)，无符号翻转。对应功能平面中心Blender坐标(4.4295,-.45,2.015)。美术背板和玻璃现有前后错层继续保留，不强行把所有零件压到该平面。",
+    "keepCurrentSurfaceThickness": 0.02,
+    "keepCurrentFacing": "Level1镜面位于东墙，Unity Y旋转90度；不复制Level02北墙朝向或房间坐标。",
+    "keepCurrentParentScale": [
+      1,
+      1,
+      1
+    ],
+    "doNotCopyReferenceParentScale": "Level1局部宽已经是6.72，不能再乘1.4，否则会变9.408。",
+    "unitySynchronizationOwner": "第一阶段已在Unity将功能镜面、homePosition与可见Mirror_WallMount.001整体同步到世界Y2.015；有效孔径不变。第二阶段由建模聊天整包导入新的child/template模型，复核并归一旧FBX对应的安装高度override，避免重复下移。",
+    "installationStatus": "Unity scene applied; lower edge clearance measured .1500007; current imported outer frame remains7.00x3.98 until stage2 model sync."
+  },
+  "roomFit": {
+    "existingRoomDimensions": [
+      9.35,
+      11.65,
+      4.5
+    ],
+    "dimensionOrder": [
+      "Unity X width",
+      "Unity Z depth",
+      "Unity Y height"
+    ],
+    "mirrorWallClearLengthRequired": 7.14,
+    "mirrorWallClearHeightRequiredAboveFinishedFloor": 4,
+    "recommendedWallClearLengthWithMargins": 7.34,
+    "recommendedRoomClearHeightWithMargin": 4.1,
+    "marginNote": "建议值分别在左右各留.10米、上方留.10米；不是新的美术尺寸要求。",
+    "targetFrameZBounds": [
+      -4.02,
+      3.12
+    ],
+    "currentRoomZBounds": [
+      -5.825,
+      5.825
+    ],
+    "fitsExistingExpandedRoom": true,
+    "requireFurtherRoomResize": false,
+    "checkDuringModelSync": "第二阶段由建模聊天酌情调整家具与房间，并同步template；若尺寸改变须对应移动灯光与局部Volume，保留已完成日光效果，不改2D。"
+  },
+  "protectedConfiguration": {
+    "projectionWorldScale": 2.962964,
+    "blockGeometryScale": 2,
+    "groundAlignedView": true,
+    "sideOrthographicSize": 5.6,
+    "note": "保留Level1现有投影倍率、积木大小、地面摆正过渡和2D布局。地面摆正将使用新的Controller与view偏移，不再强制旧1.305米眼高。"
+  },
+  "lightingReview": "Lighting_Review.txt，灯光扩房适配已经保存并Apply prefab；模型同步须保留新灯位、范围和天空底板位置。"
+}

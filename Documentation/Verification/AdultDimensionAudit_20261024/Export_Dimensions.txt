@@ -1,0 +1,59 @@
+CURRENT EXPORTED ROOM DIMENSIONS — independent binary FBX audit
+
+Result: all three room shells have the same physical dimensions after the documented rigid coordinate mapping. No Adult-only room scale multiplier was found.
+Coordinates below are Unity metres; a size is [world X width, Y height, world Z depth].
+
+Childhood
+  Inner structural room: [9.817499, 4.709247, 12.232498]
+  Visible wood-floor bounds: [9.8091, 0.063002, 12.2241]
+  Floor substrate outer bounds: [10.363499, 0.294002, 12.6945]
+  Visible floor top / ceiling underside: 0.015001 / 4.724248
+  Structural door width/height: [1.155, 2.34675]
+  Structural window width/height: [3.779999, 2.047499]
+  Mirror frame bounds: [0.237501, 4.000001, 7.140001]
+
+Student
+  Inner structural room: [9.817499, 4.709247, 12.232498]
+  Visible wood-floor bounds: [9.8091, 0.063002, 12.2241]
+  Floor substrate outer bounds: [10.363499, 0.294002, 12.6945]
+  Visible floor top / ceiling underside: 0.015001 / 4.724248
+  Structural door width/height: [1.155, 2.34675]
+  Structural window width/height: [3.779999, 2.047499]
+  Mirror frame bounds: [0.237502, 4.000001, 7.140001]
+
+Adult
+  Inner structural room: [12.232496, 4.709248, 9.817497]
+  Visible wood-floor bounds: [12.224103, 0.063002, 9.809103]
+  Floor substrate outer bounds: [12.694503, 0.294002, 10.363503]
+  Visible floor top / ceiling underside: 0.000000 / 4.709248
+  Structural door width/height: [1.155, 2.346749]
+  Structural window width/height: [3.779999, 2.0475]
+  Mirror frame bounds: [7.14, 4.0, 0.237501]
+
+Mapping from Childhood/Student to Adult:
+  Unity: (x,y,z) -> (-z-.45, y-.015, x+3.73675).
+  Blender: Rz(+90deg), then translation(-.45,3.73675,-.015).
+  Window moves from west wall to front wall; door from south wall to east wall; mirror from east wall to back wall. This is the same room rotated, not the same unrotated placement.
+  Adult naming retains Wall_North/East/etc from before rotation, so names alone do not describe final world-facing wall.
+
+Mesh / hierarchy evidence:
+  ChildhoodToStudent: 63 world-geometry matches; max error 0.000000000m; different shape and bounds=[]; inclusion differences=['Window_Glass_Closed', 'Door_Handle', 'Mirror_Surface'].
+    Same outer bounds, different bevel/detail vertices: ['Mirror_BackPanel', 'Mirror_Oak_Side', 'Mirror_InnerBrass', 'Mirror_Oak_Side.001', 'Mirror_InnerBrass.001', 'Mirror_Oak_Rail', 'Mirror_InnerBrass.002', 'Mirror_Oak_Rail.001', 'Mirror_InnerBrass.003']
+  ChildhoodToAdult: 64 world-geometry matches; max error 0.000003052m; different shape and bounds=['Door_Handle']; inclusion differences=['Mirror_Surface'].
+    Same outer bounds, different bevel/detail vertices: ['Mirror_BackPanel', 'Mirror_Oak_Side', 'Mirror_InnerBrass', 'Mirror_Oak_Side.001', 'Mirror_InnerBrass.001', 'Mirror_Oak_Rail', 'Mirror_InnerBrass.002', 'Mirror_Oak_Rail.001', 'Mirror_InnerBrass.003']
+  StudentToAdult: 72 world-geometry matches; max error 0.000003052m; different shape and bounds=[]; inclusion differences=['Window_Glass_Closed', 'Door_Handle', 'Mirror_Surface'].
+    Same outer bounds, different bevel/detail vertices: []
+  All FBXs have UnitScaleFactor=100 and identical AssetRoot rotationX=-90.000009deg / scale1. No stage-specific import-unit discrepancy exists in the file.
+  Most inherited shell nodes retain original 1.049999952 scale in every stage. It is not evidence that Adult alone is larger.
+  Mirror raw meshes and local scale differ: Childhood baked scale1 vs Student/Adult scale.5. Their outer bounds match, while Childhood bevel vertices differ by up to .030m. Student and Adult mirror vertices match after mapping.
+
+Actual detail/inclusion differences:
+  Adult keeps template lever Door_Handle; Childhood has spherical knob assembly. This does not alter room or door-leaf dimensions.
+  Student static FBX excludes Door_Handle/knob assembly, Window_Glass_Closed and Mirror_Surface. Adult excludes Mirror_Surface and uses the original lever. Childhood exports glass, surface and ball knob.
+  Student Mirror_WallMount empty pivot is Y=.89 vs Childhood Y=2.015; child meshes compensate. Compare actual frame geometry, not the empty pivot.
+  Childhood actual mirror surface: 6.72m wide x3.70m high; mapped centre Adult=(0,2,8.4), matching Adult functional manifest. Student/Adult static frame supports the same aperture.
+
+Conclusion and boundary:
+  Do not resize the Adult source shell based on these exports: structural size matches. A rotated placement, different furniture occupancy, camera perspective, or Unity scene wrapper/import setting could change apparent size; live scene inspection is a separate next step.
+  This is a file audit only. No claim is made about actual current Unity scene import/instance scale or gameplay camera.
+  Six audited export inputs stable during read: True. Full hashes, every measured mesh, raw vertex dimensions, hierarchy matrices, and comparisons are in Export_Dimensions.json.

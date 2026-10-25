@@ -1,0 +1,54 @@
+using System;
+using UnityEngine;
+
+namespace MirrorOfLife
+{
+    // Deliberately not a SideInteractable: touching it or pressing E never activates it.
+    [AddComponentMenu("Mirror Of Life/World/Hit Switch")]
+    public sealed class HitSwitch : MonoBehaviour
+    {
+        public GameSession session;
+        public LockedDoor[] doors = Array.Empty<LockedDoor>();
+        public Collider targetCollider;
+        public Renderer visual;
+        public Color offColor = new Color(1, .23f, .3f);
+        public Color onColor = new Color(.25f, .9f, .4f);
+        public bool IsOn { get; private set; }
+
+        private void Awake()
+        {
+            if (targetCollider == null) targetCollider = GetComponentInChildren<Collider>();
+            if (visual == null) visual = GetComponentInChildren<Renderer>();
+            ApplyVisual();
+        }
+
+        public bool TryReceiveHit(BatController source)
+        {
+            if (!isActiveAndEnabled || IsOn || source == null || !source.IsResolvingContact(this) ||
+                targetCollider == null ||
+                !targetCollider.enabled || !targetCollider.gameObject.activeInHierarchy) return false;
+            var user = source.session;
+            if (user == null || user.gameObject.scene != gameObject.scene ||
+                (session != null && session != user) || doors == null || doors.Length == 0) return false;
+            foreach (var door in doors)
+                if (door == null || door.gameObject.scene != gameObject.scene || !door.CanSetOpen(true, user)) return false;
+            foreach (var door in doors) door.TrySetOpen(true, user);
+            session = user;
+            IsOn = true;
+            ApplyVisual();
+            user.Notify();
+            user.Tell("Remote bat strike activated the switch. The linked door stays open.");
+            return true;
+        }
+
+        private void ApplyVisual()
+        {
+            if (visual == null) return;
+            var properties = new MaterialPropertyBlock();
+            visual.GetPropertyBlock(properties);
+            properties.SetColor("_BaseColor", IsOn ? onColor : offColor);
+            properties.SetColor("_Color", IsOn ? onColor : offColor);
+            visual.SetPropertyBlock(properties);
+        }
+    }
+}

@@ -1,0 +1,54 @@
+Adult DimensionAlignedExport — independent file acceptance
+
+Actual binary FBX acceptance: PASS, 7,858 checks, zero issues.
+New static model: 942 declared nodes, 912 meshes; 62 declared materials.
+Four animated models: eight takes, all 16 samples each, 128 sampled world poses.
+Three independent pickup models retain their original local geometry and material slots.
+Eleven new input resource hashes were stable throughout the audit.
+
+Canonical architecture now matches the actual Childhood and Student exports in
+the SAME axes and world positions, maximum boundary error 0.000002127 m.
+Inner structural room is X[-4.90875,4.90875], Z[-6.11625,6.11625],
+visible floor top Y=.015, roof underside Y=4.72425; net height 4.70925 m.
+Wood floor spans approximately 9.80910 x 12.22410 m.
+Functional mirror centre is (4.66325,2.015,-.45), aperture 6.72 x 3.70 m.
+
+Every old static mesh keeps raw vertices, polygon indices and material slots.
+Actual world vertices follow D with maximum error 0.000004999 m.
+The four moving components retain identical main Motion key values, timing,
+axis, range and duration. Some nonanimated child translation channels differ
+by at most 0.000000507 m due to float32 re-export rounding; each discrepancy
+is recorded, and only constant child translations receive 0.000001 m tolerance.
+All rotation, scale, main Motion channels and key times remain exact.
+Independent reconstruction of all 128 binary animation world poses follows D
+with maximum vertex error 0.000002805 m.
+
+Recovery exceptions are explicit and limited:
+- Two previously accepted notebook preview meshes restored in source only.
+- Five existing slipper nodes added to the static export, including two meshes.
+- One Adult_CanonicalCoordinateRoot empty carries the common rigid transform.
+No old static object is removed and no other addition is accepted.
+
+Protected_QA.json independently confirms all 20 prior files remain unchanged:
+original UnityExport (11), NotebookPatch (8), SlippersPatch/Source_Sync.json (1).
+It follows notebookPatch.manifest to the two normalized mesh JSONs and confirms
+all 11 authoritative Book-local fields remain identical. Original patch world
+bounds are historical and are intentionally not reused as new room positions.
+
+Unity handoff essentials:
+- Import the already aligned static FBX under an identity model wrapper;
+  do not apply D a second time to that imported visual tree.
+- Use the new animation manifest's closed world wrappers for independent models.
+- Migrate existing functional roots and homePosition once using
+  new=(oldZ-3.73675, oldY+.015, -oldX-.45), and left-multiply world rotation
+  by Unity yaw(+90 degrees); retain root scale, child local TRS and references.
+- Preserve Islands Book local X=-.222, normalized notebook meshes and existing
+  renderless projection proxies. This task does not change their gameplay.
+- Existing floor collider follows D, top Y=.015; do not create a duplicate floor.
+- Retire the older separate Slippers visual when the integrated static slippers
+  are installed, to prevent a duplicate pair.
+- Use the saved/live scene migration plan for the actual player pose; the
+  manifest playerStartProposal is explicitly a historical proposal.
+
+This is file acceptance only. No live Blender/Unity operation, Unity import,
+runtime interaction or scene-level test was performed by this audit agent.

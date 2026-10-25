@@ -1,0 +1,13 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var source="Assets/_MirrorOfLife/Tests/PlayMode/LevelOneCheckpointObstructionRegressionPlayTests.cs";
+var pending="Documentation/Verification/ChildTownRevision_20261022/Pending/LevelOneCheckpointObstructionRegressionPlayTests.cs.txt";
+using(var sha=System.Security.Cryptography.SHA256.Create()){
+ var hash=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(source))).Replace("-","");
+ if(hash!="3A77356D121EFE8446C2A0EDAB44962A7B7050A5AF8E8B3BC391772C33C77714")throw new System.Exception("Test source changed");
+ var draft=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(pending))).Replace("-","");
+ if(draft!="463135034E0DB84D299DDC94063A74566E7A74EBB51A9CC296A6C9DADD1DE4D9")throw new System.Exception("Test draft changed");
+}
+System.IO.File.Copy(source,"Documentation/Verification/ChildTownRevision_20261022/Before_CheckpointObstructionTest.cs.txt",true);
+System.IO.File.Copy(pending,source,true);UnityEditor.AssetDatabase.ImportAsset(source);
+UnityEngine.Application.runInBackground=false;
+return "Test now selects the authored ramp_4, with all original physical assertions retained.";

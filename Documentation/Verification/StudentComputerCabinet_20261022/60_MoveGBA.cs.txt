@@ -1,0 +1,25 @@
+System.Action<bool,string> require=(ok,message)=>{if(!ok)throw new System.InvalidOperationException(message);};
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity"&&!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode,"Formal Level02 Edit Mode required.");
+var all=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+var gba=all.Select(t=>t.GetComponent<MirrorOfLife.LabInteractable>()).Where(p=>p!=null&&p.kind==MirrorOfLife.InteractionKind.Acquire&&p.itemId=="game_console").Single();
+var layout=UnityEngine.JsonUtility.FromJson<MirrorOfLife.Editor.StudentRoomModelIntegration.Layout>(System.IO.File.ReadAllText("E:/Portfolio4/Assets/_MirrorOfLife/Art/StudentRoom/Room_Layout.json"));
+var spec=layout.pickups.Single(p=>p.itemId=="game_console");
+require(UnityEngine.Vector3.Distance(spec.positionUnity,new UnityEngine.Vector3(-4.12f,.501f,-.36f))<.00001f,"Unexpected GBA target.");
+var collider=gba.GetComponent<UnityEngine.BoxCollider>();
+require(collider!=null&&gba.GetComponentsInChildren<UnityEngine.Collider>(true).Length==1,"Keep original single root pickup collider.");
+var rotation=gba.transform.rotation;var colliderBefore=UnityEditor.EditorJsonUtility.ToJson(collider);
+UnityEditor.Undo.RecordObjects(new UnityEngine.Object[]{gba.transform,gba},"Put existing GBA in computer cabinet");
+gba.transform.position=spec.positionUnity;gba.homePosition=spec.positionUnity;
+foreach(var obj in new UnityEngine.Object[]{gba.transform,gba}){UnityEditor.EditorUtility.SetDirty(obj);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(obj);}
+require(UnityEngine.Quaternion.Angle(rotation,gba.transform.rotation)<.00001f&&colliderBefore==UnityEditor.EditorJsonUtility.ToJson(collider),"Unrequested rotation/collider change.");
+UnityEngine.Physics.SyncTransforms();
+var eye=new UnityEngine.Vector3(-3.10f,1.665f,-.10f);var aim=collider.bounds.center;var delta=aim-eye;
+var hits=UnityEngine.Physics.RaycastAll(eye,delta.normalized,delta.magnitude+.1f,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore).OrderBy(h=>h.distance).ToArray();
+require(hits.Length>0&&hits[0].collider==collider,"Cabinet/desk/chair blocks intended pickup view.");
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+require(UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene),"Save failed.");
+System.Func<UnityEngine.Vector3,float[]> xyz=v=>new[]{v.x,v.y,v.z};
+var result=new{success=true,scene=scene.path,saved=!scene.isDirty,originalPickup=gba.name,itemId=gba.itemId,position=xyz(gba.transform.position),home=xyz(gba.homePosition),rotationUnchanged=true,originalColliderUnchanged=true,eye=xyz(eye),aim=xyz(aim),firstHit=hits[0].collider.name,distance=hits[0].distance};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/StudentComputerCabinet_20261022/GBA_Placement.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+return result;

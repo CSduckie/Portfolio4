@@ -1,0 +1,5 @@
+var state = Newtonsoft.Json.Linq.JObject.Parse(RootComputerCornerQA.Status());
+var captures = state["screenshots"] as Newtonsoft.Json.Linq.JArray;
+state["captureCount"] = captures == null ? 0 : captures.Count;
+state.Remove("screenshots");
+return state.ToString(Newtonsoft.Json.Formatting.Indented);

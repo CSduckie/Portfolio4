@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Failed(Child)" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-17 02:21:58Z" end-time="2026-10-17 02:22:10Z" duration="12.1990664">
+  <test-suite type="TestSuite" id="1410" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="344" result="Failed" site="Child" start-time="2026-10-17 02:21:58Z" end-time="2026-10-17 02:22:10Z" duration="12.199066" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1404" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="344" result="Failed" site="Child" start-time="2026-10-17 02:21:58Z" end-time="2026-10-17 02:22:10Z" duration="12.191181" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="47240" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1405" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="344" result="Failed" site="Child" start-time="2026-10-17 02:21:58Z" end-time="2026-10-17 02:22:10Z" duration="12.187953" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1406" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="344" result="Failed" site="Child" start-time="2026-10-17 02:21:58Z" end-time="2026-10-17 02:22:10Z" duration="12.182351" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1031" name="AdultContinuousRoutePlayTests" fullname="MirrorOfLife.Tests.AdultContinuousRoutePlayTests" classname="MirrorOfLife.Tests.AdultContinuousRoutePlayTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-17 02:21:58Z" end-time="2026-10-17 02:22:07Z" duration="9.815663" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1032" name="InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning" fullname="MirrorOfLife.Tests.AdultContinuousRoutePlayTests.InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning" methodname="InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning" classname="MirrorOfLife.Tests.AdultContinuousRoutePlayTests" runstate="Runnable" seed="1517109021" result="Failed" start-time="2026-10-17 02:21:58Z" end-time="2026-10-17 02:22:07Z" duration="9.803452" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Physical book aim missed its route projection.
+  Expected: less than 0.0799999982f
+  But was:  4.64129639f
+]]></message>
+                <stack-trace><![CDATA[at MirrorOfLife.Tests.AdultContinuousRoutePlayTests+<PlaceBook>d__41.MoveNext () [0x0048e] in E:\Portfolio4\Assets\_MirrorOfLife\Tests\PlayMode\AdultContinuousRoutePlayTests.cs:360
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@d97b7cd61ded\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1076" name="AdultMouseInputPlayTests" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-17 02:22:07Z" end-time="2026-10-17 02:22:10Z" duration="2.133128" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1078" name="DiagonalScreenDropGuidesTheBlockOverTheRimBeforeSnapping" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.DiagonalScreenDropGuidesTheBlockOverTheRimBeforeSnapping" methodname="DiagonalScreenDropGuidesTheBlockOverTheRimBeforeSnapping" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="1510440370" result="Passed" start-time="2026-10-17 02:22:07Z" end-time="2026-10-17 02:22:08Z" duration="0.315556" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1081" name="HoldingShiftDuringARealScreenDropKeepsThePointerPositionInsteadOfSnapping" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.HoldingShiftDuringARealScreenDropKeepsThePointerPositionInsteadOfSnapping" methodname="HoldingShiftDuringARealScreenDropKeepsThePointerPositionInsteadOfSnapping" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="606366959" result="Passed" start-time="2026-10-17 02:22:08Z" end-time="2026-10-17 02:22:08Z" duration="0.315663" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="ScreenClickStartsDragMovesVisiblePreviewAndCCancelsWithoutMovingTheSolid" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenClickStartsDragMovesVisiblePreviewAndCCancelsWithoutMovingTheSolid" methodname="ScreenClickStartsDragMovesVisiblePreviewAndCCancelsWithoutMovingTheSolid" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="1178629576" result="Passed" start-time="2026-10-17 02:22:08Z" end-time="2026-10-17 02:22:08Z" duration="0.325154" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="ScreenDragPlacesOutsideSlotsAndFormerBoundsThenRedragsTheSameBlock" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenDragPlacesOutsideSlotsAndFormerBoundsThenRedragsTheSameBlock" methodname="ScreenDragPlacesOutsideSlotsAndFormerBoundsThenRedragsTheSameBlock" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="796260455" result="Passed" start-time="2026-10-17 02:22:08Z" end-time="2026-10-17 02:22:09Z" duration="0.861858" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1079" name="ScreenDropWithinTheAuthoredSlotToleranceSnapsIntoTheEqualSizedRecess" fullname="MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenDropWithinTheAuthoredSlotToleranceSnapsIntoTheEqualSizedRecess" methodname="ScreenDropWithinTheAuthoredSlotToleranceSnapsIntoTheEqualSizedRecess" classname="MirrorOfLife.Tests.AdultMouseInputPlayTests" runstate="Runnable" seed="50517362" result="Passed" start-time="2026-10-17 02:22:09Z" end-time="2026-10-17 02:22:10Z" duration="0.308238" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1090" name="AdultRoutePlayTests" fullname="MirrorOfLife.Tests.AdultRoutePlayTests" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-17 02:22:10Z" end-time="2026-10-17 02:22:10Z" duration="0.226216" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1095" name="MouseRecessIsFlushAndCrossableWithoutJumping" fullname="MirrorOfLife.Tests.AdultRoutePlayTests.MouseRecessIsFlushAndCrossableWithoutJumping" methodname="MouseRecessIsFlushAndCrossableWithoutJumping" classname="MirrorOfLife.Tests.AdultRoutePlayTests" runstate="Runnable" seed="539688395" result="Passed" start-time="2026-10-17 02:22:10Z" end-time="2026-10-17 02:22:10Z" duration="0.221497" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\WiderMouseRecess_20261016_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

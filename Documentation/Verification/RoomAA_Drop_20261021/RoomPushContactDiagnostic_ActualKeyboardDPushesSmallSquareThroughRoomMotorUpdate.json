@@ -1,0 +1,833 @@
+{
+    "testName": "ActualKeyboardDPushesSmallSquareThroughRoomMotorUpdate",
+    "savePhase": "teardown",
+    "testOutcome": "Failed",
+    "utc": "2026-10-22T02:48:14.4272048Z",
+    "driveMode": "RoomMotor.Update / real held Keyboard D",
+    "filterCountMeaning": "Theoretical independent condition failures; firstReject fields follow gating > normal > direction > dot > body and do not instrument product branches.",
+    "frame": 107,
+    "carryableCallbacks": 8,
+    "theoreticalNormalRejects": 8,
+    "theoreticalDirectionRejects": 8,
+    "theoreticalDotRejects": 8,
+    "theoreticalBodyRejects": 0,
+    "recordedSamples": 8,
+    "moveAttempts": 0,
+    "firstRejectGating": 0,
+    "firstRejectNormal": 8,
+    "firstRejectDirection": 0,
+    "firstRejectDot": 0,
+    "firstRejectBody": 0,
+    "passAllConditions": 0,
+    "gateUnavailable": 0,
+    "heldFixedTicks": 24,
+    "inputStartFrame": 22,
+    "requestedHorizontalDistance": 0.0,
+    "controllerHeight": 1.75,
+    "controllerRadius": 0.30000001192092898,
+    "controllerSkinWidth": 0.07999999821186066,
+    "controllerStepOffset": 0.20000000298023225,
+    "controllerSlopeLimit": 45.0,
+    "controllerCenter": {
+        "x": 0.0,
+        "y": 0.875,
+        "z": 0.0
+    },
+    "actorFeet": {
+        "x": 4.055630683898926,
+        "y": 0.07999983429908753,
+        "z": 90.0
+    },
+    "actorPosition": {
+        "x": 4.055630683898926,
+        "y": 0.07999983429908753,
+        "z": 90.0
+    },
+    "firstMoveFeet": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "lastMoveFeet": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "lastRequestedMove": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "inputStartActorPosition": {
+        "x": 0.045625023543834689,
+        "y": 0.029999999329447748,
+        "z": 90.0
+    },
+    "inputStartActorFeet": {
+        "x": 0.045625023543834689,
+        "y": 0.029999999329447748,
+        "z": 90.0
+    },
+    "inputActorDisplacement": {
+        "x": 4.010005474090576,
+        "y": 0.04999983310699463,
+        "z": 0.0
+    },
+    "inputFeetDisplacement": {
+        "x": 4.010005474090576,
+        "y": 0.04999983310699463,
+        "z": 0.0
+    },
+    "actorGrounded": true,
+    "hasInputStart": true,
+    "contacts": [
+        {
+            "frame": 24,
+            "collider": "RoomPush_BuildingBlock_Cube_01",
+            "colliderType": "MeshCollider",
+            "blockId": "room_push_-1564864",
+            "attachedBody": "RoomPush_BuildingBlock_Cube_01",
+            "blockState": "Dynamic",
+            "firstReject": "normal",
+            "gateError": "",
+            "normal": {
+                "x": -0.6788454651832581,
+                "y": 0.7342811822891235,
+                "z": 2.4835269840650655e-8
+            },
+            "moveDirection": {
+                "x": 0.0,
+                "y": -1.0,
+                "z": 0.0
+            },
+            "point": {
+                "x": 0.41562503576278689,
+                "y": 0.16887898743152619,
+                "z": 90.0
+            },
+            "actorFeet": {
+                "x": 0.10207942128181458,
+                "y": 0.07999995350837708,
+                "z": 90.0
+            },
+            "actorPosition": {
+                "x": 0.10207942128181458,
+                "y": 0.07999995350837708,
+                "z": 90.0
+            },
+            "blockBoundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08450405299663544,
+                "z": 90.0
+            },
+            "blockBoundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "actionMove": {
+                "x": 1.0,
+                "y": 0.0
+            },
+            "blockBoundsMin": {
+                "x": 0.41562503576278689,
+                "y": 0.00012911856174468994,
+                "z": 89.9156265258789
+            },
+            "blockBoundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.16887898743152619,
+                "z": 90.0843734741211
+            },
+            "bodyPosition": {
+                "x": 0.5,
+                "y": 0.08450407534837723,
+                "z": 90.0
+            },
+            "bodyVelocity": {
+                "x": 0.0,
+                "y": -0.025823116302490236,
+                "z": 6.702011035031319e-8
+            },
+            "moveLength": 0.27155086398124697,
+            "horizontalNormalDot": 0.0,
+            "bodyMass": 1.0,
+            "normalPass": false,
+            "directionPass": false,
+            "dotPass": false,
+            "bodyPass": true,
+            "motorEnabled": true,
+            "pushEnabled": true,
+            "roomInputActive": true,
+            "bodyKinematic": false,
+            "bodyGravity": true,
+            "gateAvailable": true,
+            "canPushBlocks": true
+        },
+        {
+            "frame": 25,
+            "collider": "RoomPush_BuildingBlock_Cube_01",
+            "colliderType": "MeshCollider",
+            "blockId": "room_push_-1564864",
+            "attachedBody": "RoomPush_BuildingBlock_Cube_01",
+            "blockState": "Dynamic",
+            "firstReject": "normal",
+            "gateError": "",
+            "normal": {
+                "x": -0.5709160566329956,
+                "y": 0.8210084438323975,
+                "z": 2.4835268064293815e-8
+            },
+            "moveDirection": {
+                "x": 0.0,
+                "y": -1.0,
+                "z": 0.0
+            },
+            "point": {
+                "x": 0.41562503576278689,
+                "y": 0.168878972530365,
+                "z": 90.0
+            },
+            "actorFeet": {
+                "x": 0.21197141706943513,
+                "y": 0.16916325688362122,
+                "z": 90.0
+            },
+            "actorPosition": {
+                "x": 0.21197141706943513,
+                "y": 0.16916325688362122,
+                "z": 90.0
+            },
+            "blockBoundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08450405299663544,
+                "z": 90.0
+            },
+            "blockBoundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "actionMove": {
+                "x": 1.0,
+                "y": 0.0
+            },
+            "blockBoundsMin": {
+                "x": 0.41562503576278689,
+                "y": 0.00012911856174468994,
+                "z": 89.9156265258789
+            },
+            "blockBoundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.16887898743152619,
+                "z": 90.0843734741211
+            },
+            "bodyPosition": {
+                "x": 0.5,
+                "y": 0.08450407534837723,
+                "z": 90.0
+            },
+            "bodyVelocity": {
+                "x": 0.0,
+                "y": -0.025823116302490236,
+                "z": 6.702011035031319e-8
+            },
+            "moveLength": 0.21763093769550324,
+            "horizontalNormalDot": 0.0,
+            "bodyMass": 1.0,
+            "normalPass": false,
+            "directionPass": false,
+            "dotPass": false,
+            "bodyPass": true,
+            "motorEnabled": true,
+            "pushEnabled": true,
+            "roomInputActive": true,
+            "bodyKinematic": false,
+            "bodyGravity": true,
+            "gateAvailable": true,
+            "canPushBlocks": true
+        },
+        {
+            "frame": 26,
+            "collider": "RoomPush_BuildingBlock_Cube_01",
+            "colliderType": "MeshCollider",
+            "blockId": "room_push_-1564864",
+            "attachedBody": "RoomPush_BuildingBlock_Cube_01",
+            "blockState": "Dynamic",
+            "firstReject": "normal",
+            "gateError": "",
+            "normal": {
+                "x": -0.20620399713516236,
+                "y": 0.9785090088844299,
+                "z": -2.4835264511580136e-8
+            },
+            "moveDirection": {
+                "x": 0.0,
+                "y": -1.0,
+                "z": 0.0
+            },
+            "point": {
+                "x": 0.41562503576278689,
+                "y": 0.16877567768096925,
+                "z": 90.0
+            },
+            "actorFeet": {
+                "x": 0.24435022473335267,
+                "y": 0.19518151879310609,
+                "z": 90.0
+            },
+            "actorPosition": {
+                "x": 0.24435022473335267,
+                "y": 0.19518151879310609,
+                "z": 90.0
+            },
+            "blockBoundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08440077304840088,
+                "z": 90.0
+            },
+            "blockBoundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "actionMove": {
+                "x": 1.0,
+                "y": 0.0
+            },
+            "blockBoundsMin": {
+                "x": 0.41562503576278689,
+                "y": 0.000025838613510131836,
+                "z": 89.9156265258789
+            },
+            "blockBoundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.16877570748329163,
+                "z": 90.0843734741211
+            },
+            "bodyPosition": {
+                "x": 0.5,
+                "y": 0.08440079540014267,
+                "z": 90.0
+            },
+            "bodyVelocity": {
+                "x": 0.0,
+                "y": -0.005164146423339844,
+                "z": 8.616945734729598e-8
+            },
+            "moveLength": 0.2711673974990845,
+            "horizontalNormalDot": 0.0,
+            "bodyMass": 1.0,
+            "normalPass": false,
+            "directionPass": false,
+            "dotPass": false,
+            "bodyPass": true,
+            "motorEnabled": true,
+            "pushEnabled": true,
+            "roomInputActive": true,
+            "bodyKinematic": false,
+            "bodyGravity": true,
+            "gateAvailable": true,
+            "canPushBlocks": true
+        },
+        {
+            "frame": 27,
+            "collider": "RoomPush_BuildingBlock_Cube_01",
+            "colliderType": "MeshCollider",
+            "blockId": "room_push_-1564864",
+            "attachedBody": "RoomPush_BuildingBlock_Cube_01",
+            "blockState": "Dynamic",
+            "firstReject": "normal",
+            "gateError": "",
+            "normal": {
+                "x": -2.4835268064293815e-8,
+                "y": 1.0,
+                "z": 6.2088170160734539e-9
+            },
+            "moveDirection": {
+                "x": 0.0,
+                "y": -1.0,
+                "z": 0.0
+            },
+            "point": {
+                "x": 0.5226994156837463,
+                "y": 0.1687501072883606,
+                "z": 90.0
+            },
+            "actorFeet": {
+                "x": 0.3537638187408447,
+                "y": 0.2423284351825714,
+                "z": 90.0
+            },
+            "actorPosition": {
+                "x": 0.3537638187408447,
+                "y": 0.2423284351825714,
+                "z": 90.0
+            },
+            "blockBoundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08437517285346985,
+                "z": 90.0
+            },
+            "blockBoundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "actionMove": {
+                "x": 1.0,
+                "y": 0.0
+            },
+            "blockBoundsMin": {
+                "x": 0.41562503576278689,
+                "y": 2.384185791015625e-7,
+                "z": 89.9156265258789
+            },
+            "blockBoundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.1687501072883606,
+                "z": 90.0843734741211
+            },
+            "bodyPosition": {
+                "x": 0.5,
+                "y": 0.08437518775463104,
+                "z": 90.0
+            },
+            "bodyVelocity": {
+                "x": 0.0,
+                "y": -0.000040531158447265625,
+                "z": 1.3859715863873135e-7
+            },
+            "moveLength": 0.32370924949645998,
+            "horizontalNormalDot": 0.0,
+            "bodyMass": 1.0,
+            "normalPass": false,
+            "directionPass": false,
+            "dotPass": false,
+            "bodyPass": true,
+            "motorEnabled": true,
+            "pushEnabled": true,
+            "roomInputActive": true,
+            "bodyKinematic": false,
+            "bodyGravity": true,
+            "gateAvailable": true,
+            "canPushBlocks": true
+        },
+        {
+            "frame": 28,
+            "collider": "RoomPush_BuildingBlock_Cube_01",
+            "colliderType": "MeshCollider",
+            "blockId": "room_push_-1564864",
+            "attachedBody": "RoomPush_BuildingBlock_Cube_01",
+            "blockState": "Dynamic",
+            "firstReject": "normal",
+            "gateError": "",
+            "normal": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 2.4835268064293815e-8
+            },
+            "moveDirection": {
+                "x": 0.0,
+                "y": -1.0,
+                "z": 0.0
+            },
+            "point": {
+                "x": 0.5435498356819153,
+                "y": 0.16875015199184419,
+                "z": 90.0
+            },
+            "actorFeet": {
+                "x": 0.5226994156837463,
+                "y": 0.2487500011920929,
+                "z": 90.0
+            },
+            "actorPosition": {
+                "x": 0.5226994156837463,
+                "y": 0.2487500011920929,
+                "z": 90.0
+            },
+            "blockBoundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08437517285346985,
+                "z": 90.0
+            },
+            "blockBoundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "actionMove": {
+                "x": 1.0,
+                "y": 0.0
+            },
+            "blockBoundsMin": {
+                "x": 0.41562503576278689,
+                "y": 2.384185791015625e-7,
+                "z": 89.9156265258789
+            },
+            "blockBoundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.1687501072883606,
+                "z": 90.0843734741211
+            },
+            "bodyPosition": {
+                "x": 0.5,
+                "y": 0.08437518775463104,
+                "z": 90.0
+            },
+            "bodyVelocity": {
+                "x": 0.0,
+                "y": -0.000040531158447265625,
+                "z": 1.3859715863873135e-7
+            },
+            "moveLength": 0.2110229730606079,
+            "horizontalNormalDot": 0.0,
+            "bodyMass": 1.0,
+            "normalPass": false,
+            "directionPass": false,
+            "dotPass": false,
+            "bodyPass": true,
+            "motorEnabled": true,
+            "pushEnabled": true,
+            "roomInputActive": true,
+            "bodyKinematic": false,
+            "bodyGravity": true,
+            "gateAvailable": true,
+            "canPushBlocks": true
+        },
+        {
+            "frame": 29,
+            "collider": "RoomPush_BuildingBlock_Cube_01",
+            "colliderType": "MeshCollider",
+            "blockId": "room_push_-1564864",
+            "attachedBody": "RoomPush_BuildingBlock_Cube_01",
+            "blockState": "Dynamic",
+            "firstReject": "normal",
+            "gateError": "",
+            "normal": {
+                "x": 0.07110966742038727,
+                "y": 0.9974684715270996,
+                "z": 2.4835264511580136e-8
+            },
+            "moveDirection": {
+                "x": 0.0,
+                "y": -0.9999999403953552,
+                "z": 0.0
+            },
+            "point": {
+                "x": 0.5843749046325684,
+                "y": 0.1687498539686203,
+                "z": 90.0
+            },
+            "actorFeet": {
+                "x": 0.5435498356819153,
+                "y": 0.24875012040138246,
+                "z": 90.0
+            },
+            "actorPosition": {
+                "x": 0.5435498356819153,
+                "y": 0.24875012040138246,
+                "z": 90.0
+            },
+            "blockBoundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08437496423721314,
+                "z": 90.0
+            },
+            "blockBoundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "actionMove": {
+                "x": 1.0,
+                "y": 0.0
+            },
+            "blockBoundsMin": {
+                "x": 0.41562503576278689,
+                "y": 2.9802322387695315e-8,
+                "z": 89.9156265258789
+            },
+            "blockBoundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.16874989867210389,
+                "z": 90.0843734741211
+            },
+            "bodyPosition": {
+                "x": 0.5,
+                "y": 0.08437499403953552,
+                "z": 90.0
+            },
+            "bodyVelocity": {
+                "x": 0.0,
+                "y": -0.0000095367431640625,
+                "z": 1.5592499380545633e-7
+            },
+            "moveLength": 0.23639146983623506,
+            "horizontalNormalDot": 0.0,
+            "bodyMass": 1.0,
+            "normalPass": false,
+            "directionPass": false,
+            "dotPass": false,
+            "bodyPass": true,
+            "motorEnabled": true,
+            "pushEnabled": true,
+            "roomInputActive": true,
+            "bodyKinematic": false,
+            "bodyGravity": true,
+            "gateAvailable": true,
+            "canPushBlocks": true
+        },
+        {
+            "frame": 30,
+            "collider": "RoomPush_BuildingBlock_Cube_01",
+            "colliderType": "MeshCollider",
+            "blockId": "room_push_-1564864",
+            "attachedBody": "RoomPush_BuildingBlock_Cube_01",
+            "blockState": "Dynamic",
+            "firstReject": "normal",
+            "gateError": "",
+            "normal": {
+                "x": 0.13078172504901887,
+                "y": 0.9914112091064453,
+                "z": 2.4835268064293815e-8
+            },
+            "moveDirection": {
+                "x": 0.0,
+                "y": -1.0,
+                "z": 0.0
+            },
+            "point": {
+                "x": 0.5843749046325684,
+                "y": 0.16874989867210389,
+                "z": 90.0
+            },
+            "actorFeet": {
+                "x": 0.6057078242301941,
+                "y": 0.24799028038978578,
+                "z": 90.0
+            },
+            "actorPosition": {
+                "x": 0.6057078242301941,
+                "y": 0.24799028038978578,
+                "z": 90.0
+            },
+            "blockBoundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08437496423721314,
+                "z": 90.0
+            },
+            "blockBoundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "actionMove": {
+                "x": 1.0,
+                "y": 0.0
+            },
+            "blockBoundsMin": {
+                "x": 0.41562503576278689,
+                "y": 2.9802322387695315e-8,
+                "z": 89.9156265258789
+            },
+            "blockBoundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.16874989867210389,
+                "z": 90.0843734741211
+            },
+            "bodyPosition": {
+                "x": 0.5,
+                "y": 0.08437499403953552,
+                "z": 90.0
+            },
+            "bodyVelocity": {
+                "x": 0.0,
+                "y": -0.0000095367431640625,
+                "z": 1.5592499380545633e-7
+            },
+            "moveLength": 0.20939145982265473,
+            "horizontalNormalDot": 0.0,
+            "bodyMass": 1.0,
+            "normalPass": false,
+            "directionPass": false,
+            "dotPass": false,
+            "bodyPass": true,
+            "motorEnabled": true,
+            "pushEnabled": true,
+            "roomInputActive": true,
+            "bodyKinematic": false,
+            "bodyGravity": true,
+            "gateAvailable": true,
+            "canPushBlocks": true
+        },
+        {
+            "frame": 31,
+            "collider": "RoomPush_BuildingBlock_Cube_01",
+            "colliderType": "MeshCollider",
+            "blockId": "room_push_-1564864",
+            "attachedBody": "RoomPush_BuildingBlock_Cube_01",
+            "blockState": "Dynamic",
+            "firstReject": "normal",
+            "gateError": "",
+            "normal": {
+                "x": 0.4887031316757202,
+                "y": 0.8724501132965088,
+                "z": 2.4835269840650655e-8
+            },
+            "moveDirection": {
+                "x": 0.0,
+                "y": -1.0,
+                "z": 0.0
+            },
+            "point": {
+                "x": 0.5843749046325684,
+                "y": 0.1687498539686203,
+                "z": 90.0
+            },
+            "actorFeet": {
+                "x": 0.6236094236373901,
+                "y": 0.24617329239845277,
+                "z": 90.0
+            },
+            "actorPosition": {
+                "x": 0.6236094236373901,
+                "y": 0.24617329239845277,
+                "z": 90.0
+            },
+            "blockBoundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08437493443489075,
+                "z": 90.0
+            },
+            "blockBoundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "actionMove": {
+                "x": 1.0,
+                "y": 0.0
+            },
+            "blockBoundsMin": {
+                "x": 0.41562503576278689,
+                "y": 0.0,
+                "z": 89.9156265258789
+            },
+            "blockBoundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.1687498688697815,
+                "z": 90.0843734741211
+            },
+            "bodyPosition": {
+                "x": 0.5,
+                "y": 0.08437494933605194,
+                "z": 90.0
+            },
+            "bodyVelocity": {
+                "x": 0.0,
+                "y": -0.000002384185791015625,
+                "z": 1.7325072576568346e-7
+            },
+            "moveLength": 0.26954153180122378,
+            "horizontalNormalDot": 0.0,
+            "bodyMass": 1.0,
+            "normalPass": false,
+            "directionPass": false,
+            "dotPass": false,
+            "bodyPass": true,
+            "motorEnabled": true,
+            "pushEnabled": true,
+            "roomInputActive": true,
+            "bodyKinematic": false,
+            "bodyGravity": true,
+            "gateAvailable": true,
+            "canPushBlocks": true
+        }
+    ],
+    "initialBlocks": [
+        {
+            "name": "RoomPush_BuildingBlock_Cube_01",
+            "blockId": "room_push_-1564864",
+            "templateId": "cube_0",
+            "state": "Dynamic",
+            "active": true,
+            "kinematic": false,
+            "gravity": true,
+            "hasActiveCollider": true,
+            "position": {
+                "x": 0.5,
+                "y": 0.5,
+                "z": 90.0
+            },
+            "velocity": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "boundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.099374920129776,
+                "z": 90.0
+            },
+            "boundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "boundsMin": {
+                "x": 0.41562503576278689,
+                "y": 0.014999985694885254,
+                "z": 89.9156265258789
+            },
+            "boundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.18374985456466676,
+                "z": 90.0843734741211
+            }
+        }
+    ],
+    "finalBlocks": [
+        {
+            "name": "RoomPush_BuildingBlock_Cube_01",
+            "blockId": "room_push_-1564864",
+            "templateId": "",
+            "state": "Dynamic",
+            "active": true,
+            "kinematic": false,
+            "gravity": true,
+            "hasActiveCollider": true,
+            "position": {
+                "x": 0.5,
+                "y": 0.08437494933605194,
+                "z": 90.0
+            },
+            "velocity": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "boundsCenter": {
+                "x": 0.4999999701976776,
+                "y": 0.08437493443489075,
+                "z": 90.0
+            },
+            "boundsSize": {
+                "x": 0.1687498688697815,
+                "y": 0.1687498688697815,
+                "z": 0.1687469482421875
+            },
+            "boundsMin": {
+                "x": 0.41562503576278689,
+                "y": 0.0,
+                "z": 89.9156265258789
+            },
+            "boundsMax": {
+                "x": 0.5843749046325684,
+                "y": 0.1687498688697815,
+                "z": 90.0843734741211
+            }
+        }
+    ]
+}

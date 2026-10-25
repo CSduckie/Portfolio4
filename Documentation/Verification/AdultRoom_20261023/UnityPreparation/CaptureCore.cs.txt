@@ -1,0 +1,124 @@
+// READ-ONLY DRAFT for execute_code through Unity MCP. Root is sole editor operator.
+// Does not install an Editor script, modify scene objects, dirty/save/open scenes, or write Assets.
+// Change captureLabel to Current/Saved for later captures. Baseline MUST remain immutable.
+// This draft was statically reviewed only, not compiled/executed by the preparing agent.
+var captureLabel = "Baseline";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var scenePath = "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity";
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating)
+    throw new System.InvalidOperationException("Require idle Edit Mode.");
+if (!scene.IsValid() || !scene.isLoaded || scene.path != scenePath)
+    throw new System.InvalidOperationException("Require the current formal Level03; do not auto-open a scene.");
+if ((captureLabel == "Baseline" || captureLabel == "Saved") && scene.isDirty)
+    throw new System.InvalidOperationException("Baseline/Saved capture requires an already saved scene.");
+var output = "Documentation/Verification/AdultRoom_20261023/UnityPreparation/Core_" + captureLabel + ".json";
+if (System.IO.File.Exists(output)) throw new System.InvalidOperationException("Refuse to overwrite evidence: " + output);
+System.Func<UnityEngine.Transform, string> pathOf = transform => {
+    var names = new System.Collections.Generic.List<string>();
+    for (var t = transform; t != null; t = t.parent) {
+        var siblings = t.parent == null ? System.Linq.Enumerable.Select(scene.GetRootGameObjects(), g => g.transform).ToArray() : System.Linq.Enumerable.Cast<UnityEngine.Transform>(t.parent).ToArray();
+        var same = System.Linq.Enumerable.Where(siblings, v => v.name == t.name).ToArray();
+        names.Add(t.name + (same.Length > 1 ? "[" + System.Array.IndexOf(same, t) + "]" : ""));
+    }
+    names.Reverse(); return string.Join("/", names.ToArray());
+};
+System.Func<UnityEngine.Component, string> keyOf = c => pathOf(c.transform) + "::" + c.GetType().FullName + "[" + System.Array.IndexOf(c.GetComponents(c.GetType()), c) + "]";
+System.Func<UnityEngine.Object, string> reference = o => {
+    if (o == null) return "null";
+    var asset = UnityEditor.AssetDatabase.GetAssetPath(o);
+    if (!string.IsNullOrEmpty(asset)) {
+        string guid; long fileId;
+        return UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o, out guid, out fileId) ? "asset:" + asset + "#" + guid + ":" + fileId : "asset:" + asset + "#" + o.name;
+    }
+    var c = o as UnityEngine.Component; if (c != null) return "scene:" + keyOf(c);
+    var g = o as UnityEngine.GameObject; if (g != null) return "scene:" + pathOf(g.transform) + "::GameObject";
+    return "object:" + o.GetType().FullName + ":" + o.name;
+};
+System.Func<UnityEngine.Object, Newtonsoft.Json.Linq.JObject> record = o => {
+    var raw = Newtonsoft.Json.Linq.JObject.Parse(UnityEditor.EditorJsonUtility.ToJson(o));
+    foreach (var property in raw.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p => p.Name == "instanceID").ToArray()) property.Value = 0;
+    var refs = new Newtonsoft.Json.Linq.JObject();
+    var so = new UnityEditor.SerializedObject(o); var it = so.GetIterator();
+    while (it.Next(true)) if (it.propertyType == UnityEditor.SerializedPropertyType.ObjectReference) refs[it.propertyPath] = reference(it.objectReferenceValue);
+    return new Newtonsoft.Json.Linq.JObject {
+        ["type"] = o.GetType().FullName,
+        ["globalObjectId"] = UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(o).ToString(),
+        ["raw"] = raw, ["refs"] = refs
+    };
+};
+System.Func<string, string> sha = file => {
+    using (var h = System.Security.Cryptography.SHA256.Create()) return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(file))).Replace("-", "").ToLowerInvariant();
+};
+var all = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+var objects = new Newtonsoft.Json.Linq.JObject();
+var poses = new Newtonsoft.Json.Linq.JObject();
+foreach (var t in all) {
+    var path = pathOf(t);
+    if (UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) != 0) throw new System.InvalidOperationException("Missing script: " + path);
+    objects[path + "::GameObject"] = record(t.gameObject);
+    poses[path] = Newtonsoft.Json.Linq.JObject.Parse(Newtonsoft.Json.JsonConvert.SerializeObject(new {
+        localPosition = new float[] { t.localPosition.x, t.localPosition.y, t.localPosition.z },
+        localRotation = new float[] { t.localRotation.x, t.localRotation.y, t.localRotation.z, t.localRotation.w },
+        localScale = new float[] { t.localScale.x, t.localScale.y, t.localScale.z },
+        worldPosition = new float[] { t.position.x, t.position.y, t.position.z },
+        worldRotation = new float[] { t.rotation.x, t.rotation.y, t.rotation.z, t.rotation.w },
+        worldScale = new float[] { t.lossyScale.x, t.lossyScale.y, t.lossyScale.z }
+    }));
+    foreach (var c in t.GetComponents<UnityEngine.Component>()) {
+        if (c == null) throw new System.InvalidOperationException("Missing component: " + path);
+        objects[keyOf(c)] = record(c);
+    }
+}
+var books = new Newtonsoft.Json.Linq.JObject();
+foreach (var name in new string[] { "BookProjector_Climb", "BookProjector_Islands" }) {
+    var root = all.Single(t => pathOf(t) == "_Room3D/" + name);
+    var meshes = new Newtonsoft.Json.Linq.JArray();
+    foreach (var mf in root.GetComponentsInChildren<UnityEngine.MeshFilter>(true)) {
+        var mesh = mf.sharedMesh; if (mesh == null) continue;
+        if (!mesh.isReadable) throw new System.InvalidOperationException("Unreadable book source mesh: " + keyOf(mf));
+        // Compose child-local TRS only: approved root relocation must not introduce
+        // world-position cancellation error in this exact root-local geometry record.
+        var chain = new System.Collections.Generic.List<UnityEngine.Transform>();
+        for (var node = mf.transform; node != root; node = node.parent) chain.Add(node);
+        chain.Reverse(); var toRoot = UnityEngine.Matrix4x4.identity;
+        foreach (var node in chain) toRoot = toRoot * UnityEngine.Matrix4x4.TRS(node.localPosition, node.localRotation, node.localScale);
+        var vertices = new Newtonsoft.Json.Linq.JArray();
+        foreach (var v in mesh.vertices) {
+            var local = toRoot.MultiplyPoint3x4(v);
+            vertices.Add(new Newtonsoft.Json.Linq.JArray(local.x, local.y, local.z));
+        }
+        meshes.Add(new Newtonsoft.Json.Linq.JObject {
+            ["component"] = keyOf(mf), ["mesh"] = reference(mesh),
+            ["activeSelf"] = mf.gameObject.activeSelf, ["activeInHierarchy"] = mf.gameObject.activeInHierarchy,
+            ["rootLocalVerticesIncludingInactive"] = vertices
+        });
+    }
+    books[pathOf(root)] = meshes;
+}
+var protectedPaths = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+foreach (var asset in UnityEditor.AssetDatabase.GetDependencies(scenePath, true)) if (asset.StartsWith("Assets/") && asset != scenePath) protectedPaths.Add(asset);
+foreach (var folder in new string[] { "Assets/_MirrorOfLife/Scripts/Runtime", "Assets/_MirrorOfLife/Data", "Assets/_MirrorOfLife/Scenes", "ProjectSettings" })
+    if (System.IO.Directory.Exists(folder)) foreach (var file in System.IO.Directory.GetFiles(folder, "*", System.IO.SearchOption.AllDirectories)) {
+        var filePath = file.Replace('\\', '/'); if (filePath != scenePath) protectedPaths.Add(filePath);
+    }
+foreach (var path in protectedPaths.ToArray()) if (System.IO.File.Exists(path + ".meta")) protectedPaths.Add(path + ".meta");
+var hashes = new Newtonsoft.Json.Linq.JObject();
+foreach (var path in protectedPaths.OrderBy(p => p)) if (System.IO.File.Exists(path)) hashes[path] = sha(path);
+var getter = typeof(UnityEngine.RenderSettings).GetMethod("GetRenderSettings", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+if (getter == null) throw new System.InvalidOperationException("RenderSettings accessor unavailable.");
+var renderSettings = getter.Invoke(null, null) as UnityEngine.Object;
+if (renderSettings == null) throw new System.InvalidOperationException("RenderSettings object unavailable.");
+var savedScene = System.IO.File.ReadAllText(scenePath).Replace("\r\n", "\n");
+var savedSettings = string.Join("\n", System.Text.RegularExpressions.Regex.Matches(savedScene, @"^--- !u!(104|157) &[^\n]+\n[\s\S]*?(?=^--- !u!|\z)", System.Text.RegularExpressions.RegexOptions.Multiline).Cast<System.Text.RegularExpressions.Match>().Select(m => m.Value.TrimEnd()));
+var snapshot = new Newtonsoft.Json.Linq.JObject {
+    ["schema"] = 1, ["label"] = captureLabel, ["scene"] = scene.path,
+    ["utc"] = System.DateTime.UtcNow.ToString("O"), ["dirty"] = scene.isDirty,
+    ["savedSceneSha256"] = sha(scenePath), ["objects"] = objects, ["poses"] = poses,
+    ["books"] = books, ["renderSettings"] = record(renderSettings),
+    ["savedRenderAndLightmapSettings"] = savedSettings, ["protectedFiles"] = hashes
+};
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(output));
+using (var stream = new System.IO.FileStream(output, System.IO.FileMode.CreateNew, System.IO.FileAccess.Write, System.IO.FileShare.Read))
+using (var writer = new System.IO.StreamWriter(stream, new System.Text.UTF8Encoding(false))) writer.Write(snapshot.ToString(Newtonsoft.Json.Formatting.Indented));
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { evidence = output, objects = objects.Count, poses = poses.Count, protectedFiles = hashes.Count, bookSourceCount = books.Count, sceneDirty = scene.isDirty });
+

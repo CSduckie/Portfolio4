@@ -1,0 +1,25 @@
+扩房后的下午光复核（2026-10-22）
+
+已通过 Unity MCP 完成并保存 Level1TestScene，灯光位置和本轮调整已 Apply 回 PF_ChildhoodDaylight.prefab。
+
+修正项
+1. 房高从3.2增至4.5后，原两盏无阴影反射补光贴近新天花，实际画面出现白色亮斑。将 WindowSide/DoorSide 分别升至Y5.7/5.8，恢复在天花上方提供柔和反射补光的布局。Range由9.5变11.5，Intensity由2.4/3.2变3.6/4.8，补偿高度增加后的距离衰减。
+2. 顶灯随模型升至Y4.375后，旧Range5.5在地板覆盖明显不足。改为Range9.5、Intensity2.2；灯位、颜色和145度外角保持。
+3. Exterior_DaylightSky随西窗向北移动1.7m，Z从1.875改为3.575，消除新窗口边缘超出背景板的问题。
+4. Room_DaylightGrade局部Volume Box size从(12,7,11)改为(12,7,14)，覆盖加长后的南北端，避免靠墙时进入调色混合区。
+
+保留项
+- 日光位置随窗平移后的方向正确；颜色(1,.93,.78)、Intensity3800、Range60和窗格阴影保持。
+- 奖柜、琴盒、书桌灯与模型同量平移，相对方向和距离正确，无需重瞄；原强度和范围保持。
+- 调色配置、材质和几何未修改；GameView保持PlayMaximized，1080p输出设置未变。
+
+验证
+- 实际Play GameView检查：天花亮斑消除，窗格光影和微黄色下午光保留，奖柜和奖状照明正常。
+- Lighting/Room_After_GameView.png、Lighting/Awards_After_GameView.png为实际运行截图。
+- Lighting/Room_Before_GameView.png为修正前编辑器相机截图，能看到天花亮斑。
+- 修改前后 _MirrorWorld、_ChildhoodAdditions、_ChildhoodRoom_Model 全层级序列化快照完全一致。
+- 本轮灯光保存时，人物、相机、投影、过渡及调校资源序列化配置完全一致；未改2D、镜子尺寸、人物眼高或玩法。
+- 最终控制台错误0、警告0，Edit Mode已保存。
+- 备份和逐项证据位于本目录Lighting/。
+
+后续用户追加Level02人物/镜面严格对齐要求，将另存Level02_Parity_Requirements.json；该要求与上述灯光修正分开记录。

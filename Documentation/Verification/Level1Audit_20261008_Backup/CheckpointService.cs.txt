@@ -1,0 +1,45 @@
+using UnityEngine;
+namespace MirrorOfLife
+{
+    public sealed class CheckpointService : MonoBehaviour
+    {
+        public GameSession session;
+        public Transform[] stageSpawns;
+        public WorldLink[] links;
+        public RoomInteractor interactor;
+        public Vector3 CurrentPosition { get; private set; }
+        public string CurrentPuzzle { get; private set; }
+        public int RespawnCount { get; private set; }
+        public void BeginStage()
+        {
+            int age = (int)session.State.Age;
+            CurrentPosition = stageSpawns[age].position;
+            CurrentPuzzle = "bridge_" + age;
+            session.side.Teleport(CurrentPosition);
+        }
+        public void SetCheckpoint(Vector3 position, string puzzle)
+        {
+            CurrentPosition = position; CurrentPuzzle = puzzle;
+            session.Tell("Checkpoint reached. Earlier progress is kept.");
+        }
+        public void Respawn(string message)
+        {
+            if (session.studentConsole != null) session.studentConsole.ForceExit();
+            if (session.suitcase != null) session.suitcase.CancelHolding();
+            if (session.weights != null) session.weights.CancelHolding();
+            RespawnCount++; session.side.Teleport(CurrentPosition); session.Tell(message);
+        }
+        public void ResetCurrentPuzzle()
+        {
+            if (session.studentConsole != null) session.studentConsole.ForceExit();
+            if (session.suitcase != null) session.suitcase.CancelHolding();
+            if (session.weights != null) session.weights.CancelHolding();
+            if (interactor != null && !session.State.CompletedPuzzles.Contains(CurrentPuzzle)) interactor.CancelPlacement();
+            // Move the player to safety before moving colliders.
+            session.side.Teleport(CurrentPosition);
+            foreach (WorldLink link in links) if (link.puzzleId == CurrentPuzzle) link.ResetUnfinished();
+            if (session.projection != null) session.projection.ResetUnfinished(CurrentPuzzle);
+            session.Notify(); session.Tell("Current unfinished puzzle reset. Growth, completed puzzles and delivery are preserved.");
+        }
+    }
+}

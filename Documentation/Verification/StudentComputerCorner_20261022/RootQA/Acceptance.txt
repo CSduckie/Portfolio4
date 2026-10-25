@@ -1,0 +1,32 @@
+Level02 电脑角回归验收 — 2026-10-22（用户本地日期）
+
+结论：通过。正式 Level02 中保留原 L 型学习桌、椅子、台灯；电脑移到原两双运动鞋位置的新电脑桌，GBA 横版掌机仍是原 game_console 功能道具。两双球鞋移除，床旁拖鞋与球棒/手套保留。
+
+运行验证
+- 经 Unity MCP 安装临时 Editor 输入驱动，使用合成键鼠驱动既有 RoomMotor 与 RoomInteractor。
+- 从原始出生点步行到新桌，先检查真实视线第一命中，再按 E 拾取 game_console。
+- 沿柜前通路实际步行，分别按 E 拾取 lighter 与 baseball_bat。
+- 每次拾取均检查库存恰好一份、道具整组 Renderer 与 Collider 隐藏。
+- 走到镜前 E 入镜，TAB 返回房间，再走到镜前 E 入镜；库存持续保留，无道具重新出现。
+- Journey_20261023_000904_947.json：33/33 步，Completed；0 failure、0 resume、0 discarded step、0 respawn、0 Console error。
+- 未传送玩家、未直接授予库存、未调用交互或转场 API 绕过按键、未手动推进物理。仅 yaw/pitch 瞄准使用方向辅助。
+- Runtime_Acceptance.json：三件道具各 Owned 一次，可见 Renderer=0、活动 Collider=0，正常 Student Side 输入。
+
+视觉证据
+- ../S01_ComputerCorner_1.png：最终新电脑角全景，主代理已目视查看。
+- ../S02_StudyDesk_Preserved.png：原学习桌保留，电脑已移走。
+- 02_game_console_BeforePickup：实际站立视角下的 GBA 外形、真实 E 拾取提示。
+- 03_game_console_AfterPickup：桌上 GBA 正确隐藏。
+- 08_EnteredMirrorWithConsoleLighterBat 与 10_ReenteredMirrorInventoryPreserved：左下角三个图标各 x1，已逐张查看。
+- 本目录保存完整 10 张真实运行截图。带无 _1 后缀的模型展示 S01/S03 为显示器最后前移 10mm 前的中间图，交付引用 _1 最终图。
+
+清理与保护
+- Finish 已恢复 runInBackground、InputSystem 焦点路由并移除临时键鼠设备。
+- 正常退出 Play，通过 MCP delete_script 移除临时 RootComputerCornerQA.cs 及元数据，再编译检查。
+- FinalEditorState.json：Level02 编辑模式，dirty=false、compiling=false、missingScripts=0，QA 脚本/设备/路由均不存在或关闭。
+- FinalConsoleErrors.json：0 条 error，没有清空 Console。
+- HashesAfterQA.json：9 项原保护文件与4项此次交接的场景/预制体/源模型全部保持一致，未保存运行时库存或位置。
+- 场景 SHA256：0AE642E0A7A7977D31041892594B97C4E2B784A1BB683FFDFAC07C635C53CF4B。
+- Blender 源及导入保护另见 ../Acceptance_Results.txt 与 ../SourceQA/Unity_FinalVerification.json，35 项均通过。
+
+范围：本轮为电脑角搬迁、三物品拾取及镜子往返回归。未重跑掌机 F 小游戏或整条第一关→第二关流程；此前189步串联验收保留在 Level01To02Flow_20261022，相关玩法与2D场景未由本轮改动。

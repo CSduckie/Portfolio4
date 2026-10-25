@@ -1,0 +1,63 @@
+STUDENT ROOM / FORMAL LEVEL02 / 2026-10-22
+Read-only source audit. No Unity/Blender execution and no Assets changes performed by this audit agent.
+
+Files delivered
+00_CaptureBaseline.cs.txt: run once in Level02 Edit before art mutation; full stable-reference scene snapshot, explicit MirrorWorld/camera/gameplay/player/pickup sections, shared dependency/script/render/other-scene hashes. Writes Unity_Baseline.json and Level02_Before.unity.txt only under this folder.
+90_CompareBaseline.cs.txt: repeat capture after integration, compare protected contracts, write final snapshot/verdict and full scene delta list. Read-only Unity. Review full room-art delta list alongside source report; this is not a substitute for geometry/screenshots.
+70_RuntimeSnapshot.cs.txt: read-only fresh-Play observation; change only label per checkpoint. Includes all seven inventory/renderer/collider states, three room receiver/motion/body states, real physics penetration/support observations, deployed weights, mirror/player/view and current reachable ray target.
+71_InteractCurrentReachablePickup.cs.txt: optional API smoke, only when the real current room camera already reaches the requested available pickup; uses existing Interact. It does NOT prove the E key path. Prefer real E during production acceptance.
+All execute_code snippets are CodeDom method bodies with lambdas, no local functions; baseline/final were prepared without invoking live Unity. No source migration is embedded.
+
+Functional roots and original calibration
+Scene Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity, never Level2Test.
+_Room3D/FloorMirror root position (0,0,8.4), scale (1.4,1,1).
+Original functional child Enter the mirror: local position (0,2,0), local scale (4.8,3.7,.12), effective world aperture 6.72 x 3.70. Keep the SAME transform referenced by MirrorTransition.mirrorSurface, MirrorProjection.mirrorSurface and LabPresentation.mirrorSurfaceRenderer. Setting local width 6.72 while leaving ancestor X1.4 would be wrong.
+The shader/transition/ejection code uses local face z=-.5 and outward=-surface.forward; reorient the existing hierarchy consistently to the art mirror. Do not add an opaque imported mirror panel in front of the functional feed.
+Explorer_Room height1.75/radius.3, local view target and room camera Y1.65, CM_Room FOV65, interactionDistance3.5. Move room spawn for new layout, preserve body/camera scale and references. Scene-local groundAlignedView=true can preserve standing eye height during mirror framing without modifying shared code. It increases mirror stand-off; inspect physical free space along outward normal at entry and return.
+Keep projectionWorldScale=2.9629629 and existing side lens/CM calibration; no Level02 ordinary room projection blocks are configured. Do not transplant Childhood blockGeometryScale2 or add AdultBookProjection.
+
+Seven Acquire roots: preserve identity, item id, session, ageMask2 and required inventory
+_Room3D/GameConsole -> game_console
+_Room3D/StudentSupplies/GameLighter -> lighter
+_Room3D/StudentSupplies/BaseballBat -> baseball_bat
+_Room3D/StudentSupplies/SuitcasePickup -> suitcase
+_Room3D/StudentSupplies/WeightPickup_1 / 2 / 3 -> student_weight_1 / 2 / 3
+Suitcase room pickup is separate from the deployed 2D suitcase-platform prefab; do not replace shared gameplay prefabs with visual room art.
+StudentLevelGoal returns game_console and requires baseball_bat/lighter/suitcase before the existing Level03 transfer. Protect all prerequisites, switches, session inventory and stage transfer bindings.
+
+Safe visual attachment and collision rules
+Keep every existing functional pickup root. Attach completed visual hierarchy in Edit before entering fresh Play. Update root position and LabInteractable.homePosition together. Bind visual into the new hierarchy.
+LabInteractable.Refresh hides ALL child Renderers for acquired objects, but only toggles the ROOT GetComponent<Collider>(). Therefore use exactly one original root BoxCollider and NO visual child Collider/Rigidbody. Resize/recenter that collider to fit visual bounds and remain reachable above a support surface.
+Refresh also re-enables all child Renderers for available objects. Simply disabling the old greybox renderer is insufficient: the old greybox reappears. Replace/clear the old mesh (or remove purely visual old components with reviewed binding updates), then add final art. Do not leave invisible nonempty old meshes around weights: CarryableBlock computes ejection radius from every child MeshFilter vertex, regardless of Renderer.enabled.
+WeightInventoryController.Awake adds StudentWeightRoomPickup to the three item roots. That component creates/reuses CarryableBlock and Rigidbody and caches current root home/rotation plus all child renderer/collider defaults. Do NOT duplicate those components, add runtime children after caching, use child Rigidbody, or use nonconvex MeshCollider on dynamic weights.
+Keep weight visual mesh vertices close to their original root. Large offsets/outliers enlarge the ejection radius and can force blocked ejection/home fallback.
+LabPresentation.ApplyAge calls every ageDressing object and roomAccent renderer. Preserve valid references or explicitly replace only these room-visual arrays; deleting referenced greybox objects causes null errors. ApplyAge can reactivate an old age dressing root; hiding that root alone is not sufficient if still referenced.
+
+2D protection
+Protect entire _MirrorWorld tree, transforms, collider/physics values, switches, two route rows, six doors, five plates, two balances, grass, console zone, checkpoints, side controllers and goals.
+Side and mirror-feed UniversalAdditionalCameraData renderShadows=false, shared SideWorld_NoEffectsRenderer and unlit 2D material assets remain unchanged. Both room and 2D largely use Default layer; do not assume a directional-light layer mask automatically isolates the room. Do not change global rendering assets to implement student lighting.
+
+Minimal meaningful production runtime acceptance (fresh Level02 Play; real room and real 2D terrain)
+1. Wait normal Start/Update frames. Capture label initial using 70. All seven available pickups should be visible/reachable. Each weight has exactly one StudentWeightRoomPickup, one CarryableBlock and one root Rigidbody, initially kinematic; new visuals already present when caches were created.
+2. Walk and aim at each of seven roots, press real E once. After each acquisition, verify State.Item(id)==Owned, OwnedItems contains id once, zero active child Renderers and Colliders. Interact() returns true even for already-owned items, so its bool alone proves nothing. A screenshot/current-ray observation plus the production E path covers reachability; snippet71 only supplements functional API smoke.
+3. Face actual functional mirror, press E normally. Wait !IsTransitioning and State.Mode==Side; capture. Do not call CompleteTransition, disable transition, or grant State.Mode. Check framing/standing eye and no obstruction/vertical snap from new room.
+4. On existing real Level02 terrain, deploy a weight with B (API equivalent session.weights.TryDeploy()). Use the existing controls (or TryMoveHeld(new Vector2(1.5f,0))) to place beside the player within maxHoldDistance, then real click (API equivalent TryPlace()). Allow normal frames until IsSettled=true. No added floor, transform teleport, manual physics tick or scripted settlement. Capture.
+5. For a stronger single return, have one confirmed settled weight, one confirmed falling weight, and the third unused owned weight. Begin return with real Tab or session.EnterRoom(), then let the actual transition finish. Before commit the scene must not eject early. After commit confirmed weights return through original room roots: ItemStatus.Available, real dynamic Rigidbody.useGravity=true/isKinematic=false, visible/colliding, outward motion from mirror; deployed 2D instances removed. Unused weight remains Owned and hidden. If a weight is unconfirmed/held when returning, it is cancelled into inventory rather than ejected.
+6. Capture immediately after commit and later after natural landing on the NEW room floor. Ensure no clipping/penetration above2cm; normal floor support and small velocity/sleeping later. Do not treat a fallback to the old supply home as successful mirror ejection: compare near-mirror trajectory and outward velocity immediately after commit. Keep the mirror ejection lane and return-player location clear of art/furniture.
+7. Walk to each returned body and press E again. Each re-acquisition must hide entire new visual hierarchy and all collisions, restore one owned item, and allow reuse with B in 2D. Repeat one natural mirror roundtrip and confirm no duplicate roots, inventory entries or deployed instances. Inspect the unused weight remains finite/reusable.
+8. Capture side/mirror no-shadow settings, 2D screenshots and final room/mirror/pickup shots. Stop Play; rerun 90 in Edit to confirm Play left no authored mutations. Do not save Play-state transforms.
+
+API cautions
+GameSession.EnterSide()/EnterRoom() start the real coroutine. Calls must be separated by ordinary editor/game frames and polled; a synchronous execute_code body cannot wait for coroutine progress by spinning/sleeping the Unity thread.
+WeightInventoryController.TryDeploy/TryMoveHeld(Vector2)/TryRotateHeld(float)/TryPlace/TryRecall are production operations. TryPlace blocks further input in the same release frame; wait at least one normal frame before another input action.
+StudentWeightRoomPickup.TryEject is the internal receiver path; do not call it directly for end-to-end acceptance. GameSession.CompleteTransition triggers EjectPlacedWeights only after the normal room transition commits.
+70 only reads existing Rigidbody via GetComponent, avoiding CarryableBlock.Body initialization in Edit. Runtime snapshots observe penetration without toggling/creating colliders.
+
+Existing focused tests, no new redundant tests needed
+M2WeightRoomReturnPlayTests (formal Level02): RealTabEjectsFallingAndSettledWeightsOnlyWhenTheRoomTransitionCommits; ReturnedWeightRequiresRealEPickupBeforeBAndRepeatedRoundTripsNeverDuplicateIt; TabReturnsConfirmedWeightButKeepsUnconfirmedAndUnusedInventoryOwned; RoomReturnUnloadsTheRealPressurePlateButItsPermanentlyOpenedDoorStaysOpen; LostRoomWeightReturnsToInventoryWhenItsOriginalSupplyPositionIsBlocked; RepeatedRoomCommitDoesNotReemitOrDuplicateAnAlreadyReturnedRoomBody.
+Important fixture limit: these tests add a side test floor at Z120, disable presentation/camera/motors, shorten transitions and position a camera over pickups. Passing them validates logic but cannot certify the new production-room layout, view, reachability or support collisions.
+LevelTwoRoutePlayTests.StudentRouteKeepsItsSharedSystemsAndWiredMechanisms is useful for bindings; ReturningConsoleTransfersToAdultSceneAndKeepsInheritedInventory validates transfer but grants prerequisites directly.
+WeightInventoryPlayTests and StudentConsolePlayTests run in Level2Test fixture scenes; they do not validate new formal Level02 room geometry. LevelTwoScenePlayTests.MirrorRoundTripPreservesTheOneRemainingStudentAirJump protects shared transition state but is also a Level2Test fixture.
+
+Status
+This audit does not claim tests or runtime checks ran. Parent owns live Unity/Blender and will execute selected verification after art integration. Source geometry dimensions should be compared separately when the Student source report is available.

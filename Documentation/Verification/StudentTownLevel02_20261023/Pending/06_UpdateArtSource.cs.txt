@@ -1,0 +1,6 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required");
+string source="Documentation/Verification/StudentTownLevel02_20261023/Pending/StudentTownLevelIntegration.cs.txt";
+string target="Assets/_MirrorOfLife/Scripts/Editor/StudentTownLevelIntegration.cs";
+System.IO.File.WriteAllBytes(target,System.IO.File.ReadAllBytes(source));
+UnityEditor.AssetDatabase.ImportAsset(target,UnityEditor.ImportAssetOptions.ForceUpdate);
+return "Updated own art source only";

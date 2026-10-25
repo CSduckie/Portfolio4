@@ -1,0 +1,79 @@
+if(UnityEditor.EditorApplication.isPlaying) throw new System.Exception("Expected Edit Mode.");
+var art="Assets/_MirrorOfLife/Art/StudentRoom/BookStackWeight";
+foreach(var folder in new[]{art,art+"/Meshes",art+"/Materials"}) if(!UnityEditor.AssetDatabase.IsValidFolder(folder)) UnityEditor.AssetDatabase.CreateFolder(System.IO.Path.GetDirectoryName(folder).Replace('\\','/'),System.IO.Path.GetFileName(folder));
+var meshPath=art+"/Meshes/SM_StudentWeight_BookStack.asset";
+if(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(meshPath)!=null) throw new System.Exception("Book stack already exists; inspect before rerunning.");
+var staticPath="Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab";
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(staticPath);
+var books=source.GetComponentsInChildren<UnityEngine.Transform>(true).Where(t=>System.Text.RegularExpressions.Regex.IsMatch(t.name,@"^StudentV2_FloorTextbook_0[0-3]\.001$")).ToArray();
+if(books.Length!=4) throw new System.Exception("Expected four source books.");
+var filters=books.SelectMany(t=>t.GetComponentsInChildren<UnityEngine.MeshFilter>(true)).ToArray();
+if(filters.Length!=40 || filters.Any(f=>!f.sharedMesh.isReadable)) throw new System.Exception("Unexpected book meshes.");
+var turn=UnityEngine.Matrix4x4.Rotate(UnityEngine.Quaternion.Euler(0,90,0));
+var points=filters.SelectMany(f=>f.sharedMesh.vertices.Select(v=>(turn*f.transform.localToWorldMatrix).MultiplyPoint3x4(v))).ToArray();
+var bounds=new UnityEngine.Bounds(points[0],UnityEngine.Vector3.zero);foreach(var p in points)bounds.Encapsulate(p);
+var size=bounds.size;
+var targetSize=new UnityEngine.Vector3(.52f,.22f,.22f);
+var fit=UnityEngine.Matrix4x4.Translate(new UnityEngine.Vector3(0,.11f,0))*UnityEngine.Matrix4x4.Scale(new UnityEngine.Vector3(targetSize.x/size.x,targetSize.y/size.y,targetSize.z/size.z))*UnityEngine.Matrix4x4.Translate(-bounds.center);
+var materialList=new System.Collections.Generic.List<UnityEngine.Material>();
+var groups=new System.Collections.Generic.Dictionary<UnityEngine.Material,System.Collections.Generic.List<UnityEngine.CombineInstance>>();
+foreach(var filter in filters){
+ var renderer=filter.GetComponent<UnityEngine.MeshRenderer>();
+ for(int s=0;s<filter.sharedMesh.subMeshCount;s++){
+  var material=renderer.sharedMaterials[s];if(material==null)throw new System.Exception("Source material missing.");
+  if(!groups.ContainsKey(material)){materialList.Add(material);groups[material]=new System.Collections.Generic.List<UnityEngine.CombineInstance>();}
+  groups[material].Add(new UnityEngine.CombineInstance{mesh=filter.sharedMesh,subMeshIndex=s,transform=fit*turn*filter.transform.localToWorldMatrix});
+ }
+}
+var temporary=new System.Collections.Generic.List<UnityEngine.Mesh>();
+var finalInstances=new System.Collections.Generic.List<UnityEngine.CombineInstance>();
+foreach(var material in materialList){var mesh=new UnityEngine.Mesh();mesh.CombineMeshes(groups[material].ToArray(),true,true);temporary.Add(mesh);finalInstances.Add(new UnityEngine.CombineInstance{mesh=mesh,subMeshIndex=0,transform=UnityEngine.Matrix4x4.identity});}
+var canonical=new UnityEngine.Mesh();canonical.name="SM_StudentWeight_BookStack";canonical.CombineMeshes(finalInstances.ToArray(),false,true);canonical.RecalculateBounds();
+UnityEditor.AssetDatabase.CreateAsset(canonical,meshPath);
+foreach(var mesh in temporary) UnityEngine.Object.DestroyImmediate(mesh);
+var rotated=UnityEngine.Object.Instantiate(canonical);rotated.name="SM_StudentWeight_BookStack_FBXAxes";
+var axis=UnityEngine.Quaternion.Euler(-90,0,0);rotated.vertices=canonical.vertices.Select(v=>axis*v).ToArray();rotated.normals=canonical.normals.Select(n=>axis*n).ToArray();rotated.RecalculateBounds();
+UnityEditor.AssetDatabase.CreateAsset(rotated,art+"/Meshes/SM_StudentWeight_BookStack_FBXAxes.asset");
+var side=UnityEngine.Object.Instantiate(canonical);side.name="SM_StudentWeight_BookStack_2D";side.vertices=canonical.vertices.Select(v=>new UnityEngine.Vector3(v.x/.52f,(v.y-.11f)/.22f,v.z/.22f)).ToArray();side.RecalculateNormals();side.RecalculateBounds();
+UnityEditor.AssetDatabase.CreateAsset(side,art+"/Meshes/SM_StudentWeight_BookStack_2D.asset");
+var unlit=UnityEngine.Shader.Find("Universal Render Pipeline/Unlit");if(unlit==null||!unlit.isSupported)throw new System.Exception("URP Unlit unavailable.");
+var sideMaterials=new System.Collections.Generic.List<UnityEngine.Material>();
+for(int i=0;i<materialList.Count;i++){
+ var original=materialList[i];var m=new UnityEngine.Material(unlit);m.name="M_WeightBookStack_2D_"+original.name;
+ m.SetColor("_BaseColor",original.HasProperty("_BaseColor")?original.GetColor("_BaseColor"):original.color);
+ if(original.HasProperty("_BaseMap")&&original.GetTexture("_BaseMap")!=null)m.SetTexture("_BaseMap",original.GetTexture("_BaseMap"));m.enableInstancing=true;
+ UnityEditor.AssetDatabase.CreateAsset(m,art+"/Materials/"+m.name+".mat");sideMaterials.Add(m);
+}
+var visual=new UnityEngine.GameObject("PF_StudentWeight_BookStack_Visual");
+try{visual.AddComponent<UnityEngine.MeshFilter>().sharedMesh=canonical;visual.AddComponent<UnityEngine.MeshRenderer>().sharedMaterials=materialList.ToArray();UnityEditor.PrefabUtility.SaveAsPrefabAsset(visual,"Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentVisuals/PF_StudentWeight_BookStack_Visual.prefab");}
+finally{UnityEngine.Object.DestroyImmediate(visual);}
+for(int i=1;i<=3;i++){
+ var path="Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentVisuals/PF_StudentVisual_student_weight_"+i+".prefab";
+ var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+ try{
+  var renderers=root.GetComponentsInChildren<UnityEngine.MeshRenderer>(true);if(renderers.Length!=1)throw new System.Exception("Unexpected pickup visual renderers.");
+  var renderer=renderers[0];var filter=renderer.GetComponent<UnityEngine.MeshFilter>();
+  if(UnityEngine.Quaternion.Angle(renderer.transform.rotation,UnityEngine.Quaternion.Euler(90,0,0))>.001f)throw new System.Exception("Unexpected FBX visual axes.");
+  filter.sharedMesh=rotated;renderer.sharedMaterials=materialList.ToArray();
+  UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(filter);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+  bool saved;UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path,out saved);if(!saved)throw new System.Exception("Pickup save failed.");
+ }finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+}
+var portablePath="Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_PortableWeight.prefab";
+var portableRoot=UnityEditor.PrefabUtility.LoadPrefabContents(portablePath);
+try{
+ var body=portableRoot.transform.Find("WeightBody");body.GetComponent<UnityEngine.MeshFilter>().sharedMesh=side;var renderer=body.GetComponent<UnityEngine.MeshRenderer>();renderer.sharedMaterials=sideMaterials.ToArray();renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;body.localScale=new UnityEngine.Vector3(.96f,.52f,.44f);
+ var box=portableRoot.GetComponent<UnityEngine.BoxCollider>();if(box.size!=new UnityEngine.Vector3(.96f,.52f,1.12f))throw new System.Exception("Unexpected collider dimensions.");
+ bool saved;UnityEditor.PrefabUtility.SaveAsPrefabAsset(portableRoot,portablePath,out saved);if(!saved)throw new System.Exception("Portable save failed.");
+}finally{UnityEditor.PrefabUtility.UnloadPrefabContents(portableRoot);}
+var room=UnityEditor.PrefabUtility.LoadPrefabContents(staticPath);
+int removedRenderers=0,removedColliders=0;
+try{
+ var violin=room.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name=="StudentV2_Aged_ViolinCase_Root.001");
+ if(violin.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Length!=0)throw new System.Exception("Unexpected violin behaviour.");
+ removedRenderers=violin.GetComponentsInChildren<UnityEngine.Renderer>(true).Length;removedColliders=violin.GetComponentsInChildren<UnityEngine.Collider>(true).Length;
+ violin.gameObject.SetActive(false);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(violin.gameObject);
+ bool saved;UnityEditor.PrefabUtility.SaveAsPrefabAsset(room,staticPath,out saved);if(!saved)throw new System.Exception("Room save failed.");
+}finally{UnityEditor.PrefabUtility.UnloadPrefabContents(room);}
+UnityEditor.AssetDatabase.SaveAssets();
+return new Newtonsoft.Json.Linq.JObject{["bookCount"]=books.Length,["sourceMeshes"]=filters.Length,["combinedVertices"]=canonical.vertexCount,["materials"]=materialList.Count,["size3D"]=new Newtonsoft.Json.Linq.JArray(canonical.bounds.size.x,canonical.bounds.size.y,canonical.bounds.size.z),["violinRenderersRemoved"]=removedRenderers,["violinCollidersRemoved"]=removedColliders,["activeScene"]=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,["sceneDirty"]=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty}.ToString();

@@ -1,0 +1,31 @@
+Level1TestScene 第一阶段：参照 Level02 的人物与镜面安装高度
+
+结果：完成。Level1TestScene 已保存、Edit Mode、scene dirty=false。Level02 源场景 SHA256 前后完全相同，见 Level02_SourceHash.txt。
+
+最终数值（单位：米）
+- CharacterController height=1.75, centerY=.875, radius=.3, skinWidth=.08, stepOffset=.2, slopeLimit=45，和 Level02 一致。
+- ViewTarget_Cinemachine localY=1.65；房间 Camera/CM FOV=65，near=.05，far=40。
+- 平地真实落稳眼高：两关均为完成地坪以上1.73。Level02 初始序列化 spawn 眼高1.70仅是初始值，不能作为稳定眼高标准。
+- Level1 地坪Y=.015，保存的rootY=.095000446、eyeY=1.74500036。
+- 功能镜面、homePosition、可见镜框同步下移.215；中心worldY=2.01500082，即地坪以上2.0。
+- 有效孔径保持6.72×3.70，镜面下沿实测地坪以上.1500007。父物体scale保持1；没有再乘Level02父物体1.4倍。
+
+运行验证
+- Level02 平地参考：在无遮挡地面调用现有GroundedEyePosition/AdoptViewPose，并等待运行后稳定为eye1.72999978，grounded=true。见Level02_SettledReference.json。
+- Level02 镜面返回eye1.74719632，附近FloorGuide_3碰撞体顶面Y=.022；仅在Play临时禁用该条并再次落地解算，同一XZ眼高回到1.7299999，随后恢复。说明该差异来自装饰条支撑，非人物或镜面参数差异。Level02未保存任何修改。
+- Level1最终版本完成Room→Side→Room；返回eye1.74499989，距地1.72999978，grounded=true，pitch=0，Camera与view一致。见Level1TestScene_RuntimeParity.json。
+- Side camera orthographicSize=5.600004、projectionWorldScale=2.962964、blockGeometryScale=2保持。2D地形、人物、投影物体、积木尺寸配置没有改动；本轮未重新走完整关卡。
+- 15个家具动画交互组件保留。琴盒IsConfigured=true，运行中真实TryInteract处理器打开和关闭均成功；此项没有模拟E键射线输入。
+- 实际Play GameView截图Parity_Room_GameView.png确认房间白天光影、镜面、视点。灯光扩房复核单独见Lighting_Review.txt。
+- 最终Unity控制台错误0、警告0。
+
+持久化与回归防护
+- 只读场景diff审查：948个序列化对象数量不变，仅5个对象块变化，均为3D人物/视点/功能镜面及模型挂架位置；2D、灯光、其他家具无意外变化。
+- ChildhoodRoomModelIntegration新增完成地坪安装高度检查；导入模型和功能镜面的下沿都必须为地坪+.15（容差.005）。
+- 已编译并通过reflection检查：正确安装通过；临时恢复旧模型高度+ .215被明确拒绝；恢复正确位置后再次通过。未运行整房Integrate/Prepare/Binder。
+
+第二阶段建模交接
+- 当前Unity有效孔径与安装高度已完成。当前导入美术外框仍7.00×3.98；建模源已准备7.14×4.00，需要第二阶段整包同步。
+- 建模源中新床2.30×2.70、PS修复与child/template统一版本尚未写入Unity Assets，等待统筹正式第二阶段。
+- 导入新FBX后复核Mirror_WallMount.001已有场景安装高度override：目标是绝对worldY2.015，不是再减.215。归一override后再核验镜面中心、下沿、孔径和frame。
+- 房间/家具后续若缩放或移动，应同步对应灯位、天空底板和局部Volume覆盖，并保护2D及所有既有玩法。

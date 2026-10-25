@@ -1,0 +1,24 @@
+// Root runs after independent drawer integration. Updates only the existing functional GBA root pose and home.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity") throw new System.InvalidOperationException("Require formal Level02 Edit Mode.");
+var layout = UnityEngine.JsonUtility.FromJson<MirrorOfLife.Editor.StudentRoomModelIntegration.Layout>(System.IO.File.ReadAllText("Assets/_MirrorOfLife/Art/StudentRoom/Room_Layout.json"));
+var spec = layout.pickups.Single(p => p.itemId == "game_console");
+var prop = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MirrorOfLife.LabInteractable>(true)).Single(p => p.kind == MirrorOfLife.InteractionKind.Acquire && p.itemId == "game_console");
+var collider = prop.GetComponent<UnityEngine.BoxCollider>();
+if (collider == null) throw new System.InvalidOperationException("Expected original GBA BoxCollider.");
+string colliderBefore = UnityEditor.EditorJsonUtility.ToJson(collider);
+UnityEditor.Undo.RecordObjects(new UnityEngine.Object[]{prop, prop.transform}, "Lay original GBA flat on cabinet shelf");
+prop.transform.SetPositionAndRotation(spec.positionUnity, spec.rotationUnity);
+prop.homePosition = spec.positionUnity;
+UnityEditor.EditorUtility.SetDirty(prop); UnityEditor.EditorUtility.SetDirty(prop.transform);
+UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(prop); UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(prop.transform);
+UnityEngine.Physics.SyncTransforms();
+if(colliderBefore != UnityEditor.EditorJsonUtility.ToJson(collider)) throw new System.InvalidOperationException("GBA local collider changed.");
+var renderers = prop.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.enabled && r.gameObject.activeInHierarchy).ToArray();
+var bounds = renderers[0].bounds;
+foreach(var renderer in renderers.Skip(1)) bounds.Encapsulate(renderer.bounds);
+if(UnityEngine.Vector3.Distance(bounds.min,new UnityEngine.Vector3(-4.29320383f,.49999997f,-.519999981f))>.0005f || UnityEngine.Vector3.Distance(bounds.max,new UnityEngine.Vector3(-4.119999886f,.560815573f,-.200000033f))>.0005f) throw new System.InvalidOperationException("Flat GBA bounds mismatch.");
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+var report = new { itemId=prop.itemId,position=new[]{prop.transform.position.x,prop.transform.position.y,prop.transform.position.z}, rotation=new[]{prop.transform.rotation.x,prop.transform.rotation.y,prop.transform.rotation.z,prop.transform.rotation.w},localColliderUnchanged=true,worldMinimum=new[]{bounds.min.x,bounds.min.y,bounds.min.z},worldMaximum=new[]{bounds.max.x,bounds.max.y,bounds.max.z}};
+System.IO.File.WriteAllText("Documentation/Verification/StudentComputerDrawer_20261022/FlatGBA_Integration.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

@@ -1,0 +1,59 @@
+Level03 成人房间 Unity 接入准备 — 2026-10-23
+
+状态
+仅完成只读分析和 Documentation 草稿。没有操作 Unity/Blender，没有修改 Assets、场景、导入设置或运行编译/测试。
+本次离线完整读取 Integration_Audit.txt、Scene_Baseline_Hierarchy.json、Level03.Before.unity.txt、StudentRoomModelIntegration.cs，并核查当前模型目录。
+当前没有 ArtSource/AdultRoom、Assets/_MirrorOfLife/Art/AdultRoom；尚无可接入成人 FBX/manifest。不得将这份准备报告写成“模型已交付/接入完成”。
+解析原始场景 1188 个 YAML 文档、292 个 Transform；原始层级 JSON 一并完整读取。SavedAdultBindings.json 记录五道具、书的两个几何子节点、镜根/镜面、Systems 的序列化组件与稳定 fileID。含 stripped prefab 的对象明确标作未展开，不能替代实时完整保护快照。
+运行离线提取时，当前 Level03 SHA256 与 Level03.Before.unity.txt 相同。
+
+草稿文件
+1. AdultRoomImportPreflight.cs.txt：Editor C# 只读预检。无导入/修改/保存接口；没有成人 manifest/FBX 时明确失败。未安装到 Assets，未编译。
+2. Manifest_Contract.txt：最小交接字段和语义。字段可以与 Blender 最终实际导出做一次明确适配，不要求建模方凭空创建本报告中不存在的模型名称。
+3. Read-SavedAdultBindings.ps1：只读解析源文件，在本 Pending/Integration 写 SavedAdultBindings.json。已执行成功。
+4. SavedAdultBindings.json：源级证据，不是 Editor 实时验证或 Play 测试证据。
+
+真实成人绑定（所有原 root/fileID/组件/引用保持）
+_Room3D/AdultSupplies/MousePickup            mouse             Acquire  ageMask 4
+_Room3D/AdultSupplies/WorkDocuments          work_documents    Acquire  ageMask 4，requiredItemId=suitcase
+_Room3D/StudentSupplies/SuitcasePickup       suitcase          Acquire  ageMask 4，保留 AdultSuitcasePickup.owner/session
+_Room3D/BookProjector_Climb                  adult_book_climb  Move/book + CarryableBlock + BookProjectionSource
+_Room3D/BookProjector_Islands                adult_book_islands Move/book + CarryableBlock + BookProjectionSource
+StudentSupplies 的名称虽来自学生阶段，但成人唯一 3D 箱子仍在其中，绝不关闭/清空整个父组。其余旧学生道具保持 inactive。
+两本书只换材质；原 MeshFilter、unit cube、TRS、root BoxCollider 全留。BookProjector_Islands/Book local X=-0.222 保留。Climb/Book local X=0。
+书投影和抛出半径读取真实 MeshFilter 顶点；Renderer.enabled=false 不能作为绕过几何影响的办法，也不能在书下面额外挂封皮/页签网格。
+MirrorProjection.blocks 仍是这两本原书，2D WorkSuitcase_Inventory 独立保留 inactive。
+
+接入边界
+允许：新 AdultRoom 材质/模型；新 Prefabs/Rooms/Adult 预制体；_Room3D 下独立成人美术容器；明确静态结构的碰撞；三个 Acquire 根下面经过审核的视觉子树替换及 LabInteractable.visual 引用；两本原书 Renderer 的独立成人材质。
+不允许：更换或重建上述五个功能根、碰撞/脚本身份；修改两本书几何/放大率；改 _MirrorWorld、_Systems、库存、场景目标、相机/Cinemachine、中文 UI、RenderSettings、灯光资产及 Level01/02/04。房间灯光若未来需要更新，应单独列入审核范围。
+任何道具 relocation（若新布局确实需要）：先按真实 manifest 列出原/new world pose 及 LabInteractable.homePosition 的逐项差异；由 root 审查后作为有限例外实施，不能自动归零/“校准”全部道具。不是额外向用户申请权限的要求。
+镜根 position(0,0,8.4)、scale(1.4,1,1)，功能面 local position(0,2,0)、scale(4.8,3.7,.12)，有效宽高6.72×3.70 全保留。角色 spawn(0,.05,-2.25) 全保留；镜前摆放和退出空间不得塞入家具。
+
+StudentRoomModelIntegration 可复用的局部实现
+- 导入器 preserveHierarchy/bakeAxisConversion/isReadable，关闭 static FBX 的动画/灯光/相机/自动碰撞。
+- PreviewScene 中制作独立预制体、精确 exportPath 解析、按真实 mesh vertices 核对范围。
+- 新资源独立材质映射，Shared Child/Student 材质只读。
+- Undo 组覆盖场景变更；成功后由 root 校验再保存。
+不要调用其 Integrate/ReplacePickup/BuildRoomPrefab/PrepareMaterials：会把镜面和玩家移到 Level02 坐标，重置镜面 parent scale，改变拾取碰撞、清空 presentation 引用，并使用学生材质/窗口规则。
+不要运行任何旧整关 Builder、AdultBookSceneMigration 或 LevelThreeInventoryRevision。
+
+具体旧灰盒处理
+先枚举精确目标（Floor、四墙、两桌、FloorGuide_*、AgeAccent、相应标签、Dressing_* 的具体视觉叶节点、旧镜框装饰）。逐个确认没有玩法 MonoBehaviour 或外部功能对象后再处置，不按 _Room3D 全树删除，也不按任意名称包含“Book/Student”等模糊匹配。
+LabPresentation.ApplyAge 每次会调用 ageDressing[i].SetActive(...)。因此仅关闭 Dressing_Adult 父对象会在 Play 再出现。保留原 presentation 数组与父对象，隐藏/清空其具体 MemoryBlock_* 叶节点的 Renderer 和 Collider；同样保留 roomAccents 引用对象，不能产生空引用。美术替换不需要重写 LabPresentation。
+Acquire.Refresh 会重新启用后代 Renderer。旧 MousePickup/Body、WorkDocuments/Body、SuitcasePickup/Shell/Handle 可以清空 MeshFilter.sharedMesh 和材质或仅删除经过引用审查的纯视觉子树，不能只设置 renderer.enabled=false。新视觉不带 Collider/Rigidbody/MonoBehaviour；原根 Collider 保留其原中心和大小。
+新增静态碰撞需准确支持现有书本和鼠标/资料所在桌面；旧 Floor/Wall Collider 仅在新地面、墙体、窗洞屏障验证通过后关闭，避免重复表面或掉出房间。不要给纸张/微小杂物添加大量阻挡。
+
+root 后续 Unity MCP 操作顺序
+1. 重新读取编辑器 active scene / Play / compile / dirty 状态，确认单一实时写入者；若状态或内容变化，先记录，再决定是否更新基线，绝不覆盖原基线。
+2. 在当前正式 Level03 记录全 _MirrorWorld、_Systems、所有相机、五根、两书实际顶点、镜面、角色、presentation 的组件与稳定引用快照；同时保护其他场景、runtime、Data、shared材质/管线/旧预制体文件哈希。先保留当前已知测试基线。
+3. 等 Blender 实际 source/FBX/material/layout/animation manifest 到位；逐项检查源坐标、全对象、显隐、可移动部分、Collider政策和三拾取物视觉；禁止猜名称后直接接入。
+4. 审查/适配只读预检。只在 root 控制 MCP 时把最终确认脚本放进 Editor 文件夹，刷新并等待 compile/Console 无错误。新成人模型 importer 设置仅作用新资产，不能对 Student/Child 模型重导入。
+5. 用预检核对 FBX 路径、完整 object 清单和实际顶点界限；所有材料都有明确 remap，镜面预览排除。家具动画独立由交互 agent 按最终 manifest 绑定。
+6. PreviewScene 创建成人静态/道具视觉 prefab。真实场景一次 Undo 组：加成人美术、三个纯视觉接入、两书仅材质、精确退役旧灰盒叶节点。不移动镜头、镜面或原五物品。
+7. 对比完整保护快照和磁盘 hashes；检查精确原根唯一、无第二箱子、旧学生工具仍 inactive、碰撞支持、镜面可见和进退通道。
+8. 运行 root/QA 选择的现有成人测试；实际 E 拾取、柜门/抽屉、镜子来回、两书搬放/取消/重拾/投影、鼠标、资料与箱子门槛、到第四关 iris 转场；每个阶段保存证据，不能把离线分析或白盒测试叫作完整人工通关。
+9. 保存 Level03；退出 Play 后再次只读保护比较，Console 检查，记录接入资产清单与例外。保持 Level03 在 Edit Mode 给用户验收。
+
+阻塞依赖
+成人模型实际交付尚未发生；无真实对象名和动画条目可安全绑定。预检草稿只是接入准备，不能替代实际导出核对、保护快照和 Play 验收。

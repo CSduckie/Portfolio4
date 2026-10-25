@@ -1,0 +1,91 @@
+Adult room revision 4: incremental acceptance preparation
+Prepared offline; this agent did not call Unity/Blender or change Assets.
+
+Root installation through Unity MCP
+  Source draft: AdultCornerVerification.cs.txt
+  Independent class: MirrorOfLife.Editor.AdultCornerVerification
+  Suggested target: Assets/_MirrorOfLife/Scripts/Editor/Verification/AdultCornerVerification.cs
+  Dependencies: accepted AdultRoomTemplateVerification.Capture (private/read-only),
+    AdultRoomCornerIntegration.ValidateGeometry (private/read-only),
+    AdultCornerFurnitureProbe.Validate (public; temporary preview-scene copies only).
+  Before saved result:
+    return MirrorOfLife.Editor.AdultCornerVerification.ValidateCurrent(false);
+  After saved formal Level03 and finished Play:
+    return MirrorOfLife.Editor.AdultCornerVerification.ValidateCurrent(true);
+  It creates Rev4_Core_Current|Saved.json and Rev4_Protection_Current|Saved.json here.
+  Existing source/freeze/baseline files are never overwritten. Run only in idle Edit Mode.
+  The draft is source-reviewed, not Unity-compiled by this agent. Root owns compilation.
+
+Baseline chain
+  Rev3_BeforeCore.json: fresh 5519-record actual scene captured before this import.
+  TemplateCore_Saved.json: accepted revision-3 evidence, hash-pinned.
+  Core_Baseline.json: original 1356-record graybox evidence, hash-pinned.
+  The revision-3 accepted scene was AB19E2FE596B0079AF51D225299BDD002F12ED33A376ACBA78C302BB7FE86F47.
+  No old revision-3 Prepare/Rebuild/ValidateCurrent(policy) operation is called.
+
+Allowed gameplay changes only
+  _Room3D/BookProjector_Climb: world/local position and LabInteractable.homePosition -> (-5.6,.842,-.29)
+  _Room3D/BookProjector_Islands: -> (-4.4,.842,-.29)
+  _Room3D/AdultSupplies/MousePickup: -> (-5.515,1.04,5.59)
+  _Room3D/AdultSupplies/WorkDocuments: -> (-5.515,1,7.69)
+  _Room3D/StudentSupplies/SuitcasePickup retains its (-3.85,.45,7.03) root/home/scale.
+    Existing original BoxCollider only: center=(0,.04,0), size=(.505,.98,.354).
+    Same GameObject/component global IDs, flags, enabled state, trigger state and all other fields.
+  The two existing drawer wrappers change position to the exact frozen closed endpoints.
+    Lower=(-4.0249991417,.3050000072,7.8299999237)
+    Upper=(-4.0249991417,.6750000119,7.8299999237)
+    Their orientation, scale, AssetRoot/Motion transforms, interaction components and bindings remain protected.
+  Descendant world positions must equal their old position plus the one approved parent translation.
+  The original two Book mesh/collider/scale/child offset/material records remain exact.
+
+Art updates
+  Only StaticRoom/Model and the three existing AdultVisual/Model descendants may adopt local TRS
+  and sharedMesh references from their exact frozen FBX hierarchy paths.
+  Existing object/component identity, materials, renderer flags/layer masks, collider flags and
+  references other than those exact Mesh references remain protected. No replacement subtree allowed.
+  Every current source transform is checked against the imported frozen FBX, and every static mesh
+  has manifest vertex-bounds/collider policy checks. Canonical 4 static/pickup prefabs get the same geometry checks.
+  Furniture uses the independent final probe: exact mesh refs in scene/assembly/part prefabs,
+  original retained animation clips against imported channels, final wrapper positions and endpoints.
+  No broad furniture-mesh exception is enabled. If reimport changes the Mesh localFileIDs, first report
+  the exact changed references and obtain root's bounded rebind review; do not suppress failure.
+
+Files
+  Eleven input files must match frozen SHA, including source and imported Assets copies.
+  All other old protected file hashes must match, except exactly four static/pickup prefabs and
+  three drawer/assembly prefabs whose intended fields are updated by integration/furniture tools.
+  Their changed hashes are explicitly reported; they still require the integration/furniture
+  minimum-write evidence as well as the canonical-prefab geometry/motion checks above.
+  This validator does not claim a full YAML semantic proof of every possible prefab override.
+  Door prefabs, all meta files/GUIDs, 57 materials, 16 clips/4 controllers, Runtime/Data/other scenes
+  and ProjectSettings are protected. A newly introduced runtime/data/scene dependency fails.
+  If Unity itself changes an FBX importer metadata table, report its exact field delta before
+  defining a narrow metadata exception; this draft intentionally does not blanket-ignore .fbx.meta.
+
+Camera and saved state
+  The fresh baseline already has CM_Room's live exact Follow-derived position z=1.
+  No new spawn/camera exception is allowed. All camera component/pose records compare directly.
+  Saved CM_Room Transform fileID3364004969250127145 must match the rev3 backup YAML block verbatim
+  after newline normalization (saved z=-2.25 remains untouched). Runtime-derived output is not saved over it.
+  RenderSettings, saved render/lightmap settings, _AdultRoomLighting, mirror and all 2D content stay exact.
+
+Minimum real-input scope for root, after static checks
+  Use the standing points in Approach_Points_Rev4.json, measured with the actual CharacterController
+  and actual eye transform. Query original target Collider.bounds.center, not decorative FBX bounds.
+  1. Walk from spawn along the central corridor to each new table approach point. Confirm no desk/chair
+     or open drawer blocks the route. If setup uses a teleport, label it; do not call it a full walking route.
+  2. Aim at each lower and upper drawer collider and press the production E input separately; close again.
+     Both use their old .4m world +X travel. Confirm no interaction distance or animator edits were needed.
+  3. Real E for mouse/documents/suitcase. Confirm actual source item is hidden once, inventory increments
+     exactly once, repeat E cannot duplicate. Oversized suitcase keeps its original functional root identity.
+  4. Both books: actual E pickup, C cancel/re-pick, grid placement and 90-degree rotation where applicable;
+     preserve the Islands mesh offset. Inspect the real projection/collider, then store.
+  5. Actual E mirror enter, TAB return/ejection, then re-enter. Camera/iris remain unmodified.
+  6. No need to repeat unaffected full 3->4 route solely for this placement change. If performed via
+     explicit boss state plus exit teleport, describe that scoped trigger/iris check accurately.
+
+Evidence boundaries
+  Offline manifest/FBX geometry checks establish candidate clearance only.
+  Static MCP ray/capsule checks establish actual imported collider reachability only.
+  Neither proves actual locomotion, production input, animation/ownership, or successful Play interaction.
+  Stop and report any failure. Do not change production distance, collider flags or book geometry to make tests pass.

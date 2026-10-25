@@ -1,0 +1,233 @@
+        /// <summary>Updates only declared decorative meshes in the two existing drawer prefabs.</summary>
+        public static string SyncContents(string reviewedManifestSha256, string reviewedLowerModelSha256, string reviewedUpperModelSha256)
+        {
+            Require(!EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling &&
+                !EditorApplication.isUpdating, "Use idle Edit Mode after compilation/import.");
+            var scene = SceneManager.GetActiveScene();
+            Require(scene.IsValid() && scene.isLoaded && scene.path == StudentRoomModelIntegration.ScenePath && !scene.isDirty,
+                "Save and review formal Level02 before contents sync. This method never saves or switches scenes.");
+            RequireReviewedFile(ManifestPath, reviewedManifestSha256);
+            var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(ManifestPath));
+            Require(manifest != null && manifest.schemaVersion == 1 && manifest.drawers != null && manifest.drawers.Length == 2 &&
+                manifest.drawers.All(d => d != null) && manifest.drawers.Select(d => d.id).OrderBy(x => x)
+                .SequenceEqual(new[] { "Drawer_Lower", "Drawer_Upper" }), "Expected the two reviewed drawers.");
+            foreach (var spec in manifest.drawers)
+            {
+                ValidateSpec(spec);
+                Require(spec.model == "Models/" + spec.id + ".fbx" && spec.motionPath == "AssetRoot/Motion",
+                    "Contents sync only accepts the existing dedicated models and hierarchy.");
+                RequireReviewedFile(Art + "/" + spec.model,
+                    spec.id == "Drawer_Lower" ? reviewedLowerModelSha256 : reviewedUpperModelSha256);
+            }
+            var room = scene.GetRootGameObjects().Single(r => r.name == "_Room3D").transform;
+            var container = room.Find(StudentRoomModelIntegration.RoomRootName + "/" + ContainerName);
+            Require(container != null && container.childCount == 2, "Missing the existing two drawer instances.");
+            foreach (var spec in manifest.drawers)
+            {
+                var instance = container.Find(spec.id);
+                Require(instance != null && PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(instance.gameObject) == PrefabPath(spec.id),
+                    "Unexpected scene drawer prefab binding: " + spec.id);
+            }
+            // Importing these reviewed FBXs is the only model operation. No clips, controllers or scene roots are rebuilt.
+            var protectedFiles = Directory.GetFiles(Package, "*", SearchOption.AllDirectories)
+                .ToDictionary(p => p, p => File.ReadAllBytes(p));
+            var materials = ExistingMaterials();
+            var materialBefore = materials.Values.Distinct().ToDictionary(m => m, m => EditorJsonUtility.ToJson(m));
+            foreach (var spec in manifest.drawers) PrepareModel(Art + "/" + spec.model, materials);
+            var loaded = new List<GameObject>();
+            var changed = new List<string>();
+            var reports = new List<ContentsReport>();
+            var backups = manifest.drawers.ToDictionary(d => PrefabPath(d.id), d => File.ReadAllBytes(PrefabPath(d.id)));
+            var identityBefore = manifest.drawers.ToDictionary(d => d.id, d => OriginalAssetIdentities(d));
+            try
+            {
+                // Stage both updates and all validation before saving either prefab.
+                foreach (var spec in manifest.drawers)
+                {
+                    var prefab = PrefabUtility.LoadPrefabContents(PrefabPath(spec.id)); loaded.Add(prefab);
+                    var motion = prefab.transform.Find("AssetRoot/Motion");
+                    Require(motion != null, "Existing prefab Motion is missing: " + spec.id);
+                    var source = AssetDatabase.LoadAssetAtPath<GameObject>(Art + "/" + spec.model);
+                    var sourceMotion = source.transform.Find(spec.motionPath);
+                    Require(sourceMotion != null && SameRootFrame(sourceMotion.parent, motion.parent) && SameLocalPose(sourceMotion, motion),
+                        "Reviewed model changed the existing AssetRoot/Motion frame: " + spec.id);
+                    var sourceMeshes = source.GetComponentsInChildren<MeshFilter>(true);
+                    Require(sourceMeshes.Length == spec.objects.Length && sourceMotion.GetComponentsInChildren<MeshFilter>(true).Length == sourceMeshes.Length,
+                        "Imported model mesh count/hierarchy differs from manifest: " + spec.id);
+                    var originalPaths = OriginalObjects(spec).Select(o => o.exportPath).ToArray();
+                    var existingPaths = motion.GetComponentsInChildren<MeshFilter>(true)
+                        .Select(m => "AssetRoot/" + AnimationUtility.CalculateTransformPath(m.transform, motion.parent)).ToArray();
+                    Require(existingPaths.All(p => spec.objects.Any(o => o.exportPath == p)) &&
+                        originalPaths.All(p => existingPaths.Contains(p)), "Existing meshes were removed or are not in the reviewed manifest.");
+                    var protectedObjects = prefab.GetComponentsInChildren<Transform>(true)
+                        .Where(t => t == prefab.transform || t == motion.parent || originalPaths.Contains(AnimationUtility.CalculateTransformPath(t, prefab.transform)))
+                        .SelectMany(t => new Object[] { t.gameObject }.Concat(t.GetComponents<Component>().Cast<Object>()))
+                        .Concat(new Object[] { motion.gameObject }).Concat(motion.GetComponents<Component>().Where(c => !(c is Transform)).Cast<Object>())
+                        .ToDictionary(o => o, o => EditorJsonUtility.ToJson(o));
+                    ValidateExistingInteraction(prefab, motion);
+                    int added = 0, updated = 0;
+                    foreach (var declaration in spec.objects)
+                    {
+                        var sourceNode = source.transform.Find(declaration.exportPath);
+                        Require(sourceNode != null && sourceNode.parent == sourceMotion && sourceNode.childCount == 0,
+                            "Contents sync expects direct leaf meshes under Motion: " + declaration.exportPath);
+                        var sourceFilter = sourceNode.GetComponent<MeshFilter>();
+                        var sourceRenderer = sourceNode.GetComponent<MeshRenderer>();
+                        Require(sourceFilter != null && sourceFilter.sharedMesh != null && sourceRenderer != null &&
+                            sourceNode.GetComponents<Component>().All(c => c is Transform || c is MeshFilter || c is MeshRenderer),
+                            "Unexpected imported component on declared mesh: " + declaration.exportPath);
+                        Require(sourceRenderer.sharedMaterials.All(m => m != null && materials.Values.Contains(m)), "Unreviewed content material.");
+                        var destination = prefab.transform.Find(declaration.exportPath);
+                        if (originalPaths.Contains(declaration.exportPath))
+                        {
+                            Require(destination != null && SameLocalPose(sourceNode, destination) &&
+                                destination.GetComponent<MeshFilter>().sharedMesh == sourceFilter.sharedMesh &&
+                                destination.GetComponent<MeshRenderer>().sharedMaterials.SequenceEqual(sourceRenderer.sharedMaterials),
+                                "Reviewed FBX changed the existing drawer structure/refs: " + declaration.sourceName);
+                            var colliders = destination.GetComponents<Collider>();
+                            Require(declaration.collider == "mesh" ? colliders.Length == 1 && colliders[0] is MeshCollider &&
+                                ((MeshCollider)colliders[0]).sharedMesh == sourceFilter.sharedMesh && !((MeshCollider)colliders[0]).convex && !colliders[0].isTrigger
+                                : colliders.Length == 0, "Existing drawer collider contract differs: " + declaration.sourceName);
+                            continue;
+                        }
+                        Require(declaration.collider == "none", "Decorative contents cannot add colliders.");
+                        if (destination == null)
+                        {
+                            destination = new GameObject(declaration.exportName, typeof(MeshFilter), typeof(MeshRenderer)).transform;
+                            destination.SetParent(motion, false); added++;
+                        }
+                        else
+                        {
+                            Require(destination.parent == motion && destination.childCount == 0 &&
+                                destination.GetComponents<Component>().Length == 3 && destination.GetComponent<MeshFilter>() != null &&
+                                destination.GetComponent<MeshRenderer>() != null, "Existing content has unexpected components/hierarchy.");
+                        }
+                        if (ApplyContentsMesh(sourceNode, destination, motion.gameObject.layer)) updated++;
+                    }
+                    Require(protectedObjects.All(kv => kv.Key != null && EditorJsonUtility.ToJson(kv.Key) == kv.Value),
+                        "Contents sync modified an original drawer object/component: " + spec.id);
+                    Require(motion.GetComponentsInChildren<MeshFilter>(true).Length == spec.objects.Length &&
+                        motion.GetComponentsInChildren<Collider>(true).Length == 5, "Final mesh/collider counts differ from manifest.");
+                    ValidateExistingInteraction(prefab, motion);
+                    if (added > 0 || updated > 0) changed.Add(PrefabPath(spec.id));
+                    reports.Add(new ContentsReport { id = spec.id, meshCount = spec.objects.Length,
+                        decorativeMeshes = spec.objects.Length - originalPaths.Length, added = added, updated = updated, colliders = 5 });
+                }
+                Require(materialBefore.All(kv => EditorJsonUtility.ToJson(kv.Key) == kv.Value), "Existing material changed.");
+                Require(protectedFiles.All(kv => File.Exists(kv.Key) && File.ReadAllBytes(kv.Key).SequenceEqual(kv.Value)),
+                    "An existing drawer animation/controller/package file changed.");
+                for (int i = 0; i < loaded.Count; i++)
+                {
+                    string path = PrefabPath(manifest.drawers[i].id);
+                    if (!changed.Contains(path)) continue;
+                    bool saved; PrefabUtility.SaveAsPrefabAsset(loaded[i], path, out saved);
+                    Require(saved, "Failed to save contents prefab: " + path);
+                }
+                foreach (var spec in manifest.drawers)
+                {
+                    var after = OriginalAssetIdentities(spec);
+                    Require(identityBefore[spec.id].Count == after.Count && identityBefore[spec.id].All(kv => after.ContainsKey(kv.Key) && after[kv.Key] == kv.Value),
+                        "An original prefab object identity changed: " + spec.id);
+                }
+            }
+            catch
+            {
+                // Restore only these two prefab files if a save or identity check fails. No unrelated assets are touched.
+                foreach (var backup in backups)
+                    if (!File.ReadAllBytes(backup.Key).SequenceEqual(backup.Value))
+                    { File.WriteAllBytes(backup.Key, backup.Value); AssetDatabase.ImportAsset(backup.Key, ImportAssetOptions.ForceSynchronousImport); }
+                throw;
+            }
+            finally { foreach (var prefab in loaded) PrefabUtility.UnloadPrefabContents(prefab); }
+            return JsonUtility.ToJson(new ContentsResult { success = true, sceneSaved = false,
+                changedPrefabs = changed.ToArray(), drawers = reports.ToArray() }, true);
+        }
+
+        [Serializable] sealed class ContentsResult { public bool success, sceneSaved; public string[] changedPrefabs; public ContentsReport[] drawers; }
+        [Serializable] sealed class ContentsReport { public string id; public int meshCount, decorativeMeshes, added, updated, colliders; }
+
+        static void RequireReviewedFile(string path, string reviewedSha256)
+        {
+            Require(File.Exists(path) && reviewedSha256 != null && reviewedSha256.Length == 64, "Provide the reviewed SHA256 for " + path);
+            using (var hash = System.Security.Cryptography.SHA256.Create())
+            using (var stream = File.OpenRead(path))
+                Require(string.Equals(BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", ""), reviewedSha256, StringComparison.OrdinalIgnoreCase),
+                    "File changed since review: " + path);
+        }
+
+        static bool SameLocalPose(Transform a, Transform b)
+        {
+            return Vector3.Distance(a.localPosition, b.localPosition) < Tolerance &&
+                Quaternion.Angle(a.localRotation, b.localRotation) < .001f && Vector3.Distance(a.localScale, b.localScale) < Tolerance;
+        }
+
+        static bool SameRootFrame(Transform a, Transform b)
+        {
+            var first = a.localToWorldMatrix; var second = b.localToWorldMatrix;
+            for (int i = 0; i < 16; i++) if (Mathf.Abs(first[i] - second[i]) >= Tolerance) return false;
+            return true;
+        }
+
+        static void ValidateExistingInteraction(GameObject prefab, Transform motion)
+        {
+            var prop = motion.GetComponent<LabInteractable>(); var furniture = motion.GetComponent<AnimatedRoomFurniture>();
+            var animator = motion.parent.GetComponent<Animator>();
+            Require(prefab.GetComponentsInChildren<Animator>(true).Length == 1 && animator != null && animator.runtimeAnimatorController != null &&
+                prop != null && prop.kind == InteractionKind.Open && prop.ageMask == 2 && furniture != null && furniture.IsConfigured &&
+                furniture.animator == animator && furniture.interactionAgeMask == 2 && furniture.openParameter == Parameter &&
+                furniture.doorRole == ChildhoodCabinetDoor.None && furniture.pairedDoor == null && furniture.cabinetRoot == null,
+                "Existing independent student E binding differs from the established contract.");
+        }
+
+        static bool ApplyContentsMesh(Transform source, Transform target, int layer)
+        {
+            var sourceFilter = source.GetComponent<MeshFilter>(); var filter = target.GetComponent<MeshFilter>();
+            var sourceRenderer = source.GetComponent<MeshRenderer>(); var renderer = target.GetComponent<MeshRenderer>();
+            string before = EditorJsonUtility.ToJson(target) + EditorJsonUtility.ToJson(target.gameObject) +
+                EditorJsonUtility.ToJson(filter) + EditorJsonUtility.ToJson(renderer);
+            target.localPosition = source.localPosition; target.localRotation = source.localRotation; target.localScale = source.localScale;
+            target.gameObject.layer = layer; target.gameObject.SetActive(source.gameObject.activeSelf);
+            GameObjectUtility.SetStaticEditorFlags(target.gameObject, 0);
+            filter.sharedMesh = sourceFilter.sharedMesh; renderer.sharedMaterials = sourceRenderer.sharedMaterials;
+            renderer.enabled = sourceRenderer.enabled; renderer.shadowCastingMode = sourceRenderer.shadowCastingMode;
+            renderer.receiveShadows = sourceRenderer.receiveShadows; renderer.renderingLayerMask = sourceRenderer.renderingLayerMask | 4u;
+            renderer.lightProbeUsage = sourceRenderer.lightProbeUsage; renderer.reflectionProbeUsage = sourceRenderer.reflectionProbeUsage;
+            renderer.motionVectorGenerationMode = sourceRenderer.motionVectorGenerationMode;
+            renderer.allowOcclusionWhenDynamic = sourceRenderer.allowOcclusionWhenDynamic;
+            return before != EditorJsonUtility.ToJson(target) + EditorJsonUtility.ToJson(target.gameObject) +
+                EditorJsonUtility.ToJson(filter) + EditorJsonUtility.ToJson(renderer);
+        }
+
+        static Dictionary<string, string> OriginalAssetIdentities(DrawerSpec spec)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(spec.id));
+            Require(prefab != null, "Missing original drawer prefab: " + spec.id);
+            var paths = OriginalObjects(spec).Select(o => o.exportPath).Concat(new[] { "", "AssetRoot", "AssetRoot/Motion" }).ToArray();
+            var result = new Dictionary<string, string>();
+            foreach (string path in paths)
+            {
+                var node = path.Length == 0 ? prefab.transform : prefab.transform.Find(path);
+                Require(node != null, "Original prefab node missing: " + path);
+                var objects = new Object[] { node.gameObject }.Concat(node.GetComponents<Component>().Cast<Object>()).ToArray();
+                for (int i = 0; i < objects.Length; i++)
+                {
+                    string guid = null; long fileId = 0;
+                    Require(objects[i] != null && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(objects[i], out guid, out fileId), "Cannot read original prefab identity.");
+                    result.Add(path + "|" + i, guid + ":" + fileId);
+                }
+            }
+            return result;
+        }
+
+        static DrawerObject[] OriginalObjects(DrawerSpec spec)
+        {
+            int index = spec.id == "Drawer_Lower" ? 0 : 1;
+            string prefix = "StudentV6_" + spec.id + "_";
+            var names = new[] { "StudentV5_ComputerCabinet_DrawerFront_" + index,
+                "StudentV5_ComputerCabinet_Pull_" + index, "StudentV5_ComputerCabinet_PullMount_" + index + "_0",
+                "StudentV5_ComputerCabinet_PullMount_" + index + "_1", prefix + "Back", prefix + "Bottom",
+                prefix + "MovingRail_North", prefix + "MovingRail_South", prefix + "Side_North", prefix + "Side_South" };
+            return names.Select((name, i) => new DrawerObject { sourceName = name, exportName = name + ".001",
+                exportPath = "AssetRoot/Motion/" + name + ".001", collider = i == 0 || i == 4 || i == 5 || i == 8 || i == 9 ? "mesh" : "none" }).ToArray();
+        }
+

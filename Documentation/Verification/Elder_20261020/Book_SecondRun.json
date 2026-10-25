@@ -1,0 +1,153 @@
+{
+    "mode": "Unity",
+    "result": "Failed(Child)",
+    "passed": 27,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.BecomingElderDoesNotAutomaticallyReadOrRevealAnything",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.BookFromAnotherLoadedSceneCannotRead",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.DisabledRouteUnsubscribesAndReenablingRestoresSavedDiscovery",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.MirrorTransitionAndPlacementPreventReading",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.MisconfiguredRootCannotDisableItsOwnObserverOrItsParent",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.MissingAuthoredTextOrStableIdCannotCreateProgress",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.RangeAndAimUseTheRoomInteractionRay",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.ReadingAllPagesDiscoversOnlyItsMatchingRouteWithoutRemovingCollision",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.ReadingAndRestoringTheClueKeepsThePhysicalBarrierUntilItsOwnClick",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.RereadingAllPagesRepeatsTheTextWithoutDuplicatingProgressOrEquippingACane",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SavedClueSurvivesModeChangesAndDiscoversARecreatedRoute",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SessionInputLocksPreventReading(\"MenuOpen\")",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SessionInputLocksPreventReading(\"IsChangingScene\")",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SideWorldAndDisabledClueCannotRead",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.SolidOccludersBlockTheBookButTriggersDoNot",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookCluePlayTests.WrongSessionCannotReadTheBook",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderBookSceneAcceptanceTests.RealLevelBookShowsFourScreenshotsAndOnlyClickedPassageOpens",
+            "result": "Failed",
+            "message": "  Expected: True\r\n  But was:  False\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.CancelShortcutWinsEvenWhenWallClickHits",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.ClickFadesInstanceWhileRealCapsuleRemainsBlockedUntilCompletion",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.CompletionSurvivesRestoredStateAndRepeatedNotificationsWithoutReopening",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.DisablingDuringFadeRestoresSharedMaterialAndRetainsUncompletedWall",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.EmptyOrClueAliasedRouteIdCannotUnlockAndUnsafeRootNeverDisablesObserver",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.FinishedBookOnlyAddsIndependentOutlineAndLeavesCollisionSolid",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.ForeignSessionAndCameraCannotControlThisScenesWall",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.OnlyFirstCameraHitCanStartFadeAndDisabledOrForeignCameraCannot",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.RoomMenuTransitionAgeAndDraggingOwnInputBeforePassageClick",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.RoomReturnAndNotifyPauseFadeWithoutDroppingCollisionOrRestartingProgress",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ElderHiddenRouteClickTests.TwoDiscoveredRoutesRequireTheirOwnClicksAndStableCompletionIds",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

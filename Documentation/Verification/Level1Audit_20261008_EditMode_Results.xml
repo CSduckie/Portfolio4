@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="27" result="Passed" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.0215304">
+  <test-suite type="TestSuite" id="1255" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.021530" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1287" name="MirrorOfLife.EditModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.EditModeTests.dll" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.021333" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31100" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1288" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.021299" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1289" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.021248" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1257" name="StateRuleTests" fullname="MirrorOfLife.Tests.StateRuleTests" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.010713" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1268" name="AgeRulesKeepConfirmedBoundaries" fullname="MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.003117" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1264" name="AgeRulesKeepConfirmedBoundaries(Child,0,True)" fullname="MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries(Child,0,True)" methodname="AgeRulesKeepConfirmedBoundaries" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="797484520" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.001676" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1265" name="AgeRulesKeepConfirmedBoundaries(Student,2,False)" fullname="MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries(Student,2,False)" methodname="AgeRulesKeepConfirmedBoundaries" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="1004073094" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000164" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1266" name="AgeRulesKeepConfirmedBoundaries(Adult,1,False)" fullname="MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries(Adult,1,False)" methodname="AgeRulesKeepConfirmedBoundaries" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="900413670" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000089" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1267" name="AgeRulesKeepConfirmedBoundaries(Elder,0,True)" fullname="MirrorOfLife.Tests.StateRuleTests.AgeRulesKeepConfirmedBoundaries(Elder,0,True)" methodname="AgeRulesKeepConfirmedBoundaries" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="460975543" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000117" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1272" name="CanePermissionDoesNotCarryToNewAge" fullname="MirrorOfLife.Tests.StateRuleTests.CanePermissionDoesNotCarryToNewAge" methodname="CanePermissionDoesNotCarryToNewAge" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="21649012" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000215" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1258" name="DefaultSessionStillStartsAsChildInTheRoom" fullname="MirrorOfLife.Tests.StateRuleTests.DefaultSessionStillStartsAsChildInTheRoom" methodname="DefaultSessionStillStartsAsChildInTheRoom" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="1446498751" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000537" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1269" name="DeliveryIsPermanentForTheRun" fullname="MirrorOfLife.Tests.StateRuleTests.DeliveryIsPermanentForTheRun" methodname="DeliveryIsPermanentForTheRun" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="1074701291" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000113" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1262" name="FallTrackingUsesTheAirbornePeak" fullname="MirrorOfLife.Tests.StateRuleTests.FallTrackingUsesTheAirbornePeak" methodname="FallTrackingUsesTheAirbornePeak" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="1500983212" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000065" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1271" name="GrowthRequiresExpectedAgeAndRunsOnce" fullname="MirrorOfLife.Tests.StateRuleTests.GrowthRequiresExpectedAgeAndRunsOnce" methodname="GrowthRequiresExpectedAgeAndRunsOnce" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="1736831365" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000069" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1270" name="InventoryListsOwnedItemsInPickupOrderAndRemovesDeliveredItems" fullname="MirrorOfLife.Tests.StateRuleTests.InventoryListsOwnedItemsInPickupOrderAndRemovesDeliveredItems" methodname="InventoryListsOwnedItemsInPickupOrderAndRemovesDeliveredItems" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="1582150344" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.002665" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1273" name="StudentFallRuleCannotBeAccidentallyEnabled" fullname="MirrorOfLife.Tests.StateRuleTests.StudentFallRuleCannotBeAccidentallyEnabled" methodname="StudentFallRuleCannotBeAccidentallyEnabled" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="1911300336" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000143" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1260" name="StudentGetsExactlyOneAdditionalAirJump" fullname="MirrorOfLife.Tests.StateRuleTests.StudentGetsExactlyOneAdditionalAirJump" methodname="StudentGetsExactlyOneAdditionalAirJump" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="326808309" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000139" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1259" name="StudentStartDoesNotFabricateProgressAndUsesNormalGrowthRules" fullname="MirrorOfLife.Tests.StateRuleTests.StudentStartDoesNotFabricateProgressAndUsesNormalGrowthRules" methodname="StudentStartDoesNotFabricateProgressAndUsesNormalGrowthRules" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="1721662333" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000777" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1261" name="WalkingOffAnEdgeDoesNotGrantAFirstAirJump" fullname="MirrorOfLife.Tests.StateRuleTests.WalkingOffAnEdgeDoesNotGrantAFirstAirJump" methodname="WalkingOffAnEdgeDoesNotGrantAFirstAirJump" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="55441096" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000060" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1263" name="WorldSwitchDoesNotTouchAirborneState" fullname="MirrorOfLife.Tests.StateRuleTests.WorldSwitchDoesNotTouchAirborneState" methodname="WorldSwitchDoesNotTouchAirborneState" classname="MirrorOfLife.Tests.StateRuleTests" runstate="Runnable" seed="948101174" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000432" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1274" name="TetrominoGridTests" fullname="MirrorOfLife.Tests.TetrominoGridTests" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.010348" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1282" name="AuthoredObstacleSupportsThePieceAndThinObstacleTravelIsAlsoRejected" fullname="MirrorOfLife.Tests.TetrominoGridTests.AuthoredObstacleSupportsThePieceAndThinObstacleTravelIsAlsoRejected" methodname="AuthoredObstacleSupportsThePieceAndThinObstacleTravelIsAlsoRejected" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="979953917" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.002259" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1277" name="CycleVisitsAllSevenTypesAndReturnsToTheFirstReadyPiece" fullname="MirrorOfLife.Tests.TetrominoGridTests.CycleVisitsAllSevenTypesAndReturnsToTheFirstReadyPiece" methodname="CycleVisitsAllSevenTypesAndReturnsToTheFirstReadyPiece" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="1197511070" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000142" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1284" name="FullBoardRejectsTheNextDropAndResetRecoversWithoutAutomaticFalling" fullname="MirrorOfLife.Tests.TetrominoGridTests.FullBoardRejectsTheNextDropAndResetRecoversWithoutAutomaticFalling" methodname="FullBoardRejectsTheNextDropAndResetRecoversWithoutAutomaticFalling" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="371541980" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000169" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1278" name="HorizontalMovementStopsAtBothBoardEdgesWithoutChangingTheRejectedPose" fullname="MirrorOfLife.Tests.TetrominoGridTests.HorizontalMovementStopsAtBothBoardEdgesWithoutChangingTheRejectedPose" methodname="HorizontalMovementStopsAtBothBoardEdgesWithoutChangingTheRejectedPose" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="648003083" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000791" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1279" name="InitialTopRotationAndRightWallRotationUseSmallLegalKicks" fullname="MirrorOfLife.Tests.TetrominoGridTests.InitialTopRotationAndRightWallRotationUseSmallLegalKicks" methodname="InitialTopRotationAndRightWallRotationUseSmallLegalKicks" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="2121422089" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000930" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1281" name="LandedPiecesStackWithoutOverwritingCellsAndNextPieceNeedsAnotherDrop" fullname="MirrorOfLife.Tests.TetrominoGridTests.LandedPiecesStackWithoutOverwritingCellsAndNextPieceNeedsAnotherDrop" methodname="LandedPiecesStackWithoutOverwritingCellsAndNextPieceNeedsAnotherDrop" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="954265290" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000152" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1283" name="NewObstacleInsideAFallingPieceBlocksSafelyWithoutLockingIntersectingCells" fullname="MirrorOfLife.Tests.TetrominoGridTests.NewObstacleInsideAFallingPieceBlocksSafelyWithoutLockingIntersectingCells" methodname="NewObstacleInsideAFallingPieceBlocksSafelyWithoutLockingIntersectingCells" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="810653870" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000205" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1280" name="ObstructedRotationKeepsTheOriginalPieceAndOrientation" fullname="MirrorOfLife.Tests.TetrominoGridTests.ObstructedRotationKeepsTheOriginalPieceAndOrientation" methodname="ObstructedRotationKeepsTheOriginalPieceAndOrientation" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="2091203694" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.001321" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1286" name="OptionalClearRemovesTwoAdjacentFullRowsInOneLock" fullname="MirrorOfLife.Tests.TetrominoGridTests.OptionalClearRemovesTwoAdjacentFullRowsInOneLock" methodname="OptionalClearRemovesTwoAdjacentFullRowsInOneLock" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="1174430789" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000224" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1285" name="PuzzleDefaultKeepsFullRowsWhileOptionalRowClearingRemovesThem" fullname="MirrorOfLife.Tests.TetrominoGridTests.PuzzleDefaultKeepsFullRowsWhileOptionalRowClearingRemovesThem" methodname="PuzzleDefaultKeepsFullRowsWhileOptionalRowClearingRemovesThem" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="1583119276" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000100" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1276" name="ReadyPieceDoesNotDescendUntilSpaceStartsItAndCannotBeReplacedDuringFall" fullname="MirrorOfLife.Tests.TetrominoGridTests.ReadyPieceDoesNotDescendUntilSpaceStartsItAndCannotBeReplacedDuringFall" methodname="ReadyPieceDoesNotDescendUntilSpaceStartsItAndCannotBeReplacedDuringFall" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="201510206" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.000837" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1275" name="SevenShapesHaveFourConnectedCellsAndReturnAfterFourTurns" fullname="MirrorOfLife.Tests.TetrominoGridTests.SevenShapesHaveFourConnectedCellsAndReturnAfterFourTurns" methodname="SevenShapesHaveFourConnectedCellsAndReturnAfterFourTurns" classname="MirrorOfLife.Tests.TetrominoGridTests" runstate="Runnable" seed="1782905420" result="Passed" start-time="2026-10-08 18:35:40Z" end-time="2026-10-08 18:35:40Z" duration="0.001780" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\Level1Audit_20261008_EditMode_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

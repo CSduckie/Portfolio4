@@ -1,0 +1,124 @@
+Student room contents revision: minimal Unity sync plan (not executed by subagent)
+
+FINAL HANDOFF REVIEW COMPLETE
+02_FinishStaticAndSuitcase.cs.txt now contains final SHA values and exact handoff
+validation: 32 added / 14 deleted / 1476 surviving static records identical.
+All 32 additions are decoration only (31 MESH, 1 EMPTY; no new collider).
+FinalSource_Preflight.json passes all five exported file SHA checks. The final
+method body compiles with C# 6, zero errors/warnings; see OfflineCompile_Result.json.
+Root owns source copy, live Unity execution, final validation and scene saving.
+The preparation notes below are retained as the design record, not pending work.
+
+Owner: evening_art_import subagent. No live Unity calls and no Assets writes.
+Waiting for the reviewed final Blender handoff, exact file SHA256 values, new
+Room_Layout.json / Materials.json, and drawer relocation contract. The plan does
+not authorize unreviewed source files, guessed paths, or full room rebuilding.
+
+Latest source contract (before final export)
+- Materials.json and all existing material assets remain unchanged; no new .mat
+  is expected. Resolve newly used materials by existing name, not by recreating.
+- Computer chair: exact 24 rows in StudentRoomAdditions_20261023/SuitcaseChair_Source.json
+  replace the old teal/seam/mesh material references with existing
+  STUDENT_Revision_RubberCharcoal / STUDENT_Revision_RubberEdge. Study chair stays
+  teal. Static FBX currently lacks remaps for those two materials.
+- Suitcase scale 1.2 is baked into visual geometry. Pickup root position
+  (2.6, .017, -5.5), original rotation and unit scale stay unchanged. Only original
+  BoxCollider bounds require adjustment; homePosition already remains correct.
+- Draft 02_FinishStaticAndSuitcase.cs.txt performs post-import completion and is
+  intentionally blocked until its three final SHA placeholders are replaced.
+
+Known baseline
+- Documentation/Verification/StudentRoomEvening_20261023/BeforeContentsRevision/Unity_Baseline.json
+- Scene: Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+- Static prefab: Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab
+- Art folder: Assets/_MirrorOfLife/Art/StudentRoom
+- Original suitcase: _Room3D/StudentSupplies/SuitcasePickup
+- Original suitcase visual: StudentVisual/Model/AssetRoot/Student_InternationalLuggage_CompleteMesh.001
+- Suitcase root / LabInteractable / BoxCollider persistent file IDs: 1878240345 / 1878240347 / 1878240348
+- Suitcase baseline bounds size: (0.56, 1.15, 0.34); the new exact bounds come from
+  the reviewed manifest. Do not multiply the whole functional root by 1.2.
+
+Preflight, before writes
+1. Require idle Edit Mode, the saved formal Level02 active, and current scene
+   state matching the saved contents-revision baseline (except separately
+   reviewed root-agent work). Record identities, original prefab overrides,
+   all existing material serialization/GUIDs and importer remaps.
+2. Validate each source file against handoff SHA, no wildcard copy or meta copy.
+   Preserve target metas / GUIDs. Back up only files in the explicit install set.
+3. Compare old/new layout objects by sourceName and exact exportPath. Report all
+   additions, deletions and changed rows before applying. Six math-note removals
+   are expected. Moving an existing cabinet drawer out of static FBX must match
+   the separate drawer contract, including its exact removed static paths.
+4. Compare existing material specs: no existing Unity .mat is rewritten. New
+   furniture colors must have their own new material names or use existing ones.
+   Stop for review if an existing shader/color actually requires changing.
+5. Compare all seven pickup records. The suitcase size/pose and separately
+   handled lighter placement are the only permitted pickup manifest changes.
+
+Apply stages through native Unity MCP execute_code, separate from review
+A. Materials and source import
+- Create ONLY newly declared names from Materials.json, using URP/Lit and the
+  existing material initialization rules in StudentRoomModelIntegration.cs
+  lines 314-358 (baseColorSrgb used directly, emission uses linear metadata,
+  transmission/alpha flags and matte specular policy preserved).
+- For all old names, load the existing .mat without touching shader, keywords,
+  colors, roughness, emission, tags, passes, serialized fields or GUID.
+- Floor material names resolve to the existing Level01 GUID mapping in the
+  integration class; never duplicate or rewrite shared floor materials.
+- Copy/import only exact reviewed changed FBX/JSON files. Add missing material
+  remaps for changed FBXs. Preserve all existing remaps and importer settings;
+  reimport only if remaps changed. Model animation/clip imports for the new
+  cabinet drawer belong to the drawer agent.
+- Do not call PrepareMaterials, Integrate, BuildRoomPrefab or ReplacePickup.
+  PrepareModel is not ideal for minimal import: it rewrites importer settings,
+  toggles importAnimation false, and validates all slots by material.name.
+  Prefer explicit AddRemap only for missing source-material identities.
+
+B. Existing static prefab
+- LoadPrefabContents the current static prefab; keep the nested Model instance.
+- Resolve each ADDED static object only by its reviewed Model/exportPath.
+- Set added GameObjects to the room layer and added Renderer layer mask to 5.
+- For visible new MESH rows only, collider follows manifest: none does nothing;
+  mesh adds one non-convex MeshCollider with existing MeshFilter.sharedMesh;
+  box adds one BoxCollider from mesh local bounds. No collider on descendants
+  unless their own row calls for one. No rigidbody or gameplay behaviour.
+- Do not reassign old renderer.sharedMaterials. Source FBX material updates can
+  flow through normally; detect a preexisting slot override on changed chair
+  renderers and report it instead of resetting it indiscriminately.
+- Preserve all old custom overrides, especially:
+  Room_Roof_Optional.001 -> M_Student_CeilingMatte.mat (GUID 1f1d9deb46118aa498ebcddfaf6fbc71)
+  StudentV7_Monitor_MirrorFeed -> M_Student_MonitorMirrorFeed.mat + MirrorFeedMonitor
+  StudentV8_ComputerDesk_Headphones render mask 5
+  hidden window glass, window barrier, collision choices and lighting layers.
+- Validate all preserved objects/components before saving the same prefab once.
+  Missing override targets from the six deleted note meshes and relocated
+  cabinet drawer may be pruned only against the reviewed deleted-path list.
+
+C. Existing suitcase pickup, without replacing anything
+- Its visual prefab already nests Pickup_suitcase.fbx. Import should propagate
+  geometry without replacing StudentVisual or the functional pickup root.
+- Require same root, same LabInteractable, same BoxCollider, parent and itemId
+  suitcase; preserve session, kind Acquire, ageMask 2, visual ref and links.
+- Require visual FBX contains no MonoBehaviour, collider, light or camera.
+- Compute tight local bounds by transforming every readable mesh vertex into
+  existing root local coordinates; compare to reviewed localBoundsUnity within
+  0.002. Do not use Renderer.bounds (rotation inflates its axis-aligned box).
+- Undo.RecordObject existing transform/BoxCollider/LabInteractable, set only
+  manifest world pose (unit scale), original collider center/size to the tight
+  local bounds, and homePosition to its new position. Keep placedPosition as-is
+  because this Acquire pickup does not use it. Record prefab property changes
+  where applicable. The separate 2D suitcase remains completely unchanged.
+
+Verification
+- Capture after-source-import and after-install evidence separately, then check
+  expected source deletions/additions/material remaps and exact final geometry.
+- Existing materials and old prefab overrides unchanged; ceiling remains matte,
+  monitor retains real-time RT binding/aspect, headphones remain in place.
+- Existing suitcase persistent identities unchanged; seven item IDs unchanged.
+- 2D, cameras/Cinemachine, room player, mirrors, lighting and other five pickups
+  unchanged. Lighter and cabinet drawer are reviewed by their owning agent.
+- Room snapshots: two differently colored chairs, wardrobe clothes, badminton
+  props, phone, enlarged suitcase, note removed. Runtime E pickup suitcase check
+  should keep existing inventory/deploy behavior and single-item identity.
+- Root agent handles final console, visual QA and scene save. No whole-room
+  rebuild, no duplicate pickup, no unsolicited test framework or runtime code.

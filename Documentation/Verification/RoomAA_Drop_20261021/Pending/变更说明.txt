@@ -1,0 +1,66 @@
+儿童房积木 X 就近丢下 — 待审阅实现（2026-10-21）
+
+本目录只保存拟修改完整文件，不会被 Unity 当作 C# 导入。
+未写入 Assets，未调用 Unity，未触发编译；等待父任务审阅后应用。
+
+交付文件
+GameInput.cs.txt
+RoomInteractor.cs.txt
+LabHud.cs.txt
+ChildhoodRoomChinese.cs.txt
+SourceHashes.json：原始文件和拟修改文件 SHA256、字节数、原始换行格式。
+ProposedChanges.diff.txt：相对当前 Assets 的统一文本差异。
+prepare_pending.py：可复现生成脚本，只读取上述 4 个 Assets 文件，输出仅本 Pending 目录。
+
+行为
+X = 将当前手持积木丢在玩家前方；C = 保留原来的回到 home。
+RoomInteractor.allowBlockDrop 默认 false，应用时仅给 Level1TestScene 的 RoomInteractor 显式启用。
+默认 blockDropDistance=.9、blockDropBelowEye=.55、blockDropForwardSpeed=.6，均可在 Inspector 调整。
+只允许儿童、普通手持、RoomInputActive、CarryableBlock.State=Held、积木属于本 session.projection.blocks，
+并排除书本、摆放中、活动网格、菜单、过渡、读书界面和切场期间。
+C 分支保留在 X 分支之前；X 与 Menu/Reset/Restart 同帧时跳过丢下。
+X 分支成功或失败均立即 return，避免同帧 E/左键被随后处理。
+
+安全落点
+按手中物体实际 mesh 世界顶点到 transform 原点的最大距离求保守半径，最小 .05。
+将相机朝向投影至水平面；极限低头/抬头时回退至 room 朝向，再回退世界前向。
+从 eye 开始检查外部 OverlapSphere，随后对眼位下方 .55、水平前方 .9 至
+角色半径+积木半径+.04 的 4 个候选执行 SphereCastAll。
+查询包括全部层、忽略 trigger，过滤当前积木和玩家自身。
+候选通过扫掠后，再调用现有 CanOccupyCurrentPose 检查真实碰撞几何。
+检查 finally 始终恢复手持的世界位置与旋转并 SyncTransforms；失败时不回 home、不改变持有状态。
+没有安全候选就显示“请退后或朝向空旷处”，继续手持。
+
+释放
+只对当前块调用 ReleaseToGravity；显式设置 Rigidbody 的位置、旋转、水平速度和零角速度。
+清理 HeldProp、IsPlacing、bookPlacementLocked、IsHeld、当前物体描边和 focus。
+不调用 ReleaseForRoom、CancelEntry、ClearOnRoomReturn，不影响其他已放入镜中的积木。
+PickUp 已负责移除当前块的旧投影；普通 Dynamic 状态不参与投影候选。
+Drop 后立即刷新投影与 Notify，homePosition、HomeRotation、blocks 数量和库存保持不变。
+
+提示
+手持提示单独附加“X 就近丢下 / C 放回原位”，因此瞄准家具也能发现丢下操作。
+拾取成功消息包含 X/C 差异。
+普通 Room HUD 将 X/C 放在同一行，不增加原面板行数；活动镜中网格保持原有 C 返回操作。
+ChildhoodRoomChinese 增加对应完整标签、消息和手持提示翻译。
+
+应用前检查
+重新计算 4 个 Assets 文件 SHA256，与 SourceHashes.json 的 source_sha256 一致后方可整体覆盖。
+如其他任务改过同一文件，请合并 ProposedChanges.diff.txt，不能直接覆盖。
+仅通过父任务的 Unity MCP 在建模任务释放 Editor 后应用，并只给 Level1 场景启用 allowBlockDrop。
+此目录未修改场景，因此未启用 allowBlockDrop 是预期结果。
+
+尚未执行的运行验收
+1. 三角块、方块均可按真实 X 丢下，恢复重力/碰撞，保留手中旋转，附近按 E 再拾取。
+2. X 后重新拾取再 C 仍回原 home；积木总数仍 5，库存和其他已放镜中积木不变。
+3. 正对近墙、桌边、角落、头顶障碍及已从墙穿出的持物姿态：不穿墙、不嵌入角色。
+4. 全部候选阻挡时保持原手持 pose / parent / State，碰撞仍为手持禁用状态，并有提示。
+5. X+E、X+左键成功/失败都不发生随后拾取/摆放；C+X 时 C 优先；X+ESC/R/BACKSPACE 不丢下。
+6. 摆放中、菜单、进出镜动画、2D、书本、非儿童和 allowBlockDrop=false 不开放丢下。
+7. 瞄准家具仍能看到 X/C；儿童房 HUD/消息全部中文，X/C 同排不增加面板高度。
+8. Level02、Level03、TestScene 与镜中存储/回房间弹出流程保持原行为。
+
+已知限制
+路径使用保守球体扫掠，狭缝里即使真实斜坡可以穿过，也可能要求玩家退后后再丢下。
+当前积木均有可读 mesh；若后续替换成禁用 Read/Write 的导入模型，需要追加不可读 mesh 半径回退。
+未进行 C# 编译或 Unity 验证，父任务审阅和运行验收后再声明功能完成。

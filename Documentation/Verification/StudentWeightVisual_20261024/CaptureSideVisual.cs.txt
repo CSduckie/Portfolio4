@@ -1,0 +1,11 @@
+if(UnityEditor.EditorApplication.isPlaying)throw new System.Exception("Expected Edit Mode.");
+var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+UnityEngine.RenderTexture rt=null;UnityEngine.Texture2D texture=null;
+var previous=UnityEngine.RenderTexture.active;
+try{
+ var asset=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_PortableWeight.prefab");
+ var instance=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(asset,preview);instance.transform.position=UnityEngine.Vector3.zero;
+ var cg=new UnityEngine.GameObject("BookStackPreviewCamera");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cg,preview);var camera=cg.AddComponent<UnityEngine.Camera>();camera.scene=preview;camera.transform.position=new UnityEngine.Vector3(0,0,-3);camera.transform.rotation=UnityEngine.Quaternion.identity;camera.orthographic=true;camera.orthographicSize=.48f;camera.nearClipPlane=.01f;camera.farClipPlane=10;camera.clearFlags=UnityEngine.CameraClearFlags.SolidColor;camera.backgroundColor=new UnityEngine.Color(.10f,.15f,.20f,1);
+ rt=new UnityEngine.RenderTexture(960,600,24);camera.targetTexture=rt;camera.Render();UnityEngine.RenderTexture.active=rt;texture=new UnityEngine.Texture2D(960,600,UnityEngine.TextureFormat.RGB24,false);texture.ReadPixels(new UnityEngine.Rect(0,0,960,600),0,0);texture.Apply();System.IO.File.WriteAllBytes("E:/Portfolio4/Documentation/Verification/StudentWeightVisual_20261024/BookStack_2D.png",texture.EncodeToPNG());camera.targetTexture=null;
+}finally{UnityEngine.RenderTexture.active=previous;if(texture!=null)UnityEngine.Object.DestroyImmediate(texture);if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}
+return "Saved isolated orthographic render of the production PF_PortableWeight prefab.";

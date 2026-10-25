@@ -1,0 +1,84 @@
+正式 Level02 学生房交付验收
+整理日期：2026-10-22（美国东部时间）
+状态：学生房模型、Unity接入与本文列出的运行检查完成；不代表全关通关。
+建模交付场景保存时间：2026-10-22 21:22:01.2071068Z，见Final_Editor_State.json。
+编辑器已交还功能聊天。本文引用交付时保存的证据，不包含其接手后的代码或场景改动。
+本文件替代Acceptance_Draft.txt；Draft原文保留为历史，不作为最终状态。
+
+交付内容与尺度
+正式目标：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity。
+独立源：ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend。
+模块：ArtSource/SharedRoom/Student/Modules/StudentStudy.blend、StudentPickups.blend。
+Unity模型、材质、布局：Assets/_MirrorOfLife/Art/StudentRoom/。
+静态prefab：Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab。
+七独立外观prefab：Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentVisuals/PF_StudentVisual_<itemId>.prefab。
+完整制作/导出说明见ArtSource/SharedRoom/Student/README.txt。
+轴向Unity=(Blender X,Z,Y)，米制；保留FBX AssetRoot轴转换，外层wrapper单位矩阵。
+房间净宽9.8175、净深12.2325、净高4.70925米；完成地板Y=0.015，屋顶底Y=4.72425，游戏默认显示且有碰撞。
+床宽2.53、长3.70、含床头高1.181804米；书桌台面距完成地板0.88米。
+有效镜面6.72×3.70米、外框7.14×4.00米；Unity中心(4.66325,2.015,-0.45)、yaw90。
+镜面中心距完成地板2.00米、下沿0.15米；原功能面Transform/材质/RenderTexture及镜子系统引用保留，静态预览面未导出遮挡。
+人物height1.75、radius0.30、stepOffset0.20、skin0.08、局部眼高1.65保持；出生点(0,0.095,-5.41625)，初始眼高距完成地板约1.73米。
+七个原根itemId：game_console、lighter、baseball_bat、suitcase、student_weight_1、student_weight_2、student_weight_3。
+三秤砣最终尺寸均为0.25×0.28×0.25米、root scale=1，未采用中间放大试验尺寸。
+
+源几何和接入检查
+Blender_GeometryQA.json及Blender_GeometryQA_Summary.txt记录源几何检查，包含七拾取支撑与邻近网格检查；源几何不替代运行验收。
+Unity_Integration.json：success=true，82份材质、86个静态MeshCollider及1个无Renderer窗洞BoxCollider；七原行为根、根BoxCollider和原镜面保留。
+其三秤砣colliderSize均约(0.25,0.28,0.25)，误差为浮点量级。该接入步骤sceneSaved=false，最终保存结果以Final_Editor_State.json为准。
+七拾取外观挂在原根下，无子物理碰撞；按新模型拟合原根BoxCollider并更新homePosition。旧模型引用清空，防止Refresh重显灰盒。
+
+最终静态比对：17/17通过
+Unity_FinalVerification.json：success=true；hashFailures、gameplayFailures、pickupFailures、homeFailures、colliderFailures、playerFailures均为空。
+检查覆盖：完整镜子世界树、原相机/Cinemachine设置、432份受保护文件、玩法配置与绑定、七原拾取根与字段、摆位home及单根碰撞、人物尺寸/控制器/直立状态、原功能镜面与镜子系统共同引用、镜面6.72×3.70、原镜子交互根、2D Renderer设置、侧面/镜中相机关闭阴影，以及ageDressing/roomAccents无空引用。
+唯一获准玩法配置例外是仅Level02的RoomMotor.pushLowBlocksBeforeStep由false改为true，已作精确字段校验；共享RoomMotor代码、人物步高和其它关卡不因此改变。
+该静态检查器仍输出runtimeAcceptanceStillRequired=true；它不自动认证运行流程。以下独立运行记录补充的是具体已执行路径，不把此标志解释为全关通关。
+
+实际运行路径：七拾取、镜子进入和秤砣返回
+Runtime_AutomatedTraversal_20261022_211803.json：success=true、25/25步完成。
+测试使用合成WASD/E输入和原RoomMotor，实际走动拾取七个物品并进入镜子；inventoryGranted=false、playerTeleported=false、camerasDisabled=false、transitionDisabled=false，临时输入设备已移除。
+这是自动化驱动正常游戏输入的运行测试，不是人工游玩记录，也不是直接修改库存的模拟结果。
+Runtime_FinalWeightsLanded_14681.json：返回房间后的三秤砣均Available/Dynamic、useGravity=true，停止后sleeping=true；地板支撑处穿入量仅浮点量级，无超过2厘米的穿透。
+Runtime_ReturnedWeights_PushAndPickup.json：success=true、completed=3。三返回实体通过原RoomMotor正常推动后以E回收，未传送或注入力。
+  student_weight_3水平位移0.3180034米；student_weight_2为0.08154335米；student_weight_1为0.05686995米。
+测试器推动后正常走退一步，再瞄准按E；每枚回收时owned=true、copies=1、visible=0、colliders=0。
+Runtime_FinalReacquired_29815.json：七itemId均为Owned且ownedOccurrences=1，所有visibleRenderers与activeColliders为空，无子Collider。三秤砣回收后Suspended、运动停止。
+上述运行快照同时记录sideShadows=false、mirrorFeedShadows=false。
+
+最终编辑器和错误记录
+Final_Editor_State.json：scene为正式Level02，saved=true、playing=false、compiling=false、missingScripts=0、temporaryQA=[]、runInBackground=false。
+主代理最终两轮实际Play的错误数均为0；此前ConsoleHud缓存引用错误在重新打开已保存场景后未再现。
+本任务未修改共享HUD代码，未证明其根因已修复。功能聊天已确认接手缓存恢复的健壮性处理，该后续任务不包含在本交付结论中。
+删除临时QA脚本时曾出现CS2001陈旧源引用；主代理完整刷新后重新编译成功，临时QA类型已不存在，最终Play错误数为0。
+这两项错误过程根据主代理交接确认记录；不得把“最终未再现”写成“共享HUD根因已修复”。
+
+最终截图
+本目录下：
+- Unity_DefaultPlayer_Verified.png：默认玩家视点。
+- Unity_Overview_Verified.png：房间整体。
+- Unity_StudyPickups_Verified.png：学习区和拾取摆位。
+- Unity_WeightCabinet_Verified.png：三秤砣及供给柜。
+- Unity_MirrorArea_Final.png：镜子区域。
+截图说明外观和摆位，不单独证明交互或碰撞通过。
+
+保护和文件身份
+ProtectedSources_Final.json记录Level1TestScene、TestScene、Level2Test、Level03以及模板和儿童源未改变；完整432文件保护结果见Unity_FinalVerification.json。
+模板SHA256：52D008545F2F9633FC2A80E4646858C7401CBE47549DF72B1C48E95733363114。
+儿童源SHA256：CC905AFE1921C7ACB265A02883491CAE0D31288F43081D71A8C28ECC8F3C8D82。
+FinalAssetHashes.json记录交付身份：
+  Level02.unity：7575D346D8A423B1EF1362C092045EB142263FB9371E989BA50998B4A33026DE。
+  学生源blend：BB3CF775D021F096866E8D8CB33889D397FA074D62E0A5774A6084273134F029。
+  源侧与Unity侧Room_Layout.json均为：236E389B4CFBDF7281F4650ABD42017E03BE0AD2205838E51D3B5C4A5D0E2FB2。
+八个FBX的哈希详见该文件。文档整理未重新计算或覆盖交付快照；功能聊天后续改动需单独记录。
+
+本轮未重跑的范围
+本任务没有重新执行F掌机构建、便携箱展开/回收、跨关转换及圆形黑幕流程，也没有完成全关通关。
+这些部分的证据是原2D树/玩法绑定/受保护文件未改变，以及此前功能聊天的验收，不能标注为本轮运行实测通过。
+模型交付完成后继续进行的功能修复、完整关卡回归及用户主观观感调整，应使用新的验收记录。
+
+后续功能修复补充（2026-10-22）
+功能聊天已完成ConsoleHud缓存恢复修复；详见../ConsoleHudRecovery_20261022/Acceptance.txt及该目录测试记录。
+该后续修复仅修改ConsoleHud.cs和StudentConsolePlayTests.cs，5项Unity MCP回归通过，覆盖失效缓存恢复、真实F进出/选块控制，以及学校NPC至新版正式Level02的圆形黑幕转场。
+保持原有DisableDomainReload和DisableSceneReload设置连续两次普通Play，均自动生成4格、7个唯一子节点和有效CanvasGroup，Console error=0。
+FinalProtectedAudit.json确认Level02、Level1TestScene、Level2Test及EditorSettings相对功能修复接管时未变，学生房模型与配置保持。
+因此此前标注待处理的HUD缓存问题已在后续独立修复中解决。前文的17项/432文件保护结论仍对应建模交付时点；之后对共享HUD与回归测试的有意修改不纳入原哈希不变声明。

@@ -1,0 +1,3 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||scene.isDirty||scene.name!="Level02")throw new System.Exception("Expected clean Level02 in Edit Mode");
+int missing=0;foreach(var root in scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true))missing+=UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);
+return new{scene=scene.path,isPlaying=UnityEditor.EditorApplication.isPlaying,sceneDirty=scene.isDirty,isCompiling=UnityEditor.EditorApplication.isCompiling,missingScripts=missing,runInBackground=UnityEngine.Application.runInBackground};

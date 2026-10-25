@@ -1,0 +1,167 @@
+{
+  "geometryPass": true,
+  "sourceSHA256": "4b6bf52e40b12636d26c403bb97dc2b5153bed3978d6638b34d1637ad407a1f5",
+  "objects": {
+    "before": 1483,
+    "after": 1574,
+    "protected": 1461,
+    "localEvaluatedMeshes": 316
+  },
+  "checks": {
+    "1461ProtectedObjectsUnchanged": true,
+    "onlyAuthorizedCableTrayShapeAndPoseChange": true,
+    "91NewObjectsInTwoBranches": true,
+    "sevenPickupIDsUnchanged": true,
+    "originalGBAGeometryAndRotationPreserved": true,
+    "localExternalMeshCrossings": true,
+    "tenChairWheelsAndCabinetSupported": true,
+    "gbaSupportedOnConsoleShelf": true,
+    "gbaFitsOpening": true,
+    "frontApproachClear": true,
+    "sourceUnchanged": true,
+    "backupUnchanged": true
+  },
+  "protectedFailures": [],
+  "gbaUnexpectedChanges": [],
+  "intersections": {
+    "chair": {
+      "pass": true,
+      "surfaceIntersections": []
+    },
+    "cabinet": {
+      "pass": true,
+      "surfaceIntersections": []
+    },
+    "game_console": {
+      "pass": true,
+      "surfaceIntersections": []
+    }
+  },
+  "clearances": {
+    "chairToCabinetGapX": 0.026000022888183594,
+    "cabinetToTabletopGapZ": 0.010000050067901611,
+    "cabinetToRearBraceGapX": 0.040999412536621094,
+    "cabinetToShortenedCableTrayGapY": 0.04999995231628418,
+    "cabinetToNorthLegGapY": 0.02749999612569809,
+    "gbaOpening": {
+      "min": [
+        -4.618000030517578,
+        -0.5980000495910645,
+        0.49799999594688416
+      ],
+      "max": [
+        -4.079999923706055,
+        -0.12200000137090683,
+        0.8100000023841858
+      ],
+      "size": [
+        0.5380001068115234,
+        0.4760000482201576,
+        0.31200000643730164
+      ]
+    },
+    "gbaClearance": {
+      "back": 0.4675922393798828,
+      "front": 0.009592056274414062,
+      "south": 0.078000009059906,
+      "north": 0.0780000165104866,
+      "below": 0.0029999911785125732,
+      "above": 0.13579612970352173
+    },
+    "gbaShelfFrontOverhang": 0.012408256530761719,
+    "gbaRootCentreInsideShelfFootprint": true,
+    "frontApproachSamples": [
+      {
+        "origin": [
+          -3.0,
+          -0.47999998927116394,
+          0.5400000214576721
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      },
+      {
+        "origin": [
+          -3.0,
+          -0.47999998927116394,
+          0.6000000238418579
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      },
+      {
+        "origin": [
+          -3.0,
+          -0.47999998927116394,
+          0.6600000262260437
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      },
+      {
+        "origin": [
+          -3.0,
+          -0.36000001430511475,
+          0.5400000214576721
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      },
+      {
+        "origin": [
+          -3.0,
+          -0.36000001430511475,
+          0.6000000238418579
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      },
+      {
+        "origin": [
+          -3.0,
+          -0.36000001430511475,
+          0.6600000262260437
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      },
+      {
+        "origin": [
+          -3.0,
+          -0.23999999463558197,
+          0.5400000214576721
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      },
+      {
+        "origin": [
+          -3.0,
+          -0.23999999463558197,
+          0.6000000238418579
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      },
+      {
+        "origin": [
+          -3.0,
+          -0.23999999463558197,
+          0.6600000262260437
+        ],
+        "endX": -4.087591979980469,
+        "clear": true,
+        "hits": []
+      }
+    ],
+    "approachScope": "Nine horizontal geometric sight/reach rays to the open bay; Unity camera ray, capsule walking and E pickup require separate runtime QA."
+  }
+}

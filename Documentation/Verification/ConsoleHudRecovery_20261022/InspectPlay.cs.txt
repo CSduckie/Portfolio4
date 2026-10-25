@@ -1,0 +1,9 @@
+if(!UnityEditor.EditorApplication.isPlaying)throw new System.Exception("Play Mode required");
+var h=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.ConsoleHud>();if(h==null)throw new System.Exception("Missing ConsoleHud");
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var type=typeof(MirrorOfLife.ConsoleHud);var cells=(UnityEngine.UI.Image[])type.GetField("cells",flags).GetValue(h);
+var group=(UnityEngine.CanvasGroup)type.GetField("visibility",flags).GetValue(h);
+if(cells==null||cells.Length!=4||group==null||h.transform.childCount!=7)throw new System.Exception("Invalid HUD lifecycle caches");
+foreach(var cell in cells)if(cell==null)throw new System.Exception("Invalid preview image");
+foreach(string key in new[]{"caption","instruction","feedback"})if((UnityEngine.UI.Text)type.GetField(key,flags).GetValue(h)==null)throw new System.Exception("Missing text: "+key);
+return new{scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,cells=cells.Length,children=h.transform.childCount,visibility=(group==h.GetComponent<UnityEngine.CanvasGroup>()),alpha=group.alpha,errors="checked separately via console",enterPlayModeOptions=UnityEditor.EditorSettings.enterPlayModeOptions.ToString(),runInBackground=UnityEngine.Application.runInBackground};

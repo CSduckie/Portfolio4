@@ -1,0 +1,9 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+string source="Assets/_MirrorOfLife/Tests/PlayMode/LevelOneScenePlayTests.cs";
+using(var sha=System.Security.Cryptography.SHA256.Create())if(System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(source))).Replace("-","")!="25FCF86CBB890B67206A27930CC7C8B4658477328C38BFCC96F7E23214C89880")throw new System.Exception("Test source changed");
+System.IO.File.Copy("Documentation/Verification/ChildToStudent_20261022/Pending/LevelOneScenePlayTests.cs.txt",source,true);
+UnityEditor.AssetDatabase.Refresh();return "Updated room wand test to open its actual paired toy cupboard using E before picking up.";
+
+
+
+

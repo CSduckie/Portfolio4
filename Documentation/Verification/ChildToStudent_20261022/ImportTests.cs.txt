@@ -1,0 +1,11 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+string folder="Documentation/Verification/ChildToStudent_20261022/";
+var rows=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText(folder+"Pending/Compatibility_SourceHashes.json"));
+using(var sha=System.Security.Cryptography.SHA256.Create())foreach(var row in rows){
+ var actual=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes((string)row["source"]))).Replace("-","");
+ var draft=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes((string)row["pending"]))).Replace("-","");
+ if(actual!=(string)row["sourceSha256"]||draft!=(string)row["pendingSha256"])throw new System.Exception("Changed test source or draft: "+row["source"]);
+}
+foreach(var row in rows){var source=(string)row["source"];System.IO.File.Copy(source,folder+"Before_"+System.IO.Path.GetFileName(source)+".txt",true);System.IO.File.Copy((string)row["pending"],source,true);}
+System.IO.File.Copy(folder+"Pending/ChildStageTransferPlayTests.cs.txt","Assets/_MirrorOfLife/Tests/PlayMode/ChildStageTransferPlayTests.cs",true);
+UnityEditor.AssetDatabase.Refresh();return "Imported real NPC child-to-student transition regression and scoped compatibility tests.";

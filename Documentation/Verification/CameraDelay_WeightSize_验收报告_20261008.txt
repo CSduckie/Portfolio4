@@ -1,0 +1,57 @@
+摄像机跟随延迟与重物尺寸调整 / 验收报告
+日期：2026-10-08
+工程：E:/Portfolio4
+状态更新（2026-10-09）：MCP已恢复，本报告中的相机验收已补完；最终223项PlayMode与27项EditMode全部通过。
+当前完整结果见Documentation/Verification/M2_功能验收报告_20261009.txt。重物随后按新需求仅横向再缩20%，现为(0.96,0.52,1.12)。
+以下保留2026-10-08实施及当时连接阻塞记录，不作为当前待办。
+开发方式：正式脚本通过Unity MCP文本编辑工具修改，预制体和场景通过Unity MCP调用Unity Editor API更新。
+
+已完成的修改
+1. 使用已安装的Cinemachine 3.1.7。CM_Side的Cinemachine Follow位置阻尼为X=0.35、Y=0.25、Z=0。
+   普通移动逐渐跟随，停止后收敛。参数可在Tracker Settings / Position Damping中调整；它不是固定等待秒数。
+2. 共用PF_CinemachineRig预制体、Level02和Level2Test场景已更新；Level1TestScene和TestScene继承共用预制体。
+   MCP资源审计确认四个场景的侧视阻尼均为(0.35,0.25,0)，房间阻尼均为0。
+3. SideMotor.Teleport通知CinemachineRig在下一次有效渲染更新中对齐新目标。
+   请求在FixedUpdate、冻结或相机未就绪时保留；消费后恢复普通跟随阻尼。
+4. 2D库存重物尺寸从(1.5,0.65,1.4)缩小20%至(1.2,0.52,1.12)。
+   PortableWeight.size、BoxCollider和WeightBody视觉尺寸已同步，StudentWeight质量保持2。
+   3D桌面拾取物保持原有尺寸与落点；本次调整的是B取出的2D实体。
+5. 场景/预制体生成器的默认值同步更新，避免后续创建时回到旧设置。
+
+验证与当前阻塞
+测试启动前Unity控制台编译错误为0。子代理完成只读代码复核，未发现实质错误。
+新增两项运行测试：正常目标移动时逐步追随并在停下后收敛、镜面同帧一致；瞬移立即对齐且随后移动恢复阻尼。
+现有相机配置检查扩展到四个场景。重物测试夹具改为新尺寸；实景压板测试检查新预制体视觉/碰撞尺寸与质量。
+已通过MCP请求运行相机、游戏机、库存重物、天平和Level02机关专项测试。
+随后MCP持续返回“Unity session not ready ... ping not answered”，本轮专项结果JSON/XML尚未生成。
+重新选择实例及本机MCP HTTP连接尝试均未恢复响应；Unity进程仍响应，但无法通过MCP读取编辑器当前状态。
+因此目前不声明本轮PlayMode或EditMode验收通过，也不将上一版本的测试结果计入本轮。
+已请求检查Unity阻塞弹窗并重新连接MCP。若是保存场景提示，应选择保存。
+
+恢复后需完成
+1. 确认编辑器状态与脚本编译完成，结束或确认中断的测试状态，再运行专项及共享相机回归。
+2. 核对镜面进出、游戏机视角返回、重生对齐、缩小重物的落地与天平支撑链。
+3. 保存测试报告并更新本文件；恢复编辑器测试输入设置，停在Level02编辑模式。
+
+正式文件索引
+Assets/_MirrorOfLife/Scripts/Runtime/Presentation/CinemachineRig.cs
+Assets/_MirrorOfLife/Scripts/Runtime/Player/SideMotor.cs
+Assets/_MirrorOfLife/Scripts/Editor/CameraRigUpgradeBuilder.cs
+Assets/_MirrorOfLife/Prefabs/Systems/PF_CinemachineRig.prefab
+Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+Assets/_MirrorOfLife/Scenes/Prototype/Level2Test.unity
+Assets/_MirrorOfLife/Scripts/Runtime/Items/PortableWeight.cs
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoWeightBuilder.cs
+Assets/_MirrorOfLife/Prefabs/Levels/Level02/PF_PortableWeight.prefab
+Assets/_MirrorOfLife/Tests/PlayMode/CinemachineRigPlayTests.cs
+Assets/_MirrorOfLife/Tests/PlayMode/WeightInventoryPlayTests.cs
+Assets/_MirrorOfLife/Tests/PlayMode/LevelTwoMechanismPlayTests.cs
+Documentation/Level02_使用说明.txt
+Documentation/积木重力与Cinemachine_使用说明.txt
+
+人工验收步骤
+1. 打开Level02，Play后入镜；持续左右移动、跳跃，检查镜头逐渐追上，停下后稳定。
+2. 按Backspace重生，检查镜头直接到达新位置；继续行走确认延迟恢复。
+3. 进入/退出游戏机操作视角，检查返回角色、镜面构图和控制恢复。
+4. 拾取重物，入镜按B调整位置，左键确认；观察较小的视觉与碰撞轮廓、自然下落及E回收。
+5. 重物压按钮永久开门；在天平上分别验证重物2、玩家1、共同3的载荷及盘面升降。

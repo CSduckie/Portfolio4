@@ -1,0 +1,46 @@
+第二关 3D 房间建模委派草稿（主代理完成转场验收后发送）
+整理日期：2026-10-22，美国东部时间
+
+用户新任务：为第二关制作 3D 世界房间。正式场景为 Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity；Level2Test.unity 是独立功能测试场景，不能当作正式第二关覆盖。第一关至第二关的串联及圆形黑幕转场由项目功能聊天负责，本建模任务应保留其接入结果。
+
+制作起点与美术依据
+- 请从 ArtSource/SharedRoom/Templates/MirrorOfLife_RoomTemplate.blend 另存学生房间版本，不覆盖模板或儿童房。模板 README 明确保留给学生、成年、老年阶段继续制作。
+- 当前模板为别墅卧室：净宽 9.8175m、净深 12.2325m、净高 4.70925m；奶油白上墙、浅蓝下墙、暖木地板，左侧大窗、床、白色基础书桌、椅子和右墙镜子。模板的独立镜面为 6.72×3.70m，镜框 7.14×4.00m；镜前返回参考点不能替代运行时镜面计算。
+- 可延续第一关既有低多边形风格、哑光材质和白天方向性窗光。第一关现有配色为暖白、浅蓝/蓝绿，辅以赭黄与珊瑚。学生房间具体装饰、书籍、海报等尚未由本次用户确认，可按学生主题提出并实施合理设计，但不要声称这些细节是用户指定。
+- 第一关源文件：ArtSource/SharedRoom/Childhood/MirrorOfLife_ChildhoodRoom.blend。当前资产分为静态房壳、独立家具、动画和可交互道具；不要把儿童积木、泡泡棒或儿童专属柜内道具直接当作第二关玩法。
+
+正式 Level02 当前的实际功能绑定（以接手时 MCP 重新读取为准）
+- _Room3D 当前仍为白模房间，地板 24×21，房间镜子 FloorMirror 位于 (0,0,8.4)，缩放 (1.4,1,1)，镜面局部尺寸 4.8×3.7，因此世界宽 6.72。模板与白模坐标/房壳尺寸不同：不能只导入模型后留下两套重叠墙体或直接全选缩放场景。
+- Explorer_Room 当前位置 (0,0.05,-2.25)，CharacterController 高 1.75、半径 0.3、台阶 0.2、skin 0.08，ViewTarget_Cinemachine/Camera_Room 局部眼高 1.65；CM_Room FOV 65、near 0.05、far 40。房间交互距离 3.5。可以为真实学生房布置校准出生点和道具坐标，但须保留这套人体/相机尺度和 Cinemachine 绑定，检查完整走动及镜前安全返回。
+- FloorMirror/Enter the mirror 持有 LabInteractable（kind=Mirror、ageMask=15），被 MirrorTransition、MirrorProjection 等引用。镜面 RenderTexture、交互碰撞体、进入摆正及退出摆正/返回逻辑要继续使用；换外框外观时不要断开真实镜面引用或引入挡住镜面的第二块板。
+- _Room3D/GameConsole：PF_GameConsole 实例，现位置 (6,1.51,1.9)，itemId=game_console、ageMask=2；是可拾取掌机，不是儿童房的装饰主机。拾取后在 2D 的 ConsoleUseZone 按 F 开始方块构建。
+- _Room3D/StudentSupplies/GameLighter：itemId=lighter，位置 (4.8,1.52,1.9)。
+- 同组 BaseballBat：itemId=baseball_bat，位置 (6.95,1.42,2.75)。
+- 同组 SuitcasePickup：itemId=suitcase，位置 (7,0.45,0.9)。对应 2D 可展开手提箱，不可把拾取壳体与便携平台 prefab 合并为一个静态房间模型。
+- 同组 WeightPickup_1/2/3：三个独立库存秤砣，itemId 分别 student_weight_1、student_weight_2、student_weight_3，位置约 (4.7/5.32/5.94,1.41,2.55)，当前各缩放 (.52,.22,.3)。WeightInventoryController 在运行时为它们添加 StudentWeightRoomPickup/CarryableBlock，支持从 2D 返回房间后由镜子弹出、重力落地、玩家推动、再次拾取；必须保持三个独立根节点、有效碰撞及可落地空间。
+- 上述七个道具均使用现有 LabInteractable Acquire 库存逻辑（学生 ageMask=2）。所有子 Renderer 在拾取后应一起隐藏，交互 collider 也应关闭；新增模型不能成为脱离根节点、不随库存隐藏的残留壳体。
+- 当前 Level02 没有书本投影玩法。书可作为学生房装饰；不要误接 Level03 的 AdultBookProjection 或老年书本线索机制。
+
+必须保护的范围
+- 不改 _MirrorWorld/Level02_Student 的 2D 地形、两行关卡、6 道门/5 个压板/2 座天平、草丛、掌机构建区域、检查点、角色移动或库存规则。
+- 不改正式第二关的 StudentLevelGoal：终点归还 game_console，并检查 baseball_bat/lighter/suitcase 后前往 Level03。保留接手时已有的跨关库存/成长/圆形黑幕转场。
+- 不修改 Level1TestScene、TestScene、Level2Test、Level03 或共享运行脚本来迁就美术。房间灯光限制在 3D，不给镜中 2D 添加阴影或误改全局渲染设置。
+- 优先为现有交互根节点替换/挂接独立视觉子物体。涉及摆位变更需同步支撑面、交互/安全碰撞及返回落点，不使用运行时传送等补丁掩盖碰撞穿插。
+- 保持原有 .meta/GUID 和跨场景共享 prefab 的行为；需要第二关专属美术时建立独立 prefab/材质，避免编辑共享资产影响第一关或其它阶段。
+
+建议分类与交付
+- 源模型及导出脚本：ArtSource/SharedRoom/Student/，例如 MirrorOfLife_StudentRoom.blend。
+- 美术资源：Assets/_MirrorOfLife/Art/StudentRoom/Models、Materials、Textures、Animations、Lighting。
+- 可调预制体：Assets/_MirrorOfLife/Prefabs/Rooms/Student/（房壳、家具、镜框），Assets/_MirrorOfLife/Prefabs/Levels/Level02/（仅第二关专用道具外观或变体，保留原功能组件）。运行脚本/Editor 接入工具继续放 Scripts 对应分类，不混入 Models。
+- 输出对象清单/布局 manifest，记录尺寸、坐标、轴向转换、独立互动节点及碰撞建议；未导入的 Blender 预览灯光/相机不要冒充 Unity 已实现效果。
+- 通过 Blender MCP 制作与检查；操作 Unity 前先读 MCP 编辑器状态并确认没有其它聊天正在测试，再通过 Unity MCP 接入正式 Level02。不要与其它聊天同时切场景或运行 Play Mode。
+- 交付至少提供房间总览、默认玩家视角、供给道具近景、镜前区域画面，并实际检查：全部道具可拾取；库存隐藏完整；镜子往返无墙内/家具内出生；三个秤砣返回房间可落地并可再次拾取；2D 保持无阴影；Level02 功能绑定无缺失脚本/丢引用。
+
+依据（只读核查，未开始建模）
+Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+Assets/_MirrorOfLife/Scripts/Editor/LevelTwoBuilder.cs、LevelTwoPuzzleBuilder.cs、LevelTwoItemBuilder.cs、LevelTwoBatBuilder.cs、LevelTwoWeightBuilder.cs、StudentConsoleSceneBuilder.cs
+Assets/_MirrorOfLife/Scripts/Runtime/Interaction/LabInteractable.cs
+Assets/_MirrorOfLife/Scripts/Runtime/Items/WeightInventoryController.cs、StudentWeightRoomPickup.cs
+ArtSource/SharedRoom/Templates/README.txt；ArtSource/SharedRoom/Childhood/README.txt
+Assets/_MirrorOfLife/Art/ChildhoodRoom/UnityFullRoom/Room_Layout.json
+Documentation/Verification/ChildhoodRoomDaylight_20261021/README.txt

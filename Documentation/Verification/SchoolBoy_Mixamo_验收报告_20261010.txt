@@ -1,0 +1,60 @@
+SchoolBoy 人物替换与 Mixamo 动画验收报告
+日期：2026-10-10
+项目：E:/Portfolio4
+
+后续修正：用户反馈跑步小腿反折。已定位源动作 Avatar 参考屈膝偏差，
+统一使用校准后的 CH36_TPoseAvatar，替代每个动作独立生成的 Avatar。
+此前255项验证未覆盖膝盖弯曲方向，不能据此声称姿态正确。
+首次仅校准腿部仍遗漏了躯干前倾参考，用户反馈 Idle 后仰。
+最终已改用 Mixamo 官方完整 T-pose；以 SchoolBoy_IdleFix_验收补充_20261010.txt 为准。
+SchoolBoy_KneeFix_验收补充_20261010.txt 保留早期膝部定位证据，不代表全身姿态验收通过。
+
+实现内容
+1. 采用用户指定的 Synty/PolygonTown/Prefabs/Characters/SM_Chr_SchoolBoy_01.prefab。
+2. 在原 Jay_Side 上安装独立 SchoolBoyVisual 显示层，原 Body/Head 隐藏。
+   胶囊继续负责物理碰撞：height=1.6、radius=0.25、center=(0,0.8,0)、skinWidth=0.025。
+   玩家根缩放保留 (1,0.8,1)，模型显示层抵消非均匀缩放，世界等比缩放约0.695，脚底对齐玩家。
+   玩家位置、镜头跟随目标、跳跃高度与机关承重机制保留。
+3. 从已登录的 Mixamo 实际下载并接入四个动作：Breathing Idle、Running、Jump、Falling Idle。
+   Humanoid 重定向到 SchoolBoy；站立、移动、起跳、二段跳、下落与落地切换已接线。
+4. 左右转身只影响模型；Animator Root Motion 关闭。
+   跑步依据 SideMotor 实际水平位移，不把天平随动当作奔跑；顶墙后回到待机。
+5. 房间/菜单/游戏机暂停时动画冻结；持重物只禁用玩家移动输入，待机和空中下落动画继续。
+
+覆盖范围
+Assets/_MirrorOfLife/Prefabs/Player/PF_Jay.prefab
+Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+Assets/_MirrorOfLife/Scenes/Prototype/Level2Test.unity
+Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity
+Assets/_MirrorOfLife/Scenes/Prototype/TestScene.unity
+当前这四个场景的 2D 玩家统一使用 SchoolBoy。成长时仍按原设计更新能力；本次未新增不同年龄的人物模型。
+
+验证结果
+人物专项：5/5 通过，0失败、0跳过。
+包括四场景骨架/素材/碰撞检查、真实骨骼跨帧运动与根位置不漂移、转身/顶墙、二段跳/落地、暂停/持物区别。
+全量 PlayMode：228/228 通过，0失败、0跳过（已包含上述5项专项，不重复计数）。
+全量 EditMode：27/27 通过，0失败、0跳过。
+合计255项自动验证通过。
+Level02 场景审计：0 Missing Script、0损坏序列化引用；场景已保存，编辑模式。
+最终 Unity Console：0错误、0警告。
+实机截图：Documentation/Verification/SchoolBoy_Idle_20261010.png。
+
+验证证据
+Documentation/Verification/SchoolBoy_Focused_20261010_Results.json / .xml
+Documentation/Verification/SchoolBoy_Final_PlayMode_20261010_Results.json / .xml
+Documentation/Verification/SchoolBoy_Final_EditMode_20261010_Results.json / .xml
+Documentation/Verification/SchoolBoy_SceneAudit_20261010.txt
+
+人工验收步骤
+1. 打开 Level02，运行并从镜子进入 2D：应看到穿校服的 SchoolBoy，脚底在地面。
+2. A/D 左右移动、放开、持续顶墙：依次观察转身跑步、呼吸待机、顶墙停跑。
+3. 连续两次 Space：每次成功跳跃都重播起跳动作，落下切换 Fall，落地回 Idle/Run。
+4. 拾取重物后 B 取出：人物留在原地，WASD 只操作重物；空中取出时人物与动画仍正常下落。
+5. Esc、Tab 与游戏机使用分别观察动画冻结，退出后恢复。
+
+文件与来源
+资源说明：Documentation/Verification/SchoolBoy_Mixamo_资源说明_20261010.txt。
+完整增量索引：Documentation/Level02_文件索引.txt。
+下载源文件及项目副本 SHA256 已核对一致；动作不是程序生成的占位资源。
+Unity 场景、预制体、导入设置、C# 与 Animator Controller 均通过 Unity MCP 开发。
+原 Synty 资源未改动，下载原件仍保留在 E:/DownLoad。

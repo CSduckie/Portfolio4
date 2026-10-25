@@ -1,0 +1,5 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var goal=UnityEngine.Object.FindObjectsByType<MirrorOfLife.AdultLevelGoal>(UnityEngine.FindObjectsSortMode.None).Single(g=>g.name=="AdultArrival");
+if(s.State.Age!=MirrorOfLife.LifeAge.Adult || s.State.Mode!=MirrorOfLife.WorldMode.Side || !s.SideInputActive || !s.side.Grounded || !goal.RequirementsMet(s) || goal.IsComplete || s.State.GrowthNodes.Contains(goal.growthNodeId) || s.sideInteractor.RefreshTarget()!=goal || !MirrorOfLife.StageTransfer.CanLoad("Level04")) throw new System.Exception("Real exit E prerequisites failed.");
+AdultRoomVisualQA.Enqueue("[{\"kind\":\"press\",\"key\":\"E\"},{\"kind\":\"waitScene\",\"scene\":\"Level04\",\"timeout\":40},{\"kind\":\"waitMode\",\"mode\":\"Side\"},{\"kind\":\"waitGround\"},{\"kind\":\"wait\",\"seconds\":1},{\"kind\":\"capture\",\"name\":\"Elder_Arrival_Real_E_Transfer\"}]");
+return "All prerequisites passed; actual E queued. No exit/transfer API called.";

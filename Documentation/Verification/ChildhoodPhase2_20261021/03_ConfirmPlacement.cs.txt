@@ -1,0 +1,13 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var user = s.checkpoints.interactor;
+if (user.HeldProp == null || !user.gridPlacement.IsReady || !user.gridPlacement.CanConfirm()) throw new System.InvalidOperationException("No valid placement to confirm.");
+var block = user.HeldProp.GetComponent<MirrorOfLife.CarryableBlock>();
+if (!user.ConfirmPlacement()) throw new System.InvalidOperationException("Production confirm rejected.");
+var motion = s.projection.GetGravity(block.blockId, s.State.Age);
+if (!block.IsStoredInMirror || !block.IsSuspended || !block.Body.isKinematic || block.Body.useGravity ||
+    block.GetComponentsInChildren<UnityEngine.Renderer>(true).Any(r => r.enabled) ||
+    block.GetComponentsInChildren<UnityEngine.Collider>(true).Any(c => c.enabled)) throw new System.InvalidOperationException("Stored source state inconsistent.");
+if (motion == null || !motion.Platform.HasSnapshot || !motion.Platform.solid.enabled) throw new System.InvalidOperationException("Missing published physical platform.");
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { id = block.blockId, frame = UnityEngine.Time.frameCount, time = UnityEngine.Time.time,
+    stored = block.IsStoredInMirror, state = block.State.ToString(), gravityRunning = s.projection.GravityRunning,
+    sourceScale = block.transform.lossyScale.ToString("F6"), hull = motion.WorldHull.Select(p => new[] {p.x,p.y}).ToArray() }, Newtonsoft.Json.Formatting.Indented);

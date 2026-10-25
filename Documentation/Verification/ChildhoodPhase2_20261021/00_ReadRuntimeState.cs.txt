@@ -1,0 +1,50 @@
+if (!UnityEditor.EditorApplication.isPlaying) throw new System.InvalidOperationException("Enter Play Mode first.");
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if (s == null || s.State == null) throw new System.InvalidOperationException("GameSession not initialized.");
+var m = s.projection.mirrorSurface;
+var cc = s.room.GetComponent<UnityEngine.CharacterController>();
+System.Func<UnityEngine.Transform, string> hierarchy = t => {
+    var names = new System.Collections.Generic.List<string>();
+    for (var p = t; p != null; p = p.parent) names.Add(p.name);
+    names.Reverse(); return string.Join("/", names.ToArray());
+};
+System.Func<UnityEngine.MeshFilter[], UnityEngine.Bounds> worldBounds = filters => {
+    bool first = true; var bounds = new UnityEngine.Bounds();
+    foreach (var filter in filters) if (filter.sharedMesh != null)
+        foreach (var vertex in filter.sharedMesh.vertices) {
+            var point = filter.transform.TransformPoint(vertex);
+            if (first) { bounds = new UnityEngine.Bounds(point, UnityEngine.Vector3.zero); first = false; }
+            else bounds.Encapsulate(point);
+        }
+    return bounds;
+};
+var furniture = UnityEngine.Object.FindObjectsByType<MirrorOfLife.AnimatedRoomFurniture>(UnityEngine.FindObjectsSortMode.None);
+return Newtonsoft.Json.JsonConvert.SerializeObject(new {
+    frame = UnityEngine.Time.frameCount, time = UnityEngine.Time.time,
+    mode = s.State.Mode.ToString(), transitioning = s.IsTransitioning,
+    mirrorPosition = m.position.ToString("F6"), mirrorSize = m.lossyScale.ToString("F6"),
+    blockGeometryScale = s.projection.blockGeometryScale, projectionWorldScale = s.presentation.projectionWorldScale,
+    groundedAlignment = s.transition.groundAlignedView, eyeWorld = s.room.view.position.ToString("F6"),
+    eyeLocal = s.room.view.localPosition.ToString("F6"), capsuleHeight = cc.height,
+    sideOrthoSize = s.sideCamera.orthographicSize, gravityOnlyInSide = s.projection.gravityOnlyInSide,
+    gravityRunning = s.projection.GravityRunning, gridReady = s.checkpoints.interactor.gridPlacement.IsReady,
+    blocks = s.projection.blocks.Select(b => new {
+        id = b.blockId, position = b.transform.position.ToString("F6"), sourceScale = b.transform.lossyScale.ToString("F6"),
+        physicalBounds = worldBounds(b.GetComponentsInChildren<UnityEngine.MeshFilter>(true)).size.ToString("F6"),
+        home = b.GetComponent<MirrorOfLife.LabInteractable>().homePosition.ToString("F6"),
+        cachedHome = b.HomePosition.ToString("F6"), homeRotation = b.HomeRotation.eulerAngles.ToString("F6"),
+        homeCacheError = UnityEngine.Vector3.Distance(b.HomePosition, b.GetComponent<MirrorOfLife.LabInteractable>().homePosition),
+        stageLinkCount = b.GetComponent<MirrorOfLife.LabInteractable>().stageLinks == null ? 0 : b.GetComponent<MirrorOfLife.LabInteractable>().stageLinks.Length,
+        state = b.State.ToString(), stored = b.IsStoredInMirror
+    }).ToArray(),
+    furnitureCount = furniture.Length,
+    furniture = furniture.Select(f => new {
+        name = f.name, path = hierarchy(f.transform), displayName = f.displayName, role = f.doorRole.ToString(), configured = f.IsConfigured, open = f.IsOpen,
+        animator = f.animator == null ? null : f.animator.name,
+        controller = f.animator == null || f.animator.runtimeAnimatorController == null ? null : f.animator.runtimeAnimatorController.name,
+        partner = f.pairedDoor == null ? null : f.pairedDoor.name,
+        state = !f.IsConfigured ? "UNCONFIGURED" : f.animator.GetCurrentAnimatorStateInfo(0).IsName("OpenIdle") ? "OpenIdle" : f.animator.GetCurrentAnimatorStateInfo(0).IsName("Closed") ? "Closed" : "Moving",
+        inTransition = f.IsConfigured && f.animator.IsInTransition(0),
+        rootMotion = f.animator != null && f.animator.applyRootMotion
+    }).ToArray()
+}, Newtonsoft.Json.Formatting.Indented);

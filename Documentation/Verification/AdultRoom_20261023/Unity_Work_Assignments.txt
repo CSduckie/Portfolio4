@@ -1,0 +1,39 @@
+Level03 中年房间：Unity 工作分派
+2026-10-23
+
+用户经既有 Blender 聊天要求由协同聊天分发 Unity 功能工作。
+本轮分派的对象为子 agent，不新建用户侧重复聊天。
+
+单一实时编辑器操作者：项目功能开发（主聊天 /root）。
+所有子 agent 仅进行代码/场景文件审查和独立 Pending 草稿准备，不调用 Unity/Blender、不切场景、不进入 Play、不自动导入文件。
+Blender 聊天「确认房间建模需求」负责成人房间建模、独立源、动画、模型/材质导出和预览；Unity 接入及验证由主聊天统筹。
+
+1. adult_room_integration
+职责：Adult 专用资源预检、模型/材质/静态碰撞/预制体接入方案，保留五个现有功能根与镜面引用。
+工作目录：Pending/Integration。
+交付：严格预检草稿、最小模型清单契约、准许变动范围和实际接入顺序。
+禁止运行旧整关 Builder 或 StudentRoomModelIntegration.Integrate；未有模型/清单时拒绝接入。
+
+2. adult_furniture_interaction
+职责：复用 AnimatedRoomFurniture；每抽屉独立 E、成对柜门一次 E 同步开关、成人阶段细白描边与中文家具提示/字体适配准备。
+工作目录：Pending/Furniture。
+交付：实际导出动画绑定契约、最小 opt-in 补丁草稿、验收步骤。
+不猜成人家具种类，不重做已完成的学生抽屉内容/屏幕，不擅自把五个功能道具锁进柜子。
+
+3. adult_room_acceptance
+职责：检查原场景/资源保护、五个功能物品可见可达可拾取/防重复、书本投影一致性、镜面进出与第三关到第四关转场。
+工作目录：Pending/Verification。
+交付：正式场景既有测试筛选、只读基线采集草稿、真实 E 交互验收路径及已知测试假设说明。
+区分原始基线失败与模型接入回归；不通过修改书本偏移使旧测试通过。
+
+共同保护范围
+- Level01/02/04、完整 Level03 2D 世界、_Systems、相机/Cinemachine、UI/库存/转场/玩法参数与既有共享资源。
+- _Room3D/StudentSupplies/SuitcasePickup 是当前唯一成人 3D 行李箱，不能禁用其整个父组。
+- 两本书采用 BookProjectionSource；保留真实 Mesh 顶点和原局部变换，Islands/Book local X=-.222。
+- FloorMirror 的位置(0,0,8.4)、root scale(1.4,1,1)、有效镜面6.72×3.70及功能引用。
+- 不恢复已删除的公司入口钥匙；老板借火不消耗打火机。
+
+当前交付状态
+分派时 Blender 成人模型尚未导出；该文件不声称模型或 Unity 接入完成。
+Unity MCP 已只读确认正式 Level03、Edit Mode、无编译/测试运行。
+先完成接口与基线准备；收到真实模型/动画清单后，由主聊天统一预检、接入、测试与验收。

@@ -1,0 +1,41 @@
+// One existing gameplay operation per call, no waiting/spinning, no direct state/physics editing.
+// After enter/return/place, allow normal frames and call poll or 70_RuntimeSnapshot.
+string action="poll"; // poll | enterSide | enterRoom | deploy | move | rotate | place
+float moveX=1.5f,moveY=0f,rotationDegrees=90f;
+System.Action<bool,string> require=(ok,message)=>{if(!ok)throw new System.InvalidOperationException(message);};
+require(UnityEditor.EditorApplication.isPlaying,"Fresh Play Mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity","Formal Level02 only.");
+var session=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+require(session.HasStarted&&session.State!=null,"Wait for ordinary initialization.");
+bool accepted=true;var owner=session.weights;
+if(action!="poll")require(!session.IsTransitioning&&!session.IsChangingScene&&!session.MenuOpen,"Wait until current transition completes and room/menu input is available.");
+if(action=="enterSide"){
+    require(session.State.Mode==MirrorOfLife.WorldMode.Room,"Must start in Room.");
+    var user=session.room.GetComponent<MirrorOfLife.RoomInteractor>();UnityEngine.RaycastHit hit;
+    require(UnityEngine.Physics.Raycast(user.view.transform.position,user.view.transform.forward,out hit,session.tuning.interactionDistance,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore),"Walk/aim at the actual mirror within interaction distance.");
+    var target=hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>();
+    require(target!=null&&target.kind==MirrorOfLife.InteractionKind.Mirror&&target.transform==session.transition.mirrorSurface,"Current reachable ray must hit original functional mirror.");
+    accepted=target.Interact(user);
+}else if(action=="enterRoom"){
+    require(session.State.Mode==MirrorOfLife.WorldMode.Side,"Must start in Side.");session.EnterRoom();accepted=session.IsTransitioning;
+}else if(action=="deploy"){
+    require(session.State.Mode==MirrorOfLife.WorldMode.Side&&session.side.Grounded,"Deploy from existing grounded production Side position.");
+    require(owner!=null,"Missing weight inventory.");accepted=owner.TryDeploy();
+}else if(action=="move"){
+    require(owner!=null&&owner.IsHolding,"Deploy a weight first.");accepted=owner.TryMoveHeld(new UnityEngine.Vector2(moveX,moveY));
+}else if(action=="rotate"){
+    require(owner!=null&&owner.IsHolding,"Deploy a weight first.");accepted=owner.TryRotateHeld(rotationDegrees);
+}else if(action=="place"){
+    require(owner!=null&&owner.IsHolding,"Deploy a weight first.");var w=owner.HeldWeight;
+    // Reject a QA drop into the void or onto the player: require a real scene support below.
+    var support=UnityEngine.Physics.RaycastAll(w.transform.position,UnityEngine.Vector3.down,20f,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore)
+        .Where(h=>h.collider.gameObject.scene==scene&&!h.collider.transform.IsChildOf(w.transform)&&!h.collider.transform.IsChildOf(session.side.transform))
+        .OrderBy(h=>h.distance).FirstOrDefault();
+    require(support.collider!=null,"No real authored support below this placement. Move to existing terrain; do not add a QA floor.");
+    accepted=owner.TryPlace();
+}else if(action!="poll")throw new System.ArgumentException("Unknown runtime action: "+action);
+var deployed=owner==null?new object[0]:owner.DeployedWeights.Where(w=>w!=null).Select(w=>(object)new{id=w.ItemId,held=w.IsHeld,settled=w.IsSettled,verticalSpeed=w.VerticalSpeed,active=w.gameObject.activeInHierarchy,position=new[]{w.transform.position.x,w.transform.position.y,w.transform.position.z},support=w.SupportCollider!=null?w.SupportCollider.name:null}).ToArray();
+return Newtonsoft.Json.JsonConvert.SerializeObject(new{action,accepted,frame=UnityEngine.Time.frameCount,mode=session.State.Mode.ToString(),transitioning=session.IsTransitioning,progress=session.transition.Progress,
+    transitionExpectedSeconds=session.tuning.mirrorAlignSeconds+session.tuning.mirrorTravelSeconds+session.tuning.mirrorRevealSeconds,
+    sideGrounded=session.side.Grounded,weightGravityRunning=owner!=null&&owner.GravityRunning,held=owner!=null&&owner.IsHolding,deployed,waitInstruction="Return control to Unity; poll after normal frames. No blocking wait in execute_code."},Newtonsoft.Json.Formatting.Indented);

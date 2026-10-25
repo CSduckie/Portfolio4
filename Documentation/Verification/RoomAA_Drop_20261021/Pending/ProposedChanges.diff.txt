@@ -1,0 +1,202 @@
+--- Assets/_MirrorOfLife/Scripts/Runtime/Player/GameInput.cs
++++ GameInput.cs.txt
+@@ -54,6 +54,7 @@
+         public bool PlacementPressed { get { return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame; } }
+         public float PlacementScroll { get { return Mouse.current == null ? 0f : Mouse.current.scroll.ReadValue().y/120f; } }
+         public bool CancelPressed { get { return Keys != null && Keys.cKey.wasPressedThisFrame; } }
++        public bool DropHeldPressed { get { return Keys != null && Keys.xKey.wasPressedThisFrame; } }
+         private void Awake()
+         {
+             actions = Instantiate(source);
+--- Assets/_MirrorOfLife/Scripts/Runtime/Interaction/RoomInteractor.cs
++++ RoomInteractor.cs.txt
+@@ -8,6 +8,12 @@
+         public Camera view;
+         [Tooltip("Optional grid placement. Omit in scenes that use free positioning.")]
+         public MirrorGridPlacement gridPlacement;
++        [Header("Nearby block drop (opt-in)")]
++        [Tooltip("Enable only in the child room that allows X to drop held building blocks nearby.")]
++        public bool allowBlockDrop;
++        [Min(.1f)] public float blockDropDistance = .9f;
++        [Min(0f)] public float blockDropBelowEye = .55f;
++        [Min(0f)] public float blockDropForwardSpeed = .6f;
+         // Serialized compatibility references from the original single-block prototype.
+         [HideInInspector] public Transform preview;
+         [HideInInspector] public Renderer previewRenderer;
+@@ -15,6 +21,20 @@
+         public LabInteractable HeldProp { get; private set; }
+         public bool IsHolding { get { return HeldProp != null; } }
+         public bool IsPlacing { get; private set; }
++        public bool CanDropHeld
++        {
++            get
++            {
++                if (!allowBlockDrop || !IsHolding || IsPlacing || view == null || session == null ||
++                    !session.RoomInputActive || session.State.Age != LifeAge.Child ||
++                    (gridPlacement != null && gridPlacement.IsActive) ||
++                    HeldProp.kind != InteractionKind.Move || HeldProp.GetComponent<BookProjectionSource>() != null ||
++                    session.projection == null || session.projection.blocks == null) return false;
++                var block = HeldProp.GetComponent<CarryableBlock>();
++                return block != null && block.isActiveAndEnabled && block.State == CarryableBlockState.Held &&
++                    System.Array.IndexOf(session.projection.blocks, block) >= 0;
++            }
++        }
+         public bool BlocksRoomMovement
+         {
+             get { return IsPlacing || (IsHolding && session != null && session.input != null && session.input.PlacementPressed); }
+@@ -45,6 +65,13 @@
+             { Prompt = ""; ClearFocus(); return; }
+             if (IsHolding && session.input.CancelPressed)
+             { ReturnHeld(); session.Tell("Block returned to its home position."); return; }
++            if (CanDropHeld && session.input.DropHeldPressed)
++            {
++                // Pause and resets win regardless of GameSession/RoomInteractor update order.
++                if (!session.input.MenuPressed && !session.input.ResetPressed && !session.input.RestartPressed)
++                    DropHeld();
++                return;
++            }
+             if(IsPlacing && gridPlacement!=null && gridPlacement.IsActive)
+             {
+                 ClearFocus();
+@@ -80,6 +107,7 @@
+                 : focus != null ? focus.Prompt
+                 : IsHolding ? "LEFT CLICK / Place block   Q/Z T/G F/H / Rotate   C / Return"
+                 : "E / Pick up    WASD / Explore    Mouse / Look";
++            if (CanDropHeld) Prompt += "\nX / Drop nearby   C / Return home";
+             if (focus != null && session.input.InteractPressed) focus.Interact(this);
+         }
+         private void ClearFocus() { if (focus != null) focus.Highlight(false); focus = null; }
+@@ -104,10 +132,102 @@
+                 if (collider != null) collider.enabled = false;
+             }
+             if (book != null && book.isActiveAndEnabled) session.State.Acquire("book");
+-            session.Tell(gridPlacement!=null && gridPlacement.isActiveAndEnabled ? "Block held. Left click opens the mirror grid. WASD moves one cell; Q/Z rotates 90 degrees." :
++            session.Tell(CanDropHeld ? "Block held. Left click places it in the mirror; X drops it nearby; C returns it home." :
++                gridPlacement!=null && gridPlacement.isActiveAndEnabled ? "Block held. Left click opens the mirror grid. WASD moves one cell; Q/Z rotates 90 degrees." :
+                 book != null ? "Book held. Left click to move it left, right, up or down at fixed depth. Preview on the right; Q/Z, T/G, F/H rotate." :
+                 "Block held. Left click to place, then click again to leave it floating. Rotation: Q/Z, T/G, F/H.");
+             session.Notify(); return true;
++        }
++        public bool DropHeld()
++        {
++            if (!CanDropHeld || (session.input != null && (session.input.CancelPressed || session.input.MenuPressed ||
++                session.input.ResetPressed || session.input.RestartPressed))) return false;
++            var prop = HeldProp;
++            var block = prop.GetComponent<CarryableBlock>();
++            Vector3 forward = Vector3.ProjectOnPlane(view.transform.forward, Vector3.up);
++            if (forward.sqrMagnitude < .0001f)
++                forward = Vector3.ProjectOnPlane(session.room != null ? session.room.transform.forward : transform.forward, Vector3.up);
++            if (forward.sqrMagnitude < .0001f) forward = Vector3.forward;
++            forward.Normalize();
++            Vector3 releasePosition;
++            if (!TryFindBlockDropPosition(block, forward, out releasePosition))
++            {
++                session.Tell("Not enough room to drop the block. Step back or face a clear space.");
++                return false;
++            }
++            Quaternion releaseRotation = prop.transform.rotation;
++            prop.transform.SetPositionAndRotation(releasePosition, releaseRotation);
++            block.ReleaseToGravity();
++            // Synchronize the newly dynamic body before interpolation or the next physics step.
++            var body = block.Body;
++            body.position = releasePosition; body.rotation = releaseRotation;
++            body.linearVelocity = forward * Mathf.Max(0f, blockDropForwardSpeed);
++            body.angularVelocity = Vector3.zero;
++            prop.IsHeld = false; prop.Highlight(false);
++            HeldProp = null; IsPlacing = false; bookPlacementLocked = false; ClearFocus();
++            Prompt = "E / Pick up    WASD / Explore    Mouse / Look";
++            Physics.SyncTransforms();
++            // PickUp already removed this block's projection. Other confirmed blocks remain untouched.
++            session.projection.UpdatePreview();
++            session.Notify();
++            session.Tell("Block dropped nearby. Aim at it and press E to pick it up again.");
++            return true;
++        }
++        private bool IsBlockDropObstacle(Collider other, Transform block)
++        {
++            if (other == null || other.isTrigger || other.transform.IsChildOf(block)) return false;
++            Transform actor = session.room != null ? session.room.transform : transform;
++            return !other.transform.IsChildOf(actor);
++        }
++        private bool TryFindBlockDropPosition(CarryableBlock block, Vector3 forward, out Vector3 position)
++        {
++            position = Vector3.zero;
++            Transform source = block.transform;
++            Vector3 heldPosition = source.position;
++            Quaternion heldRotation = source.rotation;
++            float radius = .05f;
++            // Held colliders are disabled; derive a conservative radius from the real world mesh.
++            foreach (var filter in block.GetComponentsInChildren<MeshFilter>(true))
++                if (filter.sharedMesh != null)
++                    foreach (var vertex in filter.sharedMesh.vertices)
++                        radius = Mathf.Max(radius, Vector3.Distance(heldPosition, filter.transform.TransformPoint(vertex)));
++            var actor = session.room != null ? session.room.GetComponent<CharacterController>() : GetComponent<CharacterController>();
++            float actorRadius = actor != null ? actor.radius * Mathf.Max(Mathf.Abs(actor.transform.lossyScale.x),
++                Mathf.Abs(actor.transform.lossyScale.z)) : .3f;
++            float nearest = actorRadius + radius + .04f;
++            float farthest = Mathf.Max(.1f, blockDropDistance);
++            if (farthest < nearest) return false;
++            Vector3 eye = view.transform.position;
++            float queryRadius = radius + .015f;
++            try
++            {
++                Physics.SyncTransforms();
++                // SphereCast ignores initial overlaps, so reject external obstacles at its origin first.
++                foreach (var other in Physics.OverlapSphere(eye, queryRadius, Physics.AllLayers, QueryTriggerInteraction.Ignore))
++                    if (IsBlockDropObstacle(other, source)) return false;
++                for (int sample = 0; sample < 4; sample++)
++                {
++                    float distance = Mathf.Lerp(farthest, nearest, sample / 3f);
++                    Vector3 candidate = eye + forward * distance - Vector3.up * Mathf.Max(0f, blockDropBelowEye);
++                    Vector3 delta = candidate - eye;
++                    bool blocked = false;
++                    foreach (var hit in Physics.SphereCastAll(eye, queryRadius, delta.normalized, delta.magnitude,
++                        Physics.AllLayers, QueryTriggerInteraction.Ignore))
++                        if (IsBlockDropObstacle(hit.collider, source)) { blocked = true; break; }
++                    if (blocked) continue;
++                    source.SetPositionAndRotation(candidate, heldRotation);
++                    if (!block.CanOccupyCurrentPose()) continue;
++                    position = candidate;
++                    return true;
++                }
++                return false;
++            }
++            finally
++            {
++                // A rejected candidate must leave the held pose, parent, colliders and state unchanged.
++                source.SetPositionAndRotation(heldPosition, heldRotation);
++                Physics.SyncTransforms();
++            }
+         }
+         public bool RotateHeld(Vector3 axisDegrees)
+         {
+--- Assets/_MirrorOfLife/Scripts/Runtime/Presentation/LabHud.cs
++++ LabHud.cs.txt
+@@ -86,10 +86,11 @@
+             UpdateInventoryLayout(side);
+             string wandState=session.State.Item("bubble_wand")==ItemStatus.Owned ? "Owned" : session.State.Item("bubble_wand")==ItemStatus.Delivered ? "Handed in" : "Not picked up";
+             bool grid=interactor!=null && interactor.gridPlacement!=null && interactor.gridPlacement.IsActive;
++            bool roomDrop=interactor!=null && interactor.allowBlockDrop && session.State.Age==LifeAge.Child;
+             controls.text=grid ? "MIRROR GRID / PLACEMENT\nW / S  Up / Down one cell\nA / D  Left / Right one cell\nQ / Z  Rotate 90 degrees\nLEFT CLICK  Store block in mirror\nC  Return block to room\nESC  Pause" :
+                 side ? "MIRROR WORLD\nA / D  Move / Steer bubble\n"+(session.State.CanUse("bubble_wand") ? "F  Use bubble wand (cooldown)" : "F  Requires bubble wand")+"\nSPACE  Pop bubble / Jump\nE  Switch / NPC\nTAB  Return to room\nR  Reset current puzzle\nBACKSPACE  Checkpoint" :
+-                interactor!=null && interactor.gridPlacement!=null && interactor.gridPlacement.isActiveAndEnabled ? "THE ROOM\nWASD Move   MOUSE Aim\nE Interact / Pick up\nCLICK Open mirror grid\nGRID: WASD Move / Q Z Rotate\nC Return held block\nESC Pause / Release cursor" :
+-                "THE ROOM\nWASD Move   MOUSE Aim\nE Interact / Pick up\nCLICK Place / Confirm\nWHEEL Placement distance\nQ/Z Roll T/G Pitch F/H Yaw\nC Return held block\nESC Pause / Release cursor";
++                interactor!=null && interactor.gridPlacement!=null && interactor.gridPlacement.isActiveAndEnabled ? "THE ROOM\nWASD Move   MOUSE Aim\nE Interact / Pick up\nCLICK Open mirror grid\nGRID: WASD Move / Q Z Rotate\n"+(roomDrop ? "X Drop nearby / C Return home" : "C Return held block")+"\nESC Pause / Release cursor" :
++                "THE ROOM\nWASD Move   MOUSE Aim\nE Interact / Pick up\nCLICK Place / Confirm\nWHEEL Placement distance\nQ/Z Roll T/G Pitch F/H Yaw\n"+(roomDrop ? "X Drop nearby / C Return home" : "C Return held block")+"\nESC Pause / Release cursor";
+             string sidePrompt=sideInteractor!=null ? sideInteractor.Prompt : "";
+             prompt.text=side ? (!string.IsNullOrEmpty(sidePrompt) ? sidePrompt :
+                 session.side.UphillBlocked ? "Uphill blocked. Return to the room and use the cane." :
+--- Assets/_MirrorOfLife/Scripts/Runtime/Presentation/ChildhoodRoomChinese.cs
++++ ChildhoodRoomChinese.cs.txt
+@@ -228,6 +228,11 @@
+             { "BACKSPACE  Checkpoint", "退格键  返回检查点" }, { "THE ROOM", "房间" },
+             { "WASD Move   MOUSE Aim", "WASD 移动   鼠标 环顾" }, { "E Interact / Pick up", "E 互动 / 拾取" },
+             { "CLICK Open mirror grid", "鼠标左键 打开镜中网格" }, { "GRID: WASD Move / Q Z Rotate", "网格：WASD 移动 / Q Z 旋转" },
++            { "X Drop nearby / C Return home", "X 就近丢下 / C 放回原位" },
++            { "X / Drop nearby   C / Return home", "X 就近丢下   C 放回原位" },
++            { "Block held. Left click places it in the mirror; X drops it nearby; C returns it home.", "已拿起积木。左键放入镜中，X 就近丢下，C 放回原位。" },
++            { "Not enough room to drop the block. Step back or face a clear space.", "空间不足，无法丢下积木。请退后或朝向空旷处。" },
++            { "Block dropped nearby. Aim at it and press E to pick it up again.", "积木已丢在附近。对准积木按 E 可再次拾取。" },
+             { "C Return held block", "C 放回手中的积木" }, { "ESC Pause / Release cursor", "ESC 暂停 / 释放鼠标" },
+             { "CLICK Place / Confirm", "鼠标左键 摆放 / 确认" }, { "WHEEL Placement distance", "鼠标滚轮 调整摆放距离" },
+             { "Q/Z Roll T/G Pitch F/H Yaw", "Q/Z 翻转  T/G 俯仰  F/H 转向" },

@@ -1,0 +1,73 @@
+// execute_code METHOD BODY. Read-only in Edit or Play Mode. Does not select the object,
+// invoke PrepareMeshes, generate outline meshes, alter materials, or modify any renderer.
+void Require(bool value, string message) { if (!value) throw new System.InvalidOperationException(message); }
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+Require(scene.name == "Level1TestScene", "Expected Level1TestScene.");
+UnityEngine.Transform violin = null;
+foreach (var root in scene.GetRootGameObjects())
+    if (root.name == "_Room3D") violin = root.transform.Find("_ChildhoodAdditions/ViolinCase");
+Require(violin != null, "Missing the existing ViolinCase wrapper.");
+var highlight = violin.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>();
+var prop = violin.GetComponent<MirrorOfLife.LabInteractable>();
+Require(highlight != null && prop != null, "Violin case highlight/interaction component missing.");
+var interior = new System.Collections.Generic.HashSet<UnityEngine.Renderer>();
+var shell = new System.Collections.Generic.HashSet<UnityEngine.Renderer>();
+var others = new System.Collections.Generic.List<string>();
+foreach (var renderer in violin.GetComponentsInChildren<UnityEngine.Renderer>(true))
+{
+    if (renderer.name.StartsWith("Child_Violin_", System.StringComparison.Ordinal)) interior.Add(renderer);
+    else if (renderer.name.StartsWith("Child_ViolinCase_", System.StringComparison.Ordinal)) shell.Add(renderer);
+    else others.Add(renderer.name);
+}
+var excluded = new System.Collections.Generic.HashSet<UnityEngine.Renderer>();
+int nullEntries = 0, duplicateEntries = 0;
+foreach (var renderer in highlight.excludedRenderers ?? System.Array.Empty<UnityEngine.Renderer>())
+{
+    if (renderer == null) { nullEntries++; continue; }
+    if (!excluded.Add(renderer)) duplicateEntries++;
+}
+var eligible = new System.Collections.Generic.HashSet<UnityEngine.Renderer>();
+var unreadable = new System.Collections.Generic.List<string>();
+foreach (var filter in violin.GetComponentsInChildren<UnityEngine.MeshFilter>(true))
+{
+    var renderer = filter.GetComponent<UnityEngine.Renderer>();
+    if (filter.sharedMesh == null || renderer == null ||
+        filter.GetComponentInParent<MirrorOfLife.LabInteractable>() != prop || excluded.Contains(renderer)) continue;
+    if (!filter.sharedMesh.isReadable) { unreadable.Add(filter.name); continue; }
+    eligible.Add(renderer);
+}
+var cache = new System.Collections.Generic.HashSet<UnityEngine.Renderer>();
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+var partsField = typeof(MirrorOfLife.ChildhoodRoomHighlight).GetField("parts", flags);
+Require(partsField != null, "Highlight cache field changed.");
+var parts = partsField.GetValue(highlight) as System.Collections.IEnumerable;
+Require(parts != null, "Highlight cache is unavailable.");
+int cachedPartCount = 0;
+foreach (var part in parts)
+{
+    cachedPartCount++;
+    var rendererField = part.GetType().GetField("renderer", flags);
+    Require(rendererField != null, "Highlight cache record changed.");
+    cache.Add(rendererField.GetValue(part) as UnityEngine.Renderer);
+}
+var errors = new System.Collections.Generic.List<string>();
+if (interior.Count != 41) errors.Add("Expected 41 violin/bow renderers; got " + interior.Count);
+if (shell.Count != 35) errors.Add("Expected 35 case-shell renderers; got " + shell.Count);
+if (others.Count != 0) errors.Add("Unexpected renderer names: " + string.Join(", ", others));
+if (nullEntries != 0 || duplicateEntries != 0) errors.Add("Excluded renderer list has nulls/duplicates.");
+if (!excluded.SetEquals(interior)) errors.Add("excludedRenderers is not exactly the violin/bow interior set.");
+if (!eligible.SetEquals(shell)) errors.Add("Eligible outline meshes are not exactly the case shell.");
+if (unreadable.Count != 0) errors.Add("Case meshes are unreadable: " + string.Join(", ", unreadable));
+if (cachedPartCount > 0 && (cachedPartCount != 35 || !cache.SetEquals(shell))) errors.Add("Prepared runtime outline cache does not contain exactly the 35 case parts.");
+if (highlight.outlineShader == null) errors.Add("Outline shader is missing.");
+if (highlight.widthPixels < 1f || highlight.widthPixels > 1.5f) errors.Add("Outline width is outside the intended thin 1–1.5 px range.");
+return Newtonsoft.Json.JsonConvert.SerializeObject(new {
+    success = errors.Count == 0, readOnly = true, errors,
+    violinAndBowRendererCount = interior.Count, caseShellRendererCount = shell.Count,
+    excludedRendererCount = excluded.Count, eligibleOutlineRendererCount = eligible.Count,
+    cachedPartCount, cachedOutlineChecked = cachedPartCount > 0,
+    runtimeCacheStatus = cachedPartCount == 0 ? "Not prepared yet; only serialized exclusions and mesh eligibility checked." : "Existing runtime cache inspected without mutation.",
+    outlineWidthPixels = highlight.widthPixels,
+    outlineShader = highlight.outlineShader != null ? highlight.outlineShader.name : null,
+    interiorExcludedExactly = excluded.SetEquals(interior), onlyCaseShellEligible = eligible.SetEquals(shell)
+}, Newtonsoft.Json.Formatting.Indented);

@@ -1,0 +1,178 @@
+// Read-only comparison; append to Capture_Common.cs.txt. CodeDom lambdas only.
+require(System.IO.File.Exists(baselinePath),"Missing immutable baseline.");
+var baseline=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(baselinePath));
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken,bool> equal=(a,b)=>Newtonsoft.Json.Linq.JToken.DeepEquals(a,b);
+System.Func<Newtonsoft.Json.Linq.JToken,string[],Newtonsoft.Json.Linq.JToken> without=(token,paths)=>{
+    if(token==null)return null;var copy=token.DeepClone();foreach(string p in paths){var found=copy.SelectToken(p);if(found!=null){var property=found.Parent as Newtonsoft.Json.Linq.JProperty;if(property!=null)property.Remove();}}return copy;
+};
+System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken,bool> near=null;
+near=(a,b)=>{
+    if(a==null||b==null)return a==null&&b==null;
+    bool an=a.Type==Newtonsoft.Json.Linq.JTokenType.Integer||a.Type==Newtonsoft.Json.Linq.JTokenType.Float;bool bn=b.Type==Newtonsoft.Json.Linq.JTokenType.Integer||b.Type==Newtonsoft.Json.Linq.JTokenType.Float;
+    if(an&&bn)return System.Math.Abs((double)a-(double)b)<=.00001;if(a.Type!=b.Type)return false;
+    var ao=a as Newtonsoft.Json.Linq.JObject;var bo=b as Newtonsoft.Json.Linq.JObject;if(ao!=null)return ao.Count==bo.Count&&ao.Properties().All(p=>bo.Property(p.Name)!=null&&near(p.Value,bo[p.Name]));
+    var aa=a as Newtonsoft.Json.Linq.JArray;var ba=b as Newtonsoft.Json.Linq.JArray;if(aa!=null)return aa.Count==ba.Count&&aa.Select((v,i)=>near(v,ba[i])).All(ok=>ok);return equal(a,b);
+};
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> v3=t=>new UnityEngine.Vector3((float)t[0],(float)t[1],(float)t[2]);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> xyz=t=>new UnityEngine.Vector3((float)t["x"],(float)t["y"],(float)t["z"]);
+string artPrefix="_Room3D/_StudentRoom_Model",drawerPrefix=artPrefix+"/AnimatedDrawers";
+string assetArt="Assets/_MirrorOfLife/Art/StudentRoom",drawerPackage=assetArt+"/AnimatedDrawers";
+string drawerPrefabs="Assets/_MirrorOfLife/Prefabs/Rooms/Student/AnimatedDrawers";
+var drawerIds=new[]{"Drawer_Lower","Drawer_Upper"};
+string manifestPath=assetArt+"/Drawer_Animations.json";
+require(System.IO.File.Exists(System.IO.Path.Combine(project,manifestPath)),"Missing final drawer manifest.");
+var drawerManifest=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,manifestPath)));
+var drawerSpecs=(Newtonsoft.Json.Linq.JArray)drawerManifest["drawers"];
+require((int)drawerManifest["schemaVersion"]==1&&drawerSpecs.Count==2&&drawerSpecs.Select(p=>(string)p["id"]).OrderBy(p=>p).SequenceEqual(drawerIds),"Unexpected drawer manifest identities.");
+var removedStatic=new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+for(int i=0;i<2;i++)foreach(string n in new[]{"DrawerFront_"+i,"Pull_"+i,"PullMount_"+i+"_0","PullMount_"+i+"_1"})removedStatic.Add("StudentV5_ComputerCabinet_"+n);
+var addedRails=new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+foreach(string id in drawerIds)foreach(string side in new[]{"North","South"})addedRails.Add("StudentV6_"+id+"_StaticRail_"+side);
+var checks=new Newtonsoft.Json.Linq.JObject();
+foreach(string section in new[]{"mirrorWorld","cameras","player","mirror","renderSettings","pickupPersistentIdentity"})checks[section+"ExactlyUnchanged"]=equal(baseline[section],result[section]);
+var gameplayFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)baseline["gameplay"]).Properties())if(!equal(p.Value,result["gameplay"][p.Name]))gameplayFailures.Add(p.Name);
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)result["gameplay"]).Properties())if(baseline["gameplay"][p.Name]==null&&!under(p.Name.Split(new[]{"::"},System.StringSplitOptions.None)[0],drawerPrefix))gameplayFailures.Add(p.Name);
+checks["existingGameplayExactlyUnchangedNewBehaviorsOnlyInDrawers"]=gameplayFailures.Count==0;
+var pickupFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(string id in expectedIds.Where(id=>id!="game_console"))if(!equal(baseline["pickups"][id],result["pickups"][id]))pickupFailures.Add(id);
+checks["sixOtherPickupTreesPosesCollidersAndConfigsExactlyUnchanged"]=pickupFailures.Count==0;
+var gbaBefore=baseline["pickups"]["game_console"];var gbaAfter=result["pickups"]["game_console"];
+var allowedGbaFields=new[]{"root.position","root.localPosition","root.eulerAngles","root.localEulerAngles","root.lossyScale","configuration.raw.MonoBehaviour.homePosition"};
+checks["gbaOnlyRootPoseAndHomeChangeLocalScaleColliderAndVisualsPreserved"]=near(without(gbaBefore,allowedGbaFields),without(gbaAfter,allowedGbaFields))&&near(gbaBefore["root"]["lossyScale"],gbaAfter["root"]["lossyScale"]);
+var gba=components.OfType<MirrorOfLife.LabInteractable>().Single(p=>p.itemId=="game_console"&&p.kind==MirrorOfLife.InteractionKind.Acquire);
+checks["gbaHomeMatchesNewRootPosition"]=(gba.homePosition-gba.transform.position).sqrMagnitude<.0000000001f;
+var oldPickupSpecs=(Newtonsoft.Json.Linq.JArray)baseline["layout"]["pickups"];var newPickupSpecs=(Newtonsoft.Json.Linq.JArray)result["layout"]["pickups"];
+checks["sixOtherExportPickupRecordsUnchanged"]=expectedIds.Where(id=>id!="game_console").All(id=>equal(oldPickupSpecs.Single(p=>(string)p["itemId"]==id),newPickupSpecs.Single(p=>(string)p["itemId"]==id)));
+var oldGbaSpec=oldPickupSpecs.Single(p=>(string)p["itemId"]=="game_console");var newGbaSpec=newPickupSpecs.Single(p=>(string)p["itemId"]=="game_console");
+checks["gbaExportOnlyRigidPoseChanges"]=near(without(oldGbaSpec,new[]{"positionUnity","rotationUnity","yawDegreesUnity","worldMatrixBlender"}),without(newGbaSpec,new[]{"positionUnity","rotationUnity","yawDegreesUnity","worldMatrixBlender"}));
+var authoredGbaPosition=xyz(newGbaSpec["positionUnity"]);var authoredGbaRotation=new UnityEngine.Quaternion((float)newGbaSpec["rotationUnity"]["x"],(float)newGbaSpec["rotationUnity"]["y"],(float)newGbaSpec["rotationUnity"]["z"],(float)newGbaSpec["rotationUnity"]["w"]);
+checks["gbaPoseMatchesFlatAuthoredLayout"]=UnityEngine.Vector3.Distance(gba.transform.position,authoredGbaPosition)<.00001f&&UnityEngine.Quaternion.Angle(gba.transform.rotation,authoredGbaRotation)<.001f&&UnityEngine.Vector3.Distance(authoredGbaPosition,new UnityEngine.Vector3(-4.12f,.530407786f,-.36f))<.00001f;
+int[] axisSwap={0,2,1};var authoredMatrix=UnityEngine.Matrix4x4.TRS(authoredGbaPosition,authoredGbaRotation,xyz(newGbaSpec["scaleUnity"]));bool matrixMatches=true;
+for(int r=0;r<4;r++)for(int c=0;c<4;c++){int ur=r==3?3:axisSwap[r],uc=c==3?3:axisSwap[c];if(System.Math.Abs(authoredMatrix[ur,uc]-(double)newGbaSpec["worldMatrixBlender"][r][c])>.00001)matrixMatches=false;}
+checks["gbaRedundantBlenderMatrixMatchesUnityPose"]=matrixMatches;
+var gbaRenderers=gba.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.enabled&&r.gameObject.activeInHierarchy&&under(pathOf(r.transform),gbaVisualPrefix)).ToArray();
+var gbaBounds=gbaRenderers[0].bounds;foreach(var r in gbaRenderers.Skip(1))gbaBounds.Encapsulate(r.bounds);
+checks["gbaLiesFlatTwoMillimetresAboveShelf"]=System.Math.Abs(gbaBounds.min.y-.500)<.0001&&System.Math.Abs(gbaBounds.size.y-.0608156)<.0001&&gbaBounds.min.x>=-4.618f&&gbaBounds.max.x<=-4.102f&&gbaBounds.min.z>=-.598f&&gbaBounds.max.z<=-.122f;
+var oldObjects=(Newtonsoft.Json.Linq.JObject)baseline["objects"];var newObjects=(Newtonsoft.Json.Linq.JObject)result["objects"];
+var objectKeys=new System.Collections.Generic.HashSet<string>(oldObjects.Properties().Select(p=>p.Name),System.StringComparer.Ordinal);objectKeys.UnionWith(newObjects.Properties().Select(p=>p.Name));
+var changes=new Newtonsoft.Json.Linq.JArray();var unexpectedObjects=new Newtonsoft.Json.Linq.JArray();
+foreach(string k in objectKeys.OrderBy(k=>k)){
+    var before=oldObjects[k];var after=newObjects[k];if(equal(before,after))continue;
+    string objectPath=k.Split(new[]{"::"},System.StringSplitOptions.None)[0];bool allowed=under(objectPath,staticPrefix)||(before==null&&under(objectPath,drawerPrefix));
+    if(!allowed&&before!=null&&after!=null){
+        if(k==gbaRoot+"::UnityEngine.Transform[0]")allowed=equal(without(before,new[]{"raw.Transform.m_LocalPosition","raw.Transform.m_LocalRotation","raw.Transform.m_LocalEulerAnglesHint"}),without(after,new[]{"raw.Transform.m_LocalPosition","raw.Transform.m_LocalRotation","raw.Transform.m_LocalEulerAnglesHint"}));
+        else if(k==(string)gbaBefore["componentKey"])allowed=equal(without(before,new[]{"raw.MonoBehaviour.homePosition"}),without(after,new[]{"raw.MonoBehaviour.homePosition"}));
+        else if(k==artPrefix+"::UnityEngine.Transform[0]"){
+            var copy=after.DeepClone();var refs=(Newtonsoft.Json.Linq.JObject)copy["refs"];
+            foreach(var p in refs.Properties().Where(p=>p.Name.StartsWith("m_Children.Array.data[",System.StringComparison.Ordinal)&&(string)p.Value=="scene:"+drawerPrefix+"::UnityEngine.Transform[0]").ToArray())p.Remove();
+            allowed=equal(before,copy);
+        }
+    }
+    var row=new Newtonsoft.Json.Linq.JObject{["key"]=k,["change"]=before==null?"added":after==null?"removed":"changed",["allowed"]=allowed};changes.Add(row);if(!allowed)unexpectedObjects.Add(row.DeepClone());
+}
+checks["noUnexpectedSceneObjectOrComponentChanges"]=unexpectedObjects.Count==0;
+var poseFailures=new Newtonsoft.Json.Linq.JArray();
+var oldGbaPos=v3(gbaBefore["root"]["position"]);var oldGbaRot=UnityEngine.Quaternion.Euler(v3(gbaBefore["root"]["eulerAngles"]));var deltaRot=gba.transform.rotation*UnityEngine.Quaternion.Inverse(oldGbaRot);
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)baseline["scenePoses"]).Properties()){
+    if(under(p.Name,staticPrefix))continue;var current=result["scenePoses"][p.Name];
+    if(under(p.Name,gbaRoot)){
+        if(current==null){poseFailures.Add(p.Name);continue;}
+        var fields=p.Name==gbaRoot?new[]{"position","localPosition","eulerAngles","localEulerAngles","lossyScale"}:new[]{"position","eulerAngles","lossyScale"};
+        bool sameRest=near(without(p.Value,fields),without(current,fields));
+        var expectedPosition=gba.transform.position+deltaRot*(v3(p.Value["position"])-oldGbaPos);var expectedRotation=deltaRot*UnityEngine.Quaternion.Euler(v3(p.Value["eulerAngles"]));
+        if(!sameRest||UnityEngine.Vector3.Distance(v3(current["position"]),expectedPosition)>.00002f||UnityEngine.Quaternion.Angle(UnityEngine.Quaternion.Euler(v3(current["eulerAngles"])),expectedRotation)>.002f||!near(p.Value["lossyScale"],current["lossyScale"]))poseFailures.Add(p.Name);
+    }else if(!equal(p.Value,current))poseFailures.Add(p.Name);
+}
+checks["oldNonStaticWorldPosesOnlyGbaRigidMove"]=poseFailures.Count==0;
+var oldLayoutObjects=((Newtonsoft.Json.Linq.JArray)baseline["layout"]["objects"]).ToDictionary(p=>(string)p["sourceName"],p=>p,System.StringComparer.Ordinal);
+var newLayoutObjects=((Newtonsoft.Json.Linq.JArray)result["layout"]["objects"]).ToDictionary(p=>(string)p["sourceName"],p=>p,System.StringComparer.Ordinal);
+var layoutFailures=new Newtonsoft.Json.Linq.JArray();
+foreach(var p in oldLayoutObjects){Newtonsoft.Json.Linq.JToken current=null;bool exists=newLayoutObjects.TryGetValue(p.Key,out current);if(removedStatic.Contains(p.Key)){if(exists)layoutFailures.Add(p.Key+": old static duplicate remains");}else if(!exists||!near(p.Value,current))layoutFailures.Add(p.Key);}
+var addedNames=newLayoutObjects.Keys.Where(n=>!oldLayoutObjects.ContainsKey(n)).ToArray();
+checks["onlyEightOldFrontHandleRecordsRemovedAndFourStaticRailsAdded"]=layoutFailures.Count==0&&removedStatic.All(n=>oldLayoutObjects.ContainsKey(n))&&addedRails.SetEquals(addedNames);
+var allowedStaticTypes=new System.Collections.Generic.HashSet<string>(new[]{"UnityEngine.Transform","UnityEngine.MeshFilter","UnityEngine.MeshRenderer","UnityEngine.MeshCollider","UnityEngine.BoxCollider"},System.StringComparer.Ordinal);
+checks["staticRoomContainsNoNewBehaviorOrLight"]=components.Where(c=>under(pathOf(c.transform),staticPrefix)).All(c=>allowedStaticTypes.Contains(c.GetType().FullName));
+var staticRoom=all.Single(t=>pathOf(t)==staticPrefix);
+checks["staticWrapperIdentityAndLightingBit4"]=staticRoom.position.sqrMagnitude<.000001f&&UnityEngine.Quaternion.Angle(staticRoom.rotation,UnityEngine.Quaternion.identity)<.001f&&UnityEngine.Vector3.Distance(staticRoom.lossyScale,UnityEngine.Vector3.one)<.0001f&&staticRoom.GetComponentsInChildren<UnityEngine.Renderer>(true).All(r=>(r.renderingLayerMask&4u)!=0);
+var container=all.SingleOrDefault(t=>pathOf(t)==drawerPrefix);var drawerFailures=new Newtonsoft.Json.Linq.JArray();var drawerReports=new Newtonsoft.Json.Linq.JArray();
+require(container!=null,"AnimatedDrawers container missing.");
+checks["exactlyTwoIndependentDrawerWrappers"]=container.childCount==2&&container.Cast<UnityEngine.Transform>().Select(t=>t.name).OrderBy(n=>n).SequenceEqual(drawerIds);
+var usedAnimators=new System.Collections.Generic.HashSet<UnityEngine.Animator>();var usedControllers=new System.Collections.Generic.HashSet<UnityEngine.RuntimeAnimatorController>();
+var allowedDrawerTypes=new System.Collections.Generic.HashSet<string>(new[]{"UnityEngine.Transform","UnityEngine.MeshFilter","UnityEngine.MeshRenderer","UnityEngine.MeshCollider","UnityEngine.Animator","MirrorOfLife.LabInteractable","MirrorOfLife.AnimatedRoomFurniture"},System.StringComparer.Ordinal);
+foreach(var spec in drawerSpecs){
+    string id=(string)spec["id"];var wrapper=container.Find(id);var reasons=new System.Collections.Generic.List<string>();
+    if(wrapper==null){drawerFailures.Add(id+": missing wrapper");continue;}
+    var assetRoot=wrapper.Find("AssetRoot");var motion=wrapper.Find("AssetRoot/Motion");
+    if(assetRoot==null||motion==null){drawerFailures.Add(id+": missing AssetRoot/Motion");continue;}
+    var anim=assetRoot.GetComponent<UnityEngine.Animator>();var lab=motion.GetComponent<MirrorOfLife.LabInteractable>();var furniture=motion.GetComponent<MirrorOfLife.AnimatedRoomFurniture>();
+    if(UnityEngine.Vector3.Distance(wrapper.localPosition,xyz(spec["positionUnity"]))>.00001f||UnityEngine.Quaternion.Angle(wrapper.localRotation,UnityEngine.Quaternion.identity)>.001f||UnityEngine.Vector3.Distance(wrapper.localScale,UnityEngine.Vector3.one)>.00001f)reasons.Add("wrapper pose");
+    var importedModel=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(assetArt+"/"+(string)spec["model"]);
+    var importedMotion=importedModel!=null?importedModel.transform.Find((string)spec["motionPath"]):null;
+    if(importedMotion==null||importedMotion.parent==null)reasons.Add("missing imported axis-conversion reference");
+    else{
+        var actualAssetMatrix=wrapper.worldToLocalMatrix*assetRoot.localToWorldMatrix;var expectedAssetMatrix=importedMotion.parent.localToWorldMatrix;
+        for(int element=0;element<16;element++)if(System.Math.Abs(actualAssetMatrix[element]-expectedAssetMatrix[element])>.0001f){reasons.Add("FBX AssetRoot axis matrix not preserved");break;}
+        if(motion.localPosition.sqrMagnitude>.00000001f||UnityEngine.Quaternion.Angle(motion.localRotation,importedMotion.localRotation)>.001f||UnityEngine.Vector3.Distance(motion.localScale,importedMotion.localScale)>.0001f)reasons.Add("closed Motion pose differs from imported conversion");
+    }
+    if(anim==null||lab==null||furniture==null)reasons.Add("missing Animator/Lab/Furniture");
+    else{
+        if(wrapper.GetComponentsInChildren<UnityEngine.Animator>(true).Length!=1||!usedAnimators.Add(anim)||anim.applyRootMotion||anim.cullingMode!=UnityEngine.AnimatorCullingMode.AlwaysAnimate)reasons.Add("independent Animator");
+        if(lab.session!=session||lab.kind!=MirrorOfLife.InteractionKind.Open||lab.ageMask!=2||lab.itemId!=""||lab.requiredItemId!=""||lab.stageLinks.Length!=0)reasons.Add("student E Lab configuration");
+        var ageProp=new UnityEditor.SerializedObject(furniture).FindProperty("interactionAgeMask");
+        if(ageProp==null||ageProp.intValue!=2||furniture.animator!=anim||furniture.openParameter!="IsOpen"||furniture.doorRole!=MirrorOfLife.ChildhoodCabinetDoor.None||furniture.pairedDoor!=null||furniture.cabinetRoot!=null)reasons.Add("student independent furniture configuration");
+        var controller=anim.runtimeAnimatorController as UnityEditor.Animations.AnimatorController;
+        if(controller==null||!usedControllers.Add(controller)||UnityEditor.AssetDatabase.GetAssetPath(controller)!=drawerPackage+"/Controllers/"+id+".controller")reasons.Add("independent dedicated controller");
+        else if(controller.parameters.Length!=1||controller.parameters[0].name!="IsOpen"||controller.parameters[0].type!=UnityEngine.AnimatorControllerParameterType.Bool||controller.parameters[0].defaultBool||controller.layers.Length!=1||controller.layers[0].stateMachine.defaultState.name!="Closed")reasons.Add("closed default bool state");
+    }
+    var meshes=motion.GetComponentsInChildren<UnityEngine.MeshFilter>(true);var renderers=motion.GetComponentsInChildren<UnityEngine.Renderer>(true);var cols=motion.GetComponentsInChildren<UnityEngine.Collider>(true);
+    if(meshes.Length!=10||renderers.Length!=10||cols.Length!=5)reasons.Add("mesh/renderer/panel-collider counts");
+    if(!wrapper.GetComponentsInChildren<UnityEngine.Component>(true).Where(c=>c!=null).All(c=>allowedDrawerTypes.Contains(c.GetType().FullName)))reasons.Add("unexpected component type");
+    if(!renderers.All(r=>(r.renderingLayerMask&4u)!=0&&r.sharedMaterials.All(m=>m!=null&&baseline["materials"][reference(m)]!=null)))reasons.Add("lighting layer or existing materials");
+    foreach(var m in meshes){
+        string rel="AssetRoot/"+UnityEditor.AnimationUtility.CalculateTransformPath(m.transform,assetRoot);var decl=((Newtonsoft.Json.Linq.JArray)spec["objects"]).SingleOrDefault(p=>(string)p["exportPath"]==rel);
+        if(decl==null||m.sharedMesh==null||UnityEditor.AssetDatabase.GetAssetPath(m.sharedMesh)!=assetArt+"/"+(string)spec["model"]){reasons.Add("mesh binding "+m.name);continue;}
+        var cs=m.GetComponents<UnityEngine.Collider>();if((string)decl["collider"]=="none"){if(cs.Length!=0)reasons.Add("decor collider "+m.name);}else{var mc=cs.Length==1?cs[0] as UnityEngine.MeshCollider:null;if(mc==null||mc.sharedMesh!=m.sharedMesh||mc.convex||mc.isTrigger||!mc.enabled)reasons.Add("panel collider "+m.name);}
+    }
+    if(renderers.Length>0){var b=renderers[0].bounds;foreach(var r in renderers.Skip(1))b.Encapsulate(r.bounds);if(UnityEngine.Vector3.Distance(b.min,xyz(spec["closedBoundsUnity"]["minimumUnity"]))>.0005f||UnityEngine.Vector3.Distance(b.max,xyz(spec["closedBoundsUnity"]["maximumUnity"]))>.0005f)reasons.Add("closed source bounds");}
+    foreach(string suffix in new[]{"Open","Close","Closed","Opened"}){
+        string clipPath=drawerPackage+"/Animations/"+id+"_"+suffix+".anim";var clip=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.AnimationClip>(clipPath);
+        if(clip==null){reasons.Add("missing clip "+suffix);continue;}
+        var bindings=UnityEditor.AnimationUtility.GetCurveBindings(clip);if(bindings.Length<3||bindings.Any(b=>b.path!="Motion"||b.type!=typeof(UnityEngine.Transform)))reasons.Add("foreign clip binding "+suffix);
+        if(UnityEditor.AnimationUtility.GetAnimationClipSettings(clip).loopTime)reasons.Add("looping clip "+suffix);
+        if((suffix=="Open"||suffix=="Close")&&System.Math.Abs(clip.length-.625f)>.002f)reasons.Add("clip duration "+suffix);
+        var localStart=UnityEngine.Vector3.zero;var localEnd=UnityEngine.Vector3.zero;bool allTranslationCurves=true;
+        for(int axis=0;axis<3;axis++){
+            var curve=UnityEditor.AnimationUtility.GetEditorCurve(clip,UnityEditor.EditorCurveBinding.FloatCurve("Motion",typeof(UnityEngine.Transform),"m_LocalPosition."+"xyz"[axis]));
+            if(curve==null){allTranslationCurves=false;reasons.Add("missing translation curve "+suffix+"/"+axis);}else{localStart[axis]=curve.Evaluate(0);localEnd[axis]=curve.Evaluate(clip.length);}
+        }
+        var expectedStart=new UnityEngine.Vector3(suffix=="Close"||suffix=="Opened"?.32f:0f,0,0);var expectedEnd=new UnityEngine.Vector3(suffix=="Open"||suffix=="Opened"?.32f:0f,0,0);
+        if(allTranslationCurves&&(UnityEngine.Vector3.Distance(assetRoot.TransformVector(localStart),expectedStart)>.0001f||UnityEngine.Vector3.Distance(assetRoot.TransformVector(localEnd),expectedEnd)>.0001f))reasons.Add("world-space clip endpoint "+suffix);
+    }
+    foreach(string reason in reasons)drawerFailures.Add(id+": "+reason);
+    drawerReports.Add(new Newtonsoft.Json.Linq.JObject{["id"]=id,["success"]=reasons.Count==0,["meshes"]=meshes.Length,["colliders"]=cols.Length,["reasons"]=new Newtonsoft.Json.Linq.JArray(reasons)});
+}
+checks["drawerModelsBindingsClipsCollidersAndStudentEConfiguration"]=drawerFailures.Count==0&&usedAnimators.Count==2&&usedControllers.Count==2;
+var allowedChanged=new System.Collections.Generic.HashSet<string>(baseline["mutableAssetExact"].Values<string>(),System.StringComparer.Ordinal){"Assets/_MirrorOfLife/Scripts/Runtime/Interaction/AnimatedRoomFurniture.cs"};
+var allowedNew=new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal){manifestPath,"Assets/_MirrorOfLife/Scripts/Editor/StudentComputerDrawerIntegration.cs"};
+foreach(string id in drawerIds){allowedNew.Add(assetArt+"/Models/"+id+".fbx");allowedNew.Add(drawerPrefabs+"/PF_Student_"+id+".prefab");allowedNew.Add(drawerPackage+"/Controllers/"+id+".controller");foreach(string suffix in new[]{"Open","Close","Closed","Opened"})allowedNew.Add(drawerPackage+"/Animations/"+id+"_"+suffix+".anim");}
+var oldHashes=(Newtonsoft.Json.Linq.JObject)baseline["protectedFileHashes"];var newHashes=(Newtonsoft.Json.Linq.JObject)result["protectedFileHashes"];
+var fileKeys=new System.Collections.Generic.HashSet<string>(oldHashes.Properties().Select(p=>p.Name),System.StringComparer.OrdinalIgnoreCase);fileKeys.UnionWith(newHashes.Properties().Select(p=>p.Name));
+var fileChanges=new Newtonsoft.Json.Linq.JArray();var unexpectedFiles=new Newtonsoft.Json.Linq.JArray();
+foreach(string p in fileKeys.OrderBy(p=>p)){
+    string actual=System.IO.File.Exists(System.IO.Path.Combine(project,p))?hash(System.IO.Path.Combine(project,p)):null;string before=(string)oldHashes[p];if(before==actual)continue;
+    bool meta=p.EndsWith(".meta",System.StringComparison.OrdinalIgnoreCase);string plain=meta?p.Substring(0,p.Length-5):p;
+    bool allowed=actual!=null&&(before==null?allowedNew.Contains(plain):!meta&&allowedChanged.Contains(p));
+    var row=new Newtonsoft.Json.Linq.JObject{["path"]=p,["change"]=before==null?"added":actual==null?"removed":"changed",["allowed"]=allowed};fileChanges.Add(row);if(!allowed)unexpectedFiles.Add(row.DeepClone());
+}
+checks["onlyExactAuthorizedAssetsAndTwoScriptsChangedAllOldMetaPreserved"]=unexpectedFiles.Count==0;
+var materialFailures=new Newtonsoft.Json.Linq.JArray();foreach(var m in ((Newtonsoft.Json.Linq.JObject)baseline["materials"]).Properties())if(!equal(m.Value,result["materials"][m.Name]))materialFailures.Add(m.Name);
+checks["allExistingSerializedMaterialsUnchanged"]=materialFailures.Count==0;
+checks["sideAndMirrorCamerasStillDisableShadows"]=new[]{session.sideCamera,session.mirrorCamera}.All(c=>c!=null&&c.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()!=null&&!c.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderShadows);
+checks["savedFormalScene"]=scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity"&&!scene.isDirty;
+bool success=checks.Properties().All(p=>(bool)p.Value);
+var report=new Newtonsoft.Json.Linq.JObject{["success"]=success,["utc"]=System.DateTime.UtcNow.ToString("o"),["checks"]=checks,["unexpectedObjectChanges"]=unexpectedObjects,["unexpectedFiles"]=unexpectedFiles,["pickupFailures"]=pickupFailures,["poseFailures"]=poseFailures,["staticLayoutFailures"]=layoutFailures,["gameplayFailures"]=gameplayFailures,["drawerFailures"]=drawerFailures,["drawerReports"]=drawerReports,["materialFailures"]=materialFailures,["allObjectChanges"]=changes,["allFileChanges"]=fileChanges,["unityMutation"]=false,["runtimeEAnimationQARequiredSeparately"]=true};
+result["comparisonPolicy"]=new Newtonsoft.Json.Linq.JArray("Eight old static front/handle nodes move to two independent animated drawers; only four static rails added.","Original GBA root rigid pose/home change only; local visual geometry, collider and identity unchanged.","All old 2D/mirror/camera/player/material/childhood/template/other pickup state protected; only exact drawer assets and two named scripts may change.");
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalSnapshot.json"),result.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),report.ToString(Newtonsoft.Json.Formatting.Indented),new System.Text.UTF8Encoding(false));
+return new{success=success,checkCount=checks.Count,failedChecks=checks.Properties().Where(p=>!(bool)p.Value).Select(p=>p.Name).ToArray(),unexpectedObjectChanges=unexpectedObjects.Count,unexpectedFiles=unexpectedFiles.Count,drawerFailures=drawerFailures.Count,reportPath=System.IO.Path.Combine(folder,"Unity_FinalVerification.json"),unityMutation=false};

@@ -1,0 +1,53 @@
+Level02 drawer contents + mirror-feed monitor: limited acceptance plan
+Prepared 2026-10-22 local; read-only preparation only. No Unity/Blender session was used.
+
+Scope and handoff
+- Wait for explicit live Unity ownership and the modeler's exact manifest/export handoff.
+- Formal target is Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity.
+- Obtain new objects' exact manifest exportPath, owning drawer, collider=none, and screen renderer/submesh, UV corner orientation and usable screen rectangle. No guessed new mesh names.
+- Capture this round's baseline before import. Previous snapshots document the old state but must not be presented as this round's pre-change capture.
+
+Existing evidence/code to reuse
+- Documentation/Verification/StudentComputerDrawer_20261022/RootQA/01_Install.cs.txt adapts the proven real-keyboard driver and installs its read-only observer. Change only QA identities/evidence paths; retain reviewed driver SHA guard.
+- Same folder: DrawerMotionObserver.cs.txt already verifies actual intermediate frames, +X 0.32 m endpoints, independent sibling, fixed roots and four E actions. Keep its Begin/Expect/AssertSettled/Finish lifecycle.
+- Same folder: 06_FinalEditorState.cs.txt covers clean Level02/Edit, compile idle, missing scripts, temporary scripts/meta, QA devices and input routing cleanup.
+- Do not copy the previous 04_Finish.cs.txt unchanged: it hardcodes 21 steps and a GBA pickup. This round may keep all seven pickups Available and assert the actual submitted/completed count.
+
+Minimum additional content assertion, without a new framework
+- Identify content meshes from each new manifest's objects minus the previous manifest's exportPath set; reconcile that set with the modeler's handoff. A complete exact set prevents silently testing only a convenient sample.
+- At observer Begin, resolve all content paths under the correct Motion and capture each content transform relative to Motion: M = motion.worldToLocalMatrix * content.localToWorldMatrix; retain parent, active state, renderer presence, and world position.
+- Existing observer Tick can check these few captured values alongside its existing drawer checks; no transform writes, Animator.Update, manual physics or direct Interact calls.
+- Every natural frame: exact content set still present, same parent/ancestor Motion, relative matrix element error <= 0.0001, active/renderers retained. For the untouched drawer, each content world position stays within 0.002 m of its action baseline.
+- On each open endpoint: each targeted content world position changes by (+0.32, 0, 0) within 0.002 m. On close: it returns to the captured closed pose. Relative scale/rotation remain fixed.
+- At least one intermediate animation sample must include the content assertion; endpoint-only observations do not show animation continuity.
+- Edit-time manifest assertions: mesh/renderer counts derive from objects in the manifest, not hardcoded 10; exactly the original five panel collider paths per drawer are retained. Added decor has no Collider, Rigidbody or LabInteractable and no separate Animator. Material lighting layer bit 4 remains present.
+
+Real-input sequence
+1. Fresh formal Level02 Play; driver Begin; normal route roomWalk(0,-0.10), roomWalk(-3.10,-0.10), tolerance 0.08. Drawers begin Closed; all pickups Available.
+2. Observer Begin. Expect Lower open; real roomInteract at _Room3D/_StudentRoom_Model/AnimatedDrawers/Drawer_Lower/AssetRoot/Motion; wait 1.0 s; capture lower-open contents; AssertSettled.
+3. Expect Lower closed; same real E; wait 1.0 s; AssertSettled.
+4. Expect Upper open; real E at the equivalent Drawer_Upper path; wait 1.0 s; capture upper-open contents; AssertSettled.
+5. Expect Upper closed; same real E; wait 1.0 s; AssertSettled; observer Finish. Preserve at least one useful open-drawer screenshot for delivery.
+6. Verify monitor in the same Play session, then capture a clear game-view screenshot. Existing roomAim only resolves LabInteractable targets, so do not feed it a decorative monitor path. Use already-approved camera look input/aim assistance; do not add an interaction component just for QA.
+7. Finish input driver; stop Play without saving runtime state; remove the two temporary QA scripts/meta through MCP, refresh, and assert clean saved Level02/Edit and zero errors. Hash all delivered production files before/after QA; QA itself must change none.
+
+Monitor source and aspect assertions
+- Read actual GameSession.mirrorCamera.targetTexture in this scene. Compare object identity against the monitor's EFFECTIVE texture (MaterialPropertyBlock first, then material), not name/path alone. Assert no extra RenderTexture allocation or camera created for the monitor.
+- Snapshot scene Camera identities/count, their serialized configurations, Cinemachine and URP camera data before integration and compare unchanged afterward. During Play compare the same cameras within the runtime instance; feed configuration legitimately follows existing LabPresentation.
+- LabPresentation.SyncMirrorView reads mirrorSurfaceRenderer and applies MPB _BaseMap_ST every frame. MirrorTransition.FitView returns a CROP, not letterbox/contain. The current mirror's visible composition therefore includes source aspect and crop. Copying only the RT or using RT width/height alone is not enough to prove the same visible composition.
+- Cube mirror front uses a 180-degree UV correction (negative X/Y ST). Do not copy that sign blindly to a newly unwrapped monitor plane. Verify left/right and top/bottom against the actual screen UV corners and visible mirror composition.
+- Resolve the monitor's usable front rectangle in its own plane; compute physical width/height from transformed corner vectors, not world AABB (which is wrong for a rotated display).
+- For complete miniature mirror composition, its image-region aspect must equal the visible mirror image aspect. If screen aspect differs, preserve it by centered letterbox/pillarbox or a correctly sized image plane; do not stretch or crop away content to fill.
+- For a contained image inside display aspect Ad and source-composition aspect As: normalized active-image size is (1, Ad/As) when Ad <= As; otherwise (As/Ad, 1). Expected center is (0.5,0.5). Check implementation parameters/geometry against this equation and inspect the screenshot for orientation, clear borders and no z-fighting/old screen graphics showing through.
+- Capture two natural rendered frames and confirm effective RT reference/source crop still match, with no monitor-owned camera. If the source is static at this point, equal pixel frames are expected: do not fabricate a motion test. Existing shared live RT binding plus rendered visual inspection is sufficient for this narrow task.
+
+Protection snapshot reuse and required tightening
+- Reuse StudentComputerDrawer_20261022/Capture_Common.cs.txt: stable hierarchy/component keys, serialized reference normalization, all scene objects, mirrorWorld, cameras, player, gameplay, renderSettings, materials, seven pickups and file hashes. Change evidence folder only and update this round's narrow policy/allowlist.
+- Reuse 00_CaptureBaseline.cs.txt's immutable baseline guard and 90_CompareBaseline.cs.txt / Compare_Tail.cs.txt's fail-closed object/file comparison and detailed reports.
+- Do NOT retain previous permissive rules: whole StaticRoom modifications, eight old front/handle removals, four rail additions, GBA rigid-pose/home change, newly creating drawers, or changing AnimatedRoomFurniture.cs are not required this round.
+- This round all seven pickup trees/poses/colliders/configs/identities must be exactly unchanged, including GBA. Existing drawer Animator/controller/state graphs, LabInteractable/Furniture bindings, Student mask, wrappers, Motion rest transforms, five panel colliders and existing drawer geometry remain protected.
+- Permit only new content descendants declared in the manifest, the parent child-list updates they require, exact drawer model/prefab references affected by this export, and the specific monitor display binding/material/component/geometry selected by integration. Allow new materials only at exact delivered paths; old materials stay unchanged.
+- Keep mirrorWorld, original mirror, camera objects/settings, player, render settings, room lights and other gameplay byte-for-byte serialized equivalent. For a new monitor behavior, allow only that exact new component identity instead of relaxing all MirrorOfLife components.
+- Allow only finalized exact delivered files in the file comparison. Preserve existing .meta GUIDs; do not whitelist a whole room folder. Compare manifest count/path declarations and screen changes explicitly rather than treating an authorized folder as unlimited scope.
+
+Pass report should state actual action/step counts, both open screenshots, content count per drawer, shared RT identity, aspect/orientation check, camera delta=0, all seven pickups unchanged, console/missing-script counts, and successful temporary QA cleanup. No claim of a whole-level replay is needed.

@@ -1,0 +1,61 @@
+AdultRoom export file QA — 2026-10-23
+Final fixed export audited after the suitcase, animation-frame metadata, mouse-size and collision-manifest updates.
+RESULT: PASS for file-level export consistency; 0 blocking file findings. This is NOT Unity import/runtime acceptance.
+No live Blender or Unity calls were used. No source model, FBX, manifest or Assets file was modified. The only written files are this report, Export_QA_Data.json and the reusable file-only auditor in this verification folder.
+
+Inputs and scope
+  8 FBX files, 1242 static manifest objects, 50 materials. All 11 input files remained hash-stable throughout the final audit.
+  Binary FBX Objects, Connections, geometry vertices/polygon indices, material slots, transform hierarchy, AnimStack/CurveNode/Curve channels and timestamps were parsed directly.
+  Bounds were computed from actual FBX mesh vertices through the complete FBX hierarchy; AssetRoot axis rotation is retained and FBX world Z reflected for Unity handedness. Comparison tolerance: 0.0001m. No additional x100 scale was applied.
+
+Static export and isolation
+  1242 / 1242 manifest paths match exactly; 1206 mesh objects; no unlisted or missing models, no per-mesh bounds failures.
+  No preview mirror/books, 4 animated branches, or 3 pickup visual branches leak into the static FBX. Mesh names from each separate pickup/motion FBX have zero overlap with the static FBX.
+  Final static collision count is 67. Window glazing is now mesh-collidable; 10 chair seat/main-back pieces are collidable. Wheels and small details remain noncolliding.
+  Adult_Ceiling is present, visible-by-manifest and collidable. Blender viewport roof hiding does not remove the exported roof.
+
+Meshes and materials
+  All exported vertex arrays are finite; all polygon indices point to existing vertices; every mesh has material connections and valid material slot indices.
+  All 48 unique material names referenced by FBX exist in Materials.json. The manifest-only materials are: ADULT_ProjectionBook_Climb, ADULT_ProjectionBook_Islands.
+  These two projection-book materials are intentionally not attached to exported book geometry: existing Level03 book meshes receive materials only.
+  Every material uses the ADULT_ prefix. No external image texture files are required. Use exact current material names, including .001/.002 suffixes; do not strip these suffixes when remapping.
+  ADULT_Glass alpha=.16 / transmission=.85; ADULT_Lamp emission strength=.7; ADULT_Screen emission=.2. The Unity importer must translate these explicit properties into its chosen shader; this file audit cannot verify final shader appearance.
+  All scale values are finite and positive. Static/motion model transforms are unit scale. Mouse has one intentional visual scale; suitcase has nested ~.5797101 and1.2 visual scales. Their full transformed bounds match the manifest; imported gameplay root scales must stay1, and these child scales must not be applied a second time.
+
+Independent animations
+  Each FBX has exactly its declared Open and Close takes; both take timelines are 0..15 at24fps, duration .625s, 16 sampled keys/channel. Final openFrames/closeFrames=[0,15] match the FBX; sourceNlaOpenFrames=[1,16] and sourceNlaCloseFrames=[33,48] are separate source-authoring ranges.
+  Only AssetRoot/Motion has varying transform channels. The FBX also bakes constant channels for other nodes; these are not additional motion.
+  Left archive door: Blender local Z0→−105deg, Close−105→0; equivalent Unity yaw+105deg under the exported axis conversion.
+  Right archive door: Blender local Z0→+105deg, Close+105→0; equivalent Unity yaw−105deg.
+  Upper/lower drawers: Blender local Y0→−.4m, Close−.4→0; effective Unity travel(0,0,−.4).
+  All motion manifest paths and closed actual mesh bounds match. Pair metadata names the two archive doors as one E-toggle pair; the two drawers are independent. interactionAgeMask=4. Unity interaction/controller construction has not been run or verified.
+
+Pickup support and original collision policy
+  Mouse: actual local size(.180,.106,.290), local boundsY[−.080,.026]. At root(4.9,1.04,1.9), bottomY=.96; its original larger BoxCollider(.35,.16,.48), center0, remains unchanged.
+  Documents: actual local size(.650,.080,.480), center0. At root(7,1,1.9), bottomY=.96; fits the original collider.
+  Suitcase: actual local size(.403871,.800,.277607), center approximately(0,−.05,0), local boundsY[−.45,.35]. At unchanged original root(7,.45,.9), visual worldY[0,.8]. The earlier duplicate world translation is corrected in both actual FBX vertices and manifest.
+  Suitcase visual extends .05m below the original centered .8m-high collider (whose worldY is .05..85), intentionally allowing visible wheels to meet floor0 while the original gameplay collider stays unchanged. Do not refit or move the original collider automatically; this offset is not a second pickup or a 2D change.
+  No pickup FBX contains collider/behavior runtime components. Each must be installed only as visual children beneath its existing unique gameplay root. Clear/remove only verified old visual geometry so LabInteractable.Refresh cannot re-show it.
+
+Layout / relocation agreement
+  Work and reading desk actual top surfaces areY=.96000004, matching supportSurfaces.topY=.96.
+  Books: original roots move onlyY1.46→1.002, collider bottomY=.96. Original X/Z, rotation, scale, colliders, all projection parameters and Book children remain unchanged. Islands/Book localX−.222 is preserved.
+  MouseY1.5→1.04; DocumentsY1.47→1.00. Both original collider bottoms also meetY=.96. Four full support footprints fit their corresponding desk surfaces without overlap with new static desk decorations.
+  Apply approved root position and LabInteractable.homePosition updates in stopped Edit Mode before CarryableBlock initialization. Mouse/documents previously had homePosition=(0,0,0), so snapshot exceptions must allow these specific home fields to become the new coordinates. The suitcase relocation explicitly leaves position/home unchanged.
+  Retire the original Desk_LinkedObjects and Desk_State colliders together with their visuals: their old top isY1.30, above the new tabletops, and retaining them would embed the lowered books in invisible old collision.
+  Preserve the original Floor BoxCollider, whose topY=0 covers the new room. Hide only its old renderer. New visual planks topY=0 and substrate topY−.02 follow the written floor policy.
+  The original mirror functional root/surface, player/cameras, _MirrorWorld, source gameplay scripts and Level01/02/04 are outside this export. Preview book and mirror geometry must never be instantiated as extra Unity gameplay objects.
+
+File inventory / SHA256
+  Adult_Archive_Door_Left.fbx: 7 meshes, 4 materials, 2 takes; SHA256 e0c599ea958c43638c61a867444d32d86b37ed8f65fb8cc8b503d980ebc58a73
+  Adult_Archive_Door_Right.fbx: 7 meshes, 4 materials, 2 takes; SHA256 226e8d4573caded8f10116082a687ba0cf354cde34f52d153385f522e024e351
+  Adult_WorkDesk_Drawer_Lower.fbx: 17 meshes, 8 materials, 2 takes; SHA256 9f7275c1fa8dc0e59ce63a266b2c3a6c740b30e5bc62a36db85c96ed5540343c
+  Adult_WorkDesk_Drawer_Upper.fbx: 18 meshes, 10 materials, 2 takes; SHA256 6afefc5e7d1947438c6318f08f0fc8653d6d609c9b6413c49c59aa4dee2d4b15
+  AdultRoom_Static.fbx: 1206 meshes, 37 materials, 0 takes; SHA256 a04613e28d55114fa67087995b3da1835a028f1c2f679ab7a3d35954221747be
+  Pickup_mouse.fbx: 5 meshes, 4 materials, 0 takes; SHA256 5008e055cbb1b3d3de10b9813546618d421567c392774ae1150bd77103d01f65
+  Pickup_suitcase.fbx: 1 meshes, 11 materials, 0 takes; SHA256 f95adf771d3ac678bece138b799705c5d32a253c474d9d203bcfdf7bb3b69640
+  Pickup_work_documents.fbx: 14 meshes, 4 materials, 0 takes; SHA256 095711be0631ce0eee5a50823002396741c876bbdc40d40e59a20c9e62124fb9
+
+Full per-mesh paths, true bounds, material assignments, animation-channel endpoints and manifest/file hashes: Export_QA_Data.json.
+Reproducible read-only audit: audit_export_fbx.py (requires bundled Python with NumPy; writes only verification evidence).
+Unity owner still needs to validate actual imported axis/material mapping, separate E interactions, pickup hiding, two-book projection preservation and mirror round-trip. None of those runtime checks are claimed here.

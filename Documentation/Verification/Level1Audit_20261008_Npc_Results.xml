@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-08 18:38:39Z" end-time="2026-10-08 18:38:47Z" duration="7.7375643">
+  <test-suite type="TestSuite" id="1254" name="Portfolio 4" fullname="Portfolio 4" runstate="Runnable" testcasecount="213" result="Passed" start-time="2026-10-08 18:38:39Z" end-time="2026-10-08 18:38:47Z" duration="7.737564" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1248" name="MirrorOfLife.PlayModeTests.dll" fullname="E:/Portfolio4/Library/ScriptAssemblies/MirrorOfLife.PlayModeTests.dll" runstate="Runnable" testcasecount="213" result="Passed" start-time="2026-10-08 18:38:39Z" end-time="2026-10-08 18:38:47Z" duration="7.725655" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31100" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1249" name="MirrorOfLife" fullname="MirrorOfLife" runstate="Runnable" testcasecount="213" result="Passed" start-time="2026-10-08 18:38:39Z" end-time="2026-10-08 18:38:47Z" duration="7.722730" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1250" name="Tests" fullname="MirrorOfLife.Tests" runstate="Runnable" testcasecount="213" result="Passed" start-time="2026-10-08 18:38:39Z" end-time="2026-10-08 18:38:47Z" duration="7.719978" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1101" name="LevelOneDoorBypassDiagnosticPlayTests" fullname="MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests" classname="MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-08 18:38:39Z" end-time="2026-10-08 18:38:41Z" duration="2.360260" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1103" name="NpcKeepsWandWhileRequiredSwitchesAreClosed_InteractionIsolationOnly" fullname="MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests.NpcKeepsWandWhileRequiredSwitchesAreClosed_InteractionIsolationOnly" methodname="NpcKeepsWandWhileRequiredSwitchesAreClosed_InteractionIsolationOnly" classname="MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests" runstate="Runnable" seed="305457015" result="Passed" start-time="2026-10-08 18:38:39Z" end-time="2026-10-08 18:38:41Z" duration="2.347358" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[NPC isolation only: E preserves the wand while switch requirements remain false. The NPC teleport does not establish natural reachability or a complete-route softlock.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1112" name="LevelOneScenePlayTests" fullname="MirrorOfLife.Tests.LevelOneScenePlayTests" classname="MirrorOfLife.Tests.LevelOneScenePlayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-08 18:38:41Z" end-time="2026-10-08 18:38:45Z" duration="4.045346" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1116" name="RealRoomPickupAndNpcDeliveryControlWhetherFCanCreateABubble" fullname="MirrorOfLife.Tests.LevelOneScenePlayTests.RealRoomPickupAndNpcDeliveryControlWhetherFCanCreateABubble" methodname="RealRoomPickupAndNpcDeliveryControlWhetherFCanCreateABubble" classname="MirrorOfLife.Tests.LevelOneScenePlayTests" runstate="Runnable" seed="1211608556" result="Passed" start-time="2026-10-08 18:38:41Z" end-time="2026-10-08 18:38:45Z" duration="4.039265" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1196" name="SideInteractionPlayTests" fullname="MirrorOfLife.Tests.SideInteractionPlayTests" classname="MirrorOfLife.Tests.SideInteractionPlayTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-08 18:38:45Z" end-time="2026-10-08 18:38:47Z" duration="1.308729" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1201" name="ConnectorRecordsTraversalWithoutTeleportOrGrowth" fullname="MirrorOfLife.Tests.SideInteractionPlayTests.ConnectorRecordsTraversalWithoutTeleportOrGrowth" methodname="ConnectorRecordsTraversalWithoutTeleportOrGrowth" classname="MirrorOfLife.Tests.SideInteractionPlayTests" runstate="Runnable" seed="1377785796" result="Passed" start-time="2026-10-08 18:38:45Z" end-time="2026-10-08 18:38:46Z" duration="0.247550" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1198" name="NearestInteractionRejectsOutOfRangeAndWrongModeOrAge" fullname="MirrorOfLife.Tests.SideInteractionPlayTests.NearestInteractionRejectsOutOfRangeAndWrongModeOrAge" methodname="NearestInteractionRejectsOutOfRangeAndWrongModeOrAge" classname="MirrorOfLife.Tests.SideInteractionPlayTests" runstate="Runnable" seed="1194818290" result="Passed" start-time="2026-10-08 18:38:46Z" end-time="2026-10-08 18:38:46Z" duration="0.251974" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1200" name="NpcDeliveryConsumesTheWandOnceAndCompletionStaysInChildAge" fullname="MirrorOfLife.Tests.SideInteractionPlayTests.NpcDeliveryConsumesTheWandOnceAndCompletionStaysInChildAge" methodname="NpcDeliveryConsumesTheWandOnceAndCompletionStaysInChildAge" classname="MirrorOfLife.Tests.SideInteractionPlayTests" runstate="Runnable" seed="1990125987" result="Passed" start-time="2026-10-08 18:38:46Z" end-time="2026-10-08 18:38:46Z" duration="0.255529" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1197" name="RealEOpensOnlyTheNearestSwitchLinkedDoorAndFDoesNotActivateIt" fullname="MirrorOfLife.Tests.SideInteractionPlayTests.RealEOpensOnlyTheNearestSwitchLinkedDoorAndFDoesNotActivateIt" methodname="RealEOpensOnlyTheNearestSwitchLinkedDoorAndFDoesNotActivateIt" classname="MirrorOfLife.Tests.SideInteractionPlayTests" runstate="Runnable" seed="965288807" result="Passed" start-time="2026-10-08 18:38:46Z" end-time="2026-10-08 18:38:46Z" duration="0.296431" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1199" name="ToggleCannotCloseADoorOverThePlayerAndChangesNoOtherDoor" fullname="MirrorOfLife.Tests.SideInteractionPlayTests.ToggleCannotCloseADoorOverThePlayerAndChangesNoOtherDoor" methodname="ToggleCannotCloseADoorOverThePlayerAndChangesNoOtherDoor" classname="MirrorOfLife.Tests.SideInteractionPlayTests" runstate="Runnable" seed="1466754924" result="Passed" start-time="2026-10-08 18:38:46Z" end-time="2026-10-08 18:38:47Z" duration="0.251174" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: E:\Portfolio4\Documentation\Verification\Level1Audit_20261008_Npc_Results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,65 @@
+模板新版：接入复用、备份与有界重建方案
+2026-10-23；设计准备，未修改 Assets、未操作 Unity、未读取重导出中的 UnityExport。
+
+一、状态与证据
+revision 2 的临时场景已由 root 恢复至最初灰盒；正式 Level03 尚未保存该版成人模型。后续从原灰盒重新接入，不在rev2场景上叠加。
+已完整读取稳定 ArtSource/SharedRoom/Templates/README.txt 和 Documentation/Verification/AdultTemplate_20261023/Template_Inventory.json。模板源包含床、墙裙、顶线、踢脚线、门窗框、镜子木框/铜线等独立原对象；不应用统一新盒子替换这些细节，不缩放模板。
+原生模板 README 的旧镜面/Anchor_PlayerStart 方位是旧模板布局，不是新成年场景坐标。新模板整体如何安放由 Blender 最终export与几何bounds说明，不能直接套用旧anchor。
+原生模板完成木地板位于Blender Z=.015（Unity高度），新export是否保留或统一到0尚待最终清单。不能提前让程序把所有表面强制改到Y0。
+
+已完成可恢复备份（只复制，不改源）
+Pending/Integration/Revision2AssetBackup/Backup_Manifest.json
+- 11项已安装rev2交付（8 FBX+3 JSON）
+- 50项成人专属生成材质
+- 4项静态/拾取视觉prefab
+- 25项家具输出（16 clips、4 controllers、4 part prefab、1 assembly prefab）
+- 所有上述.meta、9个目录.meta、Prepared_AdultAssets receipt
+合计90项资产、190文件。复制后核对备份与源SHA，全部一致。Manifest记录每个文件SHA、大小、所有可读.meta GUID。
+脚本：Backup-Revision2OwnedAssets.ps1。备份存在时拒绝覆盖，保留该版证据；下一次备份使用新明确命名目录。
+脚本未复制/读取任何正在重导出的UnityExport。备份只读已安装Assets和已完成receipt。
+
+二、模板新增有限例外
+1. Explorer_Room仅原父Transform的m_LocalPosition迁到最终室内spawn。
+   root当前批准候选(0,.05,1)，不是最终验收值。新模型完成后先做角色胶囊/地板/镜前路线验证；必要修正由root明确落入接入清单。
+   Camera_Room、ViewTarget_Cinemachine随原parent平移；保持其local TRS、所有Camera/Cinemachine/RoomMotor/CharacterController参数和引用。不能把子camera的world变化当成参数允许修改。
+2. _Room3D/FloorMirror下四个旧装饰：MirrorFrame、Foot_Left、Foot_Right、BaseRail。
+   只关闭各自原Renderer.enabled和原Collider.enabled，保留对象/组件/父子关系。模板墙挂框提供视觉。原FloorMirror根不动。
+3. 功能面 _Room3D/FloorMirror/Enter the mirror 完全保护：原位置、缩放、mesh、材料/RenderTexture、Collider、LabInteractable、系统引用。
+   root center(0,0,8.4)/scale(1.4,1,1)，live surface center(0,2,8.4)，有效6.72×3.70。
+   模板预览镜面必须不导出或明确排除；新墙挂框内缘不得遮住原面，新框不需要遮挡镜前拾取射线的整面Collider。
+4. 床保留；室内已知净范围X[-6.56625,5.66625], Z[-1.172,8.6455]。以最终顶点实测核对，不把该尺寸当成改变Unity功能镜面的理由。
+5. 原五道具仍保留全部根、ID、脚本、Collider；最终relocations里具体新位置尚未知。原book Mesh/TRS和islands localX=-.222全保留。
+6. 原FloorCollider是否作为唯一地面支撑由最终floorPolicy及实际mesh高度确定。未批准前不改变原BoxCollider；不能先把“floor.height=0”硬编码当作新模型事实。
+其他保护范围沿用root的原1356记录基线：_MirrorWorld、_Systems、其他阶段、中文UI/库存/转场和所有相机参数不改。
+
+三、受控资源清单：不删除目录、不丢GUID
+在新export宣告固定后，先生成一份可审查RebuildPlan（路径与计数全部来自实际清单，不写死rev2的50/67/1242）。
+每行至少：assetPath、action(create/update/reuse/keep-unused)、previousSha256、previousGuid、newSourceSha256（交付文件时）、expectedType、producer(static/pickup/furniture/material)、sourceDeclaration。
+允许更新的已存在文件必须出现在Revision2AssetBackup清单内且.meta GUID匹配。没有记录的已存在文件直接停止该行，不用“在Adult目录中”作为覆盖授权。新路径必须在独立AdultRoom/受控Adult prefab范围内且原先不存在。
+旧材质若不再被新manifest引用，留在原处且不改；不要删除所谓孤儿材质或模型。后续如确实需要清理，应另做明确引用审查。
+旧输入8FBX/3JSON可由root以精确路径覆盖文件内容，保留原.meta；导入器只修改这些受控文件的导入选项和material remap，不删除.meta/重造GUID。
+已有成人Material用原实例设置字段并SaveAssetIfDirty；若改名形成新源material，创建新成人路径，不改名旧资源以冒用其GUID。
+已有静态/道具prefab用SaveAsPrefabAsset覆盖同一路径，保留main asset GUID；新对象结构按最终exportPath重建。场景已恢复灰盒，因此不会把rev2临时实例混入。
+家具动画/controller/assembly的原位更新由家具agent负责；其旧输出同样在本备份中。避免AssetDatabase.DeleteAsset再CreateAsset的GUID变化。更新动画可用CopySerialized到原AnimationClip；controller子状态图更新需要维护其引用再保存，不能留下旧Motion引用。
+现有模型/材质全局SaveAssets不必调用；只SaveAssetIfDirty自己更新的对象。
+不动Template.blend或Student/Child源/模型/共享材质。导入模板色材时即使源名称不以ADULT_开头，也只能生成/映射独立AdultRoom路径，不能据源名字去改已有MOL/Student材质。最终允许名列表从真实新Materials.json生成，不先猜命名规则。
+
+四、重建前后检查与回滚
+1. 从备份Manifest逐项核对当前受控资源原SHA与GUID，保存差异报告；若root已明确复制新交付11文件，差异仅能是这11项新冻结SHA，其他输出应仍等于备份或有已记录任务修正。
+2. 记录所有不在RebuildPlan中的Adult现有文件hash；新构建后核对这些完全不变。其他场景/runtime/共享资源仍由root完整保护清单验证。
+3. 新固定交付读一遍获得指纹；所有模型/动画/材料完整后再改变资源。生成中若指纹变化，停止接入，不消费混合版本。
+4. PrepareAssets允许对受控同GUID资产原位重建，拒绝未经审查的存在路径。材质/静态/道具完成后才写新Prepared receipt，失败不更新成功receipt。旧receipt另存已在备份。
+5. 生成prefab尽量在PreviewScene中完整检查后覆盖正式受控输出；场景操作仍单Undo组。
+6. 若需资源回滚，由root在单一Editor下仅恢复RebuildPlan的旧资产内容和对应.meta，核对旧GUID，再ImportAsset；不要递归删AdultRoom目录。新建资产可保留未引用，或者明确列出后单项清理。恢复备份并非本准备脚本自动执行。
+7. 重新从原灰盒执行静态接入：五根最终relocations、新spawn父Transform、四旧镜装饰退休；然后家具、root灯光。全保护检查通过后保存Level03。
+8. 源mesh范围、床/墙裙/顶线等模板细节仍在；新增spawn实际胶囊不重叠；新表面地板/床/家具不遮镜，原镜出入与投影保持。再跑正式成人功能/真实交互/转场验证。
+
+五、等待最终manifest后才改源码的项目
+- revision/layoutRevision及sourceTemplate/hash字段（不猜新版编号）
+- counts：objects/meshes/materials/staticCollider/animatedparts（不继续固定旧67/50）
+- 模板对象/材料命名和精确exportPath；排除预览镜面及Presentation_Ground
+- five item relocations、新spawn字段、old mirror decoration retirement policy
+- 新地板高度/Collider政策，支撑面验证不能沿用旧case visualBottom=0
+- 新镜框内缘/背板bounds与live surface的空隙
+- 受控RebuildPlan所有权/GUID守卫与新Prepared receipt
+目前只保留rev2源码供对照，尚未为未知最终数据扩展或执行。等root给冻结manifest再完成脚本增量。

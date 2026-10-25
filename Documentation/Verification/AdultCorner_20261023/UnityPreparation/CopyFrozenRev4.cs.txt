@@ -1,0 +1,22 @@
+var folder="Documentation/Verification/AdultCorner_20261023/UnityPreparation";
+var art="Assets/_MirrorOfLife/Art/AdultRoom/";
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty) throw new System.Exception("Require clean idle editor.");
+if(!System.IO.File.Exists(folder+"/Corner_Before.json"))throw new System.Exception("Baseline required.");
+System.Func<string,string> hash=p=>{using(var h=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant();};
+var freezePath="Documentation/Verification/AdultCorner_20261023/Export_Freeze_Rev4.json";
+if(hash(freezePath)!="76edcd512dec1b013c846b932c1a693f0031ae6ef55225cb290a29347e3a882c")throw new System.Exception("Freeze hash mismatch.");
+var freeze=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(freezePath));
+var prior=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/AdultTemplate_20261023/Export_Freeze.json"));
+var sourcePrefix=System.IO.Path.GetFullPath("ArtSource/SharedRoom/Adult/UnityExport")+System.IO.Path.DirectorySeparatorChar;
+var oldHashes=new System.Collections.Generic.Dictionary<string,string>();
+foreach(Newtonsoft.Json.Linq.JObject file in prior["files"]){var source=System.IO.Path.GetFullPath((string)file["path"]);if(!source.StartsWith(sourcePrefix,System.StringComparison.OrdinalIgnoreCase))throw new System.Exception("Unexpected old source path");oldHashes.Add(art+source.Substring(sourcePrefix.Length).Replace('\\','/'),(string)file["sha256"]);}
+var files=new System.Collections.Generic.List<string[]>();
+foreach(Newtonsoft.Json.Linq.JObject file in freeze["files"]){var source=System.IO.Path.GetFullPath((string)file["path"]);if(!source.StartsWith(sourcePrefix,System.StringComparison.OrdinalIgnoreCase))throw new System.Exception("Unexpected source path");var target=art+source.Substring(sourcePrefix.Length).Replace('\\','/');if(hash(source)!=(string)file["sha256"]||hash(target)!=oldHashes[target])throw new System.Exception("Input changed before copy: "+target);files.Add(new[]{source,target,(string)file["sha256"],hash(target+".meta"),UnityEditor.AssetDatabase.AssetPathToGUID(target)});}
+if(files.Count!=11)throw new System.Exception("11 frozen inputs required");
+UnityEditor.AssetDatabase.StartAssetEditing();
+try{foreach(var row in files)if(hash(row[1])!=row[2])System.IO.File.Copy(row[0],row[1],true);}finally{UnityEditor.AssetDatabase.StopAssetEditing();}
+foreach(var row in files)UnityEditor.AssetDatabase.ImportAsset(row[1],UnityEditor.ImportAssetOptions.ForceSynchronousImport|UnityEditor.ImportAssetOptions.ForceUpdate);
+var receipt=new Newtonsoft.Json.Linq.JArray();
+foreach(var row in files){if(hash(row[1])!=row[2]||UnityEditor.AssetDatabase.AssetPathToGUID(row[1])!=row[4])throw new System.Exception("Import hash/GUID mismatch: "+row[1]);receipt.Add(new Newtonsoft.Json.Linq.JObject{["path"]=row[1],["sha256"]=row[2],["guid"]=row[4],["metaBytesUnchanged"]=hash(row[1]+".meta")==row[3]});}
+System.IO.File.WriteAllText(folder+"/CopyFrozenRev4.json",receipt.ToString(Newtonsoft.Json.Formatting.Indented));
+return new { imported=files.Count, unchangedGuids=true, changedMetaCount=receipt.Count(r=>!(bool)r["metaBytesUnchanged"]), sceneDirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty };

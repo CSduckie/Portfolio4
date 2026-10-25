@@ -1,0 +1,98 @@
+{
+    "mode": "Unity",
+    "result": "Failed(Child)",
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.HeldRotationPlayTests.ReturningWithCRecoversTheOriginalNonIdentityHomeOrientation",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MirrorStoredBlockPlayTests.ConfirmedStorageHidesTheRoomObjectButKeepsItsStablePreviewAndPublishedShape",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MirrorStoredBlockPlayTests.HiddenStoredSourcesStillRejectAnotherPieceInTheirCellButAllowTouchingAdjacentCells",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MirrorStoredBlockPlayTests.RepickingCancellationAndPuzzleResetRestoreStoredBlocksWithoutErasingProgress",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MirrorStoredBlockPlayTests.RoomReturnEjectsEveryStoredBlockOutwardWithoutPenetratingTheMirrorOrPlayer",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.MultiPlacementPlayTests.OrdinaryHeldBlockHasNoProjectionUntilPlacementAndRepickingOnlyHidesThatBlock",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.PlacementTransitionPlayTests.ConfirmingTheReadyBoardRestoresTheSavedViewAndKeepsSideActorsPausedWhileThePlatformFalls",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.PlacementTransitionPlayTests.DisablingTheTransitionDuringUnfoldReturnsTheBlockAndCleansEveryView",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.PlacementTransitionPlayTests.PlacementUsesTheMirrorAlignmentAndUnfoldWithoutEnteringOrPublishingTheWorld",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.PlacementTransitionPlayTests.RealCCancelsTheUnfoldingEntranceAndRestoresTheOriginalRoomView",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.ACloseWallRejectsXWithoutReleasingTheClippedHeldObjectThroughIt",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.CAndXOnTheSameInputFrameReturnsHomeInsteadOfDroppingNearby",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.DisabledOptInSideModeAndPlacementDoNotAllowXToReleaseAHeldBlock",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.DroppingOneHeldBlockLeavesAnotherStoredBlockAndItsPublishedPlatformIntact",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.RealSquareAndTriangleCanDropWithXLandAndBePickedUpAgainWithE",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomBlockDropPlayTests.RepeatedDropAndRepickNeverRewritesTheOriginalHome",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.RoomPushPlayTests.ActualSmallSquareAndTriangleMoveWhenTheRoomCapsuleWalksIntoThem",
+            "result": "Failed",
+            "message": "  Real CharacterController collision must push the BuildingBlock_Cube_01.\r\n  Expected: greater than 0.119999997f\r\n  But was:  0.0f\r\n"
+        }
+    ]
+}

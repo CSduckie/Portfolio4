@@ -1,0 +1,68 @@
+{
+    "mode": "Level1Audit_20261008_GravityContact",
+    "result": "Failed(Child)",
+    "passed": 9,
+    "failed": 2,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.LevelOneBubbleRoutePlayTests.ConfirmedRoomBlocksProvideASafeLandingForTheOriginalEightMetreBubbleGap",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneCheckpointObstructionRegressionPlayTests.GroundedOnConfirmedRampMustNotRespawnInsideThatRampAtAuthoredCheckpoint",
+            "result": "Failed",
+            "message": "  Respawn must choose a clear capsule pose before enabling it; the configured SafePosition is obstructed by a legal ramp. Later native recovery=True, immediate penetration=0.03080\r\n  Expected: False\r\n  But was:  True\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.LevelOneDoorBypassDiagnosticPlayTests.BubbleDoorTopAndConfirmedSquareCanReachDoorRightWithoutSwitchOrRespawn",
+            "result": "Failed",
+            "message": "  Expected: 3.0d +/- 0.079999998211860657d\r\n  But was:  3.0999634265899658d\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectedGravityPlayTests.BlocksAlignedWithAnAdjacentHighStepFallToTheFloorInsteadOfFloatingOnItsEdge",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectedGravityPlayTests.ConfirmPublishesAndFallsImmediatelyInTheRoomWithoutWaitingForMirrorEntry",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectedGravityPlayTests.FallingSquareStopsOnJaysCapsuleAndContinuesFallingAfterJayLeaves",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectedGravityPlayTests.RepickingRemovesOnlyThatPlatformAndPuzzleResetClearsGravityWithoutErasingProgress",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectedGravityPlayTests.RoomFallPausesInMenuAndCrossingThenKeepsItsEntryPoseAndClearsOnExit",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectedGravityPlayTests.RotatedTriangleFallsToRealTerrainWithoutRollingOrLeavingAnAirGap",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectedGravityPlayTests.RotatedTriangleOnTheRoundCapsuleHeadAllowsEntryButRealPenetrationStillRejectsIt",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectedGravityPlayTests.SquaresStackOnEachOtherAndTheUpperSquareFallsWhenItsSupportIsRepicked",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

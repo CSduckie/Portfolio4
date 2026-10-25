@@ -1,0 +1,207 @@
+// MCP execute_code C# 6 BODY. Execute after the notebook patch, in idle Edit Mode.
+// Reads the formal scene; all synthetic objects live in a temporary PreviewScene.
+// Timing invokes the actual production method, including Mesh.vertices allocations.
+var evidencePath = "E:/Portfolio4/Documentation/Verification/AdultNotebooks_20261023/UnityPreparation/ProjectionEquivalence_" + System.DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff") + ".json";
+var rows = new Newtonsoft.Json.Linq.JArray();
+var failures = new System.Collections.Generic.List<string>();
+var temporaryObjects = new System.Collections.Generic.List<UnityEngine.GameObject>();
+var protectedComponents = new System.Collections.Generic.Dictionary<UnityEngine.Component, string>();
+var preview = default(UnityEngine.SceneManagement.Scene);
+var formal = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+bool dirtyBefore = formal.isDirty, previewClosed = false;
+int rootCountBefore = formal.GetRootGameObjects().Length;
+System.Exception caught = null;
+const double tolerance = 0.0001;
+const int warmup = 2, iterations = 10;
+var totalWatch = System.Diagnostics.Stopwatch.StartNew();
+System.Func<UnityEngine.Vector2, UnityEngine.Vector2, UnityEngine.Vector2, double> segmentDistance = (p, a, b) => {
+    double dx = (double)b.x - a.x, dy = (double)b.y - a.y;
+    double qx = (double)p.x - a.x, qy = (double)p.y - a.y;
+    double length2 = dx * dx + dy * dy;
+    double t = length2 == 0 ? 0 : System.Math.Max(0, System.Math.Min(1, (qx * dx + qy * dy) / length2));
+    double ex = qx - dx * t, ey = qy - dy * t;
+    return System.Math.Sqrt(ex * ex + ey * ey);
+};
+System.Func<UnityEngine.Vector2[], UnityEngine.Vector2[], double> directedBoundary = (a, b) => {
+    double maximum = 0;
+    foreach (var point in a) {
+        double minimum = double.PositiveInfinity;
+        for (int i = 0; i < b.Length; i++) minimum = System.Math.Min(minimum, segmentDistance(point, b[i], b[(i + 1) % b.Length]));
+        maximum = System.Math.Max(maximum, minimum);
+    }
+    return maximum;
+};
+// Both outputs are convex polygons. Symmetric vertex-to-edge distance gives their
+// boundary Hausdorff distance, including different collinear vertex subdivisions.
+System.Func<UnityEngine.Vector2[], double> area = p => {
+    double sum = 0;
+    for (int i = 1; i + 1 < p.Length; i++)
+        sum += ((double)p[i].x - p[0].x) * ((double)p[i + 1].y - p[0].y) -
+               ((double)p[i].y - p[0].y) * ((double)p[i + 1].x - p[0].x);
+    return System.Math.Abs(sum) * 0.5;
+};
+System.Func<UnityEngine.Transform, float> radius = root => {
+    float value = 0;
+    foreach (var filter in root.GetComponentsInChildren<UnityEngine.MeshFilter>(true))
+        if (filter.sharedMesh != null)
+            foreach (var vertex in filter.sharedMesh.vertices)
+                value = UnityEngine.Mathf.Max(value, UnityEngine.Vector3.Distance(root.position, filter.transform.TransformPoint(vertex)));
+    return UnityEngine.Mathf.Max(.05f, value);
+};
+System.Func<UnityEngine.Vector2[], Newtonsoft.Json.Linq.JArray> pointsJson = p => {
+    var result = new Newtonsoft.Json.Linq.JArray();
+    foreach (var v in p) result.Add(new Newtonsoft.Json.Linq.JArray(v.x, v.y));
+    return result;
+};
+try {
+    if (UnityEditor.EditorApplication.isPlaying || UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating)
+        throw new System.Exception("Idle Edit Mode is required; do not run alongside tests or Play QA.");
+    if (formal.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || formal.isDirty)
+        throw new System.Exception("Expected saved, clean, formal Level03.");
+    var session = formal.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+    var production = session.projection;
+    if (production == null || production.gameObject.scene != formal || production.mirrorSurface == null || session.sideCamera == null || session.side == null)
+        throw new System.Exception("Formal production projection bindings are incomplete.");
+    var method = typeof(MirrorOfLife.MirrorProjection).GetMethod("TryProjectBook", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
+        null, new[] { typeof(MirrorOfLife.LabInteractable), typeof(MirrorOfLife.BookProjectionSource), typeof(UnityEngine.Vector2[]).MakeByRefType() }, null);
+    if (method == null) throw new System.Exception("Production TryProjectBook signature changed.");
+    var poseNames = new[] { "identity", "X90", "Y90", "Z90", "Euler37_53_71", "Euler12_135_250", "Euler270_180_90" };
+    var angles = new[] { UnityEngine.Vector3.zero, new UnityEngine.Vector3(90,0,0), new UnityEngine.Vector3(0,90,0), new UnityEngine.Vector3(0,0,90),
+        new UnityEngine.Vector3(37,53,71), new UnityEngine.Vector3(12,135,250), new UnityEngine.Vector3(270,180,90) };
+    preview = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+    foreach (var kind in new[] { "Climb", "Islands" }) {
+        var source = formal.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MirrorOfLife.BookProjectionSource>(true)).Single(b => b.name == "BookProjector_" + kind);
+        foreach (var component in source.GetComponentsInChildren<UnityEngine.Component>(true)) {
+            if (component == null) throw new System.Exception(kind + " contains a missing component.");
+            protectedComponents[component] = UnityEditor.EditorJsonUtility.ToJson(component, false);
+        }
+        var book = source.transform.Find("Book");
+        var proxy = book == null ? null : book.Find("ProjectionShape");
+        if (proxy == null || !proxy.gameObject.activeInHierarchy || proxy.localPosition != UnityEngine.Vector3.zero ||
+            proxy.localRotation != UnityEngine.Quaternion.identity || proxy.localScale != UnityEngine.Vector3.one ||
+            proxy.childCount != 0 || proxy.GetComponents<UnityEngine.Component>().Length != 2 || proxy.GetComponent<UnityEngine.MeshFilter>() == null)
+            throw new System.Exception(kind + " needs exactly an active identity Transform+MeshFilter ProjectionShape leaf.");
+        var newMesh = book.GetComponent<UnityEngine.MeshFilter>().sharedMesh;
+        var cube = proxy.GetComponent<UnityEngine.MeshFilter>().sharedMesh;
+        if (newMesh == null || cube == null || newMesh == cube || !newMesh.isReadable || !cube.isReadable)
+            throw new System.Exception(kind + " source or proxy mesh is missing, unreadable, or not yet patched.");
+        var cubeVertices = cube.vertices;
+        var corners = new System.Collections.Generic.HashSet<UnityEngine.Vector3>();
+        foreach (var v in cubeVertices) {
+            if (UnityEngine.Mathf.Abs(v.x) != .5f || UnityEngine.Mathf.Abs(v.y) != .5f || UnityEngine.Mathf.Abs(v.z) != .5f)
+                throw new System.Exception(kind + " proxy is not the original normalized Cube.");
+            corners.Add(v);
+        }
+        if (corners.Count != 8) throw new System.Exception(kind + " proxy lost Cube corners.");
+        foreach (var v in newMesh.vertices)
+            if (float.IsNaN(v.x) || float.IsNaN(v.y) || float.IsNaN(v.z) ||
+                v.x < -.5f || v.x > .5f || v.y < -.5f || v.y > .5f || v.z < -.5f || v.z > .5f)
+                throw new System.Exception(kind + " imported visible mesh escaped the Cube.");
+        var clones = new MirrorOfLife.BookProjectionSource[2];
+        var props = new MirrorOfLife.LabInteractable[2];
+        for (int variant = 0; variant < 2; variant++) {
+            var go = new UnityEngine.GameObject("NotebookEquivalence_" + kind + (variant == 0 ? "_Old" : "_New"));
+            temporaryObjects.Add(go);
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, preview);
+            go.hideFlags = UnityEngine.HideFlags.HideAndDontSave;
+            go.transform.localScale = source.transform.lossyScale;
+            props[variant] = go.AddComponent<MirrorOfLife.LabInteractable>();
+            props[variant].session = session;
+            clones[variant] = go.AddComponent<MirrorOfLife.BookProjectionSource>();
+            clones[variant].projectionScale = source.projectionScale;
+            clones[variant].worldUnitsPerSourceUnit = source.worldUnitsPerSourceUnit;
+            clones[variant].previewOrthographicSize = source.previewOrthographicSize;
+            clones[variant].placementMirrorDistance = source.placementMirrorDistance;
+            clones[variant].storeInMirror = source.storeInMirror;
+            // Required CarryableBlock/Rigidbody components exist only in the preview;
+            // no collider is created and no physics simulation or gameplay API is called.
+            var body = go.GetComponent<UnityEngine.Rigidbody>();
+            if (body != null) { body.isKinematic = true; body.useGravity = false; body.detectCollisions = false; }
+            var visual = new UnityEngine.GameObject("Book"); temporaryObjects.Add(visual);
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(visual, preview);
+            visual.hideFlags = UnityEngine.HideFlags.HideAndDontSave;
+            visual.transform.SetParent(go.transform, false);
+            visual.transform.localPosition = book.localPosition; visual.transform.localRotation = book.localRotation; visual.transform.localScale = book.localScale;
+            visual.AddComponent<UnityEngine.MeshFilter>().sharedMesh = variant == 0 ? cube : newMesh;
+            if (variant == 1) {
+                var shape = new UnityEngine.GameObject("ProjectionShape"); temporaryObjects.Add(shape);
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(shape, preview);
+                shape.hideFlags = UnityEngine.HideFlags.HideAndDontSave;
+                shape.transform.SetParent(visual.transform, false);
+                shape.transform.localPosition = UnityEngine.Vector3.zero; shape.transform.localRotation = UnityEngine.Quaternion.identity; shape.transform.localScale = UnityEngine.Vector3.one;
+                shape.AddComponent<UnityEngine.MeshFilter>().sharedMesh = cube;
+            }
+        }
+        for (int pose = 0; pose < angles.Length; pose++) {
+            var hulls = new UnityEngine.Vector2[2][];
+            var samples = new double[2][];
+            var means = new double[2]; var radii = new float[2];
+            for (int variant = 0; variant < 2; variant++) {
+                clones[variant].transform.SetPositionAndRotation(production.mirrorSurface.position - production.mirrorSurface.forward * 1.5f,
+                    UnityEngine.Quaternion.Euler(angles[pose]));
+                var arguments = new object[] { props[variant], clones[variant], null };
+                for (int n = 0; n < warmup; n++)
+                    if (!(bool)method.Invoke(production, arguments)) throw new System.Exception(kind + "/" + poseNames[pose] + " warmup returned invalid hull.");
+                samples[variant] = new double[iterations];
+                for (int n = 0; n < iterations; n++) {
+                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    bool valid = (bool)method.Invoke(production, arguments);
+                    watch.Stop(); samples[variant][n] = watch.Elapsed.TotalMilliseconds; means[variant] += samples[variant][n] / iterations;
+                    if (!valid) throw new System.Exception(kind + "/" + poseNames[pose] + " production projection returned false.");
+                }
+                hulls[variant] = (UnityEngine.Vector2[])arguments[2];
+                if (hulls[variant] == null || hulls[variant].Length < 3) throw new System.Exception("Invalid production hull output.");
+                foreach (var p in hulls[variant]) if (float.IsNaN(p.x) || float.IsNaN(p.y) || float.IsInfinity(p.x) || float.IsInfinity(p.y)) throw new System.Exception("Nonfinite production hull.");
+                radii[variant] = radius(clones[variant].transform);
+            }
+            double oldArea = area(hulls[0]), newArea = area(hulls[1]);
+            double oldToNew = directedBoundary(hulls[0], hulls[1]), newToOld = directedBoundary(hulls[1], hulls[0]);
+            double hd = System.Math.Max(oldToNew, newToOld), areaDifference = System.Math.Abs(oldArea - newArea), radiusDifference = System.Math.Abs((double)radii[0] - radii[1]);
+            bool pass = hd <= tolerance && areaDifference <= tolerance && radiusDifference <= tolerance;
+            if (!pass) failures.Add(kind + "/" + poseNames[pose] + " geometry mismatch: HD=" + hd.ToString("R") + ", area=" + areaDifference.ToString("R") + ", radius=" + radiusDifference.ToString("R"));
+            rows.Add(new Newtonsoft.Json.Linq.JObject {
+                ["kind"] = kind, ["pose"] = poseNames[pose], ["euler"] = new Newtonsoft.Json.Linq.JArray(angles[pose].x, angles[pose].y, angles[pose].z),
+                ["sourceBookLocalPosition"] = new Newtonsoft.Json.Linq.JArray(book.localPosition.x, book.localPosition.y, book.localPosition.z),
+                ["projectionScale"] = new Newtonsoft.Json.Linq.JArray(source.projectionScale.x, source.projectionScale.y, source.projectionScale.z), ["worldUnitsPerSourceUnit"] = source.worldUnitsPerSourceUnit,
+                ["oldVertexCount"] = cube.vertexCount, ["newVertexCountIncludingProxy"] = newMesh.vertexCount + cube.vertexCount,
+                ["oldHull"] = pointsJson(hulls[0]), ["newHull"] = pointsJson(hulls[1]), ["oldHullCount"] = hulls[0].Length, ["newHullCount"] = hulls[1].Length,
+                ["oldToNewBoundaryDistance"] = oldToNew, ["newToOldBoundaryDistance"] = newToOld, ["hausdorff"] = hd,
+                ["oldArea"] = oldArea, ["newArea"] = newArea, ["areaDifference"] = areaDifference,
+                ["oldRadius"] = radii[0], ["newRadius"] = radii[1], ["radiusDifference"] = radiusDifference,
+                ["oldSamplesMs"] = Newtonsoft.Json.Linq.JArray.FromObject(samples[0]), ["newSamplesMs"] = Newtonsoft.Json.Linq.JArray.FromObject(samples[1]),
+                ["oldAverageMs"] = means[0], ["newAverageMs"] = means[1], ["pass"] = pass
+            });
+        }
+    }
+    if (rows.Count != 14) failures.Add("Expected exactly 2 books x 7 poses.");
+} catch (System.Exception ex) {
+    caught = ex; failures.Add(ex.ToString());
+} finally {
+    try { if (preview.IsValid()) UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview); previewClosed = true; }
+    catch (System.Exception ex) { failures.Add("PreviewScene cleanup: " + ex); }
+    foreach (var go in temporaryObjects) if (go != null) {
+        try { UnityEngine.Object.DestroyImmediate(go); }
+        catch (System.Exception ex) { failures.Add("Temporary object cleanup: " + ex); }
+    }
+}
+foreach (var entry in protectedComponents)
+    if (entry.Key == null || UnityEditor.EditorJsonUtility.ToJson(entry.Key, false) != entry.Value) failures.Add("Formal source component changed: " + (entry.Key == null ? "destroyed" : entry.Key.name + "/" + entry.Key.GetType().Name));
+if (formal.isDirty != dirtyBefore || formal.GetRootGameObjects().Length != rootCountBefore || UnityEngine.SceneManagement.SceneManager.GetActiveScene() != formal)
+    failures.Add("Formal scene dirty/root-count/active-scene state changed.");
+if (temporaryObjects.Any(g => g != null)) failures.Add("Temporary objects survived cleanup.");
+totalWatch.Stop();
+var report = new Newtonsoft.Json.Linq.JObject {
+    ["utc"] = System.DateTime.UtcNow.ToString("o"), ["scene"] = formal.path, ["success"] = failures.Count == 0,
+    ["productionMethod"] = "MirrorOfLife.MirrorProjection.TryProjectBook (private, invoked directly)",
+    ["warmupPerVariantPerPose"] = warmup, ["measuredCallsPerVariantPerPose"] = iterations,
+    ["toleranceDistanceAndRadius"] = tolerance, ["toleranceArea"] = tolerance,
+    ["timingScope"] = "Idle Editor synchronous reflection call including production Mesh.vertices allocations, transforms, Distinct, sort and convex hull. Raw timings; not rendered-frame FPS or a Play-mode performance guarantee.",
+    ["previewClosed"] = previewClosed, ["formalSceneDirtyBefore"] = dirtyBefore, ["formalSceneDirtyAfter"] = formal.isDirty,
+    ["protectedSourceComponents"] = protectedComponents.Count, ["rows"] = rows, ["failures"] = Newtonsoft.Json.Linq.JArray.FromObject(failures), ["seconds"] = totalWatch.Elapsed.TotalSeconds
+};
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(evidencePath));
+System.IO.File.WriteAllText(evidencePath, report.ToString(Newtonsoft.Json.Formatting.Indented), new System.Text.UTF8Encoding(false));
+if (failures.Count > 0) throw new System.Exception("Notebook projection equivalence failed; evidence: " + evidencePath + "; " + string.Join(" | ", failures.ToArray()), caught);
+return new { success = true, comparisons = rows.Count, previewClosed = previewClosed, sceneDirty = formal.isDirty, evidence = evidencePath,
+    maximumHausdorff = rows.Max(r => (double)r["hausdorff"]), maximumAreaDifference = rows.Max(r => (double)r["areaDifference"]), maximumRadiusDifference = rows.Max(r => (double)r["radiusDifference"]),
+    maximumOldAverageMs = rows.Max(r => (double)r["oldAverageMs"]), maximumNewAverageMs = rows.Max(r => (double)r["newAverageMs"]) };

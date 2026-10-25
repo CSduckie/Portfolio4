@@ -1,0 +1,37 @@
+OPTIONAL DRAFT ONLY — not applied; never import this .txt as a script.
+Baseline source SHA256:
+3BEB34B8091D7013AF0FDCFF6F3D30AF92063BA05EBA144940B2E9DEF041D08A
+Target: Assets/_MirrorOfLife/Scripts/Runtime/Presentation/ChildhoodRoomChinese.cs
+
+Purpose: render the already-Chinese furniture prompts using the current CJK font
+provider in formal Level03 ROOM only, without translating or editing adult HUD text.
+Default false preserves existing scenes; returning to 2D restores original fonts.
+No runtime test has been run for this draft. A packaged reviewed CJK font assigned
+to adult HUD can be used instead and avoids this runtime patch/OS font dependency.
+
+@@ after public Transform studentWorldRoot;
++        [Header("Adult room font only (explicit opt-in)")]
++        public bool includeAdultRoomFont;
++        public AdultStageHud adultHud;
+
+@@ in Applies, extend the final age alternatives:
+-                        (includeStudentStage && session.State.Age == LifeAge.Student));
++                        (includeStudentStage && session.State.Age == LifeAge.Student) ||
++                        (includeAdultRoomFont && gameObject.scene.name == "Level03" &&
++                            session.State.Age == LifeAge.Adult && session.State.Mode == WorldMode.Room));
+
+@@ at the beginning of TranslateCurrent(string original):
++            if (includeAdultRoomFont && session != null && session.State != null && session.State.Age == LifeAge.Adult)
++                return original;
+             return includeStudentStage && session != null && session.State != null && session.State.Age == LifeAge.Student
+                 ? StudentChineseText.Translate(original) : TranslateLabel(original);
+
+@@ in DiscoverTexts, after studentHud discovery:
++            if (includeAdultRoomFont && adultHud != null && adultHud.session == session && adultHud.gameObject.scene == session.gameObject.scene)
++                uiTexts.AddRange(adultHud.GetComponentsInChildren<Text>(true));
+
+Adult binder: use the same-session existing localizer if one exists; otherwise add
+one only to this scene's GameSession. Set session, roomRoot=_Room3D/_AdultRoom_Model,
+adultHud=existing adult HUD, includeAdultRoomFont=true. Do not set includeStudentStage
+or studentWorldRoot; do not edit Text contents, transforms or existing font assets.
+Check Chinese prompt characters, room return and 2D font restoration during Play.

@@ -1,0 +1,49 @@
+{
+  "lowerDrawer": [
+    { "kind": "roomInteract", "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion" },
+    { "kind": "wait", "seconds": 1.0 },
+    { "kind": "assertFurniture", "targets": [
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion", "open": true },
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion", "open": false }
+    ] },
+    { "kind": "capture", "name": "lower_open_upper_closed" },
+    { "kind": "roomInteract", "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion" },
+    { "kind": "wait", "seconds": 1.0 },
+    { "kind": "assertFurniture", "targets": [
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion", "open": false },
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion", "open": false }
+    ] }
+  ],
+  "upperDrawer": [
+    { "kind": "roomInteract", "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion" },
+    { "kind": "wait", "seconds": 1.0 },
+    { "kind": "assertFurniture", "targets": [
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion", "open": true },
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion", "open": false }
+    ] },
+    { "kind": "capture", "name": "upper_open_lower_closed" },
+    { "kind": "roomInteract", "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion" },
+    { "kind": "wait", "seconds": 1.0 },
+    { "kind": "assertFurniture", "targets": [
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion", "open": false },
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion", "open": false }
+    ] }
+  ],
+  "archiveOpenLeft": [
+    { "kind": "roomInteract", "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion" },
+    { "kind": "wait", "seconds": 1.0 },
+    { "kind": "assertFurniture", "targets": [
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion", "open": true },
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion", "open": true }
+    ] },
+    { "kind": "capture", "name": "archive_both_open" }
+  ],
+  "archiveCloseRight": [
+    { "kind": "roomInteract", "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion" },
+    { "kind": "wait", "seconds": 1.0 },
+    { "kind": "assertFurniture", "targets": [
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion", "open": false },
+      { "target": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion", "open": false }
+    ] }
+  ]
+}

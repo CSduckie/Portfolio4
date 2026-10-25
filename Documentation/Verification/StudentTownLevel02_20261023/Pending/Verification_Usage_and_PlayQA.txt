@@ -1,0 +1,70 @@
+Level02 town visual revision — limited verification handoff
+Prepared read-only; this file does not claim a Unity test or a live playthrough passed.
+
+Authoritative inputs
+- Formal scene: Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity.
+- This round's actual MCP inspection: Documentation/Verification/StudentTownLevel02_20261023/Before/LiveLayout.json.
+- Before/Level02.unity.txt and Before/FileHashes.json preserve the pre-art saved files.
+- Runtime/source defaults are not an authority for currently serialized keybindings. Use the actual Game View prompts and controller Inspector fields.
+
+Protection class use (root owns Unity; use MCP)
+1. Install reviewed Pending/StudentTownVerification.cs.txt as an Editor script, then wait for compilation and inspect Console.
+2. Before adding art, while clean formal Level02 is active:
+   MirrorOfLife.Editor.StudentTownVerification.CaptureBaseline()
+   This creates Before/Protection_Baseline.json once. An existing baseline is an error, never an overwrite.
+3. Build only the agreed art root: _MirrorWorld/_StudentTown_Level02.
+   Existing _MirrorWorld/Level02_Student Renderer changes are restricted to enabled, sharedMaterials, cast/receive shadows.
+   Do not change original probe settings, transforms, MeshFilters, materials themselves, scripts, Chinese fields, or gameplay references.
+   For doors, change their original Renderer material; preserve LockedDoor.closedVisuals so opening still hides the correct leaf.
+4. Before saving the modified scene:
+   MirrorOfLife.Editor.StudentTownVerification.ValidateCurrent()
+   Inspect Protection_CurrentReport.json. Any failed protection check must be explained and fixed, not hidden with a broader exemption.
+5. Save Level02 via MCP only after the protection check succeeds. Then:
+   MirrorOfLife.Editor.StudentTownVerification.ValidateCurrent(true)
+   This requires a clean scene and compares saved RenderSettings/LightmapSettings too.
+   Optionally reopen the saved scene after completing Play tests, then call again to verify the reloaded state.
+
+Exact protection policy
+- Snapshot every original GameObject and component, stable object/asset references, local/world pose, native RenderSettings, saved Render/Lightmap settings, existing dependencies and their .meta hashes.
+- All original object paths remain; all original Collider/CharacterController, Room3D, cameras/Cinemachine/URP, MirrorOfLife components, TextMesh text, checkpoint/goal references and transition settings compare exactly.
+- Only the four Renderer fields listed above may differ, only on existing Level02_Student renderers.
+- Old parent Transform child lists may gain the exact new art objects. Original children/order remain unchanged. No original component is added or removed.
+- New objects must all be under the agreed art root. Allowed components: Transform, MeshFilter, MeshRenderer, SpriteRenderer, TextMesh, existing ChildTownParallaxLayer and ChildTownCloudDrift.
+- No new Collider, Collider2D, Rigidbody, Light, Camera, Animator, gameplay script or missing script. No new renderer may cast/receive shadows. A parallax cameraTransform must be the existing GameSession.sideCamera.transform.
+- New prefab-instance metadata is accepted on new objects. It is not treated as a new gameplay component. Metadata on old objects remains protected.
+- Old shared materials/meshes remain unchanged by their dependency hashes even when no longer referenced by an old Renderer. New art uses separate assets.
+- Every original gameplay component/ref is compared, so new art cannot take over an original gameplay reference; only new parallax -> original sideCamera is allowed.
+- Hashes also protect Runtime scripts, Data (including game tuning), all other scenes and ProjectSettings. The class writes evidence only; no scene save/load or Play action occurs inside it.
+
+Formal-scene regression tests: selected existing tests, no new test framework
+Run these three classes through the existing Unity Test Runner/MCP, serially with exclusive Editor access:
+1. MirrorOfLife.Tests.LevelTwoRoutePlayTests (6 tests; Setup loads formal Level02)
+   StudentRouteKeepsItsSharedSystemsAndWiredMechanisms
+   UpperEndingDescendsContinuouslyIntoLowerBeginning
+   StudentDoubleJumpReachesAuthoredThreeMetreStep
+   RaisedBalancePanAllowsRealJumpOntoHighPillar
+   ConsoleBlocksBuildAClimbableStairToFourMetrePlateau
+   ReturningConsoleTransfersToAdultSceneAndKeepsInheritedInventory
+2. MirrorOfLife.Tests.LevelTwoSuitcaseRoutePlayTests (3 tests; formal Level02)
+   ClosedSuitcaseProvidesARealSteppingStoneAcrossFirstGap
+   RaisedThenUnfoldedSuitcaseBridgesFirstGapWithoutOverlap
+   RaisedUnfoldedAndRotatedSuitcaseMakesWalkableSecondGapRamp
+3. MirrorOfLife.Tests.LevelTwoMechanismPlayTests (4 tests; formal Level02)
+   RoomInventoryWeightFallsOntoPressureAAndRecallKeepsDoorPermanentlyOpen
+   AuthoredDiamondParticipatesInEInteractionsWithoutResavingItsLegacyTargetList
+   AuthoredDiamondCanBeAimedAtFromTheRightWithoutTheOverhangBlockingItsBatStrike
+   LightingGrassBesideTheBalanceLetsJayRideWindOntoTheFourPointFiveMetrePillar
+These 13 tests exercise production scene colliders/mechanisms but drive segments deterministically and disable some camera/input updates. Passing them is NOT evidence of a continuous manual playthrough or art visibility.
+Do not use LevelTwoScenePlayTests as formal Level02 evidence: its Setup loads Level2Test. StageIrisTransitionPlayTests also loads Level2Test and overrides timing; existing general coverage only, not required for this art pass.
+
+Practical Game View acceptance (real input, no saved gameplay edits)
+A. Enter Play from formal Level02. Check room appearance is unchanged, Chinese controls/inventory are still readable, mirror displays the new background correctly, and normal E mirror entry finishes without camera jumps.
+B. Walk/pan through upper starting section, the double-jump step, both balances/wind areas, upper-to-lower descent, suitcase gaps, construction board and final low underpasses. Capture representative actual Game View frames around X199 / X217-239 / X263-270 / X281-291 / X295.7.
+   - Gameplay remains readable against art. No decorative roof, sign, trim, plant, cloud or silhouette appears to occupy a traversable collider surface or masks the player, gate state, checkpoint, wind, pressure plate or board preview.
+   - No side scrolling exposes an uncovered sky edge, repeating seam, Z-fighting, clipping or background moving in front of gameplay. Clouds/parallax remain visual and do not drift into the play plane. Test both directions briefly.
+   - The two underpasses retain 1.62 m clearance for the 1.6 m player; gap widths 3.42/3.48 and the 0.6 m construction grid are unchanged. Test character head/feet visually against both surfaces.
+C. Observe at least one real door opening: its original leaf vanishes, the new art does not leave a visible fake closed door. Observe a checkpoint activate and respawn without art hiding its safe point. Toggle a grass updraft and view a moving balance with its visual surfaces aligned.
+D. Use the console in the actual marked zone. See the whole 5x11 board, cursor/preview and Chinese HUD; existing blocks remain visible when leaving/re-entering. Inventory icons and placement previews stay above background art. TAB to room and re-enter once to check pause/resume and mirror feed.
+E. At the actual WorkArrival goal, bring game_console/baseball_bat/lighter/suitcase and use the normal interaction. Observe iris close around outgoing 2D player -> full black -> scene load -> iris open around incoming Level03 player. Expected tuning remains .55/.12/.7 s. Confirm console delivered, bat/lighter/suitcase inherited and no duplicate transition on repeated interaction.
+   If a runtime teleport is used to reach this goal for a focused smoke check, record that explicitly; do not describe it as a full route playthrough. Never save such a Play setup back into the scene.
+F. Stop Play, reopen formal Level02 if the test runner left another scene active, check Console, and run ValidateCurrent(true). Record actual test counts/results and screenshot paths separately. Do not replace the immutable baseline.

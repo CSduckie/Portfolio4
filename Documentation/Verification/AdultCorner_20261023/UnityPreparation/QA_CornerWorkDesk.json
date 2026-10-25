@@ -1,0 +1,14 @@
+[
+ {"kind":"capture","name":"Rev4_Spawn_Room"},
+ {"kind":"roomWalk","x":0,"z":5.3},
+ {"kind":"roomWalk","x":-4.3,"z":5.3},
+ {"kind":"roomInteract","target":"_Room3D/AdultSupplies/MousePickup","expectedItem":"mouse"},
+ {"kind":"assertPickup","target":"_Room3D/AdultSupplies/MousePickup","item":"mouse"},
+ {"kind":"capture","name":"Corner_WorkDesk_Mouse_Collected"},
+ {"kind":"roomWalk","x":-2.4,"z":5.3},
+ {"kind":"roomWalk","x":-2.4,"z":7.6},
+ {"kind":"roomInteract","target":"_Room3D/AdultSupplies/WorkDocuments","expectedItem":"work_documents"},
+ {"kind":"assertPickup","target":"_Room3D/AdultSupplies/WorkDocuments","item":"work_documents"},
+ {"kind":"capture","name":"Corner_Documents_Collected"},
+ {"kind":"roomWalk","x":-2.4,"z":7.8}
+]

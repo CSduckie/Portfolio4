@@ -1,0 +1,40 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity")throw new System.Exception("Require formal Level03 Edit");
+string folder="Documentation/Verification/AdultSlippers_20261024/";
+var before=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(folder+"Before_Core.json"));
+var capture=typeof(MirrorOfLife.Editor.AdultRoomTemplateVerification).GetMethod("Capture",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+string label=scene.isDirty?"Current":"Saved";var after=Newtonsoft.Json.Linq.JObject.Parse(((Newtonsoft.Json.Linq.JObject)capture.Invoke(null,new object[]{label})).ToString());
+var failures=new System.Collections.Generic.List<string>();
+var oldObjects=(Newtonsoft.Json.Linq.JObject)before["objects"];var newObjects=(Newtonsoft.Json.Linq.JObject)after["objects"];
+string parentKey="_Room3D/_AdultRoom_Model::UnityEngine.Transform[0]", addedRoot="_Room3D/_AdultRoom_Model/Slippers";
+foreach(var p in oldObjects.Properties()) {
+ var expected=p.Value.DeepClone();var actual=newObjects[p.Name];
+ if(p.Name==parentKey) {
+  var oldRefs=(Newtonsoft.Json.Linq.JObject)expected["refs"]; var refs=(Newtonsoft.Json.Linq.JObject)actual["refs"];
+  var extra=refs.Properties().Where(r=>oldRefs[r.Name]==null).ToArray();
+  if(extra.Length!=1 || extra[0].Name!="m_Children.Array.data[3]" || (string)extra[0].Value!="scene:"+addedRoot+"::UnityEngine.Transform[0]")failures.Add("Unexpected parent child reference");
+  else oldRefs[extra[0].Name]=extra[0].Value.DeepClone();
+ }
+ if(!Newtonsoft.Json.Linq.JToken.DeepEquals(expected,actual))failures.Add("Original record changed: "+p.Name);
+}
+var added=newObjects.Properties().Where(p=>oldObjects[p.Name]==null).Select(p=>p.Name).ToArray();
+if(added.Length!=14 || added.Any(p=>!p.StartsWith(addedRoot+"/") && !p.StartsWith(addedRoot+"::")))failures.Add("Unexpected added object count/path");
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)before["poses"]).Properties())if(!Newtonsoft.Json.Linq.JToken.DeepEquals(p.Value,after["poses"][p.Name]))failures.Add("Original pose changed: "+p.Name);
+foreach(var section in new[]{"books","renderSettings","savedRenderAndLightmapSettings"})if(!Newtonsoft.Json.Linq.JToken.DeepEquals(before[section],after[section]))failures.Add("Protected section changed: "+section);
+foreach(var p in ((Newtonsoft.Json.Linq.JObject)before["protectedFiles"]).Properties()) {
+ using(var sha=System.Security.Cryptography.SHA256.Create()) {
+  var hash=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(p.Name))).Replace("-","");
+  if(!hash.Equals((string)p.Value,System.StringComparison.OrdinalIgnoreCase))failures.Add("Protected file changed: "+p.Name);
+ }
+}
+var root=UnityEngine.GameObject.Find(addedRoot);var renderers=root.GetComponentsInChildren<UnityEngine.MeshRenderer>(true);var bounds=renderers[0].bounds;foreach(var r in renderers)bounds.Encapsulate(r.bounds);
+if(renderers.Length!=2 || root.GetComponentsInChildren<UnityEngine.Collider>(true).Length!=0 || root.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Length!=0)failures.Add("Decor gained unexpected components");
+if(System.Math.Abs(bounds.min.y-.004f)>.0001 || bounds.max.x>2.935f || root.transform.localScale!=UnityEngine.Vector3.one)failures.Add("Ground height/bed clearance/scale invalid");
+string prefab="Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Slippers.prefab";
+if(UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root)!=prefab)failures.Add("Independent prefab binding missing");
+foreach(var mf in root.GetComponentsInChildren<UnityEngine.MeshFilter>())if(!UnityEditor.AssetDatabase.GetAssetPath(mf.sharedMesh).StartsWith("Assets/_MirrorOfLife/Art/AdultRoom/Slippers/Meshes/"))failures.Add("Mesh not isolated");
+foreach(var mat in renderers.SelectMany(r=>r.sharedMaterials))if(!UnityEditor.AssetDatabase.GetAssetPath(mat).StartsWith("Assets/_MirrorOfLife/Art/AdultRoom/Slippers/Materials/"))failures.Add("Material not isolated");
+var report=new Newtonsoft.Json.Linq.JObject { ["passed"]=failures.Count==0,["scene"]=scene.path,["label"]=label,["oldRecords"]=oldObjects.Count,["newRecords"]=newObjects.Count,["addedRecords"]=Newtonsoft.Json.Linq.JArray.FromObject(added),["failures"]=Newtonsoft.Json.Linq.JArray.FromObject(failures),["prefab"]=prefab,["boundsMin"]=new Newtonsoft.Json.Linq.JArray(bounds.min.x,bounds.min.y,bounds.min.z),["boundsMax"]=new Newtonsoft.Json.Linq.JArray(bounds.max.x,bounds.max.y,bounds.max.z)};
+System.IO.File.WriteAllText(folder+"After_Core_"+label+".json",after.ToString());System.IO.File.WriteAllText(folder+"Protection_"+label+".json",report.ToString());
+if(failures.Count>0)throw new System.Exception(string.Join("; ",failures.ToArray()));return report;
+

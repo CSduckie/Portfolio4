@@ -1,0 +1,41 @@
+Level2Test — 学生时代功能测试场景
+
+场景路径：Assets/_MirrorOfLife/Scenes/Prototype/Level2Test.unity
+
+当前范围
+此场景是 M2 功能开发的测试底座，不是正式关卡。
+直接以学生年龄开始，不会伪造儿童阶段通关、道具交付或成长记录。
+保留房间、镜子往返、Cinemachine 摄像机、学生移动和二段跳、检查点。
+镜中只放平地和基础跳跃测试台，不包含剧情流程或正式谜题编排。
+已接入游戏机拾取、可配置使用区域、方块切换/旋转/下落、堆叠平台及镜头进出。
+详细操作与区域配置见 Documentation/M2_游戏机使用说明.txt。
+
+操作
+房间：WASD 移动，鼠标观察，靠近并看向镜子按 E 进入。
+镜中：A/D 移动，Space 起跳，空中再按一次 Space 二段跳。
+Tab 返回房间。返回期间镜中角色暂停，位置、速度、剩余跳跃次数保留。
+R 重置当前谜题，Backspace 回到检查点，Esc 暂停/继续。
+
+现有学生规则
+学生最多两次跳跃，落地后恢复。进出镜子不会刷新次数。
+从边缘直接走落不能凭空获得第一跳，这是已有规则。
+高处跌落不触发儿童/老年的安全落差惩罚，掉出场景仍回检查点。
+
+开发说明
+GameSession.startingAge 为场景起始年龄；旧场景默认仍为 Child。
+LevelTwoTestBuilder 仅在目标场景不存在时创建，避免覆盖手工修改。
+学生测试 HUD 单独配置，避免显示儿童泡泡棒和 Level 01 任务提示。
+
+本次验证
+EditMode：27 项通过，0 失败。
+PlayMode：17 项通过，0 失败；包含 10 项游戏机集成、4 项学生基础场景及 3 项 Cinemachine 回归测试。
+已实际运行并检查房间和镜中画面，控制台无错误或警告。
+报告：Documentation/Verification/M2_Console_EditMode_Results.json
+报告：Documentation/Verification/M2_Console_Final_PlayMode_Results.json
+截图：Documentation/Verification/Level2Test_Console_Final.png
+截图：Documentation/Verification/Level2Test_Console_Return.png
+
+游戏机新增操作
+房间按 E 拾取，进入镜中青色区域并落地后按 F 使用，再按 F 退出。
+Q 切换形状，A/D 移动，W 旋转，Space 开始正常下落，R 清空当前棋盘。
+默认保留落地方块作为平台；Clear Full Rows 可切换满行消除。

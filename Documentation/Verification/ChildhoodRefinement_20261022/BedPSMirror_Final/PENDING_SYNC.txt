@@ -1,0 +1,55 @@
+SYNC COMPLETED 2026-10-21 America/New_York.
+Phase 1 calibration finished first, then phase 2 source and Unity synchronization.
+The final scene is Level1TestScene; this pending notice is now historical.
+See ../../ChildhoodPhase2_20261021/README.txt and its JSON verification records.
+Current room clear size: 9.8175 x 12.2325 x 4.70925 m.
+Current functional mirror: (4.66325,2.015001,-.45), aperture 6.72 x 3.70 m,
+bottom .15 m above finished floor. PS D-pad material fix and 2.30 x 2.70 bed imported.
+The old instructions and coordinates below MUST NOT be applied to the current scene.
+
+HISTORICAL HOLD RECORD:
+Source modeling completed; Unity import deliberately held for the ordered handoff.
+
+The responsible Level1 chat owns the Unity Editor and is finishing phase 1:
+character/eye-height and mirror installation parity with Level02. Do not import
+the new static FBX until that chat and the coordinating chat release phase 2.
+
+Saved source changes:
+- Childhood bed: 2.30 x 2.70 m, original height/head edge. Bedside table and alarm
+  +0.15 m X; slippers (+0.15,-0.25) Blender XY; six small-rug roots -0.25 m Y.
+- PS controller: polygon 16 of Child_PS_ControllerBody uses light-grey shell
+  material instead of charcoal. The erroneous black triangle beside the D-pad
+  is gone. Controls, transforms, all other materials/animations retained.
+- Childhood and template: reflective aperture 6.72 x 3.70 m, wooden frame
+  7.14 x 4.00 m, center 2.00 m above finished floor. Both finished floors are
+  Z=.015, so Blender center Z=2.015. Frame bottom=.015, top=4.015.
+- Room footprint/height remain 9.35 x 11.65 x 4.50 m. No phase-2 overall scaling.
+
+Source .blend files have been saved with backups. Template was reopened and
+verified independently; its other 98 objects are unchanged. See local JSONs.
+Source exports prepared (not copied into Assets):
+ArtSource/SharedRoom/Childhood/UnityFullRoom/Models/ChildhoodRoom_Static.fbx
+ArtSource/SharedRoom/Childhood/UnityFullRoom/Room_Layout.json
+ArtSource/SharedRoom/Childhood/UnityIndependent/Models/GameStorage.fbx
+
+Minimal later synchronization:
+1. Preserve Unity .meta files and current lighting. Copy the above three files.
+   Existing prefab MeshFilters retain direct references to the FBX sub-assets.
+2. Existing StaticRoom children normally inherit updated mesh/transform values.
+   Phase-1 chat plans to move the old Mirror_WallMount.001 down .215 m. Inspect
+   and reconcile its new Transform override after FBX import so the source and
+   scene shifts do not add together. Functional mirror center must remain
+   Unity (4.4295,2.015,-.45), scale (6.72,3.70,.02), yaw90, parentScale1.
+3. BedsideTable wrapper world position must be (-1.685,.015,5.175).
+   The alarm is already inside the BedsideTable prefab: do not move it twice.
+   Its drawers, sockets and animations are unchanged. Do not re-run Prepare,
+   Integration, Binder or the one-time ChildhoodRoomRefinementSync.
+4. Bed_Main.001 MeshCollider must reference the new MeshFilter.sharedMesh.
+   Re-cook only that collider if needed. No wholesale collider regeneration.
+5. GameStorage prefab controller mesh uses the same FBX GUID and body fileID;
+   reimport updates the repaired face. Do not copy unchanged drawer clips.
+6. Verify 15 furniture bindings, source/render mirror agreement, PS appearance,
+   bed clearance, console, mirror roundtrip, 2D snapshot and protected lighting.
+
+The Level02 source scene is read-only reference. The player, mirror aperture,
+mirror height and 2D must retain phase-1 calibration during any later scale work.

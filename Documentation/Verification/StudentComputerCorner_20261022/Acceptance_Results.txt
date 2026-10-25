@@ -1,0 +1,57 @@
+Level02 学生房：独立电脑角 / 2026-10-22
+
+当前状态：Blender建模、Unity同步、源几何检查、35项保护检查及33步真实操作回归全部完成。
+“项目功能开发”已完成独立回归并清理临时工具；正式Level02停在干净Edit状态。
+
+用户要求
+“桌子的样式是对的。把电脑移除掉。鞋子也移除掉。在原来鞋子的位置放置一个电脑桌，然后放电脑和游戏机。游戏机要是 gba 样式的”
+
+完成内容
+保留原L书桌、人体工学椅、台灯、书本试卷及文具；原桌电脑移到西墙球鞋位置。
+新增1.80×.72m同风格胡桃木/金属腿电脑桌，桌面高.895m；配明确PC塔机、键盘、鼠标，迁移原显示器、音箱。
+原功能GameConsole/GBA搬至Unity(-4.22,.898,-.20)，朝房内+X；原itemId、组件/物体身份和玩法保持，home/碰撞跟随。
+移除四只运动鞋及旧装饰电视主机/手柄。床旁拖鞋、球棒、棒球手套保留原位。
+床长3.70m保持；这是此前“再加长30厘米”的已完成尺寸，本轮没有重复加长。
+
+交付及备份
+主源：ArtSource/SharedRoom/Student/MirrorOfLife_StudentRoom.blend
+模块：ArtSource/SharedRoom/Student/Revision20261022/ComputerCorner/ComputerDesk.blend
+迁移脚本：ArtSource/SharedRoom/Student/06_relocate_computer_corner.py（一次性，防重复）
+导出脚本：ArtSource/SharedRoom/Student/03_export_student_room.py
+Unity正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity
+静态预制体：Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab
+原功能视觉：Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentVisuals/PF_StudentVisual_game_console.prefab
+Before/保存修改前主源/场景/清单/README；BeforeUnityAssets/保存全部旧学生房资产和专用预制体。
+
+已执行验证
+SourceQA/Blender_ComputerCornerGeometryQA.json：主源1302→1455对象，移除35、增加188，受保护1226对象完整保持。
+对保护对象检查local mesh/拓扑/UV/材质槽/evaluated world顶点/matrix；原GBA几何未改。
+GBA、键盘、鼠标、显示器、PC机箱、桌架六组外部BVH无穿插，底面支撑通过。
+显示器距墙裙压条10.124mm；桌距球棒26.1cm、手套12.7cm、柜子81.9cm。
+SourceQA/Unity_FinalVerification.json：35/35项通过。1042基线hash、6292对象/组件记录，0意外文件/对象变化。
+2D树、镜子6.72×3.70、玩家/摄像机、其他6拾取根/碰撞/视觉/配置、所有生产脚本、HUD、儿童房与template、共享地板材质均保持。
+7份原Pickup FBX和.meta文件保持原hash；四个受检查资产变化为静态FBX、Room_Layout、Materials清单、静态prefab。
+接入器产生约1e-7颜色舍入，全部原材质已从本轮备份恢复并刷新；保护比对在恢复后执行。
+Unity_HandoffGeometry.json：真实Physics ray从站位x=-3.2、眼高1.745射向GBA/lighter/bat中心，首命中均为对应原Collider。
+此射线检查不是实际步行或E按键测试；后者由RootQA独立执行。
+交接Edit/dirty=false/compiling=false/runInBackground=false，只有原四个相机，Console0。
+
+最终截图
+S01_ComputerCorner_1.png：最终电脑角与相邻柜/球棒/手套/床。
+S03_Computer_GBA_Close_1.png：最终电脑设备、键鼠及GBA近景。
+S02_StudyDesk_Preserved.png：原学习区电脑已移走，L桌/椅/灯和书本保留。
+无_1的S01/S03为显示器最终前移10mm之前的中间图，保留历史，不作最终图引用。
+
+交接hash
+主源：3bb8b9123ce96f9d4df944ac4e267d995724b18934209ab66c27e30f4a786ce5
+Level02：0ae642e0a7a7977d31041892594b97c4e2b784a1bb683ffdfac07c635c53cf4b
+全部：FinalAssetHashes.json
+
+运行回归：RootQA/Acceptance.txt、Runtime_Acceptance.json、Journey_20261023_000904_947.json。
+33/33步Completed，0失败/重试/丢弃/重生/Console error。
+从原出生点真实WASD步行，新桌GBA、柜内lighter、球棒依次通过第一命中射线和真实E拾取；三物品库存各一份、全组视觉/碰撞隐藏。
+真实E入镜→TAB返回房间→再次E入镜，库存保持；截图02/03为GBA拾取前后，08/10可见三图标各x1。
+输入由临时合成键鼠驱动；yaw/pitch有瞄准辅助。未传送、授予库存、直接调用交互或转场。
+RootQA/FinalEditorState.json：Edit、dirty=false、missingScripts=0、runInBackground=false，输入路由恢复，QA设备空、临时脚本已移除。
+RootQA/FinalConsoleErrors.json为0；HashesAfterQA.json的13项交接hash全不变，包括当前源、场景和专用预制体。
+本轮没有重复完整Level01→02流程或GBA小游戏F操作；原流程历史保留，不将其冒充为本轮运行回归。

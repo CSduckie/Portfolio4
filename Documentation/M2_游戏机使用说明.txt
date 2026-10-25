@@ -1,0 +1,68 @@
+M2 学生时代：游戏机 / 俄罗斯方块功能
+
+打开场景
+Assets/_MirrorOfLife/Scenes/Prototype/Level2Test.unity
+这是功能测试场景，保留平地、二段跳测试台、检查点和独立棋盘，没有正式关卡流程。
+
+试玩流程
+1. 房间内走向右侧桌子，对准游戏机按 E 拾取。游戏机进入背包，不能重复拾取。
+2. 走到镜子前按 E 进入 2D 世界；向右经过跳跃测试台，到青色标记区域。
+3. 落地后按 F 使用游戏机。镜头平滑移到棋盘正面，角色保持原位。
+4. 底部中央显示当前四格方块，棋盘顶部显示它的待投放位置。
+5. Q 循环选择 I、O、T、S、Z、J、L；A/D 左右移动；W 顺时针旋转。
+6. Space 开始按固定间隔正常下落，不是瞬间落到底。下落时仍可 A/D 移动和 W 旋转。
+7. 方块落地后产生真实碰撞，可堆叠。下一块等待再次按 Space；下落过程中不能用 Q 换形状。
+8. 再按 F 退出。镜头回到角色；已落地方块保留，可以走过去站在上面。
+
+其他操作
+Esc：暂停/继续，包括方块下降和控制。
+使用游戏机时 R：清空当前棋盘，保留游戏机。
+退出使用时，未落完的方块和下降计时暂停；重新进入同一棋盘后继续。
+普通角色操作时仍可二段跳、Tab 返回房间、Backspace 回检查点。
+游戏机模式会隔离角色移动、跳跃、互动和镜子返回；请先按 F 退出再操作角色。
+上述背包与棋盘状态保留在当前运行内，停止 Play 后恢复场景初始状态。
+
+自行配置使用区域
+Hierarchy 选择：
+_MirrorWorld / StudentConsoleTest / ConsoleUseZone
+
+移动该 GameObject 设置区域位置。
+调整 Box Collider 的 Center、Size，或在 Scene 视图拖动区域编辑手柄。
+范围以角色脚底的位置判断，因此触发盒需要覆盖落脚平面；必须落地才能使用。
+地面标记会跟随区域的水平中心及尺寸。
+Console Use Zone 组件的 Board 指定这个区域操作哪个棋盘。
+
+添加另一块区域
+可拖入 Assets/_MirrorOfLife/Prefabs/Items/PF_ConsoleUseZone.prefab，配置范围和 Board。
+在 _Systems 的 Student Console Controller / Zones 中加入新区域。
+如果 Zones 数组为空，会在开局自动搜寻当前场景的区域。
+不同区域可以关联同一个棋盘，也可以关联不同棋盘。
+
+按键与节奏
+_Systems / Student Console Controller：Use Key、Cycle Key、Rotate Key、Drop Key、Left Key、Right Key。
+默认 F / Q / W / Space / A / D。请保持按键互不重复；Esc 用于暂停，R 用于清空棋盘。
+Camera Blend Seconds 调整进出操作视角的过渡时长。
+ConstructionBoard / Tetromino Board / Fall Interval 调整每下降一格的间隔（秒）。
+
+落地规则
+当前默认不消行，方块保留为平台。
+如需标准满行消除，在 ConstructionBoard 的 Tetromino Board 上勾选 Clear Full Rows。
+方块不会越出棋盘边界或覆盖已占用格，也会避开地形和角色。
+顶部堵塞时不能继续投放；可以换形状/移动尝试，也可在使用状态按 R 清空。
+
+主要资产
+拾取物：Assets/_MirrorOfLife/Prefabs/Items/PF_GameConsole.prefab
+使用区域：Assets/_MirrorOfLife/Prefabs/Items/PF_ConsoleUseZone.prefab
+运行代码：Assets/_MirrorOfLife/Scripts/Runtime/Items/StudentConsoleController.cs
+棋盘规则：Assets/_MirrorOfLife/Scripts/Runtime/Items/TetrominoGrid.cs
+棋盘表现与碰撞：Assets/_MirrorOfLife/Scripts/Runtime/Items/TetrominoBoard.cs
+场景集成菜单：Mirror of Life / Add Student Console to Level2Test
+
+验证结果
+27 项 EditMode 规则测试、17 项 PlayMode 集成/回归测试通过，0 失败。
+覆盖真实按键、镜头返回、暂停、退出继续、区域修改、角色碰撞和入场帧快捷键优先级。
+已检查操作视角、底部预览和返回角色视角的实际画面。
+报告：Documentation/Verification/M2_Console_EditMode_Results.json
+报告：Documentation/Verification/M2_Console_Final_PlayMode_Results.json
+操作截图：Documentation/Verification/Level2Test_Console_Final.png
+退出截图：Documentation/Verification/Level2Test_Console_Return.png

@@ -1,0 +1,40 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || scene.isDirty)throw new System.Exception("Require clean Level03");
+string art="Assets/_MirrorOfLife/Art/AdultRoom/Slippers", prefabPath="Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Slippers.prefab";
+if(UnityEditor.AssetDatabase.IsValidFolder(art) || System.IO.File.Exists(prefabPath) || UnityEngine.GameObject.Find("_Room3D/_AdultRoom_Model/Slippers")!=null)throw new System.Exception("Slippers already exist; inspect before repeating");
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Prefabs/Rooms/Student/PF_StudentRoom_Static.prefab");
+var all=source.GetComponentsInChildren<UnityEngine.Transform>(true);
+var original=new[]{all.Single(t=>t.name=="StudentV2_AdultSlipper_L.001"),all.Single(t=>t.name=="StudentV2_AdultSlipper_R.001")};
+UnityEditor.AssetDatabase.CreateFolder("Assets/_MirrorOfLife/Art/AdultRoom","Slippers");UnityEditor.AssetDatabase.CreateFolder(art,"Meshes");UnityEditor.AssetDatabase.CreateFolder(art,"Materials");
+var materials=new System.Collections.Generic.Dictionary<UnityEngine.Material,UnityEngine.Material>();
+var temporary=new UnityEngine.GameObject("PF_AdultRoom_Slippers");
+try {
+ for(int i=0;i<2;i++) {
+  var src=original[i];var child=UnityEngine.Object.Instantiate(src.gameObject); child.name=i==0?"Slipper_Left":"Slipper_Right";
+  child.transform.SetParent(temporary.transform,false);child.transform.localPosition=new UnityEngine.Vector3(i==0?-.19f:.19f,0f,i==0?.02f:-.02f);child.transform.localRotation=src.rotation;child.transform.localScale=src.lossyScale;
+  foreach(var mf in child.GetComponentsInChildren<UnityEngine.MeshFilter>(true)) {
+   var mesh=UnityEngine.Object.Instantiate(mf.sharedMesh);mesh.name=i==0?"AdultSlipper_Left":"AdultSlipper_Right";
+   UnityEditor.AssetDatabase.CreateAsset(mesh,art+"/Meshes/"+mesh.name+".asset");mf.sharedMesh=mesh;mf.gameObject.name="Visual";
+   var renderer=mf.GetComponent<UnityEngine.MeshRenderer>();var slots=renderer.sharedMaterials;
+   for(int j=0;j<slots.Length;j++) {
+    if(!materials.ContainsKey(slots[j])) {
+     var copy=new UnityEngine.Material(slots[j]);copy.name="AdultSlipper_"+slots[j].name.Replace("StudentV2_","").Replace(".001","");
+     UnityEditor.AssetDatabase.CreateAsset(copy,art+"/Materials/"+copy.name+".mat");materials.Add(slots[j],copy);
+    }
+    slots[j]=materials[slots[j]];
+   }
+   renderer.sharedMaterials=slots;renderer.renderingLayerMask=5;
+  }
+  if(child.GetComponentsInChildren<UnityEngine.Collider>(true).Length!=0 || child.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Length!=0)throw new System.Exception("Unexpected functional components in source slipper");
+  var bounds=child.GetComponentsInChildren<UnityEngine.Renderer>(true).First().bounds;foreach(var r in child.GetComponentsInChildren<UnityEngine.Renderer>(true))bounds.Encapsulate(r.bounds);
+  child.transform.position+=UnityEngine.Vector3.up*(-bounds.min.y);
+ }
+ UnityEditor.AssetDatabase.SaveAssets();
+ var prefab=UnityEditor.PrefabUtility.SaveAsPrefabAsset(temporary,prefabPath);if(prefab==null)throw new System.Exception("Prefab save failed");
+} finally {UnityEngine.Object.DestroyImmediate(temporary);}
+var instance=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabPath),scene);
+UnityEditor.Undo.RegisterCreatedObjectUndo(instance,"Add adult bedside slippers");instance.name="Slippers";
+instance.transform.SetParent(UnityEngine.GameObject.Find("_Room3D/_AdultRoom_Model").transform,false);
+instance.transform.position=new UnityEngine.Vector3(2.58f,.004f,1.6f);instance.transform.rotation=UnityEngine.Quaternion.Euler(0f,90f,0f);instance.transform.localScale=UnityEngine.Vector3.one;
+UnityEditor.Undo.FlushUndoRecordObjects();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return new {prefab=prefabPath,materials=materials.Count,renderers=instance.GetComponentsInChildren<UnityEngine.Renderer>(true).Length,colliders=instance.GetComponentsInChildren<UnityEngine.Collider>(true).Length,position=new float[]{2.58f,.004f,1.6f},toeDirection="toward bed",scale=1f};

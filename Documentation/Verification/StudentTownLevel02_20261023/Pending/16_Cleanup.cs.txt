@@ -1,0 +1,7 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit mode required");
+if(UnityEngine.InputSystem.InputSystem.devices.Any(d=>d.name.StartsWith("StudentTownVisualQA_")))throw new System.Exception("QA input devices still present");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.isDirty)throw new System.Exception("Do not discard dirty scene");
+UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity",UnityEditor.SceneManagement.OpenSceneMode.Single);
+if(!UnityEditor.AssetDatabase.DeleteAsset("Assets/_MirrorOfLife/Scripts/Editor/Verification/StudentTownVisualQA.cs"))throw new System.Exception("QA source cleanup failed");
+return "Level02 reopened; temporary QA source removed; temporary input devices absent";

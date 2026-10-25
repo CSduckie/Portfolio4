@@ -1,0 +1,44 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var user = s.checkpoints.interactor; var grid = user.gridPlacement;
+if (s.IsTransitioning || !grid.IsReady || user.HeldProp == null) throw new System.InvalidOperationException("Wait for production placement entry.");
+var prop = user.HeldProp; var block = prop.GetComponent<MirrorOfLife.CarryableBlock>();
+var sourceScale = block.transform.lossyScale;
+var rect = grid.WorldRect; float unit = grid.cellSize;
+int xmin = UnityEngine.Mathf.CeilToInt((rect.xMin - grid.gridOrigin.x) / unit);
+int xmax = UnityEngine.Mathf.FloorToInt((rect.xMax - grid.gridOrigin.x) / unit) - 1;
+int ymin = UnityEngine.Mathf.CeilToInt((rect.yMin - grid.gridOrigin.y) / unit);
+int ymax = UnityEngine.Mathf.FloorToInt((rect.yMax - grid.gridOrigin.y) / unit) - 1;
+System.Func<UnityEngine.Vector2Int, bool> moveTo = cell => {
+    int guard = 0;
+    while (grid.Cell != cell && guard++ < 200) {
+        var direction = grid.Cell.x != cell.x ? new UnityEngine.Vector2Int(cell.x > grid.Cell.x ? 1 : -1, 0) :
+            new UnityEngine.Vector2Int(0, cell.y > grid.Cell.y ? 1 : -1);
+        if (!grid.TryMove(direction)) return false;
+    }
+    return grid.Cell == cell;
+};
+bool found = false;
+for (int y = ymax; y >= ymin && !found; y--)
+    for (int x = xmin; x <= xmax && !found; x++)
+        if (moveTo(new UnityEngine.Vector2Int(x,y)) && grid.CanConfirm()) found = true;
+if (!found) throw new System.InvalidOperationException("No clear cell on the current production board.");
+if (!s.projection.UpdatePreview()) throw new System.InvalidOperationException("No projection preview.");
+var before = s.projection.GetCandidateHull(block.blockId);
+System.Func<UnityEngine.Vector2[], UnityEngine.Vector2> size = hull => {
+    if (hull == null || hull.Length < 3) throw new System.InvalidOperationException("Invalid hull.");
+    var min = hull[0]; var max = hull[0];
+    foreach (var point in hull) { min = UnityEngine.Vector2.Min(min, point); max = UnityEngine.Vector2.Max(max, point); }
+    return max - min;
+};
+var beforeSize = size(before); var rotationBefore = block.transform.rotation;
+if (!grid.Rotate(1)) throw new System.InvalidOperationException("90-degree rotation rejected.");
+s.projection.UpdatePreview(); var after = s.projection.GetCandidateHull(block.blockId); var afterSize = size(after);
+float angle = UnityEngine.Quaternion.Angle(rotationBefore, block.transform.rotation);
+if (UnityEngine.Mathf.Abs(angle - 90f) > .01f) throw new System.InvalidOperationException("Not a 90-degree turn.");
+if (UnityEngine.Vector2.Distance(beforeSize, UnityEngine.Vector2.one) > .005f || UnityEngine.Vector2.Distance(afterSize, UnityEngine.Vector2.one) > .005f)
+    throw new System.InvalidOperationException("Projected block no longer occupies 1 x 1.");
+if (UnityEngine.Vector3.Distance(sourceScale, block.transform.lossyScale) > .00001f) throw new System.InvalidOperationException("Physical source scale changed.");
+if (block.blockId.StartsWith("ramp_") && after.Length != 3) throw new System.InvalidOperationException("Ramp silhouette is not triangular.");
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { id = block.blockId, cell = grid.Cell.ToString(), canConfirm = grid.CanConfirm(), turnDegrees = angle,
+    beforeSize = beforeSize.ToString("F6"), afterSize = afterSize.ToString("F6"), sourceScale = sourceScale.ToString("F6"),
+    before = before.Select(p => new[] {p.x,p.y}).ToArray(), after = after.Select(p => new[] {p.x,p.y}).ToArray() }, Newtonsoft.Json.Formatting.Indented);

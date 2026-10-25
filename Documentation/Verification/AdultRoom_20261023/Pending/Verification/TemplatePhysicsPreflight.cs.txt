@@ -1,0 +1,100 @@
+// Read-only MCP execute_code body. Execute in idle Edit Mode AFTER normal Editor physics/transform updates.
+// No movement, SyncTransforms, simulation, production interaction or ComputePenetration is invoked.
+// Static query evidence only: this does not prove walking, animation, pickup or mirror Play behavior.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating ||
+    scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity")
+    throw new System.InvalidOperationException("Require idle Edit Mode in formal Level03 after integration.");
+System.Func<UnityEngine.Transform, string> pathOf = t => {
+    var names = new System.Collections.Generic.List<string>();
+    for (; t != null; t = t.parent) names.Add(t.name);
+    names.Reverse(); return string.Join("/", names.ToArray());
+};
+var transforms = new System.Collections.Generic.List<UnityEngine.Transform>();
+foreach (var root in scene.GetRootGameObjects()) transforms.AddRange(root.GetComponentsInChildren<UnityEngine.Transform>(true));
+System.Func<string, UnityEngine.Transform> find = path => System.Linq.Enumerable.Single(transforms, t => pathOf(t) == path);
+System.Func<UnityEngine.Vector3, Newtonsoft.Json.Linq.JArray> xyz = v => new Newtonsoft.Json.Linq.JArray(v.x, v.y, v.z);
+var player = find("_Room3D/Explorer_Room");
+var controller = player.GetComponent<UnityEngine.CharacterController>();
+var interactor = player.GetComponent<MirrorOfLife.RoomInteractor>();
+var floor = find("_Room3D/Floor").GetComponent<UnityEngine.BoxCollider>();
+var candidate = new UnityEngine.Vector3(0, .05f, 1);
+if (controller == null || !controller.enabled || !player.gameObject.activeInHierarchy || interactor == null ||
+    interactor.view == null || interactor.session == null || interactor.session.tuning == null || floor == null || !floor.enabled ||
+    UnityEngine.Vector3.Distance(player.position, candidate) > .00001f)
+    throw new System.InvalidOperationException("Require actual enabled original Explorer at (0,.05,1), its original view/tuning, and retained enabled Floor BoxCollider.");
+var worldScale = player.lossyScale;
+float radius = controller.radius * UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(worldScale.x), UnityEngine.Mathf.Abs(worldScale.z));
+float height = UnityEngine.Mathf.Max(controller.height * UnityEngine.Mathf.Abs(worldScale.y), radius * 2f);
+float skinExpansion = controller.skinWidth * UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(worldScale.x), UnityEngine.Mathf.Max(UnityEngine.Mathf.Abs(worldScale.y), UnityEngine.Mathf.Abs(worldScale.z)));
+var center = player.TransformPoint(controller.center);
+var offset = player.up.normalized * UnityEngine.Mathf.Max(0, height * .5f - radius);
+var bottomSphere = center - offset; var topSphere = center + offset;
+System.Func<UnityEngine.Collider, bool> relevant = c => c != null && c.enabled && c.gameObject.activeInHierarchy && !c.isTrigger &&
+    c != controller && !c.transform.IsChildOf(player) && c.gameObject.scene == scene;
+System.Func<float, Newtonsoft.Json.Linq.JObject> capsuleQuery = expansion => {
+    var collisions = UnityEngine.Physics.OverlapCapsule(bottomSphere, topSphere, radius + expansion, UnityEngine.Physics.AllLayers, UnityEngine.QueryTriggerInteraction.Ignore);
+    var blockers = new Newtonsoft.Json.Linq.JArray(); var floorContacts = new Newtonsoft.Json.Linq.JArray();
+    foreach (var collider in collisions) {
+        if (!relevant(collider)) continue;
+        (collider == floor ? floorContacts : blockers).Add(pathOf(collider.transform));
+    }
+    return new Newtonsoft.Json.Linq.JObject {
+        ["queryRadius"] = radius + expansion, ["skinExpansion"] = expansion,
+        ["nonFloorOverlaps"] = blockers, ["floorOverlapOrContact"] = floorContacts,
+        ["clearOfNonFloorSolids"] = blockers.Count == 0
+    };
+};
+var groundOrigin = new UnityEngine.Vector3(center.x, center.y - height * .5f + .35f, center.z);
+var groundHits = UnityEngine.Physics.RaycastAll(groundOrigin, UnityEngine.Vector3.down, 1f, UnityEngine.Physics.AllLayers, UnityEngine.QueryTriggerInteraction.Ignore);
+System.Array.Sort(groundHits, (a, b) => a.distance.CompareTo(b.distance));
+Newtonsoft.Json.Linq.JObject ground = null;
+foreach (var hit in groundHits) {
+    if (!relevant(hit.collider)) continue;
+    ground = new Newtonsoft.Json.Linq.JObject {
+        ["collider"] = pathOf(hit.collider.transform), ["point"] = xyz(hit.point), ["normal"] = xyz(hit.normal),
+        ["rayDistance"] = hit.distance, ["isRetainedFloor"] = hit.collider == floor,
+        ["nominalCapsuleBottomToSurface"] = center.y - height * .5f - hit.point.y
+    }; break;
+}
+var qaPath = "Documentation/Verification/AdultTemplate_20261023/Export_QA_TemplateRev3_Data.json";
+var route = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(qaPath))["layoutAndSupportChecks"]["routeCheck"];
+var standPoints = route["reachableStandPointsXZ"];
+var targets = new System.Collections.Generic.Dictionary<string, string> {
+    { "Climb", "_Room3D/BookProjector_Climb" }, { "Islands", "_Room3D/BookProjector_Islands" },
+    { "Mouse", "_Room3D/AdultSupplies/MousePickup" }, { "Documents", "_Room3D/AdultSupplies/WorkDocuments" },
+    { "Suitcase", "_Room3D/StudentSupplies/SuitcasePickup" }
+};
+var rays = new Newtonsoft.Json.Linq.JArray();
+var eyeOffset = interactor.view.transform.position - player.position;
+foreach (var target in targets) {
+    var root = find(target.Value); var collider = root.GetComponent<UnityEngine.Collider>();
+    if (collider == null || !collider.enabled || !root.gameObject.activeInHierarchy) throw new System.InvalidOperationException("Original target collider unavailable: " + target.Value);
+    var stand = new UnityEngine.Vector3((float)standPoints[target.Key][0], (float)route["feetY"], (float)standPoints[target.Key][1]);
+    var origin = stand + eyeOffset; var aim = collider.bounds.center; var direction = aim - origin;
+    UnityEngine.RaycastHit hit;
+    bool found = UnityEngine.Physics.Raycast(origin, direction.normalized, out hit, interactor.session.tuning.interactionDistance,
+        UnityEngine.Physics.DefaultRaycastLayers, UnityEngine.QueryTriggerInteraction.Ignore);
+    rays.Add(new Newtonsoft.Json.Linq.JObject {
+        ["item"] = target.Key, ["stand"] = xyz(stand), ["eye"] = xyz(origin), ["aimColliderCenter"] = xyz(aim),
+        ["aimDistance"] = direction.magnitude, ["interactionRange"] = interactor.session.tuning.interactionDistance,
+        ["firstHit"] = found ? pathOf(hit.collider.transform) : null,
+        ["hitDistance"] = found ? (Newtonsoft.Json.Linq.JToken)new Newtonsoft.Json.Linq.JValue(hit.distance) : Newtonsoft.Json.Linq.JValue.CreateNull(),
+        ["firstHitIsOriginalCollider"] = found && hit.collider == collider,
+        ["firstHitLabMatchesOriginalRoot"] = found && hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>() == root.GetComponent<MirrorOfLife.LabInteractable>()
+    });
+}
+return new Newtonsoft.Json.Linq.JObject {
+    ["kind"] = "StaticPhysicsPreflightOnly", ["playAcceptance"] = false,
+    ["scene"] = scene.path, ["playerPosition"] = xyz(player.position), ["lossyScale"] = xyz(worldScale),
+    ["capsule"] = new Newtonsoft.Json.Linq.JObject {
+        ["center"] = xyz(center), ["height"] = height, ["radius"] = radius, ["serializedSkinWidth"] = controller.skinWidth,
+        ["sphereBottom"] = xyz(bottomSphere), ["sphereTop"] = xyz(topSphere),
+        ["nominal"] = capsuleQuery(0), ["conservativeSkinExpansion"] = capsuleQuery(skinExpansion)
+    },
+    ["groundRayOrigin"] = xyz(groundOrigin), ["groundFirstHit"] = ground,
+    ["originalFloorBoundsTopY"] = floor.bounds.max.y, ["standingPointSource"] = qaPath,
+    ["actualViewOffset"] = xyz(eyeOffset), ["fiveOriginalPickupSightLines"] = rays,
+    ["physicsAutoSyncTransforms"] = UnityEngine.Physics.autoSyncTransforms,
+    ["limitation"] = "No transforms were synchronized or moved. Queries require normal Editor physics updates after integration. Skin expansion is a conservative margin, not an emulation of CharacterController collision resolution. Floor overlap/contact is reported separately; five hypothetical standing-eye rays do not prove walkability, prerequisites, E input or pickup success."
+}.ToString(Newtonsoft.Json.Formatting.None);

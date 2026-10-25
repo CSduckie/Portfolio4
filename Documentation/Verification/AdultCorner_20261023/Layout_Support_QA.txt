@@ -1,0 +1,92 @@
+Adult room revision 4 — independent layout, support and route QA
+Date: 2026-10-23
+Reviewer: /root/mirror_size_audit/adult_wall_support_audit
+
+RESULT: PASS for the manifest geometry checks below; no new layout blocker found.
+
+Scope and evidence
+- Read the frozen revision 4 ArtSource/SharedRoom/Adult/UnityExport/Room_Layout.json and Furniture_Animations.json.
+- Use exported per-mesh world bounds, support records, functional relocation records and animation transforms. Coordinates below are Unity X/Y/Z, metres.
+- This reviewer did NOT operate Blender or Unity, import assets, run Play Mode or test actual Unity physics/interaction. This is file-only, conservative AABB geometry and reachability analysis.
+- The main reviewer separately reports that actual binary FBX mesh bounds match the manifest. That binary validation is separate evidence and is not claimed as work performed by this reviewer.
+- This document records completed checks only. No additional test run was performed when saving it.
+
+1. Original functional objects and the single collider exception
+All original root rotations remain identity and scales remain one under the integration policy. Preserve original roots, IDs, scripts and collider component identities.
+
+Root                           Position                     Collider size         Collider centre
+BookProjector_Climb             (-5.6,.842,-.29)              (.525,.084,.385)       (0,0,0)
+BookProjector_Islands           (-4.4,.842,-.29)              (.525,.084,.385)       (0,0,0)
+AdultSupplies/MousePickup       (-5.515,1.04,5.59)            (.35,.16,.48)          (0,0,0)
+AdultSupplies/WorkDocuments     (-5.515,1.00,7.69)            (.65,.08,.48)          (0,0,0)
+StudentSupplies/SuitcasePickup  (-3.85,.45,7.03)              (.505,.98,.354)        (0,.04,0)
+
+ONLY the original 3D suitcase BoxCollider centre and size are an approved exception. Preserve its component identity and flags. The original oversized size (1.2,.8,.7), centre zero, reaches the relocated office chair; do not retain those old dimensions for revision 4.
+The 2D suitcase, other four original colliders, book mesh geometry and Islands Book child local X=-.222 remain protected. This document does not authorize changes to the 2D world.
+
+The five revised world collider AABBs have ZERO positive overlaps with all static mesh AABBs, using overlap tolerance 0.00001m. The Islands visual AABB with its preserved -.222 X offset also has ZERO positive overlaps.
+
+2. Table support
+Object          Collider/visual bottom Y   Supporting top Y   Minimum X/Z footprint margin
+Climb book      .800000000                 .800000012         .098144633
+Islands book    .800000000                 .800000012         .098144633
+Mouse           .960000000                 .960000038         .525000896
+Work documents  .960000000                 .960000038         .375000896
+
+The book footprint result includes the Islands visual offset. Residual vertical differences are floating-point noise, below 0.00000004m.
+
+3. Enlarged suitcase fit and nearby clearance
+The 1.2x visual is scaled about the floor beneath the unchanged root.
+World collider bounds: minimum (-4.1025,0,6.853), maximum (-3.5975,.98,7.207).
+World visual bounds: minimum (-4.092321873,0,6.863435850), maximum (-3.607676551,.960000098,7.196564794).
+Padding: X approximately .010178m each side; Z approximately .010436m each side; top .019999902m; bottom zero.
+The enlarged visual has ZERO positive overlaps with all static mesh AABBs.
+Whole office-chair visual to suitcase collider gap along Z: .096690491m.
+Both drawers' entire travel envelopes to suitcase collider gap along Z: .270999687m.
+
+4. Architecture, furniture and mirror clearances
+Per-mesh checks for the work desk, office chair, white template desk, template chair and bed against walls, windows, dado, skirting, cornice, mirror and door meshes found ZERO positive AABB overlaps.
+Adult_WorkDesk_ReturnTop to left Mirror_Oak_Side gap along Z: .050500870m.
+Adult_WorkDesk_Top to rear structural Wall_East gap along Z: .105497360m.
+Adult_WorkDesk_Top to rear Dado_East gap along Z: .042497635m.
+Source cardinal names retain their original template orientation; Wall_East is the rear wall after the template rotation.
+
+The earlier approximately .25mm archive-body / non-colliding Dado_Cap_South.001 contact remains a previously recorded, nonblocking finding. Main-reviewer binary SAT confirmed that contact in revision 3; it is not being relabelled as separation here.
+
+5. Complete movement envelopes versus external objects
+Door rotation envelopes were evaluated analytically using endpoints and every corner-extremum angle over the full +/-105 degree rotation. Translation envelopes cover the complete .4m drawer travel.
+
+Left archive door envelope:
+  X [3.743402312,4.789834299], Y [.277999997,2.532000065], Z [5.668214989,7.010551862].
+Right archive door envelope:
+  X [3.743403266,4.789835252], Y [.277999997,2.532000065], Z [4.310450622,5.652787494].
+The two complete door envelopes remain separated along Z by .015427495m.
+
+Lower drawer envelope:
+  X [-4.688999176,-2.864998817], Y [.130000010,.480000019], Z [7.477999687,8.182000160].
+Upper drawer envelope:
+  X [-4.688999176,-2.864998817], Y [.500000000,.850000024], Z [7.477999687,8.182000160].
+
+All four envelopes have ZERO positive intersections with the five functional collider boxes or static meshes outside their own furniture root.
+For doors, Adult_Archive_Root is excluded from this external-envelope comparison. For drawers, Adult_WorkDesk_Root is excluded. Own cabinet shells, hinges and rails require the separate main-reviewer per-mesh motion audit; this document does NOT claim a triangle sweep check for those own-furniture contacts.
+
+6. Conservative route and sight-line check
+Use a .38m horizontal clearance radius (.30m player capsule radius plus .08m skin), feet Y=.05 and head Y=1.8.
+The .1m grid uses four-neighbour movement. Reject all static collider AABBs, five functional boxes, the existing functional mirror box and ALL FOUR complete animation envelopes simultaneously.
+Proposed spawn X/Z (0,1) is clear. All 6568 free grid cells belong to one reachable component.
+The central corridor X[-2.4,2.4], Z[1,7.95], Y[.05,1.8] contains no obstacle AABB intrusion: 4.8m clear width.
+
+Reachable example standing points and eye-to-root distances, eye Y=1.7:
+Target          Standing X/Z     Distance
+Climb book      (-6,.6)           1.299332m
+Islands book    (-4.4,.6)          1.236230m
+Mouse           (-4.3,5.3)        1.412772m
+Work documents  (-2.4,7.6)        3.193951m
+Suitcase        (-2.8,7)          1.632758m
+
+All five eye-to-root segments are clear even against the conservative full-motion envelopes, excluding the targeted object's own collider.
+Documents are approached from outside the L return. Their 3.193951m centre distance is within the saved Level03 interactionDistance=3.5m in Assets/_MirrorOfLife/Data/Level03/GameTuning_Level03.asset, line 22.
+Other reachable approach points X/Z: archive doors (3.2,5.6); drawers (-2.4,7.8); mirror (0,7.5); entry (4.7,3.7).
+
+Limits
+These are sufficient conservative geometric clearance checks using the exported manifest, not a Unity runtime acceptance test. Unity still owns import alignment, collider configuration, animator operation, actual ray targeting, pickup visibility, physics, camera behaviour, and preservation of 2D/gameplay references.

@@ -1,0 +1,4 @@
+var rows=new System.Collections.Generic.List<object>();
+foreach(var f in UnityEngine.Object.FindObjectsByType<MirrorOfLife.AnimatedRoomFurniture>(UnityEngine.FindObjectsSortMode.None))rows.Add(new{name=f.name,label=f.displayName,role=f.doorRole.ToString(),pos=f.transform.position.ToString(),path=UnityEditor.AnimationUtility.CalculateTransformPath(f.transform,null)});
+foreach(var t in UnityEngine.Object.FindObjectsByType<UnityEngine.Transform>(UnityEngine.FindObjectsSortMode.None))if(t.name.Contains("Child_Box_04")||t.name=="BubbleWand")rows.Add(new{name=t.name,pos=t.position.ToString(),path=UnityEditor.AnimationUtility.CalculateTransformPath(t,null),furniture=t.GetComponentInParent<MirrorOfLife.AnimatedRoomFurniture>()!=null,lab=t.GetComponentInParent<MirrorOfLife.LabInteractable>()!=null});
+return rows;

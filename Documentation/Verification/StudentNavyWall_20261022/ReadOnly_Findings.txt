@@ -1,0 +1,33 @@
+下半墙深蓝改色：只读定位结论
+
+实际 Unity 材质：
+Assets/_MirrorOfLife/Art/StudentRoom/Materials/STUDENT_MOL_PowderBlue_Wall.mat
+GUID: 68815aee072623a459f32eb024126a87
+
+现有颜色：
+Blender/Materials.json Linear RGBA = (0.105, 0.240, 0.285, 1)
+导出 sRGB RGBA = (0.35749118, 0.52711279, 0.57032311, 1)
+Unity _BaseColor = (0.35749117, 0.5271128, 0.5703231, 1)
+roughness = 0.72；Unity smoothness = 0.28；metallic = 0；alpha = 1；emission strength = 0。
+
+实际引用（最新已保存 Level02 全组件快照，2026-10-23T03:00:12Z）：
+均在 _Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/ 下。
+Blender sourceName -> Unity renderer GameObject
+Dado_East -> Dado_East.001
+Dado_North -> Dado_North.001
+Dado_South -> Dado_South.002
+Dado_South.001 -> Dado_South.003
+Dado_UnderWindow -> Dado_UnderWindow.001
+Dado_West_Solid -> Dado_West_Solid.002
+Dado_West_Solid.001 -> Dado_West_Solid.003
+
+共7处，均为下半墙板；无家具、7个拾取物、墙裙顶线 Dado_Cap 或上半墙共用。
+STUDENT_CHILD_Cabinet_PowderBlue、STUDENT_Study_PowderBlue 是独立材质。
+儿童房原 MOL_PowderBlue_Wall 的 GUID 也独立，为0542579a80addd44c8d249ff1e8a07f4。
+
+资产引用扫描仅发现 StudentRoom_Static.fbx.meta 的材质 remap 和目标 mat.meta 自身使用该 GUID。静态 prefab 使用嵌套 FBX；其内部 renderer 引用通过上述保存的组件快照确认，不能仅靠 prefab 文本搜索判断。
+Room_Layout.json 只有来源名字/导出路径/几何，不含逐对象材质槽，不能单独用于材质共用判断。
+
+最小同步范围：主代理改学生 Blender 的此单材质 Base Color + diffuse_color；功能聊天改这一份 Unity .mat 的相应颜色字段。保持现有 GUID、FBX remap、其余着色参数；无需重建模型/prefab，也不要调用全体 PrepareMaterials。源导出 Materials.json 中相同单条记录需要一致，以免以后重导退色。Unity 打光由功能聊天单独负责。
+
+详细路径、引用和值已记录 Material_Reference_Audit.json。本审计没有写生产文件，也没有调用 live Unity/Blender；尚未声明深蓝改色或打光已完成。

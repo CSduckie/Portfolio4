@@ -1,0 +1,183 @@
+{
+  "date": "2026-10-16",
+  "request": "Place mouse blocks at arbitrary clear positions in the 2D plane",
+  "passed": 34,
+  "failed": 0,
+  "sources": [
+    "MouseFreePlacement_20261016_Results.json",
+    "MouseFreePlacement_Door_20261016_Results.json"
+  ],
+  "rerunReason": "Three new door tests opened the door too early in setup; the active pressure plate closed it before the test. Reopened immediately before each drag. Runtime unchanged for rerun.",
+  "tests": [
+    {
+      "name": "MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.PlacedBlockDelaysClosingAndMovingItAwayLetsThePlateRetry",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.PreviewInsideDoorDoesNotHoldItOpenAndCannotCommitAfterItCloses",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultFreeBlockDoorPlayTests.SourceSolidHoldsDoorOpenWhilePreviewLeavesEvenWithThePlayerColliderDisabled",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.ABookShadowCannotBeRemovedUnderJayButCanBeSwitchedOffAndRestoredFromSafeGround",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.AuthoredRoomToolsAndBothBookStationsAreReachableByTheInteractionRay",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.PlacedMouseBlockSupportsJayAndCancelledPreviewsSurviveRoomReturnAndRespawn",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationAuditPlayTests.TheTallLandingDescendsIntoTheLowerGlassGalleryWithoutAHiddenDeadEnd",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.AssistedDownwardSnapRejectsWallsOnBothTheHorizontalAndVerticalLegs",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.BookAnglePreviewCommitsMatchingCollisionAndSurvivesModeSwitches",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.DisablingSnapAllowsExactFreePlacementEvenBesideAnOptionalSlot",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.FreePlacementCanLeaveFormerBoundsAndPlayerRadiusThenBeDraggedAgain",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.InvalidBookProjectionKeepsPreviousStateAndModeExitCancelsAdjustment",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.MouseRequiresOwnedAdultItemAndPreservesSizeAndPlane",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.OptionalSlotsStillRecheckDynamicObstructionsAtRelease",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.PlayerIsProtectedEvenOutsideObstacleMaskAndRoomReturnCancelsPreview",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.PointerOffsetCanSnapToTheOptionalSlot",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.SlotsOnAnotherPlaneDoNotRestrictFreePlacementOrHideAValidSnap",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.SnappingToAClearSlotCannotCrossAWallAlongTheDragPath",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.WallCrossingAndInvalidDropsRollBackButAPathAroundTheWallWorks",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultManipulationPlayTests.WorkDocumentsAcquireRequiresItsConfiguredSuitcase",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultMouseInputPlayTests.DiagonalScreenDropGuidesTheBlockOverTheRimBeforeSnapping",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultMouseInputPlayTests.HoldingShiftDuringARealScreenDropKeepsThePointerPositionInsteadOfSnapping",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenClickStartsDragMovesVisiblePreviewAndCCancelsWithoutMovingTheSolid",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenDragPlacesOutsideSlotsAndFormerBoundsThenRedragsTheSameBlock",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultMouseInputPlayTests.ScreenDropWithinTheAuthoredSlotToleranceSnapsIntoTheEqualSizedRecess",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultRoutePlayTests.ArchLuggageGalleryStepAndSectionDescentHaveRealPlayerClearance",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultRoutePlayTests.AuthoredAdultSceneUsesIndependentReferencesAndAllConfirmedMechanisms",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultRoutePlayTests.BothAuthoredBookAnglesCommitAndSupportTheirActualRoute",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultRoutePlayTests.CompletingOnlyTheBossHandsOffToExplicitSafeElderGround",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultRoutePlayTests.MouseRecessIsFlushAndCrossableWithoutJumping",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultRoutePlayTests.MouseStairAndLowerMouseStepProvideReachableLandings",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultRoutePlayTests.OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultRoutePlayTests.OrdinaryApproachStepsFitTheAdultsSingleJump",
+      "result": "Passed",
+      "message": ""
+    },
+    {
+      "name": "MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests.DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen",
+      "result": "Passed",
+      "message": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling)
+    throw new System.InvalidOperationException("Idle Edit Mode required.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || scene.isDirty)
+    throw new System.InvalidOperationException("Require clean formal Level03.");
+var project = System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+var source = System.IO.Path.GetFullPath(System.IO.Path.Combine(project, "ArtSource/SharedRoom/Adult/UnityExport")) + System.IO.Path.DirectorySeparatorChar;
+var destination = System.IO.Path.GetFullPath(System.IO.Path.Combine(project, "Assets/_MirrorOfLife/Art/AdultRoom")) + System.IO.Path.DirectorySeparatorChar;
+var receipt = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project, "Documentation/Verification/AdultRoom_20261023/UnityPreparation/FrozenDelivery_WallLayout.json")));
+if ((int)receipt["revision"] != 2 || (string)receipt["layoutRevision"] != "desks-against-side-walls")
+    throw new System.InvalidOperationException("Require explicitly frozen wall-layout revision 2.");
+System.Func<string, string> sha = file => {
+    using (var hash = System.Security.Cryptography.SHA256.Create())
+        return System.BitConverter.ToString(hash.ComputeHash(System.IO.File.ReadAllBytes(file))).Replace("-", "").ToLowerInvariant();
+};
+var copies = new System.Collections.Generic.List<string[]>();
+foreach (var entry in receipt["files"])
+{
+    var original = System.IO.Path.GetFullPath((string)entry["path"]);
+    if (!original.StartsWith(source, System.StringComparison.OrdinalIgnoreCase)) continue;
+    var relative = original.Substring(source.Length);
+    if (System.IO.Path.GetExtension(original) != ".json" && System.IO.Path.GetExtension(original) != ".fbx")
+        throw new System.InvalidOperationException("Unexpected export type: " + original);
+    var target = System.IO.Path.GetFullPath(System.IO.Path.Combine(destination, relative));
+    if (!target.StartsWith(destination, System.StringComparison.OrdinalIgnoreCase)) throw new System.InvalidOperationException("Path escaped adult folder.");
+    var expected = ((string)entry["sha256"]).ToLowerInvariant();
+    if (!System.IO.File.Exists(original) || sha(original) != expected) throw new System.InvalidOperationException("Delivery not frozen: " + original);
+    if (System.IO.File.Exists(target)) throw new System.InvalidOperationException("Refuse to overwrite existing adult asset: " + target);
+    copies.Add(new[] { original, target, expected });
+}
+if (copies.Count != 11 || copies.Count(c => c[0].EndsWith(".fbx")) != 8)
+    throw new System.InvalidOperationException("Expected exactly 8 FBX and 3 manifest files.");
+foreach (var copy in copies)
+{
+    System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(copy[1]));
+    System.IO.File.Copy(copy[0], copy[1], false);
+    if (sha(copy[0]) != copy[2] || sha(copy[1]) != copy[2]) throw new System.InvalidOperationException("Copy/source hash changed.");
+}
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { copied = copies.Count, sceneDirty = scene.isDirty, files = copies.Select(c => new { destination = c[1], sha256 = c[2] }).ToArray() });

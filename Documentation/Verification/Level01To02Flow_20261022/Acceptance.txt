@@ -1,0 +1,38 @@
+Level01 → Level02 连续流程验收 — 2026-10-22
+
+结论：通过。新版学生房接入后，从第一关初始房间完整连续走到学校交棒，完成圆形转场进入正式 Level02，返回新版学生房，并从储物柜真实拾取打火机。
+
+本次通过 Unity MCP 安装和控制临时 Editor 输入驱动器。合成键盘/鼠标输入交由现有 RoomMotor、SideMotor、交互及物理系统执行；房间瞄准使用 yaw/pitch 辅助。未传送玩家、直接授予库存、直接开门、调用关卡跳转或手动推进物理。
+
+运行结果
+- Journey_20261022_230155_437.json：Completed，189/189 步。
+- failure=null，resumes=0，discardedSteps=0，observedRespawns=0，consoleErrors=0。
+- 初始第一关房间 → 开柜/开盒取泡泡棒 → 入镜 → 上段泡泡路线 → Switch_A。
+- 返回房间取一块三角积木 → 动画进入网格摆放 → A 三格、Z 旋转、左键确认 → 入镜走坡。
+- 上段锁门/连续通道 → TownMarket 检查点 → Switch_B → 两个岛台 → 高墙 → 最后台阶。
+- 学校平台和 NPC → E 上交泡泡棒 → 圆形收幕 → 全黑加载正式 Level02 → 以新学生位置展开。
+- 新关卡 TAB 返回房间 → 正常步行到储物柜 → E 拾取 lighter → 返回房间中央。
+
+转场证据
+- sceneLoaded 记录：2026-10-22T23:09:03.22666Z，Level02，irisPhase=Black，aperture=0，coveredByFullBlack=true。
+- 25_Iris1_Closing、26_Iris1_Black、27_Iris1_Opening 三张实际游戏截图已逐张查看。
+- 收幕聚焦旧玩家，全黑无 HUD 泄漏；展开聚焦新学生，未提前露出加载画面。
+- 最终 age=Student、mode=Room、child_level_01 已完成、child_level_01_complete 成长节点保留。
+- bubble_wand=Delivered，lighter=Owned，另外六件学生物品仍为 Available。
+- 31 张截图均保存；30 为柜内打火机拾取后，31 为完整流程结束后的玩家房间视角。
+
+房间修改与其他验收
+- ../StudentRoomRevision_20261022/Acceptance_Results.txt：16 项房间视觉要求、七件实际拾取及哑铃返回/推动/回收记录。
+- 该记录清楚区分实际按键检查与已有 API 部署检查；本次连续流程补上正式跨关后拾取。
+- 本轮未重跑 Level02 掌机小游戏或便携箱 V/F 全流程，亦不代表 Level02 全关通关。
+
+清理与保护
+- Finish 恢复输入路由并移除临时设备；临时 RootJourneyQA.cs 及 .meta 已删除，源文本保留在 Documentation/Pending。
+- 删除时 MCP 通用执行器拦截 AssetDatabase.DeleteAsset；确认 Edit Mode 与脚本 SHA256 后，仅删除本次临时文件，再由 MCP 刷新编译。
+- 37_FinalEditor.json：正式 Level02，Edit Mode，dirty=false，compiling=false，missingScripts=0；QA 路由关闭、设备为空、脚本不存在。
+- runInBackground=false，原 DisableDomainReload/DisableSceneReload 及输入焦点设置已恢复。
+- 38_FinalConsoleErrors.json：0 条 error；没有清空 Console。
+- ProtectedHashesAfterJourney.json：9 项保护文件全部与开始前一致。
+- Level02 场景 SHA256：7766D5726ACFCC7E83B209E5BB9BFA5F684ADF51C9CF25510A89F27F1AE2A285。
+- Student Blender 源 SHA256：31FDA739063AD57E3525315C30C50C6445009A43EE0AADE4C93146C598E72724。
+- 未保存运行时位置和库存至场景，未修改其他关卡或生产功能代码。

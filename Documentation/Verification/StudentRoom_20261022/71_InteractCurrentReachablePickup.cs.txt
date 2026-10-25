@@ -1,0 +1,18 @@
+// Optional runtime API smoke, NOT keyboard-input proof. Requires the real current camera
+// ray to hit the specified original pickup in range. Does not move camera/player or grant state.
+string itemId="game_console";
+if(!UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Play Mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level02.unity")throw new System.InvalidOperationException("Formal Level02 required.");
+var session=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+if(!session.HasStarted||session.State.Mode!=MirrorOfLife.WorldMode.Room||session.IsTransitioning||session.MenuOpen)throw new System.InvalidOperationException("Require settled room mode.");
+var user=session.room.GetComponent<MirrorOfLife.RoomInteractor>();UnityEngine.RaycastHit hit;
+if(!UnityEngine.Physics.Raycast(user.view.transform.position,user.view.transform.forward,out hit,session.tuning.interactionDistance,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore))throw new System.InvalidOperationException("Current view has no reachable target. Walk and aim normally.");
+var pickup=hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>();
+if(pickup==null||pickup.itemId!=itemId||pickup.kind!=MirrorOfLife.InteractionKind.Acquire)throw new System.InvalidOperationException("Current ray does not hit requested Acquire root.");
+if(session.State.Item(itemId)!=MirrorOfLife.ItemStatus.Available)throw new System.InvalidOperationException("Item must be physically available before this check.");
+bool accepted=pickup.Interact(user);
+var visible=pickup.GetComponentsInChildren<UnityEngine.Renderer>(true).Count(r=>r.enabled&&r.gameObject.activeInHierarchy);
+var collisions=pickup.GetComponentsInChildren<UnityEngine.Collider>(true).Count(c=>c.enabled&&c.gameObject.activeInHierarchy);
+bool success=accepted&&session.State.Item(itemId)==MirrorOfLife.ItemStatus.Owned&&session.State.OwnedItems.Count(x=>x==itemId)==1&&visible==0&&collisions==0;
+return Newtonsoft.Json.JsonConvert.SerializeObject(new{success,itemId,accepted,ownedOccurrences=session.State.OwnedItems.Count(x=>x==itemId),visibleRenderers=visible,activeColliders=collisions,hitDistance=hit.distance,actualKeyboardInputTested=false});
