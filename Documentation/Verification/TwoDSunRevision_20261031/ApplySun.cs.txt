@@ -1,0 +1,26 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Settled edit mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1TestScene"||scene.isDirty)throw new System.Exception("Expected clean Level1TestScene");
+var shader=Shader.Find("MirrorOfLife/ChildTownSun");
+if(shader==null||ShaderUtil.ShaderHasError(shader))throw new System.Exception("Sun shader has errors");
+var sunny=GameObject.Find("_MirrorWorld/_ChildTown_Level01/_SunnyPass").transform;
+var template=sunny.Find("Sun_Disc").gameObject;
+var sun=sunny.Find("_BackgroundParallax/05_Sun/Sun").gameObject;
+string output="E:/Portfolio4/Documentation/Verification/TwoDSunRevision_20261031/";
+var before=MirrorOfLife.Editor.ChildTownBackgroundPass.Capture("Sun_Before",186,3.2f);
+System.IO.File.Copy(before,output+"Before.png",true);
+foreach(var go in new[]{sun,template}){
+ Undo.RecordObjects(new UnityEngine.Object[]{go.transform,go.GetComponent<MeshFilter>(),go.GetComponent<MeshRenderer>()},"Warm daytime sun");
+ MirrorOfLife.Editor.ChildTownSunVisual.Configure(go);
+ if(PrefabUtility.IsPartOfPrefabInstance(go)){
+  PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform);
+  PrefabUtility.RecordPrefabInstancePropertyModifications(go.GetComponent<MeshFilter>());
+  PrefabUtility.RecordPrefabInstancePropertyModifications(go.GetComponent<MeshRenderer>());
+ }
+}
+AssetDatabase.SaveAssets();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+var after=MirrorOfLife.Editor.ChildTownBackgroundPass.Capture("Sun_After",186,3.2f);
+System.IO.File.Copy(after,output+"After.png",true);
+return new{scene=scene.path,dirty=scene.isDirty,sunActive=sun.activeInHierarchy,templateActive=template.activeSelf,material=AssetDatabase.GetAssetPath(sun.GetComponent<Renderer>().sharedMaterial),shaderErrors=ShaderUtil.GetShaderMessages(shader).Select(m=>m.message).ToArray(),before=output+"Before.png",after=output+"After.png"};

@@ -1,0 +1,29 @@
+{
+  "scope": "Synthetic in-memory snapshot checks only. Mesh metadata function mocked; no Unity or asset mutation.",
+  "results": [
+    {
+      "name": "exact_five_leaf_and_visible_header_additions",
+      "expectedPass": true,
+      "actualPass": true,
+      "errorCount": 0
+    },
+    {
+      "name": "room_change_rejected",
+      "expectedPass": false,
+      "actualPass": false,
+      "errorCount": 1
+    },
+    {
+      "name": "invisible_header_rejected",
+      "expectedPass": false,
+      "actualPass": false,
+      "errorCount": 1
+    },
+    {
+      "name": "widened_barrier_rejected",
+      "expectedPass": false,
+      "actualPass": false,
+      "errorCount": 1
+    }
+  ]
+}

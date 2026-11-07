@@ -153,7 +153,7 @@ namespace MirrorOfLife.Editor
         private static SideMotor CreateSideActor(Transform parent)
         {
             var template=new GameObject("PF_Jay"); template.layer=2;
-            var cc=template.AddComponent<CharacterController>(); cc.height=1.6f; cc.center=Vector3.up*0.8f; cc.radius=0.25f; cc.skinWidth=0.025f; cc.stepOffset=0.001f; cc.minMoveDistance=0;
+            var cc=template.AddComponent<CharacterController>(); cc.height=1.5f; cc.center=Vector3.up*0.75f; cc.radius=0.20f; cc.skinWidth=0.015f; cc.stepOffset=0.001f; cc.minMoveDistance=0;
             var body=GameObject.CreatePrimitive(PrimitiveType.Cube); body.name="Body"; body.transform.SetParent(template.transform); body.transform.localPosition=new Vector3(0,0.65f,0); body.transform.localScale=new Vector3(0.6f,1.1f,0.48f); body.layer=2;
             UnityEngine.Object.DestroyImmediate(body.GetComponent<Collider>()); body.GetComponent<Renderer>().sharedMaterial=amber;
             var head=GameObject.CreatePrimitive(PrimitiveType.Cube); head.name="Head"; head.transform.SetParent(template.transform); head.transform.localPosition=new Vector3(0,1.35f,0); head.transform.localScale=Vector3.one*0.43f; head.layer=2;

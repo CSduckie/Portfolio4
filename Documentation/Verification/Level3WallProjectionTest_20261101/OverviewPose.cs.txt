@@ -1,0 +1,6 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.room.transform.SetPositionAndRotation(new UnityEngine.Vector3(-1.8f,s.room.transform.position.y,-4.7f),UnityEngine.Quaternion.Euler(0,52,0));
+s.room.view.localRotation=UnityEngine.Quaternion.identity;
+s.roomCamera.transform.SetPositionAndRotation(s.room.view.position,s.room.view.rotation);
+s.presentation.cameraRig.roomVirtualCamera.transform.SetPositionAndRotation(s.room.view.position,s.room.view.rotation);
+return new{position=s.room.view.position.ToString(),rotation=s.room.view.eulerAngles.ToString()};

@@ -1,0 +1,332 @@
+{
+  "status": "PASS",
+  "auditType": "Offline binary FBX comparison; no Blender/Unity/Assets operations",
+  "baseModel": "MouseButtons_20261027 V1",
+  "newModel": "MouseReference_20261027 V2",
+  "inputFilesStable": true,
+  "inputSHA256": {
+    "ArtSource/SharedRoom/Adult/MouseReference_20261027/UnityExport/Models/Pickup_mouse.fbx": "1ca2d7a3c42c7714c6c1f43c58cb4f45e6fdbc36a52c819875f40e6c1c80c5c9",
+    "ArtSource/SharedRoom/Adult/MouseReference_20261027/UnityExport/Mouse_Materials.json": "9000bb86d4b3588a8b042c021500c783491caa08cc55b90d49d3cf0360b60799",
+    "ArtSource/SharedRoom/Adult/MouseReference_20261027/UnityExport/Mouse_Patch.json": "5cbfd23a39c1ec578651d5a2c82c7fcbb29fec5a596870b2d08ebb2e67e16ab9"
+  },
+  "newFbxSHA256": "1ca2d7a3c42c7714c6c1f43c58cb4f45e6fdbc36a52c819875f40e6c1c80c5c9",
+  "checks": [
+    {
+      "check": "V2 actual FBX hash matches frozen supplied hash and manifest",
+      "passed": true
+    },
+    {
+      "check": "Original V1 actual FBX matches its frozen manifest",
+      "passed": true
+    },
+    {
+      "check": "All six original nodes and paths retained; five meshes",
+      "passed": true
+    },
+    {
+      "check": "All local properties, pivot, types and full hierarchy matrices exact",
+      "passed": true
+    },
+    {
+      "check": "FBX axis and unit convention unchanged",
+      "passed": true
+    },
+    {
+      "check": "Only Button0, Button1 and PalmShell geometry changed",
+      "passed": true,
+      "details": [
+        "AssetRoot/Adult_Mouse_Button_0.001",
+        "AssetRoot/Adult_Mouse_Button_1.001",
+        "AssetRoot/Adult_Mouse_PalmShell.001"
+      ]
+    },
+    {
+      "check": "Base and Scroll geometry/topology/normals/UV/material assignment byte-identical",
+      "passed": true,
+      "details": [
+        "AssetRoot/Adult_Mouse_Base.001",
+        "AssetRoot/Adult_Mouse_Scroll.001"
+      ]
+    },
+    {
+      "check": "PalmShell has exactly ordered Paper then Graphite slots",
+      "passed": true
+    },
+    {
+      "check": "Every other renderer keeps original material slots",
+      "passed": true
+    },
+    {
+      "check": "Palm uses both intended slots; all other mesh assignments use only slot zero",
+      "passed": true,
+      "details": {
+        "AssetRoot/Adult_Mouse_Base.001": [
+          0
+        ],
+        "AssetRoot/Adult_Mouse_Button_0.001": [
+          0
+        ],
+        "AssetRoot/Adult_Mouse_Button_1.001": [
+          0
+        ],
+        "AssetRoot/Adult_Mouse_PalmShell.001": [
+          0,
+          1
+        ],
+        "AssetRoot/Adult_Mouse_Scroll.001": [
+          0
+        ]
+      }
+    },
+    {
+      "check": "Patch ordered renderer slots match actual FBX",
+      "passed": true
+    },
+    {
+      "check": "No animation added",
+      "passed": true
+    },
+    {
+      "check": "Outer pickup-local bounds unchanged within one micrometre",
+      "passed": true,
+      "details": {
+        "maximumDeltaMetres": 0.0,
+        "actualBounds": {
+          "minimumUnity": {
+            "x": -0.1449999958276677,
+            "y": -0.08000001371364059,
+            "z": -0.09000001416611683
+          },
+          "maximumUnity": {
+            "x": 0.1449999958276677,
+            "y": 0.025999966123707686,
+            "z": 0.08999999298642927
+          },
+          "centerUnity": {
+            "x": 0.0,
+            "y": -0.027000023794966452,
+            "z": -1.0589843779662544e-08
+          },
+          "sizeUnity": {
+            "x": 0.2899999916553354,
+            "y": 0.10599997983734827,
+            "z": 0.1800000071525461
+          }
+        }
+      }
+    },
+    {
+      "check": "Functional pickup interface preserved exactly",
+      "passed": true
+    },
+    {
+      "check": "Actual bounds match original pickup-interface bounds",
+      "passed": true
+    },
+    {
+      "check": "Same four existing rev8 material names and values",
+      "passed": true
+    },
+    {
+      "check": "Actual embedded FBX colors match rev8 palette",
+      "passed": true,
+      "details": {
+        "ADULT_Ceiling": 0.0,
+        "ADULT_Dark": 0.0,
+        "ADULT_Graphite": 0.0,
+        "ADULT_Paper": 0.0
+      }
+    },
+    {
+      "check": "Frozen previous source and packages unchanged",
+      "passed": true,
+      "details": {
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\MouseButtons_20261027\\MirrorOfLife_Adult_MouseButtons.blend": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\MouseButtons_20261027\\UnityExport\\Mouse_Materials.json": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\MouseButtons_20261027\\UnityExport\\Mouse_Patch.json": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\MouseButtons_20261027\\UnityExport\\Models\\Pickup_mouse.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\MirrorOfLife_Adult_Viewfinder.blend": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Furniture_Animations.json": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Materials.json": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Room_Layout.json": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\AdultRoom_Static.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Adult_Archive_Door_Left.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Adult_Archive_Door_Right.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Adult_WorkDesk_Drawer_Lower.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Adult_WorkDesk_Drawer_Upper.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Pickup_mouse.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Pickup_suitcase.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Pickup_work_documents.fbx": true
+      }
+    },
+    {
+      "check": "All new inputs stable during audit",
+      "passed": true
+    }
+  ],
+  "issues": [],
+  "actualNodes": 6,
+  "actualMeshes": 5,
+  "actualMaterialNames": [
+    "ADULT_Ceiling",
+    "ADULT_Dark",
+    "ADULT_Graphite",
+    "ADULT_Paper"
+  ],
+  "maximumOuterBoundsDeltaMetres": 0.0,
+  "meshDetails": [
+    {
+      "path": "AssetRoot/Adult_Mouse_Base.001",
+      "slots": [
+        "ADULT_Dark"
+      ],
+      "vertices": 24,
+      "triangles": 44,
+      "boundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.12870000079571564,
+          "y": -0.08000001371364059,
+          "z": -0.07800001464297505
+        },
+        "maximumUnity": {
+          "x": 0.12870000079571564,
+          "y": -0.06799998819370608,
+          "z": 0.07799999053071417
+        },
+        "centerUnity": {
+          "x": 0.0,
+          "y": -0.07400000095367333,
+          "z": -1.2056130441195911e-08
+        },
+        "sizeUnity": {
+          "x": 0.2574000015914313,
+          "y": 0.01200002551993451,
+          "z": 0.15600000517368923
+        }
+      }
+    },
+    {
+      "path": "AssetRoot/Adult_Mouse_Button_0.001",
+      "slots": [
+        "ADULT_Ceiling"
+      ],
+      "vertices": 18,
+      "triangles": 32,
+      "boundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.12896954900714347,
+          "y": -0.020999827592321083,
+          "z": -0.07664592579425275
+        },
+        "maximumUnity": {
+          "x": -0.0350000291076657,
+          "y": 0.018000174878910164,
+          "z": -0.00240014124420089
+        },
+        "centerUnity": {
+          "x": -0.08198478905740458,
+          "y": -0.0014998263567054596,
+          "z": -0.03952303351922682
+        },
+        "sizeUnity": {
+          "x": 0.09396951989947777,
+          "y": 0.03900000247123125,
+          "z": 0.07424578455005186
+        }
+      }
+    },
+    {
+      "path": "AssetRoot/Adult_Mouse_Button_1.001",
+      "slots": [
+        "ADULT_Ceiling"
+      ],
+      "vertices": 18,
+      "triangles": 32,
+      "boundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.1289695632597,
+          "y": -0.02099983951293266,
+          "z": 0.002399975072020069
+        },
+        "maximumUnity": {
+          "x": -0.03500003821278482,
+          "y": 0.018000169563286088,
+          "z": 0.07664574712220001
+        },
+        "centerUnity": {
+          "x": -0.08198480073624241,
+          "y": -0.0014998349748232866,
+          "z": 0.03952286109711004
+        },
+        "sizeUnity": {
+          "x": 0.09396952504691516,
+          "y": 0.03900000907621875,
+          "z": 0.07424577205017995
+        }
+      }
+    },
+    {
+      "path": "AssetRoot/Adult_Mouse_PalmShell.001",
+      "slots": [
+        "ADULT_Paper",
+        "ADULT_Graphite"
+      ],
+      "vertices": 71,
+      "triangles": 104,
+      "boundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.1449999958276677,
+          "y": -0.08000001010506902,
+          "z": -0.09000001416611683
+        },
+        "maximumUnity": {
+          "x": 0.1449999958276677,
+          "y": 0.018000008185778495,
+          "z": 0.08999999298642927
+        },
+        "centerUnity": {
+          "x": 0.0,
+          "y": -0.031000000959645262,
+          "z": -1.0589843779662544e-08
+        },
+        "sizeUnity": {
+          "x": 0.2899999916553354,
+          "y": 0.09800001829084751,
+          "z": 0.1800000071525461
+        }
+      }
+    },
+    {
+      "path": "AssetRoot/Adult_Mouse_Scroll.001",
+      "slots": [
+        "ADULT_Graphite"
+      ],
+      "vertices": 24,
+      "triangles": 44,
+      "boundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.08099991295636486,
+          "y": -0.002000036695607419,
+          "z": -0.006000000378399698
+        },
+        "maximumUnity": {
+          "x": -0.052999911567560926,
+          "y": 0.025999966123707686,
+          "z": 0.0060000042884845095
+        },
+        "centerUnity": {
+          "x": -0.06699991226196289,
+          "y": 0.011999964714050133,
+          "z": 1.9550424057435123e-09
+        },
+        "sizeUnity": {
+          "x": 0.02800000138880393,
+          "y": 0.028000002819315105,
+          "z": 0.012000004666884207
+        }
+      }
+    }
+  ],
+  "integrationNote": "Keep original root/GUID/Collider/runtime. Update PalmShell renderer to two submesh materials by name (Paper, Graphite); retain all other slots. V2 supersedes V1 visual only; do not add a second mouse.",
+  "scopeLimit": "File/contract check only. Source author reports 3mm internal thickness and reference appearance; no added live or geometric-clearance test was performed."
+}

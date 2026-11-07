@@ -1,0 +1,19 @@
+门 B 单项失败：浮点终点一致性只读分析
+
+不能认定是测试站位挡门。根代理 MCP 实测 sweep X=210.57997..211.57579，站位 X=209.6 不相交，鼠标块也不交；不应移动角色或放宽碎玻璃断言来掩盖此问题。
+
+现生产 LockedDoorHinge.LateUpdate 仅在 abs(fraction-target) > .00001 时调用 MoveTowards；IsFullyOpen 却要求 fraction >= 1。UpdateGate 又仅在 IsFullyOpen 后解除开门 Collider。两种终点定义不同。
+
+按 C# float 的 IEEE float32 离线复算（不是 Unity 实测）：
+- Time.captureDeltaTime / deltaTime：0.01666666753590107
+- openDuration：0.550000011920929
+- 每帧增量：0.03030303120613098
+- 累加 33 帧：0.9999995231628418
+- 距离 1：0.000000476837158203125
+- 后续 absdiff > .00001 为 false，IsFullyOpen 为 false，Collider 无法解除。
+
+根代理拟进行的下一步正确：仅加失败诊断（OpenFraction、IsSafetyBlocked、IsOpen、SideRunning）后重跑失败项。若观察 fraction≈.9999995、blocked=false、requestedOpen=true、SideRunning=true，则确认该生产风险已实际触发。
+
+修复应让终点精确收敛，并仍在剩余扫区 OccupancyClear 安全检查内完成最后一步；不宜仅把 IsFullyOpen 改为近似值而留下未到位的视觉/物理状态。IsMoving 与终点定义也要一致。闭门相反方向同样可能留下非零 fraction，需核对该端点语义。不要改角色站位、原门碰撞体或取消本测试的固定帧步长来绕过问题。
+
+本审查没有修改 Assets、测试或门逻辑，没有操作 Unity。

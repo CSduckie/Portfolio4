@@ -1,0 +1,47 @@
+Level04 bookshelf beside wheelchair — source/transform handoff 2026-10-31
+
+COMPLETED: The coordinating chat applied this transform overlay and separately moved the two original functional projection roots, then saved formal Level04. Do not execute the move again.
+Saved scene SHA256: 1c2f991acf469e0fb59051464124610e8f4f28d67e012dcdcb1818662b963d51
+Unity is back in clean Edit Mode. Console: zero warnings/errors, as reported by the integration owner.
+Local Unity_Receipt.json records the intermediate transform-only step (sceneSaved=false there); the final saved integration and runtime evidence are:
+E:/Portfolio4/Documentation/Verification/ElderRoomLayout_20261031/ProjectionProps_Receipt.json
+E:/Portfolio4/Documentation/Verification/ElderRoomLayout_20261031/Runtime_Receipt.json
+E:/Portfolio4/Documentation/Verification/ElderRoomLayout_20261031/ProtectionAudit.json
+E:/Portfolio4/Documentation/Verification/ElderRoomLayout_20261031/Screenshots/Final_Bookshelf.png
+Transform integration protected 6698 objects/components, maximum final bounds error 7.42646125e-6m. Saved-scene audit passed; 2D pixels unchanged, current warm lights and flat TV door overlay preserved.
+
+Source updated: ../Level04_ElderRoom_Current.blend
+Backup: Backup/Level04_ElderRoom_BeforeBookshelfMove.blend
+Source includes simplified flat TV doors. No Unity write performed by this chat.
+
+Move_Manifest.json contains exact existing Unity target paths, before/after positions, rigid delta and mesh bounds.
+1. Applied common rigid world delta to THREE top-level existing objects only:
+   Elder_Bookshelf (11 mesh children move with it)
+   ELDERLIFE_Storage_FamilyAlbums
+   ELDERLIFE_Storage_KeepsakeBox
+   Final bookshelf base Unity(.95,.015,5.10), front faces -X. Delta rotation is Unity Y -90 degrees.
+2. Applied four necessary translation-only adjustments AFTER common move:
+   Library_Books_00_A / Library_Books_01_B: same shelf, opposite side of the projection slot.
+   Library_Books_00_B: stack on existing third-shelf Library_Books_02_B.
+   Library_Books_01_A: stack on existing fourth-shelf Library_Books_03_A.
+   Full source/target paths and exact world deltas are listed, do not select by loose substring.
+
+Fourteen bookshelf nodes / thirteen meshes affected; no mesh/material/collider edits or deletion.
+Two Blender-only projection proxies also moved, matching the requested placement. All 712 other source objects retain their digest; every source mesh/material geometry is unchanged.
+
+Functional projection objects were moved separately by the coordinator, not by Unity_ApplyMove.cs.txt. Original Unity roots and existing LabInteractable.homePosition are now updated:
+  ProjectionBlock_Long center(.925,.121083,4.75), original Y90 rotation retained.
+  ProjectionBlock_Longer center(.925,.596459,4.75), original Y90 rotation retained.
+Each body world size X/Y/Z=.45/.12/.8. No stacking and no projection/ID/collider/source-array changes.
+Lowest support plane Y=.060082873; next Y=.535459280. 1mm initial bottom clearance.
+Usable shelf depth X=.449753 / .415114m; width Z=1.58972m.
+Exact front overhang lower=.004993m, upper=.039633m (accepted ~4cm). Depth supported lower=98.89%, upper=91.19%; about4.75mm back clearance.
+Unity verification completed: each original body has three successful shelf-support rays; both can be aimed at and picked up, each produces a four-vertex projection hull, C return and elder_projection R reset restore the new shelf homes. Runtime eye position was Unity(.15,1.715,3.8).
+Blender visual ray check from eye Unity(-.25,1.65,4.33) hits each preview proxy first: distances1.896m /1.540m, no intervening cabinet/books/wheelchair.
+
+Envelope clearances: wheelchair .547742m; computer desk .708243m; north skirting .008751m. Wheelchair/desk/bedside positions unchanged.
+No new whole-room overlap; functional slot volumes do not overlap decorative book groups.
+Previews: Preview_Overview.png and Preview_Shelves.png (Blender preview, not Unity capture).
+
+C#6 Unity_ApplyMove.cs.txt has already been executed successfully. It changed only 3 root Transform position/rotation +4 child positions and preserved all mesh/material/collider identities and current lighting. The coordinator performed the separate functional-root relocation and final scene save. Retain the script as a record; do not rerun it against the moved scene.
+Keep latest TV door mesh override and _Room3D/_WarmAfternoonLighting. Do not rerun initial full-room importer.

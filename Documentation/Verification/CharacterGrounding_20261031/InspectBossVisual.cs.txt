@@ -1,0 +1,3 @@
+if(Application.isPlaying)throw new System.Exception("Edit Mode required");
+var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();var v=b.smokingVisual;
+return new{root=b.name,visual=v.visualRoot.name,pos=new[]{v.visualRoot.localPosition.x,v.visualRoot.localPosition.y,v.visualRoot.localPosition.z},prefab=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(v.visualRoot.gameObject),prefabRoot=PrefabUtility.GetNearestPrefabInstanceRoot(v.visualRoot.gameObject).name};

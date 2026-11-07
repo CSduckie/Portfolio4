@@ -1,0 +1,383 @@
+{
+  "status": "PASS",
+  "rooms": {
+    "Childhood": {
+      "status": "PASS",
+      "checks": {
+        "allOriginalObjectsUnchanged": true,
+        "allOriginalMaterialParametersUnchanged": true,
+        "expectedApplyOrPreserve": true,
+        "noObjectsCreatedForExistingCurtains": true
+      },
+      "apply": {
+        "status": "SKIP_EXISTING",
+        "scene": "MOL_ChildhoodBedroom",
+        "existingCurtainMeshes": [
+          "Child_WindowCurtains_DrapesAndRod",
+          "Child_CurtainMount_-1",
+          "Child_CurtainMountPlate_-1",
+          "Child_CurtainMount_1",
+          "Child_CurtainMountPlate_1"
+        ],
+        "reason": "Existing room curtains preserved; no geometry/material/state overwritten."
+      }
+    },
+    "Student": {
+      "status": "PASS",
+      "checks": {
+        "allOriginalObjectsUnchanged": true,
+        "allOriginalMaterialParametersUnchanged": true,
+        "expectedApplyOrPreserve": true,
+        "noObjectsCreatedForExistingCurtains": true
+      },
+      "apply": {
+        "status": "SKIP_EXISTING",
+        "scene": "MOL_StudentBedroom",
+        "existingCurtainMeshes": [
+          "Child_WindowCurtains_DrapesAndRod",
+          "Child_CurtainMount_1",
+          "Child_CurtainMountPlate_1",
+          "Child_CurtainMount_-1",
+          "Child_CurtainMountPlate_-1"
+        ],
+        "reason": "Existing room curtains preserved; no geometry/material/state overwritten."
+      }
+    },
+    "Adult": {
+      "status": "PASS",
+      "checks": {
+        "allOriginalObjectsUnchanged": true,
+        "allOriginalMaterialParametersUnchanged": true,
+        "expectedApplyOrPreserve": true,
+        "exactlySixNewObjectsFiveMeshes": true,
+        "onlyRequestedPrefixAdded": true,
+        "allNewMeshesVisibleAndNoncolliding": true,
+        "evaluatedDonorGeometryExact": true,
+        "worldMatricesWithinMicrometre": true,
+        "windowCentral50PercentUnobstructed15Rays": true,
+        "idempotentSecondApplyPreservesExisting": true
+      },
+      "apply": {
+        "status": "APPLIED",
+        "scene": "MOL_AdultOffice",
+        "addedRoot": "ROOM_Curtains_20261029_Root",
+        "addedMeshCount": 5,
+        "addedObjects": [
+          "ROOM_Curtains_20261029_Root",
+          "ROOM_Curtains_20261029_CurtainMountPlate_-1",
+          "ROOM_Curtains_20261029_CurtainMountPlate_1",
+          "ROOM_Curtains_20261029_CurtainMount_-1",
+          "ROOM_Curtains_20261029_CurtainMount_1",
+          "ROOM_Curtains_20261029_WindowCurtains_DrapesAndRod"
+        ],
+        "newMaterials": [
+          "ROOM_Curtains_20261029_MOL_HoneyOak",
+          "ROOM_Curtains_20261029_CHILD_Textile_Cream",
+          "ROOM_Curtains_20261029_CHILD_Box_teal"
+        ],
+        "materialMap": {
+          "MOL_HoneyOak": "ROOM_Curtains_20261029_MOL_HoneyOak",
+          "CHILD_Textile_Cream": "ROOM_Curtains_20261029_CHILD_Textile_Cream",
+          "CHILD_Box_teal": "ROOM_Curtains_20261029_CHILD_Box_teal"
+        },
+        "windowDeltaBlender": [
+          9.5367431640625e-07,
+          1.430511474609375e-06,
+          0.0
+        ],
+        "objects": [
+          {
+            "name": "ROOM_Curtains_20261029_CurtainMountPlate_-1",
+            "boundsBlender": {
+              "min": [
+                -4.905599117279053,
+                1.8784513473510742,
+                3.067349910736084
+              ],
+              "max": [
+                -4.886699199676514,
+                1.933051347732544,
+                3.1219496726989746
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          },
+          {
+            "name": "ROOM_Curtains_20261029_CurtainMountPlate_1",
+            "boundsBlender": {
+              "min": [
+                -4.905599117279053,
+                5.574451446533203,
+                3.067349910736084
+              ],
+              "max": [
+                -4.886699199676514,
+                5.629051208496094,
+                3.1219496726989746
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          },
+          {
+            "name": "ROOM_Curtains_20261029_CurtainMount_-1",
+            "boundsBlender": {
+              "min": [
+                -4.887749195098877,
+                1.8931512832641602,
+                3.08204984664917
+              ],
+              "max": [
+                -4.6672492027282715,
+                1.918351411819458,
+                3.1072497367858887
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          },
+          {
+            "name": "ROOM_Curtains_20261029_CurtainMount_1",
+            "boundsBlender": {
+              "min": [
+                -4.887749195098877,
+                5.589151382446289,
+                3.08204984664917
+              ],
+              "max": [
+                -4.6672492027282715,
+                5.614351272583008,
+                3.1072497367858887
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          },
+          {
+            "name": "ROOM_Curtains_20261029_WindowCurtains_DrapesAndRod",
+            "boundsBlender": {
+              "min": [
+                -4.735499382019043,
+                1.7062513828277588,
+                1.091249942779541
+              ],
+              "max": [
+                -4.5989990234375,
+                5.748751640319824,
+                3.159749984741211
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_CHILD_Textile_Cream",
+              "ROOM_Curtains_20261029_CHILD_Box_teal",
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          }
+        ],
+        "sourceSaved": false,
+        "exported": false,
+        "colliders": "none",
+        "worldMatrixMaximumError": 1.251697518966921e-07,
+        "centralWindowRayHits": 0
+      }
+    },
+    "Elder": {
+      "status": "PASS",
+      "checks": {
+        "allOriginalObjectsUnchanged": true,
+        "allOriginalMaterialParametersUnchanged": true,
+        "expectedApplyOrPreserve": true,
+        "noObjectsCreatedForExistingCurtains": true
+      },
+      "apply": {
+        "status": "SKIP_EXISTING",
+        "scene": "MOL_ElderBedroom",
+        "existingCurtainMeshes": [
+          "Elder_Reuse_Child_CurtainMount_-1",
+          "Elder_Reuse_Child_CurtainMount_1",
+          "Elder_Reuse_Child_CurtainMountPlate_-1",
+          "Elder_Reuse_Child_CurtainMountPlate_1",
+          "Elder_Reuse_Child_WindowCurtains_DrapesAndRod"
+        ],
+        "reason": "Existing room curtains preserved; no geometry/material/state overwritten."
+      }
+    },
+    "Template": {
+      "status": "PASS",
+      "checks": {
+        "allOriginalObjectsUnchanged": true,
+        "allOriginalMaterialParametersUnchanged": true,
+        "expectedApplyOrPreserve": true,
+        "exactlySixNewObjectsFiveMeshes": true,
+        "onlyRequestedPrefixAdded": true,
+        "allNewMeshesVisibleAndNoncolliding": true,
+        "evaluatedDonorGeometryExact": true,
+        "worldMatricesWithinMicrometre": true,
+        "windowCentral50PercentUnobstructed15Rays": true,
+        "idempotentSecondApplyPreservesExisting": true
+      },
+      "apply": {
+        "status": "APPLIED",
+        "scene": "MOL_VillaBedroom",
+        "addedRoot": "ROOM_Curtains_20261029_Root",
+        "addedMeshCount": 5,
+        "addedObjects": [
+          "ROOM_Curtains_20261029_Root",
+          "ROOM_Curtains_20261029_CurtainMountPlate_-1",
+          "ROOM_Curtains_20261029_CurtainMountPlate_1",
+          "ROOM_Curtains_20261029_CurtainMount_-1",
+          "ROOM_Curtains_20261029_CurtainMount_1",
+          "ROOM_Curtains_20261029_WindowCurtains_DrapesAndRod"
+        ],
+        "newMaterials": [
+          "ROOM_Curtains_20261029_MOL_HoneyOak",
+          "ROOM_Curtains_20261029_CHILD_Textile_Cream",
+          "ROOM_Curtains_20261029_CHILD_Box_teal"
+        ],
+        "materialMap": {
+          "MOL_HoneyOak": "ROOM_Curtains_20261029_MOL_HoneyOak",
+          "CHILD_Textile_Cream": "ROOM_Curtains_20261029_CHILD_Textile_Cream",
+          "CHILD_Box_teal": "ROOM_Curtains_20261029_CHILD_Box_teal"
+        },
+        "windowDeltaBlender": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "objects": [
+          {
+            "name": "ROOM_Curtains_20261029_CurtainMountPlate_-1",
+            "boundsBlender": {
+              "min": [
+                -4.905600070953369,
+                1.8784499168395996,
+                3.067349910736084
+              ],
+              "max": [
+                -4.88670015335083,
+                1.9330499172210693,
+                3.1219496726989746
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          },
+          {
+            "name": "ROOM_Curtains_20261029_CurtainMountPlate_1",
+            "boundsBlender": {
+              "min": [
+                -4.905600070953369,
+                5.5744500160217285,
+                3.067349910736084
+              ],
+              "max": [
+                -4.88670015335083,
+                5.629049777984619,
+                3.1219496726989746
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          },
+          {
+            "name": "ROOM_Curtains_20261029_CurtainMount_-1",
+            "boundsBlender": {
+              "min": [
+                -4.887750148773193,
+                1.8931498527526855,
+                3.08204984664917
+              ],
+              "max": [
+                -4.667250156402588,
+                1.9183499813079834,
+                3.1072497367858887
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          },
+          {
+            "name": "ROOM_Curtains_20261029_CurtainMount_1",
+            "boundsBlender": {
+              "min": [
+                -4.887750148773193,
+                5.5891499519348145,
+                3.08204984664917
+              ],
+              "max": [
+                -4.667250156402588,
+                5.614349842071533,
+                3.1072497367858887
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          },
+          {
+            "name": "ROOM_Curtains_20261029_WindowCurtains_DrapesAndRod",
+            "boundsBlender": {
+              "min": [
+                -4.735500335693359,
+                1.7062499523162842,
+                1.091249942779541
+              ],
+              "max": [
+                -4.598999977111816,
+                5.74875020980835,
+                3.159749984741211
+              ]
+            },
+            "visible": true,
+            "hideRender": false,
+            "materials": [
+              "ROOM_Curtains_20261029_CHILD_Textile_Cream",
+              "ROOM_Curtains_20261029_CHILD_Box_teal",
+              "ROOM_Curtains_20261029_MOL_HoneyOak"
+            ]
+          }
+        ],
+        "sourceSaved": false,
+        "exported": false,
+        "colliders": "none",
+        "worldMatrixMaximumError": 1.251697518966921e-07,
+        "centralWindowRayHits": 0
+      }
+    }
+  },
+  "sourceFilesUnchanged": true,
+  "sourceSHA256": {
+    "Childhood": "cc905afe1921c7acb265a02883491cae0d31288f43081d71a8c28ecc8f3c8d82",
+    "Student": "2b68111599e5c0e6791be28d1eeeb64f1cec10cbd0cfc1722e014f02027bc1bb",
+    "Adult": "4cc5ce0ae59f7cdb902965ee5e45452b711eee297053d4b4d76f3edaad265719",
+    "Elder": "ed66e4cfc0ad106035e889919e450c26237485ad7340efd31b73c5545d222ec6",
+    "Template": "52d008545f2f9633fc2a80e4646858c7401cbe47549df72b1c48e95733363114"
+  },
+  "scope": "Offline in-memory application and render; no source saves, no export, no Unity writes."
+}

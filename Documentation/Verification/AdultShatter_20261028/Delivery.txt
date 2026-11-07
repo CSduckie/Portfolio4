@@ -1,0 +1,11 @@
+Level03 模型破碎效果
+
+Unity MCP 已接入7个 AdultBreakableGlass，每处23片：12片玻璃、11片框架，保留原模型表面/UV/材质。E首次成功时生成，随后散落、绕屏幕轴旋转、遇地形反弹，最后缩小清理。无Collider/Rigidbody，不影响球棒、玩家、门和路线。无阴影/探针。Room暂停时运动和寿命同时暂停。
+
+配置：Assets/_MirrorOfLife/Prefabs/Effects/GlassShatter 下对应物体的prefab根节点 VisualShatterBurst，可调 scatterSpeed/upwardSpeed/gravity/spinSpeed/airDrag/bounce/lifetime/shrinkSeconds。默认寿命2.6秒，末0.65秒缩小。
+
+原有R重置保留已打碎状态。恢复未完成状态、禁用或卸载清理旧碎片；Notify不重复生成。
+
+联动修复：LockedDoorHinge .55秒动画在60fps会停于0.9999995，现保持原安全检测并精确推进到终点，释放门碰撞。
+
+验收：FinalTests.xml 7/7通过；Console 0 error。FinalProtectionAudit.json 确认Level03只增加7组shatterPrefab/shatterOrigin绑定，既有布局不变。Play目录为正式关卡实际E输入的中段截图，站位为测试夹具，未声称完整路线通关。

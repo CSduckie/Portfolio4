@@ -1,0 +1,17 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var ending=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.ElderMemorialEnding>();
+foreach(string id in ending.requiredPuzzleIds)s.State.CompletedPuzzles.Add(id);s.Notify();
+s.side.Teleport(new UnityEngine.Vector3(465,.04f,40));bool blocksDistance=!ending.TryInteract(s);
+s.side.Teleport(new UnityEngine.Vector3(469.35f,.04f,40));s.sideInteractor.RefreshTarget();
+bool selected=s.sideInteractor.CurrentTarget==ending;bool started=s.sideInteractor.InteractNearest();
+if(!started)return new{started=false,selected=selected,prompt=s.sideInteractor.Prompt};
+double begun=UnityEditor.EditorApplication.timeSinceStartup;bool captured=false;var player=s.side.transform.position;
+var samples=new System.Collections.Generic.List<object>();
+UnityEditor.EditorApplication.CallbackFunction step=null;
+step=()=>{
+ if(!UnityEditor.EditorApplication.isPlaying||ending==null){UnityEditor.EditorApplication.update-=step;return;}
+ samples.Add(new{time=UnityEditor.EditorApplication.timeSinceStartup-begun,phase=ending.CurrentPhase.ToString(),black=ending.BlackAlpha,text=ending.MessageAlpha,sideInput=s.SideInputActive,roomInput=s.RoomInputActive,sideRunning=s.SideRunning,playerMoved=(s.side.transform.position-player).magnitude});
+ if(!captured&&ending.BlackAlpha>.45f&&ending.BlackAlpha<.70f){captured=true;UnityEngine.ScreenCapture.CaptureScreenshot("Documentation/Verification/Level4TestEnding_20261101/Ending_Mid.png");}
+ if(ending.CurrentPhase==MirrorOfLife.ElderMemorialEnding.EndingPhase.Complete||UnityEditor.EditorApplication.timeSinceStartup-begun>10){UnityEditor.EditorApplication.update-=step;UnityEngine.ScreenCapture.CaptureScreenshot("Documentation/Verification/Level4TestEnding_20261101/Ending_Final.png");System.IO.File.WriteAllText("Documentation/Verification/Level4TestEnding_20261101/Ending_Result.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{blocksDistance=blocksDistance,selected=selected,started=started,midFrameCaptured=captured,complete=ending.IsComplete,samples=samples},Newtonsoft.Json.Formatting.Indented));}
+};UnityEditor.EditorApplication.update+=step;
+return new{started=started,selected=selected,blocksDistance=blocksDistance};

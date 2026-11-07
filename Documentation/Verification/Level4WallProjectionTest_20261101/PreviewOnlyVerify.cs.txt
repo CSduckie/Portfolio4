@@ -1,0 +1,7 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var ui=s.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.PlacementMirrorPreview>(true)).Single(p=>p.session==s);
+var panel=ui.transform.Find("PlacementMirrorPreview");
+var picture=panel.GetComponentInChildren<UnityEngine.UI.RawImage>();
+var report=new{visible=ui.IsVisible,captionCount=panel.GetComponentsInChildren<UnityEngine.UI.Text>(true).Length,backingCount=panel.GetComponentsInChildren<UnityEngine.UI.Image>(true).Length,liveImage=picture.texture==s.mirrorCamera.targetTexture,position=((UnityEngine.RectTransform)panel).anchoredPosition.ToString(),size=((UnityEngine.RectTransform)panel).sizeDelta.ToString()};
+System.IO.File.WriteAllText("Documentation/Verification/Level4WallProjectionTest_20261101/PreviewOnlyAcceptance.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

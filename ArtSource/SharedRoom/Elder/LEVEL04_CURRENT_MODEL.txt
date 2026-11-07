@@ -1,0 +1,67 @@
+Level04 老年房当前完整模型（2026-10-31）
+
+继续修改这份完整 Blender 源文件：
+E:/Portfolio4/ArtSource/SharedRoom/Elder/HomeRevision_20261031/Level04_ElderRoom_Current.blend
+Scene: MOL_ElderBedroom；revision: 8；728 objects。
+
+最新追加（2026-10-31 四关红木地板统一）：
+本完整源已复用第一关Childhood/MirrorOfLife_ChildhoodRoom.blend中的原6个CHILD_Redwood材质和程序木纹。
+仅Floor_OakPlanks按原MOL_FloorOak_00..04后缀对应换槽；Floor_Substrate/Floor_Fascia均换为CHILD_Redwood_Edge。
+725个其他对象、所有几何/UV/面材质索引/Transform/父关系、89个原材质保持。以下Unity逆向的六处布局全部保留。
+最新完整源SHA256：cdd7bccb3b47c90e7674d40df113460259d1ebb41f6cc726945078f8a6eabbff
+备份/材质槽映射/核验：ArtSource/SharedRoom/Elder/HomeRevision_20261031/RedwoodFloor_20261031/
+本次仅修改Blender源；Unity地板材质引用由协调聊天接入，冻结UnityExport仍不改。
+
+当前布局（2026-10-31 Unity手动调整逆向同步，地板色已被以上追加更新）：
+已将用户保存的Level04布局同步回以上完整blend，仅调整书柜、柜顶相册、柜顶盒子、轮椅和两功能道具预览代理的位置/朝向。
+书柜Unity base约(.949996,.014999,5.704001)，柜面朝-Z；轮椅base约(-4.156750,.015000,.610000)。柜顶两物分别保留用户的独立旋转。
+两投影物预览中心为(1.378,.121083,5.712)和(1.378,.596459,5.712)，Unity yaw均0度，Body尺寸(.8,.12,.45)。
+Unity现有两LabInteractable.homePosition仍为旧(.925,height,4.75)，已告知协调聊天；本轮只同步Blender，不修改玩法参数。
+逆向基准：Documentation/Verification/ElderUnityToBlender_20261031/Unity_LiveSnapshot.json
+基准场景SHA256：3301a435fa43a71c5c0f7f73a413092edc65de6347631ec6c1ef0fd07dbf8418
+同步后完整blend SHA256：a22b786c1db5ff6da2a6f3248ba21a954340e378e28ae09bb00fb5ecf30c7f75
+备份与详细证据：ArtSource/SharedRoom/Elder/HomeRevision_20261031/UnityReverseSync_20261031/
+651静态网格和2预览代理逐项bounds对齐；最大误差0.000004811m。6个局部Transform赋值，86对象世界变换随层级改变，642对象原样，全部几何、材质、父层级、缩放不变。
+旧UnityExport仍冻结；不要运行旧书柜位置脚本覆盖这次用户调整，也不要直接重导整个房间。
+
+本轮：白色写字桌/椅子/台灯改为电视柜和电视；棒球棍外观改为倚靠线索柜的弯柄木拐杖；圆茶几直径1.10m；电脑桌2.90×1.00m；床头闹钟旋转180°。
+新增脚凳、果盘、遥控器、纸巾盒、保温杯、相册/收纳及机顶盒。上一轮生活细节保留。
+
+上一完整版本保留：
+E:/Portfolio4/ArtSource/SharedRoom/Elder/LifeDetails_20261029/Level04_ElderRoom_Current.blend
+
+Unity正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity
+完整静态基线Prefab：Assets/_MirrorOfLife/Art/ElderRoom/HomeRevision_20261031/Prefabs/PF_ElderRoom_Static.prefab
+正式场景已叠加平整柜门mesh、书柜/四组装饰书Transform、局部暖光，以及本页最上方用户手动布局；单独基线Prefab不能代表最终场景。
+活动模型：_Room3D/_ElderRoom_Model
+旧版隐藏归档：_Room3D/_ElderRoom_Model_ArchiveRev7
+UnityExport为完整静态房间：687节点、651网格，不是上一轮16网格增量包。
+Unity坐标=Blender(x,z,y)，不能再次应用canonical转换。
+拐杖使用单独Cane_WorldMesh.json，原itemId/脚本/根与Body变换/Collider身份保留；仅Body网格与材质、原Collider贴合范围改变。提示为中文“拐杖”。
+电视柜顶高.815m，台面两投影物块现已移入新书柜最低两层。镜子保持6.72×3.70m。
+2D保持原样；Unity已完成5盏局部暖光，位于_Room3D/_WarmAfternoonLighting。屋顶Blender viewport隐藏，render/game可见。
+
+上次接入、功能验证和实际Unity截图（用户后续手动调整之前，历史记录）：
+E:/Portfolio4/Documentation/Verification/ElderRoomLayout_20261031/ProjectionProps_Receipt.json
+E:/Portfolio4/Documentation/Verification/ElderRoomLayout_20261031/Runtime_Receipt.json
+E:/Portfolio4/Documentation/Verification/ElderRoomLayout_20261031/ProtectionAudit.json
+E:/Portfolio4/Documentation/Verification/ElderRoomLayout_20261031/Screenshots/Final_Bookshelf.png
+场景SHA256：1c2f991acf469e0fb59051464124610e8f4f28d67e012dcdcb1818662b963d51
+
+不要重跑旧的初次建模/历史迁移脚本或已执行的增量片段。完整blend与已叠加全部补丁的正式Level04场景为当前交付依据；UnityExport保留首次rev8基线。
+
+2026-10-31 门板简化追加更新：
+当前完整blend已经去掉电视柜左右门共20条装饰竖条；门板、把手、外框、柜体尺寸和顶高保持。
+旧UnityExport保留为首次rev8导入基线；该小修改的准确增量位于：
+ArtSource/SharedRoom/Elder/HomeRevision_20261031/TVDoors_Simple_20261031/
+门板MeshFilter补丁与局部暖光已由协调聊天完成接入并保存，验收见Documentation/Verification/ElderWarmAfternoon_20261031/Final_Receipt.json。不要重导/覆盖整个场景。
+
+2026-10-31 书柜位置与下层道具预览更新（历史记录，后被本页顶部的Unity逆向布局覆盖）：
+完整blend中的书柜已移到轮椅旁，Unity base(.95,.015,5.10)，柜面朝-X。轮椅与电脑桌位置不动。
+书柜柜体/10组书/柜顶相册和收纳盒一起移位；仅四组装饰书另作平移，为最低两层各留一个投影道具位置。
+Blender预览代理与Unity原功能道具均已放入最低两层，原功能道具的homePosition同步完成，保留投影玩法。
+精确变换清单及已执行的局部应用记录（勿重复执行）：
+ArtSource/SharedRoom/Elder/HomeRevision_20261031/Bookshelf_ByWheelchair_20261031/
+本次仍为Transform overlay，原UnityExport冻结，勿整房重导。保留已完成的平整柜门overlay及Unity _WarmAfternoonLighting局部暖光。
+两原功能物中心分别(.925,.121083,4.75)和(.925,.596459,4.75)，保持Y90。
+Unity实测两件均可瞄准、拾取、生成4顶点投影；C归还和elder_projection谜题R重置均回到新书柜。每件3处层板承托射线通过，Console无错误/警告，已退出Play并保存为clean Edit Mode。

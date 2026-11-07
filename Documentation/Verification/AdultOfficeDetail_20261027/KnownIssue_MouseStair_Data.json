@@ -1,0 +1,595 @@
+{
+  "status": "known_existing_authoring_regression_unresolved",
+  "scope": "No change to terrain, Slot_0, mouse behavior or failing test. Door/background protection is a separate passed result.",
+  "results": {
+    "total": 8,
+    "passed": 7,
+    "failed": 1
+  },
+  "failure": {
+    "test": "MirrorOfLife.Tests.AdultRoutePlayTests.MouseStairAndLowerMouseStepProvideReachableLandings",
+    "message": "  Authored mouse destination/path is blocked: MouseBlock_02\n  Expected: True\n  But was:  False\n",
+    "stack": "at MirrorOfLife.Tests.AdultRoutePlayTests.MoveBlock (System.String id, UnityEngine.Vector3[] points) [0x00059] in E:\\Portfolio4\\Assets\\_MirrorOfLife\\Tests\\PlayMode\\AdultRoutePlayTests.cs:146\nat MirrorOfLife.Tests.AdultRoutePlayTests+<MouseStairAndLowerMouseStepProvideReachableLandings>d__22.MoveNext () [0x00044] in E:\\Portfolio4\\Assets\\_MirrorOfLife\\Tests\\PlayMode\\AdultRoutePlayTests.cs:271\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@d97b7cd61ded\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\n"
+  },
+  "evidence": {
+    "xml": "Documentation/Verification/AdultOfficeDetail_20261027/MouseStair_KnownFailure_8Tests.xml",
+    "xmlSHA256": "3f1e3cc6eedda064abbc56f42fcd61e5c8b533a407807721052dacea2bf35b11",
+    "newBaseline": "Documentation/Verification/AdultOfficeDetail_20261027/Before/Core_Baseline.json",
+    "newBaselineSHA256": "02f09cfe00176d550b126699eb8fb7df03211d3d65172327dab3fc1a848c6e10",
+    "oldSaved": "Documentation/Verification/AdultOfficeSynty_20261027/Core_Saved.json",
+    "oldSavedSHA256": "05fe97fd7e0726985b1956c2d0311e8500ac483543f87b3b3582d3db13529845"
+  },
+  "objects": [
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseStair_HighBase",
+      "oldPose": {
+        "localPosition": [
+          66.7250061,
+          0.299999952,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          0.349998474,
+          4.6,
+          2.0
+        ],
+        "worldPosition": [
+          246.725,
+          0.299999952,
+          40.0
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          0.349998474,
+          4.6,
+          2.0
+        ]
+      },
+      "baselinePose": {
+        "localPosition": [
+          66.4696,
+          0.3833,
+          0.1152
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          0.8607513,
+          4.43348,
+          1.7696
+        ],
+        "worldPosition": [
+          246.4696,
+          0.3833,
+          40.1152
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          0.8607513,
+          4.43348,
+          1.7696
+        ]
+      },
+      "collider": {
+        "type": "UnityEngine.BoxCollider",
+        "globalObjectId": "GlobalObjectId_V1-2-04148c571fba2804e86646e461090393-818534363-0",
+        "raw": {
+          "BoxCollider": {
+            "m_Material": {
+              "instanceID": 0
+            },
+            "m_IncludeLayers": {
+              "serializedVersion": "2",
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "serializedVersion": "2",
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": false,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "serializedVersion": "3",
+            "m_Size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "refs": {
+          "m_CorrespondingSourceObject": "null",
+          "m_PrefabInstance": "null",
+          "m_PrefabAsset": "null",
+          "m_GameObject": "scene:_MirrorWorld/Level03_Adult/01_UpperRoute/MouseStair_HighBase::GameObject",
+          "m_Material": "null"
+        }
+      }
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseStair_LowBase",
+      "oldPose": {
+        "localPosition": [
+          65.825,
+          -0.5,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.45000458,
+          3.0,
+          2.0
+        ],
+        "worldPosition": [
+          245.825,
+          -0.5,
+          40.0
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          1.45000458,
+          3.0,
+          2.0
+        ]
+      },
+      "baselinePose": {
+        "localPosition": [
+          65.825,
+          -0.5,
+          0.102
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.45000458,
+          3.0,
+          1.796
+        ],
+        "worldPosition": [
+          245.825,
+          -0.5,
+          40.102
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          1.45000458,
+          3.0,
+          1.796
+        ]
+      },
+      "collider": {
+        "type": "UnityEngine.BoxCollider",
+        "globalObjectId": "GlobalObjectId_V1-2-04148c571fba2804e86646e461090393-6675626-0",
+        "raw": {
+          "BoxCollider": {
+            "m_Material": {
+              "instanceID": 0
+            },
+            "m_IncludeLayers": {
+              "serializedVersion": "2",
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "serializedVersion": "2",
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": false,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "serializedVersion": "3",
+            "m_Size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "refs": {
+          "m_CorrespondingSourceObject": "null",
+          "m_PrefabInstance": "null",
+          "m_PrefabAsset": "null",
+          "m_GameObject": "scene:_MirrorWorld/Level03_Adult/01_UpperRoute/MouseStair_LowBase::GameObject",
+          "m_Material": "null"
+        }
+      }
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Base_Right",
+      "oldPose": {
+        "localPosition": [
+          61.1750031,
+          -0.95,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          18.65,
+          1.9,
+          2.0
+        ],
+        "worldPosition": [
+          241.175,
+          -0.95,
+          40.0
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          18.65,
+          1.9,
+          2.0
+        ]
+      },
+      "baselinePose": {
+        "localPosition": [
+          64.0706,
+          -1.4483,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          24.4408245,
+          2.89645,
+          2.0
+        ],
+        "worldPosition": [
+          244.0706,
+          -1.4483,
+          40.0
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          24.4408245,
+          2.89645,
+          2.0
+        ]
+      },
+      "collider": {
+        "type": "UnityEngine.BoxCollider",
+        "globalObjectId": "GlobalObjectId_V1-2-04148c571fba2804e86646e461090393-659036362-0",
+        "raw": {
+          "BoxCollider": {
+            "m_Material": {
+              "instanceID": 0
+            },
+            "m_IncludeLayers": {
+              "serializedVersion": "2",
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "serializedVersion": "2",
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": false,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "serializedVersion": "3",
+            "m_Size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "refs": {
+          "m_CorrespondingSourceObject": "null",
+          "m_PrefabInstance": "null",
+          "m_PrefabAsset": "null",
+          "m_GameObject": "scene:_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Base_Right::GameObject",
+          "m_Material": "null"
+        }
+      }
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_02_Prefab/MouseBlock_02",
+      "oldPose": {
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldPosition": [
+          242.25,
+          0.61,
+          40.0
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "baselinePose": {
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldPosition": [
+          242.25,
+          0.61,
+          40.0
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "collider": {
+        "type": "UnityEngine.BoxCollider",
+        "globalObjectId": "GlobalObjectId_V1-2-04148c571fba2804e86646e461090393-2240010039087088032-1857804462",
+        "raw": {
+          "BoxCollider": {
+            "m_Material": {
+              "instanceID": 0
+            },
+            "m_IncludeLayers": {
+              "serializedVersion": "2",
+              "m_Bits": 0
+            },
+            "m_ExcludeLayers": {
+              "serializedVersion": "2",
+              "m_Bits": 0
+            },
+            "m_LayerOverridePriority": 0,
+            "m_IsTrigger": false,
+            "m_ProvidesContacts": false,
+            "m_Enabled": true,
+            "serializedVersion": "3",
+            "m_Size": {
+              "x": 0.949999988079071,
+              "y": 1.2000000476837158,
+              "z": 2.0
+            },
+            "m_Center": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "refs": {
+          "m_CorrespondingSourceObject": "asset:Assets/_MirrorOfLife/Prefabs/Levels/Level03/PF_MouseDraggableBlock.prefab#0bb4e2e24d5b14843b5fafc233619a7f:2240010039087088032",
+          "m_PrefabInstance": "object:UnityEngine.Object:",
+          "m_PrefabAsset": "null",
+          "m_GameObject": "scene:_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_02_Prefab/MouseBlock_02::GameObject",
+          "m_Material": "null"
+        }
+      }
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_02_Slot_0",
+      "oldPose": {
+        "localPosition": [
+          66.0,
+          1.61,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldPosition": [
+          246.0,
+          1.61,
+          40.0
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "baselinePose": {
+        "localPosition": [
+          66.0,
+          1.61,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "worldPosition": [
+          246.0,
+          1.61,
+          40.0
+        ],
+        "worldRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "worldScale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "fixturePath": [
+    [
+      242.25,
+      0.61,
+      40
+    ],
+    [
+      240.3,
+      0.61,
+      40
+    ],
+    [
+      240.3,
+      4.5,
+      40
+    ],
+    [
+      246,
+      4.5,
+      40
+    ],
+    [
+      246,
+      1.61,
+      40
+    ]
+  ],
+  "predictedOverlap": {
+    "blockTargetMin": [
+      245.525,
+      1.01,
+      39
+    ],
+    "blockTargetMax": [
+      246.475,
+      2.21,
+      41
+    ],
+    "highBaseMin": [
+      246.03922435,
+      -1.83344,
+      39.2304
+    ],
+    "highBaseMax": [
+      246.89997565,
+      2.60004,
+      41
+    ],
+    "xPenetration": 0.43577565
+  },
+  "mcpEvidence": "Root reports actual BoxCast first three moves clear and final destination overlaps MouseStair_HighBase; this agent did not operate Unity.",
+  "candidateWarning": "Slot 245.5 is collision-clear but covers the original first landing at x245.25/y1. A valid slot alone does not prove a reachable route."
+}

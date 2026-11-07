@@ -1,0 +1,3 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var data=s.sideCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+return new{playing=UnityEditor.EditorApplication.isPlaying,paused=UnityEditor.EditorApplication.isPaused,focused=Application.isFocused,background=Application.runInBackground,frame=Time.frameCount,time=Time.time,timeScale=Time.timeScale,mode=s.State.Mode.ToString(),transition=s.IsTransitioning,progress=s.transition.Progress,sidePost=data.renderPostProcessing,sideShadows=data.renderShadows,sideEnabled=s.sideCamera.enabled};

@@ -1,0 +1,32 @@
+// C#6 Unity MCP method body. Only four new decorative transforms and the owned art prefab.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level04"||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Level04 Edit Mode required");
+const string output="Documentation/Verification/AllLevelsPresentation_20261031/Elder2D";
+const string prefabPath="Assets/_MirrorOfLife/Prefabs/Levels/Level04/PF_ElderTown_Level04_Background.prefab";
+var world=scene.GetRootGameObjects().Single(g=>g.name=="_MirrorWorld").transform;var art=world.Find("_ElderTown_Level04");if(art==null)throw new System.Exception("Missing installed town art");
+if(System.IO.File.Exists(output+"/Polish_Receipt.json"))throw new System.Exception("Polish already recorded; inspect rather than reapply");
+var ledger=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(output+"/OwnedOutputAssets.json"));if((string)ledger[prefabPath]!=UnityEditor.AssetDatabase.AssetPathToGUID(prefabPath))throw new System.Exception("Unowned art prefab");
+var paths=new[]{"01_CommunityWalk/Starting_Cottage","02_RiversideGardens/Park_Pavilion","03_HomeStreet/Homecoming_House","04_DistantNeighborhood/FarNeighborhoodGround"};
+var targets=paths.Select(p=>art.Find(p)).ToArray();if(targets.Any(t=>t==null))throw new System.Exception("Expected decorative targets missing");
+var mutable=new System.Collections.Generic.HashSet<Transform>(targets);
+System.Func<UnityEngine.Object,string> read=o=>{var j=Newtonsoft.Json.Linq.JObject.Parse(UnityEditor.EditorJsonUtility.ToJson(o));var b=j[o is MonoBehaviour?"MonoBehaviour":o.GetType().Name] as Newtonsoft.Json.Linq.JObject??j;if(o is Transform&&mutable.Contains((Transform)o)){b.Remove("m_LocalPosition");b.Remove("m_LocalScale");}return j.ToString(Newtonsoft.Json.Formatting.None);};
+var before=new System.Collections.Generic.Dictionary<UnityEngine.Object,string>();foreach(var root in scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<Transform>(true)){before[t.gameObject]=read(t.gameObject);foreach(var c in t.GetComponents<Component>()){if(c==null)throw new System.Exception("Missing script");before[c]=read(c);}}
+System.Func<GameObject,Bounds> bounds=go=>{var rr=go.GetComponentsInChildren<Renderer>(true).Where(r=>r.enabled&&r.gameObject.activeInHierarchy).ToArray();var b=rr[0].bounds;foreach(var r in rr.Skip(1))b.Encapsulate(r.bounds);return b;};
+System.Func<Vector3,Newtonsoft.Json.Linq.JArray> v=p=>new Newtonsoft.Json.Linq.JArray(p.x,p.y,p.z);
+var evidence=new Newtonsoft.Json.Linq.JArray();
+UnityEditor.Undo.IncrementCurrentGroup();int undo=UnityEditor.Undo.GetCurrentGroup();UnityEditor.Undo.SetCurrentGroupName("Ground elder town house silhouettes");
+try{
+ for(int i=0;i<targets.Length;i++){
+  var t=targets[i];UnityEditor.Undo.RecordObject(t,"Refine background house support");var original=bounds(t.gameObject);var oldPosition=t.position;var oldScale=t.localScale;
+  if(i==0){t.position+=Vector3.right*(360.20f-original.min.x);}
+  if(i==1){t.localScale*=4.25f/original.size.y;var b=bounds(t.gameObject);t.position+=new Vector3(404.15f-b.max.x,-b.min.y,0);}
+  if(i==2){t.localScale*=4.1f/original.size.y;var b=bounds(t.gameObject);t.position+=new Vector3(459.25f-b.max.x,-.35f-b.min.y,0);}
+  if(i==3){t.position+=Vector3.up*(-.55f-original.max.y);}
+  UnityEditor.EditorUtility.SetDirty(t);var after=bounds(t.gameObject);
+  evidence.Add(new Newtonsoft.Json.Linq.JObject{["path"]=paths[i],["oldPosition"]=v(oldPosition),["newPosition"]=v(t.position),["oldScale"]=v(oldScale),["newScale"]=v(t.localScale),["beforeMin"]=v(original.min),["beforeMax"]=v(original.max),["afterMin"]=v(after.min),["afterMax"]=v(after.max)});
+ }
+ if(bounds(targets[0].gameObject).min.x<360.19f||bounds(targets[1].gameObject).max.x>404.16f||bounds(targets[2].gameObject).max.x>459.26f)throw new System.Exception("House silhouette still extends past authored support interval");
+ if(before.Any(kv=>kv.Key==null||read(kv.Key)!=kv.Value))throw new System.Exception("Unexpected change outside four new decorative transforms");
+ UnityEditor.PrefabUtility.SaveAsPrefabAsset(art.gameObject,prefabPath);UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.Undo.FlushUndoRecordObjects();UnityEditor.Undo.CollapseUndoOperations(undo);
+ var result=new Newtonsoft.Json.Linq.JObject{["passed"]=true,["allowedTransforms"]=evidence,["protectedObjectComponentCount"]=before.Count,["routePhysicsCamerasMaterialsUnchanged"]=true,["sceneSaved"]=false,["ownedArtPrefabUpdated"]=prefabPath};System.IO.File.WriteAllText(output+"/Polish_Receipt.json",result.ToString());return result.ToString();
+}catch{UnityEditor.Undo.FlushUndoRecordObjects();UnityEditor.Undo.RevertAllDownToGroup(undo);throw;}

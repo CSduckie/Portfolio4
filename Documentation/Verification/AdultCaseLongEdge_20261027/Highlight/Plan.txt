@@ -1,0 +1,53 @@
+Level03 interaction highlight: read-only audit and minimal proposal
+
+Evidence source: current Assets code plus AdultCaseLongEdge_20261027/Core_Saved.json (Saved, 2026-10-28T02:56:36Z). CurrentTargetBindings.json records exact target paths, existing component flags and renderer/session refs. No Unity/Assets changes made here.
+
+Existing first-level effect
+- Runtime: Scripts/Runtime/Presentation/ChildhoodRoomHighlight.cs.
+- Shader: Art/ChildhoodRoom/Shaders/ChildhoodInteractionOutline.shader, GUID8ec41b6012419d846b30666459010e41, shader name "MirrorOfLife/Childhood Interaction Outline".
+- White inverted-hull mesh silhouette, 1.25 pixels (allowed1..1.5), Cull Front, ZTest LEqual, no shadow casting. It welds normals on copied readable meshes and never rewrites source materials/mesh/collider. DrawMesh explicitly targets session.roomCamera.
+- Existing includeStudentRoom and includeAdultRoom flags already support formal Level02/Level03 without changing default Level01 behavior.
+- RoomInteractor uses the center camera ray, ordinary interaction distance, real first non-trigger physics hit and GetComponentInParent<LabInteractable>. Focus changes call LabInteractable.Highlight; an eligible ChildhoodRoomHighlight owns the draw and suppresses the old cyan emission fallback.
+
+Current Level03 3D coverage
+- Already correct: four animated furniture Motion nodes: Adult_WorkDesk_Drawer_Upper, Adult_WorkDesk_Drawer_Lower, Adult_Archive_Door_Left, Adult_Archive_Door_Right beneath _Room3D/_AdultRoom_Model/AnimatedFurniture. All four have includeAdultRoom=true, same session/shader; drawer contents are explicitly excluded. Preserve these components and their exclusions.
+- Missing same component on six adult-allowed Lab targets:
+  _Room3D/FloorMirror/Enter the mirror
+  _Room3D/BookProjector_Climb
+  _Room3D/BookProjector_Islands
+  _Room3D/AdultSupplies/MousePickup
+  _Room3D/AdultSupplies/WorkDocuments
+  _Room3D/StudentSupplies/SuitcasePickup
+- Bind ChildhoodRoomHighlight on those six original functional roots, session=_Systems/GameSession, exact original outlineShader, includeAdultRoom=true, includeStudentRoom=false, widthPixels=1.25. No RoomInteractor, shader or gameplay changes are needed for this part.
+- Do not add to carried-over student-only GameConsole/GameLighter/three WeightPickups/BaseballBat (ageMask2); they are not adult interaction targets. Door frames, book projection proxy and static room decoration are not Lab targets.
+- Book/ProjectionShape has no Renderer and is naturally excluded; retain its mesh and IDs. Mirror uses the built-in Cube mesh (fileID10202), not a one-sided plane, so the existing silhouette can use its current functional visual without a new proxy or frame.
+
+Suitcase phases with the existing 3D implementation
+- WorldClosed: aim selects the original root, white silhouette covers visible case mesh parts.
+- Held: Lab.IsHeld and RoomInteractor's suitcase input branch suppress highlight.
+- Opening/Packing/Closing: OwnsRoomInput causes ClearFocus every update; no misleading interaction outline while inputs are committed to animation.
+- Open: center ray selects it again; all active body/lid renderers use their live matrices, including the long-edge open lid. An empty case can still show its "collect work documents" prompt.
+- Collected: Lab.Refresh hides all renderers/disables the pickup collider; no stale silhouette.
+- Deferred safe-home recovery: visual subtree inactive/Lab.IsHeld guard prevent highlight. Menus/transitions/2D mode are excluded by RoomInputActive.
+
+2D uses different existing controls; do not silently change them
+- SideInteractor does NOT use mouse aim. It chooses CurrentTarget by nearest valid interaction position within ordinary radius or BatController's reach. That exact CurrentTarget is what E operates.
+- Current authored E targets: seven AdultBreakableGlass panes (5 upper,2 lower), Boss_BorrowsFire, AdultArrival, and the active deployed WorkSuitcase_Inventory. All are SideInteractable, not LabInteractable.
+- Three AdultDraggableBlock targets use AdultMouseController: screen pointer raycast on left-button press, existing TryBeginDrag guards for inventory ownership, active session, valid solid, registered target, not supporting Jay, and no recovery. They currently show permanent blue LineRenderer boxes; drag preview stays green/red. This is not the Level01 white silhouette.
+- Five WeightedPressurePlate/LockedDoor pairs and checkpoints are automatic mechanisms, not directly aimed E targets. Do not add a misleading white "click me" outline or change their inputs.
+
+Recommended small 2D extension, if included in this request
+- Reuse the EXACT existing outline shader and copied-normal silhouette technique; no screen-space/postprocess shader, new lighting layer or material recoloring.
+- Use a separate optional Adult side highlight component (formal Level03 only), because adding ChildhoodRoomHighlight to these roots would force an unwanted LabInteractable and its room-only camera/gating.
+- Feed E-target highlighting from session.sideInteractor.CurrentTarget, preserving the existing distance/bat/CanInteract rules. A target lacking prerequisites can retain its existing informative prompt; do not claim a new action is now legal.
+- Feed pointer-block highlighting from the existing AdultMouseController selection: expose a read-only hovered block and factor the present TryBeginDrag eligibility into one shared predicate. Use the same first-hit ray; do not duplicate approximate range or obstruction logic in a renderer script.
+- Keep existing blue availability lines and green/red placement previews intact initially; add the white silhouette only to the current valid hovered solid source, never to the placement preview. During a drag suppress hover, retaining the existing move preview.
+- Use session.sideCamera only. Do not draw into roomCamera or Camera_MirrorFeed. Hide on pause, world transfer, target completion, broken glass, held case, drag cancellation and component disable.
+- Renderer binding: glass.closedVisuals points exactly to its GlassPane and excludes the frame; boss.blockingVisuals lists BossBody/BossHead; goal can use ArrivalDesk's visible meshes; deployed case uses AdultPackingVisual. Ignore inactive/disabled renderers, null meshes, labels, line renderers and unconfirmed projection previews.
+- A passive presenter can follow CurrentTarget without touching E selection. If "aiming" is intended to change 2D E interactions to the mouse cursor, that is an input-design change requiring an explicit decision; it is not necessary to make current interactions visibly identifiable.
+
+Acceptance
+- 3D: actual center-ray target only; obstruction and distance limits; all six added targets plus four existing furniture controls; moving lid at Open; no outline held/animating/collected; no draw in side/mirror-feed camera; no recolored materials.
+- Check readable mesh coverage on every enabled MeshFilter/MeshRenderer pair, including the new suitcase six meshes and both six-submesh notebooks. Replacing visuals after a component has already cached meshes requires a fresh Play instance or an explicit cache rebuild; bind in Edit Mode after the model update.
+- 2D if implemented: white target agrees with actual E target or actual eligible clicked block; no phantom highlight through a nearer collider; controls, bat reach, glass break, boss handoff, case lift, pressure gates, pointer drag and green/red preview remain unchanged.
+- Level01/02 scene files and original outline shader must remain byte-identical. The minimal 3D fix is six new components/bindings only.

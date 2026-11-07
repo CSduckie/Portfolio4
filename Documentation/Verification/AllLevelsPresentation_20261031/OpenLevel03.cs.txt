@@ -1,0 +1,3 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)throw new System.Exception("Clean Edit Mode required");
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity",UnityEditor.SceneManagement.OpenSceneMode.Single);return new{scene=scene.path,dirty=scene.isDirty};
+

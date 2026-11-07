@@ -1,0 +1,18 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level04"||EditorApplication.isPlaying)throw new System.Exception("Level04 Edit Mode required");
+var room=GameObject.Find("_Room3D");var model=room.transform.Find("_ElderRoom_Model");
+var items=new System.Collections.Generic.List<object>();
+foreach(var t in model.GetComponentsInChildren<Transform>()) {
+ var n=t.name;
+ if(t.GetComponent<Renderer>()!=null)continue;
+ if(n.IndexOf("Book",System.StringComparison.OrdinalIgnoreCase)<0 && n.IndexOf("Wheelchair",System.StringComparison.OrdinalIgnoreCase)<0 && n.IndexOf("Bed",System.StringComparison.OrdinalIgnoreCase)<0)continue;
+ var renderers=t.GetComponentsInChildren<Renderer>();if(renderers.Length==0)continue;
+ var b=renderers[0].bounds;foreach(var r in renderers)b.Encapsulate(r.bounds);
+ items.Add(new{name=n,path=AnimationUtility.CalculateTransformPath(t,room.transform),pos=new[]{t.position.x,t.position.y,t.position.z},rotation=new[]{t.eulerAngles.x,t.eulerAngles.y,t.eulerAngles.z},center=new[]{b.center.x,b.center.y,b.center.z},size=new[]{b.size.x,b.size.y,b.size.z},renderers=renderers.Length});
+}
+foreach(var n in new[]{"ProjectionBlock_Long","ProjectionBlock_Longer"}){
+var t=room.transform.Find("ElderSupplies/"+n);if(t==null)throw new System.Exception("Missing "+n);
+var cs=new System.Collections.Generic.List<string>();foreach(var c in t.GetComponents<Component>())cs.Add(c.GetType().FullName);
+items.Add(new{name=n,path=AnimationUtility.CalculateTransformPath(t,room.transform),active=t.gameObject.activeSelf,pos=new[]{t.position.x,t.position.y,t.position.z},components=cs});
+}
+return new{scene=scene.path,dirty=scene.isDirty,items=items};

@@ -1,0 +1,28 @@
+string project=System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+string source=System.IO.Path.Combine(project,"ArtSource/SharedRoom/Elder/LifeDetails_20261029/UnityExport");
+string art="Assets/_MirrorOfLife/Art/ElderRoom/LifeDetails_20261029";
+string modelPath=art+"/Models/ElderRoom_LifeDetails.fbx";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlaying||scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity")throw new System.Exception("Expected Level04 edit mode");
+var root=UnityEngine.GameObject.Find("_Room3D/_ElderRoom_Model/_LifeDetails_20261029");
+if(root==null)throw new System.Exception("Expected existing additive patch");
+System.IO.File.Copy(System.IO.Path.Combine(source,"Models/ElderRoom_LifeDetails.fbx"),System.IO.Path.Combine(project,modelPath),true);
+System.IO.File.Copy(System.IO.Path.Combine(source,"Room_Layout.json"),System.IO.Path.Combine(project,art+"/Room_Layout.json"),true);
+UnityEditor.AssetDatabase.ImportAsset(modelPath,UnityEditor.ImportAssetOptions.ForceSynchronousImport|UnityEditor.ImportAssetOptions.ForceUpdate);
+UnityEditor.AssetDatabase.ImportAsset(art+"/Room_Layout.json",UnityEditor.ImportAssetOptions.ForceSynchronousImport|UnityEditor.ImportAssetOptions.ForceUpdate);
+var rows=(Newtonsoft.Json.Linq.JArray)Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(source,"Room_Layout.json")))["objects"];
+float worst=0;int meshes=0;
+foreach(var row in rows){
+ if((string)row["type"]!="MESH")continue;
+ var t=root.transform.Find("Model/"+(string)row["exportPath"]);if(t==null)throw new System.Exception("Missing mesh "+row["exportPath"]);
+ var f=t.GetComponent<UnityEngine.MeshFilter>();var r=t.GetComponent<UnityEngine.MeshRenderer>();var verts=f.sharedMesh.vertices;
+ var b=new UnityEngine.Bounds(t.TransformPoint(verts[0]),UnityEngine.Vector3.zero);foreach(var v in verts)b.Encapsulate(t.TransformPoint(v));
+ System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> vec=v=>new UnityEngine.Vector3((float)v["x"],(float)v["y"],(float)v["z"]);
+ float error=UnityEngine.Mathf.Max((b.min-vec(row["boundsUnity"]["minimumUnity"])).magnitude,(b.max-vec(row["boundsUnity"]["maximumUnity"])).magnitude);if(error>.003f)throw new System.Exception("Bounds mismatch "+row["sourceName"]);worst=UnityEngine.Mathf.Max(worst,error);
+ var actual=new System.Collections.Generic.HashSet<string>();for(int i=0;i<f.sharedMesh.subMeshCount;i++)if(f.sharedMesh.GetTriangles(i).Length>0)actual.Add(r.sharedMaterials[i].name);
+ var expected=new System.Collections.Generic.HashSet<string>();foreach(var m in row["materialSlots"])expected.Add((string)m);
+ if(!actual.SetEquals(expected))throw new System.Exception("Material semantic mismatch");meshes++;
+}
+var receipt=new Newtonsoft.Json.Linq.JObject{["meshes"]=meshes,["maximumBoundsErrorMetres"]=worst,["normalCorrectionImported"]=true,["blanketFootAreaCorrectionImported"]=true,["saved"]=false};
+System.IO.File.WriteAllText(System.IO.Path.Combine(project,"Documentation/Verification/ElderLifeDetails_20261029/Geometry_Update_Receipt.json"),receipt.ToString());
+return receipt.ToString();

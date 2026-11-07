@@ -1,0 +1,48 @@
+{
+    "mode": "ProjectionInventoryRegression",
+    "result": "Failed(Child)",
+    "passed": 6,
+    "failed": 1,
+    "skipped": 0,
+    "testInputRouting": true,
+    "backgroundBehavior": "IgnoreFocus",
+    "editorInputBehavior": "AllDeviceInputAlwaysGoesToGameView",
+    "runInBackground": true,
+    "tests": [
+        {
+            "name": "MirrorOfLife.Tests.ElderCanePlayTests.OnlyAnElderWithTheInheritedBatCanToggleWithoutReceivingANewItem",
+            "result": "Failed",
+            "message": "  Expected: String containing \"baseball bat\"\r\n  But was:  \"需要先带回前几个阶段保留下来的物品\"\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.M2WeightRoomReturnPlayTests.RealTabEjectsFallingAndSettledWeightsOnlyWhenTheRoomTransitionCommits",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.M2WeightRoomReturnPlayTests.ReturnedWeightRequiresRealEPickupBeforeBAndRepeatedRoundTripsNeverDuplicateIt",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectionInventoryPlayTests.AcquiredMouseDisablesItsChildCollidersAndCanReturnToWorld",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectionInventoryPlayTests.ArrivalRuleOnlyReturnsOwnedItemsAndPreservesDeliveredStoryProgress(False)",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectionInventoryPlayTests.ArrivalRuleOnlyReturnsOwnedItemsAndPreservesDeliveredStoryProgress(True)",
+            "result": "Passed",
+            "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.ProjectionInventoryPlayTests.PhysicalCaneCollectsOnceDisappearsAndSurvivesMirrorAndReset",
+            "result": "Passed",
+            "message": ""
+        }
+    ]
+}

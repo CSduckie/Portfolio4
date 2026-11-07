@@ -1,0 +1,185 @@
+// C#6 method body for Unity MCP. Visual-only pass on the existing Level04 route.
+// No scene load/save. No physics, gameplay references, room, light, camera or asset-source writes.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity"||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling)throw new System.Exception("Open settled Level04 Edit Mode");
+var world=scene.GetRootGameObjects().Single(g=>g.name=="_MirrorWorld").transform;
+var level=world.Find("Level04_Elder");
+if(level==null||world.Find("_ElderTown_Level04")!=null)throw new System.Exception("Missing authored elder route or artwork already installed");
+const string art="Assets/_MirrorOfLife/Art/ElderTown";
+const string prefabPath="Assets/_MirrorOfLife/Prefabs/Levels/Level04/PF_ElderTown_Level04_Background.prefab";
+const string output="Documentation/Verification/AllLevelsPresentation_20261031/Elder2D";
+const string kit="Assets/Synty/PolygonTown/Prefabs/";
+const string child="Assets/_MirrorOfLife/Art/ChildTown/Materials/";
+if(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath)!=null)throw new System.Exception("Do not overwrite an existing art prefab");
+var shader=Shader.Find("MirrorOfLife/ChildTownPalette");if(shader==null)throw new System.Exception("Level01 palette shader missing");
+System.Action<bool,string> need=(pass,message)=>{if(!pass)throw new System.Exception(message);};
+System.Func<Transform,string> path=t=>{var p=t.name;while(t.parent!=null){t=t.parent;p=t.name+"/"+p;}return p;};
+System.Func<Vector3,Newtonsoft.Json.Linq.JArray> vec=v=>new Newtonsoft.Json.Linq.JArray(v.x,v.y,v.z);
+System.Action<UnityEngine.Object> record=o=>{UnityEditor.EditorUtility.SetDirty(o);if(UnityEditor.PrefabUtility.IsPartOfPrefabInstance(o))UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(o);};
+var sources=new System.Collections.Generic.HashSet<string>();var createdAssets=new System.Collections.Generic.List<string>();
+var allowedRenderers=new System.Collections.Generic.HashSet<Renderer>(level.GetComponentsInChildren<Renderer>(true));
+System.Func<UnityEngine.Object,string> protectedState=o=>{
+ var raw=Newtonsoft.Json.Linq.JObject.Parse(UnityEditor.EditorJsonUtility.ToJson(o));var body=raw[o is MonoBehaviour?"MonoBehaviour":o.GetType().Name] as Newtonsoft.Json.Linq.JObject??raw;
+ if(o is Transform)body.Remove("m_Children");
+ if(o is Renderer&&allowedRenderers.Contains((Renderer)o))foreach(string key in new[]{"m_Enabled","m_Materials","m_CastShadows","m_ReceiveShadows","m_LightProbeUsage","m_ReflectionProbeUsage"})body.Remove(key);
+ return raw.ToString(Newtonsoft.Json.Formatting.None);
+};
+var before=new System.Collections.Generic.Dictionary<UnityEngine.Object,string>();
+foreach(var g in scene.GetRootGameObjects())foreach(var t in g.GetComponentsInChildren<Transform>(true)){
+ before[t.gameObject]=protectedState(t.gameObject);foreach(var c in t.GetComponents<Component>()){need(c!=null,"Existing missing script");before[c]=protectedState(c);}
+}
+var colliderCount=scene.GetRootGameObjects().Sum(g=>g.GetComponentsInChildren<Collider>(true).Length);
+var gameplayCount=scene.GetRootGameObjects().Sum(g=>g.GetComponentsInChildren<MonoBehaviour>(true).Length);
+System.Func<string,string> sha=p=>{using(var h=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant();};
+string sceneSHA=sha(scene.path);bool dirtyBefore=scene.isDirty;
+System.IO.Directory.CreateDirectory(output);
+string ledgerPath=output+"/OwnedOutputAssets.json";var owned=System.IO.File.Exists(ledgerPath)?Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(ledgerPath)):new Newtonsoft.Json.Linq.JObject();
+System.Action<string> own=p=>{owned[p]=UnityEditor.AssetDatabase.AssetPathToGUID(p);System.IO.File.WriteAllText(ledgerPath,owned.ToString());};
+if(!System.IO.File.Exists(output+"/Level04.BeforeArt.unity.txt"))System.IO.File.Copy(scene.path,output+"/Level04.BeforeArt.unity.txt");
+var sourceHashes=new System.Collections.Generic.Dictionary<string,string>();
+System.Action<string> sourceRecord=p=>{if(System.IO.File.Exists(p)&&!sourceHashes.ContainsKey(p))sourceHashes[p]=sha(p);};
+System.Action<string> folder=null;folder=p=>{if(UnityEditor.AssetDatabase.IsValidFolder(p))return;int slash=p.LastIndexOf('/');folder(p.Substring(0,slash));UnityEditor.AssetDatabase.CreateFolder(p.Substring(0,slash),p.Substring(slash+1));};
+folder(art+"/Materials");folder("Assets/_MirrorOfLife/Prefabs/Levels/Level04");
+var cache=new System.Collections.Generic.Dictionary<string,Material>();
+System.Func<string,Material,Material> clone=(name,source)=>{
+ Material found;if(cache.TryGetValue(name,out found))return found;
+ string p=art+"/Materials/M_ElderTown_"+name+".mat";
+ sourceRecord(UnityEditor.AssetDatabase.GetAssetPath(source));var m=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(p);
+ if(m!=null){need(owned[p]!=null&&(string)owned[p]==UnityEditor.AssetDatabase.AssetPathToGUID(p),"Refusing to change an unowned material: "+p);UnityEditor.EditorUtility.CopySerialized(source,m);}else{need(UnityEditor.AssetDatabase.LoadMainAssetAtPath(p)==null,"Unexpected non-material asset: "+p);m=new Material(source);UnityEditor.AssetDatabase.CreateAsset(m,p);own(p);}
+ m.name="M_ElderTown_"+name;createdAssets.Add(p);cache[name]=m;return m;
+};
+System.Func<string,Color,Material> solid=(name,color)=>{Material found;if(cache.TryGetValue(name,out found))return found;var reference=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(child+"WarmCoping.mat");need(reference!=null,"Missing Level01 material");var m=clone(name,reference);m.SetTexture("_BaseMap",null);m.SetColor("_BaseColor",color);m.SetFloat("_WorldBrick",0);m.SetFloat("_Haze",0);record(m);return m;};
+System.Func<Material,float,Material> palette=(source,haze)=>{
+ need(source!=null,"Native material missing");string name=source.name.Replace('/','_')+"_H"+Mathf.RoundToInt(haze*100);Material found;if(cache.TryGetValue(name,out found))return found;
+ sourceRecord(UnityEditor.AssetDatabase.GetAssetPath(source));
+ var reference=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(child+source.name+"_"+Mathf.RoundToInt(haze*100)+".mat");if(reference==null)reference=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(child+source.name+"_0.mat");
+ var m=clone(name,reference!=null?reference:source);m.shader=shader;
+ if(reference==null){string prop=source.HasProperty("_Albedo_Map")?"_Albedo_Map":source.HasProperty("_BaseMap")?"_BaseMap":"_MainTex";m.SetTexture("_BaseMap",source.HasProperty(prop)?source.GetTexture(prop):null);if(source.HasProperty(prop)){m.SetTextureScale("_BaseMap",source.GetTextureScale(prop));m.SetTextureOffset("_BaseMap",source.GetTextureOffset(prop));}m.SetColor("_BaseColor",source.name.IndexOf("Glass",System.StringComparison.OrdinalIgnoreCase)>=0?new Color(.55f,.75f,.78f):Color.white);m.SetFloat("_WorldBrick",source.name=="Generic_Brick"?1:0);}
+ m.SetFloat("_Haze",haze);record(m);return m;
+};
+System.Action<Renderer> configure=r=>{r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;r.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.Off;r.reflectionProbeUsage=UnityEngine.Rendering.ReflectionProbeUsage.Off;};
+System.Func<GameObject,Bounds> boundsOf=go=>{var rs=go.GetComponentsInChildren<Renderer>(true).Where(r=>r.enabled&&r.gameObject.activeInHierarchy).ToArray();need(rs.Length>0,"No visible renderer: "+go.name);var b=rs[0].bounds;foreach(var r in rs.Skip(1))b.Encapsulate(r.bounds);return b;};
+Transform artRoot=null;
+UnityEditor.Undo.IncrementCurrentGroup();int undo=UnityEditor.Undo.GetCurrentGroup();UnityEditor.Undo.SetCurrentGroupName("Dress elder route with Level01 town assets");
+try{
+ System.Func<string,Transform,Transform> group=(name,parent)=>{var g=new GameObject(name);g.layer=level.gameObject.layer;g.transform.SetParent(parent,false);UnityEditor.Undo.RegisterCreatedObjectUndo(g,"Create elder town artwork");return g.transform;};
+ artRoot=group("_ElderTown_Level04",world);artRoot.position=Vector3.zero;artRoot.rotation=Quaternion.identity;artRoot.localScale=Vector3.one;
+ var terrain=group("00_TerrainDressing",artRoot);var near=group("01_CommunityWalk",artRoot);var garden=group("02_RiversideGardens",artRoot);var home=group("03_HomeStreet",artRoot);var distant=group("04_DistantNeighborhood",artRoot);var skyLayer=group("05_Sky",artRoot);var accents=group("06_InteractionLandmarks",artRoot);
+ System.Func<string,string,Transform,float,GameObject> native=(asset,name,parent,haze)=>{
+  string p=asset.StartsWith("Assets/",System.StringComparison.Ordinal)?asset:kit+asset+".prefab";var source=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(p);need(source!=null,"Missing Level01 native source: "+p);sourceRecord(p);sources.Add(p);
+  var go=(GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(source);UnityEditor.PrefabUtility.UnpackPrefabInstance(go,UnityEditor.PrefabUnpackMode.Completely,UnityEditor.InteractionMode.AutomatedAction);go.name=name;go.transform.SetParent(parent,false);UnityEditor.Undo.RegisterCreatedObjectUndo(go,"Create native town prop");
+  foreach(var t in go.GetComponentsInChildren<Transform>(true))t.gameObject.layer=level.gameObject.layer;
+  foreach(var c in go.GetComponentsInChildren<Collider>(true))UnityEngine.Object.DestroyImmediate(c);foreach(var c in go.GetComponentsInChildren<Rigidbody>(true))UnityEngine.Object.DestroyImmediate(c);foreach(var c in go.GetComponentsInChildren<Light>(true))UnityEngine.Object.DestroyImmediate(c);foreach(var c in go.GetComponentsInChildren<AudioSource>(true))UnityEngine.Object.DestroyImmediate(c);foreach(var c in go.GetComponentsInChildren<Animator>(true))UnityEngine.Object.DestroyImmediate(c);foreach(var c in go.GetComponentsInChildren<LODGroup>(true))UnityEngine.Object.DestroyImmediate(c);foreach(var c in go.GetComponentsInChildren<MonoBehaviour>(true))UnityEngine.Object.DestroyImmediate(c);
+  foreach(var r in go.GetComponentsInChildren<Renderer>(true)){r.sharedMaterials=r.sharedMaterials.Select(m=>palette(m,haze)).ToArray();configure(r);}return go;
+ };
+ System.Func<string,string,Transform,float,float,float,float,float,float,GameObject> place=(asset,name,parent,x,floor,z,height,angle,haze)=>{
+  var go=native(asset,name,parent,haze);go.transform.rotation=Quaternion.Euler(0,angle,0);var b=boundsOf(go);go.transform.localScale*=height/Mathf.Max(.001f,b.size.y);b=boundsOf(go);
+  float limit=haze>=.3f?.65f:Mathf.Min(3.8f,54.5f-z);if(b.size.z>limit){float k=limit/b.size.z;var depthInLocal=Quaternion.Inverse(go.transform.rotation)*Vector3.forward;var axis=new Vector3(Mathf.Abs(depthInLocal.x),Mathf.Abs(depthInLocal.y),Mathf.Abs(depthInLocal.z));need(Mathf.Max(axis.x,Mathf.Max(axis.y,axis.z))>.9999f,"Depth fitting requires a cardinal-facing asset");var factor=new Vector3(axis.x>.9999f?k:1,axis.y>.9999f?k:1,axis.z>.9999f?k:1);go.transform.localScale=Vector3.Scale(go.transform.localScale,factor);var fitBounds=boundsOf(go);need(Mathf.Abs(fitBounds.size.x-b.size.x)<.003f&&Mathf.Abs(fitBounds.size.y-b.size.y)<.003f&&Mathf.Abs(fitBounds.size.z-limit)<.003f,"Depth fitting altered the front silhouette");}
+  b=boundsOf(go);go.transform.position+=new Vector3(x-b.center.x,floor-b.min.y,z-b.min.z);return go;
+ };
+ System.Func<string,Transform,Vector3,Vector3,Material,GameObject> box=(name,parent,position,size,material)=>{
+  var go=GameObject.CreatePrimitive(PrimitiveType.Cube);go.name=name;go.layer=level.gameObject.layer;UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>());go.transform.SetParent(parent,false);go.transform.position=position;go.transform.localScale=size;go.GetComponent<Renderer>().sharedMaterial=material;configure(go.GetComponent<Renderer>());UnityEditor.Undo.RegisterCreatedObjectUndo(go,"Create visual town trim");return go;
+ };
+ var brickSource=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(child+"Generic_Brick_0.mat");need(brickSource!=null,"Missing Level01 brick material");var brick=clone("Level01Brick",brickSource);
+ var copingSource=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(child+"WarmCoping.mat");var coping=clone("Level01Coping",copingSource);
+ var skySource=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(child+"Sky.mat");var sky=clone("Level01Sky",skySource);
+ var pavement=solid("Pavement",new Color(.46f,.49f,.43f));var lawn=solid("GardenGrass",new Color(.48f,.66f,.32f));var wood=solid("OldTimber",new Color(.57f,.40f,.25f));
+ var changedRenderers=new Newtonsoft.Json.Linq.JArray();
+ System.Action<Renderer,Material,bool> change=(r,material,hide)=>{if(r==null)return;UnityEditor.Undo.RecordObject(r,"Dress existing route renderer");if(material!=null)r.sharedMaterial=material;if(hide)r.enabled=false;configure(r);record(r);changedRenderers.Add(path(r.transform));};
+ // Exact authored silhouette is retained: the existing render mesh and Collider never change.
+ var terrainColliders=level.GetComponentsInChildren<Collider>(true).Where(c=>!c.isTrigger&&c.enabled&&c.GetComponent<Renderer>()!=null&&c.GetComponent<MirrorOfLife.LockedDoor>()==null&&c.GetComponent<MirrorOfLife.HitSwitch>()==null&&c.GetComponent<MirrorOfLife.AdultDraggableBlock>()==null).ToArray();
+ foreach(var c in terrainColliders){
+  var r=c.GetComponent<Renderer>();change(r,brick,false);var b=c.bounds;bool blocker=c.name.StartsWith("UnreadPassageBlocker",System.StringComparison.Ordinal);if(blocker)continue;
+  if(c is MeshCollider){var mf=c.GetComponent<MeshFilter>();if(mf!=null&&mf.sharedMesh!=null){var vv=mf.sharedMesh.vertices.Select(v=>c.transform.TransformPoint(v)).ToArray();float xmin=vv.Min(v=>v.x),xmax=vv.Max(v=>v.x);float y0=vv.Where(v=>Mathf.Abs(v.x-xmin)<.002f).Max(v=>v.y),y1=vv.Where(v=>Mathf.Abs(v.x-xmax)<.002f).Max(v=>v.y);var a=new Vector3(xmin,y0-.035f,b.min.z-.025f);var z=new Vector3(xmax,y1-.035f,b.min.z-.025f);var trim=box(c.name+"_Coping",terrain,(a+z)*.5f,new Vector3(Vector3.Distance(a,z),.07f,.07f),coping);trim.transform.rotation=Quaternion.Euler(0,0,Mathf.Atan2(z.y-a.y,z.x-a.x)*Mathf.Rad2Deg);}continue;}
+  box(c.name+"_Coping",terrain,new Vector3(b.center.x,b.max.y-.035f,b.min.z-.03f),new Vector3(b.size.x,.07f,.07f),coping);
+  bool foundation=b.min.y<=-1.5f&&(c.name.StartsWith("Upper_",System.StringComparison.Ordinal)||c.name.StartsWith("Lower_",System.StringComparison.Ordinal));
+  if(foundation)box(c.name+"_BrickFoundation",terrain,new Vector3(b.center.x,(-9+b.min.y)*.5f,b.min.z+.045f),new Vector3(b.size.x,b.min.y+9,.09f),brick);
+  // Rear pavement stays inside each exact X interval. No road, hedge or coping spans a gameplay gap.
+  if(c.name!="PurpleRoof"&&c.name!="Lower_DoorRoof"){
+   box(c.name+"_RearPavement",terrain,new Vector3(b.center.x,b.max.y-.035f,42.35f),new Vector3(b.size.x,.07f,2.65f),pavement);
+   box(c.name+"_GardenEdge",terrain,new Vector3(b.center.x,b.max.y-.01f,43.66f),new Vector3(b.size.x,.10f,.08f),coping);
+  }
+ }
+ // Existing animated/switchable renderer references remain intact.
+ var ramp=level.Find("02_LowerRoute/MouseRamp_LowerGap/SlopingSurface");need(ramp!=null,"Missing authored mouse ramp");change(ramp.GetComponent<Renderer>(),wood,false);
+ var door=level.GetComponentsInChildren<MirrorOfLife.LockedDoor>(true).Single();foreach(var r in door.closedVisuals)change(r,wood,false);
+ foreach(var tm in level.GetComponentsInChildren<TextMesh>(true))change(tm.GetComponent<Renderer>(),null,true);
+ var hand=level.GetComponentsInChildren<MirrorOfLife.ElderLighterHandover>(true).Single().transform;var end=level.GetComponentsInChildren<MirrorOfLife.ElderLevelGoal>(true).Single().transform;
+ foreach(var n in new[]{hand.Find("MemoryPedestal"),end.Find("EndMarker")})if(n!=null)change(n.GetComponent<Renderer>(),null,true);
+ // Continuous, layered town vista. All depths remain behind the playable Z=40 plane and inside the existing far clip.
+ box("Level01_Sky",skyLayer,new Vector3(410,8,54.75f),new Vector3(160,65,.06f),sky);
+ box("FarNeighborhoodGround",distant,new Vector3(410,-6.25f,53.9f),new Vector3(160,11,.05f),solid("FarGreenGround",new Color(.57f,.65f,.50f)));
+ string[] houseAssets={"Buildings/Presets/SM_Bld_House_Preset_01","Buildings/Presets/SM_Bld_House_Preset_05","Buildings/Presets/SM_Bld_House_Preset_10","Buildings/SM_Bld_Shop_01"};float[] houseAngles={90,90,180,180};
+ for(int i=0;i<16;i++)place(houseAssets[i%4],"Far_House_"+i,distant,342+i*9,-.6f,52.5f,2.5f+(i%3)*.45f,houseAngles[i%4],.48f);
+ for(int i=0;i<5;i++)place("Generic/SM_Generic_Mountains_Soft_01","Far_Hill_"+i,distant,345+i*30,-3.0f,54.0f,10,180,.62f);
+ for(int i=0;i<11;i++)place("Generic/SM_Generic_Cloud_0"+(i%3+1),"Cloud_"+i,skyLayer,350+i*11.2f,6.3f+(i%3)*.7f,53.7f,.6f+(i%2)*.15f,180,.16f);
+ // Community street and the two sloped lawns.
+ place("Buildings/Presets/SM_Bld_House_Preset_01","Starting_Cottage",near,361.9f,-.35f,45,4.3f,90,.07f);
+ place("Props/SM_Prop_LetterBox_01","Cottage_Mailbox",near,361.4f,0,42.5f,.85f,180,.04f);
+ place("Environment/SM_Env_Fence_White_Straight_01","Cottage_Fence",near,363.0f,0,43.4f,.72f,180,.04f);
+ place("Environment/SM_Env_Tree_01","FirstSlope_Tree",near,367.4f,1.8f,45,4.2f,180,.08f);
+ place("Props/SM_Prop_ParkBench_01","FirstPlateau_Bench",near,367.2f,1.8f,42.6f,.78f,180,.03f);
+ place("Props/SM_Prop_PotPlant_03","FirstPlateau_Pot",near,368.6f,1.8f,42.5f,.66f,180,.03f);
+ place("Buildings/SM_Bld_Shop_01","Neighborhood_Cafe",near,375.5f,0,45,3.6f,180,.06f);
+ place("Props/SM_Prop_Outdoor_Table_01","Cafe_Table",near,374.3f,0,43,.8f,180,.03f);
+ place("Props/SM_Prop_Chair_03","Cafe_Chair",near,375.4f,0,42.9f,.82f,180,.03f);
+ place("Props/SM_Prop_Streetlamp_01","Cafe_Lamp",near,377,0,42.7f,2.7f,180,.03f);
+ place("Environment/SM_Env_Tree_Tall_01","Cafe_Tree",near,373.1f,0,46,4.5f,180,.10f);
+ // The three book-revealed passages read as old garden walls; ornament stays behind them.
+ place("Buildings/Presets/SM_Bld_House_Preset_10","Community_Hall",garden,383.8f,0,46.5f,4.8f,180,.11f);
+ place("Environment/SM_Env_Tree_02","WallGarden_Tree",garden,381.8f,0,44.5f,3.3f,180,.06f);
+ place("Props/SM_Prop_ParkBench_01","WallGarden_Bench",garden,382.4f,0,42.5f,.78f,180,.03f);
+ place("Props/SM_Prop_Streetlamp_01","WallGarden_Lamp",garden,384.2f,0,43,2.8f,180,.03f);
+ place("Props/SM_Prop_Fountain_01","Neighborhood_Fountain",garden,394.6f,0,45,2.25f,180,.05f);
+ place("Environment/SM_Env_Tree_Tall_02","Fountain_Tree",garden,396.5f,0,46.5f,4.6f,180,.11f);
+ place("Props/SM_Prop_ParkBench_01","Fountain_Bench",garden,394.0f,0,42.5f,.78f,180,.03f);
+ place("Props/SM_Prop_Streetlamp_01","UpperPark_Lamp",garden,397.4f,0,43.2f,2.7f,180,.04f);
+ // Handover landmark and park bridge. The true 3.6 m gap remains visibly open.
+ place("Buildings/Presets/SM_Bld_House_Preset_05","Park_Pavilion",garden,402.1f,1.8f,46,3.8f,90,.09f);
+ place("Props/SM_Prop_ParkBench_01","Handover_Bench",garden,402.8f,1.8f,42.55f,.82f,180,.03f);
+ place("Environment/SM_Env_Tree_01","Handover_Tree",garden,400.2f,1.8f,45,3.8f,180,.06f);
+ place("Props/SM_Prop_PotPlant_02","Handover_Pot",garden,403.6f,1.8f,42.5f,.75f,180,.03f);
+ place("Environment/SM_Env_Tree_Tall_01","UpperIsland_Tree",garden,410.0f,1.8f,45,3.6f,180,.09f);
+ place("Props/SM_Prop_ParkBench_01","UpperIsland_Bench",garden,410.2f,1.8f,42.7f,.78f,180,.03f);
+ // The lower route is a chain of river embankments; rear reeds/trees never cover the front collision edge.
+ float[] islandX={413.7f,421.1f,426.2f,435.1f};float[] islandY={1.15f,0,0,2.65f};
+ for(int i=0;i<islandX.Length;i++){place("Environment/SM_Env_Tree_0"+(i%2+1),"Riverbank_Tree_"+i,garden,islandX[i],islandY[i],45.1f,3.25f+(i%2)*.5f,180,.10f);place("Props/SM_Prop_PotPlant_03","Riverbank_Pot_"+i,garden,islandX[i]+.35f,islandY[i],42.6f,.72f,180,.03f);}
+ place("Props/SM_Prop_ParkBench_01","RampIsland_Bench",garden,436.7f,2.65f,42.5f,.8f,180,.03f);
+ place("Props/SM_Prop_Streetlamp_01","RampIsland_Lamp",garden,437.8f,2.65f,43.3f,2.7f,180,.04f);
+ // Final neighborhood, door threshold and the chapter-end home.
+ place("Buildings/Presets/SM_Bld_House_Preset_01","Final_GardenHouse",home,450.1f,-.35f,46,4.3f,90,.09f);
+ place("Buildings/Presets/SM_Bld_House_Preset_05","Homecoming_House",home,456.4f,-.35f,45,4.6f,90,.05f);
+ place("Environment/SM_Env_Tree_Tall_02","FinalStreet_Tree",home,452.1f,0,46.7f,4.5f,180,.11f);
+ place("Props/SM_Prop_Streetlamp_01","FinalStreet_Lamp",home,451.7f,0,42.6f,2.8f,180,.03f);
+ place("Props/SM_Prop_ParkBench_01","Home_Bench",home,457.4f,0,42.65f,.82f,180,.03f);
+ place("Props/SM_Prop_LetterBox_01","Home_Mailbox",home,455.1f,0,42.8f,.85f,180,.03f);
+ place("Environment/SM_Env_Fence_White_Straight_01","Home_Fence",home,456.0f,0,43.7f,.75f,180,.04f);
+ place("Props/SM_Prop_PotPlant_01","Home_Pot",home,458.1f,0,42.6f,.8f,180,.03f);
+ // Repeated details are confined to walkable land intervals, with a clear foreground lane.
+ float[] detailX={360.8f,362.3f,367.8f,372.2f,376.6f,381.9f,384.2f,389.5f,394.5f,396.4f,400.8f,403.1f,409.7f,414.2f,421.4f,426.8f,434.4f,436.8f,445.8f,451.0f,453.6f,456.9f,458.5f};
+ float[] detailY={0,0,1.8f,0,0,0,0,1.8f,0,0,1.8f,1.8f,1.8f,1.15f,0,0,2.65f,2.65f,0,0,0,0,0};
+ for(int i=0;i<detailX.Length;i++){place("Environment/SM_Env_Bush_01","GardenBush_"+i,near,detailX[i],detailY[i],43.85f,.42f+(i%3)*.1f,180,.04f);if(i%2==0)place("Environment/SM_Env_FlowerPatch_01","FlowerBed_"+i,near,detailX[i]+.15f,detailY[i]+.015f,43.4f,.24f,180,.02f);}
+ // Two familiar static shopkeeper silhouettes mark real interaction points without floating labels.
+ var personMesh=UnityEditor.AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_MirrorOfLife/Art/ChildTown/Meshes/Teacher.asset");need(personMesh!=null,"Level01 baked NPC mesh missing");sourceRecord(UnityEditor.AssetDatabase.GetAssetPath(personMesh));
+ var personMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(child+"PolygonTown_01_A_0.mat");need(personMaterial!=null,"Level01 NPC palette missing");
+ foreach(var target in new[]{hand,end}){var npc=group(target==hand?"OldFriend_Handover":"Neighbor_Homecoming",accents);npc.position=target.position+new Vector3(.15f,0,.75f);npc.rotation=Quaternion.Euler(0,180,0);npc.localScale=Vector3.one*(1.35f/personMesh.bounds.size.y);npc.gameObject.AddComponent<MeshFilter>().sharedMesh=personMesh;var nr=npc.gameObject.AddComponent<MeshRenderer>();nr.sharedMaterials=Enumerable.Repeat(clone("Level01Npc",personMaterial),personMesh.subMeshCount).ToArray();configure(nr);}
+ // Full read-only protection check for all original components and all source assets.
+ var drift=before.Where(kv=>kv.Key==null||protectedState(kv.Key)!=kv.Value).Select(kv=>kv.Key==null?"deleted":kv.Key.name+"/"+kv.Key.GetType().Name).ToArray();need(drift.Length==0,"Unexpected protected changes: "+string.Join(",",drift));
+ need(scene.GetRootGameObjects().Sum(g=>g.GetComponentsInChildren<Collider>(true).Length)==colliderCount,"Collider count changed");
+ need(scene.GetRootGameObjects().Sum(g=>g.GetComponentsInChildren<MonoBehaviour>(true).Length)==gameplayCount,"Gameplay script count changed");
+ need(artRoot.GetComponentsInChildren<Collider>(true).Length==0&&artRoot.GetComponentsInChildren<TextMesh>(true).Length==0,"Art introduced physics or floating labels");
+ need(artRoot.GetComponentsInChildren<Renderer>(true).All(r=>r.shadowCastingMode==UnityEngine.Rendering.ShadowCastingMode.Off&&!r.receiveShadows),"New 2D art shadows enabled");
+ foreach(var row in sourceHashes)need(sha(row.Key)==row.Value,"Source asset was modified: "+row.Key);need(sha(scene.path)==sceneSHA,"Scene file saved during visual pass");
+ // Save only the reusable visual asset; root will review and save the scene via MCP.
+ UnityEditor.PrefabUtility.SaveAsPrefabAsset(artRoot.gameObject,prefabPath);createdAssets.Add(prefabPath);own(prefabPath);UnityEditor.AssetDatabase.SaveAssets();
+ UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.Undo.FlushUndoRecordObjects();UnityEditor.Undo.CollapseUndoOperations(undo);
+ var report=new Newtonsoft.Json.Linq.JObject{["passed"]=true,["scene"]=scene.path,["root"]=path(artRoot),["artPrefab"]=prefabPath,["nativeSources"]=new Newtonsoft.Json.Linq.JArray(sources.OrderBy(s=>s)),["changedOriginalRenderers"]=changedRenderers,["createdMaterials"]=cache.Count,["newArtRenderers"]=artRoot.GetComponentsInChildren<Renderer>(true).Length,["protectedOriginalObjectsAndComponents"]=before.Count,["colliderCountUnchanged"]=colliderCount,["gameplayScriptsUnchanged"]=gameplayCount,["sceneSaved"]=false,["sceneDirtyBefore"]=dirtyBefore,["sceneDirtyAfter"]=scene.isDirty,["sourceAssetsPreserved"]=true,["noShadowsOrFloatingText"]=true,["routeRange"]=new Newtonsoft.Json.Linq.JArray(360,459.45),["screenshotCameraX"]=new Newtonsoft.Json.Linq.JArray(366,383,400.5,416,431.5,451.5)};
+ System.IO.File.WriteAllText(output+"/Build_Receipt.json",report.ToString());return report.ToString();
+}catch(System.Exception error){
+ UnityEditor.Undo.FlushUndoRecordObjects();UnityEditor.Undo.RevertAllDownToGroup(undo);
+ // Keep newly generated, GUID-ledgered outputs for diagnosis and safe reuse. Only scene Undo is reverted.
+ System.IO.File.WriteAllText(output+"/Build_Failure.txt",error.ToString());throw;
+}
+
+
+

@@ -137,9 +137,12 @@ namespace MirrorOfLife.Tests
         {
             CreateRamp(); GrowTo(LifeAge.Student);
             session.side.Teleport(new Vector3(-0.7f,0.06f,PlaneZ));
-            for(int i=0;i<60;i++) session.side.Tick(1,false,Step);
-            Assert.Greater(session.side.transform.position.x,1f);
-            Assert.Greater(session.side.transform.position.y,0.25f);
+            // Check support while still on the ramp. At the legacy student speed,
+            // sixty fixed ticks already carry a smaller capsule past the x=4 edge.
+            for(int i=0;i<60 && session.side.transform.position.x<2.5f;i++) session.side.Tick(1,false,Step);
+            Assert.Greater(session.side.transform.position.x,2f);
+            Assert.Greater(session.side.transform.position.y,0.65f);
+            Assert.IsTrue(session.side.Grounded,"The student must remain supported halfway up the ramp.");
             GrowTo(LifeAge.Elder);
             session.side.Teleport(new Vector3(-0.7f,0.06f,PlaneZ));
             for(int i=0;i<65;i++) session.side.Tick(1,false,Step);
@@ -420,20 +423,21 @@ namespace MirrorOfLife.Tests
             yield return null;
         }
 
-        [UnityTest] public IEnumerator SceneUsesOneMatchingCapsuleControllerAndNoFrictionMaterial()
+        [UnityTest] public IEnumerator SceneUsesOneCompactCapsuleControllerAndNoFrictionMaterial()
         {
             var controller=session.side.GetComponent<CharacterController>();
             Assert.AreEqual(1,session.side.GetComponentsInChildren<CharacterController>(true).Length);
             Assert.AreEqual(1,session.side.GetComponentsInChildren<Collider>(true).Length);
             Assert.AreEqual(0,session.side.GetComponentsInChildren<CapsuleCollider>(true).Length);
             Assert.AreEqual(0,session.side.GetComponentsInChildren<Rigidbody>(true).Length);
-            var visual=session.side.body;
-            var bounds=visual.GetComponent<MeshFilter>().sharedMesh.bounds;
-            Assert.AreEqual(controller.height,bounds.size.y,0.002f);
-            Assert.AreEqual(controller.radius*2,bounds.size.x,0.002f);
-            Assert.AreEqual(controller.radius*2,bounds.size.z,0.002f);
-            Assert.Less(Vector3.Distance(controller.center,visual.transform.localPosition),0.001f);
-            Assert.Less(Vector3.Distance(Vector3.one,visual.transform.localScale),0.001f);
+            Assert.AreEqual(1.5f,controller.height,0.002f);
+            Assert.AreEqual(.20f,controller.radius,0.002f);
+            Assert.AreEqual(0,controller.center.y-controller.height*.5f,.001f,"The smaller capsule keeps the feet origin.");
+            Assert.IsFalse(session.side.body.gameObject.activeInHierarchy,"The obsolete debug capsule is not the character model.");
+            var visual=session.side.GetComponent<SideCharacterVisual>();
+            Assert.IsNotNull(visual);
+            Assert.IsTrue(visual.facingRoot.gameObject.activeInHierarchy);
+            Assert.IsEmpty(visual.facingRoot.GetComponentsInChildren<Collider>(true));
             Assert.IsNotNull(controller.sharedMaterial);
             Assert.AreEqual(0,controller.sharedMaterial.staticFriction,0.0001f);
             Assert.AreEqual(0,controller.sharedMaterial.dynamicFriction,0.0001f);

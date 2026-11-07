@@ -54,15 +54,9 @@ namespace MirrorOfLife.Tests
             for (int i = 0; i < 100 && !session.side.Grounded; i++) session.side.Tick(0, false, Step);
             Assert.IsTrue(session.side.Grounded);
         }
-        private void CollectSuitcase()
+        private IEnumerator CollectSuitcase()
         {
-            session.CompleteTransition(WorldMode.Room);
-            Assert.IsTrue(pickupProp.GetComponent<Collider>().enabled);
-            Assert.IsTrue(pickupProp.Interact(session.checkpoints.interactor));
-            Assert.IsTrue(pickup.IsCollected); Assert.IsTrue(owner.IsCollected);
-            Assert.IsFalse(pickupProp.GetComponent<Collider>().enabled);
-            Assert.IsFalse(session.checkpoints.interactor.IsHolding,
-                "Inventory pickup must not enter the room's carried projection-block state.");
+            yield return AdultSuitcaseTestFlow.CollectAndPack(session);
         }
         private void CollectDocuments()
         {
@@ -72,9 +66,9 @@ namespace MirrorOfLife.Tests
             Assert.IsTrue(session.State.CanUse("work_documents"));
             Assert.IsFalse(documents.GetComponent<Collider>().enabled);
         }
-        private void CollectAndEnterSide()
+        private IEnumerator CollectAndEnterSide()
         {
-            CollectSuitcase(); CollectDocuments(); session.CompleteTransition(WorldMode.Side); StandAt(194.8f);
+            yield return CollectSuitcase(); session.CompleteTransition(WorldMode.Side); StandAt(194.8f);
         }
         private void AssertOneStoredCase()
         {
@@ -105,28 +99,32 @@ namespace MirrorOfLife.Tests
             Assert.IsFalse(pickupProp.Interact(session.checkpoints.interactor), "The pickup is a 3D room operation.");
             CollectDocuments(); session.CompleteTransition(WorldMode.Side);
             Assert.IsFalse(owner.TryDeploy(), "Owned suitcase plus files still require physically collecting the room case.");
-            CollectSuitcase(); session.CompleteTransition(WorldMode.Side);
+            yield return CollectSuitcase(); session.CompleteTransition(WorldMode.Side);
             Assert.IsTrue(owner.TryDeploy()); Assert.AreSame(bag, owner.Held);
             Assert.IsFalse(owner.TryDeploy()); Assert.IsFalse(bag.weight.ContributesWeight);
             owner.CancelHolding(); AssertOneStoredCase();
             yield return null;
         }
 
-        [UnityTest] public IEnumerator RoomPickupIsSingleUseAndFilesAreRequiredBeforeDeploying()
+        [UnityTest] public IEnumerator RoomCaseStaysUnavailableUntilFilesArePackedAndLidCloses()
         {
-            CollectSuitcase(); Assert.IsFalse(pickupProp.Interact(session.checkpoints.interactor));
-            Assert.AreEqual(1, session.State.OwnedItems.Count(value => value == "suitcase"));
+            session.CompleteTransition(WorldMode.Room);
+            yield return AdultSuitcaseTestFlow.OpenRoomCase(session);
+            Assert.IsFalse(pickupProp.Interact(session.checkpoints.interactor), "An open empty case must request files.");
+            Assert.IsFalse(owner.IsCollected); Assert.IsFalse(pickup.IsPacked);
+            AssertOneStoredCase();
             session.CompleteTransition(WorldMode.Side); Assert.IsFalse(owner.TryDeploy());
-            AssertOneStoredCase(); CollectDocuments(); session.CompleteTransition(WorldMode.Side);
+            session.CompleteTransition(WorldMode.Room);
+            Assert.AreEqual(AdultSuitcasePickup.PackingPhase.Open, pickup.Phase, "An idle open case survives mirror visits.");
+            yield return AdultSuitcaseTestFlow.PackOpenCase(session, true);
+            session.CompleteTransition(WorldMode.Side);
             Assert.IsTrue(owner.TryDeploy()); Assert.IsTrue(bag.IsFilled);
             Assert.IsTrue(bag.solid.isTrigger); Assert.IsFalse(bag.weight.ContributesWeight);
-            owner.CancelHolding(); AssertOneStoredCase();
-            yield return null;
+            owner.CancelHolding(); AssertOneStoredCase(); yield return null;
         }
-
         [UnityTest] public IEnumerator FreshPreviewReturnsToInventoryOnCancelRoomReturnResetAndRespawn()
         {
-            CollectAndEnterSide();
+            yield return CollectAndEnterSide();
             for (int action = 0; action < 4; action++)
             {
                 Assert.IsTrue(owner.TryDeploy()); Assert.AreSame(bag, owner.Held);
@@ -144,7 +142,7 @@ namespace MirrorOfLife.Tests
 
         [UnityTest] public IEnumerator PlacedCaseSurvivesRoomAndRespawnThenRecallsFromBeyondItsOpenDoor()
         {
-            CollectAndEnterSide(); var plate = PlaceOnFirstButton(); yield return null;
+            yield return CollectAndEnterSide(); var plate = PlaceOnFirstButton(); yield return null;
             Vector3 placed = bag.transform.position;
             Assert.IsTrue(owner.TryLift(bag));
             Assert.IsTrue(owner.TryMoveTo(placed + Vector3.up));
@@ -176,7 +174,7 @@ namespace MirrorOfLife.Tests
 
         [UnityTest] public IEnumerator ACaseForcedBelowTheWorldReturnsToTheSameInventoryInstance()
         {
-            CollectAndEnterSide(); PlaceOnFirstButton(); yield return null;
+            yield return CollectAndEnterSide(); PlaceOnFirstButton(); yield return null;
             bag.transform.position = new Vector3(196, session.tuning.outOfBoundsY - 2f, PlaneZ);
             Physics.SyncTransforms(); bag.TickGravity(Step);
             AssertOneStoredCase(); Assert.IsTrue(owner.IsCollected); Assert.IsTrue(session.State.CanUse("suitcase"));
@@ -186,7 +184,7 @@ namespace MirrorOfLife.Tests
 
         [UnityTest] public IEnumerator RealVDoesNotLeakIntoInteractConfirmOrResetShortcutsInTheSameFrame()
         {
-            CollectAndEnterSide();
+            yield return CollectAndEnterSide();
             keyboard = InputSystem.AddDevice<Keyboard>(); mouse = InputSystem.AddDevice<Mouse>();
             requestedKeys = new Key[0]; mouseButtons = 0; inputFrames = 0;
             InputSystem.onBeforeUpdate += PushInput; InputSystem.onAfterUpdate += SelectInput;

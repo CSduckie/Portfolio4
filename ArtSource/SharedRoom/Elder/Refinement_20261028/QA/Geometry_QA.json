@@ -1,0 +1,360 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "All738 existing objects retained; old mesh/UV/modifier/material fingerprints unchanged",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "All old object world transforms are exactly one canonical rigid delta",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Original Blender source,template and old exports byte-identical",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Original Elder source has no animated objects; no motion was accidentally frozen",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Static export contains685nodes649meshes",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Preview mirror is not duplicated into static export",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Ceiling renders by default",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Floor top canonicalY=.015",
+      "passed": true,
+      "data": {
+        "min": [
+          -4.904551029205322,
+          -6.112051010131836,
+          -0.047999996691942215
+        ],
+        "max": [
+          4.904551029205322,
+          6.112051486968994,
+          0.014999999664723873
+        ]
+      }
+    },
+    {
+      "check": "Roof bottom canonicalY=4.72425",
+      "passed": true,
+      "data": {
+        "min": [
+          -5.244751453399658,
+          -6.347250938415527,
+          4.724249362945557
+        ],
+        "max": [
+          5.139751434326172,
+          6.3472514152526855,
+          4.892249584197998
+        ]
+      }
+    },
+    {
+      "check": "Mirror exact6.72×3.70 metres",
+      "passed": true,
+      "data": {
+        "min": [
+          4.663249969482422,
+          -3.8100006580352783,
+          0.16500002145767212
+        ],
+        "max": [
+          4.663249969482422,
+          2.909999370574951,
+          3.865000009536743
+        ]
+      }
+    },
+    {
+      "check": "Mirror center matches template",
+      "passed": true,
+      "data": {
+        "min": [
+          4.663249969482422,
+          -3.8100006580352783,
+          0.16500002145767212
+        ],
+        "max": [
+          4.663249969482422,
+          2.909999370574951,
+          3.865000009536743
+        ]
+      }
+    },
+    {
+      "check": "Approved enlarged white desk retained",
+      "passed": true,
+      "data": {
+        "min": [
+          -4.728111267089844,
+          -4.115359783172607,
+          0.7449999451637268
+        ],
+        "max": [
+          -3.545389413833618,
+          -1.0846396684646606,
+          0.8149999976158142
+        ]
+      }
+    },
+    {
+      "check": "Single-computer desk dimensions retained",
+      "passed": true,
+      "data": {
+        "min": [
+          2.5532500743865967,
+          5.214999198913574,
+          0.7462499737739563
+        ],
+        "max": [
+          4.803250312805176,
+          6.0149993896484375,
+          0.7950000166893005
+        ]
+      }
+    },
+    {
+      "check": "Wheelchair and rocking rails touch canonical finished floor",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Later-approved rockingchair retained; old recliner not restored",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Elder still has a single computer display",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "New cloth has no functional/collider component",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Throw and tassels remain off floor",
+      "passed": true,
+      "data": {
+        "min": [
+          3.252908945083618,
+          -5.355431079864502,
+          0.27666574716567993
+        ],
+        "max": [
+          3.633629560470581,
+          -4.979928493499756,
+          0.7704413533210754
+        ]
+      }
+    },
+    {
+      "check": "Knitted throw clears chair wood/cushion without mesh penetration",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Every prior collider declaration retained",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Spawn has conservative.30m-radius standing clearance",
+      "passed": true,
+      "data": [
+        -0.036749839782714844,
+        -4.299999713897705
+      ]
+    },
+    {
+      "check": "Standing+walk route _Room3D/ElderSupplies/ProjectionBlock_Long",
+      "passed": true,
+      "data": {
+        "x": -2.6572811603546143,
+        "z": -3.1326422691345215
+      }
+    },
+    {
+      "check": "Standing+walk route _Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "passed": true,
+      "data": {
+        "x": -2.657280921936035,
+        "z": -1.582641839981079
+      }
+    },
+    {
+      "check": "Standing+walk route _Room3D/ElderSupplies/BookAnnotations",
+      "passed": true,
+      "data": {
+        "x": -2.036749839782715,
+        "z": -3.6000001430511475
+      }
+    },
+    {
+      "check": "Standing+walk route _Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "passed": true,
+      "data": {
+        "x": -1.0367498397827148,
+        "z": -4.25
+      }
+    },
+    {
+      "check": "Standing+walk route MirrorNear",
+      "passed": true,
+      "data": {
+        "x": 3.96325,
+        "z": -0.45
+      }
+    },
+    {
+      "check": "Standing+walk route MirrorReturn",
+      "passed": true,
+      "data": {
+        "x": 0.86325,
+        "z": -0.45
+      }
+    },
+    {
+      "check": "Standing+walk route RockingChairViewing",
+      "passed": true,
+      "data": {
+        "x": 3.26325,
+        "z": -3.75
+      }
+    },
+    {
+      "check": "Standing+walk route WheelchairViewing",
+      "passed": true,
+      "data": {
+        "x": -0.33675,
+        "z": 4.05
+      }
+    },
+    {
+      "check": "Standing+walk route ComputerViewing",
+      "passed": true,
+      "data": {
+        "x": 2.7632501125335693,
+        "z": 3.549999952316284
+      }
+    },
+    {
+      "check": "Reserved area clear: mirror",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Reserved area clear: central_approach",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Reserved area clear: door_approach",
+      "passed": true,
+      "data": []
+    },
+    {
+      "check": "Interaction ray reaches original collider first: _Room3D/ElderSupplies/ProjectionBlock_Long",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.6370531732111682,
+        "furnitureHit": "WritingDesk_Top",
+        "furnitureDistance": 1.8889074325561523
+      }
+    },
+    {
+      "check": "Projection block supported after canonical root rotation: _Room3D/ElderSupplies/ProjectionBlock_Long",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Interaction ray reaches original collider first: _Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.63705307081563,
+        "furnitureHit": "WritingDesk_Top",
+        "furnitureDistance": 1.8889071941375732
+      }
+    },
+    {
+      "check": "Projection block supported after canonical root rotation: _Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Interaction ray reaches original collider first: _Room3D/ElderSupplies/BookAnnotations",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.8735082747665979,
+        "furnitureHit": "Elder_Reuse_Child_GameCabinet_Body",
+        "furnitureDistance": 2.1076972484588623
+      }
+    },
+    {
+      "check": "Interaction ray reaches original collider first: _Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "passed": true,
+      "data": {
+        "targetDistance": 1.6115041574788578,
+        "furnitureHit": null,
+        "furnitureDistance": null
+      }
+    },
+    {
+      "check": "Functional local asset byte-identical: BookAnnotations_Mesh.json",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Functional local asset byte-identical: InheritedBat_WalkingSupport_Mesh.json",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Functional local asset byte-identical: Models/BookAnnotations.fbx",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Functional local asset byte-identical: Models/InheritedBat_WalkingSupport.fbx",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Functional local asset byte-identical: Furniture_Animations.json",
+      "passed": true,
+      "data": null
+    },
+    {
+      "check": "Fresh template shell/mirror meshes match canonical bounds and geometry",
+      "passed": true,
+      "data": {
+        "meshCount": 75,
+        "errors": []
+      }
+    }
+  ],
+  "count": 45,
+  "reachableWalkCells": 7298,
+  "meshColliderCount": 184,
+  "scope": "Blender geometry/source/template/files only. No Unity execution claimed."
+}

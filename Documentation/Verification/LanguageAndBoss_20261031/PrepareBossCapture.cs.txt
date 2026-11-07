@@ -1,0 +1,18 @@
+if(!Application.isPlaying)throw new System.Exception("Play required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();
+Application.runInBackground=true;s.enabled=false;s.side.enabled=false;s.room.enabled=false;
+if(s.sideInteractor!=null)s.sideInteractor.enabled=false;if(s.checkpoints.interactor!=null)s.checkpoints.interactor.enabled=false;
+s.CompleteTransition(MirrorOfLife.WorldMode.Side);s.State.Acquire("lighter");
+s.side.Teleport(new Vector3(b.transform.position.x-1.05f,b.transform.position.y,b.transform.position.z));
+for(int i=0;i<12&&!s.side.Grounded;i++)s.side.Tick(0,false,.02f);
+var visual=s.side.GetComponent<MirrorOfLife.SideCharacterVisual>();if(visual!=null)visual.FaceWorldDirection(1);
+MirrorOfLife.GameLanguage.SetEnglish(false);
+var rig=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.CinemachineRig>();if(rig!=null)rig.enabled=false;
+var brain=s.sideCamera.GetComponent<Unity.Cinemachine.CinemachineBrain>();if(brain!=null)brain.enabled=false;
+if(s.presentation!=null)s.presentation.enabled=false;
+s.sideCamera.orthographicSize=2.25f;
+s.sideCamera.transform.SetPositionAndRotation(new Vector3(b.transform.position.x+.65f,b.transform.position.y+1.25f,b.transform.position.z-10),Quaternion.identity);
+var gameViewType=typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");if(gameViewType!=null)EditorWindow.GetWindow(gameViewType).Focus();
+var toast=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.CheckpointToastHud>();if(toast!=null)toast.Cancel();
+s.Tell("");s.Notify();
+return new{scene=s.gameObject.scene.name,ready=b.CanInteract(s),distance=Vector3.Distance(s.side.transform.position,b.InteractionPosition),english=MirrorOfLife.GameLanguage.IsEnglish};

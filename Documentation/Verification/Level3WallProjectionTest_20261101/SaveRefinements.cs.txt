@@ -1,0 +1,15 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level3WallProjectionTestScene") throw new System.Exception("Wrong scene.");
+var s=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var room=scene.GetRootGameObjects().Single(g=>g.name=="_Room3D");
+var wall=room.transform.Find("Mirror_WallProjection_Test");
+wall.position=new UnityEngine.Vector3(4.745f,wall.position.y,wall.position.z);
+UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(wall);
+s.room.transform.SetPositionAndRotation(new UnityEngine.Vector3(-1.8f,s.room.transform.position.y,-4.7f),UnityEngine.Quaternion.Euler(0,52,0));
+s.room.view.localRotation=UnityEngine.Quaternion.identity;
+s.roomCamera.transform.SetPositionAndRotation(s.room.view.position,s.room.view.rotation);
+s.presentation.cameraRig.roomVirtualCamera.transform.SetPositionAndRotation(s.room.view.position,s.room.view.rotation);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+return new{scene=scene.name,saved=!scene.isDirty,wallPosition=wall.position.ToString(),spawn=s.room.transform.position.ToString()};

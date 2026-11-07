@@ -1,0 +1,26 @@
+if(!Application.isPlaying)throw new System.Exception("Play required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();
+if(b.IsComplete)throw new System.Exception("Start a fresh play session before recording");
+string folder="E:/Portfolio4/Documentation/Verification/LanguageAndBoss_20261031/Frames/";System.IO.Directory.CreateDirectory(folder);
+string receipt="E:/Portfolio4/Documentation/Verification/LanguageAndBoss_20261031/Recording.json";
+var frames=new System.Collections.Generic.List<object>();
+var keyboard=UnityEngine.InputSystem.Keyboard.current;
+if(keyboard==null)keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
+bool pressed=false,released=false,interacted=false,englishObserved=false;bool complete=false,clockStarted=false;
+float start=Time.unscaledTime,next=0;int index=0,lastFrame=-1;double wallStart=EditorApplication.timeSinceStartup;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+System.Action<string> finish=error=>{if(complete)return;complete=true;EditorApplication.update-=tick;System.IO.File.WriteAllText(receipt,Newtonsoft.Json.JsonConvert.SerializeObject(new{complete=error==null,error=error,englishKeyObserved=englishObserved,interactionAccepted=interacted,puzzleComplete=b!=null&&b.IsComplete,lighterRetained=s!=null&&s.State.CanUse("lighter"),frames=frames},Newtonsoft.Json.Formatting.Indented));};
+tick=()=>{try{
+ if(!EditorApplication.isPlaying||s==null){finish("Play ended");return;}
+ if(EditorApplication.timeSinceStartup-wallStart>70){finish("Capture timed out");return;}
+ if(!clockStarted){start=Time.unscaledTime;clockStarted=true;}
+ float elapsed=Time.unscaledTime-start;
+ if(!pressed&&elapsed>=1.1f){UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(UnityEngine.InputSystem.Key.F10));pressed=true;}
+ if(pressed&&!released&&elapsed>=1.4f){UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());released=true;}
+ if(released&&MirrorOfLife.GameLanguage.IsEnglish)englishObserved=true;
+ if(!interacted&&elapsed>=2.4f){interacted=b.TryInteract(s);if(!interacted){finish("Boss interaction rejected");return;}}
+ if(elapsed>=11.5f){finish(null);return;}
+ if(elapsed>=next&&Time.frameCount!=lastFrame){string path=folder+index.ToString("D4")+".png";ScreenCapture.CaptureScreenshot(path);frames.Add(new{file=path,time=elapsed,frame=Time.frameCount,english=MirrorOfLife.GameLanguage.IsEnglish,bossPosition=new[]{b.transform.position.x,b.transform.position.y,b.transform.position.z}});index++;lastFrame=Time.frameCount;next=elapsed+.10f;}
+}catch(System.Exception ex){finish(ex.ToString());}};
+EditorApplication.update+=tick;
+return new{started=true,receipt=receipt,seconds=11.5f};

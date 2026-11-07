@@ -1,0 +1,20 @@
+已知问题：作者地形变化后的鼠标台阶路线（待确认关卡解法）
+
+状态：未解决，已保留失败，未改地形/Slot_0/鼠标玩法/失败测试。
+8项正式路线回归为7通过、1失败；失败用例：
+MirrorOfLife.Tests.AdultRoutePlayTests.MouseStairAndLowerMouseStepProvideReachableLandings
+失败点：MoveBlock("MouseBlock_02") 最后放置(246,1.61,40)时 PreviewValid=false。
+
+原因证据：本轮开始前的新作者基线已把 MouseStair_HighBase 左缘从246.55000076改到246.03922435。原0.95宽积木目标X范围245.525..246.475，因此与高台重叠约0.435776米；主线程MCP实测最后下降/落点确实命中该原高台，前段搬移clear。新门/过梁/新增背景不在这段轨迹内。
+Upper_Base_Right顶面约-0.000075，不是此次目标底1.01处的直接阻挡。
+
+Slot_0仍保留原(246,1.61,40)，现在无效；但暂不能只平移slot到245.5然后改测试。该点箱体X=245.025..245.975，覆盖原第一台阶落脚点245.25/Y1；从地面跳箱顶2.21也超过成人1.4跳高。需要完整、稳定的实际到达路径后才能决定机关作者设置。不得使用传送到箱顶、弱化落点断言或恢复旧地形来掩盖问题。
+未获新的地图改动请求，因此本轮保持此处数据及测试不变。正常门/背景的ProtectionAudit.json仍独立通过；不能将整体路线称为8/8或完整通关。
+
+不可覆盖证据：
+- MouseStair_KnownFailure_8Tests.xml（原Unity_Results.xml字节副本，SHA256 3f1e3cc6eedda064abbc56f42fcd61e5c8b533a407807721052dacea2bf35b11）
+- KnownIssue_MouseStair_Data.json（失败栈、原/新姿态、实际Collider、slot和计算范围；引用两份原始快照及SHA）
+- MouseStair_Analysis.txt（完整几何分析）
+- Before/Core_Baseline.json（本轮作者基线，门和背景接入前）
+
+本文件由只读离线检查生成；没有调用Unity或修改Assets。

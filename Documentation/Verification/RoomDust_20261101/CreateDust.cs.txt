@@ -1,0 +1,156 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (activeScene.isDirty) throw new System.Exception("Preserve unsaved scene edits before integration.");
+var tags = new UnityEditor.SerializedObject(UnityEditor.AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+var layers = tags.FindProperty("layers");
+int layer = UnityEngine.LayerMask.NameToLayer("RoomAtmosphere");
+if (layer < 0)
+{
+    for (int i = 9; i < 32; i++) if (string.IsNullOrEmpty(layers.GetArrayElementAtIndex(i).stringValue)) { layer = i; break; }
+    if (layer < 0) throw new System.Exception("No free dust layer.");
+    layers.GetArrayElementAtIndex(layer).stringValue = "RoomAtmosphere";
+    tags.ApplyModifiedPropertiesWithoutUndo();
+}
+string materialFolder = "Assets/_MirrorOfLife/Materials/VFX";
+string prefabFolder = "Assets/_MirrorOfLife/Prefabs/VFX";
+System.IO.Directory.CreateDirectory(materialFolder);
+System.IO.Directory.CreateDirectory(prefabFolder);
+UnityEditor.AssetDatabase.Refresh();
+string materialPath = materialFolder + "/M_RoomAmbientDust.mat";
+var material = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(materialPath);
+if (material == null)
+{
+    material = new UnityEngine.Material(UnityEngine.Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+    UnityEditor.AssetDatabase.CreateAsset(material, materialPath);
+}
+material.SetTexture("_BaseMap", UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>("Assets/Synty/PolygonGeneric/Textures/FX/Generic_Circle_01.png"));
+material.SetColor("_BaseColor", UnityEngine.Color.white);
+material.SetFloat("_Surface", 1f);
+material.SetFloat("_Blend", 0f);
+material.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+material.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+material.SetFloat("_SrcBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+material.SetFloat("_DstBlendAlpha", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+material.SetFloat("_ZWrite", 0f);
+material.SetFloat("_Cull", 0f);
+material.SetFloat("_AlphaClip", 0f);
+material.SetFloat("_CameraFadingEnabled", 1f);
+material.SetFloat("_CameraNearFadeDistance", .55f);
+material.SetFloat("_CameraFarFadeDistance", 1.15f);
+material.SetVector("_CameraFadeParams", new UnityEngine.Vector4(.55f, 1f / .6f, 0f, 0f));
+material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+material.EnableKeyword("_FADING_ON");
+material.SetOverrideTag("RenderType", "Transparent");
+material.renderQueue = 3000;
+UnityEditor.EditorUtility.SetDirty(material);
+
+var root = new UnityEngine.GameObject("PF_RoomAmbientDust");
+root.layer = layer;
+root.AddComponent<MirrorOfLife.RoomAmbientDust>();
+for (int i = 0; i < 2; i++)
+{
+    bool window = i == 1;
+    var go = new UnityEngine.GameObject(window ? "Window_Dust" : "Ambient_Dust");
+    go.layer = layer;
+    go.transform.SetParent(root.transform, false);
+    go.transform.localPosition = window ? new UnityEngine.Vector3(-3.05f, 2.05f, 3.55f) : new UnityEngine.Vector3(0f, 2.15f, 0f);
+    var ps = go.AddComponent<UnityEngine.ParticleSystem>();
+    ps.Stop(true, UnityEngine.ParticleSystemStopBehavior.StopEmittingAndClear);
+    ps.useAutoRandomSeed = false;
+    ps.randomSeed = (uint)(window ? 2071 : 1033);
+    var main = ps.main;
+    main.duration = 25f;
+    main.loop = true;
+    main.prewarm = true;
+    main.playOnAwake = true;
+    main.startLifetime = new UnityEngine.ParticleSystem.MinMaxCurve(20f, 30f);
+    main.startSpeed = 0f;
+    main.startSize = new UnityEngine.ParticleSystem.MinMaxCurve(window ? .008f : .005f, window ? .019f : .013f);
+    main.startColor = new UnityEngine.ParticleSystem.MinMaxGradient(new UnityEngine.Color(1f,.94f,.83f,window ? .25f : .12f),new UnityEngine.Color(1f,.98f,.91f,window ? .42f : .24f));
+    main.simulationSpace = UnityEngine.ParticleSystemSimulationSpace.World;
+    main.gravityModifier = 0f;
+    main.maxParticles = window ? 140 : 180;
+    main.cullingMode = UnityEngine.ParticleSystemCullingMode.AlwaysSimulate;
+    var emission = ps.emission;
+    emission.rateOverTime = window ? 4f : 6f;
+    var shape = ps.shape;
+    shape.enabled = true;
+    shape.shapeType = UnityEngine.ParticleSystemShapeType.Box;
+    shape.scale = window ? new UnityEngine.Vector3(2.7f, 2f, 3f) : new UnityEngine.Vector3(8.3f, 2.8f, 10.3f);
+    var velocity = ps.velocityOverLifetime;
+    velocity.enabled = true;
+    velocity.space = UnityEngine.ParticleSystemSimulationSpace.World;
+    velocity.x = new UnityEngine.ParticleSystem.MinMaxCurve(-.006f,.018f);
+    velocity.y = new UnityEngine.ParticleSystem.MinMaxCurve(-.008f,.014f);
+    velocity.z = new UnityEngine.ParticleSystem.MinMaxCurve(-.01f,.008f);
+    var noise = ps.noise;
+    noise.enabled = true;
+    noise.strength = .022f;
+    noise.frequency = .16f;
+    noise.scrollSpeed = .025f;
+    noise.damping = true;
+    noise.quality = UnityEngine.ParticleSystemNoiseQuality.Low;
+    var colors = ps.colorOverLifetime;
+    colors.enabled = true;
+    var fade = new UnityEngine.Gradient();
+    fade.SetKeys(new [] {new UnityEngine.GradientColorKey(UnityEngine.Color.white,0f),new UnityEngine.GradientColorKey(UnityEngine.Color.white,1f)},
+        new [] {new UnityEngine.GradientAlphaKey(0f,0f),new UnityEngine.GradientAlphaKey(1f,.15f),new UnityEngine.GradientAlphaKey(1f,.7f),new UnityEngine.GradientAlphaKey(0f,1f)});
+    colors.color = fade;
+    var renderer = ps.GetComponent<UnityEngine.ParticleSystemRenderer>();
+    renderer.sharedMaterial = material;
+    renderer.renderMode = UnityEngine.ParticleSystemRenderMode.Billboard;
+    renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    renderer.receiveShadows = false;
+    renderer.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+    renderer.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+    renderer.maxParticleSize = .008f;
+    renderer.sortMode = UnityEngine.ParticleSystemSortMode.Distance;
+}
+string prefabPath = prefabFolder + "/PF_RoomAmbientDust.prefab";
+var prefab = UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+UnityEngine.Object.DestroyImmediate(root);
+var report = new System.Collections.Generic.List<object>();
+string[] sceneNames = {"Level1TestScene","Level02","Level03","Level04"};
+foreach (string name in sceneNames)
+{
+    string path = "Assets/_MirrorOfLife/Scenes/Prototype/" + name + ".unity";
+    var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+    bool opened = !scene.IsValid() || !scene.isLoaded;
+    if (opened) scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    if (scene.isDirty) throw new System.Exception("Unsaved scene: " + name);
+    var sceneRoots = scene.GetRootGameObjects();
+    var room = sceneRoots.FirstOrDefault(g=>g.name == "_Room3D");
+    var session = sceneRoots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).FirstOrDefault();
+    if (room == null || session == null) throw new System.Exception("Missing room/session: " + name);
+    var existing = room.transform.Find("Room_AmbientDust");
+    if (existing != null) throw new System.Exception("Dust already exists: " + name);
+    var instance = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, room.transform);
+    instance.name = "Room_AmbientDust";
+    instance.transform.localPosition = UnityEngine.Vector3.zero;
+    var controller = instance.GetComponent<MirrorOfLife.RoomAmbientDust>();
+    controller.session = session;
+    UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(controller);
+    var tint = name == "Level02" ? new UnityEngine.Color(.95f,.98f,1f) : name == "Level03" ? new UnityEngine.Color(1f,.90f,.76f) : new UnityEngine.Color(1f,.96f,.86f);
+    foreach (var ps in instance.GetComponentsInChildren<UnityEngine.ParticleSystem>())
+    {
+        var main = ps.main;
+        bool window = ps.name == "Window_Dust";
+        var low = tint; low.a = window ? .25f : .12f;
+        var high = UnityEngine.Color.Lerp(tint,UnityEngine.Color.white,.4f); high.a = window ? .42f : .24f;
+        main.startColor = new UnityEngine.ParticleSystem.MinMaxGradient(low, high);
+        UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(ps);
+    }
+    session.roomCamera.cullingMask |= 1 << layer;
+    session.sideCamera.cullingMask &= ~(1 << layer);
+    session.mirrorCamera.cullingMask &= ~(1 << layer);
+    UnityEditor.EditorUtility.SetDirty(session.roomCamera);
+    UnityEditor.EditorUtility.SetDirty(session.sideCamera);
+    UnityEditor.EditorUtility.SetDirty(session.mirrorCamera);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+    report.Add(new { scene=name, emitters=instance.GetComponentsInChildren<UnityEngine.ParticleSystem>().Length, roomMask=session.roomCamera.cullingMask, sideMask=session.sideCamera.cullingMask, mirrorMask=session.mirrorCamera.cullingMask });
+    if (opened) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(activeScene);
+UnityEditor.AssetDatabase.SaveAssets();
+return new { prefab=prefabPath, material=materialPath, layer=layer, scenes=report };

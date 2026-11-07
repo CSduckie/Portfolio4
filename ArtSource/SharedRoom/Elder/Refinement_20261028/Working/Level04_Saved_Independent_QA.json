@@ -1,0 +1,729 @@
+{
+  "status": "PASS_WITH_SERIALIZATION_DEFAULTS",
+  "checks": {
+    "allOriginalYAMLBlocksPresent": true,
+    "onlyReviewedArtEditsAndVerifiedDefaultSerialization": true,
+    "allOriginal2DSerializedFieldsIdentical": true,
+    "actualMirrorSurfaceAllBlocksByteIdentical": true,
+    "fourOriginalBodyTransformsByteIdentical": true,
+    "originalObjectNamesComponentIdentitiesAndLayersUnchanged": true,
+    "onlyTwoNewSceneBlocksForPrefabInstance": true,
+    "nullBookAndCaneHomesRemainZero": true
+  },
+  "beforeSHA256": "94f0f4a335c3bfb23b6b7a255079505f4e923fb19a2c0067c7f034c84966f300",
+  "afterSHA256": "918061037c4d6304a24225da4b34de983105a13be4bca8146b4aad6598da30d8",
+  "originalYAMLBlocks": 897,
+  "newYAMLBlocks": 899,
+  "originalRawChangedBlocks": 75,
+  "reviewedArtChangedFields": [
+    {
+      "id": 64956647,
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport/Body",
+      "class": 23,
+      "field": "m_Materials",
+      "before": "\n  - {fileID: 2100000, guid: 6b85816b5caa6474197aab35faa051dc, type: 2}",
+      "after": "\n  - {fileID: 2100000, guid: 4123bf3edaf20f04c988697336e406c5, type: 2}\n  - {fileID: 2100000, guid: 96bcee8acbd6674478cbc45595023a01, type: 2}\n  - {fileID: 2100000, guid: bd3be09af3acf2043a658b9fa950ca6a, type: 2}\n  - {fileID: 2100000, guid: 4016fff1ad7abc84aaf6a216542a785e, type: 2}\n  - {fileID: 2100000, guid: 6d4996bc34ecc01428f4b7b796f7c7aa, type: 2}"
+    },
+    {
+      "id": 64956648,
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport/Body",
+      "class": 33,
+      "field": "m_Mesh",
+      "before": " {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}",
+      "after": " {fileID: 4300000, guid: a9e7be25dc77c0f4197f173a02d1a35c, type: 2}"
+    },
+    {
+      "id": 366380755,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Long",
+      "class": 4,
+      "field": "m_LocalPosition",
+      "before": " {x: -5.45, y: 1.48, z: 1.8}",
+      "after": " {x: -4.207281, y: 0.875, z: -3.132642}"
+    },
+    {
+      "id": 366380755,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Long",
+      "class": 4,
+      "field": "m_LocalRotation",
+      "before": " {x: 0, y: 0, z: 0, w: 1}",
+      "after": " {x: -0, y: 0.7071068, z: -0, w: 0.7071068}"
+    },
+    {
+      "id": 366380759,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Long",
+      "class": 114,
+      "field": "homePosition",
+      "before": " {x: -5.45, y: 1.48, z: 1.8}",
+      "after": " {x: -4.207281, y: 0.875, z: -3.132642}"
+    },
+    {
+      "id": 508572414,
+      "path": "_Room3D/ElderSupplies/BookAnnotations",
+      "class": 4,
+      "field": "m_LocalPosition",
+      "before": " {x: 5.7, y: 1.47, z: 1.85}",
+      "after": " {x: -2.0367498, y: 0.865, z: -5.3999996}"
+    },
+    {
+      "id": 508572414,
+      "path": "_Room3D/ElderSupplies/BookAnnotations",
+      "class": 4,
+      "field": "m_LocalRotation",
+      "before": " {x: 0, y: 0, z: 0, w: 1}",
+      "after": " {x: -0, y: 0.7071068, z: -0, w: 0.7071068}"
+    },
+    {
+      "id": 572444251,
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "class": 4,
+      "field": "m_LocalPosition",
+      "before": " {x: 4.75, y: 1.65, z: 1.85}",
+      "after": " {x: -0.9867499, y: 0.41, z: -5.3999996}"
+    },
+    {
+      "id": 572444251,
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "class": 4,
+      "field": "m_LocalRotation",
+      "before": " {x: 0, y: 0, z: 0, w: 1}",
+      "after": " {x: -0, y: 0.7071068, z: -0, w: 0.7071068}"
+    },
+    {
+      "id": 801005000,
+      "path": "_Room3D/AgeTitle",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 872065084,
+      "path": "_Room3D/ElderSupplies/BookAnnotations/Body",
+      "class": 23,
+      "field": "m_Materials",
+      "before": "\n  - {fileID: 2100000, guid: 376e4f931ba22e040b870f5b0ff47d59, type: 2}",
+      "after": "\n  - {fileID: 2100000, guid: 5833b3af0a6e95a47b9593c41e47e029, type: 2}\n  - {fileID: 2100000, guid: 47c337576f7208c46a38b2f248d7ccc4, type: 2}\n  - {fileID: 2100000, guid: 156c30d411a45f5498806ec7d5e46864, type: 2}\n  - {fileID: 2100000, guid: f6ce9703538f0a1409c84f463ad60c73, type: 2}\n  - {fileID: 2100000, guid: 921db90fc5efa224a8786674d9c60e3e, type: 2}"
+    },
+    {
+      "id": 872065085,
+      "path": "_Room3D/ElderSupplies/BookAnnotations/Body",
+      "class": 33,
+      "field": "m_Mesh",
+      "before": " {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}",
+      "after": " {fileID: 4300000, guid: 85fda9a09e2837f44aa622f78ff9f254, type: 2}"
+    },
+    {
+      "id": 1037388847,
+      "path": "_Room3D/ElderSupplies/ElderSuppliesLabel",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1063549948,
+      "path": "_Room3D/StateLabel",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1071285649,
+      "path": "_Room3D",
+      "class": 4,
+      "field": "m_Children",
+      "before": "\n  - {fileID: 177123913562217803}\n  - {fileID: 4478488665740845518}\n  - {fileID: 4478488665504184053}\n  - {fileID: 4478488666001646287}\n  - {fileID: 4478488666818639447}\n  - {fileID: 4478488667190884508}\n  - {fileID: 4478488665291158634}\n  - {fileID: 4478488665296000246}\n  - {fileID: 801005001}\n  - {fileID: 4478488665906656856}\n  - {fileID: 4478488665462290719}\n  - {fileID: 4478488665835421624}\n  - {fileID: 4478488666358959000}\n  - {fileID: 4478488665720135174}\n  - {fileID: 4478488667090247141}\n  - {fileID: 2027096533}\n  - {fileID: 4478488665181781688}\n  - {fileID: 1063549946}\n  - {fileID: 674854432}\n  - {fileID: 817058526}\n  - {fileID: 1858271598}\n  - {fileID: 1208871818}\n  - {fileID: 3160328343413584437}\n  - {fileID: 447682192}\n  - {fileID: 1153636700}",
+      "after": "\n  - {fileID: 177123913562217803}\n  - {fileID: 4478488665740845518}\n  - {fileID: 4478488665504184053}\n  - {fileID: 4478488666001646287}\n  - {fileID: 4478488666818639447}\n  - {fileID: 4478488667190884508}\n  - {fileID: 4478488665291158634}\n  - {fileID: 4478488665296000246}\n  - {fileID: 801005001}\n  - {fileID: 4478488665906656856}\n  - {fileID: 4478488665462290719}\n  - {fileID: 4478488665835421624}\n  - {fileID: 4478488666358959000}\n  - {fileID: 4478488665720135174}\n  - {fileID: 4478488667090247141}\n  - {fileID: 2027096533}\n  - {fileID: 4478488665181781688}\n  - {fileID: 1063549946}\n  - {fileID: 674854432}\n  - {fileID: 817058526}\n  - {fileID: 1858271598}\n  - {fileID: 1208871818}\n  - {fileID: 3160328343413584437}\n  - {fileID: 447682192}\n  - {fileID: 1153636700}\n  - {fileID: 1045841295}"
+    },
+    {
+      "id": 1527305035,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Long/Body",
+      "class": 23,
+      "field": "m_Materials",
+      "before": "\n  - {fileID: 2100000, guid: 376e4f931ba22e040b870f5b0ff47d59, type: 2}",
+      "after": "\n  - {fileID: 2100000, guid: 3487df5da76102149bac19073de6715a, type: 2}"
+    },
+    {
+      "id": 1634070198,
+      "path": "_Room3D/ElderSupplies/ElderProjectionDesk",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1634070199,
+      "path": "_Room3D/ElderSupplies/ElderProjectionDesk",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1749638969,
+      "path": "_Room3D/ElderSupplies/ProjectionInstructions",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1857623654,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Longer/Body",
+      "class": 23,
+      "field": "m_Materials",
+      "before": "\n  - {fileID: 2100000, guid: 6b85816b5caa6474197aab35faa051dc, type: 2}",
+      "after": "\n  - {fileID: 2100000, guid: 6897cd1ed90fe0c4abc731803f7b0d1d, type: 2}"
+    },
+    {
+      "id": 2027096535,
+      "path": "_Room3D/DeskLabel",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 2031784884,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "class": 4,
+      "field": "m_LocalPosition",
+      "before": " {x: -3.9, y: 1.48, z: 1.8}",
+      "after": " {x: -4.2072806, y: 0.875, z: -1.5826418}"
+    },
+    {
+      "id": 2031784884,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "class": 4,
+      "field": "m_LocalRotation",
+      "before": " {x: 0, y: 0, z: 0, w: 1}",
+      "after": " {x: -0, y: 0.7071068, z: -0, w: 0.7071068}"
+    },
+    {
+      "id": 2031784888,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "class": 114,
+      "field": "homePosition",
+      "before": " {x: -3.9, y: 1.48, z: 1.8}",
+      "after": " {x: -4.2072806, y: 0.875, z: -1.5826418}"
+    },
+    {
+      "id": 177123913562217803,
+      "path": "_Room3D/Explorer_Room",
+      "class": 4,
+      "field": "m_LocalPosition",
+      "before": " {x: 0, y: 0.05, z: -2.25}",
+      "after": " {x: -0.03674984, y: 0.065, z: -4.2999997}"
+    },
+    {
+      "id": 177123913562217803,
+      "path": "_Room3D/Explorer_Room",
+      "class": 4,
+      "field": "m_LocalRotation",
+      "before": " {x: 0, y: 0, z: 0, w: 1}",
+      "after": " {x: -0, y: 0.7071068, z: -0, w: 0.7071068}"
+    },
+    {
+      "id": 952803437786247026,
+      "path": "_Room3D/FloorMirror/BaseRail",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 969601347579109347,
+      "path": "_Room3D/FloorMirror/Foot_Left",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878765672283120,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_0",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878765741488429,
+      "path": "_Room3D/FloorGuide_4",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878765755765107,
+      "path": "_Room3D/FloorGuide_0",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878765827135635,
+      "path": "_Room3D/FloorGuide_2",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878765995787748,
+      "path": "_Room3D/Wall_Back",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878766117153016,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_2",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878766210812105,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_4",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878766278957459,
+      "path": "_Room3D/Desk_State",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878766365930461,
+      "path": "_Room3D/AgeAccent",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878766371296065,
+      "path": "_Room3D/Wall_Front",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878766536203828,
+      "path": "_Room3D/FloorGuide_1",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878766722339196,
+      "path": "_Room3D/Wall_Left",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878766987606734,
+      "path": "_Room3D/Desk_LinkedObjects",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878767036972959,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_1",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878767222513591,
+      "path": "_Room3D/Wall_Right",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878767449926835,
+      "path": "_Room3D/FloorGuide_3",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 1263878767511329533,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_3",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 2629238111868969497,
+      "path": "_Room3D/FloorMirror/MirrorFrame",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3160328343413584437,
+      "path": "_Room3D/FloorMirror",
+      "class": 4,
+      "field": "m_LocalPosition",
+      "before": " {x: 0, y: 0, z: 8.4}",
+      "after": " {x: 4.66325, y: 0.015, z: -0.45}"
+    },
+    {
+      "id": 3160328343413584437,
+      "path": "_Room3D/FloorMirror",
+      "class": 4,
+      "field": "m_LocalRotation",
+      "before": " {x: -0, y: -0, z: -0, w: 1}",
+      "after": " {x: -0, y: 0.7071068, z: -0, w: 0.7071068}"
+    },
+    {
+      "id": 3889254486828015046,
+      "path": "_Room3D/FloorGuide_2",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254486890992678,
+      "path": "_Room3D/FloorGuide_0",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487006477432,
+      "path": "_Room3D/FloorGuide_4",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487075684005,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_0",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487115771309,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_2",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487262871729,
+      "path": "_Room3D/Wall_Back",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487362451080,
+      "path": "_Room3D/AgeAccent",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487365981716,
+      "path": "_Room3D/Wall_Front",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487541685446,
+      "path": "_Room3D/Desk_State",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487609888156,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_4",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487805647713,
+      "path": "_Room3D/FloorGuide_1",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254487830598795,
+      "path": "_Room3D/Floor",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254488121775145,
+      "path": "_Room3D/Wall_Left",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254488217197282,
+      "path": "_Room3D/Wall_Right",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254488302090954,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_1",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254488384946075,
+      "path": "_Room3D/Desk_LinkedObjects",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254488450640358,
+      "path": "_Room3D/FloorGuide_3",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3889254488910372776,
+      "path": "_Room3D/Dressing_Elder/MemoryBlock_3",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 3908516968940716909,
+      "path": "_Room3D/FloorMirror/Foot_Right",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 4478488665504184053,
+      "path": "_Room3D/Floor",
+      "class": 4,
+      "field": "m_LocalPosition",
+      "before": " {x: 0, y: -0.25, z: 0}",
+      "after": " {x: 0, y: -0.235, z: 0}"
+    },
+    {
+      "id": 5331653765211701026,
+      "path": "_Room3D/FloorMirror/MirrorLabel",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 6222832727677629953,
+      "path": "_Room3D/FloorMirror/Foot_Left",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 8052654483372250139,
+      "path": "_Room3D/FloorMirror/BaseRail",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 8617671508354916996,
+      "path": "_Room3D/FloorMirror/MirrorFrame",
+      "class": 65,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    },
+    {
+      "id": 9181453837140450889,
+      "path": "_Room3D/FloorMirror/Foot_Right",
+      "class": 23,
+      "field": "m_Enabled",
+      "before": " 1",
+      "after": " 0"
+    }
+  ],
+  "verifiedNewDefaultFields": [
+    {
+      "id": 46852148,
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderFinalDoor",
+      "class": 114,
+      "field": "hingeMotion",
+      "before": null,
+      "after": " {fileID: 0}",
+      "sourceDeclaration": "public LockedDoorHinge hingeMotion;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\World\\LockedDoor.cs"
+    },
+    {
+      "id": 366380756,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Long",
+      "class": 114,
+      "field": "projectionShape",
+      "before": null,
+      "after": " {fileID: 0}",
+      "sourceDeclaration": "public MeshFilter projectionShape;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Projection\\BookProjectionSource.cs"
+    },
+    {
+      "id": 1205014603,
+      "path": "_Room3D/Explorer_Room",
+      "class": 114,
+      "field": "blockDropForwardSpeed",
+      "before": null,
+      "after": " 0.6",
+      "sourceDeclaration": "public float blockDropForwardSpeed = .6f;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Interaction\\RoomInteractor.cs"
+    },
+    {
+      "id": 1205014603,
+      "path": "_Room3D/Explorer_Room",
+      "class": 114,
+      "field": "blockDropBelowEye",
+      "before": null,
+      "after": " 0.55",
+      "sourceDeclaration": "public float blockDropBelowEye = .55f;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Interaction\\RoomInteractor.cs"
+    },
+    {
+      "id": 1205014603,
+      "path": "_Room3D/Explorer_Room",
+      "class": 114,
+      "field": "blockDropDistance",
+      "before": null,
+      "after": " 0.9",
+      "sourceDeclaration": "public float blockDropDistance = .9f;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Interaction\\RoomInteractor.cs"
+    },
+    {
+      "id": 1205014603,
+      "path": "_Room3D/Explorer_Room",
+      "class": 114,
+      "field": "allowBlockDrop",
+      "before": null,
+      "after": " 0",
+      "sourceDeclaration": "public bool allowBlockDrop;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Interaction\\RoomInteractor.cs"
+    },
+    {
+      "id": 2031784885,
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "class": 114,
+      "field": "projectionShape",
+      "before": null,
+      "after": " {fileID: 0}",
+      "sourceDeclaration": "public MeshFilter projectionShape;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Projection\\BookProjectionSource.cs"
+    },
+    {
+      "id": 2782013267044472978,
+      "path": "_Presentation/MirrorTransition",
+      "class": 114,
+      "field": "groundAlignedView",
+      "before": null,
+      "after": " 0",
+      "sourceDeclaration": "public bool groundAlignedView;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Presentation\\MirrorTransition.cs"
+    },
+    {
+      "id": 4725368675738152346,
+      "path": "_Room3D/Explorer_Room",
+      "class": 114,
+      "field": "pushLowBlocksBeforeStep",
+      "before": null,
+      "after": " 0",
+      "sourceDeclaration": "public bool pushLowBlocksBeforeStep;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Player\\RoomMotor.cs"
+    },
+    {
+      "id": 7230124061846645253,
+      "path": "_Systems",
+      "class": 114,
+      "field": "roomPickup",
+      "before": null,
+      "after": " {fileID: 0}",
+      "sourceDeclaration": "public AdultSuitcasePickup roomPickup;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Items\\AdultSuitcaseController.cs"
+    },
+    {
+      "id": 7663630328689203879,
+      "path": "_Systems/MirrorProjection",
+      "class": 114,
+      "field": "blockGeometryScale",
+      "before": null,
+      "after": " 1",
+      "sourceDeclaration": "public float blockGeometryScale = 1f;",
+      "sourceFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scripts\\Runtime\\Projection\\MirrorProjection.cs"
+    }
+  ],
+  "unexpected": [],
+  "missing": [],
+  "twoDBlockCount": 481,
+  "twoDRawChangedBlocks": [
+    {
+      "id": 46852148,
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderFinalDoor"
+    }
+  ],
+  "twoDOriginalFieldsIdentical": true,
+  "rawYAMLByteIdenticalClaim": false,
+  "explanation": "All pre-existing 2D values are identical. Unity save added the current LockedDoor.hingeMotion null default to its 2D component; other verified new defaults occur in original shared/3D scripts. No previous value changed outside explicit 3D art fields.",
+  "scope": "Saved YAML and source declarations read only. This does not substitute for runtime gameplay tests."
+}

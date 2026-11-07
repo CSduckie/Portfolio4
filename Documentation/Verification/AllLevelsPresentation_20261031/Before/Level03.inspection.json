@@ -1,0 +1,1751 @@
+{
+  "scene": "Level03",
+  "dirty": false,
+  "roots": [
+    "_Systems",
+    "_Room3D",
+    "_MirrorWorld",
+    "_Presentation",
+    "_Lighting",
+    "SM_Prop_Cellotape_01",
+    "SM_Prop_Flash_Drive_01",
+    "SM_Prop_Folder_Holder_03",
+    "SM_Prop_Folder_Holder_03 (1)",
+    "SM_Prop_Folder_Holder_03 (2)",
+    "SM_Prop_Modem_03",
+    "SM_Prop_Spaceship_01",
+    "SM_Prop_Stapler_01",
+    "SM_Prop_Photo_04"
+  ],
+  "volumes": [],
+  "cameras": [
+    {
+      "path": "_Room3D/Explorer_Room/Camera_Room",
+      "position": [
+        -2.73675,
+        1.71499991,
+        -0.45
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.0,
+      "fov": 65.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":true,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":-1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/Camera_Side",
+      "position": [
+        186.0,
+        3.2,
+        20.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": true,
+      "orthoSize": 5.6,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":false,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/Camera_MirrorFeed",
+      "position": [
+        186.0,
+        3.2,
+        20.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": true,
+      "orthoSize": 5.6,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":false,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/MirrorTransition/Camera_Transition",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.0,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":true,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":-1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    }
+  ],
+  "floors": [
+    {
+      "path": "_Room3D/Floor",
+      "active": true,
+      "position": [
+        -3.73675,
+        -0.235,
+        -0.45
+      ],
+      "scale": [
+        24.0000076,
+        0.5,
+        21.0000038
+      ],
+      "renderers": [
+        {
+          "min": [
+            -14.2367516,
+            -0.485,
+            -12.4500027
+          ],
+          "max": [
+            6.76325226,
+            0.0150000006,
+            11.5500031
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Floor.mat",
+              "name": "M_Floor",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.139999956,
+                0.199999958,
+                0.24999997,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_0",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        0.5
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            0.3
+          ],
+          "max": [
+            0.03,
+            0.022,
+            0.7
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_1",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        1.95
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            1.75
+          ],
+          "max": [
+            0.03,
+            0.022,
+            2.15
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_2",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        3.4
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            3.2
+          ],
+          "max": [
+            0.03,
+            0.022,
+            3.60000014
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_3",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        4.85000038
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            4.65000057
+          ],
+          "max": [
+            0.03,
+            0.022,
+            5.05
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_4",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        6.3
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            6.10000038
+          ],
+          "max": [
+            0.03,
+            0.022,
+            6.5
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror",
+      "active": true,
+      "position": [
+        4.66325,
+        0.015,
+        -0.45
+      ],
+      "scale": [
+        1.40000021,
+        1.0,
+        1.00000024
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/Adult_CanonicalCoordinateRoot.001/Adult_TemplateShell.001/Floor_Fascia.001",
+      "active": true,
+      "position": [
+        -4.76837158E-07,
+        -0.179249987,
+        1.475215E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.202749,
+            -0.242250741,
+            -6.368246
+          ],
+          "max": [
+            5.202748,
+            -0.116249241,
+            6.368249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Redwood_Edge.mat",
+              "name": "ADULT_Redwood_Edge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.3490196,
+                0.188235253,
+                0.149019569,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/Adult_CanonicalCoordinateRoot.001/Adult_TemplateShell.001/Floor_OakPlanks.001",
+      "active": true,
+      "position": [
+        -4.76837158E-07,
+        -0.000749998668,
+        1.4899997E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -4.904549,
+            -0.0480007231,
+            -6.11204624
+          ],
+          "max": [
+            4.904548,
+            0.0150007308,
+            6.112049
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Redwood_03.mat",
+              "name": "ADULT_Redwood_03",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Redwood_02.mat",
+              "name": "ADULT_Redwood_02",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Redwood_04.mat",
+              "name": "ADULT_Redwood_04",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Redwood_01.mat",
+              "name": "ADULT_Redwood_01",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Redwood_00.mat",
+              "name": "ADULT_Redwood_00",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/Adult_CanonicalCoordinateRoot.001/Adult_TemplateShell.001/Floor_Substrate.001",
+      "active": true,
+      "position": [
+        -4.76837158E-07,
+        -0.14774999,
+        1.475215E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.181749,
+            -0.29475072,
+            -6.347246
+          ],
+          "max": [
+            5.181748,
+            -0.0007492602,
+            6.347249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Redwood_Edge.mat",
+              "name": "ADULT_Redwood_Edge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.3490196,
+                0.188235253,
+                0.149019569,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/ADULT_OvertimePaper_Root.001/ADULT_OvertimePaper_Floor_FileCorner.001",
+      "active": true,
+      "position": [
+        -4.47,
+        0.0150003433,
+        -2.01999974
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/ADULT_OvertimePaper_Root.001/ADULT_OvertimePaper_Floor_FileCorner.001/ADULT_OvertimePaper_Floor_FileCorner_Visual.001",
+      "active": true,
+      "position": [
+        -4.47,
+        0.0150003433,
+        -2.01999974
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            -4.64675474,
+            0.0150002092,
+            -2.51577473
+          ],
+          "max": [
+            -4.05996561,
+            0.198412716,
+            -1.7894907
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Navy.mat",
+              "name": "ADULT_Navy",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.250980347,
+                0.368627429,
+                0.4470588,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_PaperEdge.mat",
+              "name": "ADULT_PaperEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.831372559,
+                0.8,
+                0.721568644,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Paper.mat",
+              "name": "ADULT_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9372549,
+                0.9098039,
+                0.8392157,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Ink.mat",
+              "name": "ADULT_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.203921527,
+                0.243137211,
+                0.239215642,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Sage.mat",
+              "name": "ADULT_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.517647,
+                0.576470554,
+                0.552941144,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Terracotta.mat",
+              "name": "ADULT_Terracotta",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.686274469,
+                0.474509776,
+                0.372549,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Graphite.mat",
+              "name": "ADULT_Graphite",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.278431326,
+                0.2823529,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Metal.mat",
+              "name": "ADULT_Metal",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.607843161,
+                0.6627451,
+                0.6509804,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/ADULT_OvertimePaper_Root.001/ADULT_OvertimePaper_Floor_SouthWall.001",
+      "active": true,
+      "position": [
+        -1.9,
+        0.0150003433,
+        -5.60999966
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999999
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/ADULT_OvertimePaper_Root.001/ADULT_OvertimePaper_Floor_SouthWall.001/ADULT_OvertimePaper_Floor_SouthWall_Visual.001",
+      "active": true,
+      "position": [
+        -1.9,
+        0.0150003433,
+        -5.60999966
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            -2.21747375,
+            0.0150006115,
+            -5.82069063
+          ],
+          "max": [
+            -1.70520473,
+            0.1824131,
+            -5.18771029
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Terracotta.mat",
+              "name": "ADULT_Terracotta",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.686274469,
+                0.474509776,
+                0.372549,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_PaperEdge.mat",
+              "name": "ADULT_PaperEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.831372559,
+                0.8,
+                0.721568644,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Paper.mat",
+              "name": "ADULT_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9372549,
+                0.9098039,
+                0.8392157,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Ink.mat",
+              "name": "ADULT_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.203921527,
+                0.243137211,
+                0.239215642,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Sage.mat",
+              "name": "ADULT_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.517647,
+                0.576470554,
+                0.552941144,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Navy.mat",
+              "name": "ADULT_Navy",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.250980347,
+                0.368627429,
+                0.4470588,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Graphite.mat",
+              "name": "ADULT_Graphite",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.278431326,
+                0.2823529,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Metal.mat",
+              "name": "ADULT_Metal",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.607843161,
+                0.6627451,
+                0.6509804,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/ADULT_OvertimePaper_Root.001/ADULT_OvertimePaper_Floor_WorkDeskSide.001",
+      "active": true,
+      "position": [
+        0.66,
+        0.01499939,
+        5.59999943
+      ],
+      "scale": [
+        1.0,
+        1.00000012,
+        1.0
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/StaticRoom/Model/AssetRoot/ADULT_OvertimePaper_Root.001/ADULT_OvertimePaper_Floor_WorkDeskSide.001/ADULT_OvertimePaper_Floor_WorkDeskSide_Visual.001",
+      "active": true,
+      "position": [
+        0.66,
+        0.01499939,
+        5.59999943
+      ],
+      "scale": [
+        1.0,
+        1.00000012,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            0.478974074,
+            0.0149993,
+            5.11307955
+          ],
+          "max": [
+            1.03390169,
+            0.2874118,
+            5.82417727
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Sage.mat",
+              "name": "ADULT_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.517647,
+                0.576470554,
+                0.552941144,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_PaperEdge.mat",
+              "name": "ADULT_PaperEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.831372559,
+                0.8,
+                0.721568644,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Paper.mat",
+              "name": "ADULT_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9372549,
+                0.9098039,
+                0.8392157,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Ink.mat",
+              "name": "ADULT_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.203921527,
+                0.243137211,
+                0.239215642,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Navy.mat",
+              "name": "ADULT_Navy",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.250980347,
+                0.368627429,
+                0.4470588,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Terracotta.mat",
+              "name": "ADULT_Terracotta",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.686274469,
+                0.474509776,
+                0.372549,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Graphite.mat",
+              "name": "ADULT_Graphite",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.278431326,
+                0.2823529,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/ADULT_Metal.mat",
+              "name": "ADULT_Metal",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.607843161,
+                0.6627451,
+                0.6509804,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "path": "_Room3D/AgeTitle",
+      "text": "ADULT / LEVEL 03 / DEVELOPMENT",
+      "active": true,
+      "position": [
+        -1.9,
+        4.85,
+        8.28
+      ]
+    },
+    {
+      "path": "_Room3D/DeskLabel",
+      "text": "WORK / MOUSE / BOOK",
+      "active": true,
+      "position": [
+        -8.0,
+        2.65,
+        4.55
+      ]
+    },
+    {
+      "path": "_Room3D/StateLabel",
+      "text": "ADULT / LEVEL 03",
+      "active": true,
+      "position": [
+        4.5,
+        2.65,
+        4.55
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror/MirrorLabel",
+      "text": "THE MIRROR / LEVEL 03 [ E ]",
+      "active": true,
+      "position": [
+        4.54325056,
+        4.415,
+        2.9100008
+      ]
+    },
+    {
+      "path": "_Room3D/AdultSupplies/SuppliesHint",
+      "text": "MOUSE / WORK FILES\nBOOKS ON THE LEFT DESK / E TO TAKE",
+      "active": true,
+      "position": [
+        4.5,
+        2.2,
+        2.05
+      ]
+    },
+    {
+      "path": "_Room3D/BookProjector_Climb_Instruction",
+      "text": "CLIMB BOOK / 5.88 m SHADOW\nE / TAKE   CLICK / PLACE\nAIM / MOVE XY   Q Z / ROLL",
+      "active": true,
+      "position": [
+        -6.05,
+        2.46,
+        2.1
+      ]
+    },
+    {
+      "path": "_Room3D/BookProjector_Islands_Instruction",
+      "text": "ISLAND BOOK / 10.98 m SHADOW\nE / TAKE   CLICK / PLACE\nRIGHT PANEL / LIVE POSITION",
+      "active": true,
+      "position": [
+        -4.55,
+        2.46,
+        2.1
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Intro",
+      "text": "ADULT YEARS\nONE JUMP / TOOLS CHANGE THE ROUTE",
+      "active": true,
+      "position": [
+        181.0,
+        6.3,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A/GateHint",
+      "text": "GATE A / PLACE YOUR SUITCASE ON BUTTON\nV / TAKE OUT OR RECALL AFTER CROSSING",
+      "active": true,
+      "position": [
+        194.2,
+        2.55,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B/GateHint",
+      "text": "GATE B / PLACE YOUR SUITCASE ON BUTTON\nV / TAKE OUT OR RECALL AFTER CROSSING",
+      "active": true,
+      "position": [
+        207.9,
+        2.55,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C/GateHint",
+      "text": "GATE C / PLACE YOUR SUITCASE ON BUTTON\nV / TAKE OUT OR RECALL AFTER CROSSING",
+      "active": true,
+      "position": [
+        233.8,
+        2.55,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D/GateHint",
+      "text": "GATE D / PLACE YOUR SUITCASE ON BUTTON\nV / TAKE OUT OR RECALL AFTER CROSSING",
+      "active": true,
+      "position": [
+        246.4,
+        6.25,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass/GlassHint",
+      "text": "E / BAT + GLASS",
+      "active": true,
+      "position": [
+        207.55,
+        2.4,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass/GlassHint",
+      "text": "E / BAT + GLASS",
+      "active": true,
+      "position": [
+        210.8,
+        2.4,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01/GlassHint",
+      "text": "E / BAT + GLASS",
+      "active": true,
+      "position": [
+        214.3,
+        2.4,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02/GlassHint",
+      "text": "E / BAT + GLASS",
+      "active": true,
+      "position": [
+        215.65,
+        2.4,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03/GlassHint",
+      "text": "E / BAT + GLASS",
+      "active": true,
+      "position": [
+        217.05,
+        2.4,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Mouse01Hint",
+      "text": "MOUSE / DRAG WITHIN AREA\nSHIFT / NO SNAP",
+      "active": true,
+      "position": [
+        224.0,
+        5.2,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/Mouse02Hint",
+      "text": "MOUSE / DRAG WITHIN AREA\nSHIFT / NO SNAP",
+      "active": true,
+      "position": [
+        240.0,
+        5.8,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerEntry",
+      "text": "THE WAY THROUGH WORK",
+      "active": true,
+      "position": [
+        256.0,
+        2.8,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E/GateHint",
+      "text": "GATE E / PLACE YOUR SUITCASE ON BUTTON\nV / TAKE OUT OR RECALL AFTER CROSSING",
+      "active": true,
+      "position": [
+        287.4,
+        7.45,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass/GlassHint",
+      "text": "E / BAT + GLASS",
+      "active": true,
+      "position": [
+        293.9,
+        4.8,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass/GlassHint",
+      "text": "E / BAT + GLASS",
+      "active": true,
+      "position": [
+        299.0,
+        4.8,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/BossLabel",
+      "text": "BOSS / BORROW A LIGHT\nE / HELP THE BOSS",
+      "active": true,
+      "position": [
+        270.3,
+        4.7,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/ClimbShadowHint",
+      "text": "BOOK SHADOW / PLACE FROM THE ROOM\nQ Z / ROLL TO FORM A CLIMB",
+      "active": true,
+      "position": [
+        278.2,
+        7.0,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/IslandShadowHint",
+      "text": "BOOK SHADOW / PLACE FROM THE ROOM\nRIGHT PANEL / PREVIEW THE BRIDGE",
+      "active": true,
+      "position": [
+        298.3,
+        6.6,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival/EndLabel",
+      "text": "ADULT CHAPTER / ARRIVAL\nE / COMPLETE",
+      "active": true,
+      "position": [
+        323.9,
+        4.0,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/01_Reception/Department_Chinese",
+      "text": "01  接待大厅",
+      "active": false,
+      "position": [
+        185.0,
+        5.97000027,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/01_Reception/Reception_Chinese",
+      "text": "欢迎来到办公楼",
+      "active": false,
+      "position": [
+        184.4,
+        3.41999984,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/02_MeetingRooms/Department_Chinese",
+      "text": "02  会议中心",
+      "active": false,
+      "position": [
+        206.0,
+        5.97000027,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/02_MeetingRooms/GlassNotice_Chinese",
+      "text": "玻璃隔断\nE · 使用棒球棍",
+      "active": false,
+      "position": [
+        213.5,
+        4.72000027,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/03_Workstations/Department_Chinese",
+      "text": "03  开放办公区",
+      "active": false,
+      "position": [
+        227.0,
+        5.97000027,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/04_Records/Department_Chinese",
+      "text": "04  档案与设备间",
+      "active": false,
+      "position": [
+        243.0,
+        5.97000027,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/05_ConnectingGallery/Department_Chinese",
+      "text": "内部联系廊",
+      "active": false,
+      "position": [
+        253.25,
+        6.07,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/05_ConnectingGallery/NextDepartment_Chinese",
+      "text": "主管办公室  →",
+      "active": false,
+      "position": [
+        253.3,
+        4.97000027,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/06_Manager/Department_Chinese",
+      "text": "05  主管办公室",
+      "active": false,
+      "position": [
+        261.0,
+        6.77000046,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/06_Manager/Manager_Chinese",
+      "text": "E · 给主管借个火\n打火机仍会保留",
+      "active": false,
+      "position": [
+        272.0,
+        5.77,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/07_UpperRecords/Department_Chinese",
+      "text": "06  资料阅览室",
+      "active": false,
+      "position": [
+        285.0,
+        8.469999,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/07_UpperRecords/Climb_Chinese",
+      "text": "在房间内摆放书本\n投影形成上行通道",
+      "active": false,
+      "position": [
+        283.0,
+        6.82,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/07_UpperRecords/GlassNotice_Chinese",
+      "text": "玻璃隔断\nE · 使用棒球棍",
+      "active": false,
+      "position": [
+        296.0,
+        8.17,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/08_Atrium/Department_Chinese",
+      "text": "07  采光中庭",
+      "active": false,
+      "position": [
+        304.8,
+        5.97000027,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/08_Atrium/Bridge_Chinese",
+      "text": "书本投影 · 连起中庭平台",
+      "active": false,
+      "position": [
+        305.4,
+        6.67,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/09_Departure/Department_Chinese",
+      "text": "08  人事交接",
+      "active": false,
+      "position": [
+        326.4,
+        6.07,
+        42.9450035
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/09_Departure/Exit_Chinese",
+      "text": "E · 完成交接",
+      "active": false,
+      "position": [
+        326.1,
+        3.37,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/11_MechanicWayfinding/Door_A_Instructions_Chinese",
+      "text": "行李箱压住按钮\n通过后按 V 收回",
+      "active": false,
+      "position": [
+        194.3,
+        2.77,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/11_MechanicWayfinding/Door_B_Instructions_Chinese",
+      "text": "行李箱压住按钮\n通过后按 V 收回",
+      "active": false,
+      "position": [
+        208.0,
+        2.77,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/11_MechanicWayfinding/Door_C_Instructions_Chinese",
+      "text": "行李箱压住按钮\n通过后按 V 收回",
+      "active": false,
+      "position": [
+        233.900009,
+        2.77,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/11_MechanicWayfinding/Door_D_Instructions_Chinese",
+      "text": "行李箱压住按钮\n通过后按 V 收回",
+      "active": false,
+      "position": [
+        246.5,
+        6.77000046,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/11_MechanicWayfinding/Door_E_Instructions_Chinese",
+      "text": "行李箱压住按钮\n通过后按 V 收回",
+      "active": false,
+      "position": [
+        287.5,
+        7.67000055,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/11_MechanicWayfinding/MouseBlock_01_Guide_Chinese",
+      "text": "鼠标 · 拖动蓝色文件模块\nSHIFT · 关闭吸附",
+      "active": false,
+      "position": [
+        226.05,
+        4.87000036,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/11_MechanicWayfinding/MouseBlock_02_Guide_Chinese",
+      "text": "鼠标 · 拖动蓝色文件模块\nSHIFT · 关闭吸附",
+      "active": false,
+      "position": [
+        241.05,
+        4.87000036,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOffice_Level03/11_MechanicWayfinding/MouseBlock_03_Guide_Chinese",
+      "text": "鼠标 · 拖动蓝色文件模块\nSHIFT · 关闭吸附",
+      "active": false,
+      "position": [
+        258.05,
+        6.03,
+        42.095
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/02_Meeting/RoomName",
+      "text": "会议中心",
+      "active": true,
+      "position": [
+        204.4,
+        3.8,
+        48.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/03_Workstations/RoomName",
+      "text": "开放办公区",
+      "active": true,
+      "position": [
+        225.4,
+        4.35,
+        48.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/04_Records/RoomName",
+      "text": "档案与设备",
+      "active": true,
+      "position": [
+        241.4,
+        3.8,
+        48.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/05_Connection/RoomName",
+      "text": "内部联系廊",
+      "active": true,
+      "position": [
+        253.25,
+        3.8,
+        48.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/05_Connection/NextOffice",
+      "text": "主管办公室  →",
+      "active": true,
+      "position": [
+        253.2,
+        4.7,
+        49.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/06_Manager/RoomName",
+      "text": "主管办公室",
+      "active": true,
+      "position": [
+        259.4,
+        4.6,
+        48.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/06_Manager/ManagerHint",
+      "text": "E · 借个火",
+      "active": true,
+      "position": [
+        272.4,
+        4.15,
+        42.5
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/07_UpperRecords/RoomName",
+      "text": "资料阅览室",
+      "active": true,
+      "position": [
+        283.4,
+        6.3,
+        48.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/07_UpperRecords/ClimbHint",
+      "text": "书本投影 · 上行",
+      "active": true,
+      "position": [
+        284.0,
+        6.9,
+        42.5
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/08_Atrium/RoomName",
+      "text": "采光中庭",
+      "active": true,
+      "position": [
+        303.2,
+        3.8,
+        48.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/08_Atrium/BridgeHint",
+      "text": "书本投影 · 连起平台",
+      "active": true,
+      "position": [
+        305.0,
+        4.7,
+        42.5
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/09_Departure/RoomName",
+      "text": "人事交接",
+      "active": true,
+      "position": [
+        326.4,
+        4.3,
+        48.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/09_Departure/ExitHint",
+      "text": "E · 完成交接",
+      "active": true,
+      "position": [
+        326.2,
+        2.35,
+        42.5
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/10_MechanismWayfinding/PressurePlate_0",
+      "text": "门 A",
+      "active": true,
+      "position": [
+        196.0,
+        0.48,
+        42.5
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/10_MechanismWayfinding/PressurePlate_1",
+      "text": "门 B",
+      "active": true,
+      "position": [
+        209.7,
+        0.48,
+        42.5
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/10_MechanismWayfinding/PressurePlate_2",
+      "text": "门 C",
+      "active": true,
+      "position": [
+        235.6,
+        0.48,
+        42.5
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/10_MechanismWayfinding/PressurePlate_3",
+      "text": "门 D",
+      "active": true,
+      "position": [
+        248.2,
+        4.18,
+        42.5
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_AdultOfficeSynty_Level03/10_MechanismWayfinding/PressurePlate_4",
+      "text": "门 E",
+      "active": true,
+      "position": [
+        289.2,
+        5.38,
+        42.5
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Window_Daylight",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -19.46043,
+        10.9647722,
+        14.38906
+      ],
+      "rotation": [
+        26.5650539,
+        126.479256,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.94,
+        0.82,
+        1.0
+      ],
+      "intensity": 1600.0,
+      "range": 48.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Left",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -1.23674917,
+        4.265,
+        3.05000019
+      ],
+      "rotation": [
+        90.0,
+        90.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.97,
+        0.9,
+        1.0
+      ],
+      "intensity": 16.0,
+      "range": 10.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Right",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -1.23675013,
+        4.265,
+        -3.85000086
+      ],
+      "rotation": [
+        90.0,
+        90.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.97,
+        0.9,
+        1.0
+      ],
+      "intensity": 14.0,
+      "range": 10.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Back",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        2.763251,
+        4.265,
+        -0.450000942
+      ],
+      "rotation": [
+        90.0,
+        90.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.97,
+        0.9,
+        1.0
+      ],
+      "intensity": 12.0,
+      "range": 9.0,
+      "mask": 1
+    },
+    {
+      "path": "_Lighting/Key_Directional",
+      "type": "Directional",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        48.0000038,
+        328.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 1.6,
+      "range": 10.0,
+      "mask": -1
+    }
+  ],
+  "sideRoot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "session": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.GameSession\",\"tuning\":{\"fileID\":11400000,\"guid\":\"fc5f9f8cf61696346b3c83db431b7a8e\",\"type\":2},\"startingAge\":2,\"initialInventory\":[\"game_console\",\"baseball_bat\",\"lighter\",\"suitcase\"],\"input\":{\"instanceID\":0},\"side\":{\"instanceID\":0},\"room\":{\"instanceID\":0},\"sideCamera\":{\"instanceID\":0},\"roomCamera\":{\"instanceID\":0},\"mirrorCamera\":{\"instanceID\":0},\"checkpoints\":{\"instanceID\":0},\"presentation\":{\"instanceID\":0},\"transition\":{\"instanceID\":0},\"projection\":{\"instanceID\":0},\"bubbles\":{\"instanceID\":0},\"sideInteractor\":{\"instanceID\":0},\"studentConsole\":{\"instanceID\":0},\"suitcase\":{\"instanceID\":0},\"weights\":{\"instanceID\":0},\"adultMouse\":{\"instanceID\":0},\"adultSuitcase\":{\"instanceID\":0},\"elderBookReader\":{\"instanceID\":0}}}",
+  "textMeshCount": 70
+}

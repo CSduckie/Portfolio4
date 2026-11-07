@@ -1,0 +1,2 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var c=s.room.GetComponent<CharacterController>();
+return new{interactionDistance=s.tuning.interactionDistance,actorRadius=c.radius,actorHeight=c.height,skin=c.skinWidth,roomActor=new[]{s.room.transform.position.x,s.room.transform.position.y,s.room.transform.position.z},eye=new[]{s.roomCamera.transform.position.x,s.roomCamera.transform.position.y,s.roomCamera.transform.position.z}};

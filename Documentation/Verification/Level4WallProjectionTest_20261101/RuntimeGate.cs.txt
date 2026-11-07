@@ -1,0 +1,3 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var u=s.checkpoints.interactor;
+return new{playing=UnityEditor.EditorApplication.isPlaying,mode=s.State.Mode.ToString(),menu=s.MenuOpen,transition=s.IsTransitioning,sceneChanging=s.IsChangingScene,bookInput=s.BookInputBlocked,roomInput=s.RoomInputActive,holding=u.IsHolding,prop=u.HeldProp!=null?u.HeldProp.name:"none",bat=s.State.CanUse("baseball_bat"),camera=s.roomCamera.transform.eulerAngles.ToString(),body=s.room.transform.eulerAngles.ToString(),timeScale=UnityEngine.Time.timeScale,view=s.room.view.eulerAngles.ToString()};

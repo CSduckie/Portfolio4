@@ -1,0 +1,23 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Idle Edit Mode required");
+var initial=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(initial.isDirty)throw new System.Exception("Current scene has unsaved user edits; preserve before switching");
+var folder="E:/Portfolio4/Documentation/Verification/AllLevelsPresentation_20261031/";System.IO.Directory.CreateDirectory(folder+"Before");
+System.Func<Transform,string> path=t=>{string p=t.name;while(t.parent!=null){t=t.parent;p=t.name+"/"+p;}return p;};
+System.Func<Vector3,float[]> vec=v=>new[]{v.x,v.y,v.z};
+System.Func<Color,float[]> col=v=>new[]{v.r,v.g,v.b,v.a};
+var results=new System.Collections.Generic.List<object>();
+foreach(string name in new[]{"Level1TestScene","Level02","Level03","Level04"}){
+ string asset="Assets/_MirrorOfLife/Scenes/Prototype/"+name+".unity";if(!System.IO.File.Exists(folder+"Before/"+name+".unity.txt"))System.IO.File.Copy(asset,folder+"Before/"+name+".unity.txt");
+ var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(asset);bool owns=!scene.IsValid()||!scene.isLoaded;if(owns)scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(asset,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ try{
+  var ts=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).ToArray();
+  var s=ts.Select(t=>t.GetComponent<MirrorOfLife.GameSession>()).FirstOrDefault(x=>x!=null);
+  var volumes=ts.Select(t=>t.GetComponent<UnityEngine.Rendering.Volume>()).Where(v=>v!=null).Select(v=>new{path=path(v.transform),active=v.gameObject.activeInHierarchy,global=v.isGlobal,priority=v.priority,weight=v.weight,blendDistance=v.blendDistance,profile=AssetDatabase.GetAssetPath(v.sharedProfile),data=EditorJsonUtility.ToJson(v),components=v.sharedProfile==null?null:v.sharedProfile.components.Select(c=>new{name=c.GetType().Name,data=EditorJsonUtility.ToJson(c)}).ToArray()}).ToArray();
+  var cameras=ts.Select(t=>t.GetComponent<Camera>()).Where(c=>c!=null).Select(c=>new{path=path(c.transform),position=vec(c.transform.position),rotation=vec(c.transform.eulerAngles),orthographic=c.orthographic,orthoSize=c.orthographicSize,fov=c.fieldOfView,data=c.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()==null?null:EditorJsonUtility.ToJson(c.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>())}).ToArray();
+  var floors=ts.Where(t=>path(t).StartsWith("_Room3D/")&&(t.name.IndexOf("Floor",System.StringComparison.OrdinalIgnoreCase)>=0||t.name.IndexOf("Plank",System.StringComparison.OrdinalIgnoreCase)>=0)).Select(t=>new{path=path(t),active=t.gameObject.activeInHierarchy,position=vec(t.position),scale=vec(t.lossyScale),renderers=t.GetComponents<Renderer>().Select(r=>new{min=vec(r.bounds.min),max=vec(r.bounds.max),materials=r.sharedMaterials.Select(m=>new{path=AssetDatabase.GetAssetPath(m),name=m==null?null:m.name,shader=m==null?null:m.shader.name,color=m!=null&&m.HasProperty("_BaseColor")?col(m.GetColor("_BaseColor")):null}).ToArray()}).ToArray()}).ToArray();
+  var labels=ts.Select(t=>t.GetComponent<TextMesh>()).Where(t=>t!=null).Select(t=>new{path=path(t.transform),text=t.text,active=t.gameObject.activeInHierarchy,position=vec(t.transform.position)}).ToArray();
+  var lights=ts.Select(t=>t.GetComponent<Light>()).Where(l=>l!=null).Select(l=>new{path=path(l.transform),type=l.type.ToString(),active=l.gameObject.activeInHierarchy,position=vec(l.transform.position),rotation=vec(l.transform.eulerAngles),color=col(l.color),intensity=l.intensity,range=l.range,mask=l.cullingMask}).ToArray();
+  var side=ts.FirstOrDefault(t=>t.name=="_MirrorWorld");var sceneData=new{scene=name,dirty=scene.isDirty,roots=scene.GetRootGameObjects().Select(g=>g.name).ToArray(),volumes,cameras,floors,labels,lights,sideRoot=side==null?null:vec(side.position),session=s==null?null:EditorJsonUtility.ToJson(s),textMeshCount=labels.Length};
+  System.IO.File.WriteAllText(folder+"Before/"+name+".inspection.json",Newtonsoft.Json.JsonConvert.SerializeObject(sceneData,Newtonsoft.Json.Formatting.Indented));results.Add(new{scene=name,volumes=volumes.Length,floors=floors.Length,labels=labels.Length,lights=lights.Length});
+ }finally{if(owns)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(initial);return results;

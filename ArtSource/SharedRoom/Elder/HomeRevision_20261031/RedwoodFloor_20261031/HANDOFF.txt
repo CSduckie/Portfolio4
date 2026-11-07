@@ -1,0 +1,21 @@
+Level04 Blender 红木地板统一 — COMPLETE
+
+当前完整源：E:/Portfolio4/ArtSource/SharedRoom/Elder/HomeRevision_20261031/Level04_ElderRoom_Current.blend
+当前SHA256：cdd7bccb3b47c90e7674d40df113460259d1ebb41f6cc726945078f8a6eabbff
+备份：Backup/Level04_ElderRoom_BeforeRedwoodFloor.blend
+修改前实际源SHA256：b382c03d57e97a2e5c6225862e0a7333c35bde11ce0e65a786ff007a8a6095b4
+此文件在逆向同步后又保存过，已实测其728对象模型状态与逆向同步a22b786c基准完全一致（不把文件容器hash变化误判为建模改变）。
+
+直接从Childhood/MirrorOfLife_ChildhoodRoom.blend追加原6材质，没有复制或重新调色：
+Floor_OakPlanks原MOL_FloorOak_00..04槽，各自对应CHILD_Redwood_00..04。
+Floor_Substrate原MOL_Walnut -> CHILD_Redwood_Edge。
+Floor_Fascia原MOL_HoneyOak -> CHILD_Redwood_Edge。
+原89个共享材质（含家具用MOL_Walnut/MOL_HoneyOak）完全未改。
+Unity原FBX的submesh顺序可能是03/02/04/01/00，应按材质后缀映射，不能盲按Blender槽号。
+颜色为原五种红木色71382F/783B30/804334/73392F/854737，边缘593026；Blender保存linear色，非二次gamma。
+程序木纹节点全部保留，roughness板面.62/边缘.67，metallic0。
+
+Blender_QA.json：PASS，725对象完全不变；全728对象的位置/层级/几何/UV/面material_index不变；六处用户布局保留；仅3个地板mesh的7个材质引用变化。
+Before_ObjectState.json / After_ObjectState.json提供逐对象记录；Original_MaterialState.json提供全部原节点参数/链接证据。
+Preview_RedwoodFloor.png为已保存完整源的后台渲染，相机编辑不保存回模型。
+未操作Unity/Assets/冻结UnityExport。Unity侧由协调聊天复用原ChildhoodRoom/Materials资产GUID。

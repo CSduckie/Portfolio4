@@ -1,0 +1,5 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var room=s.gameObject.scene.GetRootGameObjects().Single(g=>g.name=="_Room3D");
+var wall=room.transform.Find("Mirror_WallProjection_Test");
+wall.position=new UnityEngine.Vector3(4.745f,wall.position.y,wall.position.z);
+return wall.position.ToString();

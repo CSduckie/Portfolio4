@@ -1,0 +1,2 @@
+Application.runInBackground = false;
+return new { restoredBackground = Application.runInBackground, persistedBackground = PlayerSettings.runInBackground, playing = EditorApplication.isPlaying };

@@ -1,0 +1,598 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "Revision9 canonical shell dimensions and roof contract",
+      "passed": true
+    },
+    {
+      "check": "Mirror functional integration and canonical migration remain unchanged",
+      "passed": true
+    },
+    {
+      "check": "All recorded frozen historical inputs are byte-identical",
+      "passed": true,
+      "detail": {
+        "files": 26
+      }
+    },
+    {
+      "check": "Eight primary model files: static, four furniture and three pickups",
+      "passed": true,
+      "detail": [
+        "Models/AdultRoom_Static.fbx",
+        "Models/Adult_Archive_Door_Left.fbx",
+        "Models/Adult_Archive_Door_Right.fbx",
+        "Models/Adult_WorkDesk_Drawer_Lower.fbx",
+        "Models/Adult_WorkDesk_Drawer_Upper.fbx",
+        "Models/Pickup_mouse.fbx",
+        "Models/Pickup_suitcase.fbx",
+        "Models/Pickup_work_documents.fbx"
+      ]
+    },
+    {
+      "check": "Actual static FBX paths exactly match manifest plus AssetRoot",
+      "passed": true
+    },
+    {
+      "check": "Static FBX contains no animation",
+      "passed": true
+    },
+    {
+      "check": "Removed static source names are explicitly and completely listed",
+      "passed": true
+    },
+    {
+      "check": "Original static hierarchy paths remain stable for retained names",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Actual static mesh bounds agree with manifest within0.1mm",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "No independent moving/pickup/preview branch leaks into static FBX",
+      "passed": true
+    },
+    {
+      "check": "All real FBX meshes have finite vertices and valid topology",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "All real FBX material slots resolve to current Adult palette",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Every static/moving renderer has correct ordered slot and used index mapping",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Four furniture assets have eight genuine separate correctly hinged takes",
+      "passed": true,
+      "detail": [
+        {
+          "part": "Adult_Archive_Door_Left",
+          "errors": [],
+          "takes": [
+            {
+              "name": "Adult_Archive_Door_Left_Open",
+              "startSeconds": 0.0,
+              "stopSeconds": 0.625,
+              "durationSeconds": 0.625,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 15.0,
+              "curveCount": 81,
+              "varyingCurves": [
+                {
+                  "modelPath": "AssetRoot/Motion",
+                  "property": "Lcl Rotation",
+                  "axis": "d|Z",
+                  "keyCount": 16,
+                  "firstFrameZeroBased": 0.0,
+                  "lastFrameZeroBased": 15.0,
+                  "first": 0.0,
+                  "last": -105.00000762939453,
+                  "minimum": -105.00000762939453,
+                  "maximum": 0.0,
+                  "varying": true
+                }
+              ],
+              "allCurvesHaveDeclaredRange": true
+            },
+            {
+              "name": "Adult_Archive_Door_Left_Close",
+              "startSeconds": 0.0,
+              "stopSeconds": 0.625,
+              "durationSeconds": 0.625,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 15.0,
+              "curveCount": 81,
+              "varyingCurves": [
+                {
+                  "modelPath": "AssetRoot/Motion",
+                  "property": "Lcl Rotation",
+                  "axis": "d|Z",
+                  "keyCount": 16,
+                  "firstFrameZeroBased": 0.0,
+                  "lastFrameZeroBased": 15.0,
+                  "first": -105.00000762939453,
+                  "last": 0.0,
+                  "minimum": -105.00000762939453,
+                  "maximum": 0.0,
+                  "varying": true
+                }
+              ],
+              "allCurvesHaveDeclaredRange": true
+            }
+          ],
+          "worldEndpoint": {
+            "worldOpenedMatrixMaximumError": 4.146880634992023e-07,
+            "worldTravelUnity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "worldTravelMaximumError": 0.0,
+            "openFirstFrameMatchesClosedModelMatrix": true
+          },
+          "closedBoundsError": 1.1202898653195348e-07
+        },
+        {
+          "part": "Adult_Archive_Door_Right",
+          "errors": [],
+          "takes": [
+            {
+              "name": "Adult_Archive_Door_Right_Open",
+              "startSeconds": 0.0,
+              "stopSeconds": 0.625,
+              "durationSeconds": 0.625,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 15.0,
+              "curveCount": 81,
+              "varyingCurves": [
+                {
+                  "modelPath": "AssetRoot/Motion",
+                  "property": "Lcl Rotation",
+                  "axis": "d|Z",
+                  "keyCount": 16,
+                  "firstFrameZeroBased": 0.0,
+                  "lastFrameZeroBased": 15.0,
+                  "first": 0.0,
+                  "last": 105.00000762939453,
+                  "minimum": 0.0,
+                  "maximum": 105.00000762939453,
+                  "varying": true
+                }
+              ],
+              "allCurvesHaveDeclaredRange": true
+            },
+            {
+              "name": "Adult_Archive_Door_Right_Close",
+              "startSeconds": 0.0,
+              "stopSeconds": 0.625,
+              "durationSeconds": 0.625,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 15.0,
+              "curveCount": 81,
+              "varyingCurves": [
+                {
+                  "modelPath": "AssetRoot/Motion",
+                  "property": "Lcl Rotation",
+                  "axis": "d|Z",
+                  "keyCount": 16,
+                  "firstFrameZeroBased": 0.0,
+                  "lastFrameZeroBased": 15.0,
+                  "first": 105.00000762939453,
+                  "last": 0.0,
+                  "minimum": 0.0,
+                  "maximum": 105.00000762939453,
+                  "varying": true
+                }
+              ],
+              "allCurvesHaveDeclaredRange": true
+            }
+          ],
+          "worldEndpoint": {
+            "worldOpenedMatrixMaximumError": 3.455555235287733e-07,
+            "worldTravelUnity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "worldTravelMaximumError": 0.0,
+            "openFirstFrameMatchesClosedModelMatrix": true
+          },
+          "closedBoundsError": 1.956870310237946e-07
+        },
+        {
+          "part": "Adult_WorkDesk_Drawer_Lower",
+          "errors": [],
+          "takes": [
+            {
+              "name": "Adult_WorkDesk_Drawer_Lower_Open",
+              "startSeconds": 0.0,
+              "stopSeconds": 0.625,
+              "durationSeconds": 0.625,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 15.0,
+              "curveCount": 171,
+              "varyingCurves": [
+                {
+                  "modelPath": "AssetRoot/Motion",
+                  "property": "Lcl Translation",
+                  "axis": "d|Y",
+                  "keyCount": 16,
+                  "firstFrameZeroBased": 0.0,
+                  "lastFrameZeroBased": 15.0,
+                  "first": 0.0,
+                  "last": -0.4000000059604645,
+                  "minimum": -0.4000000059604645,
+                  "maximum": 0.0,
+                  "varying": true
+                }
+              ],
+              "allCurvesHaveDeclaredRange": true
+            },
+            {
+              "name": "Adult_WorkDesk_Drawer_Lower_Close",
+              "startSeconds": 0.0,
+              "stopSeconds": 0.625,
+              "durationSeconds": 0.625,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 15.0,
+              "curveCount": 171,
+              "varyingCurves": [
+                {
+                  "modelPath": "AssetRoot/Motion",
+                  "property": "Lcl Translation",
+                  "axis": "d|Y",
+                  "keyCount": 16,
+                  "firstFrameZeroBased": 0.0,
+                  "lastFrameZeroBased": 15.0,
+                  "first": -0.4000000059604645,
+                  "last": 0.0,
+                  "minimum": -0.4000000059604645,
+                  "maximum": 0.0,
+                  "varying": true
+                }
+              ],
+              "allCurvesHaveDeclaredRange": true
+            }
+          ],
+          "worldEndpoint": {
+            "worldOpenedMatrixMaximumError": 9.536743306171047e-08,
+            "worldTravelUnity": {
+              "x": -9.536743306171047e-08,
+              "y": 6.516827277813775e-08,
+              "z": -0.4000000059604476
+            },
+            "worldTravelMaximumError": 9.536743306171047e-08,
+            "openFirstFrameMatchesClosedModelMatrix": true
+          },
+          "closedBoundsError": 3.0887125879175414e-07
+        },
+        {
+          "part": "Adult_WorkDesk_Drawer_Upper",
+          "errors": [],
+          "takes": [
+            {
+              "name": "Adult_WorkDesk_Drawer_Upper_Open",
+              "startSeconds": 0.0,
+              "stopSeconds": 0.625,
+              "durationSeconds": 0.625,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 15.0,
+              "curveCount": 180,
+              "varyingCurves": [
+                {
+                  "modelPath": "AssetRoot/Motion",
+                  "property": "Lcl Translation",
+                  "axis": "d|Y",
+                  "keyCount": 16,
+                  "firstFrameZeroBased": 0.0,
+                  "lastFrameZeroBased": 15.0,
+                  "first": 0.0,
+                  "last": -0.4000000059604645,
+                  "minimum": -0.4000000059604645,
+                  "maximum": 0.0,
+                  "varying": true
+                }
+              ],
+              "allCurvesHaveDeclaredRange": true
+            },
+            {
+              "name": "Adult_WorkDesk_Drawer_Upper_Close",
+              "startSeconds": 0.0,
+              "stopSeconds": 0.625,
+              "durationSeconds": 0.625,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 15.0,
+              "curveCount": 180,
+              "varyingCurves": [
+                {
+                  "modelPath": "AssetRoot/Motion",
+                  "property": "Lcl Translation",
+                  "axis": "d|Y",
+                  "keyCount": 16,
+                  "firstFrameZeroBased": 0.0,
+                  "lastFrameZeroBased": 15.0,
+                  "first": -0.4000000059604645,
+                  "last": 0.0,
+                  "minimum": -0.4000000059604645,
+                  "maximum": 0.0,
+                  "varying": true
+                }
+              ],
+              "allCurvesHaveDeclaredRange": true
+            }
+          ],
+          "worldEndpoint": {
+            "worldOpenedMatrixMaximumError": 9.536743306171047e-08,
+            "worldTravelUnity": {
+              "x": -9.536743306171047e-08,
+              "y": 6.516827277813775e-08,
+              "z": -0.4000000059604476
+            },
+            "worldTravelMaximumError": 9.536743306171047e-08,
+            "openFirstFrameMatchesClosedModelMatrix": true
+          },
+          "closedBoundsError": 3.0887125879175414e-07
+        }
+      ]
+    },
+    {
+      "check": "Wardrobe paired doors preserve existing IDs and one-E pairing",
+      "passed": true
+    },
+    {
+      "check": "Latest connected suitcase and mouse FBXs copied byte-identically",
+      "passed": true
+    },
+    {
+      "check": "Copied suitcase has four actual separate handle/lid takes",
+      "passed": true,
+      "detail": [
+        {
+          "name": "Adult_Suitcase_Handle_Retract",
+          "startSeconds": 0.0,
+          "stopSeconds": 0.25,
+          "durationSeconds": 0.25,
+          "firstFrameZeroBased": 0.0,
+          "lastFrameZeroBased": 6.0,
+          "curveCount": 135,
+          "varyingCurves": [
+            {
+              "modelPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_HandleSlide.001",
+              "property": "Lcl Translation",
+              "axis": "d|Z",
+              "keyCount": 7,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 6.0,
+              "first": -5.960464477539063e-08,
+              "last": -0.22769999504089355,
+              "minimum": -0.22769999504089355,
+              "maximum": -5.960464477539063e-08,
+              "varying": true
+            }
+          ],
+          "allCurvesHaveDeclaredRange": true
+        },
+        {
+          "name": "Adult_Suitcase_Handle_Extend",
+          "startSeconds": 0.0,
+          "stopSeconds": 0.25,
+          "durationSeconds": 0.25,
+          "firstFrameZeroBased": 0.0,
+          "lastFrameZeroBased": 6.0,
+          "curveCount": 135,
+          "varyingCurves": [
+            {
+              "modelPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_HandleSlide.001",
+              "property": "Lcl Translation",
+              "axis": "d|Z",
+              "keyCount": 7,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 6.0,
+              "first": -0.22769999504089355,
+              "last": -5.960464477539063e-08,
+              "minimum": -0.22769999504089355,
+              "maximum": -5.960464477539063e-08,
+              "varying": true
+            }
+          ],
+          "allCurvesHaveDeclaredRange": true
+        },
+        {
+          "name": "Adult_Suitcase_Open",
+          "startSeconds": 0.0,
+          "stopSeconds": 0.75,
+          "durationSeconds": 0.75,
+          "firstFrameZeroBased": 0.0,
+          "lastFrameZeroBased": 18.0,
+          "curveCount": 135,
+          "varyingCurves": [
+            {
+              "modelPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+              "property": "Lcl Rotation",
+              "axis": "d|Z",
+              "keyCount": 19,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 18.0,
+              "first": 0.0,
+              "last": -110.00001525878906,
+              "minimum": -110.00001525878906,
+              "maximum": 0.0,
+              "varying": true
+            }
+          ],
+          "allCurvesHaveDeclaredRange": true
+        },
+        {
+          "name": "Adult_Suitcase_Close",
+          "startSeconds": 0.0,
+          "stopSeconds": 0.75,
+          "durationSeconds": 0.75,
+          "firstFrameZeroBased": 0.0,
+          "lastFrameZeroBased": 18.0,
+          "curveCount": 135,
+          "varyingCurves": [
+            {
+              "modelPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+              "property": "Lcl Rotation",
+              "axis": "d|Z",
+              "keyCount": 19,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 18.0,
+              "first": -110.00001525878906,
+              "last": 0.0,
+              "minimum": -110.00001525878906,
+              "maximum": 0.0,
+              "varying": true
+            }
+          ],
+          "allCurvesHaveDeclaredRange": true
+        }
+      ]
+    },
+    {
+      "check": "Current suitcase actual envelope uses top-level fresh bounds, not inherited historical metadata",
+      "passed": true
+    },
+    {
+      "check": "Mouse keeps current five separated meshes and frozen material array",
+      "passed": true
+    },
+    {
+      "check": "Timber floor exports real nondegenerate finite UV coordinates",
+      "passed": true,
+      "detail": [
+        {
+          "name": "TimberGrain",
+          "entries": 1456,
+          "finite": true,
+          "range": 32.338890075683594
+        }
+      ]
+    },
+    {
+      "check": "Original timber floor evaluated geometry and plank proportions stay unchanged",
+      "passed": true
+    },
+    {
+      "check": "Five red timber albedo PNGs are packaged with usable dimensions",
+      "passed": true,
+      "detail": [
+        {
+          "material": "ADULT_Redwood_00",
+          "path": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\OfficeRevision_20261028\\UnityExport\\Textures\\Adult_Redwood_00_Albedo.png",
+          "png": true,
+          "dimensions": [
+            256,
+            256
+          ],
+          "sha256": "05335ad513288db04b40efc2d8f4528eee0d794eb8260c5b49429584b3e2dad4"
+        },
+        {
+          "material": "ADULT_Redwood_01",
+          "path": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\OfficeRevision_20261028\\UnityExport\\Textures\\Adult_Redwood_01_Albedo.png",
+          "png": true,
+          "dimensions": [
+            256,
+            256
+          ],
+          "sha256": "540634f952a026810e384368dadcb0a708ef0a2f4e562bb5d635fa6a316f7383"
+        },
+        {
+          "material": "ADULT_Redwood_02",
+          "path": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\OfficeRevision_20261028\\UnityExport\\Textures\\Adult_Redwood_02_Albedo.png",
+          "png": true,
+          "dimensions": [
+            256,
+            256
+          ],
+          "sha256": "8d69977e6436af3edd92edaf9309d123cf4d415682c5e481dda1713a00292b7d"
+        },
+        {
+          "material": "ADULT_Redwood_03",
+          "path": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\OfficeRevision_20261028\\UnityExport\\Textures\\Adult_Redwood_03_Albedo.png",
+          "png": true,
+          "dimensions": [
+            256,
+            256
+          ],
+          "sha256": "7ec9f3820e9f012c448eb855fee1c181e36179a9ad461623b534a121e4923722"
+        },
+        {
+          "material": "ADULT_Redwood_04",
+          "path": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\OfficeRevision_20261028\\UnityExport\\Textures\\Adult_Redwood_04_Albedo.png",
+          "png": true,
+          "dimensions": [
+            256,
+            256
+          ],
+          "sha256": "8741a6e0194630ab2c452d6346938963b286c31e33f06e1ff665fd2291e70b6c"
+        }
+      ]
+    },
+    {
+      "check": "Redwood albedo uses white multiplier to avoid duplicate red tint",
+      "passed": true
+    },
+    {
+      "check": "Notebook visuals rotate180 while six slots, projection proxies and gameplay TRS stay intact",
+      "passed": true,
+      "detail": [
+        {
+          "kind": "Climb",
+          "sixSlots": true,
+          "sameNamedSlotOrder": true,
+          "sameProxyContract": true,
+          "sameGameplayLocalTRS": true,
+          "sameEnvelope": true,
+          "allFacesRotated180WithOriginalMaterials": true,
+          "normalsRotatedWithMesh": true,
+          "vertexMaximumErrorNormalizedUnits": 8.940696716308594e-08,
+          "normalMaximumError": 1.7270445823669434e-05
+        },
+        {
+          "kind": "Islands",
+          "sixSlots": true,
+          "sameNamedSlotOrder": true,
+          "sameProxyContract": true,
+          "sameGameplayLocalTRS": true,
+          "sameEnvelope": true,
+          "allFacesRotated180WithOriginalMaterials": true,
+          "normalsRotatedWithMesh": true,
+          "vertexMaximumErrorNormalizedUnits": 8.940696716308594e-08,
+          "normalMaximumError": 1.7270445823669434e-05
+        }
+      ]
+    },
+    {
+      "check": "Only authorized pickup/desk height changes with matching homePosition targets",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Audit leaves all exported files untouched",
+      "passed": true
+    }
+  ],
+  "issues": [],
+  "primaryModelHashes": {
+    "Models/Adult_Archive_Door_Left.fbx": "f61c28c93f80bc55f4b8480d125386b5b51e0afaa08ff5af1d30b7ab8d75f03f",
+    "Models/Adult_Archive_Door_Right.fbx": "aef058530ea08830bd2f865fcbc5322d099e147441fffbaa0939f18dce7402a4",
+    "Models/Adult_WorkDesk_Drawer_Lower.fbx": "8dd8bd763d50066dfd763e28e836f6af36161809070fe3140b07b52a22bcee7f",
+    "Models/Adult_WorkDesk_Drawer_Upper.fbx": "543fe560f081dded2acca1e944e7ec858eb641e51f6f2b0dd2301148cdab4b0a",
+    "Models/AdultRoom_Static.fbx": "95dc16d919a4e106bd8c1b1ae50645badc29cb34581c2ee3b91fc0fc34b5a24e",
+    "Models/Pickup_mouse.fbx": "1ca2d7a3c42c7714c6c1f43c58cb4f45e6fdbc36a52c819875f40e6c1c80c5c9",
+    "Models/Pickup_suitcase.fbx": "a01326957128be896f581d31274e507da133aff22acb17052da2758ba0c12b7d",
+    "Models/Pickup_work_documents.fbx": "a9b6498afca5db5815bbe8734930e1831e5ec0fe74e3ccfa282c894c0e681338"
+  },
+  "scope": "Independent file-only actual FBX/JSON/PNG audit. Not a Unity import/playtest or furniture collision proof."
+}

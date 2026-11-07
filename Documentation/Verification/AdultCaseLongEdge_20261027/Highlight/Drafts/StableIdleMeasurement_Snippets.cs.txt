@@ -1,0 +1,61 @@
+// Test-only fragments for AdultOutlineEvidencePlayTests; do not install as a standalone runtime script.
+// Insert the wait after StandSide and before capturing/height assertions.
+// Keep the real SideCharacterVisual/Animator enabled. Do not call Animator.Play, Rebind or Update.
+IEnumerator WaitForStableStandingPose()
+{
+    var visual = session.side.GetComponent<SideCharacterVisual>();
+    Assert.IsNotNull(visual); var animator = visual.animator; Assert.IsNotNull(animator);
+    float stableSeconds = 0f, deadline = Time.realtimeSinceStartup + 10f;
+    while (stableSeconds < .2f && Time.realtimeSinceStartup < deadline)
+    {
+        yield return null;
+        bool idle = session.side.Grounded && animator.GetBool("Grounded") &&
+            Mathf.Abs(session.side.HorizontalSpeed) < .001f &&
+            !animator.IsInTransition(0) && animator.GetCurrentAnimatorStateInfo(0).IsName("Idle");
+        stableSeconds = idle ? stableSeconds + Time.deltaTime : 0f;
+    }
+    Assert.GreaterOrEqual(stableSeconds, .2f,
+        "Measure a real grounded Idle pose, after the fixed 0.10s animation transition; frame count alone is not elapsed animation time.");
+}
+
+// Optional independent diagnostic if BakeMesh and the visible standing picture disagree.
+// This source has readable vertices, ordinary four-weight skinning and no blend shapes.
+// Skin vertex world position is sum(bone.localToWorldMatrix * bindPose * sourceVertex * weight).
+// It therefore avoids both BakeMesh(useScale) ambiguity and the conservative Renderer.bounds.
+static Bounds CpuSkinnedWorldBounds(SkinnedMeshRenderer skin)
+{
+    var source = skin.sharedMesh;
+    Assert.IsNotNull(source); Assert.IsTrue(source.isReadable);
+    Assert.AreEqual(0, source.blendShapeCount, "This diagnostic intentionally does not approximate blend shapes.");
+    var vertices = source.vertices; var weights = source.boneWeights; var poses = source.bindposes; var bones = skin.bones;
+    Assert.AreEqual(vertices.Length, weights.Length);
+    var matrices = new Matrix4x4[poses.Length];
+    for (int i = 0; i < poses.Length; i++)
+    { Assert.IsNotNull(bones[i]); matrices[i] = bones[i].localToWorldMatrix * poses[i]; }
+    Bounds result = new Bounds();
+    for (int i = 0; i < vertices.Length; i++)
+    {
+        BoneWeight w = weights[i]; Vector3 p = Vector3.zero;
+        if (w.weight0 > 0) p += matrices[w.boneIndex0].MultiplyPoint3x4(vertices[i]) * w.weight0;
+        if (w.weight1 > 0) p += matrices[w.boneIndex1].MultiplyPoint3x4(vertices[i]) * w.weight1;
+        if (w.weight2 > 0) p += matrices[w.boneIndex2].MultiplyPoint3x4(vertices[i]) * w.weight2;
+        if (w.weight3 > 0) p += matrices[w.boneIndex3].MultiplyPoint3x4(vertices[i]) * w.weight3;
+        if (i == 0) result = new Bounds(p, Vector3.zero); else result.Encapsulate(p);
+    }
+    return result;
+}
+
+// Evidence JSON should record, at the exact screenshot request:
+// animator.currentState.fullPathHash/normalizedTime/IsName("Idle"), IsInTransition(0),
+// animator.GetBool("Grounded"), motor.Grounded, HorizontalSpeed, VerticalSpeed,
+// active skin transform.lossyScale, renderer.bounds, BakeMesh-world bounds, optional CPU-world bounds.
+// Preserve original +/-10% height and foot difference assertions. Capture before those assertions
+// so a genuine model/measurement failure still leaves visual evidence. Do not alter the actor or boss scale.
+
+// Availability-line regression additions to the existing hover test:
+// var availability = block.GetComponentsInChildren<LineRenderer>(true)
+//     .Single(r => r.name == "Mouse draggable outline");
+// while hovered and white VisibleMeshCount > 0: Assert.IsFalse(availability.enabled);
+// after pointer exits pixelRect and Frames(3): Assert.IsTrue(availability.enabled);
+// assert availability.startColor == block.outlineColor, and block.showOutline is unchanged.
+// The green/red drag preview is a separate LineRenderer owned by AdultMouseController and is untouched.

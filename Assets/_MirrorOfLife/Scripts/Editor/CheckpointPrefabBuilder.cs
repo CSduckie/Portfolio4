@@ -64,6 +64,7 @@ namespace MirrorOfLife.Editor
                     visual.shadowCastingMode = ShadowCastingMode.Off;
                     visual.receiveShadows = false;
                 }
+                checkpoint.HideVisuals();
                 GameObject asset = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
                 if (asset == null) throw new InvalidOperationException("Failed to save checkpoint prefab.");
                 AssetDatabase.SaveAssets();

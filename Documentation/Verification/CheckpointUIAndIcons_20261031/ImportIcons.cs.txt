@@ -1,0 +1,24 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Settled Edit Mode required");
+string root="Assets/_MirrorOfLife/Art/UI/Icons/ThirdParty/Kenney";
+AssetDatabase.Refresh();
+var paths=System.IO.Directory.GetFiles(root,"*.png",System.IO.SearchOption.AllDirectories).Select(p=>p.Replace('\\','/')).ToArray();
+if(paths.Length!=420)throw new System.Exception("Unexpected icon count: "+paths.Length);
+int changed=0;
+AssetDatabase.StartAssetEditing();
+try{
+ foreach(var path in paths){
+  var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+  if(importer==null)throw new System.Exception("Missing PNG importer "+path);
+  importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
+  importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.wrapMode=TextureWrapMode.Clamp;
+  importer.filterMode=FilterMode.Bilinear;importer.textureCompression=TextureImporterCompression.Uncompressed;
+  importer.spritePixelsPerUnit=100;importer.isReadable=false;importer.sRGBTexture=true;
+  importer.SaveAndReimport();changed++;
+ }
+}finally{AssetDatabase.StopAssetEditing();}
+AssetDatabase.SaveAssets();
+var missing=paths.Where(p=>AssetDatabase.LoadAssetAtPath<Sprite>(p)==null).ToArray();
+var result=new{total=paths.Length,items=paths.Count(p=>p.Contains("/ItemIcons/")),input=paths.Count(p=>p.Contains("/InputPrompts/")),configured=changed,missingSprites=missing};
+System.IO.File.WriteAllText("Documentation/Verification/CheckpointUIAndIcons_20261031/IconImportReceipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+if(missing.Length>0)throw new System.Exception("Some icons were not imported as sprites");
+return result;

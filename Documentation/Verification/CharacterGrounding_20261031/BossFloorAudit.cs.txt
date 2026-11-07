@@ -1,0 +1,3 @@
+var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();Physics.SyncTransforms();
+System.Func<Vector3,object> sample=p=>{var hits=Physics.RaycastAll(p+Vector3.up*.15f,Vector3.down,.6f,1,QueryTriggerInteraction.Ignore).Where(h=>!h.collider.transform.IsChildOf(b.transform)&&h.normal.y>.7f).OrderBy(h=>h.distance).ToArray();return new{point=new[]{p.x,p.y,p.z},floor=hits.Length==0?(object)null:new{name=hits[0].collider.name,y=hits[0].point.y,gap=p.y-hits[0].point.y}};};
+return new{standing=sample(b.transform.position),destination=sample(b.stepAsidePoint.position)};

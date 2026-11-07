@@ -1,0 +1,28 @@
+{
+  "draft": "Documentation/Verification/AdultBriefcaseWorkflow_20261027/Drafts/AdultBookDoorSafetyPlayTests.cs.txt",
+  "draftBeforeSHA256": "0c67443a3fe28c9a2b567979d32727e1f0f59b82d6b0306fd8fa4c9f5c255005",
+  "sourceAsset": "Assets/_MirrorOfLife/Tests/PlayMode/AdultBookDoorSafetyPlayTests.cs",
+  "sourceAssetBeforeSHA256": "0158eaa756d6b9595c4576e4d97558cc093c58d095c927fccde7f9de72f0787d",
+  "instructions": "Integration agent merges into its current suitcase-helper draft, preserves existing line endings, and refreshes Test_Draft_Hashes.json. No Assets write from this task.",
+  "edits": [
+    {
+      "old": "        [UnityTest] public IEnumerator AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears()",
+      "new": "        private Vector2 DoorwayBookCenter()\n        {\n            // The open door disables its collider, so Collider.bounds may be empty.\n            // Use the existing authored-volume helper to target the current leaf.\n            Bounds closed = DoorClosedBounds();\n            return new Vector2(closed.center.x, closed.center.y);\n        }\n\n        [UnityTest] public IEnumerator AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears()",
+      "expectedCount": 1
+    },
+    {
+      "old": "new Vector2(door.transform.position.x, 7f)",
+      "new": "DoorwayBookCenter()",
+      "expectedCount": 2
+    }
+  ],
+  "preserved": "All existing assertions, real projection/suitcase workflows, settle loops, blocking/closure checks unchanged. The two old Y=7 fixture points become the reconstructed current leaf center.",
+  "currentExpectedCenter": [
+    290.2,
+    5.825
+  ],
+  "tests": [
+    "MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears",
+    "MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AnUnconfirmedBookPreviewDoesNotReserveTheDoorOpening"
+  ]
+}

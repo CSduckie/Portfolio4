@@ -1,0 +1,20 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Settled Edit Mode required");
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.Exception("Unsaved scene");
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path;
+string backup="Documentation/Verification/IconHudIntegration_20261031/Before/";System.IO.Directory.CreateDirectory(backup);
+foreach(var path in new[]{"Assets/_MirrorOfLife/Prefabs/UI/PF_InventoryHUD.prefab","Assets/_MirrorOfLife/Prefabs/UI/PF_LabHUD.prefab"}){
+ System.IO.File.Copy(path,backup+System.IO.Path.GetFileName(path)+".txt",true);
+ var prefab=PrefabUtility.LoadPrefabContents(path);
+ try{foreach(var inventory in prefab.GetComponentsInChildren<MirrorOfLife.InventoryHud>(true))inventory.iconColor=Color.white;PrefabUtility.SaveAsPrefabAsset(prefab,path);}finally{PrefabUtility.UnloadPrefabContents(prefab);}
+}
+var result=new System.Collections.Generic.List<object>();
+foreach(var name in new[]{"Level1TestScene","Level02","Level03","Level04","TestScene","Level2Test"}){
+ string path="Assets/_MirrorOfLife/Scenes/Prototype/"+name+".unity";System.IO.File.Copy(path,backup+name+".unity.txt",true);
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Single);
+ var inventories=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.InventoryHud>(true)).ToArray();
+ foreach(var inventory in inventories){inventory.iconColor=Color.white;EditorUtility.SetDirty(inventory);if(PrefabUtility.IsPartOfPrefabInstance(inventory))PrefabUtility.RecordPrefabInstancePropertyModifications(inventory);}
+ UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+ result.Add(new{scene=name,inventories=inventories.Length,dirty=scene.isDirty});
+}
+AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.OpenScene(original,UnityEditor.SceneManagement.OpenSceneMode.Single);
+System.IO.File.WriteAllText("Documentation/Verification/IconHudIntegration_20261031/ApplyReceipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

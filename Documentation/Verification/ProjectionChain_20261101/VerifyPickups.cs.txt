@@ -1,0 +1,27 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.CompleteTransition(MirrorOfLife.WorldMode.Room);s.room.enabled=false;
+var user=s.checkpoints.interactor;
+var props=UnityEngine.Object.FindObjectsByType<MirrorOfLife.LabInteractable>(UnityEngine.FindObjectsSortMode.None).Where(p=>p.itemId=="baseball_bat"||p.itemId=="mouse"||p.itemId=="lighter").OrderBy(p=>p.itemId).ToArray();
+int index=0,phase=0;double until=0;bool aimed=false;var results=new System.Collections.Generic.List<object>();
+var directions=new[]{new UnityEngine.Vector3(0,.65f,1.3f),new UnityEngine.Vector3(0,.65f,-1.3f),new UnityEngine.Vector3(-1.3f,.65f,0),new UnityEngine.Vector3(1.3f,.65f,0)};
+UnityEditor.EditorApplication.CallbackFunction callback=null;
+callback=()=>{
+if(!UnityEditor.EditorApplication.isPlaying||s==null){UnityEditor.EditorApplication.update-=callback;return;}
+if(index>=props.Length){UnityEditor.EditorApplication.update-=callback;System.IO.File.WriteAllText("Documentation/Verification/ProjectionChain_20261101/ActualPickup_Result.json",Newtonsoft.Json.JsonConvert.SerializeObject(results,Newtonsoft.Json.Formatting.Indented));return;}
+if(UnityEditor.EditorApplication.timeSinceStartup<until)return;
+var p=props[index];
+if(phase==0){
+var col=p.GetComponent<UnityEngine.Collider>();var target=col.bounds.center;aimed=false;
+foreach(var offset in directions){var eye=target+offset;UnityEngine.RaycastHit hit;if(UnityEngine.Physics.Raycast(eye,(target-eye).normalized,out hit,offset.magnitude+.2f,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore)&&hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>()==p){s.room.view.SetPositionAndRotation(eye,UnityEngine.Quaternion.LookRotation(target-eye));s.presentation.cameraRig.SyncRoomView(true);aimed=true;break;}}
+phase=1;until=UnityEditor.EditorApplication.timeSinceStartup+.4;return;}
+if(phase==1){
+UnityEngine.ScreenCapture.CaptureScreenshot("Documentation/Verification/ProjectionChain_20261101/Before_"+p.itemId+".png");phase=2;until=UnityEditor.EditorApplication.timeSinceStartup+.4;return;}
+if(phase==2){
+var focus=typeof(MirrorOfLife.RoomInteractor).GetField("focus",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(user) as MirrorOfLife.LabInteractable;
+var selected=p.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>().IsSelected;
+bool picked=aimed&&focus==p&&p.Interact(user);
+results.Add(new {item=p.itemId,aimed=aimed,focused=focus==p,outline=selected,picked=picked,owned=s.State.CanUse(p.itemId),visible=p.GetComponentsInChildren<UnityEngine.Renderer>().Count(r=>r.enabled),colliders=p.GetComponentsInChildren<UnityEngine.Collider>().Count(c=>c.enabled),cane=s.State.CaneEquipped});
+phase=3;until=UnityEditor.EditorApplication.timeSinceStartup+.4;return;}
+UnityEngine.ScreenCapture.CaptureScreenshot("Documentation/Verification/ProjectionChain_20261101/After_"+p.itemId+".png");index++;phase=0;until=UnityEditor.EditorApplication.timeSinceStartup+.4;
+};UnityEditor.EditorApplication.update+=callback;
+return new {started=true,targets=props.Select(p=>p.itemId).ToArray()};

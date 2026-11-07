@@ -1,0 +1,103 @@
+Level03 办公楼内部布景：只读路线审计（2026-10-27）
+
+范围与基准
+本报告只读正式 Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity、Runtime 和现有测试；未操作 Unity/Blender、未修改 Assets、未执行测试。
+读取时场景 SHA256：4883A23BA005D93821D939FB1CB318421F704EBB5DD0EA0C9653AB55E27C62B8。
+以下坐标均为实际保存场景的世界坐标，默认 Z=40。旧 LevelThreeRouteBuilder / LevelThreeLayoutData 仅解释设计，不可重新生成并覆盖现有场景；当前 Gate_B、鼠标凹槽等已与生成器不同。
+
+1. 总体路线与可用布景分区
+根 _MirrorWorld/Level03_Adult = (180,0,40)，单位缩放/零旋转。
+01_UpperRoute 根=(180,0,40)，02_LowerRoute 根=(256,0,40)。原设计上下两行在游戏中横向连续连接，并非上下楼层镜头传送。
+出生 AdultSpawn=(182,.06,40)；终点 AdultArrival=(326.5,.5,40)。边界可行走 X=180..328。
+建议办公楼分区只是视觉主题，不新增机关/支线：
+  X180..207：入口走廊/工位接待，起步台阶和 A 门。
+  X208..222：玻璃会议室/文件走廊，B 门、5 面玻璃、低顶通行。
+  X223..238：档案设备区，鼠标积木填槽和 C 门。
+  X239..250.5：储物区到楼梯平台，鼠标积木阶梯和 D 门。
+  X250.5..256：连续下行楼梯，仍沿 X 正方向前进。
+  X256..281.8：第二段办公走廊/主管区，第三鼠标积木、老板借火。
+  X281.8..299.8：挑高办公层/维修区，短书爬升、E 门、2 面玻璃。
+  X299.8..324.8：连廊/中庭断桥，长书两次摆放跨岛。
+  X324.8..328：出口接待，E 完成成人阶段并转到 Level04。
+
+2. 实际固定碰撞轮廓（X 范围；可行走顶面 Y；均为原 BoxCollider）
+上段地基：180..228.65 / 0；228.65..231.85 / -1.1；231.85..250.5 / 0。
+起步台阶：186.4..187.6 / .95；187.6..191.2 / 1.9。
+首个拱顶：208.1..211.6，底 Y=2、顶=3.2。
+玻璃长廊顶：214.8..218.3，底=2、顶=3.2；218.3..222.1，底=3、顶=3.2。
+长廊小台阶：220.7..222.1 / 1.3。不能往走廊内加顶檐/梁碰撞以缩短净空。
+悬台01：225.4..229.0，底=1.8、顶=3.8；悬台02：240.9..244.5，底=1.8、顶=3.7。
+鼠标阶梯固定底座：245.1..246.55 / 1；246.55..246.9 / 2.6；末端平台246.9..250.5 / 3.7。
+下降连接：250.5..252 / 2.8；252..254 / 1.4；254..256 / 0。
+下段起点：256..262.4 / 0；接近阶261.2..262.4 / .65；台阶262.4..265.1 / 1.5。
+下段第1凹槽：265.1..269.8 / -1.1；老板平台269.8..281.8 / .8。
+下段悬台：257.5..258.3，底=3.3、顶=5.7；悬台脚257.5..261.8，底=2.3、顶=3.3。
+书爬升凹槽：281.8..287.9 / -1.1；高台287.9..292.8 / 4.9。
+下段玻璃走廊地板：292.8..299.8 / 2.5；顶板294.4..299.8，底=4.4、顶=6.8。
+三个岛：305.1..312.3 / .8；314.6..318.3 / 3.5；321.2..324.8 / .5。
+真实缺口：299.8..305.1、312.3..314.6、318.3..321.2。不得用美术地板把缺口表现成可站立实地。
+终点地板：324.8..328 / .5。地形通常深 Z=39..41；装饰应在后景，避免挡住玩家/投影可见轮廓。
+
+3. 机关锚点与引用
+五门（门 X / 踏板 X / 地面 Y）：
+  A 200.9 / 196 / 0；B 210.7 / 209.7 / 0；C 237.3 / 235.6 / 0；D 249.7 / 248.2 / 3.7；E 290.2 / 289.2 / 4.9。
+  特别注意 Gate_B/Door_B 实际 Box 世界 center=(210.7,.71,40)，size=(.3,4.81,2)，不是旧生成器高6.3、centerY3.15。
+  所有踏板 requiredMass=2.5、latch=false、allowPlayer=false；唯一装好资料的2D公文箱提供质量3。
+  踏板 sensor 是 trigger；指示灯由 indicators 的 MaterialPropertyBlock 改色。保持红/绿可识别性。
+七块玻璃：上段 X=208.2、211.45、214.95、216.3、217.7，centerY1 / size(.12,2,2)；下段X=294.55、299.65，centerY3.45 / size(.12,1.9,2)。E 使用已有棒球棍打碎，棍不消耗。
+三块鼠标积木（世界初始中心 / Box尺寸 / 固定移动区域）：
+  MouseBlock_01 (227.25,.56,40) / (2.7,1.1,2) / X224..236、Y-1.5..5.5、Z38.5..41.5。
+  MouseBlock_02 (242.25,.61,40) / (.95,1.2,2) / X238.5..248.5、Y-1.5..6、Z38.5..41.5。
+  MouseBlock_03 (259.25,3.86,40) / (1.4,1.1,2) / X257..271、Y-1.5..7、Z38.5..41.5。
+  三者为 PF_MouseDraggableBlock 的独立场景实例；MovementBounds 为固定兄弟 trigger、Ignore Raycast层2。不能随积木移动/缩放。
+  参考落点分别(230.25,-.55,40)、(246,1.61,40)、(269,-.54,40)；Shift 暂时禁用吸附，已有重力/回收机制照旧。
+Boss_BorrowsFire=(273.3,.8,40)，interactionRadius=2.2，交互点Y1.7；完成 adult_boss_fire 后移动到 StepAsidePosition=(274,.8,40.95)，保持打火机库存。
+AdultArrival=(326.5,.5,40)，交互点Y1.3 / radius2；requiredPuzzleIds=[adult_boss_fire]，requiredInventoryIds=[baseball_bat,lighter,mouse]，nextSceneName=Level04，growthNodeId=adult_level_03_complete。
+两书依旧是房间真实 CarryableBlock / BookProjectionSource，不能换成抽象2D拾取物；投影由现 MirrorProjection 生成、下落、回房清除/弹出。
+  爬升：短书投影长5.88、参考滚转34度，从 X280.5 的老板平台走到高台 X288.05/Y4.9。
+  跨岛：长书投影长10.976，先水平跨第一缺口，站到 Island01 普通地形(X311.5/Y.8)再回房重用同一本书，第二次参考滚转34度到 Island03。
+  保留两书 ProjectionShape 原Cube代理、source字段、Book局部偏移/缩放、原Collider、投影参数和Runtime优化。
+12个检查点 X/Y：182/0，192.5/0，202.8/0，213.2/0，223.2/0，238.8/0，256.9/0，271.2/.8，280/.8，288.1/4.9，298.8/2.5，326/.5；SafePosition通常在根上方.06。只做标识外观，不新增实体碰撞。
+
+4. 严格保护边界与视觉替换规则
+必须逐ID保留：原功能GameObject/组件、父子层级、TRS、Layer、Collider形状/尺寸/材质/enabled/trigger、Rigidbody、机关/目标/相机/检查点引用、库存ID/puzzleID、所有Data参数。新视觉放独立AdultOfficeArt根或明确视觉子节点，默认无Collider/Rigidbody/脚本，不扩大Physics查询障碍。
+普通地形可改材质或仅退役其Renderer并加覆盖视觉；不能删/关整个地形GameObject，也不能用新Renderer bounds驱动碰撞。
+LockedDoor.closedVisuals 每次开闭直接改Renderer.enabled；AdultBreakableGlass.closedVisuals 每次状态刷新同样改enabled。不能只手工隐藏旧Renderer后加无绑定静态装饰，否则旧外观会复活/新门窗不会消失。优先保留原Renderer身份改其外观，或明确把同一状态下应消失的新增Renderer纳入现数组；固定门框应保持开口且无新碰撞。
+Boss.blockingVisuals 及 blockerColliders / StepAsidePosition 保留；其新美术应随Boss根移动，不能留下旧位置的实体NPC装饰。
+AdultDraggableBlock回收会抓全部子Renderer，描边按原Box绘制；积木造型应与可操作轮廓一致。WorkSuitcase_Inventory整体启停，外观应放其子树，不在静态背景造第二只箱子。
+原2D材质多为 URP/Unlit，shadowCasting Off、receiveShadows=false；继续保持2D无影子。近景地板/装饰的可见面不能盖住原角色、玻璃细边、踩板、检查点与书凸包。
+相机：Camera_Side 和 Camera_MirrorFeed orthographicSize=5.6、near=.1/far=35；StagePresentation边界180..328。两者必须看到一致场景，完整保留Cinemachine跟随/镜面映射/转场引用。放置预览本来可暂扩大至书source.previewOrthographicSize，不应误改正常视角。
+成人参数：单跳1.4、moveSpeed4、maxSlope35、无限制高处落地；出界Y<-8仍回检查点。pauseSideWorldInRoom=true、投影重力22/maxFall14；本轮不因视觉改这些数值。
+
+5. 可复用中文显示与现有限制
+AdultStageHud 已实现库存避让、自适应提示高度、过渡时淡出；InventoryHud可直接保留现简洁道具格。
+AdultStageHud.Update每帧写英文controls/status/menu/prompt/message，改scene Text初值不会持久。
+ChildhoodRoomChinese.includeAdultRoomFont只在Level03 Adult Room生效，成人TranslateCurrent直接返回原文，进入Side会恢复字体；当前不是成人2D中文翻译器。
+可复用 StudentChineseText 的 exact/逐行/prefix 模式和 ChildhoodRoomChinese 已有通用字词/字体发现，但成人必须单独显式opt-in、未知文案保留；不改item/puzzle/对象ID。
+建议标牌为“办公楼入口 / 会议室 / 档案区 / 主管办公室 / 连廊 / 出口”，原操作语义保持E交互、V拿出/收回公文箱、鼠标拖动、Shift取消吸附、Tab回房、Backspace检查点。Boss是“借火”，不是交出并移除打火机。
+
+6. 最小现有自动回归建议（均 namespace MirrorOfLife.Tests；本次尚未运行）
+以下8项都加载正式Level03；只跑和本轮图形接入有关的有效覆盖，不需要全库重跑：
+  AdultRoutePlayTests.AuthoredAdultSceneUsesIndependentReferencesAndAllConfirmedMechanisms
+  AdultRoutePlayTests.OrdinaryApproachStepsFitTheAdultsSingleJump
+  AdultRoutePlayTests.OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors
+  AdultRoutePlayTests.ArchLuggageGalleryStepAndSectionDescentHaveRealPlayerClearance
+  AdultRoutePlayTests.MouseRecessIsFlushAndCrossableWithoutJumping
+  AdultRoutePlayTests.MouseStairAndLowerMouseStepProvideReachableLandings
+  AdultCheckpointAuditPlayTests.ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint
+  ElderStageTransferPlayTests.AuthoredAdultExitTransfersIndependentSnapshotToSafeElderArrivalWithoutEarlyCommit
+这些路线段测试会定位角色/调用正式控制器，不是全程原生键鼠通关；最后一项在正式出口触发真实场景转场并断言库存独立快照、安全落地，不能等同全程路线验证。
+若改变公共中文组件，再补 ChildhoodChineseTextTests.OnlyBoundRoomLabelsChangeAndEnteringSideRestoresHud；它仅验证旧儿童作用域，不替代成人新增字体/中文实屏验收。
+
+7. 不能误判的旧测试fixture与必要现场验收
+AdultContinuousRoutePlayTests.InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning 声称连续路线，但RoomCorridorTo仍假定家具全部在z>1.25并固定走z=-1，TakeRoomProp仍用target.z-1.2；当前房间模型和本轮新布局可能不符。不可删家具碰撞来让旧helper过关。
+AdultBookTestFlow.RoomPosition / SetSourcePose 假设源root就是投影中心；Islands Book局部X=-.222的真实偏移令旧直配目标中心有基线失败风险。AdultRoutePlayTests.PhysicalBooksArePlacedAtEachObstacleAndTheirFallingHullsSupportTheRoute也用这个helper。要保留双书覆盖，但应使用已有真实输入QA/按真实投影凸包校准，而非改生产几何迎合测试。
+AdultProgressPlayTests 实际加载旧 Level2Test 并造隔离fixture；不能作为新Level03布景验收证据。AdultRoutePlayTests.LegacySameSceneGoal...也是明确旧同场景兼容用例，不用于正式Level03→04验收。
+必做现场：正常Side与镜内feed各看一次办公楼；入口、玻璃净空、填槽、鼠标阶梯、老板、书爬升、三岛、出口留图；验证五门按重箱开启/召回关闭，新门视觉同步；七玻璃敲碎后新视觉同步消失；书平台可见且无影子/无背景遮挡；检查点不挡拖放；老板借火后让路且库存保留；最终E收圈到玩家中心、全黑加载Level04、从新玩家中心展开。允许分段传送时必须声明，不能写成完整无传送通关。
+
+主要代码证据
+Scripts/Editor/LevelThreeRouteBuilder.cs（路线设计、生成器旧数值）；LevelThreeLayoutData.cs（原图比例）。
+Scripts/Runtime/World/{LockedDoor,WeightedPressurePlate,AdultBreakableGlass,AdultBossInteraction,AdultLevelGoal}.cs（视觉/碰撞状态与出口约束）。
+Scripts/Runtime/Items/{AdultDraggableBlock,AdultWorkSuitcase}.cs（回收子Renderer/唯一箱子）。
+Scripts/Runtime/Presentation/{AdultStageHud,ChildhoodRoomChinese}.cs（UI覆盖与作用域）。
+Tests/PlayMode/{AdultRoutePlayTests,AdultSceneMousePrefabPlayTests,AdultBookPlacementPlayTests,AdultContinuousRoutePlayTests,ElderStageTransferPlayTests}.cs。

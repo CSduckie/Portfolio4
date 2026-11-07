@@ -101,8 +101,8 @@ namespace MirrorOfLife.Tests
             {
                 yield return SceneManager.LoadSceneAsync(scene);yield return null;yield return null;Bind();
                 var cc=motor.GetComponent<CharacterController>();
-                Assert.AreEqual(1.6f,cc.height,.0001f);Assert.AreEqual(.25f,cc.radius,.0001f);
-                Assert.AreEqual(.025f,cc.skinWidth,.0001f);Assert.AreEqual(new Vector3(0,.8f,0),cc.center);
+                Assert.AreEqual(1.5f,cc.height,.0001f);Assert.AreEqual(.20f,cc.radius,.0001f);
+                Assert.AreEqual(.015f,cc.skinWidth,.0001f);Assert.AreEqual(new Vector3(0,.75f,0),cc.center);
                 Assert.AreEqual(new Vector3(1,.8f,1),motor.transform.localScale);
                 Assert.AreEqual(2,motor.gameObject.layer);
                 Assert.IsTrue(animator.avatar.isValid&&animator.avatar.isHuman);

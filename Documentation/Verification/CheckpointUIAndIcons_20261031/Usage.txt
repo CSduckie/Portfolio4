@@ -1,0 +1,23 @@
+检查点显示 / 2026-10-31
+
+正式关卡 Level1TestScene、Level02、Level03、Level04 与 TestScene、Level2Test 已统一处理。
+检查点只隐藏 Renderer、Light、Canvas；触发体、复活位置和原关卡进度保留。
+运行时新放入的 PF_Checkpoint 也会自动隐藏外观。
+
+通知预制体：Assets/_MirrorOfLife/Prefabs/UI/PF_CheckpointToast.prefab
+场景实例：HUD / CheckpointToast
+CheckpointToastHud 组件：fadeInDuration=0.5、holdDuration=1.4、fadeOutDuration=0.8 秒。
+screenMargin、fontSize 和 textColor 可调。场景实例 session 指向当前 GameSession；预制体 session 留空。
+提示文字为“到达检查点”，左上角，无底板；同一检查点重复进入不重复提示。
+到另一检查点后返回前一个检查点，会重新提示。新阶段清除提示。
+
+素材：Assets/_MirrorOfLife/Art/UI/Icons/ThirdParty/Kenney
+ItemIcons/White：163 张物品 Sprite。
+InputPrompts/KeyboardMouse：257 张键鼠 Sprite。
+Sources.txt 及两包 License.txt 保存来源与 CC0 许可。
+均已设为 Sprite Single、透明通道、无 Mipmap、Clamp、Bilinear、无压缩。
+图标为已导入的可用素材库，当前库存与按键 HUD 尚未绑定这套新图标。
+
+验证：8 项 Play Mode 测试通过；所有场景检查点位置和 Collider 序列化数据前后一致。
+Screenshots/02_Arrived.png 为实际 Game View 显示，04_Hidden.png 为消失后画面。
+动画逐帧断言见 TestsResult.json；MCP 截图采样可能受编译帧影响，图片不作为动画时间验证依据。

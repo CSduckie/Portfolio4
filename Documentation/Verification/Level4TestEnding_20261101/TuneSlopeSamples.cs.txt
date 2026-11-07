@@ -1,0 +1,5 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var c=s.side.GetComponent<MirrorOfLife.ElderSlopeFootClearance>();
+c.minimumFootBoneWeight=.25f;c.shoeEdgeHeight=.25f;c.liftSmoothTime=.003f;c.settleSmoothTime=.025f;
+typeof(MirrorOfLife.ElderSlopeFootClearance).GetField("boundRoot",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(c,null);
+s.side.Teleport(new UnityEngine.Vector3(361,.04f,40));
+return new{c.minimumFootBoneWeight,c.shoeEdgeHeight};

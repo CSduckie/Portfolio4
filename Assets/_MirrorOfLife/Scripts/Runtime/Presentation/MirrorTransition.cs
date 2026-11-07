@@ -79,7 +79,16 @@ namespace MirrorOfLife
             }
             var from=source.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
             var to=transitCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
-            if(from!=null && to!=null) { to.renderShadows=from.renderShadows; to.renderPostProcessing=from.renderPostProcessing; to.antialiasing=from.antialiasing; to.antialiasingQuality=from.antialiasingQuality; to.SetRenderer(source==session.sideCamera ? session.presentation.mirrorRendererIndex : ResolveRendererIndex(from)); }
+            if(from!=null && to!=null)
+            {
+                to.renderShadows=from.renderShadows; to.renderPostProcessing=from.renderPostProcessing;
+                if (session.presentation.useRoomPostProcessing)
+                {
+                    to.volumeLayerMask=from.volumeLayerMask; to.volumeTrigger=from.volumeTrigger;
+                }
+                to.antialiasing=from.antialiasing; to.antialiasingQuality=from.antialiasingQuality;
+                to.SetRenderer(source==session.sideCamera ? session.presentation.mirrorRendererIndex : ResolveRendererIndex(from));
+            }
             transitCamera.enabled = true;
         }
         private static int ResolveRendererIndex(UniversalAdditionalCameraData source)
@@ -135,7 +144,7 @@ namespace MirrorOfLife
             var rect = sheet.rectTransform;
             rect.anchorMin = viewport.min; rect.anchorMax = viewport.max;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
-            sheet.texture = session.mirrorCamera.targetTexture;
+            sheet.texture = session.presentation.OverlayMirrorTexture(sheet);
             sheet.uvRect = FitView(session.sideCamera.aspect * viewport.width / Mathf.Max(0.001f,viewport.height), session.sideCamera.aspect);
 
         }

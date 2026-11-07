@@ -1,0 +1,6 @@
+if(!UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Expected Play mode");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var eye=new Vector3(3.4f,1.745f,-3.6f);var target=new Vector3(-2.3f,1.745f,3.2f);
+s.room.AdoptViewPose(eye,Quaternion.LookRotation(target-eye),true);
+var data=s.roomCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+return new{mode=s.State.Mode.ToString(),started=s.HasStarted,post=data.renderPostProcessing,renderer=data.scriptableRenderer.GetType().Name,temperature=UnityEngine.Rendering.VolumeManager.instance.stack.GetComponent<UnityEngine.Rendering.Universal.WhiteBalance>().temperature.value,position=new[]{s.roomCamera.transform.position.x,s.roomCamera.transform.position.y,s.roomCamera.transform.position.z}};

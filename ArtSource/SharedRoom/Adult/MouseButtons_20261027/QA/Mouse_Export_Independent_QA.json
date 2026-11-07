@@ -1,0 +1,509 @@
+{
+  "status": "PASS",
+  "auditType": "Independent offline FBX comparison; no Blender/Unity/Assets operations",
+  "inputFilesStable": true,
+  "inputSHA256": {
+    "ArtSource/SharedRoom/Adult/MouseButtons_20261027/UnityExport/Models/Pickup_mouse.fbx": "586a21c8a998927ee42fafac6491fa0bbc32614524723b9cc5cc062bc0d2a2f9",
+    "ArtSource/SharedRoom/Adult/MouseButtons_20261027/UnityExport/Mouse_Materials.json": "9000bb86d4b3588a8b042c021500c783491caa08cc55b90d49d3cf0360b60799",
+    "ArtSource/SharedRoom/Adult/MouseButtons_20261027/UnityExport/Mouse_Patch.json": "c9793eea5fab5fc8dbe433059c9a8f86294a62537d5ade7c3d705ce0478d7ccf"
+  },
+  "newFbxSHA256": "586a21c8a998927ee42fafac6491fa0bbc32614524723b9cc5cc062bc0d2a2f9",
+  "baselineFbxSHA256": "dc64a1bd545a3bc96d09b8a3c277d2b474674321f1c2d3b10f7c2dd8280c4304",
+  "checks": [
+    {
+      "check": "Exactly original six paths and hierarchy, five mesh nodes",
+      "passed": true
+    },
+    {
+      "check": "All original local properties, pivot, world matrices and node types exact",
+      "passed": true
+    },
+    {
+      "check": "FBX units and axis settings unchanged",
+      "passed": true
+    },
+    {
+      "check": "No added animation",
+      "passed": true
+    },
+    {
+      "check": "Only Button_0 and Button_1 evaluated geometry changed",
+      "passed": true,
+      "details": [
+        "AssetRoot/Adult_Mouse_Button_0.001",
+        "AssetRoot/Adult_Mouse_Button_1.001"
+      ]
+    },
+    {
+      "check": "Base, PalmShell and Scroll vertices/topology/normals/UV/material indices exact",
+      "passed": true,
+      "details": [
+        "AssetRoot/Adult_Mouse_Base.001",
+        "AssetRoot/Adult_Mouse_PalmShell.001",
+        "AssetRoot/Adult_Mouse_Scroll.001"
+      ]
+    },
+    {
+      "check": "All material slot names and counts retained",
+      "passed": true
+    },
+    {
+      "check": "All five meshes use only original material slot zero",
+      "passed": true
+    },
+    {
+      "check": "Patch renderer-material manifest matches actual FBX",
+      "passed": true
+    },
+    {
+      "check": "Overall pickup-local outer bounds unchanged within 1 micrometre",
+      "passed": true,
+      "details": {
+        "maximumErrorMetres": 0.0,
+        "actualBounds": {
+          "minimumUnity": {
+            "x": -0.1449999958276677,
+            "y": -0.08000001371364059,
+            "z": -0.09000001416611683
+          },
+          "maximumUnity": {
+            "x": 0.1449999958276677,
+            "y": 0.025999966123707686,
+            "z": 0.08999999298642927
+          },
+          "centerUnity": {
+            "x": 0.0,
+            "y": -0.027000023794966452,
+            "z": -1.0589843779662544e-08
+          },
+          "sizeUnity": {
+            "x": 0.2899999916553354,
+            "y": 0.10599997983734827,
+            "z": 0.1800000071525461
+          }
+        }
+      }
+    },
+    {
+      "check": "Pickup root, position, rotation, scale, pivot and interface manifest exact",
+      "passed": true
+    },
+    {
+      "check": "Actual local bounds agree with retained interface manifest",
+      "passed": true
+    },
+    {
+      "check": "Patch contains exactly the two declared source mesh changes",
+      "passed": true
+    },
+    {
+      "check": "Both actual button footprints smaller and still inside unchanged mouse bounds",
+      "passed": true,
+      "details": [
+        {
+          "path": "AssetRoot/Adult_Mouse_Button_0.001",
+          "oldBoundsPickupLocalUnity": {
+            "minimumUnity": {
+              "x": -0.12565345033300523,
+              "y": -0.01753096878668598,
+              "z": -0.07550004154131232
+            },
+            "maximumUnity": {
+              "x": -0.028346831954592415,
+              "y": 0.015530888034427192,
+              "z": -0.0025000274490939237
+            },
+            "centerUnity": {
+              "x": -0.07700014114379883,
+              "y": -0.0010000403761293948,
+              "z": -0.03900003449520312
+            },
+            "sizeUnity": {
+              "x": 0.09730661837841281,
+              "y": 0.03306185682111317,
+              "z": 0.0730000140922184
+            }
+          },
+          "newBoundsPickupLocalUnity": {
+            "minimumUnity": {
+              "x": -0.10200003144042653,
+              "y": -0.018934904527890643,
+              "z": -0.05391448922620608
+            },
+            "maximumUnity": {
+              "x": -0.03700003093186995,
+              "y": 0.020839385852901984,
+              "z": -0.010000141602694291
+            },
+            "centerUnity": {
+              "x": -0.06950003118614824,
+              "y": 0.0009522406625056701,
+              "z": -0.03195731541445018
+            },
+            "sizeUnity": {
+              "x": 0.06500000050855659,
+              "y": 0.03977429038079262,
+              "z": 0.04391434762351179
+            }
+          },
+          "newVertices": 88,
+          "newTriangles": 172,
+          "lengthRatioX": 0.667991567190014,
+          "widthRatioZ": 0.6015662896727157,
+          "insideOverallBounds": true,
+          "verticalAabbNote": "Y AABB follows the curved/sloped shell; it is not material thickness. Source nominal thickness is 5 mm."
+        },
+        {
+          "path": "AssetRoot/Adult_Mouse_Button_1.001",
+          "oldBoundsPickupLocalUnity": {
+            "minimumUnity": {
+              "x": -0.12565345033300523,
+              "y": -0.017530981494510173,
+              "z": 0.002500027123237415
+            },
+            "maximumUnity": {
+              "x": -0.028346831954592415,
+              "y": 0.015530875326603,
+              "z": 0.07550004121545581
+            },
+            "centerUnity": {
+              "x": -0.07700014114379883,
+              "y": -0.001000053083953587,
+              "z": 0.03900003416934661
+            },
+            "sizeUnity": {
+              "x": 0.09730661837841281,
+              "y": 0.03306185682111317,
+              "z": 0.0730000140922184
+            }
+          },
+          "newBoundsPickupLocalUnity": {
+            "minimumUnity": {
+              "x": -0.10200004320490791,
+              "y": -0.018950886169005563,
+              "z": 0.009999975571088154
+            },
+            "maximumUnity": {
+              "x": -0.03700004220068012,
+              "y": 0.020837293481677375,
+              "z": 0.053914316471374873
+            },
+            "centerUnity": {
+              "x": -0.06950004270279402,
+              "y": 0.0009432036563359059,
+              "z": 0.031957146021231515
+            },
+            "sizeUnity": {
+              "x": 0.06500000100422779,
+              "y": 0.03978817965068294,
+              "z": 0.043914340900286716
+            }
+          },
+          "newVertices": 88,
+          "newTriangles": 172,
+          "lengthRatioX": 0.6679915722839244,
+          "widthRatioZ": 0.60156619757376,
+          "insideOverallBounds": true,
+          "verticalAabbNote": "Y AABB follows the curved/sloped shell; it is not material thickness. Source nominal thickness is 5 mm."
+        }
+      ]
+    },
+    {
+      "check": "Both button lengths are 65 mm in pickup-local Unity X",
+      "passed": true
+    },
+    {
+      "check": "Mouse_Materials is exact existing rev8 four-material reference",
+      "passed": true
+    },
+    {
+      "check": "Four embedded FBX colors updated to rev8 palette, no historical color regression",
+      "passed": true,
+      "details": [
+        {
+          "name": "ADULT_Ceiling",
+          "diffuseColorLinear": [
+            0.7991027235984802,
+            0.7605245113372803,
+            0.6795424818992615
+          ],
+          "maximumColorErrorVersusRev8": 0.0,
+          "reflectionFactor": 0.0,
+          "expectedMetallic": 0.0,
+          "emissiveFactor": 0.0,
+          "expectedEmissionStrength": 0.0
+        },
+        {
+          "name": "ADULT_Dark",
+          "diffuseColorLinear": [
+            0.02955683507025242,
+            0.04666508734226227,
+            0.052860647439956665
+          ],
+          "maximumColorErrorVersusRev8": 0.0,
+          "reflectionFactor": 0.0,
+          "expectedMetallic": 0.0,
+          "emissiveFactor": 0.0,
+          "expectedEmissionStrength": 0.0
+        },
+        {
+          "name": "ADULT_Graphite",
+          "diffuseColorLinear": [
+            0.04666508734226227,
+            0.06301001459360123,
+            0.06480326503515244
+          ],
+          "maximumColorErrorVersusRev8": 0.0,
+          "reflectionFactor": 0.11999999731779099,
+          "expectedMetallic": 0.11999999731779099,
+          "emissiveFactor": 0.0,
+          "expectedEmissionStrength": 0.0
+        },
+        {
+          "name": "ADULT_Paper",
+          "diffuseColorLinear": [
+            0.8631572127342224,
+            0.8069522380828857,
+            0.672443151473999
+          ],
+          "maximumColorErrorVersusRev8": 0.0,
+          "reflectionFactor": 0.0,
+          "expectedMetallic": 0.0,
+          "emissiveFactor": 0.0,
+          "expectedEmissionStrength": 0.0
+        }
+      ]
+    },
+    {
+      "check": "New FBX SHA matches patch declaration",
+      "passed": true
+    },
+    {
+      "check": "Frozen rev8 source and eleven package files unchanged",
+      "passed": true,
+      "details": {
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\MirrorOfLife_Adult_Viewfinder.blend": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Furniture_Animations.json": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Materials.json": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Room_Layout.json": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\AdultRoom_Static.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Adult_Archive_Door_Left.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Adult_Archive_Door_Right.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Adult_WorkDesk_Drawer_Lower.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Adult_WorkDesk_Drawer_Upper.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Pickup_mouse.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Pickup_suitcase.fbx": true,
+        "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\Pickup_work_documents.fbx": true
+      }
+    },
+    {
+      "check": "Independent baseline eleven frozen package hashes remain unchanged",
+      "passed": true
+    },
+    {
+      "check": "No mouse visual was baked into frozen static room",
+      "passed": true
+    },
+    {
+      "check": "All patch inputs stable during audit",
+      "passed": true
+    }
+  ],
+  "issues": [],
+  "actualNodeCount": 6,
+  "actualMeshCount": 5,
+  "changedGeometryPaths": [
+    "AssetRoot/Adult_Mouse_Button_0.001",
+    "AssetRoot/Adult_Mouse_Button_1.001"
+  ],
+  "buttons": [
+    {
+      "path": "AssetRoot/Adult_Mouse_Button_0.001",
+      "oldBoundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.12565345033300523,
+          "y": -0.01753096878668598,
+          "z": -0.07550004154131232
+        },
+        "maximumUnity": {
+          "x": -0.028346831954592415,
+          "y": 0.015530888034427192,
+          "z": -0.0025000274490939237
+        },
+        "centerUnity": {
+          "x": -0.07700014114379883,
+          "y": -0.0010000403761293948,
+          "z": -0.03900003449520312
+        },
+        "sizeUnity": {
+          "x": 0.09730661837841281,
+          "y": 0.03306185682111317,
+          "z": 0.0730000140922184
+        }
+      },
+      "newBoundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.10200003144042653,
+          "y": -0.018934904527890643,
+          "z": -0.05391448922620608
+        },
+        "maximumUnity": {
+          "x": -0.03700003093186995,
+          "y": 0.020839385852901984,
+          "z": -0.010000141602694291
+        },
+        "centerUnity": {
+          "x": -0.06950003118614824,
+          "y": 0.0009522406625056701,
+          "z": -0.03195731541445018
+        },
+        "sizeUnity": {
+          "x": 0.06500000050855659,
+          "y": 0.03977429038079262,
+          "z": 0.04391434762351179
+        }
+      },
+      "newVertices": 88,
+      "newTriangles": 172,
+      "lengthRatioX": 0.667991567190014,
+      "widthRatioZ": 0.6015662896727157,
+      "insideOverallBounds": true,
+      "verticalAabbNote": "Y AABB follows the curved/sloped shell; it is not material thickness. Source nominal thickness is 5 mm."
+    },
+    {
+      "path": "AssetRoot/Adult_Mouse_Button_1.001",
+      "oldBoundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.12565345033300523,
+          "y": -0.017530981494510173,
+          "z": 0.002500027123237415
+        },
+        "maximumUnity": {
+          "x": -0.028346831954592415,
+          "y": 0.015530875326603,
+          "z": 0.07550004121545581
+        },
+        "centerUnity": {
+          "x": -0.07700014114379883,
+          "y": -0.001000053083953587,
+          "z": 0.03900003416934661
+        },
+        "sizeUnity": {
+          "x": 0.09730661837841281,
+          "y": 0.03306185682111317,
+          "z": 0.0730000140922184
+        }
+      },
+      "newBoundsPickupLocalUnity": {
+        "minimumUnity": {
+          "x": -0.10200004320490791,
+          "y": -0.018950886169005563,
+          "z": 0.009999975571088154
+        },
+        "maximumUnity": {
+          "x": -0.03700004220068012,
+          "y": 0.020837293481677375,
+          "z": 0.053914316471374873
+        },
+        "centerUnity": {
+          "x": -0.06950004270279402,
+          "y": 0.0009432036563359059,
+          "z": 0.031957146021231515
+        },
+        "sizeUnity": {
+          "x": 0.06500000100422779,
+          "y": 0.03978817965068294,
+          "z": 0.043914340900286716
+        }
+      },
+      "newVertices": 88,
+      "newTriangles": 172,
+      "lengthRatioX": 0.6679915722839244,
+      "widthRatioZ": 0.60156619757376,
+      "insideOverallBounds": true,
+      "verticalAabbNote": "Y AABB follows the curved/sloped shell; it is not material thickness. Source nominal thickness is 5 mm."
+    }
+  ],
+  "overallBoundsInPickupLocalUnity": {
+    "minimumUnity": {
+      "x": -0.1449999958276677,
+      "y": -0.08000001371364059,
+      "z": -0.09000001416611683
+    },
+    "maximumUnity": {
+      "x": 0.1449999958276677,
+      "y": 0.025999966123707686,
+      "z": 0.08999999298642927
+    },
+    "centerUnity": {
+      "x": 0.0,
+      "y": -0.027000023794966452,
+      "z": -1.0589843779662544e-08
+    },
+    "sizeUnity": {
+      "x": 0.2899999916553354,
+      "y": 0.10599997983734827,
+      "z": 0.1800000071525461
+    }
+  },
+  "maximumOuterBoundsDeltaMetres": 0.0,
+  "embeddedMaterialComparison": [
+    {
+      "name": "ADULT_Ceiling",
+      "diffuseColorLinear": [
+        0.7991027235984802,
+        0.7605245113372803,
+        0.6795424818992615
+      ],
+      "maximumColorErrorVersusRev8": 0.0,
+      "reflectionFactor": 0.0,
+      "expectedMetallic": 0.0,
+      "emissiveFactor": 0.0,
+      "expectedEmissionStrength": 0.0
+    },
+    {
+      "name": "ADULT_Dark",
+      "diffuseColorLinear": [
+        0.02955683507025242,
+        0.04666508734226227,
+        0.052860647439956665
+      ],
+      "maximumColorErrorVersusRev8": 0.0,
+      "reflectionFactor": 0.0,
+      "expectedMetallic": 0.0,
+      "emissiveFactor": 0.0,
+      "expectedEmissionStrength": 0.0
+    },
+    {
+      "name": "ADULT_Graphite",
+      "diffuseColorLinear": [
+        0.04666508734226227,
+        0.06301001459360123,
+        0.06480326503515244
+      ],
+      "maximumColorErrorVersusRev8": 0.0,
+      "reflectionFactor": 0.11999999731779099,
+      "expectedMetallic": 0.11999999731779099,
+      "emissiveFactor": 0.0,
+      "expectedEmissionStrength": 0.0
+    },
+    {
+      "name": "ADULT_Paper",
+      "diffuseColorLinear": [
+        0.8631572127342224,
+        0.8069522380828857,
+        0.672443151473999
+      ],
+      "maximumColorErrorVersusRev8": 0.0,
+      "reflectionFactor": 0.0,
+      "expectedMetallic": 0.0,
+      "emissiveFactor": 0.0,
+      "expectedEmissionStrength": 0.0
+    }
+  ],
+  "coordinateConvention": "Pickup-local Unity metres: full FBX AssetRoot transform evaluated, FBX world Z reflected for Unity. These model coordinates are local to the original functional pickup wrapper, not final room world. Apply manifest root position/quaternion/scale exactly once for room world. Preserve the existing AssetRoot axis conversion; never recenter, apply an extra x100, or repeat historical canonical migration.",
+  "scopeLimits": [
+    "Source shell-clearance sampling is reported separately in Button_Surface_Clearance.json and was not repeated with live tools.",
+    "No Unity scene/importer/runtime behavior was changed or tested. Existing GUIDs/colliders/components/material asset references must be retained during coordinator import."
+  ]
+}

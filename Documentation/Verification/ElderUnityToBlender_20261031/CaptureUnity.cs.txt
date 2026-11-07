@@ -1,0 +1,31 @@
+var prefix="Unity";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level04") throw new System.InvalidOperationException("Wrong scene");
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var output="E:/Portfolio4/Documentation/Verification/ElderUnityToBlender_20261031/Screenshots/";
+System.IO.Directory.CreateDirectory(output);
+var paths=new System.Collections.Generic.List<string>();
+System.Action<Camera,string,Vector3,Vector3> capture=(source,label,position,target)=>{
+ var g=new GameObject("__WarmDaylight_Capture"); g.hideFlags=HideFlags.HideAndDontSave;
+ var cam=g.AddComponent<Camera>(); cam.CopyFrom(source); cam.enabled=false;
+ var data=g.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+ UnityEditor.EditorUtility.CopySerialized(source.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(),data);
+ data.volumeTrigger=g.transform;
+ g.transform.SetPositionAndRotation(position,Quaternion.LookRotation(target-position));
+ cam.targetTexture=null; cam.rect=new Rect(0,0,1,1); cam.aspect=16f/9f;
+ var rt=new RenderTexture(1600,900,24,RenderTextureFormat.ARGB32);rt.Create();
+ var previous=RenderTexture.active; Texture2D tex=null;
+ try {
+  UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(cam,new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest{destination=rt});
+  RenderTexture.active=rt;tex=new Texture2D(1600,900,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1600,900),0,0);tex.Apply();
+  var path=output+prefix+"_"+label+".png";System.IO.File.WriteAllBytes(path,tex.EncodeToPNG());paths.Add(path);
+ }finally{RenderTexture.active=previous;if(tex!=null)UnityEngine.Object.DestroyImmediate(tex);rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(g);}
+};
+capture(session.roomCamera,"TV",new Vector3(-1.1f,1.96f,-4.5f),new Vector3(-4.32f,1.05f,-2.6f));
+capture(session.roomCamera,"Bookshelf",new Vector3(-1.8f,1.7f,3.1f),new Vector3(.7f,1.1f,5.1f));
+capture(session.roomCamera,"Window",new Vector3(1.8f,1.7f,1f),new Vector3(-4.3f,1.45f,3.4f));
+capture(session.sideCamera,"Side",session.sideCamera.transform.position,session.sideCamera.transform.position+session.sideCamera.transform.forward);
+capture(session.roomCamera,"TV_Close",new Vector3(-1.9f,1.55f,-3.8f),new Vector3(-4.29f,1.05f,-2.6f)); return new{captures=paths,dirty=scene.isDirty};
+
+
+

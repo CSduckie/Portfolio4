@@ -1,0 +1,8 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var wall = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.MirrorFeedMonitor>();
+bool returned = s.State.Mode == MirrorOfLife.WorldMode.Room && !s.IsTransitioning && s.roomCamera.enabled;
+if (!returned) throw new System.Exception("Return transition did not finish.");
+var actor = s.room.GetComponent<UnityEngine.CharacterController>();
+var data = new {returned=returned,roomEye=s.roomCamera.transform.position.ToString(),actor=s.room.transform.position.ToString(),grounded=actor.isGrounded,wallLive=wall.HasLiveTexture,sharedFrame=wall.SourceTexture==s.mirrorCamera.targetTexture,blockStates=s.projection.blocks.Where(b=>b!=null).Select(b=>new{name=b.name,state=b.State.ToString()}).ToArray()};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/WallProjectionTest_20261101/RuntimeAcceptance.json",Newtonsoft.Json.JsonConvert.SerializeObject(data,Newtonsoft.Json.Formatting.Indented));
+return data;

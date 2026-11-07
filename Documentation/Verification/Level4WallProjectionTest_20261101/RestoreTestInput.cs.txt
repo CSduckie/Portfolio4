@@ -1,0 +1,9 @@
+var ids=UnityEditor.SessionState.GetString("Level4ProjectionTest.DisabledInputIds","").Split(new[]{','},System.StringSplitOptions.RemoveEmptyEntries);
+foreach(string id in ids)
+{
+    var d=UnityEngine.InputSystem.InputSystem.devices.FirstOrDefault(device=>device.deviceId==int.Parse(id));
+    if(d!=null) UnityEngine.InputSystem.InputSystem.EnableDevice(d);
+}
+UnityEditor.SessionState.EraseString("Level4ProjectionTest.DisabledInputIds");
+UnityEngine.Application.runInBackground=false;
+return new{restored=ids.Length};

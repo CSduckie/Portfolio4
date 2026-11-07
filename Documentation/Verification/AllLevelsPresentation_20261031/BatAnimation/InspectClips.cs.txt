@@ -1,0 +1,1 @@
+var values=AssetDatabase.LoadAllAssetsAtPath("Assets/_MirrorOfLife/Art/Animation/Quaternius/UAL2_Standard.fbx").OfType<AnimationClip>().Where(c=>c.name.Contains("Sword_Regular_A")).Select(c=>new{name=c.name,human=c.humanMotion,legacy=c.legacy,flags=c.hideFlags.ToString(),length=c.length}).ToArray();return values;

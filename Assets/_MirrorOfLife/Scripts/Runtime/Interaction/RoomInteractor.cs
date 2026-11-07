@@ -19,7 +19,11 @@ namespace MirrorOfLife
         [HideInInspector] public Renderer previewRenderer;
         public string Prompt { get; private set; }
         public LabInteractable HeldProp { get; private set; }
+        // IsHolding remains the existing projection-prop contract. The case never enters that pipeline.
         public bool IsHolding { get { return HeldProp != null; } }
+        private AdultSuitcasePickup RoomSuitcase { get { return session != null && session.adultSuitcase != null &&
+            session.adultSuitcase.RequiresRoomPacking ? session.adultSuitcase.roomPickup : null; } }
+        public bool IsCarryingRoomSuitcase { get { return RoomSuitcase != null && RoomSuitcase.IsHeld; } }
         public bool IsPlacing { get; private set; }
         public bool CanDropHeld
         {
@@ -37,7 +41,7 @@ namespace MirrorOfLife
         }
         public bool BlocksRoomMovement
         {
-            get { return IsPlacing || (IsHolding && session != null && session.input != null && session.input.PlacementPressed); }
+            get { return IsPlacing || (RoomSuitcase != null && RoomSuitcase.IsAnimating) || ((IsHolding || IsCarryingRoomSuitcase) && session != null && session.input != null && session.input.PlacementPressed); }
         }
         public float PlacementDistance { get; private set; }
         private LabInteractable focus;
@@ -53,6 +57,7 @@ namespace MirrorOfLife
         }
         private void OnDisable()
         {
+            if (RoomSuitcase != null) RoomSuitcase.CancelTemporaryInteraction();
             if ((gridPlacement != null && gridPlacement.IsActive) ||
                 (HeldProp != null && HeldProp.GetComponent<BookProjectionSource>() != null)) ReturnHeld();
         }
@@ -63,6 +68,10 @@ namespace MirrorOfLife
             if(gridPlacement!=null && gridPlacement.IsActive) gridPlacement.Tick();
             if (!session.RoomInputActive)
             { Prompt = ""; ClearFocus(); return; }
+            if (RoomSuitcase != null && RoomSuitcase.OwnsRoomInput)
+            {
+                ClearFocus(); RoomSuitcase.HandleRoomInput(this); Prompt = RoomSuitcase.Prompt; return;
+            }
             if (IsHolding && session.input.CancelPressed)
             { ReturnHeld(); session.Tell("Block returned to its home position."); return; }
             if (CanDropHeld && session.input.DropHeldPressed)
@@ -113,7 +122,7 @@ namespace MirrorOfLife
         private void ClearFocus() { if (focus != null) focus.Highlight(false); focus = null; }
         public bool PickUp(LabInteractable prop)
         {
-            if (prop == null || session.State.Mode != WorldMode.Room || session.IsTransitioning || session.MenuOpen || IsHolding) return false;
+            if (prop == null || session.State.Mode != WorldMode.Room || session.IsTransitioning || session.MenuOpen || IsHolding || (RoomSuitcase != null && RoomSuitcase.OwnsRoomInput)) return false;
             heldHomeRotation = prop.transform.rotation;
             var carryable = prop.GetComponent<CarryableBlock>();
             var book = prop.GetComponent<BookProjectionSource>();
@@ -263,7 +272,7 @@ namespace MirrorOfLife
                 bookPlacementLocked = true;
                 // Even if the view initially faces away, keep the source on its
                 // fixed plane until the player aims back at a valid intersection.
-                HeldProp.transform.position = bookPlacementPlane.ClosestPointOnPlane(HeldProp.transform.position);
+                PositionBookOnPlane(HeldProp.transform.position);
             }
             UpdatePlacementPose();
             session.Tell(bookPlacementLocked
@@ -280,10 +289,25 @@ namespace MirrorOfLife
                 var ray = new Ray(view.transform.position, view.transform.forward);
                 float distance;
                 if (!bookPlacementPlane.Raycast(ray, out distance)) return false;
-                HeldProp.transform.position = bookPlacementPlane.ClosestPointOnPlane(ray.GetPoint(distance));
+                PositionBookOnPlane(ray.GetPoint(distance));
             }
             else HeldProp.transform.position = view.transform.position + view.transform.forward * PlacementDistance;
             return true;
+        }
+        private void PositionBookOnPlane(Vector3 point)
+        {
+            var book = HeldProp.GetComponent<BookProjectionSource>();
+            if (book.placementEdgeInset > 0f)
+            {
+                var mirror = session.projection.mirrorSurface;
+                Vector3 local = mirror.InverseTransformPoint(point);
+                float limit = .5f - Mathf.Clamp(book.placementEdgeInset, 0f, .45f);
+                local.x = Mathf.Clamp(local.x, -limit, limit);
+                local.y = Mathf.Clamp(local.y, -limit, limit);
+                local.z = 0f;
+                point = mirror.TransformPoint(local);
+            }
+            HeldProp.transform.position = bookPlacementPlane.ClosestPointOnPlane(point);
         }
         public bool ConfirmPlacement()
         {

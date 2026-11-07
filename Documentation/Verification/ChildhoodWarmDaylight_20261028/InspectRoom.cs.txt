@@ -1,0 +1,12 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var list = new System.Collections.Generic.List<object>();
+foreach(var root in scene.GetRootGameObjects()) {
+ foreach(var t in root.GetComponentsInChildren<Transform>(true)) {
+  var light=t.GetComponent<Light>(); var cam=t.GetComponent<Camera>(); var volume=t.GetComponent<UnityEngine.Rendering.Volume>();
+  if(light!=null) list.Add(new { type="Light", name=t.name, active=t.gameObject.activeInHierarchy, pos=new[]{t.position.x,t.position.y,t.position.z}, rot=new[]{t.eulerAngles.x,t.eulerAngles.y,t.eulerAngles.z}, intensity=light.intensity, color=new[]{light.color.r,light.color.g,light.color.b}, lightType=light.type.ToString(),range=light.range, shadows=light.shadows.ToString(), mask=light.cullingMask });
+  if(cam!=null) { var d=cam.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(); list.Add(new { type="Camera", name=t.name, enabled=cam.enabled, pos=new[]{t.position.x,t.position.y,t.position.z}, rot=new[]{t.eulerAngles.x,t.eulerAngles.y,t.eulerAngles.z}, fov=cam.fieldOfView, mask=cam.cullingMask, post=d==null?false:d.renderPostProcessing, shadows=d==null?false:d.renderShadows }); }
+  if(volume!=null) list.Add(new{type="Volume",name=t.name, profile=UnityEditor.AssetDatabase.GetAssetPath(volume.sharedProfile),global=volume.isGlobal,weight=volume.weight,priority=volume.priority});
+  if(t.name.IndexOf("Window",System.StringComparison.OrdinalIgnoreCase)>=0 || t.name.IndexOf("Ceiling",System.StringComparison.OrdinalIgnoreCase)>=0 || t.name.IndexOf("Desk",System.StringComparison.OrdinalIgnoreCase)>=0) { var r=t.GetComponent<Renderer>(); if(r!=null) list.Add(new{type="Renderer",name=t.name,center=new[]{r.bounds.center.x,r.bounds.center.y,r.bounds.center.z},size=new[]{r.bounds.size.x,r.bounds.size.y,r.bounds.size.z}, enabled=r.enabled}); }
+ }
+}
+return new {scene=scene.path,dirty=scene.isDirty,items=list};

@@ -1,0 +1,45 @@
+Level03 / PolygonOffice 2D 重拼：独立保护与验收重点（2026-10-27）
+
+范围
+只读审查；未操作 Unity/Blender、未修改 Assets、未执行测试。以本轮 Before/Core_Baseline.json 为准，旧 2D 美术根允许整体停用并重做，不要求恢复旧 11 个分区的位置。3D 房间仍由主任务维护；本轮 2D 重拼不应连带修改它。
+
+基线
+MCP 基线时间 2026-10-27T21:10:44.4135355Z，dirty=false，Level03 SHA256 a39879b80e7978c414b69684b0104b14dafd2c18a1de82952acddcfaca428df8。10735 对象/组件记录、2777 pose、818 文件哈希。其 objects 与上轮 AdultOfficeArt_20261027/Core_PostTests.json 完全相同，无增删。新基线和 Level03.unity.txt 原件不得覆盖。
+
+已核实素材风险
+1. OfficeAssetCatalog.json 来自主线程 Unity 实际读取，共 809 个 prefab：Buildings 128、Characters 24、Generic 19、Desk Props 231、Furniture 63、Wall Props 60、Roof Props 60、Misc 139、Kitchen Props 51、Bathroom 15、Exterior 19。
+2. 777 个 prefab 带碰撞，共 975 个 Collider。YAML 确认 803 MeshCollider、172 BoxCollider。直接实例化会新增挡路/鼠标射线障碍。新纯布景应只保留 Transform/MeshFilter/MeshRenderer；递归排除 Collider、Rigidbody、Animator、粒子、脚本、相机和灯光，含 inactive 子节点。不能删除原路线的 Collider 或修改碰撞层来迁就模型。
+3. 809 个实例目录记录 Light=0、MonoBehaviour=0，名称含 Light 的灯具也只有网格。但 YAML 另有 19 个 Animator（18 个人物及 SM_Bld_Window_Awning_Corner_01）、324 个 SkinnedMeshRenderer、鱼缸 2 个 ParticleSystem。只取静态办公室建筑/家具；不要把“无脚本”误认为“无自动行为”。
+4. SM_Prop_Fish_01_Preset 是唯一材质异常项：包含 Legacy Shaders/Particles/Additive、内建 Standard、null 材质以及粒子；本轮不建议选用。其他实际材质引用为 Synty/Generic_Basic。
+5. 当前 GraphicsSettings 使用 Assets/Settings/PC_RPAsset.asset，URP/ShaderGraph 17.2.0。Generic_Basic.shadergraph 在 Assets/Synty/PolygonGeneric/Shaders 下，明确包含 UniversalTarget + UniversalLitSubTarget，不能仅因其来自 Synty 就判断不兼容。不过它是 Lit，会受房间灯光/阴影影响。
+6. 贴图字段为 _Albedo_Map，颜色 _BaseColor，裁切 _Alpha_Clip_Threshold；还有 _Emission_Map/_Emission_Color/_Enable_Emission。目录的 texture 空字符串不是没有贴图。独立无光照材质需保留原 UV、贴图 scale/offset、每个 submesh 的材质槽及颜色/alpha；不能直接读取 mainTexture 或把全部槽改成单一纯色。玻璃源材质为透明 queue=3000，实体材质多为裁切，需分别处理透明/裁切、排序和背面。源 Synty 资源/材质/贴图/导入设置不改。
+7. 所有新 2D Renderer 必须 castShadows=Off、receiveShadows=false；无光照材质或严格灯光隔离避免下午红光污染 2D。源 prefab 默认两者为 On。装饰灯具可以显示发亮贴图，不需要新增 Light。
+
+可用布景和几何注意
+建筑有完整 Floor_Carpet/Concrete/Tiles/Wood、Wall_Blank/Brick/Glass、门框/门/窗/百叶窗/踢脚线、吊顶/灯板；家具有 Desk_01..06、Chair_01..11、Cabinets/Shelf、ConferenceTable/Couch/隔板。可按接待、工位、会议室、档案、主管、挑高连廊分区。
+以实际 min/max 放置，勿假定模型中心在原点：Wall_Blank_01 的 X=-2.50..0、Y=0..2.997；Floor_Carpet_01 的 X=-2.5..0、Y=0（零厚面）、Z=0..2.5；Door_01 的 X=-1.003..0.026、Y=0..1.967。门枢轴在侧边；零厚地板不能被盲目按 Y 高度缩放成横版地形厚侧面。Desk_01 高 .75、宽 1.958，会议桌宽 4.055。摆放时检查旋转后的真实 bounds、剔除面方向和地板边缘，不拉伸桌椅到不自然比例。
+
+精确保护边界
+允许：新独立 Synty 2D 根及独立材质/预制体；原 _MirrorWorld/_AdultOffice_Level03 整体 inactive（保留对象）；明确列入接入回执的原地形 Renderer/视觉材质调整。需先列确切路径/字段，不把整个 _MirrorWorld 视为可任意改动。
+保持：原 Level03_Adult 路线 Transform/Collider；5 门/5 踏板及 mass/latch/引用；7 玻璃；3 鼠标块及固定 MovementBounds；12 检查点；唯一 2D 箱子；Boss/Goal/物品 ID/出口条件与 Level04；系统/相机镜头与引用/镜面/两书原几何、ProjectionShape 和参数；Runtime/Data/ProjectSettings、其他 Scene、全部现有 3D 房间。
+动态视觉必须跟随原状态：LockedDoor.closedVisuals、AdultBreakableGlass.closedVisuals、Boss.blockingVisuals、踏板 indicators 不可留一个永远可见的新门/玻璃。优先保留原动态 Renderer 及其绑定；若换视觉，单独列 Renderer 数组的精确变更，保持原 Collider/逻辑。材质映射还须支持踏板红绿 property block。
+
+本轮视觉验收
+A. 同一 Side/MirrorFeed 正交构图查看全路 9 段；禁止为了装饰更改原 ortho=5.6。背景在玩家 Z=40 后方；模型不能在前景盖住脚、缺口、玻璃、踏板和投影轮廓。特别检查 X208..222 的低顶、Gate_B 实际高 4.81、X228.65..231.85 凹槽、X250.5..256 下行连接。
+B. 保留三段真实断口 299.8..305.1、312.3..314.6、318.3..321.2；不能用美术地板做成看似可行走的假桥。短书/长书两次摆放时，贴图与家具不得遮住平台轮廓或误导落脚点。
+C. 实际开关门、打碎玻璃、鼠标拖动/还原、箱子压板/拿走、检查点红绿、Boss 让路，各保留前后截图；不能仅凭静态图判断“机关保留”。
+D. Room 镜中预览→E 入镜→2D操作→TAB 回房→E 再入；黑圈转场中心仍是实际玩家。成人终点到 Level04 的加载/全黑/展开需做一次实际出口验证，若先传送或设置条件必须明确记录。
+E. 不要把源码审查或测试段落执行称为无传送完整通关。记录实际走路范围、任何传送、Console 错误、可见破面/穿透/阴影。新根运行时 Collider/Light/Mono/Animator/Particle 数应为 0；零 missing mesh/material；源 Synty 文件哈希不变。
+
+最小现有测试（均 MirrorOfLife.Tests，加载正式 Level03）
+AdultRoutePlayTests.AuthoredAdultSceneUsesIndependentReferencesAndAllConfirmedMechanisms
+AdultRoutePlayTests.OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors
+AdultRoutePlayTests.ArchLuggageGalleryStepAndSectionDescentHaveRealPlayerClearance
+AdultRoutePlayTests.MouseRecessIsFlushAndCrossableWithoutJumping
+AdultRoutePlayTests.MouseStairAndLowerMouseStepProvideReachableLandings
+AdultCheckpointAuditPlayTests.ResetWithSuitcaseOnCheckpointReturnsToClearGroundWithoutMovingTheSavedCheckpoint
+ElderStageTransferPlayTests.AuthoredAdultExitTransfersIndependentSnapshotToSafeElderArrivalWithoutEarlyCommit
+这些测试是现有控制器段落/传送验证，不能替代前述截图与实际输入。若无地形/控制器改动，不为美术无故扩展全套测试；若调整中文/UI 才补 OnlyBoundRoomLabelsChangeAndEnteringSideRestoresHud。
+旧 AdultContinuousRoutePlayTests 的旧房间接近站位、AdultBookTestFlow 对 Islands 偏心书的中心假设不能用于判定新美术物理失败，更不能修改生产玩法迁就 helper。本轮不改变它们。
+
+依据：本目录 Before/Core_Baseline.json、OfficeAssetCatalog.json；Assets/Synty/PolygonOffice 的 prefab/材质；PolygonGeneric/Shaders/Generic_Basic.shadergraph；Packages/manifest.json；当前正式场景及 AdultRoute/Checkpoint/ElderTransfer 测试。完整原路线坐标参见 AdultOfficeArt_20261027/RouteAudit.txt（仅路线/机关参考，不继承旧美术布置要求）。

@@ -1,0 +1,40 @@
+Level03 铰链门跨系统只读审核（集成前）
+
+后续确定方案优先于下文初步最小建议：本轮必须保障全过程安全，采用 LockedDoorHinge 显式 opt-in；原静态 gate 在完全打开前保持阻挡，关闭前确认整个门叶扫区安全，动画过程中持续复查。IsOpen 仍保留请求态，实际能否通行另看物理门。下文第9项的“仅视觉、即时物理”只是早期选项，本轮不采用；测试可以等待真实动画完成，但不得删弱原碰撞与路线断言。
+
+基线：Before/Core_Baseline.json，2026-10-27T23:32:20.4215366Z，12968 条记录，Level03 SHA256 bad537319330cb5391f0d21fe71a384d5bf0a2abad6e833631edac1bb75ee099。此基线已含已验收的 3D 房间、鼠标 V2、箱 Packing、5 个常规门头和 211 个背景物件。不能恢复更旧场景。
+
+原五门与压板：
+门 A：世界 X=200.9，通道地面 Y=0；压板 X=196，间距4.9。
+门 B：世界 X=210.7，通道地面 Y=0；压板 X=209.7，间距1.0。
+门 C：世界 X=237.3，通道地面 Y=0；压板 X=235.6，间距1.7。
+门 D：世界 X=249.7，通道地面 Y=3.7；压板 X=248.2，间距1.5。
+门 E：世界 X=290.2，通道地面 Y=4.9；压板 X=289.2，间距1.0。
+所有门的原阻挡 Box 宽X=.3、高Y=1.85、深Z=2；通道 Z=40。门头另有原静态碰撞，保持不动。
+所有五压板 requiredMass=2.5、latch=false、allowPlayer=false、weight=null，分别只关联同名原 LockedDoor。装满箱有效质量3，原2D箱碰撞宽1.4。B/E箱半宽.7与门半宽.15合计.85，原中心距仅1米，只有.15米余量。不要向压板侧增加实体旋转门叶或扩大门框碰撞。
+
+最小安全边界：
+1. 原 LockedDoor、solidCollider、Door root Transform 与五压板字段/引用保持。只旋转可见的新增 hinge/pivot，不让原物理门跟随旋转。LockedDoor.cs:25 的 ClosedBounds() 使用 solidCollider 当前 Transform 的8角重建闭合体积，即使 Collider 已禁用也可检查。若转动原物理节点，闭门安全将错误检查打开后的方位，书、箱或玩家可能被关门夹入。
+2. LockedDoor.cs:19 的 ApplyVisuals 同步处理 Collider 和 closedVisuals；EnsureReferences 在 closedVisuals 空时会自动收集所有后代 Renderer。不能用空数组跳过旧隐藏逻辑，否则门框也会隐藏。新增可选视觉适配必须显式 opt-in、默认沿用旧门行为；帧/门头不入叶子隐藏列表。
+3. WeightedPressurePlate.cs:49、127 每 LateUpdate 先对所有目标 CanSetOpen，再调用全部 TrySetOpen；IsOpen 是获准逻辑状态，不是动画结束事件。保持重复开门指令幂等、联动门全组防夹、永久开关兼容、无重入重启动画。仅视觉动画从当前角度平滑追随最新已批准状态。
+4. 原 root 为非均匀缩放：A/C (.3,5,2)，B(.3,4.81,2)，D/E(.3,4.5,2)。直接在其子节点做Y旋转会被父级XZ缩放拉伸/剪切。视觉应置于世界单位scale根，或用补偿wrapper后再旋转。原功能root的rotation/scale不得改变。0/45/90度均应保持门高1.85，绕竖直铰链，不倒在地面。
+5. 当前安全检查包含：未手持且启用的实体箱、真实鼠标块、HasSnapshot且solid启用的确认书投影，以及启用的2D CharacterController。拖动鼠标只移动轮廓，原块仍占位置；未确认书preview不占门；退回房间清投影，回到2D时压板才重新评估。不能改为检查Renderer是否可见或仅检查当前动画叶。
+6. MirrorGridPlacement.cs:232 -> ProjectedPlacementValidator.CanPlace；MirrorProjection.PrepareEntry -> CanEnter。ProjectedPlacementValidator.cs:26 允许书与无Mono/Animator祖先的纯静态地形重叠，但脚本门仍是必须碰撞检查的机关。把门Collider从 LockedDoor祖先下拆到无脚本装饰根会错误被视为可穿入的地形；本轮应保留原Collider祖先。
+7. AdultDraggableBlock.cs:326/339 的 Clear/Sweep、AdultSuitcaseController 的 deploy/lift/move、AdultWorkSuitcase.cs:73 的重力都用真实Overlap/BoxCast，不根据 LockedDoor.IsOpen过滤额外物体。新增美术/门框/转动叶不要偷偷带Collider；否则开门后仍挡人、挡箱、挡鼠标、托住书，且旧防夹逻辑不知道这片新碰撞。
+8. 若选择实体转动门而非视觉铰链，必须另做旋转扫掠、关门过程中逐帧对玩家/箱/块/书重检、中途反向与暂停恢复、最终闭合体积固定缓存。这会改变现有物理与时序，不属于纯视觉最小方案。不得只检查起点/终点后插值启用Collider。
+9. 仅视觉动画保持原即时物理语义：门逻辑获准后原Collider立即开/关，动画短暂追随。这保留所有当前机关/既有测试，需现场确认短动画视觉上自然；不应把这描述成有扫掠碰撞的实体门。
+
+建议最小既有测试（均由根代理按需运行；本审核未运行）：
+MirrorOfLife.Tests.AdultRoutePlayTests.OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors
+MirrorOfLife.Tests.AdultSuitcaseAuditPlayTests.DoorCannotCloseThroughTheSameSuitcaseRedeployedWhileJayHoldsItOpen
+MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears
+MirrorOfLife.Tests.AdultBookDoorSafetyPlayTests.AnUnconfirmedBookPreviewDoesNotReserveTheDoorOpening
+MirrorOfLife.Tests.WeightedPressurePlatePlayTests.PlayerIsOptionalAndReturningDoorsWaitUntilEveryOpeningIsSafe
+MirrorOfLife.Tests.WeightedPressurePlatePlayTests.SideWorldPauseFreezesDetectionAndDisabledSensorReleasesNonlatchedDoor
+前四项加载正式Level03，后二项是隔离运行时构建场景，覆盖默认未配置新视觉的旧门行为。不要为本轮门美术重复全部无关3D测试。
+
+新增视觉重点：真实装满箱放下后五门开到90度；抬起/收回后在安全时关回；动画半途重复压/松能从当前角度平滑反向而不跳回端点；玩家/箱/确认书占闭门区域时保持开；非确认preview不挡关门；暂停/镜出入不让动画与逻辑脱节；检查B/E近压板箱不与开门视觉穿插；从侧视和斜视确认门竖直、遮挡范围与原通路一致。
+
+保护审核计划：以本轮12968记录为唯一原始基准；原3D整个子树、两本Notebook/ProjectionShape、鼠标V2及packing全部Runtime和场景绑定、相机/Systems/原路面/压板/门头/既有211背景精确保护。只接受新门视觉根与新背景根、所需原父Transform.m_Children追加、五LockedDoor明确新增可选字段及绑定、原五Renderer明确禁用或替换字段。源文件例外必须是审核后的具体文件SHA。禁止泛化豁免LockedDoor组件、整2D根或原视觉树；最终以实际接入receipt约束每个字段和新对象范围。
+
+已知 MouseStair 地形/Slot 回归维持原样。该失败与本轮铰链门无关，不修改地形、Slot或弱化测试来掩饰。

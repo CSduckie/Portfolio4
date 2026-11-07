@@ -1,0 +1,4 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(UnityEditor.EditorApplication.isPlaying||scene.name!="Level4WallProjectionTestScene")throw new System.Exception("Wrong scene/mode");
+var target=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.ElderLighterHandover>();var art=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Transform>(true)).Single(t=>t.name=="OldFriend_Handover");
+art.SetParent(target.transform,true);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+return new{model=art.name,parent=art.parent.name,position=art.position.ToString()};

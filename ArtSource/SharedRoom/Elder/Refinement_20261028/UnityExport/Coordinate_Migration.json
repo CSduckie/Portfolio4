@@ -1,0 +1,202 @@
+{
+  "schema": "ElderCanonicalMigration1",
+  "sourceRevision": 5,
+  "revision": 6,
+  "oldToNewBlender": [
+    [
+      0.0,
+      1.0,
+      0.0,
+      -3.7367498874664307
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      -0.44999998807907104
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.014999999664723873
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "oldToNewUnity": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      -3.7367498874664307
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.014999999664723873
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      -0.44999998807907104
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "newCoordinateRoot": "Elder_CanonicalCoordinateRoot",
+  "worldYawDeltaDegreesUnity": 90,
+  "noScaleChange": true,
+  "functionalTargets": {
+    "ProjectionBlock_Long": {
+      "positionUnity": {
+        "x": -4.207281112670898,
+        "y": 0.875,
+        "z": -3.1326420307159424
+      },
+      "standingRootUnity": {
+        "x": -2.6572811603546143,
+        "y": 0.06499999761581421,
+        "z": -3.1326422691345215
+      },
+      "updateHomePosition": true,
+      "worldYawDeltaUnity": 90,
+      "preserveChildLocalTRS": true
+    },
+    "ProjectionBlock_Longer": {
+      "positionUnity": {
+        "x": -4.20728063583374,
+        "y": 0.875,
+        "z": -1.582641839981079
+      },
+      "standingRootUnity": {
+        "x": -2.657280921936035,
+        "y": 0.06499999761581421,
+        "z": -1.582641839981079
+      },
+      "updateHomePosition": true,
+      "worldYawDeltaUnity": 90,
+      "preserveChildLocalTRS": true
+    },
+    "BookAnnotations": {
+      "positionUnity": {
+        "x": -2.036749839782715,
+        "y": 0.8650000095367432,
+        "z": -5.399999618530273
+      },
+      "standingRootUnity": {
+        "x": -2.036749839782715,
+        "y": 0.06499999761581421,
+        "z": -3.6000001430511475
+      },
+      "updateHomePosition": false,
+      "worldYawDeltaUnity": 90,
+      "preserveChildLocalTRS": true
+    },
+    "InheritedBat_WalkingSupport": {
+      "positionUnity": {
+        "x": -0.9867498874664307,
+        "y": 0.4099999964237213,
+        "z": -5.399999618530273
+      },
+      "standingRootUnity": {
+        "x": -1.0367498397827148,
+        "y": 0.06499999761581421,
+        "z": -4.25
+      },
+      "updateHomePosition": false,
+      "worldYawDeltaUnity": 90,
+      "preserveChildLocalTRS": true
+    }
+  },
+  "animatedObjectCount": 0,
+  "animationFramesVerified": [
+    1,
+    8,
+    16,
+    33,
+    48,
+    60
+  ],
+  "integrationPolicy": "New FBX is already canonical. Do not apply D again to imported visual. Read current Unity scene; set target absolute root poses only if needed, preserving root/component identity and child local TRS. Never transform the 2D world.",
+  "newObjects": [
+    "Elder_CanonicalCoordinateRoot",
+    "Elder_KnitThrow_Root",
+    "Elder_KnitThrow_Cloth",
+    "Elder_KnitThrow_Ribs",
+    "Elder_KnitThrow_Tassels"
+  ],
+  "allOriginalMeshUvModifierMaterialDataUnchanged": true,
+  "functionalAssetsIdenticalSHA256": {
+    "BookAnnotations_Mesh.json": "db9c32bb102ac184c56b757245974b473fa6cd5d55ef6fd7ff217dff9f266322",
+    "InheritedBat_WalkingSupport_Mesh.json": "76b665db9e1b8a915837c48341b968e7417172ae05c95f4122b09a55a88c33f4",
+    "Models/BookAnnotations.fbx": "7a8ab3977eaf57e5211ea95dbbdb0248b2406b73bdf9299c820c3d63f50d1a67",
+    "Models/InheritedBat_WalkingSupport.fbx": "408f8f27dcd6759990783b63046c8218c6e4a7603d13a7133476cc9869b1ab4f",
+    "Furniture_Animations.json": "8bde4ee8fbd8c54aa30f60d25000c458319f01f552afca9b58496a42ce843f83"
+  },
+  "targetMirror": {
+    "preserveRoot": "_Room3D/FloorMirror",
+    "rootPositionUnity": {
+      "x": 4.663249969482422,
+      "y": 0.014999999664723873,
+      "z": -0.44999998807907104
+    },
+    "rootScaleUnity": {
+      "x": 1.4,
+      "y": 1.0,
+      "z": 1.0
+    },
+    "surfaceCenterUnity": {
+      "x": 4.663249969482422,
+      "y": 2.015000104904175,
+      "z": -0.44999998807907104
+    },
+    "surfaceSize": [
+      6.72,
+      3.7
+    ],
+    "frameOuterSize": [
+      7.14,
+      4.0
+    ],
+    "excludePreviewSurface": "Mirror_Surface",
+    "preserveSurfaceAndAllReferences": true,
+    "previousRootPositionUnity": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 8.4
+    },
+    "previousSurfaceCenterUnity": {
+      "x": 0.0,
+      "y": 2.0,
+      "z": 8.4
+    },
+    "worldYawDeltaDegreesUnity": 90,
+    "rotationPolicy": "Use canonical absolute pose; when migrating old revision5 only, pre-multiply world quaternion by Unity yaw +90 degrees. Keep root scale and all functional references."
+  },
+  "targetPlayerProposal": {
+    "path": "_Room3D/Explorer_Room",
+    "positionUnity": {
+      "x": -0.036749839782714844,
+      "y": 0.06499999761581421,
+      "z": -4.299999713897705
+    },
+    "reason": "Migrated prior standing-safe proposal. Verify actual live/saved pose before applying; keep camera local offsets and control parameters.",
+    "previousPositionUnity": {
+      "x": 3.85,
+      "y": 0.05,
+      "z": 3.7
+    },
+    "worldYawDeltaDegreesUnity": 90
+  }
+}

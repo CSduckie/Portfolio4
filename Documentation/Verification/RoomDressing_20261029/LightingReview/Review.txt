@@ -1,0 +1,28 @@
+新增房间摆设受光与保护复核 / 2026-10-29
+
+结论：本次只读复核未发现需要修正的缺失材质、着色器不兼容或灯光层级排除问题；未改动 Unity 场景和美术资源。
+
+Unity MCP 实时读取：
+- Level03，Edit Mode，scene dirty=false，AnimationMode=false。
+- _Dressing_20261029：37 个 Renderer，26 个可见；保留的旧衣物节点关闭。
+- _ReferenceClothes_20261029：12 个 Renderer，12 个可见。
+- 共 38 个可见 Renderer 材质全部为受支持的 Universal Render Pipeline/Lit；无丢失材质。
+- 所有可见新增物体的 GameObject 层均被现有有效灯光的 cullingMask 覆盖。此项检查仅证明层级可照亮，不代表每盏灯对每个表面都有实际光照贡献。
+- Unity 控制台 error/warning 读取为 0。
+- 详细原始记录：LiveRenderers.json。
+
+视觉复核使用建模任务交付的真实 Unity 截图：
+- Screenshots/Unity_Final_ColoredWardrobe.png：衣物颜色可辨认，柜内层次可读。
+- Screenshots/Unity_Bedside_Racket.png：球拍袋靠墙轮廓与床旁物件可辨认。
+- Screenshots/Unity_Adult_Curtains.png：窗帘褶皱、绑带和床上的窗框日光可辨认。
+以上路径相对于 RoomDressing_20261029。本轮未重新运行交互流程，未把交付截图表述为新拍摄的实机截图。
+
+儿童房独立只读文件复核：
+- Level1TestScene SHA256=87e500bc42dc44cbcd5806639919188b5b7bae560ea3db4b9bcc746ccb7f8ad1。
+- 4714 个序列化块；与打光前备份相比仍为已记录的 3 个原块修改和 4 个补光新增块，4707 个原块完全一致、无删除。
+- 窗光 6300、色值(1,.88,.68)，室内补光 1.15，SunBounce_FloorToCeiling 保留。
+- 局部 VP_ChildhoodWarmDaylight：白平衡25/2、曝光.25、对比度18、饱和度8、Bloom .12。
+- 哑光天花板和暖色窗外材质绑定保留；RenderSettings、原相机、2D 场景序列化数据保持原值。
+- 文件核查未覆盖全部间接引用资源的重新渲染。
+
+后续中年房建模源以 ArtSource/SharedRoom/Adult/LEVEL03_CURRENT_MODEL.txt 为准；当前版本为 WardrobeReference_20261029/Level03_AdultRoom_Current.blend（13）。

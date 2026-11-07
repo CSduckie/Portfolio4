@@ -62,7 +62,8 @@ namespace MirrorOfLife.Tests
             session.room.enabled = false;
             // Only arrange the room view to test the real E interaction, not the walking route.
             var target = clue.GetComponent<Collider>().bounds.center;
-            var eye = target + new Vector3(0, .3f, -1.25f);
+            // The canonical room places this cabinet on the south wall; observe it from inside.
+            var eye = target + new Vector3(0, .85f, 1.8f);
             var look = Quaternion.LookRotation(target - eye);
             session.room.AdoptViewPose(eye, look);
             AdultBookTestFlow.AimRoomView(session, eye, look);

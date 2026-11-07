@@ -25,16 +25,18 @@ namespace MirrorOfLife
             visibility.interactable = false;
             if (HasBuiltElements()) return;
             var rect = (RectTransform)transform;
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 0);
-            rect.anchoredPosition = new Vector2(0, 24);
-            rect.sizeDelta = new Vector2(670, 198);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1, 0);
+            rect.anchoredPosition = new Vector2(-24, 24);
+            rect.sizeDelta = new Vector2(130, 124);
             var backing = gameObject.GetComponent<Image>();
             if (backing == null) backing = gameObject.AddComponent<Image>();
-            backing.color = new Color(.025f, .06f, .085f, .96f);
+            backing.enabled = false;
             backing.raycastTarget = false;
-            caption = MakeText("SelectedPiece", new Vector2(0, 172), new Vector2(630, 27), 21);
+            caption = MakeText("SelectedPiece", new Vector2(0, 105), new Vector2(130, 27), 17);
             feedback = MakeText("State", new Vector2(0, 66), new Vector2(630, 25), 17);
             instruction = MakeText("Controls", new Vector2(0, 28), new Vector2(640, 40), 17);
+            feedback.gameObject.SetActive(false);
+            instruction.gameObject.SetActive(false);
             cells = new Image[4];
             for (int i = 0; i < cells.Length; i++)
             {
@@ -85,11 +87,13 @@ namespace MirrorOfLife
         {
             Build();
             var controller = session != null ? session.studentConsole : null;
-            bool active = controller != null && controller.IsActive;
+            bool active = controller != null && controller.IsActive && !session.IsTransitioning && !session.IsChangingScene && !session.MenuOpen;
             visibility.alpha = active ? 1 : 0;
             if (!active) return;
             var board = controller.Board;
-            caption.text = board != null ? "SELECTED / " + board.SelectedName : "CONSTRUCTION CONSOLE";
+            caption.text = "当前积木";
+            var font = ChildhoodRoomChinese.ResolveFont(session);
+            if (font != null) caption.font = font;
             instruction.text = controller.leftKey.ToString().ToUpperInvariant() + " / " + controller.rightKey.ToString().ToUpperInvariant()
                 + "  Move   " + controller.rotateKey.ToString().ToUpperInvariant()
                 + "  Rotate   " + controller.cycleKey.ToString().ToUpperInvariant() + "  Next piece\n"
@@ -127,7 +131,7 @@ namespace MirrorOfLife
                 if (!shown) continue;
                 cells[i].color = selectedColor;
                 cells[i].rectTransform.sizeDelta = Vector2.one * (size - 2);
-                cells[i].rectTransform.anchoredPosition = new Vector2(0, 119) + ((Vector2)shape[i] - center) * size;
+                cells[i].rectTransform.anchoredPosition = new Vector2(0, 55) + ((Vector2)shape[i] - center) * size;
             }
         }
     }

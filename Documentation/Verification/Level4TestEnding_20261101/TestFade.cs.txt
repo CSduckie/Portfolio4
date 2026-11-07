@@ -1,0 +1,18 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var route=UnityEngine.Object.FindObjectsByType<MirrorOfLife.ElderHiddenRoute>(UnityEngine.FindObjectsSortMode.None).OrderBy(routeItem=>routeItem.transform.position.x).First();
+var r=route.closedBlockers[0].GetComponent<UnityEngine.Renderer>();
+var screen=s.sideCamera.WorldToScreenPoint(r.bounds.center);
+bool started=route.TryReveal(s,new UnityEngine.Vector2(screen.x,screen.y));
+if(!started)return new{started=false,screen=screen.ToString(),discovered=route.IsDiscovered,side=s.SideInputActive};
+double begun=UnityEditor.EditorApplication.timeSinceStartup;bool captured=false;
+var samples=new System.Collections.Generic.List<object>();
+UnityEditor.EditorApplication.CallbackFunction step=null;
+step=()=>{
+ if(!UnityEditor.EditorApplication.isPlaying||route==null){UnityEditor.EditorApplication.update-=step;return;}
+ float alpha=r.sharedMaterial.GetColor("_BaseColor").a;
+ samples.Add(new{time=UnityEditor.EditorApplication.timeSinceStartup-begun,alpha=alpha,active=r.gameObject.activeSelf,fading=route.IsFading,revealed=route.IsRevealed});
+ if(!captured&&route.IsFading&&alpha<.65f&&alpha>.25f){captured=true;UnityEngine.ScreenCapture.CaptureScreenshot("Documentation/Verification/Level4TestEnding_20261101/WallFade_Mid.png");}
+ if(route.IsRevealed||UnityEditor.EditorApplication.timeSinceStartup-begun>5){UnityEditor.EditorApplication.update-=step;System.IO.File.WriteAllText("Documentation/Verification/Level4TestEnding_20261101/Fade_Result.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{captured=captured,samples=samples},Newtonsoft.Json.Formatting.Indented));}
+};UnityEditor.EditorApplication.update+=step;
+return new{started=true};
+

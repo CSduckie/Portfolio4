@@ -1,0 +1,47 @@
+Independent suitcase export review — 2026-10-27
+
+22 / 22 checks PASS in Suitcase_Independent_QA.json.
+Model SHA256: 14bb1c29d46ca51b4814a17264dbf3ac670be7b87aec8abe0c2a879e7cc68671
+12 FBX nodes, 6 meshes, 13 material names from the unchanged rev8 palette.
+5184 untouched original exterior triangles retained with their original materials.
+Closed exterior vertex maximum position difference: 6.429288811164724e-07 m.
+Closed combined bounds and original pickup interface retained.
+
+The parser originally treated a one-entry FBX AllSame material array as if it were
+ByPolygon, falsely reporting 23 ZipperRim faces missing. The reader now expands
+AllSame according to FBX semantics. No geometry tolerance was loosened, no model
+or provenance was edited, and all original faces then matched.
+
+Actual FBX cavity validation: ten rays from the opening reach the recessed Body
+or Lid lining floors, with normals facing into the cavity. Removed cap/core faces
+do not block the aperture. Flat support plane remains -0.45 at 23 sampled angles.
+The Blender owner separately performed the denser 111-angle geometry collision
+check documented in Motion_Geometry_QA; this independent audit is not a Unity playtest.
+
+The final raised raw hinge is approximately
+(-.017072678,.006314278,.869381547) in the actual FBX, matching the final config
+within normal export precision. The original lower .85738158 hinge is obsolete.
+
+Actual work-document mesh at final WORLD scale .70 fits the target and interior:
+approximately 4.37 mm width clearance per side, 45.10 mm along each end, 3.72 mm
+above the Body lining, and 33.38 mm below the rim. ContentsTarget total scale is one;
+its local scale intentionally compensates the legacy .834782... assembly scale.
+Do not multiply .70 by that inherited scale again.
+
+Animation:
+Adult_Suitcase_Open and Adult_Suitcase_Close, each 24 fps, frames 0..18, .75 seconds.
+Both export 108 baked curves, but ONLY ONE varying curve:
+AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/
+Suitcase_Assembly.001/Suitcase_LidPivot.001 : local rotation X.
+There are 19 samples; endpoints 0 <-> -110.000015 degrees.
+The other 107 curves are constant TRS bindings.
+
+Use the coordinator's chosen runtime strategy: rotate/move the whole existing
+functional root to lie flat, compute support from bounds, and keep child PackingPose
+identity. A future runtime using the optional child flat pose must strip unrelated
+constant bindings from the imported clips or animate the hinge explicitly; otherwise
+the clip's PackingPose constant bindings can reset a manually assigned child pose.
+These alternatives must not be applied together.
+
+No live Blender/Unity access was used by this audit. Only QA files were written.
+Frozen rev8 and both mouse revisions, and the new suitcase package, stayed unchanged.

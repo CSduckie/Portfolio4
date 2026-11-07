@@ -1,0 +1,30 @@
+本轮精确保护方法：五门前框隐藏 + 公文箱长边侧向开盖
+
+基线分两层保留，均不覆盖：
+1. 上轮 AdultOfficeHingedDoors_20261027/Core_Saved.json：13315条记录，原scene SHA 17e14ff37c57e08ebe004f206b0ef8554d231a6f5a51ee8f7f9d5963e3d192f2。与本轮 Before/Level03.unity.backup 字节SHA相同。
+2. 本轮 AfterFrames_Core.json：五处Renderer隐藏完成后的精确状态；scene SHA 64b2ac137e0f2a2ae76329f5cb807a2355d4fe2afddbb88ce052f2d36f4380b3。后续箱子增量优先以它比较，最后另报告相对第一层累积变化。
+
+门框阶段已实际通过 VerifyFrontFrames.py：
+- 只修改 OfficeFrameLeft_Door_A/B/C/D/E 的 MeshRenderer.enabled true->false。
+- 五个组件的其它raw/refs/globalObjectId与所有其它13310条记录不变。
+- 所有poses、书投影记录、RenderSettings、1914个受保护文件SHA相同。
+- Scene与PF_OfficeDoorArchitecture_Hinged_Visual.prefab仅新增对应五个m_Enabled=0 prefab override；移除精确五个字节块即可重建原文件，连其它序列化字节也未变。
+- 不豁免整个门、原门框网格、门Box/门头碰撞、压板关联或铰链Runtime。
+
+长边模型尚未交付，以下是待实际freeze/receipt确认的范围，不是提前批准任意变化：
+- 新独立模型包必须核对冻结文件SHA、导入文件SHA与meta/GUID。保留之前装箱模型与资产，不把整个SuitcasePacking目录列为可修改区。
+- 原3D功能根 _Room3D/StudentSupplies/SuitcasePickup 的GO/Transform/BoxCollider/组件身份保持；仅其 AdultVisual 纯视觉树允许按精确receipt替换。
+- 原2D功能根 _MirrorWorld/Level03_Adult/WorkSuitcase_Inventory 的GO/Transform/BoxCollider/StudentWeight/AdultWorkSuitcase身份、质量、状态与控制引用保持；仅 AdultPackingVisual 纯视觉树允许按精确receipt替换。旧BlueShell/Handle已经清空的状态保持。
+- LabInteractable.visual若指向被替换渲染器，只允许改为新模型明确Renderer。AdultSuitcasePickup原session/owner、开合时长、装箱流程与取消逻辑全部逐字段保护；不能整组件豁免。
+- 与换轴直接相关的lidPivot、packingTarget、caseVisual和lidOpenEuler/floorEulerOffset等字段，必须等最终轴契约与实际receipt后逐条审定精确值。没有需要变化的字段不得放行；enablePackingWorkflow=true、cancelSearchRadius=1.5与已验收库存流程仍保护。
+- 默认不允许Runtime源代码变化。如确需最小适配，根代理必须给出明确文件、旧/新SHA和具体差异，再单独审查；不能宽泛允许所有箱子脚本或整Runtime目录。
+- 所有其它3D家具、鼠标V2、两本Notebook与ProjectionShape、镜/相机/出生点、Systems、原2D路线/地形/五压板与门、旧211背景和新增73背景、场景跳转、其它scene与ProjectSettings保持。
+
+最终校验方式：
+1. 对比保存后的MCP Core_Saved与AfterFrames_Core原对象集合、globalObjectId、raw、refs；只应用审核后的逐字段receipt。只有明确替换的两个纯视觉树允许旧对象删除/新对象添加。
+2. 对每个新树确认组件仅限需要的视觉/Transform，不意外引入Collider/脚本/Animator；核对开盖铰链轴、真实旋转枢轴位置、闭合外观bounds与2D厚度。新原型的geometry容差单独记录，不给原功能TRS/Collider引入浮点容差。
+3. 原poses/books/renderSettings逐项保护；模型资产/契约的语义与冻结文件一致。即使旧资产不再是最终场景依赖，也从原清单直接对磁盘SHA检查，避免静默覆盖旧包。
+4. 五前框禁用继续作为精确既定差异；组合visual prefab只允许相同五enabled字段，不随箱子替换扩大范围。
+5. 真实开合/装箱/取消/拾取、进入镜子后V部署与压板测试由根代理单独运行。纯离线文件/几何验证不冒充Play验收；如果测试夹具需要适配新轴，仍保留真实生产API与安全断言。
+
+当前只完成门框阶段审核，长边模型与最后场景尚未验收。

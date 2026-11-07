@@ -1,0 +1,7 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s.State.Mode!=MirrorOfLife.WorldMode.Side||s.IsTransitioning) throw new System.Exception("Side entry not finished.");
+bool deployed=s.weights.TryDeploy();
+if(!deployed) return new{deployed=false,moved=false,placed=false,message=s.Message};
+bool moved=s.weights.TryMoveHeld(new UnityEngine.Vector2(1.5f,0));
+bool placed=moved&&s.weights.TryPlace();
+return new{deployed=deployed,moved=moved,placed=placed,message=s.Message,count=s.weights.DeployedCount};

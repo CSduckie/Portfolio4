@@ -1,0 +1,23 @@
+Level03 墙面投影测试（2026-11-01）
+
+测试场景：Assets/_MirrorOfLife/Scenes/Tests/Level3WallProjectionTestScene.unity
+由正式 Level03 复制；未加入 Build Settings。
+
+镜子向房间中央移动 2.4 单位，以底边为基准缩小到 70%。
+镜面为 4.704 × 2.59；连续木框与黄铜细边沿用 PF_SeamlessMirrorFrame。
+后墙投影保持 8.05 × 4.43229，使用独立的 Level3 渲染纹理和材质。
+后墙与镜面同步显示；墙面采用模糊、降对比度和柔化边缘。
+投影面位于墙沿前方，避免墙沿截断图像。RoomAtmosphere 层不进入 2D 相机。
+
+可调整项：
+_Room3D/Mirror_WallProjection_Test：后墙位置。
+其 Soft_Projection_OnWall 子物体：后墙投影尺寸。
+Art/Experiments/WallProjection/Materials/M_Level3SoftWallProjection.mat：模糊、亮度、透明度与柔边。
+场景内 Seamless_Frame_Visual：连续边框实例。
+
+保持书本投影原有的 worldUnitsPerSourceUnit 和 projectionScale，避免镜子缩小后平台尺寸改变。
+测试副本显式启用中年场景的 3D 描边、2D 描边和中文显示；正式场景仍使用原有条件。
+
+运行验证结果见 Documentation/Verification/Level3WallProjectionTest_20261101/。
+已检查镜面/后墙实时同步、书本拾取和摆放、进出镜子转场、2D 平台生成、返回后书本弹出及平台清理。
+公文箱已核对复制后的配置绑定，本次未重新通关完整装箱流程和整条关卡路线。

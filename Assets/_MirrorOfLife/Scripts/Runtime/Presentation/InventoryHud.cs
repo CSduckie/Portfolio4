@@ -17,18 +17,35 @@ namespace MirrorOfLife
         [Range(0,1)] public float pausedAlpha = .4f;
         [Header("Colors")]
         public Color slotColor = new Color(.055f,.09f,.12f,.92f);
-        public Color iconColor = new Color(.48f,.86f,.9f,1);
+        public Color iconColor = Color.white;
         public Color cooldownColor = new Color(.01f,.025f,.04f,.8f);
         public Color timerColor = new Color(.95f,.97f,.98f,1);
         [SerializeField] private List<SlotView> slots = new List<SlotView>();
         private readonly InventoryStackCollection inventoryStacks = new InventoryStackCollection();
+        private readonly List<string> visibleOwnedItems = new List<string>();
+        private IReadOnlyList<string> VisibleOwnedItems()
+        {
+            var state = session != null ? session.State : null;
+            if (state == null) return null;
+            var adultCase = session.adultSuitcase;
+            if (state.Age != LifeAge.Adult || adultCase == null || !adultCase.RequiresRoomPacking) return state.OwnedItems;
+            visibleOwnedItems.Clear();
+            foreach (var id in state.OwnedItems)
+            {
+                if (id == adultCase.suitcaseItemId && !adultCase.IsCollected) continue;
+                // Packed files are inside the case; retain their underlying ID for existing weight semantics.
+                if (id == adultCase.documentsItemId && adultCase.IsCollected) continue;
+                visibleOwnedItems.Add(id);
+            }
+            return visibleOwnedItems;
+        }
         private CanvasGroup visibility;
         private int displayedCount;
         public bool IsVisible { get; private set; }
         // Number of visible types, rather than the number of individually owned instances.
         public int DisplayedItemCount { get { return displayedCount; } }
         public bool NeedsInventoryRefresh
-        { get { return !inventoryStacks.Matches(session != null && session.State != null ? session.State.OwnedItems : null); } }
+        { get { return !inventoryStacks.Matches(VisibleOwnedItems()); } }
         public float ReservedWidth
         {
             get { return displayedCount > 0 ? screenMargin.x + ((RectTransform)transform).sizeDelta.x + 20 : 0; }
@@ -77,11 +94,11 @@ namespace MirrorOfLife
             if (visibility == null) Build();
             ResolveSession();
             IsVisible = isActiveAndEnabled && session != null && session.State != null &&
-                session.State.Mode == WorldMode.Side && !session.IsTransitioning;
+                session.State.Mode == WorldMode.Side && !session.IsTransitioning && !session.IsChangingScene && !session.BookInputBlocked;
             visibility.alpha = IsVisible ? (session.MenuOpen ? pausedAlpha : 1) : 0;
             visibility.blocksRaycasts = false;
             visibility.interactable = false;
-            inventoryStacks.Refresh(session != null && session.State != null ? session.State.OwnedItems : null);
+            inventoryStacks.Refresh(VisibleOwnedItems());
             displayedCount = inventoryStacks.Items.Count;
             EnsureSlots(displayedCount);
             for (int i = 0; i < slots.Count; i++)
@@ -101,7 +118,10 @@ namespace MirrorOfLife
                 var stack = inventoryStacks.Items[i];
                 string id = stack.TypeId;
                 slot.itemId = id;
-                slot.icon.SetItem(InventoryItemCatalog.IconId(id));
+                string iconId = InventoryItemCatalog.IconId(id);
+                if (id == "suitcase" && session != null && session.State != null && session.State.Age == LifeAge.Adult)
+                    iconId = "work_suitcase";
+                slot.icon.SetItem(iconId);
                 slot.icon.color = iconColor;
                 slot.frame.color = slotColor;
                 slot.quantityCount = stack.Count;

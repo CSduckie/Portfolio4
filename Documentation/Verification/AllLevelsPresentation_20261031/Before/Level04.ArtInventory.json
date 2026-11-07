@@ -1,0 +1,6155 @@
+{
+  "scene": "Level04",
+  "rows": [
+    {
+      "path": "_MirrorWorld",
+      "name": "_MirrorWorld",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side",
+      "name": "Jay_Side",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        0.8,
+        1.0
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.CharacterController",
+        "MirrorOfLife.SideMotor",
+        "MirrorOfLife.SideInteractor",
+        "MirrorOfLife.SideCharacterVisual"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "CharacterController",
+          "min": [
+            360.75,
+            0.0600000024,
+            39.75
+          ],
+          "max": [
+            361.25,
+            1.34000015,
+            40.25
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"CharacterController\":{\"m_Material\":{\"fileID\":13400000,\"guid\":\"88788c14caf548d4284d0fa8bfeef83f\",\"type\":2},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Height\":1.600000023841858,\"m_Radius\":0.25,\"m_SlopeLimit\":45.0,\"m_StepOffset\":0.0010000000474974514,\"m_SkinWidth\":0.02500000037252903,\"m_MinMoveDistance\":0.0,\"m_Center\":{\"x\":0.0,\"y\":0.800000011920929,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/Body",
+      "name": "Body",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.700000048,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        0.8,
+        1.0
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Assets/_MirrorOfLife/Art/Meshes/Mesh_JayCapsule.asset",
+      "renderers": [
+        {
+          "min": [
+            360.75,
+            0.0600000024,
+            39.75
+          ],
+          "max": [
+            361.25,
+            1.34000015,
+            40.25
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/MirrorWorld/M_2D_Amber_b9ea18e5.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/Head",
+      "name": "Head",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        1.14,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.43,
+        0.344,
+        0.43
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            360.785,
+            0.968,
+            39.785
+          ],
+          "max": [
+            361.215,
+            1.312,
+            40.215
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/MirrorWorld/M_2D_Ivory_243b454e.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual",
+      "name": "FatherVisual",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father",
+      "name": "Father",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.Animator"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_Daughter_01",
+      "name": "Character_Daughter_01",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.8316,
+            -0.009170771,
+            39.28681
+          ],
+          "max": [
+            361.122,
+            1.34665883,
+            40.71319
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_Father_01",
+      "name": "Character_Father_01",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.793579,
+            -0.0101875067,
+            39.2844658
+          ],
+          "max": [
+            361.160217,
+            1.33999991,
+            40.7155342
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_Father_02",
+      "name": "Character_Father_02",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.7872,
+            -0.00838989,
+            39.2844658
+          ],
+          "max": [
+            361.183075,
+            1.3326025,
+            40.7155342
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_Mother_01",
+      "name": "Character_Mother_01",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.8158,
+            -0.02038771,
+            39.28681
+          ],
+          "max": [
+            361.1264,
+            1.35519457,
+            40.71319
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_Mother_02",
+      "name": "Character_Mother_02",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.79718,
+            -0.02038771,
+            39.28681
+          ],
+          "max": [
+            361.123779,
+            1.32531142,
+            40.71319
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_SchoolBoy_01",
+      "name": "Character_SchoolBoy_01",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.7667,
+            -0.008322656,
+            39.2844658
+          ],
+          "max": [
+            361.182648,
+            1.34495664,
+            40.7155342
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_SchoolGirl_01",
+      "name": "Character_SchoolGirl_01",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.810944,
+            -0.0168349743,
+            39.28681
+          ],
+          "max": [
+            361.117035,
+            1.33401835,
+            40.71319
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_ShopKeeper_01",
+      "name": "Character_ShopKeeper_01",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.8097,
+            -0.00908184052,
+            39.2844658
+          ],
+          "max": [
+            361.14624,
+            1.33358681,
+            40.7155342
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/Character_Son_01",
+      "name": "Character_Son_01",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SkinnedMeshRenderer"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.7787,
+            -0.008411646,
+            39.2844658
+          ],
+          "max": [
+            361.179749,
+            1.35061133,
+            40.7155342
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/Synty/PolygonTown/Materials/Alts/PolygonTown_01_A.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root",
+      "name": "root",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.0622788928,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983798
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis",
+      "name": "pelvis",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.674252331,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        278.592834
+      ],
+      "scale": [
+        0.6983799,
+        0.6983799,
+        0.698379755
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01",
+      "name": "spine_01",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.989166,
+        0.746022046,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        180.0,
+        272.8485
+      ],
+      "scale": [
+        0.698379934,
+        0.698379934,
+        0.6983801
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02",
+      "name": "spine_02",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.995453,
+        0.8726294,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        278.399841
+      ],
+      "scale": [
+        0.698379934,
+        0.698380053,
+        0.698379755
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03",
+      "name": "spine_03",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.9772,
+        0.996324241,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        180.0,
+        274.3565
+      ],
+      "scale": [
+        0.698379755,
+        0.6983798,
+        0.698379934
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "name": "clavicle_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.00946,
+        1.03449774,
+        40.05201
+      ],
+      "rotation": [
+        5.73629177E-06,
+        61.9974442,
+        0.743916154
+      ],
+      "scale": [
+        0.69838,
+        0.6983798,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "name": "upperarm_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.9662,
+        1.033301,
+        40.1333847
+      ],
+      "rotation": [
+        2.561321E-06,
+        89.43195,
+        4.73240328
+      ],
+      "scale": [
+        0.698380053,
+        0.6983798,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "name": "lowerarm_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.96283,
+        1.01273274,
+        40.3695526
+      ],
+      "rotation": [
+        -8.532255E-06,
+        94.10678,
+        -3.05912948E-07
+      ],
+      "scale": [
+        0.698379934,
+        0.6983798,
+        0.698379934
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "name": "hand_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.976135,
+        1.01273263,
+        40.558445
+      ],
+      "rotation": [
+        3.41509462E-06,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.698380053,
+        0.6983798,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "name": "index_01_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.9948,
+        1.01551723,
+        40.6310539
+      ],
+      "rotation": [
+        8.004128E-08,
+        97.545,
+        0.4885306
+      ],
+      "scale": [
+        0.6983802,
+        0.6983797,
+        0.6983802
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "name": "index_02_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.998566,
+        1.01527345,
+        40.6593933
+      ],
+      "rotation": [
+        4.69575525E-06,
+        96.30701,
+        11.775219
+      ],
+      "scale": [
+        0.698379934,
+        0.6983797,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "name": "index_03_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0014,
+        1.00987029,
+        40.6851578
+      ],
+      "rotation": [
+        -8.53773656E-07,
+        93.25504,
+        18.3130665
+      ],
+      "scale": [
+        0.6983805,
+        0.6983798,
+        0.6983805
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l/index_04_l",
+      "name": "index_04_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.002838,
+        1.001576,
+        40.71018
+      ],
+      "rotation": [
+        1.70754731E-06,
+        90.0,
+        8.537736E-06
+      ],
+      "scale": [
+        0.698380053,
+        0.6983798,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "name": "ring_01_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.953217,
+        1.01192284,
+        40.6281624
+      ],
+      "rotation": [
+        -2.13443414E-07,
+        84.96206,
+        6.48636675
+      ],
+      "scale": [
+        0.698380232,
+        0.6983799,
+        0.698380232
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "name": "ring_02_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.950623,
+        1.00857079,
+        40.65753
+      ],
+      "rotation": [
+        -5.122642E-06,
+        87.21618,
+        8.924305
+      ],
+      "scale": [
+        0.6983802,
+        0.6983799,
+        0.6983803
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "name": "ring_03_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.949432,
+        1.00476456,
+        40.6817436
+      ],
+      "rotation": [
+        2.561321E-06,
+        78.75771,
+        19.5695076
+      ],
+      "scale": [
+        0.69838,
+        0.6983799,
+        0.6983801
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l/ring_04_l",
+      "name": "ring_04_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.9456,
+        0.9977392,
+        40.7011261
+      ],
+      "rotation": [
+        6.83019E-06,
+        90.0,
+        6.83018925E-06
+      ],
+      "scale": [
+        0.6983799,
+        0.6983797,
+        0.6983799
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "name": "thumb_01_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0076,
+        1.00455678,
+        40.58299
+      ],
+      "rotation": [
+        2.13443423E-06,
+        122.283279,
+        10.5174074
+      ],
+      "scale": [
+        0.6983802,
+        0.6983798,
+        0.6983801
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "name": "thumb_02_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.030975,
+        0.9964363,
+        40.61997
+      ],
+      "rotation": [
+        5.97641565E-06,
+        107.988121,
+        26.9308434
+      ],
+      "scale": [
+        0.698380351,
+        0.6983799,
+        0.698380232
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "name": "thumb_03_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.04187,
+        0.9785156,
+        40.65352
+      ],
+      "rotation": [
+        6.83018925E-06,
+        90.0,
+        3.41509417E-06
+      ],
+      "scale": [
+        0.698380053,
+        0.6983797,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "name": "clavicle_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.00946,
+        1.03450036,
+        39.94799
+      ],
+      "rotation": [
+        -1.23797181E-05,
+        298.002563,
+        180.743912
+      ],
+      "scale": [
+        0.6983798,
+        0.6983797,
+        0.6983799
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "name": "upperarm_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.9662,
+        1.03329909,
+        39.8666153
+      ],
+      "rotation": [
+        -1.0458727E-05,
+        270.568054,
+        184.732391
+      ],
+      "scale": [
+        0.698380053,
+        0.6983803,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "name": "lowerarm_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.96283,
+        1.01273179,
+        39.6304474
+      ],
+      "rotation": [
+        -1.34068778E-05,
+        265.893219,
+        180.0
+      ],
+      "scale": [
+        0.698379934,
+        0.6983799,
+        0.69838
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r",
+      "name": "hand_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.976135,
+        1.01273179,
+        39.441555
+      ],
+      "rotation": [
+        -1.19528331E-05,
+        270.0,
+        180.0
+      ],
+      "scale": [
+        0.698380053,
+        0.698380053,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r",
+      "name": "index_01_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.9948,
+        1.01551819,
+        39.3689461
+      ],
+      "rotation": [
+        -1.34202546E-05,
+        262.455017,
+        180.488525
+      ],
+      "scale": [
+        0.6983801,
+        0.698380232,
+        0.69838
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r",
+      "name": "index_02_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.998566,
+        1.01527381,
+        39.3406067
+      ],
+      "rotation": [
+        -1.28066049E-05,
+        263.693,
+        191.7752
+      ],
+      "scale": [
+        0.6983801,
+        0.6983805,
+        0.6983803
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r/index_03_r",
+      "name": "index_03_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0014,
+        1.00986826,
+        39.3148422
+      ],
+      "rotation": [
+        -1.10990577E-05,
+        266.744965,
+        198.313065
+      ],
+      "scale": [
+        0.698380351,
+        0.69838053,
+        0.698380351
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r/index_03_r/index_04_r",
+      "name": "index_04_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.002838,
+        1.00157869,
+        39.2898254
+      ],
+      "rotation": [
+        -1.70754738E-05,
+        270.0,
+        180.0
+      ],
+      "scale": [
+        0.698380053,
+        0.6983802,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r",
+      "name": "ring_01_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.953217,
+        1.01192164,
+        39.3718376
+      ],
+      "rotation": [
+        -1.43007092E-05,
+        275.037933,
+        186.486359
+      ],
+      "scale": [
+        0.698380351,
+        0.6983807,
+        0.6983803
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r",
+      "name": "ring_02_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.950623,
+        1.00856936,
+        39.34247
+      ],
+      "rotation": [
+        -7.257076E-06,
+        272.7838,
+        188.9243
+      ],
+      "scale": [
+        0.6983802,
+        0.69838053,
+        0.698380232
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r/ring_03_r",
+      "name": "ring_03_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.949432,
+        1.00476313,
+        39.3182564
+      ],
+      "rotation": [
+        -2.04905682E-05,
+        281.242279,
+        199.5695
+      ],
+      "scale": [
+        0.6983799,
+        0.6983798,
+        0.698379934
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r/ring_03_r/ring_04_r",
+      "name": "ring_04_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.9456,
+        0.997737467,
+        39.2988739
+      ],
+      "rotation": [
+        -1.70754756E-05,
+        270.0,
+        180.0
+      ],
+      "scale": [
+        0.6983799,
+        0.6983799,
+        0.6983799
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r",
+      "name": "thumb_01_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0076,
+        1.00455368,
+        39.41701
+      ],
+      "rotation": [
+        -7.257076E-06,
+        237.716721,
+        190.51741
+      ],
+      "scale": [
+        0.698379934,
+        0.698380053,
+        0.698379934
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r",
+      "name": "thumb_02_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.030975,
+        0.996438563,
+        39.38003
+      ],
+      "rotation": [
+        -1.79292474E-05,
+        252.011871,
+        206.930847
+      ],
+      "scale": [
+        0.698380232,
+        0.6983806,
+        0.6983804
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r/thumb_03_r",
+      "name": "thumb_03_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.04187,
+        0.9785182,
+        39.34648
+      ],
+      "rotation": [
+        -2.7320757E-05,
+        270.0,
+        180.0
+      ],
+      "scale": [
+        0.698380053,
+        0.6983802,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/neck_01",
+      "name": "neck_01",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.983124,
+        1.07423973,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        180.0,
+        279.140167
+      ],
+      "scale": [
+        0.6983799,
+        0.698379934,
+        0.6983801
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "name": "head",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.9966,
+        1.158115,
+        40.0
+      ],
+      "rotation": [
+        3.41509462E-06,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.69838,
+        0.6983797,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/neck_01/head/eyebrows",
+      "name": "eyebrows",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.082336,
+        1.24727666,
+        40.0
+      ],
+      "rotation": [
+        3.41509462E-06,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.69838,
+        0.6983797,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/spine_01/spine_02/spine_03/neck_01/head/eyes",
+      "name": "eyes",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.082336,
+        1.22409523,
+        40.0
+      ],
+      "rotation": [
+        3.41509462E-06,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        0.69838,
+        0.6983797,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_l",
+      "name": "thigh_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.985718,
+        0.6430221,
+        40.06912
+      ],
+      "rotation": [
+        -3.41509462E-06,
+        90.0,
+        268.181061
+      ],
+      "scale": [
+        0.698379934,
+        0.698379934,
+        0.69838
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_l/calf_l",
+      "name": "calf_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.985718,
+        0.364293218,
+        40.07797
+      ],
+      "rotation": [
+        8.53773656E-07,
+        9.692361,
+        267.470764
+      ],
+      "scale": [
+        0.698379934,
+        0.698379934,
+        0.6983799
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_l/calf_l/foot_l",
+      "name": "foot_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.974243,
+        0.101174526,
+        40.0799255
+      ],
+      "rotation": [
+        -1.84425846E-06,
+        180.0,
+        211.330414
+      ],
+      "scale": [
+        0.6983799,
+        0.69838,
+        0.6983802
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "name": "ball_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.041565,
+        0.0601978935,
+        40.0799255
+      ],
+      "rotation": [
+        -2.98987743E-07,
+        180.000015,
+        180.0
+      ],
+      "scale": [
+        0.698379934,
+        0.698380351,
+        0.6983805
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_l/calf_l/foot_l/ball_l/toes_l",
+      "name": "toes_l",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.092529,
+        0.0601979345,
+        40.0799255
+      ],
+      "rotation": [
+        1.19528322E-05,
+        270.0,
+        180.0
+      ],
+      "scale": [
+        0.6983802,
+        0.698380053,
+        0.698380232
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_r",
+      "name": "thigh_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.985718,
+        0.643022239,
+        39.9308853
+      ],
+      "rotation": [
+        1.02452841E-05,
+        270.0,
+        88.18105
+      ],
+      "scale": [
+        0.69838,
+        0.698379934,
+        0.69838
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_r/calf_r",
+      "name": "calf_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.985718,
+        0.364293337,
+        39.92203
+      ],
+      "rotation": [
+        -8.53773656E-07,
+        350.307648,
+        87.47076
+      ],
+      "scale": [
+        0.6983802,
+        0.698380232,
+        0.698379755
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_r/calf_r/foot_r",
+      "name": "foot_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.974243,
+        0.101174444,
+        39.9200745
+      ],
+      "rotation": [
+        0.0,
+        180.0,
+        31.3304062
+      ],
+      "scale": [
+        0.6983802,
+        0.6983799,
+        0.6983802
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_r/calf_r/foot_r/ball_r",
+      "name": "ball_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.041565,
+        0.0601978078,
+        39.9200745
+      ],
+      "rotation": [
+        0.0,
+        180.0,
+        -1.44890191E-05
+      ],
+      "scale": [
+        0.6983803,
+        0.6983798,
+        0.6983802
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side/FatherVisual/Father/root/pelvis/thigh_r/calf_r/foot_r/ball_r/toes_r",
+      "name": "toes_r",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.092529,
+        0.0601978078,
+        39.9200745
+      ],
+      "rotation": [
+        -1.53679266E-05,
+        90.0,
+        -8.537737E-06
+      ],
+      "scale": [
+        0.69838,
+        0.6983798,
+        0.698380053
+      ],
+      "layer": 2,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder",
+      "name": "Level04_Elder",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute",
+      "name": "01_UpperRoute",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_Base",
+      "name": "Upper_Base",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        382.15,
+        -0.825,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        44.3,
+        1.65,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            360.0,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            404.3,
+            0.0,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            360.0,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            404.3,
+            0.0,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.9999999403953552,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_FirstPlateau",
+      "name": "Upper_FirstPlateau",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        366.725,
+        0.900000036,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        4.95000029,
+        1.80000007,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            364.25,
+            0.0,
+            39.0
+          ],
+          "max": [
+            369.2,
+            1.80000007,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            364.25,
+            -1.1920929E-07,
+            39.0
+          ],
+          "max": [
+            369.2,
+            1.80000019,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.9999999403953552,\"y\":1.0000001192092896,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_FirstAscent",
+      "name": "Upper_FirstAscent",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.MeshCollider"
+      ],
+      "mesh": "Assets/_MirrorOfLife/Data/Level04/Mesh_Upper_FirstAscent.asset",
+      "renderers": [
+        {
+          "min": [
+            362.400024,
+            0.0,
+            39.0
+          ],
+          "max": [
+            364.25,
+            1.80000007,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Ramp.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "MeshCollider",
+          "min": [
+            362.400024,
+            0.0,
+            39.0
+          ],
+          "max": [
+            364.25,
+            1.80000007,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"MeshCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"5\",\"m_Convex\":true,\"m_CookingOptions\":30,\"m_Mesh\":{\"fileID\":4300000,\"guid\":\"036aabeac78d2b1449a5488c026facfc\",\"type\":2}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_FirstDescent",
+      "name": "Upper_FirstDescent",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.MeshCollider"
+      ],
+      "mesh": "Assets/_MirrorOfLife/Data/Level04/Mesh_Upper_FirstDescent.asset",
+      "renderers": [
+        {
+          "min": [
+            369.2,
+            0.0,
+            39.0
+          ],
+          "max": [
+            371.05,
+            1.80000007,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Ramp.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "MeshCollider",
+          "min": [
+            369.2,
+            0.0,
+            39.0
+          ],
+          "max": [
+            371.05,
+            1.80000007,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"MeshCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"5\",\"m_Convex\":true,\"m_CookingOptions\":30,\"m_Mesh\":{\"fileID\":4300000,\"guid\":\"23a9bcde713d70e40a27be24d1fd82ec\",\"type\":2}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_SecondAscent",
+      "name": "Upper_SecondAscent",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.MeshCollider"
+      ],
+      "mesh": "Assets/_MirrorOfLife/Data/Level04/Mesh_Upper_SecondAscent.asset",
+      "renderers": [
+        {
+          "min": [
+            387.15,
+            0.0,
+            39.0
+          ],
+          "max": [
+            388.949982,
+            1.80000007,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Ramp.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "MeshCollider",
+          "min": [
+            387.149963,
+            0.0,
+            39.0
+          ],
+          "max": [
+            388.95,
+            1.80000007,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"MeshCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"5\",\"m_Convex\":true,\"m_CookingOptions\":30,\"m_Mesh\":{\"fileID\":4300000,\"guid\":\"6ee62c7d814f2be41b1bcf7a5bfcf153\",\"type\":2}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_SecondPlateau",
+      "name": "Upper_SecondPlateau",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        389.675,
+        0.900000036,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.45,
+        1.80000007,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            388.949982,
+            0.0,
+            39.0
+          ],
+          "max": [
+            390.4,
+            1.80000007,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            388.949982,
+            -1.1920929E-07,
+            39.0
+          ],
+          "max": [
+            390.4,
+            1.80000019,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.9999999403953552,\"y\":1.0000001192092896,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_ThirdPassageBase",
+      "name": "Upper_ThirdPassageBase",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        391.675,
+        0.3,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.55,
+        0.6,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            390.4,
+            0.0,
+            39.0
+          ],
+          "max": [
+            392.949982,
+            0.6,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            390.4,
+            0.0,
+            39.0
+          ],
+          "max": [
+            392.949982,
+            0.6,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":0.9999999403953552,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_FinalAscent",
+      "name": "Upper_FinalAscent",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.MeshCollider"
+      ],
+      "mesh": "Assets/_MirrorOfLife/Data/Level04/Mesh_Upper_FinalAscent.asset",
+      "renderers": [
+        {
+          "min": [
+            397.85,
+            0.0,
+            39.0
+          ],
+          "max": [
+            399.699982,
+            1.80000007,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Ramp.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "MeshCollider",
+          "min": [
+            397.850037,
+            0.0,
+            39.0
+          ],
+          "max": [
+            399.7,
+            1.80000007,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"MeshCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"5\",\"m_Convex\":true,\"m_CookingOptions\":30,\"m_Mesh\":{\"fileID\":4300000,\"guid\":\"a30161d1df8b0d1409941784a0c837b6\",\"type\":2}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HandoverPlateau",
+      "name": "Upper_HandoverPlateau",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        402.0,
+        0.900000036,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        4.6,
+        1.80000007,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            399.7,
+            0.0,
+            39.0
+          ],
+          "max": [
+            404.3,
+            1.80000007,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            399.700043,
+            -1.1920929E-07,
+            39.0
+          ],
+          "max": [
+            404.300018,
+            1.80000019,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.9999999403953552,\"y\":1.0000001192092896,\"z\":1.0},\"m_Center\":{\"x\":0.00000762939453125,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_Island",
+      "name": "Upper_Island",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        410.225,
+        0.07500005,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        4.65,
+        3.45,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            407.9,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            412.550018,
+            1.80000007,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            407.9,
+            -1.65000021,
+            39.0
+          ],
+          "max": [
+            412.550018,
+            1.80000031,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":1.0000001192092896,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/ElderIntro",
+      "name": "ElderIntro",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.8,
+        6.0,
+        38.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 8,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.TextMesh"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            360.8,
+            5.74975,
+            38.9
+          ],
+          "max": [
+            362.375,
+            6.0,
+            38.9
+          ],
+          "enabled": true,
+          "materials": [
+            "Library/unity default resources"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/UpperProjectionHint",
+      "name": "UpperProjectionHint",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        403.85,
+        -5.0,
+        38.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 8,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.TextMesh"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            403.85,
+            -5.2288,
+            38.9
+          ],
+          "max": [
+            406.176422,
+            -5.0,
+            38.9
+          ],
+          "enabled": true,
+          "materials": [
+            "Library/unity default resources"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_01",
+      "name": "Upper_HiddenPassage_01",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "MirrorOfLife.ElderHiddenRoute"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_01/PurpleRoof",
+      "name": "PurpleRoof",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        379.825,
+        2.52,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.55,
+        1.2,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            378.550018,
+            1.92,
+            39.0
+          ],
+          "max": [
+            381.1,
+            3.12,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            378.550049,
+            1.92000008,
+            39.0
+          ],
+          "max": [
+            381.100037,
+            3.12,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":0.9999999403953552,\"z\":1.0},\"m_Center\":{\"x\":0.0000152587890625,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_01/UnreadPassageBlocker_0",
+      "name": "UnreadPassageBlocker_0",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        379.825,
+        0.96,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.55,
+        1.92,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            378.550018,
+            0.0,
+            39.0
+          ],
+          "max": [
+            381.1,
+            1.92,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            378.550049,
+            0.0,
+            39.0
+          ],
+          "max": [
+            381.100037,
+            1.92,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":0.0000152587890625,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_01/RevealedRoute",
+      "name": "RevealedRoute",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_01/RevealedRoute/RevealedWalkway",
+      "name": "RevealedWalkway",
+      "active": true,
+      "activeInHierarchy": false,
+      "position": [
+        379.825,
+        -0.012,
+        38.99
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.55,
+        0.025,
+        0.025
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            378.550018,
+            -0.0245000012,
+            38.9775
+          ],
+          "max": [
+            381.1,
+            0.0005000001,
+            39.0025024
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_HiddenRoute.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_02",
+      "name": "Upper_HiddenPassage_02",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "MirrorOfLife.ElderHiddenRoute"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_02/PurpleRoof",
+      "name": "PurpleRoof",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        385.75,
+        2.52,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.5,
+        1.2,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            384.5,
+            1.92,
+            39.0
+          ],
+          "max": [
+            387.0,
+            3.12,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            384.5,
+            1.92000008,
+            39.0
+          ],
+          "max": [
+            387.0,
+            3.12,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":0.9999999403953552,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_02/UnreadPassageBlocker_0",
+      "name": "UnreadPassageBlocker_0",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        385.75,
+        0.96,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.5,
+        1.92,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            384.5,
+            0.0,
+            39.0
+          ],
+          "max": [
+            387.0,
+            1.92,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            384.5,
+            0.0,
+            39.0
+          ],
+          "max": [
+            387.0,
+            1.92,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_02/RevealedRoute",
+      "name": "RevealedRoute",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_02/RevealedRoute/RevealedWalkway",
+      "name": "RevealedWalkway",
+      "active": true,
+      "activeInHierarchy": false,
+      "position": [
+        385.75,
+        -0.012,
+        38.99
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.5,
+        0.025,
+        0.025
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            384.5,
+            -0.0245000012,
+            38.9775
+          ],
+          "max": [
+            387.0,
+            0.0005000001,
+            39.0025024
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_HiddenRoute.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_03",
+      "name": "Upper_HiddenPassage_03",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "MirrorOfLife.ElderHiddenRoute"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_03/PurpleRoof",
+      "name": "PurpleRoof",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        392.2,
+        3.12,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.0,
+        1.2,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            391.2,
+            2.52,
+            39.0
+          ],
+          "max": [
+            393.2,
+            3.71999979,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            391.2,
+            2.52,
+            39.0
+          ],
+          "max": [
+            393.2,
+            3.71999979,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":0.9999999403953552,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_03/UnreadPassageBlocker_0",
+      "name": "UnreadPassageBlocker_0",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        390.8,
+        1.56,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        1.92,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            390.4,
+            0.599999964,
+            39.0
+          ],
+          "max": [
+            391.199982,
+            2.52,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            390.4,
+            0.5999999,
+            39.0
+          ],
+          "max": [
+            391.199982,
+            2.52,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_03/UnreadPassageBlocker_1",
+      "name": "UnreadPassageBlocker_1",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        392.075,
+        1.56,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.75,
+        1.92,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            391.2,
+            0.599999964,
+            39.0
+          ],
+          "max": [
+            392.95,
+            2.52,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            391.2,
+            0.5999999,
+            39.0
+          ],
+          "max": [
+            392.95,
+            2.52,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.9999999403953552,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_03/RevealedRoute",
+      "name": "RevealedRoute",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        360.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Upper_HiddenPassage_03/RevealedRoute/RevealedWalkway",
+      "name": "RevealedWalkway",
+      "active": true,
+      "activeInHierarchy": false,
+      "position": [
+        391.675,
+        0.588,
+        38.99
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.55,
+        0.025,
+        0.025
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            390.4,
+            0.5755,
+            38.9775
+          ],
+          "max": [
+            392.949982,
+            0.6005,
+            39.0025024
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_HiddenRoute.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/ElderSpawn",
+      "name": "ElderSpawn",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_Start",
+      "name": "Checkpoint_Start",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            360.6,
+            -0.0999999046,
+            39.0
+          ],
+          "max": [
+            361.4,
+            1.8,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_Start/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_Start/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        361.0,
+        0.025,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            360.96,
+            0.0,
+            39.0
+          ],
+          "max": [
+            361.04,
+            0.05,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_AfterFirstSlope",
+      "name": "Checkpoint_AfterFirstSlope",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        374.85,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            374.45,
+            -0.0999999046,
+            39.0
+          ],
+          "max": [
+            375.25,
+            1.8,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_AfterFirstSlope/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        374.85,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_AfterFirstSlope/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        374.85,
+        0.025,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            374.81,
+            0.0,
+            39.0
+          ],
+          "max": [
+            374.89,
+            0.05,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_BeforeHandover",
+      "name": "Checkpoint_BeforeHandover",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        395.85,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            395.45,
+            -0.0999999046,
+            39.0
+          ],
+          "max": [
+            396.25,
+            1.8,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_BeforeHandover/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        395.85,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_BeforeHandover/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        395.85,
+        0.025,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            395.81,
+            0.0,
+            39.0
+          ],
+          "max": [
+            395.89,
+            0.05,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_UpperBridge",
+      "name": "Checkpoint_UpperBridge",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        403.1,
+        1.80000007,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            402.7,
+            1.7,
+            39.0
+          ],
+          "max": [
+            403.5,
+            3.60000014,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_UpperBridge/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        403.1,
+        1.86,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/Checkpoint_UpperBridge/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        403.1,
+        1.825,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            403.06,
+            1.80000007,
+            39.0
+          ],
+          "max": [
+            403.14,
+            1.85,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover",
+      "name": "LighterHandover",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        402.1,
+        1.80000007,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "MirrorOfLife.ElderLighterHandover"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover/InteractionPoint",
+      "name": "InteractionPoint",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        402.1,
+        2.60000014,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover/MemoryPedestal",
+      "name": "MemoryPedestal",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        402.25,
+        2.35000014,
+        40.85
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.55,
+        1.1,
+        0.5
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            401.975,
+            1.80000019,
+            40.6
+          ],
+          "max": [
+            402.525,
+            2.9,
+            41.1
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover/LighterLabel",
+      "name": "LighterLabel",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        400.3,
+        4.8,
+        38.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 8,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.TextMesh"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            400.3,
+            4.57120037,
+            38.9
+          ],
+          "max": [
+            403.243958,
+            4.8,
+            38.9
+          ],
+          "enabled": true,
+          "materials": [
+            "Library/unity default resources"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute",
+      "name": "02_LowerRoute",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        412.55,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_EntryTower_Base",
+      "name": "Lower_EntryTower_Base",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        414.15,
+        -0.25,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.2,
+        2.8,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            412.55,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            415.75,
+            1.15,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            412.55,
+            -1.64999986,
+            39.0
+          ],
+          "max": [
+            415.75,
+            1.14999986,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":0.9999999403953552,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_LowIsland_Left",
+      "name": "Lower_LowIsland_Left",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        421.2,
+        -0.825,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.80000007,
+        1.65,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            420.300018,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            422.1,
+            0.0,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            420.300018,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            422.1,
+            0.0,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0000001192092896,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_LowIsland_Right",
+      "name": "Lower_LowIsland_Right",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        426.7,
+        -0.825,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.7,
+        1.65,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            425.35,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            428.050018,
+            0.0,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            425.35,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            428.050018,
+            0.0,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0000001192092896,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_RampIsland",
+      "name": "Lower_RampIsland",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        434.7,
+        0.50000006,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        7.70000029,
+        4.3,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            430.85,
+            -1.6500001,
+            39.0
+          ],
+          "max": [
+            438.550018,
+            2.65,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            430.85,
+            -1.65000033,
+            39.0
+          ],
+          "max": [
+            438.550018,
+            2.65000033,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":1.0000001192092896,\"z\":1.0},\"m_Center\":{\"x\":0.000003814697265625,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_FinalGround",
+      "name": "Lower_FinalGround",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        450.425,
+        -0.825,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        18.0500011,
+        1.65,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            441.4,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            459.449982,
+            0.0,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            441.399963,
+            -1.65,
+            39.0
+          ],
+          "max": [
+            459.449951,
+            0.0,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.9999999403953552,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":-0.0000019073486328125,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_DoorRoof",
+      "name": "Lower_DoorRoof",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        443.85,
+        4.10000038,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        4.9,
+        2.4,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            441.4,
+            2.90000033,
+            39.0
+          ],
+          "max": [
+            446.300018,
+            5.3,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            441.4,
+            2.90000057,
+            39.0
+          ],
+          "max": [
+            446.300018,
+            5.3,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":0.9999999403953552,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/LowerProjectionHint",
+      "name": "LowerProjectionHint",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        415.05,
+        -6.5,
+        38.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 8,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.TextMesh"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            415.05,
+            -6.71450043,
+            38.9
+          ],
+          "max": [
+            419.651978,
+            -6.5,
+            38.9
+          ],
+          "enabled": true,
+          "materials": [
+            "Library/unity default resources"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/MouseRampHint",
+      "name": "MouseRampHint",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        430.15,
+        4.85000038,
+        38.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 8,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.TextMesh"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            430.15,
+            4.62120056,
+            38.9
+          ],
+          "max": [
+            432.8796,
+            4.85000038,
+            38.9
+          ],
+          "enabled": true,
+          "materials": [
+            "Library/unity default resources"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_HiddenPassage_04",
+      "name": "Lower_HiddenPassage_04",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        412.55,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "MirrorOfLife.ElderHiddenRoute"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_HiddenPassage_04/PurpleRoof",
+      "name": "PurpleRoof",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        414.15,
+        4.32,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.2,
+        1.2,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            412.55,
+            3.72000027,
+            39.0
+          ],
+          "max": [
+            415.75,
+            4.92,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            412.55,
+            3.72000027,
+            39.0
+          ],
+          "max": [
+            415.75,
+            4.92,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":0.9999999403953552,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_HiddenPassage_04/UnreadPassageBlocker_0",
+      "name": "UnreadPassageBlocker_0",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        414.15,
+        2.435,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.2,
+        2.57000017,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            412.55,
+            1.14999986,
+            39.0
+          ],
+          "max": [
+            415.75,
+            3.72,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Terrain.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            412.55,
+            1.14999986,
+            39.0
+          ],
+          "max": [
+            415.75,
+            3.72,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_HiddenPassage_04/RevealedRoute",
+      "name": "RevealedRoute",
+      "active": false,
+      "activeInHierarchy": false,
+      "position": [
+        412.55,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Lower_HiddenPassage_04/RevealedRoute/RevealedWalkway",
+      "name": "RevealedWalkway",
+      "active": true,
+      "activeInHierarchy": false,
+      "position": [
+        414.15,
+        1.138,
+        38.99
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.2,
+        0.025,
+        0.025
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            412.55,
+            1.1255,
+            38.9775
+          ],
+          "max": [
+            415.75,
+            1.1505,
+            39.0025024
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_HiddenRoute.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/MouseRamp_LowerGap",
+      "name": "MouseRamp_LowerGap",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        432.55,
+        4.058578,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        43.42345
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "UnityEngine.Rigidbody",
+        "MirrorOfLife.AdultDraggableBlock"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            431.108734,
+            2.69000053,
+            39.0
+          ],
+          "max": [
+            433.991241,
+            5.42715549,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":3.855191469192505,\"y\":0.11999999731779099,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/MouseRamp_LowerGap/SlopingSurface",
+      "name": "SlopingSurface",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        432.55,
+        4.058578,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        43.42345
+      ],
+      "scale": [
+        3.85519123,
+        0.12,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            431.108734,
+            2.6900003,
+            39.0
+          ],
+          "max": [
+            433.991241,
+            5.42715549,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Ramp.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/MouseRamp_MovementArea",
+      "name": "MouseRamp_MovementArea",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        430.55,
+        5.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            430.55,
+            5.0,
+            40.0
+          ],
+          "max": [
+            430.55,
+            5.0,
+            40.0
+          ],
+          "trigger": true,
+          "enabled": false,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":false,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":15.0,\"y\":12.0,\"z\":3.0},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderFinalDoor",
+      "name": "ElderFinalDoor",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        446.05,
+        1.45,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.3,
+        3.10000014,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.LockedDoor"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            445.9,
+            -0.100000024,
+            39.0
+          ],
+          "max": [
+            446.199982,
+            3.0,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Door.mat"
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            445.899963,
+            -0.0999999046,
+            39.0
+          ],
+          "max": [
+            446.199951,
+            3.0,
+            41.0
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.9999999403953552,\"y\":1.0,\"z\":1.0},\"m_Center\":{\"x\":-0.0001220703125,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderDoorDiamond",
+      "name": "ElderDoorDiamond",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        445.1,
+        5.25,
+        38.7
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.HitSwitch"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            444.7,
+            4.85,
+            38.5
+          ],
+          "max": [
+            445.5,
+            5.65,
+            38.9
+          ],
+          "trigger": false,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":false,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":0.800000011920929,\"z\":0.4000000059604645},\"m_Center\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderDoorDiamond/Diamond",
+      "name": "Diamond",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        445.1,
+        5.25,
+        38.7
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        45.0000038
+      ],
+      "scale": [
+        0.64,
+        0.64,
+        0.35
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            444.647461,
+            4.7974515,
+            38.525
+          ],
+          "max": [
+            445.552551,
+            5.7025485,
+            38.875
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Door.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/DoorHint",
+      "name": "DoorHint",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        441.4,
+        6.9,
+        38.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 8,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.TextMesh"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            441.4,
+            6.69265032,
+            38.9
+          ],
+          "max": [
+            445.265717,
+            6.9,
+            38.9
+          ],
+          "enabled": true,
+          "materials": [
+            "Library/unity default resources"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_LowerStart",
+      "name": "Checkpoint_LowerStart",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        413.95,
+        1.15,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            413.550018,
+            1.05,
+            39.0
+          ],
+          "max": [
+            414.35,
+            2.95,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_LowerStart/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        413.95,
+        1.20999992,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_LowerStart/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        413.95,
+        1.175,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            413.91,
+            1.15,
+            39.0
+          ],
+          "max": [
+            413.990021,
+            1.19999993,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_LowerLowIsland",
+      "name": "Checkpoint_LowerLowIsland",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        421.05,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            420.65,
+            -0.0999999046,
+            39.0
+          ],
+          "max": [
+            421.449982,
+            1.8,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_LowerLowIsland/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        421.05,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_LowerLowIsland/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        421.05,
+        0.025,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            421.009979,
+            0.0,
+            39.0
+          ],
+          "max": [
+            421.09,
+            0.05,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_BeforeMouseRamp",
+      "name": "Checkpoint_BeforeMouseRamp",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        427.05,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            426.65,
+            -0.0999999046,
+            39.0
+          ],
+          "max": [
+            427.449982,
+            1.8,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_BeforeMouseRamp/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        427.05,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_BeforeMouseRamp/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        427.05,
+        0.025,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            427.009979,
+            0.0,
+            39.0
+          ],
+          "max": [
+            427.09,
+            0.05,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_AfterMouseRamp",
+      "name": "Checkpoint_AfterMouseRamp",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        436.55,
+        2.65,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            436.15,
+            2.55000019,
+            39.0
+          ],
+          "max": [
+            436.949982,
+            4.45,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_AfterMouseRamp/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        436.55,
+        2.71,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_AfterMouseRamp/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        436.55,
+        2.67500019,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            436.509979,
+            2.65,
+            39.0
+          ],
+          "max": [
+            436.59,
+            2.70000029,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_FinalGround",
+      "name": "Checkpoint_FinalGround",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        449.05,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.CheckpointPoint"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            448.65,
+            -0.0999999046,
+            39.0
+          ],
+          "max": [
+            449.449982,
+            1.8,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":0.800000011920929,\"y\":1.899999976158142,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":0.8500000238418579,\"z\":0.0}}}"
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_FinalGround/SafePosition",
+      "name": "SafePosition",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        449.05,
+        0.06,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/Checkpoint_FinalGround/Marker",
+      "name": "Marker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        449.05,
+        0.025,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.08,
+        0.05,
+        2.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            449.009979,
+            0.0,
+            39.0
+          ],
+          "max": [
+            449.09,
+            0.05,
+            41.0
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Memory.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderChapterEnd",
+      "name": "ElderChapterEnd",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        457.8,
+        0.0,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "MirrorOfLife.ElderLevelGoal"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderChapterEnd/InteractionPoint",
+      "name": "InteractionPoint",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        457.8,
+        0.8,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderChapterEnd/EndMarker",
+      "name": "EndMarker",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        458.0,
+        0.65,
+        40.85
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        1.3,
+        0.5
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer"
+      ],
+      "mesh": "Library/unity default resources",
+      "renderers": [
+        {
+          "min": [
+            457.6,
+            0.0,
+            40.6
+          ],
+          "max": [
+            458.4,
+            1.3,
+            41.1
+          ],
+          "enabled": true,
+          "materials": [
+            "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Paper.mat"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderChapterEnd/EndLabel",
+      "name": "EndLabel",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        456.0,
+        3.3,
+        38.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 8,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.TextMesh"
+      ],
+      "mesh": null,
+      "renderers": [
+        {
+          "min": [
+            456.0,
+            2.80668116,
+            38.9
+          ],
+          "max": [
+            459.9168,
+            3.29999971,
+            38.9
+          ],
+          "enabled": true,
+          "materials": [
+            "Library/unity default resources"
+          ]
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/LowerSectionEntry",
+      "name": "LowerSectionEntry",
+      "active": true,
+      "activeInHierarchy": true,
+      "position": [
+        413.05,
+        1.15,
+        40.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layer": 0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "MirrorOfLife.LevelConnector"
+      ],
+      "mesh": null,
+      "renderers": [],
+      "colliders": [
+        {
+          "type": "BoxCollider",
+          "min": [
+            412.55,
+            1.1500001,
+            39.0
+          ],
+          "max": [
+            413.55,
+            3.15,
+            41.0
+          ],
+          "trigger": true,
+          "enabled": true,
+          "data": "{\"BoxCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"3\",\"m_Size\":{\"x\":1.0,\"y\":2.0,\"z\":2.0},\"m_Center\":{\"x\":0.0,\"y\":1.0,\"z\":0.0}}}"
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,8 @@ namespace MirrorOfLife
         public Animator animator;
         public string openParameter = "IsOpen";
         public string displayName = "柜门";
+        [Tooltip("Optional HUD action for closing this fixture, without the E key prefix.")]
+        public string closeAction;
         [Tooltip("Allowed life stages: Child=1, Student=2, Adult=4, Elder=8. Existing furniture stays Child-only by default.")]
         public int interactionAgeMask = 1;
         [Tooltip("Only the two explicitly paired doors of the same cabinet share an E toggle. Drawers and box flaps stay None.")]
@@ -39,7 +41,16 @@ namespace MirrorOfLife
         {
             get { return IsConfigured && animator.isInitialized ? animator.GetBool(parameterId) : desiredOpen; }
         }
-        public string Prompt { get { return "E / " + (IsOpen ? "关闭" : "打开") + displayName; } }
+        public string Prompt
+        {
+            get
+            {
+                if (!IsOpen) return "E / 打开" + displayName;
+                var prop = GetComponent<LabInteractable>();
+                if (prop.inspectSubtitle != null) return "E / 查看" + prop.displayName;
+                return "E / " + (string.IsNullOrEmpty(closeAction) ? "关闭" + displayName : closeAction);
+            }
+        }
 
         private void Awake()
         {
@@ -67,6 +78,12 @@ namespace MirrorOfLife
                 return false;
             if (!IsConfigured)
             { session.Tell("这个部件的开合动画尚未配置。"); return false; }
+
+            if (IsOpen && prop.inspectSubtitle != null)
+            {
+                prop.inspectSubtitle.Show(prop.description, fadeOut: true);
+                return true;
+            }
 
             bool hasPair = pairedDoor != null || doorRole != ChildhoodCabinetDoor.None;
             if (hasPair && !ValidPair(session))

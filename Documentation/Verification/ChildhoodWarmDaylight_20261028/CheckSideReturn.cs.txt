@@ -1,0 +1,4 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var d=s.sideCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+var check=new{mode=s.State.Mode.ToString(),transitionComplete=!s.IsTransitioning,sideEnabled=s.sideCamera.enabled,post=d.renderPostProcessing,shadows=d.renderShadows};
+if(s.State.Mode!=MirrorOfLife.WorldMode.Side||s.IsTransitioning||d.renderPostProcessing||d.renderShadows)throw new System.InvalidOperationException("2D presentation verification failed");
+s.EnterRoom();return new{side=check,returnStarted=s.IsTransitioning};

@@ -1,0 +1,35 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1TestScene" || UnityEditor.EditorApplication.isPlaying) throw new System.InvalidOperationException("Expected childhood scene in Edit mode");
+var rig=GameObject.Find("_Room3D/_DaylightLighting");
+if(rig==null) throw new System.InvalidOperationException("Existing lighting rig missing");
+var lights=rig.GetComponentsInChildren<Light>(true);
+foreach(var l in lights){
+ UnityEditor.Undo.RecordObject(l,"Childhood warm daylight");
+ UnityEditor.Undo.RecordObject(l.transform,"Childhood warm daylight placement");
+ switch(l.name){
+  case "Sunlight_ThroughWestWindow": l.color=new Color(1f,.88f,.68f); l.intensity=4900f; l.shadowStrength=.9f; break;
+  case "WarmBounce_WindowSide": l.transform.position=new Vector3(-3.2f,3.5f,3.2f); l.color=new Color(.87f,.94f,1f); l.intensity=2.8f;l.range=11f;break;
+  case "WarmBounce_DoorSide": l.transform.position=new Vector3(1.5f,3.6f,-2.6f);l.color=new Color(1f,.94f,.84f);l.intensity=1.8f;l.range=11f;break;
+  case "CeilingTube_Downlight": l.intensity=.65f;break;
+  case "Fill_StudyDesk": l.intensity=.85f;break;
+  case "Fill_AwardsAndCertificates": l.intensity=1.6f;break;
+  case "Fill_ViolinCase": l.intensity=.7f;break;
+ }
+ UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(l);
+ UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(l.transform);
+}
+var volume=rig.GetComponentInChildren<UnityEngine.Rendering.Volume>(true);
+var profilePath="Assets/_MirrorOfLife/Data/Lighting/VP_ChildhoodWarmDaylight.asset";
+if(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>(profilePath)==null){
+ if(!UnityEditor.AssetDatabase.CopyAsset(UnityEditor.AssetDatabase.GetAssetPath(volume.sharedProfile),profilePath)) throw new System.InvalidOperationException("Could not clone daylight profile");
+}
+var profile=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>(profilePath);
+UnityEngine.Rendering.Universal.ColorAdjustments ca; if(profile.TryGet(out ca)){ca.postExposure.Override(.3f);ca.contrast.Override(14f);ca.saturation.Override(6f);UnityEditor.EditorUtility.SetDirty(ca);}
+UnityEngine.Rendering.Universal.WhiteBalance wb;if(profile.TryGet(out wb)){wb.temperature.Override(14f);wb.tint.Override(1f);UnityEditor.EditorUtility.SetDirty(wb);}
+UnityEngine.Rendering.Universal.Bloom bloom;if(profile.TryGet(out bloom)){bloom.intensity.Override(.12f);bloom.threshold.Override(1.1f);bloom.scatter.Override(.55f);UnityEditor.EditorUtility.SetDirty(bloom);}
+UnityEngine.Rendering.Universal.Vignette vignette;if(profile.TryGet(out vignette)){vignette.intensity.Override(.08f);UnityEditor.EditorUtility.SetDirty(vignette);}
+UnityEditor.Undo.RecordObject(volume,"Childhood daylight profile");volume.sharedProfile=profile;UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(volume);
+UnityEditor.EditorUtility.SetDirty(profile);UnityEditor.AssetDatabase.SaveAssets();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneView.RepaintAll();
+return new{scene=scene.path,lightCount=lights.Length,profile=profilePath,ambientUnchanged=true};

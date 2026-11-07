@@ -1,0 +1,30 @@
+Level04 2D town visual pass — root Unity MCP handoff
+
+Files:
+- BuildElderTown.cs.txt: C#6 method body. Execute in current Level04 Edit Mode. Does not load or save any scene.
+- CaptureElderTown.cs.txt: temporary side-camera captures at X 366,383,400.5,416,431.5,451.5; Y3.2/Z20/ortho5.6.
+- VerifyElderTown.cs.txt: compares authored route Transform and Collider fields/bounds with Before/Level04.ArtInventory.json.
+
+Output assets:
+Assets/_MirrorOfLife/Art/ElderTown/Materials/
+Assets/_MirrorOfLife/Prefabs/Levels/Level04/PF_ElderTown_Level04_Background.prefab
+Scene art root: _MirrorWorld/_ElderTown_Level04
+
+Uses Level01 Synty PolygonTown/PolygonGeneric native assets, ChildTownPalette shader and copied Level01 materials. Community street, small park and homecoming area span the full existing X360–459.45 route. Houses, trees, flower beds, benches, lamps and fountain are native imported models. First-level baked NPC mesh is reused at 1.35m height, matching the existing elder player's visible scale.
+
+Physics and route are retained: original mesh, Collider, Transform, scripts, IDs and references are protected. Only original route Renderer materials/enabled/shadow fields may change. New art has no Colliders, gameplay scripts, TextMesh or Lights. No shadows. Book-revealed blockers retain their original GameObject and Renderer, so the clue activation still removes their visuals; no detached veneer is created on blockers. Mouse ramp and door retain their original Renderer references. Rear paving and brick bases stop at existing terrain X bounds.
+
+Build safety:
+- Refuses duplicate art root / existing output prefab.
+- Uses an Undo group for scene edits and full pre/post original-component protection checks.
+- Creates/reuses only generated material paths whose exact GUID is recorded in OwnedOutputAssets.json.
+- On failure Undo reverts the scene; newly generated assets remain with ledger and failure log for inspection. No asset deletion and no disabled MCP safety checks.
+- Saves reusable art prefab only; coordinating root reviews captures and chooses when to save Level04.
+
+Verification:
+Build_Receipt.json proves protected component checks and original physics/script counts.
+Verification_Receipt.json independently checks original route Transform/Collider state against live MCP baseline.
+Inspect all six screenshots for cliff gaps, hidden passages, native prefab proportions, legibility and camera far-plane clipping. The actual gameplay paths, four hidden passages, mouse ramp, nine checkpoints and door/switch must still behave as authored.
+
+Known scope:
+Does not modify any 3D room, room floor, postprocessing, HUD or animation. All-level floating-label/HUD work belongs to the UI task; this pass disables old Level04 TextMesh renderers and creates no labels.

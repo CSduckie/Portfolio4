@@ -1,0 +1,39 @@
+Level03 公文箱操作与配置
+
+操作流程
+1. 在房间对公文箱按 E 拿起。
+2. 对准有足够空间的地面，按鼠标左键放下；箱盖自动展开。
+3. 到书桌处对工作文件按 E 拾取。
+4. 回到打开的箱子前按 E：文件飞入箱内，然后合盖。
+5. 合盖完成后才显示为可用库存道具。进入镜中后，沿用 V 取出/收回、WASD 挪动、左键放置和压力板承重机制。
+
+取消与防穿插
+C 取消未完成操作；暂停会停止动画。墙边或家具间空间不足时拒绝放下。
+原箱位被占用时，会寻找附近安全地面；所有候选都被挡住时，等待空间腾出后恢复，不锁住玩家操作。
+未装好之前不能通过继承的 suitcase 库存标记提前使用。装好后，工作文件不再单独占据库存格，原承重所需的数据仍保留。
+
+Inspector 入口
+Level03 > _Room3D > StudentSupplies > SuitcasePickup > AdultSuitcasePickup
+
+本场景已配置值
+openSeconds = 0.55：开盖时间。
+packSeconds = 0.8：文件飞入时间。
+closeSeconds = 0.45：合盖时间。
+packedDocumentScale = 0.70：文件进入内腔时的相对缩放。
+documentFlightArc = 0.22：文件飞行弧高。
+placeDistance = 1：默认向前放置距离，必要时自动扩大以容纳箱盖。
+cancelSearchRadius = 1.5：取消后的附近安全回位范围。
+floorClearance = 0.015：地面间隙。
+heldLocalPosition = (0.28, -0.35, 0.72)：相对相机的手持位置。
+
+模型绑定的旋转值已按 FBX 铰链校准。Unity Euler 显示 lidOpenEuler = (70,180,180)，其旋转等价于本模型局部 X 轴正向 110 度；请勿按显示数值直接当成三个独立开合轴修改。
+
+资产分类
+场景：Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity
+脚本：Assets/_MirrorOfLife/Scripts/Runtime/Items/AdultSuitcasePickup.cs
+3D 视觉预制体：Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcasePacking/PF_AdultSuitcasePacking_Visual3D.prefab
+2D 视觉预制体：Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcasePacking/PF_AdultSuitcasePacking_Visual2D.prefab
+模型：Assets/_MirrorOfLife/Art/AdultRoom/Models/SuitcasePacking/Pickup_suitcase.fbx
+模型姿态说明：Assets/_MirrorOfLife/Art/AdultRoom/SuitcasePacking/Suitcase_Packing.json
+
+两个预制体仅提供视觉。完整交互仍在场景原有的功能根上，保留原交互 ID、碰撞体、2D 重量组件与门的关联。

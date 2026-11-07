@@ -1,0 +1,22 @@
+静态分析已获主任务Unity候选诊断验证；此修订只调整fixture，不修改生产代码。
+
+Packing_8_InputTests.xml：8项中7项通过；唯一失败是 MovableHomeObstructionUsesClearGroundWithoutChangingOwnership 的 WaitingForClearHome 断言。取消确实进入了安全延期状态，并未误授予物品。玩家占原位、全阻挡后释放恢复、完整实际输入装箱等另外7项均已通过。
+
+失败fixture在E拿起后，仍把玩家留在 (3.25, 2.3)，再用略大于箱子本身的BoxCollider占住原位。该玩家站位位于真实桌椅之间的南向恢复通道，形成了“家具占原位+玩家堵通道”的复合用例。
+原箱位约 (3.29325, 0.465, 3.4)，本地Box size=(0.505,0.98,0.354)，yaw90°；世界XZ半宽约(0.177,0.2525)。fixture障碍比其各轴增加0.08，因此南沿约Z=3.1075。
+南r=0.5候选中心Z=2.9，箱子北沿约3.1525，仍与fixture重叠。
+南r=0.75候选中心Z=2.65，箱子南沿约2.3975，与仍在Z=2.3的玩家重叠。
+南r=1.0候选中心Z=2.4直接占据玩家；更远的南向候选仍可能在完整BoxCast路径中经过玩家。
+
+rev8冻结Room_Layout真实Collider范围：
+东侧Adult_WorkDesk_ReturnTop：X[3.65325,4.55325]、Z[2.915,4.365]、Y[0.905,0.975]；闭合箱顶高约1.01会受到桌面的阻挡。
+北侧Adult_WorkDesk_Top：Z>=4.365、Y[0.905,0.975]，限制北向候选。
+西侧人体工学椅右侧椅背框 AdultReuse_StudentV5_ComputerChair_BackSideFrame_1：X[2.79126,2.85824]、Z[3.27723,3.39277]。西南候选可能终点为空，但完整直线路径会掠过此框；是否确实碰撞应由Unity的真实mesh BoxCast确认，不能仅凭AABB断言。
+
+最小修订：只在该fixture的PickUpWithE之后增加 Stand(new Vector2(-2.73675f,-.45f))，使用前面已验证的出生安全站位，把玩家从恢复通道移开。保留真实E拾取和C取消，保留 WaitingForClearHome=false、完整碰撞体不重叠家具/玩家、唯一库存等所有断言。玩家占位已有独立测试覆盖，不删除或弱化那项覆盖。生产代码不改，也不增大搜索范围或缩小碰撞体。
+
+父任务最小Unity确认：在fixture原玩家站位查询南r=0.5/0.75/1.0与西南r=0.75/1.0的Overlap及BoxCast blocker路径；玩家移到出生点后只需复查南r=0.75（约X=3.29325,Z=2.65）端点和路径。应当摆脱fixture/玩家/两侧桌椅阻挡。若仍有阻挡，输出实际Collider路径后继续修订，不能放宽生产安全检查。
+
+实际诊断：Documentation/Verification/AdultBriefcaseWorkflow_20261027/HomeSafety_CandidateProbe.json。原站位(3.25,0.095,2.3)的南r=.5被PackingCancellation_Diagnostic挡住，r=.75与1被_Room3D/Explorer_Room挡住；玩家移到(-2.73675,0.095,-.45)后，r=.75与1均通过真实TryHomeCandidate完整检查，overlap为空。确认是fixture把唯一恢复通道一起占据。
+
+草稿更改见MovableHomeFixture_Delta.json，记录当前已安装FC035D...与新稿SHA以及唯一替换块。子任务未操作Unity/Assets；上述Unity诊断由主任务执行。

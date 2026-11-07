@@ -1,0 +1,13 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();if(!s.SideInputActive)throw new System.Exception("Wait for mirror transition");
+var highlighter=s.GetComponent<MirrorOfLife.AdultSideInteractionHighlight>();
+string[] names={"LighterHandover","ElderDoorDiamond","Memorial_Gravestone"};UnityEngine.Vector3[] poses={new UnityEngine.Vector3(401.35f,1.84f,40),new UnityEngine.Vector3(444.8f,5.33f,40),new UnityEngine.Vector3(469.35f,.04f,40)};
+var ending=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.ElderMemorialEnding>();s.State.CompletedPuzzles.Remove("elder_lighter_handover");s.Notify();
+int index=0,phase=0;double until=0;var results=new System.Collections.Generic.List<object>();
+UnityEditor.EditorApplication.CallbackFunction callback=null;callback=()=>{
+ if(!UnityEditor.EditorApplication.isPlaying||s==null){UnityEditor.EditorApplication.update-=callback;return;}
+ if(index>=names.Length){UnityEditor.EditorApplication.update-=callback;System.IO.File.WriteAllText("Documentation/Verification/Level4OutlineBoundary_20261101/SideHighlights_Result.json",Newtonsoft.Json.JsonConvert.SerializeObject(results,Newtonsoft.Json.Formatting.Indented));return;}
+ if(phase==0){if(index==2){foreach(var id in ending.requiredPuzzleIds)s.State.CompletedPuzzles.Add(id);s.Notify();}s.side.Teleport(poses[index]);s.presentation.cameraRig.RequestSideSnap();phase=1;until=UnityEditor.EditorApplication.timeSinceStartup+.75;return;}
+ if(UnityEditor.EditorApplication.timeSinceStartup<until)return;
+ results.Add(new{expected=names[index],selected=highlighter.SelectedInteraction!=null?highlighter.SelectedInteraction.name:"",active=highlighter.Active,meshes=highlighter.VisibleMeshCount,cameraRight=s.sideCamera.transform.position.x+s.sideCamera.orthographicSize*s.sideCamera.aspect});
+ UnityEngine.ScreenCapture.CaptureScreenshot("Documentation/Verification/Level4OutlineBoundary_20261101/SideOutline_"+index+".png");index++;phase=0;
+};UnityEditor.EditorApplication.update+=callback;return "Side highlight tests running";

@@ -1,0 +1,45 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling)throw new System.Exception("Settled Edit Mode required");
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.Exception("Save current scene first");
+var results=new System.Collections.Generic.List<object>();
+System.Func<object> apply=()=>{// Execute via Unity MCP in each currently open formal level, after compilation.
+// Does not load or save scenes; parent coordinator owns backup and save.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode only");
+var changed=new System.Collections.Generic.List<string>();
+System.Action<MonoBehaviour,UnityEngine.UI.Text,UnityEngine.UI.Text,UnityEngine.UI.Text,UnityEngine.UI.Text,UnityEngine.UI.Text,UnityEngine.UI.Image> clean=(owner,title,controls,prompt,status,message,line)=>{
+ MirrorOfLife.ContextualControlsHud.ApplyCleanLayout(owner.transform,title,controls,prompt,status,message,line);
+ foreach(var c in owner.GetComponentsInChildren<Component>(true))if(c!=null){EditorUtility.SetDirty(c);if(PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);}
+ changed.Add(owner.GetType().Name);
+};
+foreach(var root in scene.GetRootGameObjects()){
+ foreach(var h in root.GetComponentsInChildren<MirrorOfLife.LabHud>(true))clean(h,h.title,h.controls,h.prompt,h.status,h.message,h.ageLine);
+ foreach(var h in root.GetComponentsInChildren<MirrorOfLife.StudentTestHud>(true))clean(h,h.title,h.controls,h.prompt,h.status,h.message,h.ageLine);
+ foreach(var h in root.GetComponentsInChildren<MirrorOfLife.AdultStageHud>(true))clean(h,h.title,h.controls,h.prompt,h.status,h.message,h.ageLine);
+ foreach(var h in root.GetComponentsInChildren<MirrorOfLife.ElderStageHud>(true))clean(h,h.title,h.controls,h.prompt,h.status,h.message,h.ageLine);
+}
+var labels=new System.Collections.Generic.List<string>();
+var backings=new System.Collections.Generic.List<Renderer>();
+foreach(var root in scene.GetRootGameObjects()){
+ if(root.name=="_Room3D")continue;
+ foreach(var text in root.GetComponentsInChildren<TextMesh>(true)){
+  var renderer=text.GetComponent<Renderer>();if(renderer==null)continue;
+  Undo.RecordObject(renderer,"Hide 2D floating label");renderer.enabled=false;renderer.forceRenderingOff=true;
+  EditorUtility.SetDirty(renderer);if(PrefabUtility.IsPartOfPrefabInstance(renderer))PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+  labels.Add(text.name);
+  MirrorOfLife.ContextualControlsHud.CollectFloatingLabelBackings(text,backings);
+ }
+}
+foreach(var renderer in backings){
+ Undo.RecordObject(renderer,"Hide floating instruction backing");renderer.enabled=false;renderer.forceRenderingOff=true;
+ EditorUtility.SetDirty(renderer);if(PrefabUtility.IsPartOfPrefabInstance(renderer))PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+}
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return new{scene=scene.name,huds=changed,hiddenWorldLabels=labels,hiddenFloatingBackings=backings.ConvertAll(r=>r.name),gameplayRemoved=false};
+};
+foreach(var name in new[]{"Level1TestScene","Level02","Level03","Level04"}){
+ var s=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/"+name+".unity",UnityEditor.SceneManagement.OpenSceneMode.Single);
+ results.Add(apply());
+ if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(s))throw new System.Exception("Save failed "+name);
+}
+System.IO.File.WriteAllText("Documentation/Verification/AllLevelsPresentation_20261031/UI/ApplyReceipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(results,Newtonsoft.Json.Formatting.Indented));
+return results;

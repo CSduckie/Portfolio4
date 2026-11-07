@@ -1,0 +1,20 @@
+VerifyProtection.py 使用说明
+
+运行环境：Python 3 标准库，无需安装依赖。此脚本只读取快照及项目文件，只把 JSON 报告写到指定 Docs 路径；不会调用 Unity 或保存/修改场景。
+
+PowerShell（从 E:/Portfolio4）：
+& 'C:/Users/cs200/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' `
+  'Documentation/Verification/AdultOfficeSynty_20261027/Drafts/VerifyProtection.py' `
+  'Documentation/Verification/AdultOfficeSynty_20261027/Before/Core_Baseline.json' `
+  'Documentation/Verification/AdultOfficeSynty_20261027/Core_Saved.json' `
+  'Documentation/Verification/AdultOfficeSynty_20261027/Build/SyntyOfficeInstallAudit.json' `
+  'Documentation/Verification/AdultOfficeSynty_20261027/ProtectionAudit.json' `
+  --project 'E:/Portfolio4'
+
+先由主线程完成 MCP Capture Saved，要求同一个正式 Level03、clean。退出码 0 表示结构/文件保护通过，1 表示具体差异写入 errors。snapshot 内的 savedSceneSha256 必须与当前磁盘 Level03 相同；如果主线程之后另做保存，应重新 Capture Saved，不能用旧报告声称最新状态通过。
+
+直接消费 builder 的 root/presentationChanges/childAppend 回执。rawBefore/rawAfter 的 instanceID 按原 Capture 规则归零，其余数值无容差。回执不能扩大内部边界：原路线只允许 MeshRenderer 材质/启用/阴影及 MeshFilter 网格字段，原对象 identity/Transform/Collider/Mono refs 及全部 3D 记录必须相同。原旧美术根仅 active=false；_MirrorWorld 仅追加约定新根的 childref。无删除原组件、无移动原节点、无宽泛忽略相机。
+
+所有原文件 SHA 从磁盘重新核对，避免旧素材不再被引用后从 Capture 的依赖列表消失而漏检。原 Runtime/Data/其他场景/Settings 均受保护；新增物理/脚本/灯光等不可藏在纯布景根。新 root 允许静态 GameObject/Transform/MeshFilter/MeshRenderer/TextMesh，要求新 Renderer 无阴影且不接收 3D 房间 bit 4 灯光。
+
+ProtectionVerifier_SelfCheck.json 是 7 个内存合成正反例：合法停旧根/加新根、精确渲染字段可过；未登记渲染变化、Collider变化、3D位移、伪造回执扩大权限、机关引用变化均被拒绝。该证据只验证离线脚本逻辑，不是 Unity 测试，也不代表美术可读性/玩法实测已通过。

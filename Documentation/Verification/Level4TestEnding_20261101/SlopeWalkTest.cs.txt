@@ -1,0 +1,17 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var motor=s.side;var visual=motor.GetComponent<MirrorOfLife.SideCharacterVisual>();var slope=motor.GetComponent<MirrorOfLife.ElderSlopeFootClearance>();
+motor.Teleport(new UnityEngine.Vector3(362.05f,.04f,40));s.State.CaneEquipped=true;motor.enabled=false;
+var frames=new System.Collections.Generic.List<object>();
+double begun=UnityEditor.EditorApplication.timeSinceStartup,last=begun;int lastFrame=-1;bool reverse=false;
+UnityEditor.EditorApplication.CallbackFunction step=null;
+step=()=>{
+ if(!UnityEditor.EditorApplication.isPlaying||motor==null){UnityEditor.EditorApplication.update-=step;return;}
+ if(lastFrame==UnityEngine.Time.frameCount)return;lastFrame=UnityEngine.Time.frameCount;
+ double now=UnityEditor.EditorApplication.timeSinceStartup;float dt=UnityEngine.Mathf.Min(.033f,(float)(now-last));last=now;
+ if(motor.transform.position.x>=364.70f)reverse=true;
+ if(frames.Count<1500)frames.Add(new{x=motor.transform.position.x,y=motor.transform.position.y,grounded=motor.Grounded,lift=slope.CurrentLift,slope=slope.HasSlopeSupport,direction=reverse?-1:1});
+ if((reverse&&motor.transform.position.x<362.10f)||now-begun>12){UnityEditor.EditorApplication.update-=step;motor.enabled=true;System.IO.File.WriteAllText("Documentation/Verification/Level4TestEnding_20261101/SlopeWalk_Result.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{reachedCrest=reverse,returnedToFlat=motor.transform.position.x<362.10f,frames=frames},Newtonsoft.Json.Formatting.Indented));return;}
+ motor.Tick(reverse?-1f:1f,false,dt);
+};
+UnityEditor.EditorApplication.update+=step;
+return "Slope walking test started";

@@ -1,0 +1,1486 @@
+{
+  "scene": "Level04",
+  "dirty": false,
+  "roots": [
+    "_Systems",
+    "_Room3D",
+    "_MirrorWorld",
+    "_Presentation",
+    "_Lighting"
+  ],
+  "volumes": [],
+  "cameras": [
+    {
+      "path": "_Room3D/Explorer_Room/Camera_Room",
+      "position": [
+        -0.03674984,
+        1.71499991,
+        -4.29999971
+      ],
+      "rotation": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.0,
+      "fov": 65.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":true,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":-1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/Camera_Side",
+      "position": [
+        366.0,
+        3.2,
+        20.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": true,
+      "orthoSize": 5.6,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":false,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/Camera_MirrorFeed",
+      "position": [
+        366.0,
+        3.2,
+        20.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": true,
+      "orthoSize": 5.6,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":false,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/MirrorTransition/Camera_Transition",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.0,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":true,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":-1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    }
+  ],
+  "floors": [
+    {
+      "path": "_Room3D/Floor",
+      "active": true,
+      "position": [
+        0.0,
+        -0.235,
+        0.0
+      ],
+      "scale": [
+        24.0,
+        0.5,
+        21.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            -12.0,
+            -0.485,
+            -10.5
+          ],
+          "max": [
+            12.0,
+            0.0150000006,
+            10.5
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Floor.mat",
+              "name": "M_Floor",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.139999956,
+                0.199999958,
+                0.24999997,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_0",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        0.5
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            0.3
+          ],
+          "max": [
+            0.03,
+            0.022,
+            0.7
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_1",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        1.95
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            1.75
+          ],
+          "max": [
+            0.03,
+            0.022,
+            2.15
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_2",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        3.4
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            3.2
+          ],
+          "max": [
+            0.03,
+            0.022,
+            3.60000014
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_3",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        4.85000038
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            4.65000057
+          ],
+          "max": [
+            0.03,
+            0.022,
+            5.05
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_4",
+      "active": true,
+      "position": [
+        0.0,
+        0.012,
+        6.3
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            6.10000038
+          ],
+          "max": [
+            0.03,
+            0.022,
+            6.5
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror",
+      "active": true,
+      "position": [
+        4.66325,
+        0.015,
+        -0.45
+      ],
+      "scale": [
+        1.40000021,
+        1.0,
+        1.00000024
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001",
+      "active": false,
+      "position": [
+        3.863251,
+        0.0150003433,
+        -5.749996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Arm.001",
+      "active": false,
+      "position": [
+        3.863251,
+        1.75000048,
+        -5.63499641
+      ],
+      "scale": [
+        0.999999464,
+        0.99999994,
+        0.9999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.841251,
+            1.72800064,
+            -5.749996
+          ],
+          "max": [
+            3.885251,
+            1.77200055,
+            -5.51999664
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Brass.mat",
+              "name": "ELDER_Brass",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7058823,
+                0.6039216,
+                0.356862724,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Base.001",
+      "active": false,
+      "position": [
+        3.863251,
+        0.0500006676,
+        -5.749996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.613251,
+            0.0150006562,
+            -5.999996
+          ],
+          "max": [
+            4.113251,
+            0.08500071,
+            -5.499996
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Walnut.mat",
+              "name": "ELDER_Walnut",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.3843137,
+                0.278431326,
+                0.199999958,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_BaseRing.001",
+      "active": false,
+      "position": [
+        3.863251,
+        0.09000063,
+        -5.749996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.748251,
+            0.08250067,
+            -5.86499643
+          ],
+          "max": [
+            3.978251,
+            0.0975007,
+            -5.634996
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Brass.mat",
+              "name": "ELDER_Brass",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7058823,
+                0.6039216,
+                0.356862724,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Diffuser.001",
+      "active": false,
+      "position": [
+        3.863251,
+        1.519,
+        -5.519996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.643251,
+            1.51700056,
+            -5.73999643
+          ],
+          "max": [
+            4.083251,
+            1.5210005,
+            -5.299996
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Lamp.mat",
+              "name": "ELDER_Lamp",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                1.0,
+                0.9411765,
+                0.7921569,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Shade.001",
+      "active": false,
+      "position": [
+        3.863251,
+        1.66500044,
+        -5.51999569
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.61825085,
+            1.52000058,
+            -5.764996
+          ],
+          "max": [
+            4.108251,
+            1.81000054,
+            -5.27499628
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Paper.mat",
+              "name": "ELDER_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9411765,
+                0.9137255,
+                0.8352941,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Stem.001",
+      "active": false,
+      "position": [
+        3.863251,
+        0.920000553,
+        -5.749996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.841251,
+            0.09000063,
+            -5.7719965
+          ],
+          "max": [
+            3.885251,
+            1.75000048,
+            -5.727996
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Brass.mat",
+              "name": "ELDER_Brass",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7058823,
+                0.6039216,
+                0.356862724,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TemplateShell.001/Floor_Fascia.001",
+      "active": false,
+      "position": [
+        -4.76837158E-07,
+        -0.179249987,
+        1.475215E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.202749,
+            -0.242250741,
+            -6.368246
+          ],
+          "max": [
+            5.202748,
+            -0.116249241,
+            6.368249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_HoneyOak.mat",
+              "name": "MOL_HoneyOak",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7547806,
+                0.6180314,
+                0.4492038,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TemplateShell.001/Floor_OakPlanks.001",
+      "active": false,
+      "position": [
+        -4.76837158E-07,
+        -0.000749998668,
+        1.4899997E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -4.904549,
+            -0.0480007231,
+            -6.11204624
+          ],
+          "max": [
+            4.904548,
+            0.0150007308,
+            6.112049
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_03.mat",
+              "name": "MOL_FloorOak_03",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7636256,
+                0.6491829,
+                0.516881,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_02.mat",
+              "name": "MOL_FloorOak_02",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.752228558,
+                0.639016151,
+                0.50638634,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_04.mat",
+              "name": "MOL_FloorOak_04",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7748048,
+                0.659148157,
+                0.5271127,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_01.mat",
+              "name": "MOL_FloorOak_01",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.740601659,
+                0.6286365,
+                0.495609641,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_00.mat",
+              "name": "MOL_FloorOak_00",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7287319,
+                0.6180314,
+                0.484529138,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model_ArchiveRev7/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TemplateShell.001/Floor_Substrate.001",
+      "active": false,
+      "position": [
+        -4.76837158E-07,
+        -0.14774999,
+        1.475215E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.181749,
+            -0.29475072,
+            -6.347246
+          ],
+          "max": [
+            5.181748,
+            -0.0007492602,
+            6.347249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_Walnut.mat",
+              "name": "MOL_Walnut",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.349190146,
+                0.282779247,
+                0.212097466,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001",
+      "active": true,
+      "position": [
+        3.863251,
+        0.0150003433,
+        -5.749996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Arm.001",
+      "active": true,
+      "position": [
+        3.863251,
+        1.75000048,
+        -5.63499641
+      ],
+      "scale": [
+        0.999999464,
+        0.99999994,
+        0.9999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.841251,
+            1.72800064,
+            -5.749996
+          ],
+          "max": [
+            3.885251,
+            1.77200055,
+            -5.51999664
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Brass.mat",
+              "name": "ELDER_Brass",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7058823,
+                0.6039216,
+                0.356862724,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Base.001",
+      "active": true,
+      "position": [
+        3.863251,
+        0.0500006676,
+        -5.749996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.613251,
+            0.0150006562,
+            -5.999996
+          ],
+          "max": [
+            4.113251,
+            0.08500071,
+            -5.499996
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Walnut.mat",
+              "name": "ELDER_Walnut",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.3843137,
+                0.278431326,
+                0.199999958,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_BaseRing.001",
+      "active": true,
+      "position": [
+        3.863251,
+        0.09000063,
+        -5.749996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.748251,
+            0.08250067,
+            -5.86499643
+          ],
+          "max": [
+            3.978251,
+            0.0975007,
+            -5.634996
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Brass.mat",
+              "name": "ELDER_Brass",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7058823,
+                0.6039216,
+                0.356862724,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Diffuser.001",
+      "active": true,
+      "position": [
+        3.863251,
+        1.519,
+        -5.519996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.643251,
+            1.51700056,
+            -5.73999643
+          ],
+          "max": [
+            4.083251,
+            1.5210005,
+            -5.299996
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Lamp.mat",
+              "name": "ELDER_Lamp",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                1.0,
+                0.9411765,
+                0.7921569,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Shade.001",
+      "active": true,
+      "position": [
+        3.863251,
+        1.66500044,
+        -5.51999569
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.61825085,
+            1.52000058,
+            -5.764996
+          ],
+          "max": [
+            4.108251,
+            1.81000054,
+            -5.27499628
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Paper.mat",
+              "name": "ELDER_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9411765,
+                0.9137255,
+                0.8352941,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_FloorLamp_Root.001/Elder_FloorLamp_Stem.001",
+      "active": true,
+      "position": [
+        3.863251,
+        0.920000553,
+        -5.749996
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.841251,
+            0.09000063,
+            -5.7719965
+          ],
+          "max": [
+            3.885251,
+            1.75000048,
+            -5.727996
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/ELDER_Brass.mat",
+              "name": "ELDER_Brass",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7058823,
+                0.6039216,
+                0.356862724,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TemplateShell.001/Floor_Fascia.001",
+      "active": true,
+      "position": [
+        -4.76837158E-07,
+        -0.179249987,
+        1.475215E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.202749,
+            -0.242250741,
+            -6.368246
+          ],
+          "max": [
+            5.202748,
+            -0.116249241,
+            6.368249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_HoneyOak.mat",
+              "name": "MOL_HoneyOak",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7547806,
+                0.6180314,
+                0.4492038,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TemplateShell.001/Floor_OakPlanks.001",
+      "active": true,
+      "position": [
+        -4.76837158E-07,
+        -0.000749998668,
+        1.4899997E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -4.904549,
+            -0.0480007231,
+            -6.11204624
+          ],
+          "max": [
+            4.904548,
+            0.0150007308,
+            6.112049
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_03.mat",
+              "name": "MOL_FloorOak_03",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7636256,
+                0.6491829,
+                0.516881,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_02.mat",
+              "name": "MOL_FloorOak_02",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.752228558,
+                0.639016151,
+                0.50638634,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_04.mat",
+              "name": "MOL_FloorOak_04",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7748048,
+                0.659148157,
+                0.5271127,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_01.mat",
+              "name": "MOL_FloorOak_01",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.740601659,
+                0.6286365,
+                0.495609641,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_FloorOak_00.mat",
+              "name": "MOL_FloorOak_00",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7287319,
+                0.6180314,
+                0.484529138,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TemplateShell.001/Floor_Substrate.001",
+      "active": true,
+      "position": [
+        -4.76837158E-07,
+        -0.14774999,
+        1.475215E-06
+      ],
+      "scale": [
+        1.04999971,
+        1.04999948,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.181749,
+            -0.29475072,
+            -6.347246
+          ],
+          "max": [
+            5.181748,
+            -0.0007492602,
+            6.347249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/Materials/MOL_Walnut.mat",
+              "name": "MOL_Walnut",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.349190146,
+                0.282779247,
+                0.212097466,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "path": "_Room3D/AgeTitle",
+      "text": "ELDER / LEVEL 04",
+      "active": true,
+      "position": [
+        -1.9,
+        4.85,
+        8.28
+      ]
+    },
+    {
+      "path": "_Room3D/DeskLabel",
+      "text": "",
+      "active": true,
+      "position": [
+        -8.0,
+        2.65,
+        4.55
+      ]
+    },
+    {
+      "path": "_Room3D/StateLabel",
+      "text": "",
+      "active": true,
+      "position": [
+        4.5,
+        2.65,
+        4.55
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror/MirrorLabel",
+      "text": "THE MIRROR / LEVEL 04 [ E ]",
+      "active": true,
+      "position": [
+        4.54325056,
+        4.415,
+        2.9100008
+      ]
+    },
+    {
+      "path": "_Room3D/ElderSupplies/ProjectionInstructions",
+      "text": "LONG BLOCKS / REAL MIRROR SHADOWS\nE / TAKE    CLICK / PLACE\nAIM / POSITION    Q Z / ROTATE",
+      "active": true,
+      "position": [
+        -6.0,
+        2.25,
+        2.1
+      ]
+    },
+    {
+      "path": "_Room3D/ElderSupplies/ElderSuppliesLabel",
+      "text": "THE BAT / WALKING SUPPORT\nTHE BOOK / ANNOTATIONS",
+      "active": true,
+      "position": [
+        4.3,
+        2.5,
+        2.1
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/ElderIntro",
+      "text": "ELDER YEARS",
+      "active": true,
+      "position": [
+        360.8,
+        6.0,
+        38.9
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/UpperProjectionHint",
+      "text": "PROJECT A PLATFORM",
+      "active": true,
+      "position": [
+        403.85,
+        -5.0,
+        38.9
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover/LighterLabel",
+      "text": "E / HAND OVER THE LIGHTER",
+      "active": true,
+      "position": [
+        400.3,
+        4.8,
+        38.9
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/LowerProjectionHint",
+      "text": "PROJECT PLATFORMS / CROSS THE OPEN GAPS",
+      "active": true,
+      "position": [
+        415.05,
+        -6.5,
+        38.9
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/MouseRampHint",
+      "text": "MOUSE / DRAG THE SLOPE",
+      "active": true,
+      "position": [
+        430.15,
+        4.85000038,
+        38.9
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/DoorHint",
+      "text": "E / USE THE BAT TO REACH THE DIAMOND",
+      "active": true,
+      "position": [
+        441.4,
+        6.9,
+        38.9
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderChapterEnd/EndLabel",
+      "text": "END\nE / COMPLETE THE ELDER CHAPTER",
+      "active": true,
+      "position": [
+        456.0,
+        3.3,
+        38.9
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "path": "_Room3D/_WarmAfternoonLighting/Sunlight_WestWindow",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -31.32675,
+        13.0455,
+        16.87875
+      ],
+      "rotation": [
+        20.5891628,
+        116.565063,
+        9.120285E-07
+      ],
+      "color": [
+        1.0,
+        0.91,
+        0.74,
+        1.0
+      ],
+      "intensity": 4200.0,
+      "range": 63.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_WarmAfternoonLighting/Daylight_WindowBounce",
+      "type": "Point",
+      "active": true,
+      "position": [
+        -3.4,
+        2.7,
+        3.2
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.97,
+        0.89,
+        1.0
+      ],
+      "intensity": 2.0,
+      "range": 11.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_WarmAfternoonLighting/WarmBounce_Room",
+      "type": "Point",
+      "active": true,
+      "position": [
+        0.1,
+        3.4,
+        0.2
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.96,
+        0.87,
+        1.0
+      ],
+      "intensity": 1.8,
+      "range": 13.5,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_WarmAfternoonLighting/WarmFill_TVConsole",
+      "type": "Point",
+      "active": true,
+      "position": [
+        -1.9,
+        2.45,
+        -2.75
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.92,
+        0.78,
+        1.0
+      ],
+      "intensity": 3.2,
+      "range": 5.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_WarmAfternoonLighting/WarmFill_ReadingArea",
+      "type": "Point",
+      "active": true,
+      "position": [
+        1.65,
+        2.6,
+        -3.6
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.92,
+        0.79,
+        1.0
+      ],
+      "intensity": 2.6,
+      "range": 5.0,
+      "mask": 1
+    },
+    {
+      "path": "_Lighting/Key_Directional",
+      "type": "Directional",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        48.0000038,
+        328.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 1.6,
+      "range": 10.0,
+      "mask": -1
+    }
+  ],
+  "sideRoot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "session": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.GameSession\",\"tuning\":{\"fileID\":11400000,\"guid\":\"8bedd88902932bb429e4672eabb6c239\",\"type\":2},\"startingAge\":3,\"initialInventory\":[\"baseball_bat\",\"lighter\",\"mouse\"],\"input\":{\"instanceID\":0},\"side\":{\"instanceID\":0},\"room\":{\"instanceID\":0},\"sideCamera\":{\"instanceID\":0},\"roomCamera\":{\"instanceID\":0},\"mirrorCamera\":{\"instanceID\":0},\"checkpoints\":{\"instanceID\":0},\"presentation\":{\"instanceID\":0},\"transition\":{\"instanceID\":0},\"projection\":{\"instanceID\":0},\"bubbles\":{\"instanceID\":0},\"sideInteractor\":{\"instanceID\":0},\"studentConsole\":{\"instanceID\":0},\"suitcase\":{\"instanceID\":0},\"weights\":{\"instanceID\":0},\"adultMouse\":{\"instanceID\":0},\"adultSuitcase\":{\"instanceID\":0},\"elderBookReader\":{\"instanceID\":0}}}",
+  "textMeshCount": 13
+}

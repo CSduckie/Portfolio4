@@ -1,0 +1,17 @@
+// Read-only fixed-view screenshot capture; restores and destroys temporary camera resources.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level04"||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Level04 Edit Mode required");
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+string output="E:/Portfolio4/Documentation/Verification/AllLevelsPresentation_20261031/Elder2D/Screenshots/";
+System.IO.Directory.CreateDirectory(output);bool dirty=scene.isDirty;
+var paths=new System.Collections.Generic.List<string>();
+float[] xs={366,383,400.5f,416,431.5f,451.5f};string[] names={"01_CommunityStart","02_ReadingWalls","03_HandoverPark","04_RiverIslands","05_MouseRamp","06_Homecoming"};
+for(int i=0;i<xs.Length;i++){
+ var go=new GameObject("__ElderTownReview");go.hideFlags=HideFlags.HideAndDontSave;var cam=go.AddComponent<Camera>();cam.CopyFrom(session.sideCamera);cam.enabled=false;
+ var data=go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();UnityEditor.EditorUtility.CopySerialized(session.sideCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(),data);data.volumeTrigger=go.transform;
+ go.transform.SetPositionAndRotation(new Vector3(xs[i],3.2f,20),Quaternion.identity);cam.targetTexture=null;cam.rect=new Rect(0,0,1,1);cam.aspect=16f/9f;cam.orthographic=true;cam.orthographicSize=5.6f;
+ var rt=new RenderTexture(1600,900,24,RenderTextureFormat.ARGB32);rt.Create();var previous=RenderTexture.active;Texture2D image=null;
+ try{UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(cam,new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest{destination=rt});RenderTexture.active=rt;image=new Texture2D(1600,900,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1600,900),0,0);image.Apply();string p=output+names[i]+".png";System.IO.File.WriteAllBytes(p,image.EncodeToPNG());paths.Add(p);}
+ finally{RenderTexture.active=previous;if(image!=null)UnityEngine.Object.DestroyImmediate(image);rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(go);}
+}
+if(scene.isDirty!=dirty)throw new System.Exception("Capture changed scene dirty state");return paths;

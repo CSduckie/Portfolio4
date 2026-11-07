@@ -1,0 +1,6 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.State.Acquire("baseball_bat");s.State.CaneEquipped=true;s.Notify();
+s.side.Teleport(new UnityEngine.Vector3(363.30f,1.15f,40));
+s.side.GetComponent<MirrorOfLife.SideCharacterVisual>().FaceWorldDirection(1);
+s.presentation.cameraRig.RequestSideSnap();
+return new{mode=s.State.Mode.ToString(),s.IsTransitioning,s.SideRunning,s.SideInputActive,player=s.side.transform.position.ToString()};

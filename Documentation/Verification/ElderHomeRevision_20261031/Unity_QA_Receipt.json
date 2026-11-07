@@ -1,0 +1,278 @@
+{
+  "scope": "Read-only active revision8 model, functional support and furniture size QA",
+  "scene": "Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity",
+  "sceneSaved": false,
+  "sceneDirtyBefore": true,
+  "maximumMeshBoundsErrorMetres": 5.20714048E-06,
+  "failedMeshes": [],
+  "projectionSupport": [
+    {
+      "block": "ProjectionBlock_Long",
+      "worldBoundsMin": {
+        "x": -4.432281,
+        "y": 0.815,
+        "z": -3.53264213
+      },
+      "worldBoundsMax": {
+        "x": -3.98228121,
+        "y": 0.935,
+        "z": -2.732642
+      },
+      "rays": [
+        {
+          "origin": {
+            "x": -4.207281,
+            "y": 1.2,
+            "z": -3.132642
+          },
+          "hit": true,
+          "supportY": 0.8150002,
+          "bottomGapMetres": -1.78813934E-07,
+          "passed": true
+        },
+        {
+          "origin": {
+            "x": -4.422281,
+            "y": 1.2,
+            "z": -3.52264214
+          },
+          "hit": true,
+          "supportY": 0.8150003,
+          "bottomGapMetres": -2.98023224E-07,
+          "passed": true
+        },
+        {
+          "origin": {
+            "x": -3.9922812,
+            "y": 1.2,
+            "z": -3.52264214
+          },
+          "hit": true,
+          "supportY": 0.8150003,
+          "bottomGapMetres": -2.98023224E-07,
+          "passed": true
+        },
+        {
+          "origin": {
+            "x": -4.422281,
+            "y": 1.2,
+            "z": -2.742642
+          },
+          "hit": true,
+          "supportY": 0.8150001,
+          "bottomGapMetres": -1.1920929E-07,
+          "passed": true
+        },
+        {
+          "origin": {
+            "x": -3.9922812,
+            "y": 1.2,
+            "z": -2.742642
+          },
+          "hit": true,
+          "supportY": 0.8150001,
+          "bottomGapMetres": -1.1920929E-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "block": "ProjectionBlock_Longer",
+      "worldBoundsMin": {
+        "x": -4.43228054,
+        "y": 0.815,
+        "z": -1.98264194
+      },
+      "worldBoundsMax": {
+        "x": -3.98228073,
+        "y": 0.935,
+        "z": -1.18264174
+      },
+      "rays": [
+        {
+          "origin": {
+            "x": -4.20728064,
+            "y": 1.2,
+            "z": -1.58264184
+          },
+          "hit": true,
+          "supportY": 0.814999938,
+          "bottomGapMetres": 5.96046448E-08,
+          "passed": true
+        },
+        {
+          "origin": {
+            "x": -4.42228031,
+            "y": 1.2,
+            "z": -1.972642
+          },
+          "hit": true,
+          "supportY": 0.814999938,
+          "bottomGapMetres": 5.96046448E-08,
+          "passed": true
+        },
+        {
+          "origin": {
+            "x": -3.99228072,
+            "y": 1.2,
+            "z": -1.972642
+          },
+          "hit": true,
+          "supportY": 0.814999938,
+          "bottomGapMetres": 5.96046448E-08,
+          "passed": true
+        },
+        {
+          "origin": {
+            "x": -4.42228031,
+            "y": 1.2,
+            "z": -1.19264174
+          },
+          "hit": true,
+          "supportY": 0.8149998,
+          "bottomGapMetres": 1.78813934E-07,
+          "passed": true
+        },
+        {
+          "origin": {
+            "x": -3.99228072,
+            "y": 1.2,
+            "z": -1.19264174
+          },
+          "hit": true,
+          "supportY": 0.8149998,
+          "bottomGapMetres": 1.78813934E-07,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "supportedProjectionBlocks": 2,
+  "cane": {
+    "minimumY": 0.0149999559,
+    "maximumWorldVertexError": 1.24894484E-07,
+    "vertices": 1908,
+    "enclosedVertices": 1908,
+    "minimumColliderMargin": 0.005999716,
+    "colliderGlobalObjectId": "GlobalObjectId_V1-2-c03003849aa7dd242b7f705a2110c9d7-572444254-0"
+  },
+  "furnitureDimensions": {
+    "teaTopSize": {
+      "x": 1.0999999,
+      "y": 0.0449996,
+      "z": 1.09999943
+    },
+    "teaTopY": 0.6350002,
+    "computerTopSize": {
+      "x": 2.90000057,
+      "y": 0.0487508774,
+      "z": 1.00000286
+    },
+    "computerTopY": 0.7949996
+  },
+  "checks": [
+    {
+      "name": "source_package_matches_import",
+      "passed": true,
+      "detail": "All four export files compared to integration inputSHA256"
+    },
+    {
+      "name": "archive_retained_inactive",
+      "passed": true,
+      "detail": "Old model remains in scene, inactive"
+    },
+    {
+      "name": "new_model_active_identity",
+      "passed": true,
+      "detail": "New model canonical identity"
+    },
+    {
+      "name": "new_prefab_reference",
+      "passed": true,
+      "detail": "Expected revision8 prefab source"
+    },
+    {
+      "name": "651_active_static_meshes",
+      "passed": true,
+      "detail": "Manifest=651, active visible=651"
+    },
+    {
+      "name": "all_static_mesh_bounds",
+      "passed": true,
+      "detail": "Worst 5.20714E-06m at Mirror_Oak_Rail.001; threshold <0.003m"
+    },
+    {
+      "name": "static_colliders",
+      "passed": true,
+      "detail": "170 MeshColliders plus 2 BoxColliders"
+    },
+    {
+      "name": "no_new_behaviors_or_animation",
+      "passed": true,
+      "detail": "New model is static only"
+    },
+    {
+      "name": "tv_support_top",
+      "passed": true,
+      "detail": "Actual cabinet mesh top=0.8150005"
+    },
+    {
+      "name": "support_ProjectionBlock_Long",
+      "passed": true,
+      "detail": "5 cabinet-only downward rays; block bottom=0.815, complete footprint=True"
+    },
+    {
+      "name": "support_ProjectionBlock_Longer",
+      "passed": true,
+      "detail": "5 cabinet-only downward rays; block bottom=0.815, complete footprint=True"
+    },
+    {
+      "name": "cane_ground_contact",
+      "passed": true,
+      "detail": "Actual cane bottom=0.01499996, ground=.015"
+    },
+    {
+      "name": "cane_world_mesh_alignment",
+      "passed": true,
+      "detail": "Maximum world vertex error=1.248945E-07"
+    },
+    {
+      "name": "original_cane_collider_contains_all",
+      "passed": true,
+      "detail": "Contains 1908/1908 world vertices, smallest root-space margin=0.005999716"
+    },
+    {
+      "name": "cane_padding",
+      "passed": true,
+      "detail": "Expected per-side padding=0.006"
+    },
+    {
+      "name": "cane_collider_identity",
+      "passed": true,
+      "detail": "Original BoxCollider GlobalObjectId preserved"
+    },
+    {
+      "name": "tea_table_dimensions",
+      "passed": true,
+      "detail": "Top diameter X/Z=1.1/1.099999, height=0.6350002"
+    },
+    {
+      "name": "computer_desk_dimensions",
+      "passed": true,
+      "detail": "Top X/Z=2.900001/1.000003, height=0.7949996"
+    },
+    {
+      "name": "read_only_scene_dirty_state",
+      "passed": true,
+      "detail": "Dirty state preserved"
+    },
+    {
+      "name": "read_only_saved_scene",
+      "passed": true,
+      "detail": "Saved scene bytes unchanged by QA"
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "sceneDirtyAfter": true
+}

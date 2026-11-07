@@ -1,0 +1,47 @@
+Level03 普通门比例＋背景加密：只读几何与验收建议
+2026-10-27；未操作 Unity/Blender，未修改 Assets，未运行测试。
+
+当前基准
+使用 AdultOfficeDetail_20261027/Before/Core_Baseline.json：2026-10-27T21:45:38.7865482Z，11935 条对象/组件，dirty=false，场景 SHA256 157fdab6fcf13fea3c8878d53385d99a3137abe2f5bc51ce01e7f9a05a4c1096。
+这份新基线比上轮 Synty Core_Saved 有 19 个原地形 Transform 变化。例如 Upper_Base_Right 的世界中心 X 已约 244.0706、宽约 24.440824；不能按旧路线报告恢复。以下五门/踏板数据来自本轮新基线，验收亦以此为准。
+
+结论
+采用主线程确定的方案合理：门叶视觉宽 .85、高 1.85；门叶实际阻挡厚度仍 X=.3、Z=2；原 BoxCollider 身份/引用/Transform 保留，只修改 center.y 和 size.y，使实际门叶从当地地面到地面+1.85。上方用可见静态墙/过梁及对应 .3×高度×2 碰撞填到原门顶。锁门控制只管原门叶 Renderer/Collider，固定上墙保持显示和实体。
+这比仅把整道高门缩短更能保持压力机关：直接从地面跳，脚底理论上升1.4；站 .25 高公文箱后约1.65，尚低于1.85；但鼠标积木/投影书可以作更高垫脚物，单纯短门会显著降低越门难度。不能保留原高 Collider 却只显示短门，造成上方空气墙；也不能只画上墙而没有碰撞，让玩家跳穿可见墙。
+
+角色、箱子及净空
+主线程实际核实：成人视觉高约1.35；CharacterController localHeight=1.6、父 YScale=.8，因此物理高1.28；radius=.25、skinWidth=.025。1.85 高开口比物理高多.57，站在 .25 高箱子上也有 .32 余量（视觉余量约.25）。这些是静态净空计算，仍需真实走路验证。
+Adult Profile：moveSpeed=4、jumpHeight=1.4、maxJumps=1；重力22。头部完全自由时跳跃顶点约 floor+2.68（物理）/2.75（视觉）。门下跳跃会顶过梁；SideMotor.cs:189 已在 CollisionFlags.Above 时清零向上速度，正常应可继续横向移动，不能预先改跳跃或碰撞逻辑。
+公文箱碰撞 1.4×.25×1.2；压力 sensor 1.2×.2×1.9（trigger），centerY=.1。五块板 requiredMass=2.5、latch=false、allowPlayer=false，装资料后箱质量3，均保持。
+特别禁止把门的实际 X 宽从.3一并扩大到.85：B/E 中心距仅1m，居中箱半宽.7，原门半宽.15，只有.15m间距；.85门半宽.425会侵入箱子.125m。改变实际宽度还会影响关门占用保护与测试的门后安全站位。
+
+五门原值（世界 Z=40；门 X / 板 X / 地面 Y / 原 Collider Y 范围）
+A：200.9 / 196.0 / 0.0 / 0..5.0；门根世界Y=2.5、scaleY=5。
+B：210.7 / 209.7 / 0.0 / -1.695..3.115；门根世界Y=.71、scaleY=4.81。现有拱顶底面Y约2，普通门顶1.85与拱顶之间只剩.15。
+C：237.3 / 235.6 / 0.0 / 0..5.0；门根世界Y=2.5、scaleY=5。
+D：249.7 / 248.2 / 3.7 / 3.7..8.2；门根世界Y=5.95、scaleY=4.5。
+E：290.2 / 289.2 / 4.9 / 4.9..9.4；门根世界Y=7.15、scaleY=4.5。
+所有原门 rotation=identity、scaleX=.3、scaleZ=2；Box sizeX/Z=1、centerZ=0。A 的 center.x=-0.00006103515625 为既有值，务必保留，不顺手归零。
+
+按当前门根计算的 local Collider 建议值（原节点不移动/缩放）
+A/C：center.y=-.315，size.y=.37；世界门叶中心Y=.925，顶1.85。
+B：center.y≈.044698545，size.y≈.384615385；世界中心Y=.925，顶1.85。
+D：center.y≈-.294444444，size.y≈.411111111；世界中心Y=4.625，顶5.55。
+E：center.y≈-.294444444，size.y≈.411111111；世界中心Y=5.825，顶6.75。
+固定上墙世界 Y：A/C=1.85..5（高3.15，中心3.425）；B=1.85..3.115（高1.265，中心2.4825）；D=5.55..8.2（高2.65，中心6.875）；E=6.75..9.4（高2.65，中心8.075）。正式验收应读取实际 float 序列化结果与回执，不将上述小数近似当作广泛数值容差。
+过梁 Collider 不要挂在 Door/Pressure 的脚本祖先下。ProjectedPlacementValidator.AllowsBookTerrainOverlap 只把“无脚本祖先”的普通静态 Collider 当作可重叠地形；放进 LockedDoor 子树会无意改变书本投影规则。建议五个过梁挂在本轮独立纯静态新增根，且明确标注为仅有的五个新增碰撞。
+
+测试影响与最小必要验证
+1. 先保留并运行主线程计划的8项既有路线回归。OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors 使用实际箱子流程、先跳后横走；新增低过梁可能截断向上速度，但不应阻止其走过1.85开口。ArchLuggageGalleryStepAndSectionDescentHaveRealPlayerClearance 对 B 门低顶最敏感。失败时先查实物开口/门框/箱子/头部相交，不能放宽测试掩盖卡住。
+2. 实际输入重点测 B/E：V取箱→移动到原板中央→放下→跳过箱子穿门→V收回→离开门体后正常关闭；站在门中收回时应继续由原 CanSetOpen 延迟关闭，不能夹人。A/C/D 做开关与穿行复核，确认上墙不随门叶一起消失。站箱能通过，关门时跳跃不可穿过上墙；不新增门框立柱碰撞缩短路线。
+3. 另有两项现存 AdultBookDoorSafetyPlayTests 把书/预览中心硬编码为 Door_E.x、Y=7。新门叶顶6.75，Y=7 已是固定上墙，原“与关门叶体重叠”的前提不再成立。若重跑，fixture应根据新实际门叶 bounds 选中心（例如floor+.9），继续断言真实书碰撞与门重叠、确认态延迟关门、预览不阻止关门；不可删除几何断言或扩大生产门体适应旧7f。这不是当前8项回归中的用例。
+4. 仅源码/几何推导不等于Play通过。记录门关闭/打开、顶梁跳跃、箱子居中与门后关闭截图；不得声称无传送完整通关。
+
+新基线审计规则（小范围增量，不复用上轮“所有新布景无Collider”的笼统条件）
+- 保留新 Before 原件；所有原 GO/Transform/Collider/Mono/refs/3D/镜头/书本/Runtime/Data/其他Scene/Settings 相等。
+- 唯一玩法几何例外：五个精确原 Door_A..E BoxCollider 的 center.y/size.y；componentID、flags、center.x/z、size.x/z、材质、层、门/踏板引用均保持。值取实际接入回执，逐字段前后核对。
+- 原门 MeshFilter/MeshRenderer 只接收明确回执中的外观网格/材质/阴影/启用字段；原 Renderer 身份和 LockedDoor.closedVisuals 引用不变。
+- 新背景、门上墙及装饰只允许在本轮明确新增静态根；仅五个指定 Header BoxCollider 为新增碰撞例外，需与可见墙几何对应，其他新装饰仍无 Collider/Light/Mono/Animator/Particle。
+- 原 _AdultOfficeSynty_Level03 的挂载 Transform 只追加该新子根；若密度调整要改已有美术节点，逐路径列 TRS/显示改动，不能整根豁免。原地形、机关、NPC根均不得因美术被搬动。
+- 源 Synty 资源保持字节不变；独立新增/修改的门网格与美术资产需要列精确路径，避免修改旧共享网格时影响其他场景。
+- final clean Capture 对比新 baseline，再核对当前磁盘 scene SHA；只检查当前增量，不恢复新baseline已存在的19个地形调整。

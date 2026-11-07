@@ -1,0 +1,23 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();if(!UnityEditor.EditorApplication.isPlaying||!s.RoomInputActive)throw new System.Exception("Room play required");
+s.room.enabled=false;
+var interactor=s.room.GetComponent<MirrorOfLife.RoomInteractor>();
+var props=UnityEngine.Object.FindObjectsByType<MirrorOfLife.LabInteractable>(UnityEngine.FindObjectsSortMode.None).Where(p=>p.gameObject.scene==s.gameObject.scene&&(p.ageMask&8)!=0).OrderBy(p=>p.name).ToArray();
+int index=0,phase=0;double until=0;var results=new System.Collections.Generic.List<object>();bool aimed=false;
+var directions=new[]{new UnityEngine.Vector3(0,.65f,1.6f),new UnityEngine.Vector3(0,.65f,-1.6f),new UnityEngine.Vector3(-1.6f,.65f,0),new UnityEngine.Vector3(1.6f,.65f,0),new UnityEngine.Vector3(-1,.8f,1),new UnityEngine.Vector3(1,.8f,-1)};
+UnityEditor.EditorApplication.CallbackFunction callback=null;
+callback=()=>{
+ if(!UnityEditor.EditorApplication.isPlaying||s==null){UnityEditor.EditorApplication.update-=callback;return;}
+ if(index>=props.Length){UnityEditor.EditorApplication.update-=callback;System.IO.File.WriteAllText("Documentation/Verification/Level4OutlineBoundary_20261101/RoomHighlights_Result.json",Newtonsoft.Json.JsonConvert.SerializeObject(results,Newtonsoft.Json.Formatting.Indented));return;}
+ var p=props[index];var h=p.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>();
+ if(phase==0){
+  var collider=p.GetComponentsInChildren<UnityEngine.Collider>().First(c=>c.enabled&&!c.isTrigger);var target=collider.bounds.center;aimed=false;
+  foreach(var offset in directions){var eye=target+offset;UnityEngine.RaycastHit hit;if(UnityEngine.Physics.Raycast(eye,(target-eye).normalized,out hit,offset.magnitude+.2f,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore)&&hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>()==p){s.room.view.SetPositionAndRotation(eye,UnityEngine.Quaternion.LookRotation(target-eye));s.presentation.cameraRig.SyncRoomView(true);aimed=true;break;}}
+  phase=1;until=UnityEditor.EditorApplication.timeSinceStartup+.55;return;
+ }
+ if(UnityEditor.EditorApplication.timeSinceStartup<until)return;
+ var selected=typeof(MirrorOfLife.RoomInteractor).GetField("focus",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(interactor) as MirrorOfLife.LabInteractable;
+ var parts=(System.Collections.ICollection)typeof(MirrorOfLife.ChildhoodRoomHighlight).GetField("parts",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(h);
+ results.Add(new{name=p.name,rayFound=aimed,actualFocused=selected!=null?selected.name:"",owns=h.OwnsHighlight,selected=h.IsSelected,meshes=parts.Count,otherSelections=props.Count(q=>q!=p&&q.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>().IsSelected)});
+ UnityEngine.ScreenCapture.CaptureScreenshot("Documentation/Verification/Level4OutlineBoundary_20261101/RoomOutline_"+index+".png");index++;phase=0;
+};UnityEditor.EditorApplication.update+=callback;
+return new{started=true,targets=props.Select(p=>p.name).ToArray()};

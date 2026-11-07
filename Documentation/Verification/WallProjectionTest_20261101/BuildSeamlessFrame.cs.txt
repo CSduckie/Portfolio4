@@ -1,0 +1,112 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1WallProjectionTestScene") throw new System.Exception("Only the copied test scene may be changed.");
+var room=scene.GetRootGameObjects().Single(g=>g.name=="_Room3D");
+var s=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var surface=s.presentation.mirrorSurfaceRenderer.transform;
+var frame=room.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name=="Mirror_WallMount.001");
+if(frame.Find("Seamless_Frame_Visual")!=null) throw new System.Exception("Seamless frame already exists.");
+var oldParts=frame.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.name.StartsWith("Mirror_Oak_")||r.name.StartsWith("Mirror_InnerBrass")).ToArray();
+if(oldParts.Length!=8) throw new System.Exception("Unexpected old frame structure.");
+var wood=oldParts.First(r=>r.name.StartsWith("Mirror_Oak_")).sharedMaterial;
+var brass=oldParts.First(r=>r.name.StartsWith("Mirror_InnerBrass")).sharedMaterial;
+var wall=room.GetComponentsInChildren<MirrorOfLife.MirrorFeedMonitor>(true).Single();
+var oldSurfacePosition=surface.position;
+var oldSurfaceSize=surface.lossyScale;
+var oldWallPosition=wall.transform.position;
+var oldWallSize=wall.transform.lossyScale;
+var woodBounds=oldParts.First(r=>r.name.StartsWith("Mirror_Oak_")).bounds;
+foreach(var r in oldParts.Where(r=>r.name.StartsWith("Mirror_Oak_"))) woodBounds.Encapsulate(r.bounds);
+float unit=frame.lossyScale.x;
+
+// Six connected contour loops form a closed, beveled annulus: no four-bar corner joins.
+System.Func<string,float[],UnityEngine.Mesh> build=(name,d)=>
+{
+    float ow=d[0],oh=d[1],iw=d[2],ih=d[3],front=d[4],back=d[5],bevel=d[6],outerRadius=d[7],innerRadius=d[8];
+    var contours=new [] {
+        new[]{ow,oh,outerRadius,back},
+        new[]{ow,oh,outerRadius,front+bevel},
+        new[]{ow-2*bevel,oh-2*bevel,UnityEngine.Mathf.Max(.0001f,outerRadius-bevel),front},
+        new[]{iw+2*bevel,ih+2*bevel,innerRadius+bevel,front},
+        new[]{iw,ih,innerRadius,front+bevel},
+        new[]{iw,ih,innerRadius,back}
+    };
+    const int segments=6;
+    int points=4*(segments+1);
+    var vertices=new System.Collections.Generic.List<UnityEngine.Vector3>();
+    var uv=new System.Collections.Generic.List<UnityEngine.Vector2>();
+    var triangles=new System.Collections.Generic.List<int>();
+    foreach(var contour in contours)
+    {
+        float halfW=contour[0]*.5f,halfH=contour[1]*.5f,r=contour[2];
+        for(int corner=0;corner<4;corner++)
+        {
+            float cx=(corner==0||corner==3?1:-1)*(halfW-r);
+            float cy=(corner<2?1:-1)*(halfH-r);
+            for(int j=0;j<=segments;j++)
+            {
+                float angle=(corner*90f+j*90f/segments)*UnityEngine.Mathf.Deg2Rad;
+                float x=cx+r*UnityEngine.Mathf.Cos(angle),y=cy+r*UnityEngine.Mathf.Sin(angle);
+                vertices.Add(new UnityEngine.Vector3(x,y,contour[3]));
+                uv.Add(new UnityEngine.Vector2(x/ow+.5f,y/oh+.5f));
+            }
+        }
+    }
+    for(int ring=0;ring<contours.Length;ring++)
+    {
+        int nextRing=(ring+1)%contours.Length;
+        for(int i=0;i<points;i++)
+        {
+            int j=(i+1)%points;
+            int a=ring*points+i,b=ring*points+j,c=nextRing*points+i,e=nextRing*points+j;
+            triangles.Add(a);triangles.Add(c);triangles.Add(b);
+            triangles.Add(b);triangles.Add(c);triangles.Add(e);
+        }
+    }
+    var mesh=new UnityEngine.Mesh{name=name};
+    mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);
+    mesh.RecalculateNormals();mesh.RecalculateBounds();
+    return mesh;
+};
+
+string folder="Assets/_MirrorOfLife/Art/Experiments/WallProjection/Meshes";
+System.IO.Directory.CreateDirectory(folder);
+UnityEditor.AssetDatabase.Refresh();
+var woodMesh=build("MirrorFrame_ContinuousWood",new[]{woodBounds.size.z/unit,woodBounds.size.y/unit,4.718f/unit,2.609f/unit,(woodBounds.min.x-surface.position.x)/unit,(woodBounds.max.x-surface.position.x)/unit,.007f/unit,.021f/unit,.002f/unit});
+var brassMesh=build("MirrorFrame_ContinuousBrass",new[]{4.724f/unit,2.615f/unit,4.7035f/unit,2.5895f/unit,-.022f/unit,-.005f/unit,.0015f/unit,.0035f/unit,.0001f/unit});
+UnityEditor.AssetDatabase.CreateAsset(woodMesh,folder+"/MirrorFrame_ContinuousWood.asset");
+UnityEditor.AssetDatabase.CreateAsset(brassMesh,folder+"/MirrorFrame_ContinuousBrass.asset");
+var prefabRoot=new UnityEngine.GameObject("PF_SeamlessMirrorFrame");
+var meshList=new[]{woodMesh,brassMesh};
+var materials=new[]{wood,brass};
+for(int i=0;i<2;i++)
+{
+    var go=new UnityEngine.GameObject(i==0?"Continuous_Wood_Frame":"Continuous_Brass_Trim");
+    go.transform.SetParent(prefabRoot.transform,false);
+    go.AddComponent<UnityEngine.MeshFilter>().sharedMesh=meshList[i];
+    var renderer=go.AddComponent<UnityEngine.MeshRenderer>();
+    renderer.sharedMaterial=materials[i];
+    renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
+    renderer.receiveShadows=true;
+}
+var prefab=UnityEditor.PrefabUtility.SaveAsPrefabAsset(prefabRoot,"Assets/_MirrorOfLife/Prefabs/Experiments/PF_SeamlessMirrorFrame.prefab");
+UnityEngine.Object.DestroyImmediate(prefabRoot);
+var instance=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,frame);
+instance.name="Seamless_Frame_Visual";
+instance.transform.SetPositionAndRotation(surface.position,surface.rotation);
+instance.transform.localScale=UnityEngine.Vector3.one;
+UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(instance.transform);
+foreach(var part in oldParts)
+{
+    UnityEditor.Undo.RecordObject(part,"Replace segmented mirror frame with continuous frame");
+    part.enabled=false;
+    UnityEditor.EditorUtility.SetDirty(part);
+    UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(part);
+}
+bool preserved=(surface.position-oldSurfacePosition).sqrMagnitude<.000001f&&(surface.lossyScale-oldSurfaceSize).sqrMagnitude<.000001f&&(wall.transform.position-oldWallPosition).sqrMagnitude<.000001f&&(wall.transform.lossyScale-oldWallSize).sqrMagnitude<.000001f;
+if(!preserved) throw new System.Exception("Surface or wall changed unexpectedly.");
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+UnityEditor.AssetDatabase.SaveAssets();
+UnityEditor.Selection.activeGameObject=instance;
+return new{scene=scene.path,disabledSegmentedParts=oldParts.Length,continuousMeshes=2,vertices=woodMesh.vertexCount+brassMesh.vertexCount,surfaceAndProjectionPreserved=preserved,outerSize=instance.GetComponentsInChildren<UnityEngine.Renderer>()[0].bounds.size.ToString("F5"),prefab=UnityEditor.AssetDatabase.GetAssetPath(prefab)};

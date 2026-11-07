@@ -1,0 +1,8 @@
+var type=System.AppDomain.CurrentDomain.GetAssemblies().SelectMany(x=>x.GetTypes()).First(t=>t.FullName=="MirrorOfLife.Tests.SideContactPlayTests");var fixture=System.Activator.CreateInstance(type);var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();s.enabled=false;s.side.enabled=false;s.room.enabled=false;
+var root=new GameObject("RampDiagnostic_OnlyInPlay");type.GetField("session",flags).SetValue(fixture,s);type.GetField("fixture",flags).SetValue(fixture,root);
+type.GetMethod("Box",flags).Invoke(fixture,new object[]{"Floor",new Vector3(0,-.5f,70),new Vector3(24,1,4)});
+type.GetMethod("CreateRamp",flags).Invoke(fixture,null);type.GetMethod("GrowTo",flags).Invoke(fixture,new object[]{MirrorOfLife.LifeAge.Student});
+s.side.Teleport(new Vector3(-.7f,.06f,70));var samples=new System.Collections.Generic.List<object>();float peak=0;
+for(int i=0;i<60;i++){s.side.Tick(1,false,.02f);peak=Mathf.Max(peak,s.side.transform.position.y);if(i==39||i==44||i==49||i==54||i==59)samples.Add(new{tick=i+1,x=s.side.transform.position.x,y=s.side.transform.position.y,grounded=s.side.Grounded,vertical=s.side.VerticalSpeed});}
+var result=new{speed=s.Profile.moveSpeed,peak=peak,samples=samples};System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/CharacterGrounding_20261031/RampDiagnostic.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

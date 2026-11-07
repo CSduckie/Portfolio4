@@ -1,0 +1,8 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level2WallProjectionTestScene") throw new System.Exception("Wrong scene.");
+UnityEngine.Application.runInBackground=false;
+var room=scene.GetRootGameObjects().Single(g=>g.name=="_Room3D");
+var wall=room.transform.Find("Mirror_WallProjection_Test");
+UnityEditor.Selection.activeGameObject=wall.gameObject;
+return new{scene=scene.path,saved=!scene.isDirty,loadedScenes=UnityEngine.SceneManagement.SceneManager.sceneCount};

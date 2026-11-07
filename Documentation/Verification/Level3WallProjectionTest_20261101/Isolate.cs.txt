@@ -1,0 +1,23 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var target=UnityEngine.SceneManagement.SceneManager.GetSceneByPath("Assets/_MirrorOfLife/Scenes/Tests/Level3WallProjectionTestScene.unity");
+if(!target.isLoaded) throw new System.Exception("Test scene not loaded.");
+var others=new System.Collections.Generic.List<UnityEngine.SceneManagement.Scene>();
+var backups=new System.Collections.Generic.List<string>();
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)
+{
+ var sc=UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
+ if(sc==target) continue;
+ if(sc.isDirty)
+ {
+   System.IO.Directory.CreateDirectory("Assets/_Recovery/SceneSnapshots");
+   UnityEditor.AssetDatabase.Refresh();
+   string path=UnityEditor.AssetDatabase.GenerateUniqueAssetPath("Assets/_Recovery/SceneSnapshots/"+sc.name+"_BeforeLevel3ProjectionTest.unity");
+   if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(sc,path,true)) throw new System.Exception("Failed to preserve unsaved scene.");
+   backups.Add(path);
+ }
+ others.Add(sc);
+}
+foreach(var other in others) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(other,true);
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(target);
+return new{active=target.name,loadedScenes=UnityEngine.SceneManagement.SceneManager.sceneCount,backups=backups};
+

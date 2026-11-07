@@ -1,0 +1,3 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var library=AssetDatabase.LoadAssetAtPath<MirrorOfLife.UiIconLibrary>("Assets/_MirrorOfLife/Resources/UI/DefaultUiIcons.asset");
+return new{scene=scene.name,dirty=scene.isDirty,playing=Application.isPlaying,compiling=EditorApplication.isCompiling,itemMappings=library.items.Length,controlMappings=library.controls.Length,missing=library.items.Concat(library.controls).Count(e=>e.sprite==null),background=Application.runInBackground};

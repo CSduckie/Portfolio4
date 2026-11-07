@@ -1,0 +1,29 @@
+// Optional strengthening for root review. Replaces ONLY the draft's OnTop method.
+// Does not change any placement coordinate, source asset, original scene object or artwork.
+// This fragment has NOT been installed or executed by the drafting agent.
+static Renderer OnTop(string source, Transform parent, Renderer support, float u, float v, float scale)
+{
+    Bounds b = support.bounds;
+    float x = Mathf.Lerp(b.min.x, b.max.x, u), z = Mathf.Lerp(b.min.z, b.max.z, v);
+    float y = SurfaceY(support, x, z);
+    var r = Put(source, parent, x, y + .004f, z, scale, 180,
+        AnchorPath(support.transform), "fixed tabletop prop with full footprint and four-corner triangle support");
+    Bounds p = r.bounds;
+    Need(p.min.x >= b.min.x + .001f && p.max.x <= b.max.x - .001f &&
+         p.min.z >= b.min.z + .001f && p.max.z <= b.max.z - .001f,
+         "Fixed tabletop prop extends beyond support bounds: " + r.name + " on " + support.name);
+    // Five samples: center was checked above; all four footprint corners must also
+    // meet an actual upward-facing support triangle at approximately the same height.
+    foreach (float px in new[] { p.min.x + .002f, p.max.x - .002f })
+        foreach (float pz in new[] { p.min.z + .002f, p.max.z - .002f })
+            Need(Mathf.Abs(SurfaceY(support, px, pz) - y) <= .016f,
+                "Fixed tabletop prop corner lacks coplanar support: " + r.name);
+    Bounds clearance = p;
+    clearance.Expand(new Vector3(.008f, -.002f, .008f));
+    foreach (var other in root.GetComponentsInChildren<MeshRenderer>(false)) {
+        if (other == r || other == support) continue;
+        Need(!other.bounds.Intersects(clearance),
+            "Fixed tabletop props overlap: " + r.name + " and " + other.name);
+    }
+    return r;
+}

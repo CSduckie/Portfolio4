@@ -1,0 +1,6 @@
+var sc=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(sc.name!="Level3WallProjectionTestScene") throw new System.Exception("Wrong scene.");
+var room=sc.GetRootGameObjects().Single(g=>g.name=="_Room3D");
+var s=sc.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var frame=room.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name=="Mirror_WallMount.001");
+return new{playing=UnityEditor.EditorApplication.isPlaying,dirty=sc.isDirty,surface=s.presentation.mirrorSurfaceRenderer.transform.position.ToString("F4"),floorParent=s.projection.mirrorSurface.parent.name,frameParts=frame.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.enabled).Select(r=>new{name=r.name,min=r.bounds.min.ToString("F4"),max=r.bounds.max.ToString("F4"),material=UnityEditor.AssetDatabase.GetAssetPath(r.sharedMaterial)}).ToArray(),floor=room.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.name=="Floor"||r.name.ToLowerInvariant().Contains("rug")).Select(r=>new{name=r.name,min=r.bounds.min.ToString("F4"),max=r.bounds.max.ToString("F4")}).ToArray(),wall=room.transform.Find("Mirror_WallProjection_Test").position.ToString("F4")};

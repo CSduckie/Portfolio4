@@ -1,0 +1,30 @@
+var prefix="WarmV3";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1TestScene") throw new System.InvalidOperationException("Wrong scene");
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var output="E:/Portfolio4/Documentation/Verification/ChildhoodWarmDaylight_20261028/Screenshots/";
+System.IO.Directory.CreateDirectory(output);
+var paths=new System.Collections.Generic.List<string>();
+System.Action<Camera,string,Vector3,Vector3> capture=(source,label,position,target)=>{
+ var g=new GameObject("__WarmDaylight_Capture"); g.hideFlags=HideFlags.HideAndDontSave;
+ var cam=g.AddComponent<Camera>(); cam.CopyFrom(source); cam.enabled=false;
+ var data=g.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+ UnityEditor.EditorUtility.CopySerialized(source.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(),data);
+ data.volumeTrigger=g.transform;
+ g.transform.SetPositionAndRotation(position,Quaternion.LookRotation(target-position));
+ cam.targetTexture=null; cam.rect=new Rect(0,0,1,1); cam.aspect=16f/9f;
+ var rt=new RenderTexture(1600,900,24,RenderTextureFormat.ARGB32);rt.Create();
+ var previous=RenderTexture.active; Texture2D tex=null;
+ try {
+  UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(cam,new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest{destination=rt});
+  RenderTexture.active=rt;tex=new Texture2D(1600,900,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1600,900),0,0);tex.Apply();
+  var path=output+prefix+"_"+label+".png";System.IO.File.WriteAllBytes(path,tex.EncodeToPNG());paths.Add(path);
+ }finally{RenderTexture.active=previous;if(tex!=null)UnityEngine.Object.DestroyImmediate(tex);rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(g);}
+};
+capture(session.roomCamera,"Overview",new Vector3(3.4f,1.75f,-3.6f),new Vector3(-2.3f,1.4f,3.2f));
+capture(session.roomCamera,"Window",new Vector3(1.8f,1.7f,1f),new Vector3(-4.3f,1.45f,3.4f));
+capture(session.roomCamera,"Desk",new Vector3(-1.5f,1.7f,1f),new Vector3(3.3f,1.25f,4.8f));
+capture(session.roomCamera,"Mirror",new Vector3(-2.5f,1.7f,-2.7f),new Vector3(4.2f,1.5f,-1.6f));
+capture(session.sideCamera,"Side",session.sideCamera.transform.position,session.sideCamera.transform.position+session.sideCamera.transform.forward);
+return new{captures=paths,dirty=scene.isDirty};
+

@@ -1,0 +1,10 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(UnityEditor.EditorApplication.isPlaying||scene.name!="Level4WallProjectionTestScene")throw new System.Exception("Wrong edit scene");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var c=s.side.GetComponent<MirrorOfLife.ElderSlopeFootClearance>();
+c.minimumFootBoneWeight=.25f;c.shoeEdgeHeight=.25f;c.soleClearance=.02f;c.maximumLift=.24f;c.liftSmoothTime=.003f;c.settleSmoothTime=.025f;
+var transforms=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Transform>(true)).ToArray();
+int layer=transforms.Single(t=>t.name=="Lower_FinalGround").gameObject.layer;
+var route=transforms.Single(t=>t.name=="03_MemorialWalk");foreach(var t in route.GetComponentsInChildren<UnityEngine.Transform>(true))t.gameObject.layer=layer;
+string path="Assets/_MirrorOfLife/Prefabs/Experiments/Level4Ending/Memorial_Gravestone.prefab";
+var prefab=UnityEditor.PrefabUtility.LoadPrefabContents(path);try{foreach(var t in prefab.GetComponentsInChildren<UnityEngine.Transform>(true))t.gameObject.layer=layer;UnityEditor.PrefabUtility.SaveAsPrefabAsset(prefab,path);}finally{UnityEditor.PrefabUtility.UnloadPrefabContents(prefab);}
+UnityEditor.EditorUtility.SetDirty(c);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);UnityEditor.AssetDatabase.SaveAssets();
+return new{saved=!scene.isDirty,memorialLayer=layer,layerName=UnityEngine.LayerMask.LayerToName(layer),c.minimumFootBoneWeight,c.shoeEdgeHeight,c.soleClearance,c.maximumLift,c.liftSmoothTime,c.settleSmoothTime};

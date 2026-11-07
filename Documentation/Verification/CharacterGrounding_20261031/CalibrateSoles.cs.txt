@@ -1,0 +1,13 @@
+if(!Application.isPlaying)throw new System.Exception("Play required");Application.runInBackground=true;
+string[] scenes={"Level1TestScene","Level02","Level03","Level04"};int index=-1,phase=0;double next=0;var rows=new System.Collections.Generic.List<object>();
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{try{
+ if(!EditorApplication.isPlaying){EditorApplication.update-=tick;return;}double now=EditorApplication.timeSinceStartup;if(now<next)return;
+ if(phase==0){index++;if(index>=scenes.Length){EditorApplication.update-=tick;System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/CharacterGrounding_20261031/SoleCalibration.json",Newtonsoft.Json.JsonConvert.SerializeObject(rows,Newtonsoft.Json.Formatting.Indented));return;}MirrorOfLife.StageTransfer.Clear();UnityEngine.SceneManagement.SceneManager.LoadScene(scenes[index]);phase=1;next=now+.7;return;}
+ var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();if(s==null||!s.HasStarted){next=now+.3;return;}
+ if(phase==1){s.enabled=s.side.enabled=s.room.enabled=false;if(s.sideInteractor!=null)s.sideInteractor.enabled=false;if(s.checkpoints.interactor!=null)s.checkpoints.interactor.enabled=false;s.CompleteTransition(MirrorOfLife.WorldMode.Side);for(int i=0;i<30;i++)s.side.Tick(0,false,.02f);phase=2;next=now+.8;return;}
+ var v=s.side.GetComponent<MirrorOfLife.SideCharacterVisual>();var a=v.animator;float minY=float.PositiveInfinity;foreach(var r in a.GetComponentsInChildren<SkinnedMeshRenderer>()){if(!r.enabled)continue;var mesh=new Mesh();r.BakeMesh(mesh);foreach(var p in mesh.vertices)minY=Mathf.Min(minY,r.transform.TransformPoint(p).y);UnityEngine.Object.DestroyImmediate(mesh);}
+ RaycastHit hit;bool found=Physics.Raycast(s.side.transform.position+Vector3.up*.15f,Vector3.down,out hit,.5f,s.side.groundMask,QueryTriggerInteraction.Ignore);
+ rows.Add(new{scene=scenes[index],visual=v.facingRoot.name,rootY=s.side.transform.position.y,visualY=v.facingRoot.position.y,sole=minY,soleAboveVisualRoot=minY-v.facingRoot.position.y,gap=found?minY-hit.point.y:float.NaN,grounded=s.side.Grounded});phase=0;
+ }catch(System.Exception e){EditorApplication.update-=tick;System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/CharacterGrounding_20261031/CalibrationError.txt",e.ToString());}};
+EditorApplication.update+=tick;return "Calibrating four existing animated models";

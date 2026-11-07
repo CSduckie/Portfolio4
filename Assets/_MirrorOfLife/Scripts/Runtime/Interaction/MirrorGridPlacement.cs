@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 namespace MirrorOfLife
@@ -29,7 +28,7 @@ namespace MirrorOfLife
         private float nextRepeat;
         private bool roomEnabled, sideEnabled, roomAudio, sideAudio;
         private GameObject gridRoot;
-        private readonly Dictionary<Renderer,Color> originalPreviewColors=new Dictionary<Renderer,Color>();
+        private ProjectedPlatform invalidPreview;
         private Transform Surface { get { return session.projection.mirrorSurface; } }
         private float Size { get { return Mathf.Max(.05f,cellSize); } }
         public Rect WorldRect
@@ -236,17 +235,10 @@ namespace MirrorOfLife
             if(prop==null || session.projection==null) return;
             bool valid=CanConfirm();
             var block=prop.GetComponent<CarryableBlock>();
-            if(block==null) return;
-            var preview=session.projection.GetPreview(block.blockId);
-            if(preview==null) return;
-            var renderer=preview.GetComponent<Renderer>();
-            if(renderer==null) return;
-            if(!originalPreviewColors.ContainsKey(renderer))
-                originalPreviewColors[renderer]=renderer.sharedMaterial!=null && renderer.sharedMaterial.HasProperty("_BaseColor")
-                    ? renderer.sharedMaterial.GetColor("_BaseColor") : Color.white;
-            var properties=new MaterialPropertyBlock(); renderer.GetPropertyBlock(properties);
-            properties.SetColor("_BaseColor",valid ? originalPreviewColors[renderer] : new Color(1f,.22f,.2f,.8f));
-            renderer.SetPropertyBlock(properties);
+            var next = !valid && block != null ? session.projection.GetPreview(block.blockId) : null;
+            if (invalidPreview != null && invalidPreview != next) invalidPreview.SetInvalidPlacement(false);
+            invalidPreview = next;
+            if (invalidPreview != null) invalidPreview.SetInvalidPlacement(true);
         }
         private void DrawGrid()
         {
@@ -276,13 +268,8 @@ namespace MirrorOfLife
             bool active=IsActive; IsActive=false; prop=null; repeatDirection=Vector2Int.zero;
             if(session!=null && session.transition!=null) session.transition.CancelPlacement(this);
             if(gridRoot!=null) { gridRoot.SetActive(false); Destroy(gridRoot); gridRoot=null; }
-            foreach(var entry in originalPreviewColors)
-            {
-                if(entry.Key==null) continue;
-                var properties=new MaterialPropertyBlock(); entry.Key.GetPropertyBlock(properties);
-                properties.SetColor("_BaseColor",entry.Value); entry.Key.SetPropertyBlock(properties);
-            }
-            originalPreviewColors.Clear();
+            if (invalidPreview != null) invalidPreview.SetInvalidPlacement(false);
+            invalidPreview = null;
             if(!active || session==null || session.State==null) return;
             stoppedFrame=Time.frameCount;
             if(session.State.Mode==WorldMode.Room && !session.IsTransitioning)

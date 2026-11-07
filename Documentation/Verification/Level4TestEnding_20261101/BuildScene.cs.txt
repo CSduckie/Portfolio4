@@ -1,0 +1,94 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlaying || scene.name!="Level4WallProjectionTestScene") throw new System.Exception("Wrong edit scene");
+var roots=scene.GetRootGameObjects();
+var s=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var world=roots.Single(g=>g.name=="_MirrorWorld").transform;
+var all=world.GetComponentsInChildren<UnityEngine.Transform>(true);
+System.Func<string,UnityEngine.Transform> find=n=>all.Single(t=>t.name==n);
+string assets="Assets/_MirrorOfLife/Art/Experiments/Level4Ending";
+foreach(string dir in new[]{assets+"/Materials",assets+"/Meshes","Assets/_MirrorOfLife/Prefabs/Experiments/Level4Ending"}) System.IO.Directory.CreateDirectory(dir);
+UnityEditor.AssetDatabase.Refresh();
+System.Func<string,UnityEngine.Color,UnityEngine.Material> material=(name,color)=>{
+ string path=assets+"/Materials/"+name+".mat";
+ var m=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(path);
+ if(m==null){m=new UnityEngine.Material(UnityEngine.Shader.Find("Universal Render Pipeline/Unlit"));UnityEditor.AssetDatabase.CreateAsset(m,path);}
+ m.SetColor("_BaseColor",color);UnityEditor.EditorUtility.SetDirty(m);return m;
+};
+var red=material("M_MemorialGate_Red",new UnityEngine.Color(.70f,.09f,.09f));
+var door=find("ElderFinalDoor").GetComponent<MirrorOfLife.LockedDoor>();
+door.GetComponent<UnityEngine.Renderer>().sharedMaterial=red;
+var bat=s.GetComponent<MirrorOfLife.BatController>();
+bat.strikeKey=UnityEngine.InputSystem.Key.None;
+var original=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>("Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Brick.mat");
+string fadePath=assets+"/Materials/M_HiddenRoute_FadingBrick.mat";
+var fade=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(fadePath);
+if(fade==null){fade=new UnityEngine.Material(original);UnityEditor.AssetDatabase.CreateAsset(fade,fadePath);}
+fade.shader=UnityEngine.Shader.Find("MirrorOfLife/Experiments/Level4Ending/ChildTownPaletteFade");
+if(fade.shader==null)throw new System.Exception("Fade shader missing");
+UnityEditor.EditorUtility.SetDirty(fade);
+int blockers=0;
+foreach(var t in all.Where(t=>t.name.StartsWith("UnreadPassageBlocker"))){t.GetComponent<UnityEngine.Renderer>().sharedMaterial=fade;blockers++;}
+var stage=find("Level04_Elder");
+var prior=stage.Find("03_MemorialWalk");if(prior!=null)throw new System.Exception("Already built");
+var route=new UnityEngine.GameObject("03_MemorialWalk");route.transform.SetParent(stage,false);route.transform.localPosition=UnityEngine.Vector3.zero;
+float start=459.45f,length=14f,center=start+length*.5f;
+foreach(string n in new[]{"Lower_FinalGround","Lower_FinalGround_Coping","Lower_FinalGround_BrickFoundation","Lower_FinalGround_RearPavement","Lower_FinalGround_GardenEdge"}){
+ var source=find(n);var clone=UnityEngine.Object.Instantiate(source.gameObject,route.transform);clone.name=n.Replace("Lower_FinalGround","MemorialWalk");
+ var p=source.position;p.x=center;clone.transform.position=p;clone.transform.rotation=source.rotation;
+ var scale=source.lossyScale;scale.x=length;clone.transform.localScale=scale;
+ foreach(var r in clone.GetComponentsInChildren<UnityEngine.Renderer>(true)){r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;}
+}
+var dress=new UnityEngine.GameObject("MemorialGarden");dress.transform.SetParent(route.transform,false);
+string[] sourceNames={"Home_Bench","Home_Fence","FinalStreet_Tree","FlowerBed_22","GardenBush_22","FlowerBed_20"};
+UnityEngine.Vector3[] poses={new UnityEngine.Vector3(463f,0,42.9f),new UnityEngine.Vector3(466f,0,43.74f),new UnityEngine.Vector3(472f,0,47.94f),new UnityEngine.Vector3(469.3f,0,41.2f),new UnityEngine.Vector3(471.8f,0,43.3f),new UnityEngine.Vector3(461.4f,0,43.56f)};
+for(int i=0;i<sourceNames.Length;i++){
+ var source=find(sourceNames[i]);var clone=UnityEngine.Object.Instantiate(source.gameObject,dress.transform);clone.name="Memorial_"+sourceNames[i];
+ var p=poses[i];p.y=source.position.y;clone.transform.position=p;clone.transform.rotation=source.rotation;clone.transform.localScale=source.lossyScale;
+ foreach(var c in clone.GetComponentsInChildren<UnityEngine.Collider>(true))UnityEngine.Object.DestroyImmediate(c);
+}
+var stoneFront=material("M_Gravestone_Face",new UnityEngine.Color(.50f,.52f,.48f));
+var stoneEdge=material("M_Gravestone_Bevel",new UnityEngine.Color(.66f,.67f,.60f));
+var stoneSide=material("M_Gravestone_Sides",new UnityEngine.Color(.35f,.39f,.37f));
+var inset=material("M_Gravestone_Inscription",new UnityEngine.Color(.27f,.31f,.29f));
+var profile=new System.Collections.Generic.List<UnityEngine.Vector2>();
+profile.Add(new UnityEngine.Vector2(-.48f,.10f));profile.Add(new UnityEngine.Vector2(.48f,.10f));
+for(int i=0;i<=16;i++){float a=UnityEngine.Mathf.PI*i/16f;profile.Add(new UnityEngine.Vector2(UnityEngine.Mathf.Cos(a)*.48f,1.08f+UnityEngine.Mathf.Sin(a)*.42f));}
+int count=profile.Count;
+var vertices=new System.Collections.Generic.List<UnityEngine.Vector3>();
+for(int ring=0;ring<4;ring++){
+ float z=ring==0?-.19f:ring==1?-.13f:ring==2?.13f:.19f;float shrink=(ring==0||ring==3)?.925f:1f;
+ foreach(var p in profile)vertices.Add(new UnityEngine.Vector3(p.x*shrink,(p.y-.8f)*shrink+.8f,z));
+}
+vertices.Add(new UnityEngine.Vector3(0,.8f,-.19f));vertices.Add(new UnityEngine.Vector3(0,.8f,.19f));
+var faces=new System.Collections.Generic.List<int>();var bevel=new System.Collections.Generic.List<int>();var sides=new System.Collections.Generic.List<int>();
+for(int i=0;i<count;i++){
+ int j=(i+1)%count;faces.AddRange(new[]{4*count,j,i,4*count+1,3*count+i,3*count+j});
+ for(int ring=0;ring<3;ring++){int a=ring*count+i,b=ring*count+j,c=(ring+1)*count+i,d=(ring+1)*count+j;var list=ring==1?sides:bevel;list.AddRange(new[]{a,b,c,b,d,c});}
+}
+string meshPath=assets+"/Meshes/Mesh_RoundedMemorialStone.asset";
+var mesh=new UnityEngine.Mesh();mesh.name="RoundedMemorialStone";mesh.SetVertices(vertices);mesh.subMeshCount=3;mesh.SetTriangles(faces,0);mesh.SetTriangles(bevel,1);mesh.SetTriangles(sides,2);mesh.RecalculateNormals();mesh.RecalculateBounds();
+UnityEditor.AssetDatabase.CreateAsset(mesh,meshPath);
+var memorial=new UnityEngine.GameObject("Memorial_Gravestone");
+var slab=new UnityEngine.GameObject("RoundedStone");slab.transform.SetParent(memorial.transform,false);slab.AddComponent<UnityEngine.MeshFilter>().sharedMesh=mesh;
+var slabRenderer=slab.AddComponent<UnityEngine.MeshRenderer>();slabRenderer.sharedMaterials=new[]{stoneFront,stoneEdge,stoneSide};
+System.Func<string,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Material,UnityEngine.GameObject> cube=(n,p,scale,mat)=>{
+ var g=UnityEngine.GameObject.CreatePrimitive(UnityEngine.PrimitiveType.Cube);g.name=n;g.transform.SetParent(memorial.transform,false);g.transform.localPosition=p;g.transform.localScale=scale;UnityEngine.Object.DestroyImmediate(g.GetComponent<UnityEngine.Collider>());g.GetComponent<UnityEngine.Renderer>().sharedMaterial=mat;return g;
+};
+cube("Footing",new UnityEngine.Vector3(0,.055f,0),new UnityEngine.Vector3(1.35f,.11f,.70f),stoneSide);
+cube("Pedestal",new UnityEngine.Vector3(0,.14f,0),new UnityEngine.Vector3(1.16f,.12f,.55f),stoneEdge);
+cube("InsetTablet",new UnityEngine.Vector3(0,.77f,-.20f),new UnityEngine.Vector3(.63f,.61f,.025f),stoneSide);
+cube("InnerTablet",new UnityEngine.Vector3(0,.77f,-.218f),new UnityEngine.Vector3(.57f,.55f,.018f),stoneFront);
+for(int i=0;i<3;i++)cube("EngravedLine_"+i,new UnityEngine.Vector3(0,.85f-i*.095f,-.230f),new UnityEngine.Vector3(i==0?.30f:.22f,.012f,.008f),inset);
+var medallion=UnityEngine.GameObject.CreatePrimitive(UnityEngine.PrimitiveType.Cylinder);medallion.name="MemoryMedallion";medallion.transform.SetParent(memorial.transform,false);medallion.transform.localPosition=new UnityEngine.Vector3(0,1.22f,-.192f);medallion.transform.localRotation=UnityEngine.Quaternion.Euler(90,0,0);medallion.transform.localScale=new UnityEngine.Vector3(.17f,.009f,.17f);UnityEngine.Object.DestroyImmediate(medallion.GetComponent<UnityEngine.Collider>());medallion.GetComponent<UnityEngine.Renderer>().sharedMaterial=stoneEdge;
+var interaction=new UnityEngine.GameObject("InteractionPoint");interaction.transform.SetParent(memorial.transform,false);interaction.transform.localPosition=new UnityEngine.Vector3(0,.65f,-.4f);
+var ending=memorial.AddComponent<MirrorOfLife.ElderMemorialEnding>();ending.interactionPoint=interaction.transform;ending.interactionRadius=1.6f;
+foreach(var r in memorial.GetComponentsInChildren<UnityEngine.Renderer>()){r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;}
+var prefab=UnityEditor.PrefabUtility.SaveAsPrefabAsset(memorial,"Assets/_MirrorOfLife/Prefabs/Experiments/Level4Ending/Memorial_Gravestone.prefab");UnityEngine.Object.DestroyImmediate(memorial);
+memorial=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,scene);memorial.transform.SetParent(route.transform,true);memorial.transform.position=new UnityEngine.Vector3(470.5f,0,40.65f);
+ending=memorial.GetComponent<MirrorOfLife.ElderMemorialEnding>();ending.session=s;
+var old=find("ElderChapterEnd").GetComponent<MirrorOfLife.ElderLevelGoal>();old.enabled=false;
+if(s.sideInteractor.targets!=null && s.sideInteractor.targets.Length>0)s.sideInteractor.targets=s.sideInteractor.targets.Where(t=>t!=old).Concat(new MirrorOfLife.SideInteractable[]{ending}).ToArray();
+s.presentation.levelMaxX=473.45f;
+foreach(var b in roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.ChildTownCameraBounds>(true)))b.horizontalBounds=new UnityEngine.Vector2(b.horizontalBounds.x,473.45f);
+UnityEditor.EditorUtility.SetDirty(s.presentation);UnityEditor.EditorUtility.SetDirty(bat);UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+return new{scene=scene.name,blockers=blockers,gate=door.name,gateMaterial=red.name,strikeKey=bat.strikeKey.ToString(),extension=new[]{start,start+length},memorial=memorial.transform.position.ToString(),oldGoalDisabled=!old.enabled,targets=s.sideInteractor.targets.Length};

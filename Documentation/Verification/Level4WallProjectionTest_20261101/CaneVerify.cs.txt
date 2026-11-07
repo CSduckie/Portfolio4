@@ -1,0 +1,9 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var cane=s.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.ElderCaneController>(true)).Single(c=>c.isActiveAndEnabled);
+bool before=cane.IsEquipped;
+bool first=cane.TryToggle(s.checkpoints.interactor);
+bool changed=cane.IsEquipped!=before;
+bool second=cane.TryToggle(s.checkpoints.interactor);
+var report=new{toggled=first&&changed,restored=second&&cane.IsEquipped==before};
+System.IO.File.WriteAllText("Documentation/Verification/Level4WallProjectionTest_20261101/CaneAcceptance.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

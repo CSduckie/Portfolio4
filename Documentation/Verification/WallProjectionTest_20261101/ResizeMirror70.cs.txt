@@ -1,0 +1,45 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1WallProjectionTestScene") throw new System.Exception("Only the projection test scene may be changed.");
+var roots=scene.GetRootGameObjects();
+var s=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var room=roots.Single(g=>g.name=="_Room3D");
+var surface=s.presentation.mirrorSurfaceRenderer.transform;
+var frame=room.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name=="Mirror_WallMount.001");
+var wall=room.GetComponentsInChildren<MirrorOfLife.MirrorFeedMonitor>(true).Single();
+var wallPosition=wall.transform.position;
+var wallSize=wall.transform.lossyScale;
+var oldSize=surface.lossyScale;
+float ratio=4.704f/oldSize.x;
+float oldCalibration=oldSize.y*s.presentation.projectionWorldScale;
+float oldBlockMagnification=s.projection.blockGeometryScale*s.presentation.projectionWorldScale;
+var renderers=frame.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.enabled&&r.gameObject.activeInHierarchy).ToArray();
+var bounds=renderers[0].bounds;
+foreach(var r in renderers) bounds.Encapsulate(r.bounds);
+var pivot=new UnityEngine.Vector3(surface.position.x,bounds.min.y,surface.position.z);
+var prop=surface.GetComponent<MirrorOfLife.LabInteractable>();
+var changed=new UnityEngine.Object[]{surface,frame,prop,s.presentation,s.projection};
+UnityEditor.Undo.RecordObjects(changed,"Set test mirror to 70 percent of original size");
+surface.position=pivot+(surface.position-pivot)*ratio;
+surface.localScale*=ratio;
+frame.position=pivot+(frame.position-pivot)*ratio;
+frame.localScale*=ratio;
+prop.homePosition=surface.position;
+s.presentation.projectionWorldScale/=ratio;
+s.projection.blockGeometryScale*=ratio;
+wall.Refresh();
+foreach(var obj in changed)
+{
+ UnityEditor.EditorUtility.SetDirty(obj);
+ UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(obj);
+}
+bool framingPreserved=UnityEngine.Mathf.Abs(surface.lossyScale.y*s.presentation.projectionWorldScale-oldCalibration)<.00002f;
+bool blocksPreserved=UnityEngine.Mathf.Abs(s.projection.blockGeometryScale*s.presentation.projectionWorldScale-oldBlockMagnification)<.00002f;
+bool wallUnchanged=(wallPosition-wall.transform.position).sqrMagnitude<.000001f&&(wallSize-wall.transform.lossyScale).sqrMagnitude<.000001f;
+if(!framingPreserved||!blocksPreserved||!wallUnchanged) throw new System.Exception("Projection preservation check failed.");
+UnityEngine.Physics.SyncTransforms();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+var report=new{originalFraction=.7f,incrementalRatio=ratio,mirrorSize=surface.lossyScale.ToString("F5"),mirrorPosition=surface.position.ToString("F5"),wallSize=wallSize.ToString("F5"),framingPreserved=framingPreserved,blocksPreserved=blocksPreserved,wallUnchanged=wallUnchanged};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/WallProjectionTest_20261101/Mirror70Audit.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

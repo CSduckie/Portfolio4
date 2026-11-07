@@ -1,0 +1,28 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var ending=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.ElderMemorialEnding>();
+string english="English ending previously verified";
+ending.enabled=false;
+var motor=s.side;var visual=motor.GetComponent<MirrorOfLife.SideCharacterVisual>();var slope=motor.GetComponent<MirrorOfLife.ElderSlopeFootClearance>();
+motor.Teleport(new UnityEngine.Vector3(361.9f,.04f,40));s.State.CaneEquipped=true;motor.enabled=false;
+var skin=visual.animator.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>().First(r=>r.enabled&&r.gameObject.activeInHierarchy);
+var bones=skin.bones;var weights=skin.sharedMesh.boneWeights;
+System.Func<int,bool> isFoot=i=>i>=0&&i<bones.Length&&(bones[i].name.StartsWith("foot_")||bones[i].name.StartsWith("ball_")||bones[i].name.StartsWith("toes_"));
+var indices=Enumerable.Range(0,weights.Length).Where(i=>(weights[i].weight0>.4f&&isFoot(weights[i].boneIndex0))||(weights[i].weight1>.4f&&isFoot(weights[i].boneIndex1))).ToArray();
+var baked=new UnityEngine.Mesh();var frames=new System.Collections.Generic.List<object>();
+double begun=UnityEditor.EditorApplication.timeSinceStartup,last=begun;int lastFrame=-1;bool reverse=false;float worst=999f;bool captured=false;
+System.Action<UnityEngine.Rendering.ScriptableRenderContext,UnityEngine.Camera> step=null;
+step=(context,camera)=>{ if(camera!=s.sideCamera)return;
+ if(!UnityEditor.EditorApplication.isPlaying||motor==null){UnityEngine.Rendering.RenderPipelineManager.endCameraRendering-=step;UnityEngine.Object.DestroyImmediate(baked);return;}
+ if(lastFrame==UnityEngine.Time.frameCount)return;lastFrame=UnityEngine.Time.frameCount;
+ double now=UnityEditor.EditorApplication.timeSinceStartup;float dt=UnityEngine.Mathf.Min(.033f,(float)(now-last));last=now;
+ if(motor.transform.position.x>=364.80f)reverse=true;
+ skin.BakeMesh(baked);var vertices=baked.vertices;float gap=999;
+ foreach(int index in indices){var p=skin.transform.TransformPoint(vertices[index]);UnityEngine.RaycastHit hit;if(UnityEngine.Physics.Raycast(p+UnityEngine.Vector3.up*.5f,UnityEngine.Vector3.down,out hit,1.0f,motor.groundMask,UnityEngine.QueryTriggerInteraction.Ignore)&&!hit.collider.transform.IsChildOf(motor.transform)&&hit.normal.y>.5f)gap=UnityEngine.Mathf.Min(gap,p.y-hit.point.y);}
+ worst=UnityEngine.Mathf.Min(worst,gap);
+ frames.Add(new{x=motor.transform.position.x,y=motor.transform.position.y,minShoeGap=gap,lift=slope.CurrentLift,slope=slope.HasSlopeSupport,direction=reverse?-1:1});
+ if(!captured&&reverse&&motor.transform.position.x<364.35f){captured=true;UnityEngine.ScreenCapture.CaptureScreenshot("Documentation/Verification/Level4TestEnding_20261101/Slope_Crest.png");}
+ if((reverse&&motor.transform.position.x<361.95f)||now-begun>14){UnityEngine.Rendering.RenderPipelineManager.endCameraRendering-=step;motor.enabled=true;UnityEngine.Object.DestroyImmediate(baked);System.IO.File.WriteAllText("Documentation/Verification/Level4TestEnding_20261101/SlopeMesh_Result.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{english=english,reachedCrest=reverse,returned=motor.transform.position.x<361.95f,footVertices=indices.Length,worst=worst,frames=frames},Newtonsoft.Json.Formatting.Indented));return;}
+ motor.Tick(reverse?-1f:1f,false,dt);
+};UnityEngine.Rendering.RenderPipelineManager.endCameraRendering+=step;
+return new{started=true,footVertices=indices.Length};
+

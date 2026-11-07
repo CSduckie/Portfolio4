@@ -33,15 +33,7 @@ namespace MirrorOfLife.Tests
             book = AdultBookTestFlow.Book(session, "BookProjector_Climb");
 
             session.CompleteTransition(WorldMode.Room);
-            var pickup = Object.FindFirstObjectByType<AdultSuitcasePickup>(); Assert.IsNotNull(pickup);
-            var suitcaseProp = pickup.GetComponent<LabInteractable>();
-            Assert.IsTrue(suitcaseProp.GetComponent<Collider>().enabled);
-            Assert.IsTrue(suitcaseProp.Interact(session.checkpoints.interactor));
-            Assert.IsTrue(pickup.IsCollected);
-            var documents = Object.FindObjectsByType<LabInteractable>(FindObjectsSortMode.None)
-                .Single(value => value.kind == InteractionKind.Acquire && value.itemId == "work_documents");
-            Assert.IsTrue(documents.Interact(session.checkpoints.interactor));
-            Assert.IsTrue(session.State.CanUse("work_documents"));
+            yield return AdultSuitcaseTestFlow.CollectAndPack(session);
             session.CompleteTransition(WorldMode.Side);
 
             StandAt(plate.transform.position.x - 1.2f, 4.9f);
@@ -54,6 +46,7 @@ namespace MirrorOfLife.Tests
             plate.Evaluate();
             Assert.IsTrue(bag.IsSettled); Assert.IsTrue(plate.IsPressed); Assert.IsTrue(door.IsOpen);
             Assert.AreEqual(3f, plate.DetectedMass, .01f);
+            yield return AdultDoorTestFlow.WaitOpen(door);
             yield return null;
             StandAt(256f + 43.15f, 2.5f);
         }
@@ -86,12 +79,20 @@ namespace MirrorOfLife.Tests
             return new Bounds(box.transform.TransformPoint(box.center), Vector3.Scale(box.size, box.transform.lossyScale));
         }
 
+        private Vector2 DoorwayBookCenter()
+        {
+            // The open door disables its collider, so Collider.bounds may be empty.
+            // Use the existing authored-volume helper to target the current leaf.
+            Bounds closed = DoorClosedBounds();
+            return new Vector2(closed.center.x, closed.center.y);
+        }
+
         [UnityTest] public IEnumerator AConfirmedBookAcrossTheOpenDoorPreventsClosingUntilItsShadowClears()
         {
             // The player can leave the suitcase on E's button, return to the room,
             // and aim a horizontal book across the open doorway from safe ground.
             yield return AdultBookTestFlow.PlaceForRoute(session, book,
-                new Vector2(door.transform.position.x, 7f), 0f);
+                DoorwayBookCenter(), 0f);
             var motion = session.projection.GetGravity(book.blockId, LifeAge.Adult);
             Assert.IsNotNull(motion);
             for (int i = 0; i < 500 && !motion.IsSettled; i++) session.projection.TickGravity(Step);
@@ -122,6 +123,7 @@ namespace MirrorOfLife.Tests
             session.CompleteTransition(WorldMode.Side); plate.Evaluate();
             Assert.IsFalse(door.IsOpen, "The released door must close once room return has cleared the book shadow.");
             Assert.IsTrue(door.solidCollider.enabled);
+            yield return AdultDoorTestFlow.WaitClosed(door);
             Assert.AreSame(bag, owner.inventorySuitcase); Assert.IsTrue(session.State.CanUse("suitcase"));
         }
 
@@ -133,7 +135,7 @@ namespace MirrorOfLife.Tests
             Assert.IsTrue(user.BeginPlacement());
             yield return null; yield return null;
             session.presentation.SyncMirrorView();
-            AdultBookTestFlow.SetSourcePose(session, book, new Vector2(door.transform.position.x, 7f), 0f);
+            AdultBookTestFlow.SetSourcePose(session, book, DoorwayBookCenter(), 0f);
             Assert.IsTrue(session.projection.UpdatePreview());
             var preview = session.projection.GetPreview(book.blockId); Assert.IsNotNull(preview);
             Assert.IsFalse(preview.solid.enabled, "Only the non-solid positioning preview exists before confirmation.");
@@ -146,6 +148,7 @@ namespace MirrorOfLife.Tests
             session.CompleteTransition(WorldMode.Side);
             Assert.IsTrue(owner.TryRecall()); plate.Evaluate();
             Assert.IsFalse(door.IsOpen); Assert.IsTrue(door.solidCollider.enabled);
+            yield return AdultDoorTestFlow.WaitClosed(door);
             Assert.IsFalse(book.IsStoredInMirror);
         }
     }

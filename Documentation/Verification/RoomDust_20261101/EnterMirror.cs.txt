@@ -1,0 +1,3 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.EnterSide();
+return new { transition=s.IsTransitioning, roomMask=s.roomCamera.cullingMask, sideMask=s.sideCamera.cullingMask, mirrorMask=s.mirrorCamera.cullingMask };

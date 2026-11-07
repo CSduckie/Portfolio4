@@ -1,0 +1,41 @@
+var art="Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028";var src="ArtSource/SharedRoom/Adult/OfficeRevision_20261028/UnityExport";var doc="Documentation/Verification/AdultOfficeRevision_20261028";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity"||scene.isDirty||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||!System.IO.File.Exists(doc+"/Protected_Before.json"))throw new System.Exception("Clean Level03 and protected baseline required.");
+if(System.IO.Directory.Exists(art))throw new System.Exception("New asset folder already exists; inspect receipt before retry.");
+var paths=new System.Collections.Generic.List<string>();
+foreach(var file in System.IO.Directory.GetFiles(src,"*",System.IO.SearchOption.AllDirectories)){
+ string rel=file.Substring(src.Length+1).Replace('\\','/');string target=art+"/"+rel;System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(target));System.IO.File.Copy(file,target);paths.Add(target);
+}
+System.IO.Directory.CreateDirectory(art+"/Materials");UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+foreach(var p in paths)if(p.EndsWith(".png",System.StringComparison.OrdinalIgnoreCase)){
+ var ti=UnityEditor.AssetImporter.GetAtPath(p) as UnityEditor.TextureImporter;if(ti==null)throw new System.Exception("Missing texture "+p);
+ ti.sRGBTexture=true;ti.wrapMode=UnityEngine.TextureWrapMode.Repeat;ti.filterMode=UnityEngine.FilterMode.Trilinear;ti.anisoLevel=4;ti.mipmapEnabled=true;ti.textureCompression=UnityEditor.TextureImporterCompression.Uncompressed;ti.SaveAndReimport();
+}
+var spec=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/Materials.json"));var mats=new System.Collections.Generic.Dictionary<string,UnityEngine.Material>();
+foreach(var m in spec["materials"]){
+ string n=(string)m["name"];var previous=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>("Assets/_MirrorOfLife/Art/AdultRoom/Materials/"+n+".mat");
+ var material=previous!=null?new UnityEngine.Material(previous):new UnityEngine.Material(UnityEngine.Shader.Find("Universal Render Pipeline/Lit"));material.name=n;
+ var co=m["baseColorSrgb"];var color=new UnityEngine.Color((float)co[0],(float)co[1],(float)co[2],1);
+ float alpha=(float)m["alpha"],trans=(float)m["transmission"];bool transparent=trans>.5f||alpha<.999f;color.a=trans>.5f?UnityEngine.Mathf.Clamp(1-trans,.10f,.30f):alpha;
+ material.SetColor("_BaseColor",color);material.SetColor("_Color",color);material.SetFloat("_Metallic",(float)m["metallic"]);material.SetFloat("_Smoothness",1-(float)m["roughness"]);
+ if(previous==null){
+  material.SetFloat("_Surface",transparent?1:0);material.SetFloat("_SrcBlend",transparent?5:1);material.SetFloat("_DstBlend",transparent?10:0);material.SetFloat("_ZWrite",transparent?0:1);material.SetFloat("_Cull",transparent?0:2);material.renderQueue=transparent?3000:2000;
+  material.SetOverrideTag("RenderType",transparent?"Transparent":"Opaque");if(transparent)material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+  if(!transparent&&(float)m["metallic"]<.1f){material.SetFloat("_SpecularHighlights",0);material.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");}
+ }
+ if(m["unityBaseColorTexture"]!=null){var tex=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(art+"/"+(string)m["unityBaseColorTexture"]);if(tex==null)throw new System.Exception("Missing albedo "+n);material.SetTexture("_BaseMap",tex);material.SetTexture("_MainTex",tex);material.SetColor("_BaseColor",UnityEngine.Color.white);material.SetColor("_Color",UnityEngine.Color.white);material.SetTextureScale("_BaseMap",UnityEngine.Vector2.one);material.SetTextureOffset("_BaseMap",UnityEngine.Vector2.zero);}
+ material.enableInstancing=true;UnityEditor.AssetDatabase.CreateAsset(material,art+"/Materials/"+n+".mat");UnityEditor.AssetDatabase.SaveAssetIfDirty(material);mats[n]=material;
+}
+int models=0;
+foreach(var p in paths)if(p.EndsWith(".fbx",System.StringComparison.OrdinalIgnoreCase)){
+ var importer=UnityEditor.AssetImporter.GetAtPath(p) as UnityEditor.ModelImporter;if(importer==null)throw new System.Exception("No ModelImporter "+p);
+ importer.materialImportMode=UnityEditor.ModelImporterMaterialImportMode.ImportStandard;importer.preserveHierarchy=true;importer.bakeAxisConversion=true;importer.isReadable=true;importer.optimizeGameObjects=false;importer.globalScale=1;importer.useFileScale=true;importer.useFileUnits=true;importer.importCameras=false;importer.importLights=false;
+ bool animated=p.Contains("Adult_Archive_Door")||p.Contains("Adult_WorkDesk_Drawer")||p.EndsWith("Pickup_suitcase.fbx",System.StringComparison.Ordinal);
+ importer.importAnimation=animated;importer.animationType=animated?UnityEditor.ModelImporterAnimationType.Generic:UnityEditor.ModelImporterAnimationType.None;
+ foreach(var kv in mats)importer.AddRemap(new UnityEditor.AssetImporter.SourceAssetIdentifier(typeof(UnityEngine.Material),kv.Key),kv.Value);
+ importer.SaveAndReimport();models++;
+ var model=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(p);if(model==null)throw new System.Exception("Model import failed");
+ foreach(var r in model.GetComponentsInChildren<UnityEngine.Renderer>(true))foreach(var m in r.sharedMaterials)if(m==null||!UnityEditor.AssetDatabase.GetAssetPath(m).StartsWith(art+"/Materials/",System.StringComparison.Ordinal))throw new System.Exception("Unmapped material "+r.name+" / "+(m==null?"null":m.name));
+}
+var receipt=new Newtonsoft.Json.Linq.JObject{{"status","PASS"},{"materials",mats.Count},{"models",models},{"sceneStillClean",!scene.isDirty},{"art",art},{"files",new Newtonsoft.Json.Linq.JArray(paths)}};System.IO.File.WriteAllText(doc+"/Import_Receipt.json",receipt.ToString());
+return "Imported "+models+" models and "+mats.Count+" scoped materials; original assets unchanged; scene dirty="+scene.isDirty;

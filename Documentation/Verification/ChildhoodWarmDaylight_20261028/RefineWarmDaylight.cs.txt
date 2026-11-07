@@ -1,0 +1,32 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1TestScene"||UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Wrong scene/state");
+RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;
+RenderSettings.ambientSkyColor=new Color(.48f,.52f,.57f);
+RenderSettings.ambientEquatorColor=new Color(.28f,.265f,.235f);
+RenderSettings.ambientGroundColor=new Color(.16f,.12f,.085f);
+var rig=GameObject.Find("_Room3D/_DaylightLighting");
+foreach(var l in rig.GetComponentsInChildren<Light>(true)){
+ UnityEditor.Undo.RecordObject(l,"Refine childhood daylight");UnityEditor.Undo.RecordObject(l.transform,"Refine childhood daylight");
+ if(l.name=="Sunlight_ThroughWestWindow"){l.intensity=6300f;l.color=new Color(1f,.88f,.68f);}
+ if(l.name=="WarmBounce_WindowSide"){l.transform.position=new Vector3(-2.9f,2.75f,3.2f);l.intensity=1.6f;l.range=11f;}
+ if(l.name=="WarmBounce_DoorSide"){l.transform.position=new Vector3(.8f,2.9f,-2.4f);l.intensity=1.6f;}
+ UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(l);UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(l.transform);
+}
+var changes=new System.Collections.Generic.List<string>();
+foreach(var root in scene.GetRootGameObjects())foreach(var r in root.GetComponentsInChildren<Renderer>(true)){
+ string path=null;
+ if(r.name=="Room_Roof_Optional.001")path="Assets/_MirrorOfLife/Materials/Lighting/M_ChildhoodCeiling_Matte.mat";
+ if(r.name=="Exterior_DaylightSky")path="Assets/_MirrorOfLife/Materials/Lighting/M_ChildhoodWarmDaySky.mat";
+ if(path==null||r.transform.position.x>30)continue;
+ var material=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(path);
+ if(material==null){material=new Material(r.sharedMaterial);UnityEditor.AssetDatabase.CreateAsset(material,path);}
+ if(r.name=="Room_Roof_Optional.001"){
+  if(material.HasProperty("_Smoothness"))material.SetFloat("_Smoothness",0);
+  if(material.HasProperty("_SpecularHighlights"))material.SetFloat("_SpecularHighlights",0);
+  if(material.HasProperty("_EnvironmentReflections"))material.SetFloat("_EnvironmentReflections",0);
+  material.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");material.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+ }else{material.SetColor("_BaseColor",new Color(1.65f,1.58f,1.42f,1));}
+ UnityEditor.EditorUtility.SetDirty(material);UnityEditor.Undo.RecordObject(r,"Childhood daylight material");r.sharedMaterial=material;UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(r);changes.Add(r.name);
+}
+UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneView.RepaintAll();
+return new{ambient="Trilight",materials=changes};

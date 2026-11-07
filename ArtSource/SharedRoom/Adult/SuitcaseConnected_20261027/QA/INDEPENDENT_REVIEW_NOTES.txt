@@ -1,0 +1,16 @@
+Independent connected suitcase export review — 2026-10-27
+
+PASS: 30/30 independent file-only checks.
+FBX SHA256: a01326957128be896f581d31274e507da133aff22acb17052da2758ba0c12b7d
+
+The actual FBX has 15 nodes, eight meshes and exactly four takes. Lid Open/Close each has 19 keys over 0.75 seconds (24 fps, frames 0..18), with only LidPivot Lcl Rotation d|Z varying between 0 and -110.000015 degrees. Handle Retract/Extend each has seven keys over 0.25 seconds (frames 0..6), with only HandleSlide Lcl Translation d|Z varying between approximately zero and -0.227699995 raw. The inherited-scale travel is 0.190079978 metres. Other baked TRS curves remain constant; unfiltered full-hierarchy takes are not safe to mix concurrently.
+
+The full declared preservation set is exact: 4,472 original exterior triangles retain their geometry and original named materials. Relative to the previous 5,184 uncut exterior triangles, 688 triangles from hinge-side teeth/rail islands 17..32 were deliberately removed, and the 24 retained original zipper triangles were deliberately reconstructed. These exceptions are independently restricted to the known original islands. No other original triangles are missing or duplicated. Maximum preserved closed vertex error is 9.686865921e-7 metres.
+
+The original functional pickup interface remains intact. Closed visual bounds shrink by approximately 6.355 mm along one X side after removal of the obsolete side strap; maximum expansion is only 5.742517467e-7 metres. Actual closed dimensions are approximately 0.478290385 x 0.960000085 x 0.333128929 metres. Manifest bounds and material-slot maps match the actual FBX.
+
+At the actual combined open/retracted pose, Body and ContentsTarget remain fixed. All 111 sampled opening angles retain the configured support plane: minimum Y = -0.450000996 metres. Ten independent triangle-ray probes confirm recessed, correctly oriented cavity linings. ContentsTarget total scale remains one; the actual original document mesh at world scale 0.70 fits the cavity with approximately 3.72 mm minimum bottom clearance.
+
+The previous SideHinge package (21 files), earlier Packing package (29 files), and 20 separately frozen rev8/mouse inputs remained byte-identical.
+
+Scope: this review parsed the binary FBX and independently evaluated geometry, hierarchy, materials, motion endpoints, support, preservation and document fit. No live Blender or Unity was accessed. The separate final source report Connected_Motion_Geometry_QA.json records 110 angles with empty crossHalfContacts and unexpectedContacts after the zipper was rebuilt. That source collision test is distinct from this file audit, and own-case leaf embedding or telescoping guide overlap should not be confused with cross-half intersections.

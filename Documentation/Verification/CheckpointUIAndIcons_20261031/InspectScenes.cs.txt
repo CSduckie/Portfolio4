@@ -1,0 +1,13 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Settled Edit Mode required");
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.Exception("Current scene has unsaved changes");
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path;
+var results=new System.Collections.Generic.List<object>();
+foreach(var name in new[]{"Level1TestScene","Level02","Level03","Level04","TestScene","Level2Test"}){
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/"+name+".unity",UnityEditor.SceneManagement.OpenSceneMode.Single);
+ var points=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.CheckpointPoint>(true)).ToArray();
+ var markers=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.ProgressMarker>(true)).Where(m=>m.kind==MirrorOfLife.MarkerKind.Checkpoint).ToArray();
+ results.Add(new{scene=name,points=points.Select(p=>new{name=p.name,visuals=p.GetComponentsInChildren<Renderer>(true).Select(r=>r.name).ToArray(),externalIndicators=p.indicators.Where(r=>r!=null&&!r.transform.IsChildOf(p.transform)).Select(r=>r.name).ToArray()}).ToArray(),markers=markers.Select(m=>m.name).ToArray(),canvases=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Canvas>(true)).Select(c=>new{name=c.name,mode=c.renderMode.ToString()}).ToArray()});
+}
+UnityEditor.SceneManagement.EditorSceneManager.OpenScene(original,UnityEditor.SceneManagement.OpenSceneMode.Single);
+System.IO.File.WriteAllText("Documentation/Verification/CheckpointUIAndIcons_20261031/InspectReceipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(results,Newtonsoft.Json.Formatting.Indented));
+return results;

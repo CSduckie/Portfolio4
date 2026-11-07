@@ -1,0 +1,4 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();while(s.State.Age<MirrorOfLife.LifeAge.Elder)s.Advance(s.State.Age,"ramp-diagnostic-"+s.State.Age);
+s.side.Teleport(new Vector3(-.7f,.06f,70));for(int i=0;i<65;i++)s.side.Tick(1,false,.02f);float blocked=s.side.transform.position.x;s.State.Acquire("cane");s.State.CaneEquipped=true;var samples=new System.Collections.Generic.List<object>();float peak=0;
+for(int i=0;i<70;i++){s.side.Tick(1,false,.02f);peak=Mathf.Max(peak,s.side.transform.position.y);if(i%10==9)samples.Add(new{tick=i+1,x=s.side.transform.position.x,y=s.side.transform.position.y,grounded=s.side.Grounded,blocked=s.side.UphillBlocked,vertical=s.side.VerticalSpeed});}
+return new{speed=s.Profile.moveSpeed,blockedX=blocked,peak=peak,samples=samples};

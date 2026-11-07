@@ -1,0 +1,65 @@
+Adult room final follow-up — 2026-10-28
+
+DELIVERY
+Full Blender source: MirrorOfLife_Adult_OfficeFollowup.blend (revision 10).
+Full portable export: UnityExport/ (1158 static nodes, 1111 meshes, 73 materials,
+4 independent furniture animations with 8 clips, accepted independent pickups).
+Frozen revision 9 source/package remains unchanged in ../OfficeRevision_20261028/.
+Both source/export revisions preserve the fixed room shell and 6.72 x 3.70 m mirror.
+
+FINAL FOLLOW-UP
+Mouse sits to the seated user's right of the keyboard, supported by the desk pad.
+Unity functional root and LabInteractable homePosition: (3.16, 1.118, 4.99).
+The original mouse collider, identity, mesh, orientation and pickup behavior remain.
+Wastebasket root: (-4.535, .015, -2.95), against the west wall near the writing desk.
+All 54 paper balls and 2 receipts remain. It clears the skirting and chair area.
+Three floor paperwork groups and two desktop groups add moderate overtime clutter.
+These are 5 batched meshes / 11 nodes / 5984 triangles with reused materials.
+They have no interactions or colliders and do not duplicate the task documents.
+
+REVISION 9 WORK RETAINED
+Higher L-shaped writing/computer desks; two wheeled office chairs; seated-facing
+paper notebooks; dual monitors; tea/coffee, stationery, sticky notes and modest
+takeout details. Original closed cabinet compartment is a wardrobe with hanging
+and folded clothing. Bedside plant and filled bin. Adult-only red wood floor
+textures and UVs preserve the original floor topology. Tower and horizontal PS5
+are supported under the desk. Latest connected suitcase and mouse fixes retained.
+
+UNITY INTEGRATION — COMPLETED AND SAVED
+Scene: Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity
+Original static prefab: Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Static.prefab
+Its GUID, nested source chain and existing scene identities remain intact.
+V9 material/mesh references remain for retained objects. V10 imported ONLY the
+static FBX and metadata into Art/AdultRoom/OfficeFollowup_20261028; that installed
+folder is an incremental patch, not a full scene rebuild package.
+All functional visuals/animation endpoints stay on their existing accepted assets.
+The 134 retired archive visual nodes stay disabled with their identities preserved.
+No 2D content, lighting strategy, camera tuning or gameplay runtime code was changed.
+
+SUITCASE
+Accepted model: SuitcaseConnected_20261027, SHA256
+a01326957128be896f581d31274e507da133aff22acb17052da2758ba0c12b7d.
+Opening: retract handle (.25 s), then open lid (.75 s).
+Closing: close lid, then extend handle. Three fitted hinges connect the two halves.
+The latest packing target correction and cancellation/return behavior remain.
+Actual final Unity Play screenshot:
+Documentation/Verification/AdultCaseConnected_20261027/Screenshots/20261028_224443_650/Open.png
+
+VERIFICATION
+V9 model/export: desks 21, export 26, floor 8 independent checks passed.
+Follow-up source: mouse/bin 16 checks; paperwork 35 checks passed.
+V10 static FBX independently compared: all 1106 retained mesh vertex/normal/topology
+arrays unchanged; tiny bevel UV export rounding <= 5.96e-8 only. Retained Unity
+mesh assets were kept, so even those exported UV rounding differences are not applied.
+Saved scene: 9832 protected serialized entries and 7 glass shatter bindings passed.
+Follow-up preserved 5714 existing project files outside the explicit scene/prefab edits.
+V9 live PlayMode: 15/15 handle/packing/glass tests passed.
+After V10 import: 5/5 handle sequence, real-input packing and actual mouse pickup
+regressions passed. These overlap earlier tests and are not 20 distinct tests.
+Evidence: Documentation/Verification/AdultOfficeRevision_20261028/
+          Documentation/Verification/AdultOfficeFollowup_20261028/
+Actual Unity images: Screenshots/ComputerDesk_Final.png and WritingDesk_Bin_Final.png
+inside the latter evidence directory.
+
+Leave the original shared template and prior delivery folders intact.
+Do not run historical whole-scene builders or reapply the coordinate migration.

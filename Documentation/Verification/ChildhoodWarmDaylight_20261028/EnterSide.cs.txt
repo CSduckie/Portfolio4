@@ -1,0 +1,3 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(!UnityEditor.EditorApplication.isPlaying||s==null||s.State.Mode!=MirrorOfLife.WorldMode.Room)throw new System.InvalidOperationException("Room play state required");
+s.EnterSide();return new{transitionStarted=s.IsTransitioning,mode=s.State.Mode.ToString()};

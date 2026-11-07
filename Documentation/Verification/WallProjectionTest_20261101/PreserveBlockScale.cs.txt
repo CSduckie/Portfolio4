@@ -1,0 +1,12 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || scene.name!="Level1WallProjectionTestScene") throw new System.Exception("Expected saved test scene in edit mode.");
+var s = scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+float before = s.projection.blockGeometryScale;
+UnityEditor.Undo.RecordObject(s.projection,"Preserve projected block size after mirror resize");
+s.projection.blockGeometryScale = before*.9f;
+UnityEditor.EditorUtility.SetDirty(s.projection);
+UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(s.projection);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+UnityEngine.Application.runInBackground = false;
+return new {before=before,after=s.projection.blockGeometryScale,combinedBlockMagnification=s.projection.blockGeometryScale*s.presentation.projectionWorldScale,scene=scene.path,saved=!scene.isDirty};

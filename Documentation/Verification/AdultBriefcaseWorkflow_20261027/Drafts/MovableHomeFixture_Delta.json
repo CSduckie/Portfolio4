@@ -1,0 +1,13 @@
+{
+  "source": "Assets/_MirrorOfLife/Tests/PlayMode/AdultSuitcasePackingPlayTests.cs",
+  "installedBeforeSHA": "FC035D40BF992B021F13D99D70C50618685C82DAFB3E53A851E5751C722254BB",
+  "draft": "Documentation/Verification/AdultBriefcaseWorkflow_20261027/Drafts/AdultSuitcasePackingPlayTests.cs.txt",
+  "draftSHA": "3716413A101E68DA8ED89878E3EC66B4E085765585D9E98BB606B3DAE97256C4",
+  "status": "Frozen; confirmed by parent Unity TryHomeCandidate diagnostics",
+  "change": "Only Stand to existing clear spawn after picking up in the movable-furniture fixture; all assertions and runtime unchanged",
+  "old": "        [UnityTest] public IEnumerator MovableHomeObstructionUsesClearGroundWithoutChangingOwnership()\n        {\n            yield return PickUpWithE();\n            var shape = pickup.GetComponent<BoxCollider>();",
+  "new": "        [UnityTest] public IEnumerator MovableHomeObstructionUsesClearGroundWithoutChangingOwnership()\n        {\n            yield return PickUpWithE();\n            // HomeSafety_CandidateProbe.json: south r=.75 is clear from spawn; the original station blocked it.\n            // Keep this fixture about movable furniture; Jay-occupied cancellation is tested separately.\n            Stand(new Vector2(-2.73675f, -.45f));\n            var shape = pickup.GetComponent<BoxCollider>();",
+  "evidence": "Documentation/Verification/AdultBriefcaseWorkflow_20261027/HomeSafety_CandidateProbe.json",
+  "evidenceSHA": "822261D6288CCBA7F66BC5839FF00EFAC4ED15A11285472DC044F495D97653F8",
+  "productionRuntimeUnchangedSHA": "6476184E72974B93472D833288E9F7DAD16A3592111A6A2E719C81021A20FEED"
+}

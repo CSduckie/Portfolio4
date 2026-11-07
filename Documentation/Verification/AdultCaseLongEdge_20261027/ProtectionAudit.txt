@@ -1,0 +1,20 @@
+长边开盖公文箱及五门前框：保护审核通过（errors=[]）。
+
+范围已冻结：只包括本轮长边侧向开盖模型替换、纸张目标朝向校正和既有五处门前框隐藏。不包括随后追加的白描边或Connected箱子需求。
+
+场景仍为13315条记录。两处获准替换的纯视觉树共84条记录；其余13231条原记录逐字段/引用/globalObjectId严格保护，实际唯一变化是AdultSuitcasePickup.lidOpenEuler从旧值改为(0,0,-110)。原根位置、旋转、尺寸、Collider、库存、质量、压板、门动画、镜面、相机、书投影和其它家具不变。
+
+新84条视觉记录与实际Build receipt精确一致，仅两个ContentsTarget局部旋转追加已批准的 Q imported * Qx(-90)。两个目标的position/scale保持，两个独立预制体保存同一校正。真正导入动画显示开盖轴为local Z=-110，未使用与Unity导入坐标系不同的辅助manifest轴值。
+
+1914个原受保护文件及62个旧模型/预制体/材质守卫全部哈希一致，生产Runtime没有变化。新FBX和两个新prefab共6个依赖文件（含meta）均匹配最后保存快照；原装箱资产继续保留。新模型SHA：dc80f32b7d915e22d1242b194538408d38fe53e098217cfe29edf32c6f8c0c94。
+
+五个OfficeFrameLeft Renderer依旧仅enabled=false；组合visual prefab仍等于此前已核验的五条禁用override版本。
+
+Unity原生LongEdge_Packing8_PlayTests.xml核验：8项、8通过、0失败。该证据是装箱专项测试，不是完整关卡通关声明。
+
+最终scene SHA：b240422e5b50a8608d7f90fa3b55b158619f42c41c05261d186fc2e2d42bf2f3
+最终Core快照 SHA：0b2dd076849148b5f5aa9dfade8fce55a96a501b5c3b17fc07ea9a43f795d1e5
+最后快照clean。
+
+机器报告：ProtectionAudit.json
+可复验脚本：VerifyLongEdgeProtection.py

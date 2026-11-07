@@ -1,0 +1,1070 @@
+{
+  "status": "PASS",
+  "auditType": "File-only independent FBX and contract comparison; no live Blender/Unity",
+  "revision": 8,
+  "baselineRevision": 7,
+  "inputFilesStable": true,
+  "inputSHA256": {
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Furniture_Animations.json": "91037543ecd26db0deba82a32b71853ce93cc6c35b6984786107a059b4e34dec",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Materials.json": "1776bfa23d1c1772ac97ec93f15605dd35c8c166b6379a00140c62af5208e9ba",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Models/Adult_Archive_Door_Left.fbx": "3fc257ec684ae5999a581e669825eaa9fb33b160ecf1499377ba289dbfd5fc38",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Models/Adult_Archive_Door_Right.fbx": "d3728cb01c74560e39d58f8775b3c50c10b932a90a49e5ab3afcfbfb2c32b1bb",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Models/Adult_WorkDesk_Drawer_Lower.fbx": "ec1fec36e8821594e42c61ee9d96a133d8bf9ea6cc409f4218f22215384a72c6",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Models/Adult_WorkDesk_Drawer_Upper.fbx": "6f5a781dcfed903c929b73e87ec8099beb96ca667bce9e687893b99f238d8986",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Models/AdultRoom_Static.fbx": "ff6dddf855f8285b4e91ffad01d7e8b6c9c27f414d0a703c8b92dde0a0365058",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Models/Pickup_mouse.fbx": "dc64a1bd545a3bc96d09b8a3c277d2b474674321f1c2d3b10f7c2dd8280c4304",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Models/Pickup_suitcase.fbx": "02a46274ba87c5d8cce353a7617337729ca8eb9360347a4ddf69834b856ba957",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Models/Pickup_work_documents.fbx": "a9b6498afca5db5815bbe8734930e1831e5ec0fe74e3ccfa282c894c0e681338",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/Room_Layout.json": "e0a7be6d2001bb303ce293229c1761dc607c8638a112511576dbe28dc5dc4c7f",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/Changes.json": "e157d27b3dff462c4f549dc1641b436de62ae24fe0d41d87a2dd1b6557323925",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/Renderer_MaterialSlots.json": "dafd2150fc249d732438eeb4fa7b2852007691a12ea1fa8072466ee2dec6047f",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/Geometry_Changes.json": "99624c1a8768732b822fbf1385acd98c989cdcb5991d2064627c2103a67caf6f",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/QA/Export_Source_QA.json": "a1d1f4c343028e8f276c7501fee8c698eec70b21c71f216fee8e69933f29b729",
+    "ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/QA/FrozenSource.json": "4b1c70afee9bf10987de64a5744129c65097ef9981c0239d8d98cf13f3913fb5"
+  },
+  "checks": [
+    {
+      "check": "Expected 133 distinct bevel exceptions",
+      "passed": true
+    },
+    {
+      "check": "Exactly one added source object, no removed sources",
+      "passed": true
+    },
+    {
+      "check": "Static manifest 943 nodes / 913 meshes",
+      "passed": true
+    },
+    {
+      "check": "All 942 original manifest paths, TRS, colliders, visibility preserved",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "check": "Five functional roots, support/mirror/template dimensions and migration contracts unchanged",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "check": "Template material/bevel exception stated explicitly",
+      "passed": true
+    },
+    {
+      "check": "Source reports zero old world transform drift and all 984 raw meshes/UV retained",
+      "passed": true
+    },
+    {
+      "check": "Four parts / eight named animation takes preserved",
+      "passed": true
+    },
+    {
+      "check": "Frozen rev7 package remains byte identical",
+      "passed": true
+    },
+    {
+      "check": "Seven independent FBX plus Furniture_Animations JSON byte identical",
+      "passed": true,
+      "details": {
+        "Furniture_Animations.json": true,
+        "Models/Adult_Archive_Door_Left.fbx": true,
+        "Models/Adult_Archive_Door_Right.fbx": true,
+        "Models/Adult_WorkDesk_Drawer_Lower.fbx": true,
+        "Models/Adult_WorkDesk_Drawer_Upper.fbx": true,
+        "Models/Pickup_mouse.fbx": true,
+        "Models/Pickup_suitcase.fbx": true,
+        "Models/Pickup_work_documents.fbx": true
+      }
+    },
+    {
+      "check": "NotebookPatch normalized meshes/materials/proxy contract unchanged on disk",
+      "passed": true
+    },
+    {
+      "check": "Original adult rev7 blend untouched",
+      "passed": true
+    },
+    {
+      "check": "Actual static FBX 944 nodes including AssetRoot / 913 meshes",
+      "passed": true
+    },
+    {
+      "check": "Actual FBX has exactly manifest paths plus AssetRoot",
+      "passed": true
+    },
+    {
+      "check": "Actual static FBX contains no animation",
+      "passed": true
+    },
+    {
+      "check": "Actual original FBX hierarchy/local properties/world matrices unchanged",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Actual evaluated geometry changes confined to 133 bevels and bed partition",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Unchanged meshes with UV serialization variation match expanded corner UV within 1e-7",
+      "passed": true,
+      "details": {
+        "meshCount": 50,
+        "maximumUvError": 5.960464477539063e-08,
+        "noGeometryWhitelistExpansion": true
+      }
+    },
+    {
+      "check": "All 133 listed bevel objects have evaluated geometry changes",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Per-renderer material slots preserved except specified bed mapping",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Renderer_MaterialSlots matches all 913 actual FBX slot arrays and face indices",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "All 913 actual mesh world bounds match new manifest within 0.1 mm",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "All original mesh bounds retained within 0.1 mm",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Bed shape, normals and UV unchanged",
+      "passed": true
+    },
+    {
+      "check": "Bed only reassigns original duvet slot0 faces to new slot4",
+      "passed": true,
+      "details": {
+        "rawSourceFacesDeclared": 9,
+        "trianglesChangedInActualFbx": 18,
+        "unique112VertexDuvetIsland": true,
+        "changedTriangleIndices": [
+          313,
+          314,
+          315,
+          318,
+          319,
+          320,
+          321,
+          326,
+          327,
+          675,
+          676,
+          677,
+          680,
+          681,
+          682,
+          683,
+          688,
+          689
+        ],
+        "newOrderedSlots": [
+          "MOL_WarmOak",
+          "ADULT_VF_QuiltLinen",
+          "ADULT_VF_QuiltSage",
+          "ADULT_VF_PillowLinen",
+          "ADULT_VF_QuiltBinding"
+        ]
+      }
+    },
+    {
+      "check": "67 materials: 62 previous names retained plus five declared VF names",
+      "passed": true
+    },
+    {
+      "check": "Only 34 declared existing materials changed",
+      "passed": true,
+      "details": [
+        "ADULT_Brass",
+        "ADULT_Carpet",
+        "ADULT_Ceiling",
+        "ADULT_Dark",
+        "ADULT_Fabric",
+        "ADULT_Graphite",
+        "ADULT_Ink",
+        "ADULT_Metal",
+        "ADULT_Mustard",
+        "ADULT_Navy",
+        "ADULT_OakLight",
+        "ADULT_Paper",
+        "ADULT_PaperEdge",
+        "ADULT_Red",
+        "ADULT_Sage",
+        "ADULT_SageLight",
+        "ADULT_Teal",
+        "ADULT_Terracotta",
+        "ADULT_Walnut",
+        "MOL_BrushedBrass",
+        "MOL_Desk_PaintedWhite",
+        "MOL_Desk_Recess",
+        "MOL_FloorOak_00",
+        "MOL_FloorOak_01",
+        "MOL_FloorOak_02",
+        "MOL_FloorOak_03",
+        "MOL_FloorOak_04",
+        "MOL_HoneyOak",
+        "MOL_IvoryTrim",
+        "MOL_PowderBlue_Wall",
+        "MOL_SagePaint",
+        "MOL_Walnut",
+        "MOL_WarmOak",
+        "MOL_WarmPlaster"
+      ]
+    },
+    {
+      "check": "Exported colors, roughness and metallic match all 39 declared palette entries",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "All static/copied animation/pickup slots resolve to new Materials palette",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "Mirror preview, window transmission, lamp/screen emission records unchanged",
+      "passed": true
+    },
+    {
+      "check": "New visual-only desk pad supported on desktop, no collider",
+      "passed": true,
+      "details": {
+        "padBounds": {
+          "minimumUnity": {
+            "x": 1.5250003337860107,
+            "y": 0.9749999642372131,
+            "z": 4.659999847412109
+          },
+          "maximumUnity": {
+            "x": 3.2750003337860107,
+            "y": 0.9779999852180481,
+            "z": 5.319999694824219
+          },
+          "centerUnity": {
+            "x": 2.4000003337860107,
+            "y": 0.9764999747276306,
+            "z": 4.989999771118164
+          },
+          "sizeUnity": {
+            "x": 1.75,
+            "y": 0.003000020980834961,
+            "z": 0.6599998474121094
+          }
+        },
+        "desktopTopY": 0.9750000238418579
+      }
+    },
+    {
+      "check": "Inputs stable during independent audit",
+      "passed": true
+    }
+  ],
+  "issues": [],
+  "counts": {
+    "manifestNodes": 943,
+    "staticMeshes": 913,
+    "actualFbxModelsWithAssetRoot": 944,
+    "materials": 67,
+    "originalMeshesByteExactIncludingAssignments": 728,
+    "additionalMeshesGeometricallyExactWithUvRoundoff": 50,
+    "bevelObjects": 133,
+    "parts": 4,
+    "clips": 8
+  },
+  "uvSerializationDifferences": [
+    {
+      "sourceName": "Cornice_East",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Cornice_North",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Cornice_South",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Cornice_West",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Dado_Cap_East",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Dado_Cap_North",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Dado_Cap_South",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Dado_Cap_South.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Dado_Cap_West",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Dado_Cap_West.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Door_Header",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Door_Jamb",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Door_Jamb.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Door_Leaf",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Door_Panel",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Door_Panel.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Door_Threshold",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Floor_Fascia",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Mirror_BackPanel",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Mirror_InnerBrass",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Mirror_InnerBrass.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Mirror_InnerBrass.002",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Mirror_Oak_Rail",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Mirror_Oak_Rail.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Mirror_Oak_Side",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Mirror_Oak_Side.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Skirting_East",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Skirting_North",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Skirting_South",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Skirting_South.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Skirting_West",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_InnerSill",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Mullion",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Mullion.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Mullion.002",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Mullion.003",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_OuterHeader",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_OuterSill",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail.002",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail.003",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail.004",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail.005",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail.006",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail.007",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Rail.008",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": true
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Reveal_Trim",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "Window_Reveal_Trim.001",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 5.960464477539063e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    },
+    {
+      "sourceName": "WritingDesk_Drawer_Recess",
+      "verticesTopologyMaterialAndNormalsExact": true,
+      "uvLayers": [
+        {
+          "layerIndex": 0,
+          "polygonCorners": 132,
+          "maximumExpandedUvError": 2.9802322387695312e-08,
+          "directTableIndicesReordered": false
+        }
+      ]
+    }
+  ],
+  "bedMaterialPartition": {
+    "rawSourceFacesDeclared": 9,
+    "trianglesChangedInActualFbx": 18,
+    "unique112VertexDuvetIsland": true,
+    "changedTriangleIndices": [
+      313,
+      314,
+      315,
+      318,
+      319,
+      320,
+      321,
+      326,
+      327,
+      675,
+      676,
+      677,
+      680,
+      681,
+      682,
+      683,
+      688,
+      689
+    ],
+    "newOrderedSlots": [
+      "MOL_WarmOak",
+      "ADULT_VF_QuiltLinen",
+      "ADULT_VF_QuiltSage",
+      "ADULT_VF_PillowLinen",
+      "ADULT_VF_QuiltBinding"
+    ]
+  },
+  "changedGeometrySourceNames": [
+    "Adult_Archive_Back",
+    "Adult_Archive_Crown",
+    "Adult_Archive_Divider",
+    "Adult_Archive_InnerBox_0_0_Body",
+    "Adult_Archive_InnerBox_0_0_Lid",
+    "Adult_Archive_InnerBox_0_1_Body",
+    "Adult_Archive_InnerBox_0_1_Lid",
+    "Adult_Archive_InnerBox_0_2_Body",
+    "Adult_Archive_InnerBox_0_2_Lid",
+    "Adult_Archive_InnerBox_3_0_Body",
+    "Adult_Archive_InnerBox_3_0_Lid",
+    "Adult_Archive_InnerBox_3_1_Body",
+    "Adult_Archive_InnerBox_3_1_Lid",
+    "Adult_Archive_InnerBox_3_2_Body",
+    "Adult_Archive_InnerBox_3_2_Lid",
+    "Adult_Archive_InnerFile_1_00_Spine",
+    "Adult_Archive_InnerFile_1_01_Spine",
+    "Adult_Archive_InnerFile_1_02_Spine",
+    "Adult_Archive_InnerFile_1_03_Spine",
+    "Adult_Archive_InnerFile_1_04_Spine",
+    "Adult_Archive_InnerFile_1_05_Spine",
+    "Adult_Archive_InnerFile_1_06_Spine",
+    "Adult_Archive_InnerFile_1_07_Spine",
+    "Adult_Archive_InnerFile_1_08_Spine",
+    "Adult_Archive_InnerFile_2_00_Spine",
+    "Adult_Archive_InnerFile_2_01_Spine",
+    "Adult_Archive_InnerFile_2_02_Spine",
+    "Adult_Archive_InnerFile_2_03_Spine",
+    "Adult_Archive_InnerFile_2_04_Spine",
+    "Adult_Archive_InnerFile_2_05_Spine",
+    "Adult_Archive_InnerFile_2_06_Spine",
+    "Adult_Archive_InnerFile_2_07_Spine",
+    "Adult_Archive_InnerFile_2_08_Spine",
+    "Adult_Archive_InnerShelf_00",
+    "Adult_Archive_InnerShelf_01",
+    "Adult_Archive_InnerShelf_02",
+    "Adult_Archive_LeftSide",
+    "Adult_Archive_OpenBox_A_Body",
+    "Adult_Archive_OpenBox_A_Lid",
+    "Adult_Archive_OpenBox_B_Body",
+    "Adult_Archive_OpenBox_B_Lid",
+    "Adult_Archive_OpenBox_C_Body",
+    "Adult_Archive_OpenBox_C_Lid",
+    "Adult_Archive_OpenFile_0_00_Spine",
+    "Adult_Archive_OpenFile_0_01_Spine",
+    "Adult_Archive_OpenFile_0_02_Spine",
+    "Adult_Archive_OpenFile_0_03_Spine",
+    "Adult_Archive_OpenFile_0_04_Spine",
+    "Adult_Archive_OpenFile_0_05_Spine",
+    "Adult_Archive_OpenFile_0_06_Spine",
+    "Adult_Archive_OpenFile_2_00_Spine",
+    "Adult_Archive_OpenFile_2_01_Spine",
+    "Adult_Archive_OpenFile_2_02_Spine",
+    "Adult_Archive_OpenFile_2_03_Spine",
+    "Adult_Archive_OpenFile_2_04_Spine",
+    "Adult_Archive_OpenFile_2_05_Spine",
+    "Adult_Archive_OpenFile_2_06_Spine",
+    "Adult_Archive_OpenFile_2_07_Spine",
+    "Adult_Archive_OpenFile_3_00_Spine",
+    "Adult_Archive_OpenFile_3_01_Spine",
+    "Adult_Archive_OpenFile_3_02_Spine",
+    "Adult_Archive_OpenFile_3_03_Spine",
+    "Adult_Archive_OpenFile_3_04_Spine",
+    "Adult_Archive_OpenShelf_00",
+    "Adult_Archive_OpenShelf_01",
+    "Adult_Archive_OpenShelf_02",
+    "Adult_Archive_Platform",
+    "Adult_Archive_RecessedPlinth",
+    "Adult_Archive_RightSide",
+    "Adult_LowArchive_Back",
+    "Adult_LowArchive_Bottom",
+    "Adult_LowArchive_DocumentTray_Base",
+    "Adult_LowArchive_PictureFrame",
+    "Adult_LowArchive_ProjectBox_1_Body",
+    "Adult_LowArchive_ProjectBox_1_Lid",
+    "Adult_LowArchive_ProjectBox_2_Body",
+    "Adult_LowArchive_ProjectBox_2_Lid",
+    "Adult_LowArchive_RecessedPlinth",
+    "Adult_LowArchive_Shelf",
+    "Adult_LowArchive_Side_Left",
+    "Adult_LowArchive_Side_Middle",
+    "Adult_LowArchive_Side_Right",
+    "Adult_LowArchive_Top",
+    "Adult_LowArchive_WorkFile_00_Spine",
+    "Adult_LowArchive_WorkFile_01_Spine",
+    "Adult_LowArchive_WorkFile_02_Spine",
+    "Adult_LowArchive_WorkFile_03_Spine",
+    "Adult_LowArchive_WorkFile_04_Spine",
+    "Adult_LowArchive_WorkFile_05_Spine",
+    "Adult_LowArchive_WorkFile_06_Spine",
+    "Adult_LowArchive_WorkFile_07_Spine",
+    "Adult_LowArchive_WorkFile_08_Spine",
+    "Adult_WorkDesk_BackRail",
+    "Adult_WorkDesk_CableTray",
+    "Adult_InTray_Base_0",
+    "Adult_InTray_Base_1",
+    "Adult_WorkDesk_Foot_0",
+    "Adult_WorkDesk_Foot_1",
+    "Adult_WorkDesk_Foot_2",
+    "Adult_WorkDesk_FrontApron",
+    "Adult_WorkDesk_LeftRail",
+    "Adult_WorkDesk_LegCollar_0",
+    "Adult_WorkDesk_LegCollar_1",
+    "Adult_WorkDesk_LegCollar_2",
+    "Adult_WorkDesk_Leg_0",
+    "Adult_WorkDesk_Leg_1",
+    "Adult_WorkDesk_Leg_2",
+    "Adult_WorkDesk_ModestyPanel",
+    "Adult_WorkDesk_ReturnTop",
+    "Adult_WorkDesk_Top",
+    "Adult_WorkPedestal_Back",
+    "Adult_WorkPedestal_CrossRail_0",
+    "Adult_WorkPedestal_CrossRail_1",
+    "Adult_WorkPedestal_CrossRail_2",
+    "Adult_WorkPedestal_Plinth",
+    "Adult_WorkPedestal_Side_-1",
+    "Adult_WorkPedestal_Side_1",
+    "Bed_Main",
+    "WritingDesk_Back_Apron",
+    "WritingDesk_Drawer_1",
+    "WritingDesk_Drawer_2",
+    "WritingDesk_Drawer_3",
+    "WritingDesk_Handle_1",
+    "WritingDesk_Handle_2",
+    "WritingDesk_Handle_3",
+    "WritingDesk_Left_Leg",
+    "WritingDesk_Left_Leg.001",
+    "WritingDesk_Pedestal",
+    "WritingDesk_Pedestal_Foot",
+    "WritingDesk_Pedestal_Foot.001",
+    "WritingDesk_Pedestal_Foot.002",
+    "WritingDesk_Pedestal_Foot.003",
+    "WritingDesk_Top",
+    "WritingDesk_Top_Edge"
+  ],
+  "unchangedFileHashes": {
+    "Furniture_Animations.json": "91037543ecd26db0deba82a32b71853ce93cc6c35b6984786107a059b4e34dec",
+    "Models/Adult_Archive_Door_Left.fbx": "3fc257ec684ae5999a581e669825eaa9fb33b160ecf1499377ba289dbfd5fc38",
+    "Models/Adult_Archive_Door_Right.fbx": "d3728cb01c74560e39d58f8775b3c50c10b932a90a49e5ab3afcfbfb2c32b1bb",
+    "Models/Adult_WorkDesk_Drawer_Lower.fbx": "ec1fec36e8821594e42c61ee9d96a133d8bf9ea6cc409f4218f22215384a72c6",
+    "Models/Adult_WorkDesk_Drawer_Upper.fbx": "6f5a781dcfed903c929b73e87ec8099beb96ca667bce9e687893b99f238d8986",
+    "Models/Pickup_mouse.fbx": "dc64a1bd545a3bc96d09b8a3c277d2b474674321f1c2d3b10f7c2dd8280c4304",
+    "Models/Pickup_suitcase.fbx": "02a46274ba87c5d8cce353a7617337729ca8eb9360347a4ddf69834b856ba957",
+    "Models/Pickup_work_documents.fbx": "a9b6498afca5db5815bbe8734930e1831e5ec0fe74e3ccfa282c894c0e681338"
+  },
+  "limitations": [
+    "Source raw mesh/UV preservation comes from owner source report plus independent exported-geometry checks; blend was not opened.",
+    "Visual style, live Unity shader/outline/light behavior remain for coordinator verification."
+  ]
+}

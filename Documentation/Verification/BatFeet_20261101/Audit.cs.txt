@@ -1,0 +1,5 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var controller = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>("Assets/_MirrorOfLife/Art/Animation/AdultBat/Controllers/AC_AdultBat.controller");
+var layer = controller.layers.First(l => l.name == "Bat Action");
+var mask = layer.avatarMask;
+return new { playing = EditorApplication.isPlaying, compiling = EditorApplication.isCompiling, scene = scene.path, dirty = scene.isDirty, runInBackground = Application.runInBackground, mask = AssetDatabase.GetAssetPath(mask), parts = Enumerable.Range(0,(int)AvatarMaskBodyPart.LastBodyPart).Select(i=>new{part=((AvatarMaskBodyPart)i).ToString(),active=mask.GetHumanoidBodyPartActive((AvatarMaskBodyPart)i)}).ToArray() };

@@ -1,0 +1,28 @@
+var art="Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028";var doc="Documentation/Verification/AdultOfficeRevision_20261028";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity"||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Formal Edit Mode only");
+var layout=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/Room_Layout.json"));
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> vec=v=>new UnityEngine.Vector3((float)v["x"],(float)v["y"],(float)v["z"]);
+System.Action<UnityEngine.Object> dirty=o=>{UnityEditor.EditorUtility.SetDirty(o);if(UnityEditor.PrefabUtility.IsPartOfPrefabInstance(o))UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(o);};
+var moved=new Newtonsoft.Json.Linq.JArray();
+foreach(var move in layout["relocations"]){
+ var p=(string)move["rootPath"];if(p.EndsWith("SuitcasePickup",System.StringComparison.Ordinal))continue;
+ var go=UnityEngine.GameObject.Find(p);if(go==null)throw new System.Exception("Missing original pickup "+p);var lab=go.GetComponent<MirrorOfLife.LabInteractable>();if(lab==null)throw new System.Exception("Missing existing LabInteractable");var target=vec(move["positionUnity"]);var delta=target-go.transform.position;
+ if(UnityEngine.Mathf.Abs(delta.x)>.0001f||UnityEngine.Mathf.Abs(delta.z)>.0001f||delta.y<-.0001f||delta.y>.081f)throw new System.Exception("Unapproved pickup movement "+p+" delta "+delta);
+ UnityEditor.Undo.RecordObject(go.transform,"Raise office desk pickup");UnityEditor.Undo.RecordObject(lab,"Raise office pickup home");go.transform.position=target;lab.homePosition=target;dirty(go.transform);dirty(lab);moved.Add(new Newtonsoft.Json.Linq.JObject{{"path",p},{"y",target.y}});
+}
+System.IO.Directory.CreateDirectory(art+"/NotebookVisuals/Meshes");UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var notes=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/NotebookVisuals/Notebook_Manifest.json"));
+foreach(var entry in notes["entries"]){
+ string k=(string)entry["kind"],p=(string)entry["bookPath"];var go=UnityEngine.GameObject.Find(p);if(go==null)throw new System.Exception("Missing Book "+p);
+ var data=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/NotebookVisuals/"+(string)entry["meshFile"]));var scale=data["expectedBookLocalScale"];var expected=new UnityEngine.Vector3((float)scale[0],(float)scale[1],(float)scale[2]);if(UnityEngine.Vector3.Distance(expected,go.transform.localScale)>.0001f)throw new System.Exception("Original Book scale differs");
+ var m=new UnityEngine.Mesh();m.name="Notebook_"+k+"_SeatedFacing";
+ var vs=(Newtonsoft.Json.Linq.JArray)data["vertices"];var ns=(Newtonsoft.Json.Linq.JArray)data["normals"];var us=(Newtonsoft.Json.Linq.JArray)data["uv"];
+ var vertices=new UnityEngine.Vector3[vs.Count];var normals=new UnityEngine.Vector3[vs.Count];var uv=new UnityEngine.Vector2[vs.Count];
+ for(int i=0;i<vs.Count;i++){vertices[i]=new UnityEngine.Vector3((float)vs[i][0],(float)vs[i][1],(float)vs[i][2]);normals[i]=new UnityEngine.Vector3((float)ns[i][0],(float)ns[i][1],(float)ns[i][2]);uv[i]=new UnityEngine.Vector2((float)us[i][0],(float)us[i][1]);}
+ m.vertices=vertices;m.normals=normals;m.uv=uv;var subs=(Newtonsoft.Json.Linq.JArray)data["submeshes"];m.subMeshCount=subs.Count;var materials=new UnityEngine.Material[subs.Count];
+ for(int i=0;i<subs.Count;i++){var tris=(Newtonsoft.Json.Linq.JArray)subs[i]["triangles"];var ids=new int[tris.Count];for(int j=0;j<ids.Length;j++)ids[j]=(int)tris[j];m.SetTriangles(ids,i);materials[i]=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(art+"/Materials/"+(string)subs[i]["materialName"]+".mat");if(materials[i]==null)throw new System.Exception("Notebook material missing");}
+ m.RecalculateBounds();UnityEditor.AssetDatabase.CreateAsset(m,art+"/NotebookVisuals/Meshes/"+m.name+".asset");UnityEditor.AssetDatabase.SaveAssetIfDirty(m);
+ var mf=go.GetComponent<UnityEngine.MeshFilter>();var renderer=go.GetComponent<UnityEngine.MeshRenderer>();UnityEditor.Undo.RecordObject(mf,"Rotate paper notebook visual");UnityEditor.Undo.RecordObject(renderer,"Preserve six notebook materials");mf.sharedMesh=m;renderer.sharedMaterials=materials;dirty(mf);dirty(renderer);
+}
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);System.IO.File.WriteAllText(doc+"/Pickup_Heights.json",moved.ToString());
+return "Four original pickups/home heights updated; two six-slot notebook visual meshes replaced. Book/ProjectionShape TRS and all colliders retained.";

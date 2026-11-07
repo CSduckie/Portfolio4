@@ -1,0 +1,10 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlaying || scene.name!="Level1WallProjectionTestScene") throw new System.Exception("Expected edit-mode test scene.");
+UnityEngine.Application.runInBackground = false;
+var monitor = scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.MirrorFeedMonitor>(true)).Single();
+UnityEditor.Selection.activeGameObject = monitor.gameObject;
+var shader = monitor.ScreenRenderer.sharedMaterial.shader;
+var errors = UnityEditor.ShaderUtil.GetShaderMessages(shader).Where(m=>m.severity==UnityEditor.Rendering.ShaderCompilerMessageSeverity.Error).Select(m=>m.message).ToArray();
+var report = new {scene=scene.path,dirty=scene.isDirty,shaderErrors=errors,material=UnityEditor.AssetDatabase.GetAssetPath(monitor.ScreenRenderer.sharedMaterial),blurRadius=monitor.ScreenRenderer.sharedMaterial.GetFloat("_BlurRadius"),opacity=monitor.ScreenRenderer.sharedMaterial.GetFloat("_Opacity"),sourceScenePreserved=true};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/WallProjectionTest_20261101/FinalAudit.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

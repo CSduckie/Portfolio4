@@ -1,0 +1,104 @@
+中年房 Viewfinder 美术精修：rev7 只读基线审计
+审计者：adult_desks；2026-10-27；未操作 Blender/Unity、未写 Assets。
+
+证据基线
+ArtSource/SharedRoom/Adult/BedOrientation_20261026/UnityExport
+ArtSource/SharedRoom/Adult/NotebookPatch
+实际二进制 FBX 与 JSON 已解析，18 个输入文件在读审计前后 SHA256 相同。
+完整逐对象基线：同目录 DeskAudit_Rev7_Baseline.json。
+可复现离线脚本：同目录 DeskAudit_Rev7_Baseline.py。
+
+1. 结构与坐标应保持
+静态 manifest 942 节点、912 mesh；实际 static FBX 943 模型节点，额外一个是 AssetRoot。
+源对象名、exportPath、父子关系、各局部/世界 TRS、几何、法线、UV、面材质索引和 collider/defaultVisible 保持。
+静态 model 中排除功能道具、4 动画分支、2 个 Preview_ProjectionBook_*、Mirror_Surface 与预览锚点。
+保留 AssetRoot 的 FBX 转轴及 Adult_CanonicalCoordinateRoot；最外包装层 identity，不再次执行历史 D。
+历史 coordinateMigration 只针对 revision4，已经在 revision5 完成；rev7 精修不应迁移任何场景根。
+
+房间内边界 X[-4.90875,4.90875]，Z[-6.11625,6.11625]；地面 Y=.015，顶下缘 Y=4.72425。
+室内 9.8175 × 12.2325 × 4.70925 米，门窗/模板壳体/镜框几何保持。
+镜面功能根 _Room3D/FloorMirror=(4.66325,.015,-.45)，scale=(1.4,1,1)。
+功能面中心=(4.66325,2.015,-.45)，面宽6.72、高3.70；不使用 MOL_Mirror_Preview 替换真实反射材质。
+Roof 默认在 Unity 显示；Blender 隐藏仅用于查看内部。
+rev7 床保持 Student 朝向，床头 +Z，P=(-3.28,.025,3.940661)，宽2.53、长3.70。
+拖鞋根=(-1.55,.019,2.50)，已经包含在 static；旧独立 Slippers wrapper 不可再重复实例化。
+
+2. 五个功能根与笔记本
+保留原 ID、脚本、碰撞体、Rigidbody、引用、子物体 localTRS、home/placed 含义及 2D 行为。
+最终根位置，全部 world yaw 90、scale1：
+_Room3D/BookProjector_Climb       (-4.02675,.857,-4.23)
+_Room3D/BookProjector_Islands     (-4.02675,.857,-5.43)
+_Room3D/AdultSupplies/MousePickup (1.85325,1.055,5.065)
+_Room3D/AdultSupplies/WorkDocuments (3.95325,1.015,5.065)
+_Room3D/StudentSupplies/SuitcasePickup (3.29325,.465,3.40)
+
+NotebookPatch 的两个 *_Mesh.json 必须保持原 geometry/hash。
+Book localScale=(.525,.084,.385)，Climb localPosition0，Islands=(-.222,0,0)；Islands 可视中心不是功能根。
+Book/ProjectionShape 为原 Cube MeshFilter，identity localTRS、active，无 Renderer/Collider/scripts。
+纸质视觉厚约2.82cm，原功能体高8.4cm是有意保留，不能“修正”掉。
+Notebook_* FBX 是米制参考，不是可直接赋值给 Book 的 normalized mesh。
+每本6槽顺序：
+0 ADULT_ProjectionBook_Climb 或 ADULT_ProjectionBook_Islands
+1 ADULT_Paper
+2 ADULT_Walnut
+3 ADULT_PaperEdge
+4 ADULT_Ink
+5 ADULT_Navy
+保留 slot0 封皮语义；仅有颜色变化时无需重建两本 mesh 或投影 proxy。
+Notebook_Manifest 旧 worldBounds 是 rev4 历史位置，新位置以 rev7 Room_Layout.relocations 为准。
+三个 Pickup 独立模型继续挂到原功能根；不能烘进静态或重新创建根。
+
+3. 动画结构与参数
+独立部件：Adult_WorkDesk_Drawer_Lower / Upper，Adult_Archive_Door_Left / Right。
+每部件一个 FBX，根 AssetRoot，运动路径 AssetRoot/Motion，Open/Close 两 take，共8 take。
+实际 FBX 检查均24fps、0..15帧、.625秒。
+抽屉 Motion 本地 Y 0 -> -.4；左右柜门 Motion 本地 Z 0 -> -105 / +105 度；Close 精确反向。
+保留 pivot、闭合/打开世界姿态、4份独立模型导入身份、动作名称/事件/绑定；不合并抽屉。
+ArchivePair 仍一次 E 同时开左右门；两抽屉仍独立交互。
+白桌 WritingDesk_Drawer_1/2/3 是静态造型，不是这四个动件。
+Furniture_Animations.json 应保持 byte-identical；若 FBX 因材质重导，曲线/层级/几何/槽位仍应严格一致。
+抽屉 home/closed 以当前 manifest 为准，不使用旧 prefab 残留 metadata。
+
+4. 现有材质与映射风险
+基线全局 Materials.json 有62项；8个 FBX 实际使用59项。
+三个全局但不用于这些 FBX 的材质是两个 ADULT_ProjectionBook_* 和 MOL_Mirror_Preview，不能据此删除功能笔记本材质。
+所有基线材质无贴图、无 linked Base Color 网络；只有 Window_Glass 有 transmission=.94。
+Lamp emission=.7、Screen=.2，需保留合理发光语义，不能只复制 baseColor。
+
+全局 Materials.json 按名称排序，不是每个 renderer 的 slot 顺序。
+static 多槽只有以下4个 mesh；其他 static renderer 各1槽：
+Floor_OakPlanks：MOL_FloorOak_00,01,02,03,04（5槽）
+Bed_Main：MOL_WarmOak, MOL_HoneyOak, MOL_SagePaint, MOL_IvoryTrim（4槽）
+左右 Adult_Slipper_*_Mesh：QuiltedOlive, Footwear_Rubber, Footwear_InnerShadow,
+Slipper_FleeceLining, Sage.001（完整前缀见基线 JSON，各5槽）
+Pickup_suitcase 单 mesh 有11槽，全部名称/次序见基线，含 .001 与 .003，不能剥除后缀合并。
+所有动画 mesh 均单槽；无理由调整材料槽数/逐面索引。
+
+NotebookPatch/Materials.json 与房间全局调色板有7项同名且基线值相同。
+新房间配色若改了这些记录，旧 NotebookPatch 材质再次导入可能覆盖新色；要明确新包配色权威，
+或保留 notebook 独立局部材质，不能因两本书导入把全房间 Paper/Walnut 等回滚。
+
+原模板 MOL_* 被多关共用名称，但中年场景应继续使用 AdultRoom 专用 .mat，不能直接改模板/别关共用资产。
+保留材质名字和 slot 最安全；改名字需要明确 old->new 一对一 mapping 并更新 remap，不依赖名称去尾缀。
+模板继承 manifest 原字段 preserveMeshUvModifiersMaterials=true 在改色后语义不再完整成立；
+新版需明确“原mesh/UV/modifiers/TRS保留，Adult副本材质外观是本次授权例外”，别宣称材料也未改。
+
+Unity URP 材质映射应使用 baseColorSrgb（或 linear.gamma），只转换一次；smoothness=1-roughness。
+Blender 程序纹理、节点网络、Cycles 后处理不会自动随 FBX 变为 Unity 效果；若新增此类效果需单独说明交付。
+Window_Glass 不能按 alpha1 做成不透明墙；旧转换逻辑把 transmission>.5 转透明 alpha .10..30，关闭深度写/投影。
+ADULT_* 中同名材质跨 static、动件、pickup 出现，所有这些模型需使用同一个已确认的中年专用 remap。
+
+5. 接入旧工具风险（源码只读证据，不代表本轮要改工具）
+Assets/_MirrorOfLife/Scripts/Editor/Rooms/Adult/AdultRoomModelIntegration.cs
+  LoadMaterials 行177硬断言57项，ValidatePreparedAssets 行194附近硬断言90 collider，属于旧rev3流程。
+  行242会把两个 Book renderer 的 sharedMaterials 重置为仅1项，破坏当前6槽笔记本。
+  行394颜色转换/行404光滑度转换可作参考；行429..431按完整material name做importer remap。
+  不宜直接调用整个旧 Integrate/PrepareAssets；新增量接入只处理本轮指定外观资产。
+AdultRoomCornerIntegration.cs 旧材料hash冻结；不能为新配色强行复用旧版本验收入口。
+AdultRoomLighting.cs 依赖 Window_Glass_Closed.001 和 MOL_Window_Glass 精确名，旧灯位置也在历史坐标；
+不要重跑旧灯光整套位置代码覆盖已有正确灯光。保持2D灯层和共享全局光/后处理不变。
+
+后续独立 QA
+对新版8个 FBX 核对 sourceName/path集合、所有TRS、几何/UV/法线、逐面材质索引与slot顺序；
+允许材质数值改动，但要保留/明确 remap，动画参数/五功能根/镜面/房间尺寸严格不变。
+输出新版独立报告，保留输入 SHA256 和 inputFilesStable；当前基线仅写在本目录，冻结rev7未改。

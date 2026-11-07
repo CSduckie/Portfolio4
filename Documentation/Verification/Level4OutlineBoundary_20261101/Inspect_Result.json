@@ -1,0 +1,149 @@
+{
+  "success": true,
+  "message": "Code executed successfully.",
+  "data": {
+    "result": {
+      "scene": "Level4WallProjectionTestScene",
+      "dirty": false,
+      "playing": false,
+      "interactables": [
+        {
+          "name": "Enter the mirror",
+          "kind": "Mirror",
+          "mask": 15,
+          "position": "(2.26, 1.62, -0.45)",
+          "components": [
+            "LabInteractable"
+          ],
+          "highlight": false,
+          "shader": "",
+          "meshes": [
+            {
+              "name": "Enter the mirror",
+              "readable": true,
+              "active": true
+            }
+          ]
+        },
+        {
+          "name": "InheritedBat_WalkingSupport",
+          "kind": "Cane",
+          "mask": 8,
+          "position": "(-0.99, 0.41, -5.40)",
+          "components": [
+            "LabInteractable",
+            "ElderCaneController"
+          ],
+          "highlight": false,
+          "shader": "",
+          "meshes": [
+            {
+              "name": "Body",
+              "readable": true,
+              "active": true
+            }
+          ]
+        },
+        {
+          "name": "BookAnnotations",
+          "kind": "Inspect",
+          "mask": 8,
+          "position": "(-2.04, 0.87, -5.40)",
+          "components": [
+            "LabInteractable",
+            "ElderBookClue"
+          ],
+          "highlight": false,
+          "shader": "",
+          "meshes": [
+            {
+              "name": "Body",
+              "readable": true,
+              "active": true
+            }
+          ]
+        },
+        {
+          "name": "ProjectionBlock_Long",
+          "kind": "Move",
+          "mask": 8,
+          "position": "(1.38, 0.12, 5.71)",
+          "components": [
+            "LabInteractable",
+            "CarryableBlock",
+            "BookProjectionSource"
+          ],
+          "highlight": false,
+          "shader": "",
+          "meshes": [
+            {
+              "name": "Body",
+              "readable": true,
+              "active": true
+            }
+          ]
+        },
+        {
+          "name": "ProjectionBlock_Longer",
+          "kind": "Move",
+          "mask": 8,
+          "position": "(1.38, 0.60, 5.71)",
+          "components": [
+            "LabInteractable",
+            "CarryableBlock",
+            "BookProjectionSource"
+          ],
+          "highlight": false,
+          "shader": "",
+          "meshes": [
+            {
+              "name": "Body",
+              "readable": true,
+              "active": true
+            }
+          ]
+        }
+      ],
+      "ground": [
+        {
+          "name": "Lower_FinalGround",
+          "pos": "(450.43, -0.83, 40.00)",
+          "scale": "(18.05, 1.65, 2.00)"
+        },
+        {
+          "name": "MemorialWalk",
+          "pos": "(466.45, -0.83, 40.00)",
+          "scale": "(14.00, 1.65, 2.00)"
+        },
+        {
+          "name": "MemorialWalk_Coping",
+          "pos": "(466.45, -0.04, 38.97)",
+          "scale": "(14.00, 0.07, 0.07)"
+        },
+        {
+          "name": "MemorialWalk_BrickFoundation",
+          "pos": "(466.45, -5.33, 39.05)",
+          "scale": "(14.00, 7.35, 0.09)"
+        },
+        {
+          "name": "MemorialWalk_RearPavement",
+          "pos": "(466.45, -0.04, 42.35)",
+          "scale": "(14.00, 0.07, 2.65)"
+        },
+        {
+          "name": "MemorialWalk_GardenEdge",
+          "pos": "(466.45, -0.01, 43.66)",
+          "scale": "(14.00, 0.10, 0.08)"
+        }
+      ],
+      "lens": 5.6,
+      "aspect": 1.77777779,
+      "bounds": [
+        360.0,
+        473.45
+      ],
+      "cameras": []
+    },
+    "compiler": "codedom"
+  }
+}

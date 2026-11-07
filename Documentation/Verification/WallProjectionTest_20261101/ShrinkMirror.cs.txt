@@ -1,0 +1,49 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "Level1WallProjectionTestScene") throw new System.Exception("Only the copied projection test scene may be changed.");
+var roots = scene.GetRootGameObjects();
+var session = roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var room = roots.Single(g=>g.name=="_Room3D");
+var surface = session.presentation.mirrorSurfaceRenderer.transform;
+var frame = room.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name=="Mirror_WallMount.001");
+var wall = room.GetComponentsInChildren<MirrorOfLife.MirrorFeedMonitor>(true).Single();
+float ratio = .9f;
+var frameRenderers = frame.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.enabled && r.gameObject.activeInHierarchy).ToArray();
+var bounds = frameRenderers[0].bounds;
+foreach (var renderer in frameRenderers) bounds.Encapsulate(renderer.bounds);
+var pivot = new UnityEngine.Vector3(surface.position.x,bounds.min.y,surface.position.z);
+var oldSize = surface.lossyScale;
+var oldPosition = surface.position;
+float oldMagnification = session.presentation.projectionWorldScale;
+var crop = MirrorOfLife.MirrorTransition.FitView(oldSize.x/oldSize.y,session.sideCamera.aspect);
+float oldCalibratedSize = oldSize.y * oldMagnification / (2f * crop.height);
+var wallPosition = wall.transform.position;
+var wallSize = wall.transform.lossyScale;
+var wallMaterial = wall.ScreenRenderer.sharedMaterial;
+var before = new {mirrorSize=oldSize.ToString("F5"),mirrorPosition=oldPosition.ToString("F5"),frameBounds=bounds.ToString(),projectionScale=oldMagnification,calibratedOrthographicSize=oldCalibratedSize,wallPosition=wallPosition.ToString("F5"),wallSize=wallSize.ToString("F5"),wallCrop=wall.SourceCrop.ToString("F5"),blur=wallMaterial.GetFloat("_BlurRadius"),opacity=wallMaterial.GetFloat("_Opacity")};
+UnityEditor.Undo.RecordObjects(new UnityEngine.Object[]{surface,frame,session.presentation,surface.GetComponent<MirrorOfLife.LabInteractable>()},"Shrink test mirror and preserve wall image");
+surface.position = pivot + (surface.position-pivot)*ratio;
+surface.localScale *= ratio;
+frame.position = pivot + (frame.position-pivot)*ratio;
+frame.localScale *= ratio;
+surface.GetComponent<MirrorOfLife.LabInteractable>().homePosition = surface.position;
+// Preserve the live image's framing: ConfigureGridView otherwise zooms with mirror height.
+session.presentation.projectionWorldScale = oldMagnification/ratio;
+wall.Refresh();
+var newSize = surface.lossyScale;
+var newCrop = MirrorOfLife.MirrorTransition.FitView(newSize.x/newSize.y,session.sideCamera.aspect);
+float newCalibratedSize = newSize.y*session.presentation.projectionWorldScale/(2f*newCrop.height);
+bool unchanged = (wall.transform.position-wallPosition).sqrMagnitude < .000001f && (wall.transform.lossyScale-wallSize).sqrMagnitude < .000001f && UnityEngine.Mathf.Abs(newCalibratedSize-oldCalibratedSize)<.00001f;
+if(!unchanged) throw new System.Exception("Wall projection framing changed.");
+foreach (var obj in new UnityEngine.Object[]{surface,frame,session.presentation,surface.GetComponent<MirrorOfLife.LabInteractable>()})
+{
+    UnityEditor.EditorUtility.SetDirty(obj);
+    UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(obj);
+}
+UnityEngine.Physics.SyncTransforms();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+UnityEditor.Selection.activeGameObject = surface.gameObject;
+var report = new {before=before,after=new {mirrorSize=newSize.ToString("F5"),mirrorPosition=surface.position.ToString("F5"),projectionScale=session.presentation.projectionWorldScale,calibratedOrthographicSize=newCalibratedSize,wallPosition=wall.transform.position.ToString("F5"),wallSize=wall.transform.lossyScale.ToString("F5"),wallCrop=wall.SourceCrop.ToString("F5")},ratio=ratio,wallUnchanged=unchanged,scene=scene.path};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/WallProjectionTest_20261101/MirrorShrinkAudit.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

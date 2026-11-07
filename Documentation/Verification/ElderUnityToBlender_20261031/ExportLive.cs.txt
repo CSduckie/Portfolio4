@@ -1,0 +1,41 @@
+// Read-only live scene snapshot. No save/load/refresh or scene changes.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level04"||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Expected Level04 Edit Mode");
+var folder="E:/Portfolio4/Documentation/Verification/ElderUnityToBlender_20261031/";
+var layout=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("ArtSource/SharedRoom/Elder/HomeRevision_20261031/UnityExport/Room_Layout.json"));
+var room=scene.GetRootGameObjects().Single(g=>g.name=="_Room3D").transform;
+var model=room.Find("_ElderRoom_Model/Model");
+System.Func<Transform,string> path=t=>{string p=t.name;while(t.parent!=null){t=t.parent;p=t.name+"/"+p;}return p;};
+System.Func<Vector3,Newtonsoft.Json.Linq.JArray> vec=v=>new Newtonsoft.Json.Linq.JArray(v.x,v.y,v.z);
+System.Func<Quaternion,Newtonsoft.Json.Linq.JArray> quat=q=>new Newtonsoft.Json.Linq.JArray(q.x,q.y,q.z,q.w);
+System.Func<Matrix4x4,Newtonsoft.Json.Linq.JArray> matrix=m=>{var a=new Newtonsoft.Json.Linq.JArray();for(int i=0;i<4;i++)a.Add(new Newtonsoft.Json.Linq.JArray(m[i,0],m[i,1],m[i,2],m[i,3]));return a;};
+System.Func<UnityEngine.Object,string> stable=o=>o==null?null:UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(o).ToString();
+System.Func<string,string> sha=p=>{using(var h=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant();};
+var mapped=new System.Collections.Generic.Dictionary<Transform,string>();var missing=new Newtonsoft.Json.Linq.JArray();var renamed=new Newtonsoft.Json.Linq.JArray();
+var allModel=model.GetComponentsInChildren<Transform>(true);
+foreach(var row in layout["objects"]){string source=(string)row["sourceName"],exportPath=(string)row["exportPath"];var t=model.Find(exportPath);
+ if(t==null){var matches=allModel.Where(x=>{var original=UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(x);return original!=null&&original.name==source+".001";}).ToArray();if(matches.Length==1){t=matches[0];renamed.Add(new Newtonsoft.Json.Linq.JObject{["sourceName"]=source,["currentPath"]=path(t)});}}
+ if(t==null)missing.Add(source);else mapped[t]=source;
+}
+var rows=new Newtonsoft.Json.Linq.JArray();
+foreach(var t in room.GetComponentsInChildren<Transform>(true)){
+ if(path(t).Contains("_ElderRoom_Model_ArchiveRev7"))continue;
+ var original=UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(t);
+ var r=t.GetComponent<Renderer>();var mf=t.GetComponent<MeshFilter>();var prop=t.GetComponent<MirrorOfLife.LabInteractable>();
+ var row=new Newtonsoft.Json.Linq.JObject{["name"]=t.name,["path"]=path(t),["id"]=stable(t),["sourceName"]=mapped.ContainsKey(t)?mapped[t]:null,["activeSelf"]=t.gameObject.activeSelf,["activeInHierarchy"]=t.gameObject.activeInHierarchy,["parent"]=t.parent==null?null:path(t.parent),["localPosition"]=vec(t.localPosition),["localRotation"]=quat(t.localRotation),["localScale"]=vec(t.localScale),["worldMatrix"]=matrix(t.localToWorldMatrix),["worldPosition"]=vec(t.position),["prefabWorldMatrix"]=original==null?null:matrix(original.localToWorldMatrix),["prefabPath"]=original==null?null:UnityEditor.AssetDatabase.GetAssetPath(original),["prefabId"]=stable(original),["rendererEnabled"]=r==null?(Newtonsoft.Json.Linq.JToken)Newtonsoft.Json.Linq.JValue.CreateNull():r.enabled,["components"]=new Newtonsoft.Json.Linq.JArray(t.GetComponents<Component>().Select(c=>c==null?"MISSING":c.GetType().FullName))};
+ if(prop!=null){row["homePosition"]=vec(prop.homePosition);}
+ if(r!=null)row["materials"]=new Newtonsoft.Json.Linq.JArray(r.sharedMaterials.Select(m=>m==null?null:UnityEditor.AssetDatabase.GetAssetPath(m)));
+ if(mf!=null&&mf.sharedMesh!=null){var mesh=mf.sharedMesh;row["meshName"]=mesh.name;row["meshId"]=stable(mesh);row["meshPath"]=UnityEditor.AssetDatabase.GetAssetPath(mesh);row["vertexCount"]=mesh.vertexCount;
+ if(mesh.isReadable&&mesh.vertexCount>0){var vv=mesh.vertices;var b=new Bounds(t.TransformPoint(vv[0]),Vector3.zero);foreach(var v in vv)b.Encapsulate(t.TransformPoint(v));row["boundsMin"]=vec(b.min);row["boundsMax"]=vec(b.max);}}
+ rows.Add(row);
+}
+var sig=new System.Text.StringBuilder();int count=0;
+foreach(var root in scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<Transform>(true)){
+ sig.Append(stable(t.gameObject)).Append(UnityEditor.EditorJsonUtility.ToJson(t.gameObject));count++;
+ foreach(var c in t.GetComponents<Component>()){sig.Append(stable(c)).Append(c==null?"MISSING":UnityEditor.EditorJsonUtility.ToJson(c));count++;}
+}
+string fingerprint;using(var hash=System.Security.Cryptography.SHA256.Create())fingerprint=System.BitConverter.ToString(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(sig.ToString()))).Replace("-","").ToLowerInvariant();
+var result=new Newtonsoft.Json.Linq.JObject{["scene"]=scene.path,["sceneDirty"]=scene.isDirty,["sceneSavedSHA256"]=sha(scene.path),["liveSceneFingerprint"]=fingerprint,["protectedObjectComponentCount"]=count,["readOnly"]=true,["mappedCount"]=mapped.Count,["missing"]=missing,["renamedOrReparented"]=renamed,["objects"]=rows};
+System.IO.Directory.CreateDirectory(folder);System.IO.File.WriteAllText(folder+"Unity_LiveSnapshot.json",result.ToString());
+if(!System.IO.File.Exists(folder+"Level04.user-saved.unity.txt"))System.IO.File.Copy(scene.path,folder+"Level04.user-saved.unity.txt");
+return new{scene=scene.path,dirty=scene.isDirty,readOnly=true,mapped=mapped.Count,missing=missing,renamed=renamed,rows=rows.Count,sceneSHA=(string)result["sceneSavedSHA256"],fingerprint=fingerprint};

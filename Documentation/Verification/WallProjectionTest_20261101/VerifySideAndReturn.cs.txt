@@ -1,0 +1,7 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+bool entered = s.State.Mode == MirrorOfLife.WorldMode.Side && !s.IsTransitioning && s.sideCamera.enabled;
+if (!entered) throw new System.Exception("Mirror entry did not finish.");
+var p = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.MirrorFeedMonitor>();
+bool excluded = (s.sideCamera.cullingMask & (1<<p.gameObject.layer)) == 0;
+s.EnterRoom();
+return new {entered=entered,wallExcludedFrom2D=excluded,returnTransition=s.IsTransitioning};

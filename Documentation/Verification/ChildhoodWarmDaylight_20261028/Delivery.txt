@@ -1,0 +1,28 @@
+儿童房暖色白天光照 / 2026-10-28
+
+范围：仅 Level1TestScene 的 3D 儿童房。通过本地 Unity MCP 实施和保存。
+参考：https://www.bilibili.com/video/BV1BuHC6rEDj/?p=2
+学习方式：查看视频介绍、作者技术说明，以及光照、SSAO、配色、后处理和最终窗光等关键片段；没有声称完整连续观看或取得完整字幕。
+
+完成效果：暖色窗外日光，床铺、地毯和红木地板上的窗框阴影，室内柔和补光，模拟木地板暖色反射光，局部 ACES 调色与少量 Bloom。天花板使用独立哑光材质。没有新增颗粒、景深或体积噪声效果。
+
+场景：Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity
+局部调色：Assets/_MirrorOfLife/Data/Lighting/VP_ChildhoodWarmDaylight.asset
+独立材质：Assets/_MirrorOfLife/Materials/Lighting/M_ChildhoodCeiling_Matte.mat
+独立材质：Assets/_MirrorOfLife/Materials/Lighting/M_ChildhoodWarmDaySky.mat
+灯光入口：_Room3D/_DaylightLighting
+
+保护与验证：
+- 全局 RenderSettings 保持原值。2D 灯光、材质、相机及路线机关未调整。
+- Before_Side.png 与 Final_Side.png 解码像素逐点一致：最大差 0，变化像素 0。
+- 独立序列化审查：原 4710 个块无删除，4707 个原块完全一致；新增 4 个块属于房间反射补光。两处预制体实例修改为房间灯光、局部调色与独立材质绑定；另一处为保存时补写默认序列化字段。
+- 实机 Room -> Side -> Room 通过；2D 后处理/阴影关闭，返回房间后后处理/阴影正常恢复，玩家落地正常。
+- 返回后镜面显示正常。read_console 读取错误和警告为 0。
+- 临时后台运行设置恢复为 false；PlayerSettings.runInBackground 仍为 false。测试后退出 Play Mode。
+
+实机截图：Screenshots/Game_WarmDaylight-1.png
+镜子返回截图：Screenshots/Game_MirrorReturn.png
+运行验证：Runtime_Side.json、Runtime_Return.json
+原场景备份：Level1TestScene.before.unity.txt
+
+说明：本轮验证针对视觉改动与镜子往返，并非完整全关卡通关测试。镜中画面在房间中会随 3D 房间相机调色显示；独立 2D 游戏视角保持原样。

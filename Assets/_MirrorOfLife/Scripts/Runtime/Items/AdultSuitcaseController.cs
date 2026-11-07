@@ -9,6 +9,9 @@ namespace MirrorOfLife
         public GameSession session;
         [Tooltip("The single reusable suitcase, initially inactive in the scene.")]
         public AdultWorkSuitcase inventorySuitcase;
+        [Tooltip("Optional Level03-only physical packing workflow; omit for legacy scenes.")]
+        public AdultSuitcasePickup roomPickup;
+        public bool RequiresRoomPacking { get { return roomPickup != null && roomPickup.enablePackingWorkflow; } }
         public string pickupPuzzleId = "adult_suitcase_collected";
         public string suitcaseItemId = "suitcase", documentsItemId = "work_documents";
         [Min(.1f)] public float deployDistance = 1f;
@@ -16,15 +19,15 @@ namespace MirrorOfLife
         public float maxHoldDistance = 6f, moveSpeed = 3f, gravity = 22f;
         public LayerMask collisionMask = Physics.DefaultRaycastLayers;
         public AdultWorkSuitcase Held { get; private set; }
-        public bool BlocksPlayerInput { get { return Held != null || (inventorySuitcase != null && releasedFrame == Time.frameCount); } }
+        public bool BlocksPlayerInput { get { return Held != null || (RequiresRoomPacking && roomPickup.OwnsRoomInput) || (inventorySuitcase != null && releasedFrame == Time.frameCount); } }
         public bool IsCollected { get { return session != null && session.State != null &&
-            !string.IsNullOrWhiteSpace(pickupPuzzleId) && session.State.CompletedPuzzles.Contains(pickupPuzzleId); } }
+            !string.IsNullOrWhiteSpace(pickupPuzzleId) && session.State.CompletedPuzzles.Contains(pickupPuzzleId) && (!RequiresRoomPacking || roomPickup.IsPacked); } }
         public bool HasDeployed { get { return inventorySuitcase != null && inventorySuitcase.gameObject.activeInHierarchy; } }
         public bool CanDeploy { get { return Active && IsCollected && OwnedItemsReady && !HasDeployed && Held == null &&
             inventorySuitcase != null && session.SideInputActive && releasedFrame != Time.frameCount; } }
         public string Prompt { get { return Held != null
             ? "WASD / Move suitcase | LEFT CLICK / Place | V / Recall | C / Cancel. A filled case keeps its button pressed."
-            : !IsCollected ? "Pick up the suitcase in the 3D room first."
+            : !IsCollected ? (RequiresRoomPacking ? "请在房间放下公文箱，并将工作文件装入后再使用。" : "Pick up the suitcase in the 3D room first.")
             : !OwnedItemsReady ? "Collect work documents in the room before deploying the suitcase."
             : HasDeployed ? "V / Recall suitcase to inventory | E / Lift nearby suitcase"
             : "V / Take the suitcase out of inventory"; } }
@@ -39,8 +42,27 @@ namespace MirrorOfLife
         private bool OwnedItemsReady { get { return session != null && session.State != null &&
             !string.IsNullOrWhiteSpace(suitcaseItemId) && !string.IsNullOrWhiteSpace(documentsItemId) &&
             session.State.CanUse(suitcaseItemId) && session.State.CanUse(documentsItemId); } }
+        internal bool TryCompletePackingFromRoom(AdultSuitcasePickup source)
+        {
+            if (!RequiresRoomPacking || source != roomPickup || !source.CanCommitPacking ||
+                !isActiveAndEnabled || session == null || session.State == null || IsCollected ||
+                session.State.Age != LifeAge.Adult || !session.RoomInputActive ||
+                source.session != session || source.gameObject.scene != session.gameObject.scene ||
+                string.IsNullOrWhiteSpace(pickupPuzzleId) || string.IsNullOrWhiteSpace(source.packedPuzzleId) ||
+                string.IsNullOrWhiteSpace(suitcaseItemId) || string.IsNullOrWhiteSpace(documentsItemId) ||
+                session.State.Item(suitcaseItemId) == ItemStatus.Delivered || !session.State.CanUse(documentsItemId) ||
+                inventorySuitcase == null || inventorySuitcase.gameObject.scene != session.gameObject.scene || HasDeployed) return false;
+            inventorySuitcase.ConfigureInventory(this);
+            if (!session.State.CanUse(suitcaseItemId) && !session.State.Acquire(suitcaseItemId)) return false;
+            // Documents remain owned: AdultWorkSuitcase.IsFilled uses this existing ID for its mass.
+            session.State.CompletedPuzzles.Add(pickupPuzzleId);
+            session.State.CompletedPuzzles.Add(source.packedPuzzleId);
+            session.Notify(); return true;
+        }
         public bool TryCollectFromRoom()
         {
+            // An inherited item or the old immediate-collect API cannot bypass physical packing.
+            if (RequiresRoomPacking) return false;
             if (!isActiveAndEnabled || session == null || session.State == null || IsCollected ||
                 session.State.Age != LifeAge.Adult || session.State.Mode != WorldMode.Room ||
                 session.MenuOpen || session.IsTransitioning || session.IsChangingScene ||
@@ -93,15 +115,16 @@ namespace MirrorOfLife
             Vector3 half = bag.HalfSize;
             Vector3 probe = new Vector3(Mathf.Max(.001f, half.x - .002f), Mathf.Max(.001f, half.y - .002f), Mathf.Max(.001f, half.z - .002f));
             Vector3 start = AdultPlacementGeometry.Center(bag.solid, from, bag.transform.rotation);
-            foreach (var contact in Physics.OverlapBox(start, probe, bag.transform.rotation, collisionMask, QueryTriggerInteraction.Ignore))
+            int mask = collisionMask.value & ~bag.solid.excludeLayers.value;
+            foreach (var contact in Physics.OverlapBox(start, probe, bag.transform.rotation, mask, QueryTriggerInteraction.Ignore))
                 if (!IsDeploymentSelf(contact, bag, actor)) return false;
             Vector3 delta = to - from; float length = delta.magnitude;
             if (length <= .00001f) return true;
-            // Only the inventory emergence ignores Jay. The final pose above and all
-            // subsequent manipulation use full-size player collision checks.
+            // The case emerges from the player. Endpoint and manipulation checks
+            // use the suitcase collider's normal contact filters.
             probe = new Vector3(Mathf.Max(.001f, half.x - .015f), Mathf.Max(.001f, half.y - .015f), Mathf.Max(.001f, half.z - .015f));
             foreach (var hit in Physics.BoxCastAll(start, probe, delta / length, bag.transform.rotation,
-                length, collisionMask, QueryTriggerInteraction.Ignore))
+                length, mask, QueryTriggerInteraction.Ignore))
                 if (!IsDeploymentSelf(hit.collider, bag, actor) && hit.distance < length - .002f) return false;
             return true;
         }
@@ -137,9 +160,10 @@ namespace MirrorOfLife
             if (inventorySuitcase != null && (bag != inventorySuitcase || !IsCollected || !OwnedItemsReady)) return false;
             Physics.SyncTransforms();
             Vector3 feet = session.side.transform.position;
-            if (session.side.SupportCollider == bag.solid ||
-                (Mathf.Abs(feet.y - bag.solid.bounds.max.y) < .16f &&
-                Mathf.Abs(feet.x - bag.solid.bounds.center.x) < bag.solid.bounds.extents.x + .25f)) return false;
+            bool feetOnCase = Mathf.Abs(feet.y - bag.solid.bounds.max.y) < .16f &&
+                Mathf.Abs(feet.x - bag.solid.bounds.center.x) < bag.solid.bounds.extents.x + .25f;
+            if ((session.side.SupportCollider == bag.solid || feetOnCase) &&
+                AdultPlacementGeometry.BlocksActor(bag.solid, session.side.GetComponent<CharacterController>())) return false;
             Vector3 origin = SideInteractor.InteractionOrigin(session), delta = bag.InteractionPosition - origin;
             if (delta.magnitude > bag.interactionRadius) return false;
             foreach (var hit in Physics.RaycastAll(origin, delta.normalized, delta.magnitude,
@@ -151,13 +175,13 @@ namespace MirrorOfLife
         {
             if (!CanLift(bag)) return false;
             Held = bag; originalPosition = bag.transform.position; freshDeployment = false;
-            // Keep the original physical volume reserved so cancellation cannot restore
-            // a solid through a player or another moving puzzle object.
+            // Reserve the original volume using the same contact filters as the placed case.
             var reserved = new GameObject("Suitcase source reservation");
             reserved.transform.SetPositionAndRotation(originalPosition, bag.transform.rotation);
             reserved.transform.localScale = bag.transform.lossyScale; reserved.layer = bag.gameObject.layer;
             sourceReservation = reserved.AddComponent<BoxCollider>();
             sourceReservation.center = bag.solid.center; sourceReservation.size = bag.solid.size;
+            sourceReservation.excludeLayers = bag.solid.excludeLayers;
             bag.SetHeld(true);
             session.Tell(Prompt); return true;
         }
@@ -184,6 +208,7 @@ namespace MirrorOfLife
         }
         public void CancelHolding()
         {
+            if (RequiresRoomPacking) roomPickup.CancelTemporaryInteraction();
             if (Held == null) return;
             if (freshDeployment && Held == inventorySuitcase) { StoreInventorySuitcase(); return; }
             var bag = Held;
@@ -191,7 +216,7 @@ namespace MirrorOfLife
             if (!IsClear(destination))
             {
                 // A scripted obstacle may bypass the reservation. Prefer the current
-                // clear pose, then a bounded nearby fallback; never materialize in Jay.
+                // clear pose, then a bounded nearby fallback.
                 destination = bag.transform.position;
                 bool found = IsClear(destination);
                 for (int ring = 1; ring <= 8 && !found; ring++)

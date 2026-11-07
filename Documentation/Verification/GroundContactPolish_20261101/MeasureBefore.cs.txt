@@ -1,0 +1,19 @@
+if(!Application.isPlaying)throw new System.Exception("Play required");Application.runInBackground=true;
+string folder="E:/Portfolio4/Documentation/Verification/GroundContactPolish_20261101/";string label="Before";
+string[] scenes={"Level1TestScene","Level02","Level03","Level04"};int index=-1,phase=0;double next=0,end=0;float minGap=999,maxGap=-999;int samples=0;
+var rows=new System.Collections.Generic.List<object>();var baked=new Mesh();MirrorOfLife.GameSession s=null;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+System.Action finish=()=>{EditorApplication.update-=tick;UnityEngine.Object.DestroyImmediate(baked);System.IO.File.WriteAllText(folder+label+"_Soles.json",Newtonsoft.Json.JsonConvert.SerializeObject(rows,Newtonsoft.Json.Formatting.Indented));};
+tick=()=>{try{
+ if(!EditorApplication.isPlaying){finish();return;}double now=EditorApplication.timeSinceStartup;if(now<next)return;
+ if(phase==0){index++;if(index>=scenes.Length){finish();return;}MirrorOfLife.StageTransfer.Clear();UnityEngine.SceneManagement.SceneManager.LoadScene(scenes[index]);phase=1;next=now+.5;return;}
+ if(s==null||s.gameObject.scene.name!=scenes[index])s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();if(s==null||s.State==null){next=now+.2;return;}
+ if(phase==1){s.enabled=s.side.enabled=s.room.enabled=false;if(s.sideInteractor!=null)s.sideInteractor.enabled=false;if(s.checkpoints.interactor!=null)s.checkpoints.interactor.enabled=false;s.CompleteTransition(MirrorOfLife.WorldMode.Side);for(int i=0;i<40;i++)s.side.Tick(0,false,.02f);phase=2;next=now+.6;minGap=999;maxGap=-999;samples=0;end=now+4.6;return;}
+ var visual=s.side.GetComponent<MirrorOfLife.SideCharacterVisual>();float sole=float.PositiveInfinity;
+ foreach(var skin in visual.facingRoot.GetComponentsInChildren<SkinnedMeshRenderer>()){if(!skin.enabled)continue;skin.BakeMesh(baked);foreach(var p in baked.vertices)sole=Mathf.Min(sole,skin.transform.TransformPoint(p).y);}
+ RaycastHit hit;bool found=Physics.Raycast(s.side.transform.position+Vector3.up*.2f,Vector3.down,out hit,.6f,s.side.groundMask,QueryTriggerInteraction.Ignore);
+ if(!found)throw new System.Exception("No floor "+scenes[index]);float gap=sole-hit.point.y;minGap=Mathf.Min(minGap,gap);maxGap=Mathf.Max(maxGap,gap);samples++;
+ if(now<end){next=now+.04;return;}
+ rows.Add(new{scene=scenes[index],minGap=minGap,maxGap=maxGap,samples=samples,grounded=s.side.Grounded,floor=hit.collider.name,floorY=hit.point.y,clearance=visual.floorClearance});phase=0;
+ }catch(System.Exception e){System.IO.File.WriteAllText(folder+label+"_Error.txt",e.ToString());finish();}};
+EditorApplication.update+=tick;return new{started=true,scenes=scenes,label=label};

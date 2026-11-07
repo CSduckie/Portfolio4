@@ -1,0 +1,26 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var reports=new System.Collections.Generic.List<object>();
+foreach(string path in new[]{"Assets/_MirrorOfLife/Scenes/Tests/Level1WallProjectionTestScene.unity","Assets/_MirrorOfLife/Scenes/Tests/Level2WallProjectionTestScene.unity"})
+{
+    var sc=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+    bool alreadyLoaded=sc.IsValid()&&sc.isLoaded;
+    if(!alreadyLoaded) sc=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    try
+    {
+        var roots=sc.GetRootGameObjects();
+        var room=roots.Single(g=>g.name=="_Room3D");
+        var s=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+        var clean=room.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name=="Seamless_Frame_Visual");
+        var wood=clean.GetComponentsInChildren<UnityEngine.Renderer>(true).Single(r=>r.name=="Continuous_Wood_Frame");
+        var floor=room.GetComponentsInChildren<UnityEngine.Collider>(true).Single(c=>c.name=="Floor");
+        reports.Add(new{scene=sc.name,dirty=sc.isDirty,surface=s.projection.mirrorSurface.position.ToString("F4"),functionalParent=s.projection.mirrorSurface.parent.name,frame=clean.parent.name,frameBoundsMin=wood.bounds.min.ToString("F4"),frameBoundsMax=wood.bounds.max.ToString("F4"),floorY=floor.bounds.max.y,oldFloorActive=floor.gameObject.activeInHierarchy,actualFloor=room.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.enabled&&r.gameObject.activeInHierarchy&&r.bounds.max.y<.08f&&r.bounds.min.y>-.4f&&(r.bounds.size.x>2||r.bounds.size.z>2)).Take(18).Select(r=>new{name=r.name,min=r.bounds.min.y,max=r.bounds.max.y,colliders=r.GetComponents<UnityEngine.Collider>().Count(c=>c.enabled)}).ToArray(),woodMaterial=UnityEditor.AssetDatabase.GetAssetPath(wood.sharedMaterial),existingBases=room.GetComponentsInChildren<UnityEngine.Transform>(true).Where(t=>t.name.StartsWith("Mirror_Plinth_")).Select(t=>t.name).ToArray()});
+    }
+    finally
+    {
+        if(!alreadyLoaded) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(sc,true);
+    }
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);
+return reports;
+

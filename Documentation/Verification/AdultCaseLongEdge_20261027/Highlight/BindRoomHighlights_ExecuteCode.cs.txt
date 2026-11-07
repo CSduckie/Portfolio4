@@ -1,0 +1,64 @@
+// C#6 execute_code body for the sole Unity Editor operator. Not executed by this subagent.
+// Call only after the suitcase model update is saved and the formal Level03 scene is clean.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode ||
+    UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating ||
+    scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" || scene.isDirty)
+    throw new System.InvalidOperationException("Require clean, settled formal Level03 in Edit Mode.");
+var session = UnityEngine.GameObject.Find("_Systems").GetComponent<MirrorOfLife.GameSession>();
+var shader = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Shader>(
+    "Assets/_MirrorOfLife/Art/ChildhoodRoom/Shaders/ChildhoodInteractionOutline.shader");
+if (!session || session.gameObject.scene != scene || !shader)
+    throw new System.InvalidOperationException("Expected original scene session and outline shader.");
+var paths = new[] {
+    "_Room3D/FloorMirror/Enter the mirror",
+    "_Room3D/BookProjector_Climb",
+    "_Room3D/BookProjector_Islands",
+    "_Room3D/AdultSupplies/MousePickup",
+    "_Room3D/AdultSupplies/WorkDocuments",
+    "_Room3D/StudentSupplies/SuitcasePickup"
+};
+var targets = new System.Collections.Generic.List<UnityEngine.GameObject>();
+foreach (string path in paths)
+{
+    var go = UnityEngine.GameObject.Find(path);
+    if (!go || go.scene != scene) throw new System.InvalidOperationException("Missing " + path);
+    var lab = go.GetComponent<MirrorOfLife.LabInteractable>();
+    if (!lab || lab.session != session || (lab.ageMask & 4) == 0 ||
+        go.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>() != null)
+        throw new System.InvalidOperationException("Target is not the expected missing adult highlight: " + path);
+    int readable = 0;
+    foreach (var filter in go.GetComponentsInChildren<UnityEngine.MeshFilter>(true))
+    {
+        var renderer = filter.GetComponent<UnityEngine.MeshRenderer>();
+        if (!renderer || !renderer.enabled || !filter.sharedMesh) continue;
+        if (!filter.sharedMesh.isReadable)
+            throw new System.InvalidOperationException("Unreadable visible mesh: " + path + "/" + filter.name);
+        readable++;
+    }
+    if (readable == 0) throw new System.InvalidOperationException("No readable visible geometry: " + path);
+    targets.Add(go);
+}
+UnityEditor.Undo.IncrementCurrentGroup();
+int undo = UnityEditor.Undo.GetCurrentGroup();
+UnityEditor.Undo.SetCurrentGroupName("Bind existing Level01 white outline to adult room props");
+var report = new System.Collections.Generic.List<object>();
+try
+{
+    for (int i = 0; i < targets.Count; i++)
+    {
+        var value = UnityEditor.Undo.AddComponent<MirrorOfLife.ChildhoodRoomHighlight>(targets[i]);
+        value.session = session; value.outlineShader = shader; value.widthPixels = 1.25f;
+        value.includeAdultRoom = true; value.includeStudentRoom = false;
+        value.excludedRenderers = new UnityEngine.Renderer[0];
+        UnityEditor.EditorUtility.SetDirty(value);
+        if (UnityEditor.PrefabUtility.IsPartOfPrefabInstance(value))
+            UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(value);
+        report.Add(new { path = paths[i], component = UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(value).ToString(),
+            shader = shader.name, widthPixels = value.widthPixels, includeAdultRoom = value.includeAdultRoom });
+    }
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    UnityEditor.Undo.CollapseUndoOperations(undo);
+}
+catch { UnityEditor.Undo.RevertAllDownToGroup(undo); throw; }
+return Newtonsoft.Json.JsonConvert.SerializeObject(new { count = report.Count, sceneSaved = false, bindings = report });

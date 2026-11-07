@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "scope": "Independent connected suitcase and handle only",
+  "sourceObjectCount": 1048,
+  "exportNodeCountIncludingAssetRoot": 15,
+  "exportMeshCount": 8,
+  "materialCount": 13,
+  "sourceStandingClosedHandleExtended": true,
+  "otherSourceAnimationsPreserved": true,
+  "sourceIsolation": {
+    "baselineSnapshot": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\SuitcaseConnected_20261027\\QA\\Source_Before.json",
+    "sourceObjects": 1048,
+    "existingNodesChecked": 1045,
+    "meshChanges": [
+      "Suitcase_Body",
+      "Suitcase_Lid",
+      "Suitcase_ZipperRim",
+      "Suitcase_LidInterior",
+      "Suitcase_Hinge"
+    ],
+    "compensatedMatrixChanges": [
+      "Suitcase_LidPivot",
+      "Suitcase_Lid",
+      "Suitcase_LidInterior"
+    ],
+    "addedNodes": [
+      "Suitcase_HandleSlide",
+      "Suitcase_LidHinge",
+      "Suitcase_TelescopicHandle"
+    ],
+    "closedGeometryPreservation": {
+      "lidClosedWorldPreservation": {
+        "Suitcase_Lid": {
+          "remainingVertices": 1138,
+          "maximumWorldErrorMetres": 7.37155801289191e-07
+        },
+        "Suitcase_LidInterior": {
+          "remainingVertices": 36,
+          "maximumWorldErrorMetres": 7.33191654944676e-07
+        }
+      },
+      "mappedOriginalVertices": 2432,
+      "originalClosedVertexMaximumWorldErrorMetres": 5.976275989459597e-07,
+      "retainedOriginalFaceCount": 4472,
+      "authorizedRemovedPreviouslyRetainedFaces": 712,
+      "faceCountPolicy": "Derived from frozen previous provenance minus configured replaced/removed faces; no fixed triangle total."
+    },
+    "authorizedHingeSlots": [
+      "ADULT_Reuse_STUDENT_Revision_WarmMetal.001",
+      "ADULT_Reuse_STUDENT_Revision_DarkSteel.001"
+    ],
+    "protectedGeometryAndHierarchyPreserved": true,
+    "worldMatrixToleranceMetres": 2e-05
+  },
+  "sourceSequenceEndpointChecks": [
+    {
+      "frame": 1,
+      "lidFraction": 0,
+      "handleRetractedFraction": 0
+    },
+    {
+      "frame": 7,
+      "lidFraction": 0,
+      "handleRetractedFraction": 1
+    },
+    {
+      "frame": 8,
+      "lidFraction": 0,
+      "handleRetractedFraction": 1
+    },
+    {
+      "frame": 26,
+      "lidFraction": 1,
+      "handleRetractedFraction": 1
+    },
+    {
+      "frame": 34,
+      "lidFraction": 1,
+      "handleRetractedFraction": 1
+    },
+    {
+      "frame": 52,
+      "lidFraction": 0,
+      "handleRetractedFraction": 1
+    },
+    {
+      "frame": 53,
+      "lidFraction": 0,
+      "handleRetractedFraction": 1
+    },
+    {
+      "frame": 59,
+      "lidFraction": 0,
+      "handleRetractedFraction": 0
+    }
+  ],
+  "handleAxisBlender": "Z",
+  "handleDeltaLocalBlender": [
+    0.0,
+    0.0,
+    -0.2277
+  ],
+  "handleDurationSeconds": 0.25,
+  "independentTakeNames": [
+    "Adult_Suitcase_Open",
+    "Adult_Suitcase_Close",
+    "Adult_Suitcase_Handle_Retract",
+    "Adult_Suitcase_Handle_Extend"
+  ],
+  "closedBoundsMaximumDeltaMetres": 0.006354793906211853,
+  "closedBoundsMaximumOutwardExpansionMetres": 1.043081283569336e-07,
+  "closedBoundsMaximumInwardChangeMetres": 0.006354793906211853,
+  "closedBoundsOutwardToleranceMetres": 0.0005,
+  "hingeAxisBlender": "Z",
+  "openDegreesBlender": -110.0,
+  "hingeRawBlender": [
+    -0.25999999046325684,
+    0.006313620135188103,
+    0.487364262342453
+  ],
+  "removedCopiedMotionActions": [
+    "__Source_Adult_Suitcase_Close.001",
+    "__Source_Adult_Suitcase_Open.001"
+  ],
+  "frozenFilesUnchanged": 67,
+  "rigConfigSHA256": "51b5d4ca4cc78486ca476cbc5f904cac96819400f8196470d405d9b66de92e93",
+  "allExportPaths": {
+    "Adult_Pickup_suitcase": "AssetRoot",
+    "Suitcase_PackingPose": "AssetRoot/Suitcase_PackingPose.001",
+    "AdultReuse_Visual_suitcase": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001",
+    "Suitcase_Assembly": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001",
+    "ContentsTarget": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/ContentsTarget.001",
+    "Suitcase_Body": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Body.001",
+    "Suitcase_BodyInterior": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_BodyInterior.001",
+    "Suitcase_HandleSlide": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_HandleSlide.001",
+    "Suitcase_TelescopicHandle": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_HandleSlide.001/Suitcase_TelescopicHandle.001",
+    "Suitcase_Hinge": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Hinge.001",
+    "Suitcase_LidPivot": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+    "Suitcase_Lid": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_Lid.001",
+    "Suitcase_LidHinge": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_LidHinge.001",
+    "Suitcase_LidInterior": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_LidInterior.001",
+    "Suitcase_ZipperRim": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_ZipperRim.001"
+  },
+  "packageSHA256": {
+    "Materials.json": "e2a492e4cb7381ab3ff4976a31a4400f654e5d6ef7af1a316dbba778568f9e99",
+    "Suitcase_Packing.json": "5610c18347afb885479b379efdb6483bcb00aba11ec886ea3faec3a2e664300c",
+    "Models/Pickup_suitcase.fbx": "a01326957128be896f581d31274e507da133aff22acb17052da2758ba0c12b7d"
+  }
+}

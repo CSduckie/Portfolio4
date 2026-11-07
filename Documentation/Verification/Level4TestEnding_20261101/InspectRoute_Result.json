@@ -1,0 +1,433 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"components\":[{\"name\":\"Jay_Side\",\"type\":\"SideCharacterVisual\",\"data\":\"{\\\"MonoBehaviour\\\":{\\\"m_Enabled\\\":true,\\\"m_EditorHideFlags\\\":0,\\\"m_Name\\\":\\\"\\\",\\\"m_EditorClassIdentifier\\\":\\\"MirrorOfLife.Runtime::MirrorOfLife.SideCharacterVisual\\\",\\\"motor\\\":{\\\"instanceID\\\":0},\\\"animator\\\":{\\\"instanceID\\\":0},\\\"facingRoot\\\":{\\\"instanceID\\\":0},\\\"turnSpeed\\\":1080.0,\\\"visualHeight\\\":1.2799999713897706,\\\"soleHeightAboveVisualRoot\\\":0.017500000074505807,\\\"airborneVisualOffset\\\":-0.029999999329447748,\\\"floorClearance\\\":-0.014999999664723874,\\\"maxGroundCorrection\\\":0.15000000596046449,\\\"groundAlignmentSmoothTime\\\":0.03500000014901161}}\"},{\"name\":\"ElderFinalDoor\",\"type\":\"LockedDoor\",\"data\":\"{\\\"MonoBehaviour\\\":{\\\"m_Enabled\\\":true,\\\"m_EditorHideFlags\\\":0,\\\"m_Name\\\":\\\"\\\",\\\"m_EditorClassIdentifier\\\":\\\"MirrorOfLife.Runtime::MirrorOfLife.LockedDoor\\\",\\\"session\\\":{\\\"instanceID\\\":0},\\\"solidCollider\\\":{\\\"instanceID\\\":0},\\\"closedVisuals\\\":[{\\\"instanceID\\\":0}],\\\"hingeMotion\\\":{\\\"instanceID\\\":0},\\\"startOpen\\\":false}}\"},{\"name\":\"ElderDoorDiamond\",\"type\":\"HitSwitch\",\"data\":\"{\\\"MonoBehaviour\\\":{\\\"m_Enabled\\\":true,\\\"m_EditorHideFlags\\\":0,\\\"m_Name\\\":\\\"\\\",\\\"m_EditorClassIdentifier\\\":\\\"MirrorOfLife.Runtime::MirrorOfLife.HitSwitch\\\",\\\"session\\\":{\\\"instanceID\\\":0},\\\"displayName\\\":\\\"Operate switch with bat\\\",\\\"interactionPoint\\\":{\\\"instanceID\\\":0},\\\"interactionRadius\\\":1.5,\\\"ageMask\\\":8,\\\"doors\\\":[{\\\"instanceID\\\":0}],\\\"targetCollider\\\":{\\\"instanceID\\\":0},\\\"visual\\\":{\\\"instanceID\\\":0},\\\"offColor\\\":{\\\"r\\\":1.0,\\\"g\\\":0.23000000417232514,\\\"b\\\":0.30000001192092898,\\\"a\\\":1.0},\\\"onColor\\\":{\\\"r\\\":0.25,\\\"g\\\":0.8999999761581421,\\\"b\\\":0.4000000059604645,\\\"a\\\":1.0}}}\"},{\"name\":\"ElderChapterEnd\",\"type\":\"ElderLevelGoal\",\"data\":\"{\\\"MonoBehaviour\\\":{\\\"m_Enabled\\\":true,\\\"m_EditorHideFlags\\\":0,\\\"m_Name\\\":\\\"\\\",\\\"m_EditorClassIdentifier\\\":\\\"MirrorOfLife.Runtime::MirrorOfLife.ElderLevelGoal\\\",\\\"session\\\":{\\\"instanceID\\\":0},\\\"displayName\\\":\\\"Reach the end of the path\\\",\\\"interactionPoint\\\":{\\\"instanceID\\\":0},\\\"interactionRadius\\\":2.200000047683716,\\\"ageMask\\\":8,\\\"goalId\\\":\\\"elder_level_04\\\",\\\"requiredPuzzleIds\\\":[\\\"elder_lighter_handover\\\",\\\"elder_book_clue\\\"]}}\"}],\"profile\":\"Assets/_MirrorOfLife/Data/Level04/Age_Elder_Level04.asset\",\"motor\":\"{\\\"MonoBehaviour\\\":{\\\"m_Enabled\\\":true,\\\"m_EditorHideFlags\\\":0,\\\"m_Name\\\":\\\"\\\",\\\"m_EditorClassIdentifier\\\":\\\"MirrorOfLife.Runtime::MirrorOfLife.SideMotor\\\",\\\"session\\\":{\\\"instanceID\\\":0},\\\"bubbles\\\":{\\\"instanceID\\\":0},\\\"groundMask\\\":{\\\"serializedVersion\\\":\\\"2\\\",\\\"m_Bits\\\":1},\\\"body\\\":{\\\"instanceID\\\":0}}}\",\"endGeometry\":[{\"name\":\"Lower_RampIsland\",\"parent\":\"02_LowerRoute\",\"trigger\":false,\"bounds\":\"Center: (434.70, 0.50, 40.00), Extents: (3.85, 2.15, 1.00)\",\"type\":\"BoxCollider\"},{\"name\":\"Lower_FinalGround\",\"parent\":\"02_LowerRoute\",\"trigger\":false,\"bounds\":\"Center: (450.43, -0.83, 40.00), Extents: (9.02, 0.83, 1.00)\",\"type\":\"BoxCollider\"},{\"name\":\"Lower_DoorRoof\",\"parent\":\"02_LowerRoute\",\"trigger\":false,\"bounds\":\"Center: (443.85, 4.10, 40.00), Extents: (2.45, 1.20, 1.00)\",\"type\":\"BoxCollider\"},{\"name\":\"ElderFinalDoor\",\"parent\":\"02_LowerRoute\",\"trigger\":false,\"bounds\":\"Center: (446.05, 1.45, 40.00), Extents: (0.15, 1.55, 1.00)\",\"type\":\"BoxCollider\"},{\"name\":\"Checkpoint_FinalGround\",\"parent\":\"02_LowerRoute\",\"trigger\":true,\"bounds\":\"Center: (449.05, 0.85, 40.00), Extents: (0.40, 0.95, 1.00)\",\"type\":\"BoxCollider\"}],\"art\":[{\"name\":\"Lower_FinalGround\",\"parent\":\"02_LowerRoute\",\"bounds\":\"Center: (450.43, -0.83, 40.00), Extents: (9.03, 0.83, 1.00)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Brick.mat\"]},{\"name\":\"Lower_DoorRoof\",\"parent\":\"02_LowerRoute\",\"bounds\":\"Center: (443.85, 4.10, 40.00), Extents: (2.45, 1.20, 1.00)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Brick.mat\"]},{\"name\":\"ElderFinalDoor\",\"parent\":\"02_LowerRoute\",\"bounds\":\"Center: (446.05, 1.45, 40.00), Extents: (0.15, 1.55, 1.00)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_OldTimber.mat\"]},{\"name\":\"Diamond\",\"parent\":\"ElderDoorDiamond\",\"bounds\":\"Center: (445.10, 5.25, 38.70), Extents: (0.45, 0.45, 0.18)\",\"materials\":[\"Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Door.mat\"]},{\"name\":\"Lower_FinalGround_Coping\",\"parent\":\"00_TerrainDressing\",\"bounds\":\"Center: (450.43, -0.04, 38.97), Extents: (9.02, 0.04, 0.04)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Coping.mat\"]},{\"name\":\"Lower_FinalGround_BrickFoundation\",\"parent\":\"00_TerrainDressing\",\"bounds\":\"Center: (450.43, -5.33, 39.05), Extents: (9.02, 3.68, 0.05)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Brick.mat\"]},{\"name\":\"Lower_FinalGround_RearPavement\",\"parent\":\"00_TerrainDressing\",\"bounds\":\"Center: (450.43, -0.04, 42.35), Extents: (9.02, 0.04, 1.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Pavement.mat\"]},{\"name\":\"Lower_FinalGround_GardenEdge\",\"parent\":\"00_TerrainDressing\",\"bounds\":\"Center: (450.43, -0.01, 43.66), Extents: (9.02, 0.05, 0.04)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Coping.mat\"]},{\"name\":\"Lower_DoorRoof_Coping\",\"parent\":\"00_TerrainDressing\",\"bounds\":\"Center: (443.85, 5.27, 38.97), Extents: (2.45, 0.04, 0.04)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Coping.mat\"]},{\"name\":\"GardenBush_18\",\"parent\":\"01_CommunityWalk\",\"bounds\":\"Center: (445.80, 0.21, 44.08), Extents: (0.23, 0.21, 0.23)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat\"]},{\"name\":\"FlowerBed_18\",\"parent\":\"01_CommunityWalk\",\"bounds\":\"Center: (445.95, 0.14, 43.56), Extents: (0.20, 0.12, 0.16)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H2.mat\"]},{\"name\":\"GardenBush_19\",\"parent\":\"01_CommunityWalk\",\"bounds\":\"Center: (451.00, 0.26, 44.13), Extents: (0.29, 0.26, 0.28)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat\"]},{\"name\":\"GardenBush_20\",\"parent\":\"01_CommunityWalk\",\"bounds\":\"Center: (453.60, 0.31, 44.18), Extents: (0.34, 0.31, 0.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat\"]},{\"name\":\"FlowerBed_20\",\"parent\":\"01_CommunityWalk\",\"bounds\":\"Center: (453.75, 0.14, 43.56), Extents: (0.20, 0.12, 0.16)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H2.mat\"]},{\"name\":\"GardenBush_21\",\"parent\":\"01_CommunityWalk\",\"bounds\":\"Center: (456.90, 0.21, 44.08), Extents: (0.23, 0.21, 0.23)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat\"]},{\"name\":\"GardenBush_22\",\"parent\":\"01_CommunityWalk\",\"bounds\":\"Center: (458.50, 0.26, 44.13), Extents: (0.29, 0.26, 0.28)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat\"]},{\"name\":\"FlowerBed_22\",\"parent\":\"01_CommunityWalk\",\"bounds\":\"Center: (458.65, 0.14, 43.56), Extents: (0.20, 0.12, 0.16)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H2.mat\"]},{\"name\":\"Final_GardenHouse\",\"parent\":\"03_HomeStreet\",\"bounds\":\"Center: (450.10, 1.80, 47.90), Extents: (3.31, 2.15, 1.90)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H9.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H9.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H9.mat\"]},{\"name\":\"Homecoming_House\",\"parent\":\"03_HomeStreet\",\"bounds\":\"Center: (454.86, 1.70, 46.90), Extents: (4.39, 2.05, 1.69)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H5.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H5.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H5.mat\"]},{\"name\":\"FinalStreet_Tree\",\"parent\":\"03_HomeStreet\",\"bounds\":\"Center: (452.10, 2.25, 47.94), Extents: (1.22, 2.25, 1.24)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H11.mat\"]},{\"name\":\"FinalStreet_Lamp\",\"parent\":\"03_HomeStreet\",\"bounds\":\"Center: (451.70, 1.40, 43.15), Extents: (0.13, 1.40, 0.55)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat\"]},{\"name\":\"Home_Bench\",\"parent\":\"03_HomeStreet\",\"bounds\":\"Center: (457.40, 0.41, 42.90), Extents: (0.81, 0.41, 0.25)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat\"]},{\"name\":\"Home_Mailbox\",\"parent\":\"03_HomeStreet\",\"bounds\":\"Center: (455.10, 0.38, 42.95), Extents: (0.07, 0.38, 0.13)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat\"]},{\"name\":\"SM_Prop_LetterBox_01_Door_01\",\"parent\":\"Home_Mailbox\",\"bounds\":\"Center: (455.10, 0.68, 42.81), Extents: (0.07, 0.09, 0.01)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat\"]},{\"name\":\"SM_Prop_LetterBox_01_Flag\",\"parent\":\"Home_Mailbox\",\"bounds\":\"Center: (455.17, 0.76, 42.95), Extents: (0.01, 0.09, 0.03)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat\"]},{\"name\":\"Home_Fence\",\"parent\":\"03_HomeStreet\",\"bounds\":\"Center: (456.00, 0.38, 43.74), Extents: (0.84, 0.38, 0.04)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat\"]},{\"name\":\"Home_Pot\",\"parent\":\"03_HomeStreet\",\"bounds\":\"Center: (458.10, 0.40, 42.80), Extents: (0.22, 0.40, 0.20)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat\"]},{\"name\":\"FarNeighborhoodGround\",\"parent\":\"04_DistantNeighborhood\",\"bounds\":\"Center: (410.00, -6.05, 53.90), Extents: (80.00, 5.50, 0.03)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_FarGreenGround.mat\"]},{\"name\":\"Far_House_11\",\"parent\":\"04_DistantNeighborhood\",\"bounds\":\"Center: (441.00, 1.10, 52.83), Extents: (3.68, 1.70, 0.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_Glass_H48.mat\"]},{\"name\":\"SM_Bld_Shop_01_Door_R\",\"parent\":\"Far_House_11\",\"bounds\":\"Center: (441.41, 0.36, 52.56), Extents: (0.41, 0.78, 0.00)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_Glass_H48.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\"]},{\"name\":\"SM_Bld_Shop_01_Door_Rear_01\",\"parent\":\"Far_House_11\",\"bounds\":\"Center: (443.53, 0.34, 52.99), Extents: (0.36, 0.78, 0.01)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\"]},{\"name\":\"SM_Bld_Shop_01_Door_Rear_02\",\"parent\":\"Far_House_11\",\"bounds\":\"Center: (442.32, 0.33, 53.07), Extents: (0.12, 0.78, 0.03)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\"]},{\"name\":\"Far_House_12\",\"parent\":\"04_DistantNeighborhood\",\"bounds\":\"Center: (450.00, 0.65, 52.83), Extents: (1.92, 1.25, 0.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H48.mat\"]},{\"name\":\"Far_House_13\",\"parent\":\"04_DistantNeighborhood\",\"bounds\":\"Center: (459.00, 0.88, 52.83), Extents: (3.16, 1.48, 0.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H48.mat\"]},{\"name\":\"Far_House_14\",\"parent\":\"04_DistantNeighborhood\",\"bounds\":\"Center: (468.00, 1.10, 52.83), Extents: (2.65, 1.70, 0.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat\",\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H48.mat\"]},{\"name\":\"Far_Hill_2\",\"parent\":\"04_DistantNeighborhood\",\"bounds\":\"Center: (405.00, 2.00, 54.33), Extents: (39.08, 5.00, 0.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H62.mat\"]},{\"name\":\"Far_Hill_3\",\"parent\":\"04_DistantNeighborhood\",\"bounds\":\"Center: (435.00, 2.00, 54.33), Extents: (39.08, 5.00, 0.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H62.mat\"]},{\"name\":\"Far_Hill_4\",\"parent\":\"04_DistantNeighborhood\",\"bounds\":\"Center: (465.00, 2.00, 54.33), Extents: (39.08, 5.00, 0.33)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H62.mat\"]},{\"name\":\"Level01_Sky\",\"parent\":\"05_Sky\",\"bounds\":\"Center: (410.00, 8.00, 54.75), Extents: (80.00, 32.50, 0.03)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Sky.mat\"]},{\"name\":\"Cloud_9\",\"parent\":\"05_Sky\",\"bounds\":\"Center: (450.80, 6.68, 54.07), Extents: (1.52, 0.38, 0.37)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H16.mat\"]},{\"name\":\"Cloud_10\",\"parent\":\"05_Sky\",\"bounds\":\"Center: (462.00, 7.30, 54.10), Extents: (1.28, 0.30, 0.40)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H16.mat\"]},{\"name\":\"Neighbor_Homecoming\",\"parent\":\"06_InteractionLandmarks\",\"bounds\":\"Center: (457.95, 0.68, 40.75), Extents: (0.20, 0.68, 0.15)\",\"materials\":[\"Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Npc.mat\"]}]},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "components": [
+            {
+              "name": "Jay_Side",
+              "type": "SideCharacterVisual",
+              "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.SideCharacterVisual\",\"motor\":{\"instanceID\":0},\"animator\":{\"instanceID\":0},\"facingRoot\":{\"instanceID\":0},\"turnSpeed\":1080.0,\"visualHeight\":1.2799999713897706,\"soleHeightAboveVisualRoot\":0.017500000074505807,\"airborneVisualOffset\":-0.029999999329447748,\"floorClearance\":-0.014999999664723874,\"maxGroundCorrection\":0.15000000596046449,\"groundAlignmentSmoothTime\":0.03500000014901161}}"
+            },
+            {
+              "name": "ElderFinalDoor",
+              "type": "LockedDoor",
+              "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LockedDoor\",\"session\":{\"instanceID\":0},\"solidCollider\":{\"instanceID\":0},\"closedVisuals\":[{\"instanceID\":0}],\"hingeMotion\":{\"instanceID\":0},\"startOpen\":false}}"
+            },
+            {
+              "name": "ElderDoorDiamond",
+              "type": "HitSwitch",
+              "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.HitSwitch\",\"session\":{\"instanceID\":0},\"displayName\":\"Operate switch with bat\",\"interactionPoint\":{\"instanceID\":0},\"interactionRadius\":1.5,\"ageMask\":8,\"doors\":[{\"instanceID\":0}],\"targetCollider\":{\"instanceID\":0},\"visual\":{\"instanceID\":0},\"offColor\":{\"r\":1.0,\"g\":0.23000000417232514,\"b\":0.30000001192092898,\"a\":1.0},\"onColor\":{\"r\":0.25,\"g\":0.8999999761581421,\"b\":0.4000000059604645,\"a\":1.0}}}"
+            },
+            {
+              "name": "ElderChapterEnd",
+              "type": "ElderLevelGoal",
+              "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.ElderLevelGoal\",\"session\":{\"instanceID\":0},\"displayName\":\"Reach the end of the path\",\"interactionPoint\":{\"instanceID\":0},\"interactionRadius\":2.200000047683716,\"ageMask\":8,\"goalId\":\"elder_level_04\",\"requiredPuzzleIds\":[\"elder_lighter_handover\",\"elder_book_clue\"]}}"
+            }
+          ],
+          "profile": "Assets/_MirrorOfLife/Data/Level04/Age_Elder_Level04.asset",
+          "motor": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.SideMotor\",\"session\":{\"instanceID\":0},\"bubbles\":{\"instanceID\":0},\"groundMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"body\":{\"instanceID\":0}}}",
+          "endGeometry": [
+            {
+              "name": "Lower_RampIsland",
+              "parent": "02_LowerRoute",
+              "trigger": false,
+              "bounds": "Center: (434.70, 0.50, 40.00), Extents: (3.85, 2.15, 1.00)",
+              "type": "BoxCollider"
+            },
+            {
+              "name": "Lower_FinalGround",
+              "parent": "02_LowerRoute",
+              "trigger": false,
+              "bounds": "Center: (450.43, -0.83, 40.00), Extents: (9.02, 0.83, 1.00)",
+              "type": "BoxCollider"
+            },
+            {
+              "name": "Lower_DoorRoof",
+              "parent": "02_LowerRoute",
+              "trigger": false,
+              "bounds": "Center: (443.85, 4.10, 40.00), Extents: (2.45, 1.20, 1.00)",
+              "type": "BoxCollider"
+            },
+            {
+              "name": "ElderFinalDoor",
+              "parent": "02_LowerRoute",
+              "trigger": false,
+              "bounds": "Center: (446.05, 1.45, 40.00), Extents: (0.15, 1.55, 1.00)",
+              "type": "BoxCollider"
+            },
+            {
+              "name": "Checkpoint_FinalGround",
+              "parent": "02_LowerRoute",
+              "trigger": true,
+              "bounds": "Center: (449.05, 0.85, 40.00), Extents: (0.40, 0.95, 1.00)",
+              "type": "BoxCollider"
+            }
+          ],
+          "art": [
+            {
+              "name": "Lower_FinalGround",
+              "parent": "02_LowerRoute",
+              "bounds": "Center: (450.43, -0.83, 40.00), Extents: (9.03, 0.83, 1.00)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Brick.mat"
+              ]
+            },
+            {
+              "name": "Lower_DoorRoof",
+              "parent": "02_LowerRoute",
+              "bounds": "Center: (443.85, 4.10, 40.00), Extents: (2.45, 1.20, 1.00)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Brick.mat"
+              ]
+            },
+            {
+              "name": "ElderFinalDoor",
+              "parent": "02_LowerRoute",
+              "bounds": "Center: (446.05, 1.45, 40.00), Extents: (0.15, 1.55, 1.00)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_OldTimber.mat"
+              ]
+            },
+            {
+              "name": "Diamond",
+              "parent": "ElderDoorDiamond",
+              "bounds": "Center: (445.10, 5.25, 38.70), Extents: (0.45, 0.45, 0.18)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/Materials/Level04/M_Level04_Door.mat"
+              ]
+            },
+            {
+              "name": "Lower_FinalGround_Coping",
+              "parent": "00_TerrainDressing",
+              "bounds": "Center: (450.43, -0.04, 38.97), Extents: (9.02, 0.04, 0.04)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Coping.mat"
+              ]
+            },
+            {
+              "name": "Lower_FinalGround_BrickFoundation",
+              "parent": "00_TerrainDressing",
+              "bounds": "Center: (450.43, -5.33, 39.05), Extents: (9.02, 3.68, 0.05)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Brick.mat"
+              ]
+            },
+            {
+              "name": "Lower_FinalGround_RearPavement",
+              "parent": "00_TerrainDressing",
+              "bounds": "Center: (450.43, -0.04, 42.35), Extents: (9.02, 0.04, 1.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Pavement.mat"
+              ]
+            },
+            {
+              "name": "Lower_FinalGround_GardenEdge",
+              "parent": "00_TerrainDressing",
+              "bounds": "Center: (450.43, -0.01, 43.66), Extents: (9.02, 0.05, 0.04)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Coping.mat"
+              ]
+            },
+            {
+              "name": "Lower_DoorRoof_Coping",
+              "parent": "00_TerrainDressing",
+              "bounds": "Center: (443.85, 5.27, 38.97), Extents: (2.45, 0.04, 0.04)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Coping.mat"
+              ]
+            },
+            {
+              "name": "GardenBush_18",
+              "parent": "01_CommunityWalk",
+              "bounds": "Center: (445.80, 0.21, 44.08), Extents: (0.23, 0.21, 0.23)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat"
+              ]
+            },
+            {
+              "name": "FlowerBed_18",
+              "parent": "01_CommunityWalk",
+              "bounds": "Center: (445.95, 0.14, 43.56), Extents: (0.20, 0.12, 0.16)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H2.mat"
+              ]
+            },
+            {
+              "name": "GardenBush_19",
+              "parent": "01_CommunityWalk",
+              "bounds": "Center: (451.00, 0.26, 44.13), Extents: (0.29, 0.26, 0.28)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat"
+              ]
+            },
+            {
+              "name": "GardenBush_20",
+              "parent": "01_CommunityWalk",
+              "bounds": "Center: (453.60, 0.31, 44.18), Extents: (0.34, 0.31, 0.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat"
+              ]
+            },
+            {
+              "name": "FlowerBed_20",
+              "parent": "01_CommunityWalk",
+              "bounds": "Center: (453.75, 0.14, 43.56), Extents: (0.20, 0.12, 0.16)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H2.mat"
+              ]
+            },
+            {
+              "name": "GardenBush_21",
+              "parent": "01_CommunityWalk",
+              "bounds": "Center: (456.90, 0.21, 44.08), Extents: (0.23, 0.21, 0.23)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat"
+              ]
+            },
+            {
+              "name": "GardenBush_22",
+              "parent": "01_CommunityWalk",
+              "bounds": "Center: (458.50, 0.26, 44.13), Extents: (0.29, 0.26, 0.28)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat"
+              ]
+            },
+            {
+              "name": "FlowerBed_22",
+              "parent": "01_CommunityWalk",
+              "bounds": "Center: (458.65, 0.14, 43.56), Extents: (0.20, 0.12, 0.16)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H2.mat"
+              ]
+            },
+            {
+              "name": "Final_GardenHouse",
+              "parent": "03_HomeStreet",
+              "bounds": "Center: (450.10, 1.80, 47.90), Extents: (3.31, 2.15, 1.90)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H9.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H9.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H9.mat"
+              ]
+            },
+            {
+              "name": "Homecoming_House",
+              "parent": "03_HomeStreet",
+              "bounds": "Center: (454.86, 1.70, 46.90), Extents: (4.39, 2.05, 1.69)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H5.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H5.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H5.mat"
+              ]
+            },
+            {
+              "name": "FinalStreet_Tree",
+              "parent": "03_HomeStreet",
+              "bounds": "Center: (452.10, 2.25, 47.94), Extents: (1.22, 2.25, 1.24)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H11.mat"
+              ]
+            },
+            {
+              "name": "FinalStreet_Lamp",
+              "parent": "03_HomeStreet",
+              "bounds": "Center: (451.70, 1.40, 43.15), Extents: (0.13, 1.40, 0.55)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat"
+              ]
+            },
+            {
+              "name": "Home_Bench",
+              "parent": "03_HomeStreet",
+              "bounds": "Center: (457.40, 0.41, 42.90), Extents: (0.81, 0.41, 0.25)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat"
+              ]
+            },
+            {
+              "name": "Home_Mailbox",
+              "parent": "03_HomeStreet",
+              "bounds": "Center: (455.10, 0.38, 42.95), Extents: (0.07, 0.38, 0.13)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat"
+              ]
+            },
+            {
+              "name": "SM_Prop_LetterBox_01_Door_01",
+              "parent": "Home_Mailbox",
+              "bounds": "Center: (455.10, 0.68, 42.81), Extents: (0.07, 0.09, 0.01)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat"
+              ]
+            },
+            {
+              "name": "SM_Prop_LetterBox_01_Flag",
+              "parent": "Home_Mailbox",
+              "bounds": "Center: (455.17, 0.76, 42.95), Extents: (0.01, 0.09, 0.03)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat"
+              ]
+            },
+            {
+              "name": "Home_Fence",
+              "parent": "03_HomeStreet",
+              "bounds": "Center: (456.00, 0.38, 43.74), Extents: (0.84, 0.38, 0.04)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H4.mat"
+              ]
+            },
+            {
+              "name": "Home_Pot",
+              "parent": "03_HomeStreet",
+              "bounds": "Center: (458.10, 0.40, 42.80), Extents: (0.22, 0.40, 0.20)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H3.mat"
+              ]
+            },
+            {
+              "name": "FarNeighborhoodGround",
+              "parent": "04_DistantNeighborhood",
+              "bounds": "Center: (410.00, -6.05, 53.90), Extents: (80.00, 5.50, 0.03)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_FarGreenGround.mat"
+              ]
+            },
+            {
+              "name": "Far_House_11",
+              "parent": "04_DistantNeighborhood",
+              "bounds": "Center: (441.00, 1.10, 52.83), Extents: (3.68, 1.70, 0.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_Glass_H48.mat"
+              ]
+            },
+            {
+              "name": "SM_Bld_Shop_01_Door_R",
+              "parent": "Far_House_11",
+              "bounds": "Center: (441.41, 0.36, 52.56), Extents: (0.41, 0.78, 0.00)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_Glass_H48.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat"
+              ]
+            },
+            {
+              "name": "SM_Bld_Shop_01_Door_Rear_01",
+              "parent": "Far_House_11",
+              "bounds": "Center: (443.53, 0.34, 52.99), Extents: (0.36, 0.78, 0.01)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat"
+              ]
+            },
+            {
+              "name": "SM_Bld_Shop_01_Door_Rear_02",
+              "parent": "Far_House_11",
+              "bounds": "Center: (442.32, 0.33, 53.07), Extents: (0.12, 0.78, 0.03)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat"
+              ]
+            },
+            {
+              "name": "Far_House_12",
+              "parent": "04_DistantNeighborhood",
+              "bounds": "Center: (450.00, 0.65, 52.83), Extents: (1.92, 1.25, 0.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H48.mat"
+              ]
+            },
+            {
+              "name": "Far_House_13",
+              "parent": "04_DistantNeighborhood",
+              "bounds": "Center: (459.00, 0.88, 52.83), Extents: (3.16, 1.48, 0.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H48.mat"
+              ]
+            },
+            {
+              "name": "Far_House_14",
+              "parent": "04_DistantNeighborhood",
+              "bounds": "Center: (468.00, 1.10, 52.83), Extents: (2.65, 1.70, 0.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H48.mat",
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Window_Glass_01_Opaque_H48.mat"
+              ]
+            },
+            {
+              "name": "Far_Hill_2",
+              "parent": "04_DistantNeighborhood",
+              "bounds": "Center: (405.00, 2.00, 54.33), Extents: (39.08, 5.00, 0.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H62.mat"
+              ]
+            },
+            {
+              "name": "Far_Hill_3",
+              "parent": "04_DistantNeighborhood",
+              "bounds": "Center: (435.00, 2.00, 54.33), Extents: (39.08, 5.00, 0.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H62.mat"
+              ]
+            },
+            {
+              "name": "Far_Hill_4",
+              "parent": "04_DistantNeighborhood",
+              "bounds": "Center: (465.00, 2.00, 54.33), Extents: (39.08, 5.00, 0.33)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H62.mat"
+              ]
+            },
+            {
+              "name": "Level01_Sky",
+              "parent": "05_Sky",
+              "bounds": "Center: (410.00, 8.00, 54.75), Extents: (80.00, 32.50, 0.03)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Sky.mat"
+              ]
+            },
+            {
+              "name": "Cloud_9",
+              "parent": "05_Sky",
+              "bounds": "Center: (450.80, 6.68, 54.07), Extents: (1.52, 0.38, 0.37)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H16.mat"
+              ]
+            },
+            {
+              "name": "Cloud_10",
+              "parent": "05_Sky",
+              "bounds": "Center: (462.00, 7.30, 54.10), Extents: (1.28, 0.30, 0.40)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_PolygonTown_01_A_H16.mat"
+              ]
+            },
+            {
+              "name": "Neighbor_Homecoming",
+              "parent": "06_InteractionLandmarks",
+              "bounds": "Center: (457.95, 0.68, 40.75), Extents: (0.20, 0.68, 0.15)",
+              "materials": [
+                "Assets/_MirrorOfLife/Art/ElderTown/Materials/M_ElderTown_Level01Npc.mat"
+              ]
+            }
+          ]
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "scope": "Connected two-visual-tree integration, exact three runtime hashes, and measured Boss standing refinement only",
+  "inputSha256": {
+    "Documentation\\Verification\\AdultCaseConnected_20261027\\Core_Before.json": "79cd50bc64947f5f66bb6a72fc122b739b223ff97e89a803d9ecbc0504507d4c",
+    "Documentation\\Verification\\AdultCaseConnected_20261027\\Core_After.json": "d3e49e6485dc7a33d5a948a9294c953a3502bd4239acecd40f51e4c62f3391b4",
+    "Documentation\\Verification\\AdultCaseConnected_20261027\\Build\\SuitcaseConnectedIntegration.json": "3aa2bb365d7dd1f7c648ad8d8e6e9e13b0a3c1b43a2920c0d2c268f522c8a79c",
+    "Documentation\\Verification\\AdultCaseConnected_20261027\\ImportedMotionContract.json": "6698f7500ce2e617c34d721beaadf6cdae925c91178d19a3df94225d7579ae92",
+    "Documentation\\Verification\\AdultCaseLongEdge_20261027\\Highlight\\BossStandingRefinement.json": "f39111606bff46dc6e0c9a01b5d27cbe07cadf43d1701a1e2aa67cd96cbb9715"
+  },
+  "beforeSceneSha256": "86e57bd85002666273fe8b1191f07f5d861f42a8fd042ec07c7634cd529ef711",
+  "afterSceneSha256": "e4041281f25e30ab1440cd925972bffc74ab1a51026dcd2476e93d08530177c1",
+  "savedClean": true,
+  "originalRecords": 13698,
+  "strictOriginalRecordsOutsideVisuals": 13614,
+  "actualChangedOriginalRecords": [
+    "_Room3D/StudentSupplies/SuitcasePickup::MirrorOfLife.AdultSuitcasePickup[0]",
+    "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossBody::UnityEngine.Transform[0]"
+  ],
+  "deletedVisualRecords": 84,
+  "createdVisualRecords": 104,
+  "originalCollidersUnchanged": 222,
+  "allOtherOriginalPosesUnchanged": true,
+  "protectedDependencyFiles": 2008,
+  "unchangedOriginalDependencyBytes": 2005,
+  "exactRuntimeHashes": {
+    "Assets/_MirrorOfLife/Scripts/Runtime/Items/AdultSuitcasePickup.cs": "5cc8e7896ab306b0cb9e3c5fc21ddf2fe396d17d33c1dd166f360e8e79d6cf5d",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Items/AdultDraggableBlock.cs": "e7c5c2a8d36a747b95a22f9d10241e55b070bd9354bac5b5f22f45aceb74f933",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Presentation/AdultSideInteractionHighlight.cs": "b229c7dc4b23142257424b17564e48f80fc46bb94bb50a5360ba3ae5236af92b"
+  },
+  "oldVisualAssetsPreserved": [
+    "Assets/_MirrorOfLife/Art/AdultRoom/Models/SuitcaseLongEdge/Pickup_suitcase.fbx",
+    "Assets/_MirrorOfLife/Art/AdultRoom/Models/SuitcaseLongEdge/Pickup_suitcase.fbx.meta",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcaseLongEdge/PF_AdultSuitcasePacking_Visual2D.prefab",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcaseLongEdge/PF_AdultSuitcasePacking_Visual2D.prefab.meta",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcaseLongEdge/PF_AdultSuitcasePacking_Visual3D.prefab",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcaseLongEdge/PF_AdultSuitcasePacking_Visual3D.prefab.meta"
+  ],
+  "newDependencyFiles": [
+    "Assets/_MirrorOfLife/Art/AdultRoom/Models/SuitcaseConnected/Pickup_suitcase.fbx",
+    "Assets/_MirrorOfLife/Art/AdultRoom/Models/SuitcaseConnected/Pickup_suitcase.fbx.meta",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcaseConnected/PF_AdultSuitcasePacking_Visual2D.prefab",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcaseConnected/PF_AdultSuitcasePacking_Visual2D.prefab.meta",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcaseConnected/PF_AdultSuitcasePacking_Visual3D.prefab",
+    "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcaseConnected/PF_AdultSuitcasePacking_Visual3D.prefab.meta"
+  ],
+  "guardedOldAssets": 62,
+  "standingVisualAllowedMaxXShrinkMeters": 0.006355,
+  "nativeTestSummary": {
+    "firstRun": {
+      "passed": 13,
+      "failed": 1
+    },
+    "focusedRerunPassed": 1,
+    "latestDistinctPassed": 14,
+    "latestDistinctCases": 14
+  },
+  "beforeUtc": "2026-10-28T03:33:49.3833343Z",
+  "afterUtc": "2026-10-28T03:45:01.8292090Z",
+  "notes": [
+    "Scope is frozen at Core_After; current disk may contain later decoration edits, audited independently against Core_Final.",
+    "No whole Pickup component exemption: only seven explicit fields plus the exact new serialized defaults are allowed.",
+    "Every original Collider and every original nonvisual pose except the receipt-authorized BossBody pose is unchanged.",
+    "Old dependency SHA values are compared between saved snapshots; the six removed dependencies, new dependencies, three runtime files and 62 guarded old assets are also rehashed from disk.",
+    "Tests use measured fixture stations and real input; this report does not claim a continuous full-level playthrough."
+  ]
+}

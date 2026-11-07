@@ -1,0 +1,113 @@
+// C# 6 execute_code METHOD BODY. Asset preparation only; no live scene edits.
+// Execute only under the root agent's exclusive Unity ownership, after reviewing.
+string art = "Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028";
+string project = System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+string source = System.IO.Path.Combine(project, "ArtSource/SharedRoom/Elder/Refinement_20261028/UnityExport");
+string working = System.IO.Path.Combine(project, "ArtSource/SharedRoom/Elder/Refinement_20261028/Working");
+System.Action<bool,string> require = (ok,msg) => { if (!ok) throw new System.InvalidOperationException(msg); };
+require(!UnityEditor.EditorApplication.isPlaying && !UnityEditor.EditorApplication.isCompiling, "Stop Play/compilation first.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path == "Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity", "Open formal Level04 first.");
+require(!scene.isDirty, "Save or preserve existing edits before preparing assets.");
+require(!System.IO.Directory.Exists(System.IO.Path.Combine(project,art)), "New revision asset folder already exists; inspect its receipt before any retry.");
+var layout = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(source,"Room_Layout.json")));
+require((int)layout["revision"] == 6, "Expected final Elder revision6.");
+var materialList = (Newtonsoft.Json.Linq.JArray)Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(source,"Materials.json")))["materials"];
+System.Func<string,string> hash = p => { using (var h = System.Security.Cryptography.SHA256.Create()) return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-", "").ToLowerInvariant(); };
+var sourceHashes = new Newtonsoft.Json.Linq.JObject();
+foreach (string p in System.IO.Directory.GetFiles(source,"*",System.IO.SearchOption.AllDirectories)) sourceHashes[p] = hash(p);
+System.Action<string> folder = p => { string current="Assets"; string[] pieces=p.Split('/'); for(int i=1;i<pieces.Length;i++){ string next=current+"/"+pieces[i]; if(!UnityEditor.AssetDatabase.IsValidFolder(next)) UnityEditor.AssetDatabase.CreateFolder(current,pieces[i]); current=next; } };
+folder(art+"/Models"); folder(art+"/Materials"); folder(art+"/FunctionalMeshes"); folder(art+"/Prefabs");
+var materials = new System.Collections.Generic.Dictionary<string,UnityEngine.Material>(System.StringComparer.Ordinal);
+var created = new Newtonsoft.Json.Linq.JArray();
+var shader = UnityEngine.Shader.Find("Universal Render Pipeline/Lit"); require(shader != null,"URP Lit unavailable.");
+foreach (Newtonsoft.Json.Linq.JObject rec in materialList)
+{
+    string name=(string)rec["name"]; require(name.IndexOfAny(System.IO.Path.GetInvalidFileNameChars())<0,"Unsafe material filename.");
+    var c=(Newtonsoft.Json.Linq.JArray)(rec["baseColorSrgb"] ?? rec["baseColorLinear"]);
+    var color=new UnityEngine.Color((float)c[0],(float)c[1],(float)c[2],c.Count>3?(float)c[3]:1);
+    if(rec["baseColorSrgb"]==null) color=color.gamma;
+    float transmission=rec["transmission"]!=null?(float)rec["transmission"]:0;
+    float alpha=rec["alpha"]!=null?(float)rec["alpha"]:1;
+    bool transparent=transmission>.5f || alpha<.999f;
+    color.a=transmission>.5f?UnityEngine.Mathf.Clamp(1-transmission,.10f,.30f):UnityEngine.Mathf.Clamp01(alpha);
+    var mat=new UnityEngine.Material(shader);mat.name=name;
+    mat.SetColor("_BaseColor",color); if(mat.HasProperty("_Color")) mat.SetColor("_Color",color);
+    float metallic=rec["metallic"]!=null?(float)rec["metallic"]:0;
+    mat.SetFloat("_Metallic",UnityEngine.Mathf.Clamp01(metallic));mat.SetFloat("_Smoothness",1-UnityEngine.Mathf.Clamp01((float)rec["roughness"]));
+    mat.SetFloat("_Surface",transparent?1:0);mat.SetFloat("_Blend",0);mat.SetFloat("_AlphaClip",0);
+    mat.SetFloat("_SrcBlend",(float)(transparent?UnityEngine.Rendering.BlendMode.SrcAlpha:UnityEngine.Rendering.BlendMode.One));
+    mat.SetFloat("_DstBlend",(float)(transparent?UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha:UnityEngine.Rendering.BlendMode.Zero));
+    mat.SetFloat("_SrcBlendAlpha",(float)UnityEngine.Rendering.BlendMode.One);
+    mat.SetFloat("_DstBlendAlpha",(float)(transparent?UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha:UnityEngine.Rendering.BlendMode.Zero));
+    mat.SetFloat("_ZWrite",transparent?0:1);mat.SetFloat("_Cull",(float)(transparent?UnityEngine.Rendering.CullMode.Off:UnityEngine.Rendering.CullMode.Back));
+    if(transparent) mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+    mat.SetOverrideTag("RenderType",transparent?"Transparent":"Opaque");mat.renderQueue=(int)(transparent?UnityEngine.Rendering.RenderQueue.Transparent:UnityEngine.Rendering.RenderQueue.Geometry);
+    mat.SetShaderPassEnabled("ShadowCaster",!transparent);mat.SetShaderPassEnabled("DepthOnly",!transparent);mat.SetShaderPassEnabled("DepthNormals",!transparent);
+    if(metallic<.1f && !transparent){mat.SetFloat("_SpecularHighlights",0);mat.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");}
+    var emission=rec["emissionColorLinear"] as Newtonsoft.Json.Linq.JArray;
+    if(emission!=null && emission.Count>=3){float strength=rec["emissionStrength"]!=null?(float)rec["emissionStrength"]:0;var ec=new UnityEngine.Color((float)emission[0],(float)emission[1],(float)emission[2])*strength;mat.SetColor("_EmissionColor",ec);if(ec.maxColorComponent>0)mat.EnableKeyword("_EMISSION");}
+    // This frozen revision currently has no image-node materials. Refuse a future
+    // image-bearing revision rather than silently replacing its texture with tint.
+    require(rec["images"]==null || ((Newtonsoft.Json.Linq.JArray)rec["images"]).Count==0,"New texture material requires an explicit texture binding implementation: "+name);
+    mat.enableInstancing=true;
+    string path=art+"/Materials/"+name+".mat";UnityEditor.AssetDatabase.CreateAsset(mat,path);UnityEditor.AssetDatabase.SaveAssetIfDirty(mat);materials.Add(name,mat);created.Add(path);
+}
+foreach(string file in new[]{"ElderRoom_Static.fbx","BookAnnotations.fbx","InheritedBat_WalkingSupport.fbx"})
+{
+    string path=art+"/Models/"+file;System.IO.File.Copy(System.IO.Path.Combine(source,"Models/"+file),System.IO.Path.Combine(project,path),false);
+    UnityEditor.AssetDatabase.ImportAsset(path,UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+    var importer=UnityEditor.AssetImporter.GetAtPath(path) as UnityEditor.ModelImporter;require(importer!=null,"Missing ModelImporter.");
+    importer.materialImportMode=UnityEditor.ModelImporterMaterialImportMode.ImportStandard;importer.preserveHierarchy=true;importer.bakeAxisConversion=true;
+    importer.isReadable=true;importer.optimizeGameObjects=false;importer.globalScale=1;importer.useFileScale=true;importer.useFileUnits=true;
+    importer.addCollider=false;importer.importCameras=false;importer.importLights=false;importer.importAnimation=false;importer.animationType=UnityEditor.ModelImporterAnimationType.None;
+    importer.SaveAndReimport();
+    var names=new System.Collections.Generic.HashSet<string>();
+    foreach(var asset in UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path)) if(asset is UnityEngine.Material) names.Add(asset.name);
+    var model=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(path);require(model!=null,"Missing imported model.");
+    foreach(var r in model.GetComponentsInChildren<UnityEngine.Renderer>(true))foreach(var m in r.sharedMaterials)if(m!=null)names.Add(m.name);
+    foreach(string name in names){require(materials.ContainsKey(name),"Unknown FBX material "+name);importer.AddRemap(new UnityEditor.AssetImporter.SourceAssetIdentifier(typeof(UnityEngine.Material),name),materials[name]);}
+    importer.SaveAndReimport();created.Add(path);
+}
+foreach(Newtonsoft.Json.Linq.JObject visual in (Newtonsoft.Json.Linq.JArray)layout["functionalVisuals"])
+{
+    var data=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(source,(string)visual["normalizedMesh"])));
+    var v=(Newtonsoft.Json.Linq.JArray)data["vertices"];var n=(Newtonsoft.Json.Linq.JArray)data["normals"];var uv=(Newtonsoft.Json.Linq.JArray)data["uv"];
+    var mesh=new UnityEngine.Mesh();mesh.name=(string)data["name"];if(v.Count>65535)mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
+    var vv=new UnityEngine.Vector3[v.Count];var nn=new UnityEngine.Vector3[n.Count];var uu=new UnityEngine.Vector2[uv.Count];
+    for(int i=0;i<v.Count;i++)vv[i]=new UnityEngine.Vector3((float)v[i][0],(float)v[i][1],(float)v[i][2]);
+    for(int i=0;i<n.Count;i++)nn[i]=new UnityEngine.Vector3((float)n[i][0],(float)n[i][1],(float)n[i][2]);
+    for(int i=0;i<uv.Count;i++)uu[i]=new UnityEngine.Vector2((float)uv[i][0],(float)uv[i][1]);
+    mesh.vertices=vv;mesh.normals=nn;mesh.uv=uu;var sm=(Newtonsoft.Json.Linq.JArray)data["submeshes"];mesh.subMeshCount=sm.Count;
+    for(int i=0;i<sm.Count;i++){require(materials.ContainsKey((string)sm[i]["materialName"]),"Normalized material missing.");var a=(Newtonsoft.Json.Linq.JArray)sm[i]["triangles"];var ii=new int[a.Count];for(int j=0;j<a.Count;j++)ii[j]=(int)a[j];mesh.SetTriangles(ii,i,false);}
+    mesh.RecalculateBounds();string path=art+"/FunctionalMeshes/"+(string)data["name"]+".asset";UnityEditor.AssetDatabase.CreateAsset(mesh,path);UnityEditor.AssetDatabase.SaveAssetIfDirty(mesh);created.Add(path);
+}
+var roomRoots=scene.GetRootGameObjects();UnityEngine.Transform room=null;foreach(var root in roomRoots)if(root.name=="_Room3D")room=root.transform;require(room!=null,"Missing _Room3D.");
+var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();int colliderCount=0;float worstBounds=0;
+try
+{
+    var wrapper=new UnityEngine.GameObject("ElderRoom_Static");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(wrapper,preview);
+    var model=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(art+"/Models/ElderRoom_Static.fbx"),wrapper.transform);model.name="Model";
+    foreach(var t in wrapper.GetComponentsInChildren<UnityEngine.Transform>(true))t.gameObject.layer=room.Find("Floor").gameObject.layer;
+    foreach(Newtonsoft.Json.Linq.JObject row in (Newtonsoft.Json.Linq.JArray)layout["objects"])
+    {
+        string path=(string)row["exportPath"];var node=model.transform.Find(path);require(node!=null,"Missing exact FBX path: "+path);node.gameObject.SetActive((bool)row["defaultVisible"]);
+        if((string)row["type"]!="MESH")continue;
+        var mf=node.GetComponent<UnityEngine.MeshFilter>();require(mf!=null && mf.sharedMesh!=null,"Missing static mesh.");
+        var points=mf.sharedMesh.vertices;require(points.Length>0,"Empty mesh.");var b=new UnityEngine.Bounds(node.TransformPoint(points[0]),UnityEngine.Vector3.zero);foreach(var p in points)b.Encapsulate(node.TransformPoint(p));
+        var lo=row["boundsUnity"]["minimumUnity"];var hi=row["boundsUnity"]["maximumUnity"];
+        var min=new UnityEngine.Vector3((float)lo["x"],(float)lo["y"],(float)lo["z"]);var max=new UnityEngine.Vector3((float)hi["x"],(float)hi["y"],(float)hi["z"]);
+        float error=UnityEngine.Mathf.Max((b.min-min).magnitude,(b.max-max).magnitude);worstBounds=UnityEngine.Mathf.Max(worstBounds,error);require(error<.005f,"Imported world bounds mismatch: "+path+" error="+error);
+        string mode=(string)row["collider"];if(mode=="none")continue;require(mode=="mesh" || mode=="box","Unknown collider mode.");
+        if(mode=="mesh"){var mc=node.gameObject.AddComponent<UnityEngine.MeshCollider>();mc.sharedMesh=mf.sharedMesh;mc.convex=false;}else{var bc=node.gameObject.AddComponent<UnityEngine.BoxCollider>();bc.center=mf.sharedMesh.bounds.center;bc.size=mf.sharedMesh.bounds.size;}
+        colliderCount++;
+    }
+    require(colliderCount==184,"Expected184 reviewed static colliders.");require(wrapper.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Length==0 && wrapper.GetComponentsInChildren<UnityEngine.Rigidbody>(true).Length==0,"Static art acquired scripts or rigidbodies.");
+    string prefabPath=art+"/Prefabs/PF_ElderRoom_Static.prefab";require(UnityEditor.PrefabUtility.SaveAsPrefabAsset(wrapper,prefabPath)!=null,"Prefab save failed.");created.Add(prefabPath);
+}
+finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}
+foreach(var property in sourceHashes.Properties())require(hash(property.Name)==(string)property.Value,"Source package changed during import.");
+require(!scene.isDirty,"Asset-only preparation unexpectedly dirtied active scene.");
+var result=new Newtonsoft.Json.Linq.JObject();result["status"]="PREPARED";result["artFolder"]=art;result["sourceHashes"]=sourceHashes;result["createdAssets"]=created;result["colliders"]=colliderCount;result["maximumWorldBoundsErrorMetres"]=worstBounds;
+System.IO.File.WriteAllText(System.IO.Path.Combine(working,"Unity_Prepared_Receipt.json"),result.ToString(Newtonsoft.Json.Formatting.Indented));
+return result.ToString(Newtonsoft.Json.Formatting.None);

@@ -13,6 +13,8 @@ namespace MirrorOfLife
         [Min(.1f)] public float previewOrthographicSize = 12.5f;
         [Tooltip("Fixed placement plane distance in front of the mirror. Books move only across this plane.")]
         [Min(.1f)] public float placementMirrorDistance = 1.5f;
+        [Tooltip("Inset from each mirror edge for the book centre, as a fraction of the mirror size. Zero leaves aiming unrestricted.")]
+        [Range(0f, .45f)] public float placementEdgeInset;
         public bool storeInMirror = true;
         [Tooltip("Optional low-detail projection mesh. Leave empty to use every active child mesh.")]
         public MeshFilter projectionShape;

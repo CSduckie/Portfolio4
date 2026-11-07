@@ -11,8 +11,17 @@ namespace MirrorOfLife
         public Vector3 CurrentPosition { get; private set; }
         public string CurrentPuzzle { get; private set; }
         public int RespawnCount { get; private set; }
+        public event System.Action CheckpointReached;
+        public event System.Action CheckpointPresentationReset;
+        private Object lastArrivalSource;
+        private Vector3 lastArrivalPosition;
+        private string lastArrivalPuzzle;
+        private bool hasAnnouncedArrival;
         public void BeginStage()
         {
+            hasAnnouncedArrival = false;
+            lastArrivalSource = null;
+            CheckpointPresentationReset?.Invoke();
             int age = (int)session.State.Age;
             CurrentPosition = stageSpawns[age].position;
             CurrentPuzzle = "bridge_" + age;
@@ -21,7 +30,21 @@ namespace MirrorOfLife
         public void SetCheckpoint(Vector3 position, string puzzle)
         {
             CurrentPosition = position; CurrentPuzzle = puzzle;
-            session.Tell("Checkpoint reached. Earlier progress is kept.");
+        }
+        // Setup and restoration use SetCheckpoint silently. Only a real map arrival
+        // calls this method, so entering a scene does not announce a checkpoint.
+        public bool ArriveAtCheckpoint(Vector3 position, string puzzle, Object source)
+        {
+            bool repeated = hasAnnouncedArrival && lastArrivalSource == source &&
+                lastArrivalPuzzle == puzzle && (lastArrivalPosition - position).sqrMagnitude < .000001f;
+            SetCheckpoint(position, puzzle);
+            if (repeated) return false;
+            lastArrivalSource = source;
+            lastArrivalPosition = position;
+            lastArrivalPuzzle = puzzle;
+            hasAnnouncedArrival = true;
+            CheckpointReached?.Invoke();
+            return true;
         }
         public void Respawn(string message)
         {

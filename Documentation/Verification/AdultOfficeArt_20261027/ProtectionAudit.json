@@ -1,0 +1,1431 @@
+{
+  "schema": 1,
+  "utc": "2026-10-27T21:02:18.705Z",
+  "readOnly": true,
+  "scope": "Before/Core_Baseline.json versus final Core_Saved.json; no Unity/Blender calls. Disk checks read-only.",
+  "passed": false,
+  "baseline": {
+    "path": "Documentation/Verification/AdultOfficeArt_20261027/Before/Core_Baseline.json",
+    "sha256": "8c4ab81d70d1c3f640114b69d0a5aa8c2419fcafb3aebccf8d29584fa46cc79c",
+    "utc": "2026-10-27T20:40:32.7868907Z",
+    "records": 5539
+  },
+  "saved": {
+    "path": "Documentation/Verification/AdultOfficeArt_20261027/Core_Saved.json",
+    "sha256": "1175c2d5472cbf8af15f13dbcfebcd155e3b7c1c948cc726a379660df17f87c6",
+    "utc": "2026-10-27T21:00:17.4767612Z",
+    "sceneSha256": "19c1dd8fe3f8ffaa70be0875d0753ee5d3571c22a9ea1892fc563b1fd9ceb6ac",
+    "records": 10735,
+    "dirty": false
+  },
+  "unchangedOriginalRecords": 1615,
+  "approvedDeltaRecords": 113,
+  "importedArtDeltaRecords": 29,
+  "oldStaticPathRecordsRemapped": 3782,
+  "newRecords": 8978,
+  "protectedGameplayComponents": 90,
+  "originalFunctionalPhysicsRecordsUnchanged": 134,
+  "original2DColliderRecordsUnchanged": 76,
+  "originalRouteTransformsUnchanged": 156,
+  "newOfficeTypes": {
+    "GameObject": 1361,
+    "UnityEngine.Transform[0]": 1361,
+    "UnityEngine.MeshFilter[0]": 1202,
+    "UnityEngine.MeshRenderer[0]": 1227,
+    "UnityEngine.TextMesh[0]": 25
+  },
+  "notebooks": {
+    "unityFloat32GeometryUnchanged": true,
+    "referencesAndVisibilityUnchanged": true,
+    "jsonRoundTripNumericDifferences": 0,
+    "maximumDifference": 0,
+    "note": "Only decimal serialization of the same float32 vertices differs; no epsilon waiver for references/TRS/components."
+  },
+  "renderSettingsAndSavedLightmapSettingsUnchanged": true,
+  "protectedFilesUnchanged": 616,
+  "otherSceneAndProjectSettingsFilesUnchanged": 40,
+  "changedExistingFiles": [
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Brass.mat",
+      "before": "0e1b0303829ca81953f236e3fc0e14af6221b09b7cefdc0abf6d5e32c102654c",
+      "after": "b32117a61c4350a22b89a380dbc5d3133f1b84c960adb56e193e19ac51b55825",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Carpet.mat",
+      "before": "e565412fee97e8e3799610726f32d8134bc781cddc3790f9c93cbc69bcd430e7",
+      "after": "b2b8c910f55a92125f16cffecc596bd6e92b1250d39f5508e369b3543d4a7608",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Ceiling.mat",
+      "before": "434433c831d11597dee787fcdeb4ed9f3a3b4c5ded4a5e511af256c9d7355354",
+      "after": "3768cd6d8a328335dab88e1c4cad78b1204d0cfcb05720b4f919395cfd751760",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Dark.mat",
+      "before": "1a9235a41537bad81959536ebaf3cc9a54e9298767b688ea4dc378249b041ddd",
+      "after": "58e42f9ed2b63d6d6a0e1c0f2c23245e56e1a60ecb08d50ce2e15338a7d69831",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Fabric.mat",
+      "before": "9740dc3488c34fcaa8cab708d5107ac325c21e1a41161575ee023e4170fcac8e",
+      "after": "6145d2f62dda69461e19a5c8bd86088b16dfc296739abe549a985cdd062bd44b",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Graphite.mat",
+      "before": "4ba436a4d9719b20736acd5ae3aa6af0337a9420c7ffd023397710fcf622eedc",
+      "after": "081eff74f4730343c52966b26ab5ec9e3014823a5cd10f349862a52b029c1279",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Ink.mat",
+      "before": "cbba00eca17237e039a88796faade83e7439be0e486f394556cae62a300fc3ec",
+      "after": "bb00b8eda4b8a1b5700ad44d79a593cf6298bd1b25b6c617a49c4a559e2e93ec",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Metal.mat",
+      "before": "2479f8acd6acc68c1fa1ecdab4bdffd92dc9fb3273468bf95e77ea0b0c914afd",
+      "after": "c0ec925a2f1b6e4acad535e11c30ba4f41b720167cd03d938fa2b27fccd9ff48",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Mustard.mat",
+      "before": "f890b2207534fa4bb4bbc7267dca2064fca3c9392a951a6d1181c6f564a56d52",
+      "after": "734f515a9107a7cc99ed159b833f9e06590a731f6f7753eca4f1f93226a996a8",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Navy.mat",
+      "before": "f580c36e4ba428ab7bcb3f8ab6620e1e68ddae143f537e9d5d941d92ec4f0197",
+      "after": "fc6eb6f8f85a4a9f70b8888640e8d4dfa5eedd500659ac76221b2c170f74132d",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_OakLight.mat",
+      "before": "7da1c8bde3608f13dd1c893ffd6569ba430073b2b35bf984844d4d7205c821ef",
+      "after": "6ec8ce97e604e6e08c070f8de56c66aa16e56df0c94b7867e327e3e2c362d817",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Paper.mat",
+      "before": "e9d01fc76561ded09b4d7cf5a6ff5443a12e83f24ceced90c0fc472389c53283",
+      "after": "8f6bf324d8129e823a1fe3b477186a68abf0bfc8000cb2f01d4d800be1687864",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_PaperEdge.mat",
+      "before": "568cf908294a96b427fa6107ade11b47311386ab1905715aee9710abf82f1944",
+      "after": "a3dae85d72ebaf366b333445a79d8b7850e8db017adff2ca12bd5f8b719bcb9c",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Red.mat",
+      "before": "83297baf7852c87b7f0bf570e1979cd25c30beba6bc6e12006ca9994201b510e",
+      "after": "51f64fd3c16926ef5d51fb6e6310ef14942ce583b5578e7b13663b5151a3744d",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Sage.mat",
+      "before": "147a2f9f696af3eeec3ebe64a3c12471d872927d90af76dde221882070646fa0",
+      "after": "0b993cddc17aaf8b79d62aa56fceb167c7e8c8d3159f11f552439a38f815ac3a",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_SageLight.mat",
+      "before": "2dd8a7d6ead3e1b032d199ded4fce68bfb8fa7a7d3dfdf1c7f1e3c73b985fe5b",
+      "after": "1f1f2cd0a72b41dc4b566be6e175133bdfc375eae351f01710e174ca89b7f1a7",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Teal.mat",
+      "before": "aef78f99e308351b3c935c0a22be14efcec82e59d22fbf8e30a29127a5c2da3d",
+      "after": "51ea9ddf5dbf4360d18ba3637cad3a9ea851cd1170593f648ec390d667dc5517",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Terracotta.mat",
+      "before": "775cc9c580cafef9e73438792fdd9634ec5f17a5a2d72c5151076d5d1af8d950",
+      "after": "2a5b4751a81894ed983ca23ead4192a2380a17d5f01ff7aa513775365ad3c97f",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/ADULT_Walnut.mat",
+      "before": "c84533daf203fe23b596dbb1cb9721225515b7f46a6a4fc7998b87fc9f96ff5a",
+      "after": "1772c06aba44de372dd0911e0ed170cf6562528f382a057dc2c670bd2e2b9448",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_BrushedBrass.mat",
+      "before": "88d899b4f0b68c20b8844dd2aecf25baee92b676a210f36401f5a5c0a8fd08bf",
+      "after": "af0cd410cf623a259a8737692a2febf4c9b4628132f7c96c37cc2025bb9798cc",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_Desk_PaintedWhite.mat",
+      "before": "351b8372ab53d196e5713d57d56821e169f6820927128ea63b93a8df54bddbf0",
+      "after": "468007248bfb8675218e6ab9c87d0ad96d357f81717a4ab1070dc0f078dfd904",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_Desk_Recess.mat",
+      "before": "30241f6beb45594ff1ac21d4985578c26827aa9a306d4a7f5b4afb8da1ef2892",
+      "after": "4d5670c5babfe0975ac6bf835783fd9826dc32fb3769f20359319b974cea5651",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_FloorOak_00.mat",
+      "before": "64f740bfef14f6fa25d9dd300f588e24bb6b23b5fa3860dbcdd44c46e57db700",
+      "after": "4553b1cac7c41e4271e0f982526062529fa7a5c19b4d67928f01b311680256a2",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_FloorOak_01.mat",
+      "before": "8f45bef3f7142c1cb78b62ca4fddfd92f31944989b09fcf848cfd61f8eca413a",
+      "after": "e8bb4861c065b07437cbc1360fee75409101d8ed77214d8a59b04dd1ff5185a2",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_FloorOak_02.mat",
+      "before": "6b3f247c75d137b0484cb42e25d0866480867d466e17768a585acafcc4e43698",
+      "after": "d2580f623455d016660f560d8c053cb40afa62d8f848a947bf01c8a051880293",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_FloorOak_03.mat",
+      "before": "1afc40eb004db0ed9059a8afe9ce5c84bae95dd9e7d76ba50c79a0234a382869",
+      "after": "f4ffef4f2a729456dfd229611232b85f948e76eedc2830bfd753f09fe940deb0",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_FloorOak_04.mat",
+      "before": "483dec9de4190b4e4ba7b55a443801c0220579e72db12c48b7c20c30e8da0726",
+      "after": "e0d1c7693237e50282b90c3cc34c2970ff043d53686fa0ef0fffc45fc2aae559",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_HoneyOak.mat",
+      "before": "678fadef5fa324127cce72b2a5bcd744a785c087e0851582c162f9deafbd2927",
+      "after": "e88174a4c1e0bdcf55cd00d16cb6b5973fd107b303f60ce11edc8c138e37d548",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_IvoryTrim.mat",
+      "before": "96677f87c8da0b6d1b53e100aaf2101e2654c1684f79c088936130adf4cf7b89",
+      "after": "1c02c1633b6eb9a05c8405a949a406d7697ff07fc2c92b58ab1f47f4409114b3",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_PowderBlue_Wall.mat",
+      "before": "b72b4422f34cddff564369152fe21422d8b05c1bfbc6b441b789113596ec5065",
+      "after": "eddcc6921ed59157c71e9e31b486d81599f7e6fbeff38949e72761ec3412aa0d",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_SagePaint.mat",
+      "before": "6465c45985f596a9f6ded221b3cce513fc9e9c35fcad8b65c81f236994bd7ea7",
+      "after": "da0bf2b8aa2241964c3087f92095119d183a2b5659868e005808604f2886a1d7",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_Walnut.mat",
+      "before": "c9eb6984185dda4c40b1755076b53f9be7fc83e8cd59ed829607940650a06f78",
+      "after": "64ac668b2d90f240d8ba8de67b723c38050afe272438f9b5ef164947615d07f2",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_WarmOak.mat",
+      "before": "7d94d956a39d396671fc73f44b009b290bf2a2b117d3acd3e15fc9156efd7952",
+      "after": "27ed9e0c933cc2b7c0cc3775d3f2c5d0c5e967f620e894c269b813ebbcf56ffe",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Materials/MOL_WarmPlaster.mat",
+      "before": "cf7b44ac1034420acb6fe08150ae53590cead92e07bed632e243103063c511b1",
+      "after": "c781c1bd508a989552d6bcebfcec503aa156fa72844c207d2098444f4ddb4cc2",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/Adult_Archive_Door_Left.fbx",
+      "before": "0cbc08374a2c02f6579e0b56c4db882c714e38a2ba6014d839ce59d09676873d",
+      "after": "3fc257ec684ae5999a581e669825eaa9fb33b160ecf1499377ba289dbfd5fc38",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/Adult_Archive_Door_Right.fbx",
+      "before": "6539499df5f85f7ccd53ed9a92df9c01ab6bc908cf989d51c85c2e96eec5458a",
+      "after": "d3728cb01c74560e39d58f8775b3c50c10b932a90a49e5ab3afcfbfb2c32b1bb",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/Adult_WorkDesk_Drawer_Lower.fbx",
+      "before": "8edbc3fbf0241303b914490e63bf30f02894e92a6d43b43836ec209d4f709e09",
+      "after": "ec1fec36e8821594e42c61ee9d96a133d8bf9ea6cc409f4218f22215384a72c6",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/Adult_WorkDesk_Drawer_Upper.fbx",
+      "before": "eec96c1addafe3ca5baa51e5b927aae919e2294fb8e65782ef46fe16b18cb2b6",
+      "after": "6f5a781dcfed903c929b73e87ec8099beb96ca667bce9e687893b99f238d8986",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/AdultRoom_Static.fbx",
+      "before": "30cbaae4cadefc03ec2a71e22e1e5ea61408770f05aac4d2393fa174cc26c5e7",
+      "after": "ff6dddf855f8285b4e91ffad01d7e8b6c9c27f414d0a703c8b92dde0a0365058",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/AdultRoom_Static.fbx.meta",
+      "before": "c8ad143d60bee56b8b70f8cce4d84b53c04c2f55786450c4a41700ca9f156e80",
+      "after": "f66edf8c5428323dbe599b584f2cbedb648e219894e4c2a733c40488b365d77d",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/Pickup_mouse.fbx",
+      "before": "c251936829a38e0639d3629be277fb3c8b06b8434c17b501ded7d76fef743b98",
+      "after": "dc64a1bd545a3bc96d09b8a3c277d2b474674321f1c2d3b10f7c2dd8280c4304",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/Pickup_suitcase.fbx",
+      "before": "260454cc8d41249b741afde108cc3948fd48619cf778d8764abb102de11dd35b",
+      "after": "02a46274ba87c5d8cce353a7617337729ca8eb9360347a4ddf69834b856ba957",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Art/AdultRoom/Models/Pickup_work_documents.fbx",
+      "before": "3feaa0d4a3f559f15a054bb63580e682b7283f67a7467a76379e1a23942d724a",
+      "after": "a9b6498afca5db5815bbe8734930e1831e5ec0fe74e3ccfa282c894c0e681338",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_mouse.prefab",
+      "before": "949dc01866cf51a14683d5c680cf41cd98e1f59f0556b0755251653b441c9097",
+      "after": "63854f4a52b44798249be0f45b27716582d7c614f450d80afc7a46d29fda978c",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_suitcase.prefab",
+      "before": "de3946e5b15fa4bee2f3287d014a9dda98430bd61b913105734b475ab84b66b3",
+      "after": "9a886f6d893bfaeaf8ad8c68413eecd12fc22bdb02076294e21e2392c47704e3",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/PF_AdultVisual_work_documents.prefab",
+      "before": "4adaa7271078b4b5d4fc6daf02cc44716242bb171ca001b136eb8bc28cdf2587",
+      "after": "b33ab9ce3579d9a3c9358bb527600d35301df63eb99b1f8f87c63f7df94ca215",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab",
+      "before": "6ecc334ff38a677725f2fc2cd6802ee801ae4fb040384d852b34611316d3f38a",
+      "after": "894c79808cb98d5f14a963bc32fd8c1886a35615f6cd5ad3a16b6a693cd1f3fe",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_Archive_Door_Left.prefab",
+      "before": "09a16894030aa210ee1ea649f76dc66592e37ce963480e93a3cf8e92c86e963b",
+      "after": "9930e79d54067572fc400df2e9fa963cfebd02f5e1f2e94ce794fd9ae84f798d",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_Archive_Door_Right.prefab",
+      "before": "e6563ffaa11c2e9b64e46d00d0e3426aff824b8c502201bb922571d5b5fe4d5c",
+      "after": "da241ab72c048e3897ce7f9e17c4162aa1531c223df5902474322bdaf07a20f3",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_WorkDesk_Drawer_Lower.prefab",
+      "before": "7c29a8230308e0b16fef89ee0222936f3e9434ed51b47585ad2422a6ee0520f2",
+      "after": "0d0d6048e7f0c364ee308fe99ed1f6b5a99cc834e8741aee3f7217a42cb25990",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/AnimatedFurniture/PF_Adult_WorkDesk_Drawer_Upper.prefab",
+      "before": "e5461d09593954dac604b8aec36fcc4954d90549555ef474b2c656dc22c87352",
+      "after": "95ec1d204f2abe64c0843eb21e5806546aa67f19b89e9af37c889ed57ec760d9",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Static.prefab",
+      "before": "ed7b3c89dbb23334ae94ecf6d99465d49734f9539e4ce5a298deff235fde4850",
+      "after": "00aaaa66e8016afd1ad2092ad5cb3a0b276c44485fdb5c0ee65486e8066ed62e",
+      "approved": true
+    },
+    {
+      "path": "Assets/_MirrorOfLife/Scripts/Runtime/Presentation/ChildhoodRoomChinese.cs",
+      "before": "894e87bb41c2efa0726540f4a0e1ba8166977a438f2e6697a823f454b903b331",
+      "after": "7233cca6d887b363ffac3561c934917da1c9295863860ea955d9ddcd921b434e",
+      "approved": true
+    }
+  ],
+  "canonicalPosePaths": [
+    "_Room3D/BookProjector_Climb",
+    "_Room3D/BookProjector_Islands",
+    "_Room3D/AdultSupplies/MousePickup",
+    "_Room3D/AdultSupplies/WorkDocuments",
+    "_Room3D/StudentSupplies/SuitcasePickup",
+    "_Room3D/Explorer_Room",
+    "_Room3D/Floor",
+    "_Room3D/FloorMirror",
+    "_Room3D/_AdultRoom_Model/_AdultRoomLighting",
+    "_Presentation/PF_CinemachineRig/CM_Room",
+    "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left",
+    "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right",
+    "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower",
+    "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper"
+  ],
+  "approvedDeltas": [
+    {
+      "key": "_Room3D/Explorer_Room::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/Floor::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/FloorMirror::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/FloorMirror/Enter the mirror::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/StudentSupplies/SuitcasePickup::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/StudentSupplies/SuitcasePickup::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/AdultSupplies/MousePickup::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/AdultSupplies/MousePickup::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/AdultSupplies/WorkDocuments::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/AdultSupplies/WorkDocuments::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/BookProjector_Climb::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/BookProjector_Climb::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/BookProjector_Islands::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/BookProjector_Islands::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture::MirrorOfLife.ChildhoodRoomChinese[0]",
+      "fields": [
+        "/raw/MonoBehaviour/includeAdultStage",
+        "/raw/MonoBehaviour/adultWorldRoot",
+        "/refs/adultWorldRoot"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z",
+        "/raw/MonoBehaviour/placedPosition/x",
+        "/raw/MonoBehaviour/placedPosition/y",
+        "/raw/MonoBehaviour/placedPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z",
+        "/raw/MonoBehaviour/placedPosition/x",
+        "/raw/MonoBehaviour/placedPosition/y",
+        "/raw/MonoBehaviour/placedPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z",
+        "/raw/MonoBehaviour/placedPosition/x",
+        "/raw/MonoBehaviour/placedPosition/y",
+        "/raw/MonoBehaviour/placedPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion::MirrorOfLife.LabInteractable[0]",
+      "fields": [
+        "/raw/MonoBehaviour/homePosition/x",
+        "/raw/MonoBehaviour/homePosition/y",
+        "/raw/MonoBehaviour/homePosition/z",
+        "/raw/MonoBehaviour/placedPosition/x",
+        "/raw/MonoBehaviour/placedPosition/y",
+        "/raw/MonoBehaviour/placedPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/_AdultRoomLighting::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Window_Daylight::UnityEngine.Light[0]",
+      "fields": [
+        "/raw/Light/m_Intensity"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Left::UnityEngine.Light[0]",
+      "fields": [
+        "/raw/Light/m_Intensity"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Right::UnityEngine.Light[0]",
+      "fields": [
+        "/raw/Light/m_Intensity"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/_AdultRoomLighting/Office_Ceiling_Back::UnityEngine.Light[0]",
+      "fields": [
+        "/raw/Light/m_Intensity"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Room3D/_AdultRoom_Model/Slippers::GameObject",
+      "fields": [
+        "/raw/GameObject/m_IsActive"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld::UnityEngine.Transform[0]",
+      "fields": [
+        "/refs/m_Children.Array.data[4]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Base_Left::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Base_Depression::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Base_Right::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Step::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Arch_Roof::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_LongRoof_Left::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_LongRoof_Right::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_SmallStep::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Floating_01::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_Floating_02::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Upper_EndPillar::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/FirstStep_Approach::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseStair_LowBase::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseStair_HighBase::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Intro::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A/Door_A::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A/Door_A::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_A/GateHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B/Door_B::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B/Door_B::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_B/GateHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C/Door_C::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C/Door_C::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_C/GateHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D/Door_D::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D/Door_D::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Gate_D/GateHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass/GlassPane::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/refs/m_Materials.Array.data[0]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass/GlassHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass/GlassPane::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/refs/m_Materials.Array.data[0]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass/GlassHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01/GlassPane::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/refs/m_Materials.Array.data[0]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01/GlassHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02/GlassPane::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/refs/m_Materials.Array.data[0]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02/GlassHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03/GlassPane::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/refs/m_Materials.Array.data[0]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03/GlassHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_01_Prefab/MouseBlock_01/Visual::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_01_Prefab/MouseBlock_01/Visual::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/raw/MeshRenderer/m_Materials/4",
+        "/raw/MeshRenderer/m_Materials/5",
+        "/raw/MeshRenderer/m_Materials/6",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]",
+        "/refs/m_Materials.Array.data[4]",
+        "/refs/m_Materials.Array.data[5]",
+        "/refs/m_Materials.Array.data[6]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_02_Prefab/MouseBlock_02/Visual::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/MouseBlock_02_Prefab/MouseBlock_02/Visual::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/raw/MeshRenderer/m_Materials/4",
+        "/raw/MeshRenderer/m_Materials/5",
+        "/raw/MeshRenderer/m_Materials/6",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]",
+        "/refs/m_Materials.Array.data[4]",
+        "/refs/m_Materials.Array.data[5]",
+        "/refs/m_Materials.Array.data[6]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Mouse01Hint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/01_UpperRoute/Mouse02Hint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_StartGround::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Step::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Depression_01::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_BossPlateau::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Depression_02::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_TallStep::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_ArchFloor::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_ArchRoof::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_FloatingStep::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_FloatingFoot::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Island_01::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Island_02::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Lower_Island_03::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerFirstStep_Approach::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/ArrivalFloor::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerEntry::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E/Door_E::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E/Door_E::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Gate_E/GateHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass/GlassPane::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/refs/m_Materials.Array.data[0]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass/GlassHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass/GlassPane::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/refs/m_Materials.Array.data[0]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass/GlassHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/MouseBlock_03_Prefab/MouseBlock_03/Visual::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/MouseBlock_03_Prefab/MouseBlock_03/Visual::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/raw/MeshRenderer/m_Materials/4",
+        "/raw/MeshRenderer/m_Materials/5",
+        "/raw/MeshRenderer/m_Materials/6",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]",
+        "/refs/m_Materials.Array.data[4]",
+        "/refs/m_Materials.Array.data[5]",
+        "/refs/m_Materials.Array.data[6]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossBody::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossBody::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/raw/MeshRenderer/m_Materials/4",
+        "/raw/MeshRenderer/m_Materials/5",
+        "/raw/MeshRenderer/m_Materials/6",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]",
+        "/refs/m_Materials.Array.data[4]",
+        "/refs/m_Materials.Array.data[5]",
+        "/refs/m_Materials.Array.data[6]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossHead::UnityEngine.MeshFilter[0]",
+      "fields": [
+        "/raw/MeshFilter/m_Mesh/fileID",
+        "/raw/MeshFilter/m_Mesh/guid",
+        "/raw/MeshFilter/m_Mesh/type",
+        "/refs/m_Mesh"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossHead::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/raw/MeshRenderer/m_Materials/1",
+        "/raw/MeshRenderer/m_Materials/2",
+        "/raw/MeshRenderer/m_Materials/3",
+        "/raw/MeshRenderer/m_Materials/4",
+        "/refs/m_Materials.Array.data[0]",
+        "/refs/m_Materials.Array.data[1]",
+        "/refs/m_Materials.Array.data[2]",
+        "/refs/m_Materials.Array.data[3]",
+        "/refs/m_Materials.Array.data[4]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/BossLabel::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/ClimbShadowHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/IslandShadowHint::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival/ArrivalDesk::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Materials/0/guid",
+        "/refs/m_Materials.Array.data[0]"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival/EndLabel::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/03_SectionConnection/Descent_01::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/03_SectionConnection/Descent_02::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/03_SectionConnection/Descent_03::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/LeftBoundary::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_MirrorWorld/Level03_Adult/RightBoundary::UnityEngine.MeshRenderer[0]",
+      "fields": [
+        "/raw/MeshRenderer/m_Enabled"
+      ],
+      "allowed": true
+    },
+    {
+      "key": "_Presentation/PF_CinemachineRig/CM_Room::UnityEngine.Transform[0]",
+      "fields": [
+        "/raw/Transform/m_LocalRotation/y",
+        "/raw/Transform/m_LocalRotation/w",
+        "/raw/Transform/m_LocalPosition/x",
+        "/raw/Transform/m_LocalPosition/y",
+        "/raw/Transform/m_LocalPosition/z"
+      ],
+      "allowed": true
+    }
+  ],
+  "geometryEvidence": {
+    "path": "Documentation/Verification/AdultOfficeArt_20261027/RoomIntegration_ActiveGeometry.json",
+    "sha256": "36372ee992293468c2ecf1d220ca25d3e5fdf02b790c5a1b7fc4cb09525e0433",
+    "staticMeshes": 913,
+    "staticColliders": 90,
+    "bedMaterialSemanticQA": {
+      "passed": true,
+      "slots": 5,
+      "maximumBoundsErrorMetres": 0.00000205441575,
+      "sourceByName": true,
+      "unityImportedOrderPreserved": true
+    }
+  },
+  "limitations": [
+    "This compares supplied saved snapshots and disk bytes; it does not claim live physics interaction or a complete playthrough.",
+    "New 2D signage adjustments are within the new art subtree. Old ArrivalDesk renderer material is the explicitly approved Sage replacement.",
+    "Original static FBX paths move under the canonical coordinate root; imported geometry is covered by the actual Unity geometry report, not by pretending those paths never changed."
+  ],
+  "failures": [
+    "Disk scene differs from Saved snapshot"
+  ],
+  "snapshotContentPassed": true,
+  "postTestsDelta": {
+    "evidence": "Documentation/Verification/AdultOfficeArt_20261027/ProtectionAudit_PostTestsDelta.json",
+    "changedRecords": 11,
+    "onlyNewArtGroupTranslations": true,
+    "deltaY": 0.07,
+    "deltaZ": -0.01,
+    "postTestsSceneSha": "a39879b80e7978c414b69684b0104b14dafd2c18a1de82952acddcfaca428df8",
+    "needsDisposition": true
+  }
+}

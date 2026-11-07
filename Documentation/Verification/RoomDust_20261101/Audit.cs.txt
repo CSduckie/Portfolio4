@@ -1,0 +1,27 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var active = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+int layer = UnityEngine.LayerMask.NameToLayer("RoomAtmosphere");
+var report = new System.Collections.Generic.List<object>();
+foreach (string name in new[] {"Level1TestScene", "Level02", "Level03", "Level04"})
+{
+    string path = "Assets/_MirrorOfLife/Scenes/Prototype/" + name + ".unity";
+    var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+    bool opened = !scene.IsValid() || !scene.isLoaded;
+    if (opened) scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    var roots = scene.GetRootGameObjects();
+    var dusts = roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.RoomAmbientDust>(true)).ToArray();
+    if (dusts.Length != 1) throw new System.Exception("Expected one dust prefab in " + name);
+    var dust = dusts[0];
+    var session = dust.session;
+    var emitters = dust.GetComponentsInChildren<UnityEngine.ParticleSystem>();
+    bool isolated = (session.roomCamera.cullingMask & (1<<layer)) != 0 && (session.sideCamera.cullingMask & (1<<layer)) == 0 && (session.mirrorCamera.cullingMask & (1<<layer)) == 0;
+    bool valid = isolated && emitters.Length == 2 && emitters.All(p=>p.gameObject.layer==layer && p.GetComponent<UnityEngine.Renderer>().sharedMaterial != null && p.GetComponent<UnityEngine.Renderer>().sharedMaterial.shader.isSupported);
+    var floor = roots.SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Renderer>(true)).FirstOrDefault(r=>r.name.StartsWith("Floor_OakPlanks"));
+    report.Add(new {scene=name,valid=valid,prefab=UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(dust.gameObject),emitters=emitters.Length,maxParticles=emitters.Sum(p=>p.main.maxParticles),isolated=isolated,floorBounds=floor!=null?floor.bounds.ToString():"not found",dirty=scene.isDirty});
+    if (!valid) throw new System.Exception("Invalid dust integration: " + name);
+    if (opened) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);
+UnityEngine.Application.runInBackground = false;
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/RoomDust_20261101/SceneAudit.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

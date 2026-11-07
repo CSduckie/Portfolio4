@@ -1,0 +1,4 @@
+UnityEngine.Application.runInBackground = true;
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var dust = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.RoomAmbientDust>();
+return new { mode=s.State.Mode.ToString(), roomCamera=s.roomCamera.enabled, position=s.roomCamera.transform.position.ToString(), rotation=s.roomCamera.transform.eulerAngles.ToString(), particleSystems=dust.GetComponentsInChildren<UnityEngine.ParticleSystem>().Select(p=>new{name=p.name,count=p.particleCount,playing=p.isPlaying,paused=p.isPaused,layer=p.gameObject.layer,bounds=p.GetComponent<UnityEngine.Renderer>().bounds.ToString()}).ToArray() };

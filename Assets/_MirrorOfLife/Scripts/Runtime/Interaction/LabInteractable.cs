@@ -8,6 +8,8 @@ namespace MirrorOfLife
         public InteractionKind kind;
         public string displayName;
         [TextArea] public string description;
+        [Tooltip("Optional childhood inspection subtitle. On open animated furniture, E shows this description and keeps the lid open.")]
+        public ChildhoodRoomSubtitle inspectSubtitle;
         public string itemId;
         [Tooltip("Acquire interactions require this owned item when configured.")]
         public string requiredItemId = "";
@@ -19,6 +21,15 @@ namespace MirrorOfLife
         public bool IsHeld { get; internal set; }
         private bool open;
         private MaterialPropertyBlock block;
+        private readonly System.Collections.Generic.Dictionary<Collider, bool> pickupColliderDefaults =
+            new System.Collections.Generic.Dictionary<Collider, bool>();
+        private void Awake()
+        {
+            // Capture before session Start notifications can store a carried inventory object.
+            if (kind != InteractionKind.Acquire && kind != InteractionKind.Cane) return;
+            foreach (var collider in GetComponentsInChildren<Collider>(true))
+                pickupColliderDefaults[collider] = collider.transform == transform || collider.enabled;
+        }
         public WorldLink Link { get { return stageLinks != null && stageLinks.Length > (int)session.State.Age ? stageLinks[(int)session.State.Age] : null; } }
         public bool AgeAllowed { get { return (ageMask & (1 << (int)session.State.Age)) != 0; } }
         public string Prompt
@@ -84,6 +95,9 @@ namespace MirrorOfLife
                 case InteractionKind.Cane:
                     if (session.State.Item("cane") == ItemStatus.Available) session.State.Acquire("cane");
                     if (session.State.CanUse("cane")) { session.State.CaneEquipped = !session.State.CaneEquipped; session.Tell(session.State.CaneEquipped ? "Cane equipped: configured slopes are now allowed. Jumping and fall limits are unchanged." : "Cane put away: uphill movement is blocked."); } break;
+                case InteractionKind.Inspect when inspectSubtitle != null:
+                    inspectSubtitle.Show(description, fadeOut: true);
+                    return true;
                 default: session.Tell(description); break;
             }
             session.Notify(); return true;
@@ -100,12 +114,28 @@ namespace MirrorOfLife
                 else transform.rotation = Quaternion.Euler(0, Link.State == 0 ? 0 : 45, 0);
             }
             var suitcasePickup = GetComponent<AdultSuitcasePickup>();
-            bool available = suitcasePickup != null ? !suitcasePickup.IsCollected :
+            var elderCane = GetComponent<ElderCaneController>();
+            bool canePickup = elderCane != null && elderCane.collectOnInteract;
+            bool inventoryPickup = kind == InteractionKind.Acquire || canePickup;
+            bool available = canePickup ? session.State.Item(ElderCaneController.BatItemId) == ItemStatus.Available :
+                suitcasePickup != null ? !suitcasePickup.IsCollected :
                 kind != InteractionKind.Acquire || session.State.Item(itemId) == ItemStatus.Available;
             if (visual != null) visual.enabled = available;
-            if (kind == InteractionKind.Acquire || suitcasePickup != null)
+            if (inventoryPickup || suitcasePickup != null)
                 foreach (var renderer in GetComponentsInChildren<Renderer>(true)) renderer.enabled = available;
-            if (carryable != null && kind == InteractionKind.Move) carryable.RefreshColliderState();
+            if (inventoryPickup)
+            {
+                var containedPickup = kind == InteractionKind.Acquire ? GetComponent<DrawerContainedPickup>() : null;
+                bool accessible = containedPickup == null || containedPickup.IsDrawerAccessible;
+                foreach (var collider in GetComponentsInChildren<Collider>(true))
+                {
+                    // Keep intentionally disabled authored colliders disabled when returned to the room.
+                    if (!pickupColliderDefaults.ContainsKey(collider))
+                        pickupColliderDefaults.Add(collider, collider.transform == transform || collider.enabled);
+                    collider.enabled = available && !IsHeld && accessible && pickupColliderDefaults[collider];
+                }
+            }
+            else if (carryable != null && kind == InteractionKind.Move) carryable.RefreshColliderState();
             else
             {
                 var containedPickup = kind == InteractionKind.Acquire ? GetComponent<DrawerContainedPickup>() : null;

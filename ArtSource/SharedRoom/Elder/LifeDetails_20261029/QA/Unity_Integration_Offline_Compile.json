@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "mode": "Offline C# 6 compile only; no Unity/Blender API executed",
+  "script": "ArtSource/SharedRoom/Elder/LifeDetails_20261029/Unity_Integrate.cs.txt",
+  "scriptSHA256": "06e778f88c54ba677996d7061cf44914f0d2f9b931f90cc0bf74c5758fc5f242",
+  "compiler": "dotnet SDK 8.0.303 Roslyn csc",
+  "referenceSet": "Read-only references from Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.rsp; installed Unity 6000.2.12f1 assemblies",
+  "referenceArguments": 328,
+  "compilerExitCode": 0,
+  "diagnostics": [],
+  "contractReviewed": {
+    "layout": "UnityExport/Room_Layout.json",
+    "materials": "UnityExport/Materials.json",
+    "staticModel": "Models/ElderRoom_LifeDetails.fbx",
+    "nodesAtReview": 17,
+    "meshesAtReview": 16,
+    "materialsAtReview": 14,
+    "materialSlotsMeaning": "Exact set of source USED material names, confirmed in 02_export_details.py; imported zero-triangle slots are allowed and logged, actual used names must SetEquals expected."
+  },
+  "sceneSavePolicy": "Do not save. Emit sceneSaved=false receipt and leave new child for root preview/review; root saves separately.",
+  "sourceFilesFrozenForThisAudit": false,
+  "note": "Root is adjusting blanket before final FBX export; script reads final package at execution and captures hashes then. Schema remains unchanged."
+}

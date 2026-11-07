@@ -1,0 +1,8 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s.gameObject.scene.name!="Level2WallProjectionTestScene") throw new System.Exception("Wrong scene.");
+string id=s.weights.itemIds[0];
+var pickup=UnityEngine.Object.FindObjectsByType<MirrorOfLife.LabInteractable>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Single(p=>p.session==s&&p.itemId==id&&p.kind==MirrorOfLife.InteractionKind.Acquire);
+bool acquired=pickup.Interact(s.checkpoints.interactor)&&s.State.CanUse(id);
+if(!acquired) throw new System.Exception("Book pickup failed: "+s.Message);
+s.EnterSide();
+return new{item=id,acquired=acquired,transition=s.IsTransitioning};

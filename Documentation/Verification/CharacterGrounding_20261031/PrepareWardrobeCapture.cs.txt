@@ -1,0 +1,12 @@
+if(!Application.isPlaying)throw new System.Exception("Play required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();if(s.State==null)throw new System.Exception("Session not initialized");
+Application.runInBackground=true;s.enabled=false;s.side.enabled=false;s.room.enabled=false;s.checkpoints.interactor.enabled=false;if(s.sideInteractor!=null)s.sideInteractor.enabled=false;
+s.CompleteTransition(MirrorOfLife.WorldMode.Room);MirrorOfLife.GameLanguage.SetEnglish(false);
+var rig=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.CinemachineRig>();if(rig!=null)rig.enabled=false;var brain=s.roomCamera.GetComponent<Unity.Cinemachine.CinemachineBrain>();if(brain!=null)brain.enabled=false;if(s.presentation!=null)s.presentation.enabled=false;
+var doors=UnityEngine.Object.FindObjectsByType<MirrorOfLife.AnimatedRoomFurniture>(FindObjectsInactive.Exclude,FindObjectsSortMode.None).Where(f=>f.doorRole==MirrorOfLife.ChildhoodCabinetDoor.WardrobeLeft||f.doorRole==MirrorOfLife.ChildhoodCabinetDoor.WardrobeRight).ToArray();
+var left=doors.First(f=>f.doorRole==MirrorOfLife.ChildhoodCabinetDoor.WardrobeLeft);var solids=left.GetComponentsInChildren<Collider>();var bounds=solids[0].bounds;foreach(var c in solids)bounds.Encapsulate(c.bounds);
+var eye=new Vector3(bounds.center.x+.25f,1.65f,bounds.center.z+2.85f);var look=(bounds.center-eye).normalized;
+s.roomCamera.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(look,Vector3.up));s.roomCamera.fieldOfView=65f;
+var interactor=s.checkpoints.interactor;var update=typeof(MirrorOfLife.RoomInteractor).GetMethod("Update",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);update.Invoke(interactor,null);
+var gameViewType=typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");EditorWindow.GetWindow(gameViewType).Focus();var toast=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.CheckpointToastHud>();if(toast!=null)toast.Cancel();s.Tell("");s.Notify();
+return new{distance=s.tuning.interactionDistance,prompt=interactor.Prompt,doors=doors.Select(d=>new{name=d.transform.parent.parent.name,paired=d.pairedDoor!=null,selected=d.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>().IsSelected,open=d.IsOpen}).ToArray(),eye=new[]{eye.x,eye.y,eye.z}};

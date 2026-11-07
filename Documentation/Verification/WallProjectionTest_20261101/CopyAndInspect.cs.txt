@@ -1,0 +1,23 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Exit play mode before copying.");
+string source = "Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity";
+string target = "Assets/_MirrorOfLife/Scenes/Tests/Level1WallProjectionTestScene.unity";
+System.IO.Directory.CreateDirectory("Assets/_MirrorOfLife/Scenes/Tests");
+UnityEditor.AssetDatabase.Refresh();
+if (UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(target) != null) throw new System.Exception("Test scene already exists; inspect before replacing.");
+if (!UnityEditor.AssetDatabase.CopyAsset(source,target)) throw new System.Exception("Scene copy failed.");
+var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(target,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+var roots = scene.GetRootGameObjects();
+var session = roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var surface = session.presentation.mirrorSurfaceRenderer;
+var mirrorRoot = surface.transform.parent;
+var meshes = roots.First(g=>g.name=="_Room3D").GetComponentsInChildren<UnityEngine.Renderer>(true);
+return new {
+ scene=scene.path, roots=roots.Select(g=>g.name).ToArray(),
+ surface=new {name=surface.name,position=surface.transform.position.ToString(),rotation=surface.transform.eulerAngles.ToString(),scale=surface.transform.lossyScale.ToString(),bounds=surface.bounds.ToString(),material=UnityEditor.AssetDatabase.GetAssetPath(surface.sharedMaterial)},
+ ancestors=surface.GetComponentsInParent<UnityEngine.Transform>(true).Select(t=>new{name=t.name,position=t.position.ToString(),scale=t.lossyScale.ToString(),components=t.GetComponents<UnityEngine.Component>().Select(c=>c!=null?c.GetType().Name:"missing").ToArray()}).ToArray(),
+ mirrorObjects=mirrorRoot.GetComponentsInChildren<UnityEngine.Transform>(true).Select(t=>new{name=t.name,position=t.position.ToString(),rotation=t.eulerAngles.ToString(),scale=t.lossyScale.ToString(),active=t.gameObject.activeSelf,components=t.GetComponents<UnityEngine.Component>().Select(c=>c!=null?c.GetType().Name:"missing").ToArray()}).ToArray(),
+ walls=meshes.Where(r=>r.name.ToLower().Contains("wall") || r.name.ToLower().Contains("mirror")).Select(r=>new{name=r.name,position=r.transform.position.ToString(),rotation=r.transform.eulerAngles.ToString(),bounds=r.bounds.ToString(),active=r.gameObject.activeInHierarchy}).ToArray(),
+ camera=new{position=session.roomCamera.transform.position.ToString(),rotation=session.roomCamera.transform.eulerAngles.ToString(),texture=session.mirrorCamera.targetTexture!=null?session.mirrorCamera.targetTexture.name:"runtime"},
+ projection=session.projection.mirrorSurface.name, transition=session.transition.mirrorSurface.name
+};

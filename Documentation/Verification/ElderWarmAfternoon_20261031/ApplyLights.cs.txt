@@ -1,0 +1,20 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level04" || EditorApplication.isPlayingOrWillChangePlaymode || scene.isDirty)throw new System.Exception("Need clean Level04 Edit Mode");
+var parent=GameObject.Find("_Room3D");
+if(parent==null || parent.transform.Find("_WarmAfternoonLighting")!=null)throw new System.Exception("Unexpected lighting root");
+var root=new GameObject("_WarmAfternoonLighting");root.transform.SetParent(parent.transform,false);
+Undo.RegisterCreatedObjectUndo(root,"Add elder warm afternoon lighting");
+System.Func<string,Vector3,Color,float,float,Light> point=(name,pos,color,intensity,range)=>{
+ var g=new GameObject(name);g.transform.SetParent(root.transform,false);g.transform.position=pos;
+ var l=g.AddComponent<Light>();l.type=LightType.Point;l.color=color;l.intensity=intensity;l.range=range;l.cullingMask=1;l.shadows=LightShadows.None;l.lightmapBakeType=LightmapBakeType.Realtime;
+ g.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>();return l;
+};
+var sun=point("Sunlight_WestWindow",new Vector3(-31.32675f,13.0455f,16.87875f),new Color(1f,.91f,.74f),4200f,63f);
+sun.type=LightType.Spot;sun.spotAngle=22f;sun.innerSpotAngle=20f;sun.shadows=LightShadows.Soft;sun.shadowStrength=.85f;sun.shadowBias=.05f;sun.shadowNormalBias=.25f;sun.shadowCustomResolution=2048;
+sun.transform.rotation=Quaternion.LookRotation(new Vector3(-5.07675f,2.0205f,3.75375f)-sun.transform.position);
+point("Daylight_WindowBounce",new Vector3(-3.4f,2.7f,3.2f),new Color(1f,.97f,.89f),2f,11f);
+point("WarmBounce_Room",new Vector3(.1f,3.4f,.2f),new Color(1f,.96f,.87f),1.8f,13.5f);
+point("WarmFill_TVConsole",new Vector3(-1.9f,2.45f,-2.75f),new Color(1f,.92f,.78f),3.2f,5f);
+point("WarmFill_ReadingArea",new Vector3(1.65f,2.6f,-3.6f),new Color(1f,.92f,.79f),2.6f,5f);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return new {root=root.name,lights=root.GetComponentsInChildren<Light>().Length,globalSettingsChanged=false};

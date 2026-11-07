@@ -1,0 +1,47 @@
+{
+  "scope": "offline synthetic checks only, not Unity tests",
+  "results": [
+    {
+      "name": "only_old_root_disabled_and_new_art_added",
+      "expectedPass": true,
+      "actualPass": true,
+      "errors": 0
+    },
+    {
+      "name": "exact_renderer_field_receipt",
+      "expectedPass": true,
+      "actualPass": true,
+      "errors": 0
+    },
+    {
+      "name": "unlisted_renderer_change_rejected",
+      "expectedPass": false,
+      "actualPass": false,
+      "errors": 1
+    },
+    {
+      "name": "collider_change_rejected",
+      "expectedPass": false,
+      "actualPass": false,
+      "errors": 1
+    },
+    {
+      "name": "room_transform_change_rejected",
+      "expectedPass": false,
+      "actualPass": false,
+      "errors": 1
+    },
+    {
+      "name": "receipt_cannot_authorize_room_transform",
+      "expectedPass": false,
+      "actualPass": false,
+      "errors": 2
+    },
+    {
+      "name": "mechanism_reference_change_rejected",
+      "expectedPass": false,
+      "actualPass": false,
+      "errors": 1
+    }
+  ]
+}

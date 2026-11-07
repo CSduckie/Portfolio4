@@ -23,11 +23,7 @@ namespace MirrorOfLife.Tests
             owner = session.adultSuitcase; bag = owner.inventorySuitcase;
             Assert.IsNotNull(bag);
             session.CompleteTransition(WorldMode.Room);
-            var pickup = Object.FindFirstObjectByType<AdultSuitcasePickup>();
-            Assert.IsTrue(pickup.GetComponent<LabInteractable>().Interact(session.checkpoints.interactor));
-            var documents = Object.FindObjectsByType<LabInteractable>(FindObjectsSortMode.None)
-                .Single(value => value.kind == InteractionKind.Acquire && value.itemId == "work_documents");
-            Assert.IsTrue(documents.Interact(session.checkpoints.interactor));
+            yield return AdultSuitcaseTestFlow.CollectAndPack(session);
             session.CompleteTransition(WorldMode.Side);
         }
 
@@ -59,6 +55,7 @@ namespace MirrorOfLife.Tests
             Assert.IsTrue(owner.TryPlace());
             for (int i = 0; i < 100; i++) bag.TickGravity(Step);
             plate.Evaluate(); Assert.IsTrue(door.IsOpen);
+            yield return AdultDoorTestFlow.WaitOpen(door);
             yield return null;
 
             // Jay can normally stop in the doorway and remotely recall the button's case.
@@ -108,6 +105,7 @@ namespace MirrorOfLife.Tests
             plate.Evaluate();
             Assert.IsFalse(owner.HasDeployed); Assert.AreSame(bag, owner.inventorySuitcase);
             Assert.IsFalse(door.IsOpen, "Recalling the blocking suitcase must let the released plate close its door again.");
+            yield return AdultDoorTestFlow.WaitClosed(door);
         }
     }
 }

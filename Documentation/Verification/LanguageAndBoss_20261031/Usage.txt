@@ -1,0 +1,14 @@
+F10 language switch + Level03 boss smoking
+
+F10 toggles Chinese/English during Play. The selection survives scene changes and works while paused. It resets to the current Chinese presentation on a new Play session. Runtime UGUI/TextMesh/TMP text is translated without changing visibility or gameplay IDs. Embedded lettering in poster/paper textures and mesh artwork is outside the runtime text system.
+
+Language catalog: Assets/_MirrorOfLife/Resources/Localization/EnglishText.json
+Runtime service: Assets/_MirrorOfLife/Scripts/Runtime/Presentation/GameLanguage.cs
+621 authored phrases plus complete action variants derived from matched key prefixes.
+
+Level03: find Boss_BorrowsFire. AdultBossSmokingVisual exposes walkSpeed, lightSeconds, smokingCycleSeconds and turnDegreesPerSecond. AdultBossInteraction.stepAsidePoint controls the destination. Borrowing a light opens the route immediately, preserves the lighter, plays once, and freezes on pause/return to the room. Completed state restoration settles at the smoking destination without replaying the lending sequence.
+Rig prefab: Assets/_MirrorOfLife/Prefabs/Characters/Level03/PF_AdultBossVisual.prefab
+Existing Synty boss rig reused, normalized to height 1.28, same unlit material and no cast/receive shadows.
+
+Verification: FinalEditTestsResult.json (12/12), FinalPlayTestsResult.json (10/10), LanguageSceneAudit.json (4 formal scenes, Room and Side, no remaining visible Chinese text components in audited states).
+Recording.json proves the actual F10 input, accepted gameplay interaction, completed puzzle and retained lighter. F10_English_BossSmoking.gif is encoded from 112 real GameView frames with measured timing, not a mockup. The recording temporarily freezes player input and uses a closer camera; those changes are not saved to the scene.

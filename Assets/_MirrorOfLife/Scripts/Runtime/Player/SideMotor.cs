@@ -40,7 +40,10 @@ namespace MirrorOfLife
             RaycastHit support;
             // If the centre misses an edge, verify the sweep's actual supporting face.
             // A corner-to-sphere direction alone must not make a wall count as floor.
-            if (Physics.SphereCast(transform.position + Vector3.up * 0.30f, 0.20f, Vector3.down,
+            if (controller == null) controller = GetComponent<CharacterController>();
+            float worldRadius = controller.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z));
+            float probeRadius = Mathf.Min(.20f, worldRadius * .85f);
+            if (Physics.SphereCast(transform.position + Vector3.up * 0.30f, probeRadius, Vector3.down,
                 out support, 0.18f, groundMask, QueryTriggerInteraction.Ignore) &&
                 support.collider.Raycast(new Ray(support.point + Vector3.up * 0.08f, Vector3.down),
                     out hit, 0.16f) && hit.normal.y > 0.2f)

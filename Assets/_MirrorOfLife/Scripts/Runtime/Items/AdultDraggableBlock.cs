@@ -16,8 +16,16 @@ namespace MirrorOfLife
         public Transform[] placementSlots = Array.Empty<Transform>();
         [Min(.01f)] public float slotTolerance = .4f;
         public bool snapToSlots = true;
+        [Tooltip("When snapping onto a higher ledge, check the vertical lift before sliding onto it.")]
+        public bool liftIntoRaisedSlots;
         public bool showOutline = true;
         public Color outlineColor = new Color(.45f, .78f, 1f, 1f);
+        [Tooltip("Apply gravity from scene entry and after recovery, even before the first mouse placement.")]
+        public bool startWithGravity;
+        [Tooltip("Use planar rigidbody physics so an overhanging block can tip. Off preserves the original upright-only gravity behaviour.")]
+        public bool allowPhysicalTipping;
+        [Min(0)] public float tippingAngularDamping = .25f;
+        [Min(.1f)] public float maximumAngularSpeed = 4f;
         [Min(0)] public float gravity = 22f;
         [Min(.1f)] public float maximumFallSpeed = 14f;
         [Min(.0005f)] public float groundClearance = .004f;
@@ -35,6 +43,8 @@ namespace MirrorOfLife
         private bool[] recoveryVisibility;
         private LineRenderer outline;
         private Material material;
+        private Quaternion homeRotation;
+        private Vector3 suspendedVelocity, suspendedAngularVelocity;
         internal AdultMouseController RegisteredController { get; private set; }
         private void Awake()
         {
@@ -46,6 +56,8 @@ namespace MirrorOfLife
             body.interpolation = RigidbodyInterpolation.None;
             body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
             HomePosition = transform.position; planeZ = HomePosition.z;
+            homeRotation = transform.rotation;
+            HasBeenPlaced = startWithGravity;
         }
         private void OnEnable() { RegisterAvailableController(); }
         private void Start() { RegisterAvailableController(); }
@@ -60,14 +72,31 @@ namespace MirrorOfLife
         internal void UnregisteredFrom(AdultMouseController controller)
         { if (RegisteredController == controller) RegisteredController = null; }
         private void Update() { TickGravity(Time.deltaTime); }
+        private void FixedUpdate()
+        {
+            if (!allowPhysicalTipping) return;
+            bool running = PhysicalGravityRunning;
+            SetPhysicalActivity(running);
+            if (!running) return;
+            // Keep gravity tunable per block while the solver handles contacts and
+            // torque around a ledge. Lock only the axes outside the 2D plane.
+            Vector3 velocity = body.linearVelocity;
+            velocity.z = 0;
+            velocity.y = Mathf.Max(-Mathf.Max(.1f, maximumFallSpeed), velocity.y - Mathf.Max(0, gravity) * Time.fixedDeltaTime);
+            body.linearVelocity = velocity;
+            body.angularDamping = Mathf.Max(0, tippingAngularDamping);
+            body.maxAngularVelocity = Mathf.Max(.1f, maximumAngularSpeed);
+        }
         internal void PauseForDrag(GameSession user, int mask)
         {
             session = user; collisionMask = mask; IsDragPaused = true;
+            if (allowPhysicalTipping) SetPhysicalActivity(false);
             // Keep position, velocity and support intact. The source remains solid.
         }
         internal void ResumeAfterCancelledDrag() { IsDragPaused = false; }
         internal void CommitPlacement(Vector3 position)
         {
+            if (allowPhysicalTipping) { SetPhysicalActivity(false); ClearPhysicalMomentum(); }
             SetPosition(position);
             HasBeenPlaced = true; IsDragPaused = false; IsSettled = false;
             VerticalSpeed = 0; SupportCollider = null;
@@ -82,6 +111,54 @@ namespace MirrorOfLife
         {
             get { return session != null && session.State != null && session.State.Mode == WorldMode.Side &&
                 session.SideRunning && isActiveAndEnabled && !IsDragPaused; }
+        }
+        private bool PhysicalGravityRunning
+        {
+            get { return GravityRunning && HasBeenPlaced && !RecoveryPending && solid != null && solid.enabled && !solid.isTrigger; }
+        }
+        private void SetPhysicalActivity(bool active)
+        {
+            if (body == null) return;
+            if (active)
+            {
+                if (!body.isKinematic) return;
+                body.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY;
+                body.isKinematic = false;
+                body.useGravity = false;
+                body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+                body.linearVelocity = suspendedVelocity;
+                body.angularVelocity = suspendedAngularVelocity;
+                body.WakeUp();
+            }
+            else if (!body.isKinematic)
+            {
+                suspendedVelocity = body.linearVelocity;
+                suspendedAngularVelocity = body.angularVelocity;
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+                body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+                body.isKinematic = true;
+            }
+        }
+        private void ClearPhysicalMomentum()
+        {
+            suspendedVelocity = suspendedAngularVelocity = Vector3.zero;
+            if (body != null && !body.isKinematic)
+            { body.linearVelocity = Vector3.zero; body.angularVelocity = Vector3.zero; }
+        }
+        private void OnCollisionEnter(Collision contact) { ObservePhysicalSupport(contact); }
+        private void OnCollisionStay(Collision contact) { ObservePhysicalSupport(contact); }
+        private void ObservePhysicalSupport(Collision contact)
+        {
+            if (!allowPhysicalTipping || !PhysicalGravityRunning || contact.collider is CharacterController) return;
+            for (int i = 0; i < contact.contactCount; i++)
+                if (contact.GetContact(i).normal.y > .2f)
+                { SupportCollider = contact.collider; return; }
+        }
+        private void OnCollisionExit(Collision contact)
+        {
+            if (allowPhysicalTipping && SupportCollider == contact.collider)
+            { SupportCollider = null; IsSettled = false; }
         }
         private bool Obstacle(Collider other)
         {
@@ -136,6 +213,20 @@ namespace MirrorOfLife
         }
         public void TickGravity(float dt)
         {
+            if (allowPhysicalTipping)
+            {
+                // Physics runs on FixedUpdate, but freeze immediately when a room,
+                // menu, book, transition, or mouse-drag pauses the side world.
+                SetPhysicalActivity(PhysicalGravityRunning);
+                if (!GravityRunning) return;
+                if (RecoveryPending) { TryRecover(); return; }
+                if (!PhysicalGravityRunning) return;
+                VerticalSpeed = body.linearVelocity.y;
+                IsSettled = SupportCollider != null && SupportCollider.enabled &&
+                    body.linearVelocity.sqrMagnitude < .0025f && body.angularVelocity.sqrMagnitude < .0025f;
+                if (session.tuning != null && solid.bounds.max.y < session.tuning.outOfBoundsY) TryRecover();
+                return;
+            }
             if (!GravityRunning || !AdultPlacementGeometry.Finite(dt) || dt <= 0) return;
             if (RecoveryPending) { TryRecover(); return; }
             if (!HasBeenPlaced || solid == null || !solid.enabled || solid.isTrigger) return;
@@ -190,7 +281,8 @@ namespace MirrorOfLife
         private bool TryRecoveryPosition(out Vector3 result)
         {
             result = HomePosition;
-            if (AdultPlacementGeometry.Clear(solid, result, transform.rotation, collisionMask, session)) return true;
+            Quaternion rotation = allowPhysicalTipping ? homeRotation : transform.rotation;
+            if (AdultPlacementGeometry.Clear(solid, result, rotation, collisionMask, session)) return true;
             // A player or another free block may now occupy home. Search a bounded
             // nearby clear pose instead of restoring a solid through that occupant.
             for (int ring = 1; ring <= 8; ring++)
@@ -198,21 +290,23 @@ namespace MirrorOfLife
                     for (int y = 0; y <= 1; y++)
                     {
                         result = HomePosition + new Vector3(x * ring * .5f, y * ring * .5f, 0);
-                        if (AdultPlacementGeometry.Clear(solid, result, transform.rotation, collisionMask, session)) return true;
+                        if (AdultPlacementGeometry.Clear(solid, result, rotation, collisionMask, session)) return true;
                     }
             return false;
         }
         private void TryRecover()
         {
+            if (allowPhysicalTipping) { SetPhysicalActivity(false); ClearPhysicalMomentum(); }
             Vector3 position;
             if (TryRecoveryPosition(out position))
             {
+                if (allowPhysicalTipping) { transform.rotation = homeRotation; body.rotation = homeRotation; }
                 SetPosition(position); solid.enabled = true;
                 if (recoveryRenderers != null)
                     for (int i = 0; i < recoveryRenderers.Length; i++)
                         if (recoveryRenderers[i] != null) recoveryRenderers[i].enabled = recoveryVisibility[i];
                 recoveryRenderers = null; recoveryVisibility = null;
-                RecoveryPending = false; HasBeenPlaced = false; IsSettled = false;
+                RecoveryPending = false; HasBeenPlaced = startWithGravity; IsSettled = false;
                 VerticalSpeed = 0; SupportCollider = null;
                 session.Tell("The fallen mouse block returned to a clear position near its starting point.");
                 return;
@@ -233,6 +327,13 @@ namespace MirrorOfLife
             if (outline == null) outline = AdultPlacementGeometry.MakeOutline("Mouse draggable outline", transform, out material);
             outline.enabled = showOutline && !RecoveryPending;
             AdultPlacementGeometry.Draw(outline, solid, transform.position, transform.rotation, outlineColor);
+        }
+        // The passive silhouette presenter executes after this component's LateUpdate.
+        // Suppression lasts one rendered frame; the ordinary LateUpdate restores the
+        // configured availability line when hover/white drawing stops. Drag preview is separate.
+        internal void SuppressAvailabilityOutlineForFrame()
+        {
+            if (outline != null) outline.enabled = false;
         }
         public bool ResolvePlacement(Vector3 requested, out Vector3 result, bool allowSnap = true)
         { bool snapped; return ResolvePlacement(requested, out result, out snapped, allowSnap); }
@@ -294,6 +395,7 @@ namespace MirrorOfLife
         }
         private void OnDisable()
         {
+            if (allowPhysicalTipping) SetPhysicalActivity(false);
             if (RegisteredController != null)
             {
                 if (RegisteredController.DraggedBlock == this) RegisteredController.CancelDrag();
@@ -327,9 +429,10 @@ namespace MirrorOfLife
         {
             Physics.SyncTransforms();
             Vector3 center = Center(box, position, rotation), half = Half(box);
-            // Always include the player, even when its layer is excluded from terrain queries.
+            // The terrain query mask and the solid's explicit contact exclusions are independent.
+            mask &= ~box.excludeLayers.value;
             var actor = session != null && session.side != null ? session.side.GetComponent<CharacterController>() : null;
-            if (actor != null && actor.enabled)
+            if (BlocksActor(box, actor) && actor.enabled)
                 foreach (var other in Physics.OverlapBox(center, half, rotation, 1 << actor.gameObject.layer, QueryTriggerInteraction.Ignore))
                     if (other == actor) return false;
             foreach (var other in Physics.OverlapBox(center, Probe(half), rotation, mask, QueryTriggerInteraction.Ignore))
@@ -341,13 +444,15 @@ namespace MirrorOfLife
             var delta = to - from; float length = delta.magnitude;
             if (length <= .00001f) return true;
             Physics.SyncTransforms();
-            int queryMask = mask;
-            if (session != null && session.side != null) queryMask |= 1 << session.side.gameObject.layer;
             var actor = session != null && session.side != null ? session.side.GetComponent<CharacterController>() : null;
-            if (actor != null && actor.enabled)
+            int queryMask = mask & ~box.excludeLayers.value;
+            if (BlocksActor(box, actor) && actor.enabled)
+            {
+                queryMask |= 1 << actor.gameObject.layer;
                 foreach (var hit in Physics.BoxCastAll(Center(box, from, rotation), Half(box), delta / length,
                     rotation, length, 1 << actor.gameObject.layer, QueryTriggerInteraction.Ignore))
                     if (hit.collider == actor && hit.distance < length - .00001f) return false;
+            }
             // A sweep has contact skin around terrain edges. Use a small travel
             // inset so a flush-fitting block can slide between touching faces.
             // Endpoint overlap and the separate full-size player sweep stay strict.
@@ -358,6 +463,10 @@ namespace MirrorOfLife
                 rotation, length, queryMask, QueryTriggerInteraction.Ignore))
                 if (hit.collider != ignored && !hit.collider.transform.IsChildOf(box.transform) && hit.distance < length - .002f) return false;
             return true;
+        }
+        internal static bool BlocksActor(BoxCollider box, CharacterController actor)
+        {
+            return actor != null && (box.excludeLayers.value & (1 << actor.gameObject.layer)) == 0;
         }
         internal static LineRenderer MakeOutline(string name, Transform parent, out Material material)
         {

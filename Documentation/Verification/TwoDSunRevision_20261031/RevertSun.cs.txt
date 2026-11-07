@@ -1,0 +1,29 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Settled edit mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1TestScene")throw new System.Exception("Expected Level1TestScene");
+bool hadUnsavedChanges=scene.isDirty;
+var sunny=GameObject.Find("_MirrorWorld/_ChildTown_Level01/_SunnyPass").transform;
+var template=sunny.Find("Sun_Disc").gameObject;
+var sun=sunny.Find("_BackgroundParallax/05_Sun/Sun").gameObject;
+var original=AssetDatabase.LoadAssetAtPath<Material>("Assets/_MirrorOfLife/Art/ChildTown/Materials/Sunny_Sun.mat");
+if(original==null)throw new System.Exception("Original material not found");
+var primitive=GameObject.CreatePrimitive(PrimitiveType.Sphere);
+var mesh=primitive.GetComponent<MeshFilter>().sharedMesh;
+UnityEngine.Object.DestroyImmediate(primitive);
+foreach(var go in new[]{sun,template}){
+ var renderer=go.GetComponent<MeshRenderer>();var filter=go.GetComponent<MeshFilter>();
+ Undo.RecordObjects(new UnityEngine.Object[]{go.transform,filter,renderer},"Restore original sun");
+ filter.sharedMesh=mesh;renderer.sharedMaterial=original;
+ go.transform.localScale=new Vector3(1.1f,1.1f,.12f);
+ renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
+ renderer.receiveShadows=true;
+ renderer.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.BlendProbes;
+ renderer.reflectionProbeUsage=UnityEngine.Rendering.ReflectionProbeUsage.BlendProbes;
+ EditorUtility.SetDirty(go.transform);EditorUtility.SetDirty(filter);EditorUtility.SetDirty(renderer);
+}
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+var capture=MirrorOfLife.Editor.ChildTownBackgroundPass.Capture("Sun_Restored",186,3.2f);
+string output="E:/Portfolio4/Documentation/Verification/TwoDSunRevision_20261031/Restored.png";
+System.IO.File.Copy(capture,output,true);
+return new{scene=scene.path,hadUnsavedChanges=hadUnsavedChanges,dirty=scene.isDirty,sunActive=sun.activeInHierarchy,templateActive=template.activeSelf,material=AssetDatabase.GetAssetPath(original),mesh=mesh.name,screenshot=output};

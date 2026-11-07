@@ -7,7 +7,10 @@ namespace MirrorOfLife
         public Collider solidCollider;
         [Tooltip("Door leaf renderers hidden on opening. Keep frame renderers out of this list.")]
         public Renderer[] closedVisuals;
+        [Tooltip("Optional Level03-only hinged leaf. Null keeps the original instant-door behavior.")]
+        public LockedDoorHinge hingeMotion;
         public bool startOpen;
+        private LockedDoorHinge ActiveHinge { get { return hingeMotion != null && hingeMotion.isActiveAndEnabled && hingeMotion.door == this ? hingeMotion : null; } }
         public bool IsOpen { get; private set; }
         private void Awake() { EnsureReferences(); SetInitialState(); }
         private void EnsureReferences()
@@ -16,10 +19,16 @@ namespace MirrorOfLife
             if (closedVisuals == null || closedVisuals.Length == 0) closedVisuals = GetComponentsInChildren<Renderer>(true);
         }
         private void SetInitialState() { IsOpen = startOpen; ApplyVisuals(); }
-        private void ApplyVisuals()
+        private void ApplyVisuals(bool opening = false)
         {
             EnsureReferences();
+            if (ActiveHinge != null) { ActiveHinge.RefreshRequest(); return; }
             if (solidCollider != null) solidCollider.enabled = !IsOpen;
+            if (TryGetComponent<LockedDoorFade>(out var fade) && fade.isActiveAndEnabled)
+            {
+                fade.Apply(this, opening);
+                return;
+            }
             foreach (Renderer visual in closedVisuals) if (visual != null) visual.enabled = !IsOpen;
         }
         private Bounds ClosedBounds()
@@ -43,16 +52,38 @@ namespace MirrorOfLife
         public bool CanSetOpen(bool value, GameSession user = null)
         {
             EnsureReferences();
+            if (ActiveHinge != null)
+            {
+                string reason;
+                if (!ActiveHinge.ValidateConfiguration(out reason)) return false;
+                Physics.SyncTransforms();
+                return value || ActiveHinge.CanClose(user);
+            }
             if (value || !IsOpen) return true;
+            return ClosedVolumeClear(user);
+        }
+        internal bool ClosedVolumeClear(GameSession user)
+        {
+            EnsureReferences();
+            Bounds closed = ClosedBounds(); closed.Expand(.04f);
+            return OccupancyClear(closed, user);
+        }
+        internal bool OccupancyClear(Bounds closed, GameSession user)
+        {
             if (user == null) user = session;
             if (user == null) user = UnityEngine.Object.FindFirstObjectByType<GameSession>();
             if (user == null) return true;
-            Bounds closed = ClosedBounds();
-            closed.Expand(0.04f);
+
             var suitcase = user.adultSuitcase != null ? user.adultSuitcase.inventorySuitcase : null;
             if (suitcase != null && suitcase.gameObject.activeInHierarchy && !suitcase.IsHeld &&
                 suitcase.solid != null && suitcase.solid.enabled && !suitcase.solid.isTrigger &&
                 closed.Intersects(suitcase.solid.bounds)) return false;
+            // The lift preview retains a real non-trigger reservation at the old case pose.
+            // Include it only for opt-in hinges; legacy doors keep their original behavior.
+            var reservation = ActiveHinge != null && user.adultSuitcase != null ? user.adultSuitcase.SourceReservation : null;
+            if (reservation != null && reservation.gameObject.scene == gameObject.scene &&
+                reservation.gameObject.activeInHierarchy && reservation.enabled && !reservation.isTrigger &&
+                closed.Intersects(reservation.bounds)) return false;
             var blocks = user.adultMouse != null ? user.adultMouse.targets : null;
             if (blocks != null)
                 foreach (var block in blocks)
@@ -79,10 +110,17 @@ namespace MirrorOfLife
             // A conservative bounds test keeps closing leaves from trapping the player.
             return !closed.Intersects(actor.bounds);
         }
+        internal void CancelUnsafeClose(LockedDoorHinge source)
+        {
+            if (ActiveHinge != source || IsOpen) return;
+            IsOpen = true; ApplyVisuals();
+            if (session != null && session.State != null) session.Notify();
+        }
         public bool TrySetOpen(bool value, GameSession user = null)
         {
             if (!CanSetOpen(value, user)) return false;
-            IsOpen = value; ApplyVisuals(); return true;
+            bool opening = value && !IsOpen;
+            IsOpen = value; ApplyVisuals(opening); return true;
         }
     }
 }

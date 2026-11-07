@@ -1,0 +1,43 @@
+Level04 Elder room art integration — 2026-10-28
+
+Completed and saved: Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity.
+Source: ArtSource/SharedRoom/Elder/Refinement_20261028/MirrorOfLife_ElderRoom_Refined.blend
+Installed art: Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028/
+Original room continuation, not a rebuild: wood rocking chair, restrained throw,
+wall-side wheelchair, large white desk, single-monitor computer desk remain.
+Room interior 9.8175 x 12.2325 x 4.70925 m; mirror 6.72 x 3.70 m.
+The static source/FBX is already in canonical coordinates. Do NOT transform again.
+
+Imported 649 static meshes / 184 authored colliders and two functional visual meshes.
+All four original interaction roots and colliders preserved; only declared poses
+and visible meshes/materials changed. Two movable block homes updated. Book/cane
+zero placeholder homes preserved. Projection lengths stay 5 m and 6.25 m.
+Mirror material/surface references preserved. Original floor collider retained with
+top at .015 m; hidden greybox visual leaves retired explicitly.
+
+Verification:
+- Source geometry QA 45/45; independent fresh FBX import passed.
+- First live import protected 892 serialized objects with zero unauthorized changes.
+- Four original interaction first-hit rays and standing capsules passed.
+- Saved YAML audit: all 897 original blocks retained; all original fields across
+  481 2D blocks unchanged. Eleven newly serialized default fields match existing
+  C# defaults. Raw YAML bytes are therefore not claimed identical.
+- Elder progress/stage transfer: 7 passing PlayMode tests.
+- Real E book reading and all four pages/route reveal: passing acceptance test.
+  Its old observer offset put the test outside the newly modeled south wall;
+  only the existing test's observer offset was updated to an interior stance.
+  No production gameplay script was modified.
+- Normal animated GameSession entry/return exercised in Play Mode. Returned room
+  capsule is grounded, with no obstructing colliders. This is API transition
+  verification, not a claim that the whole 2D route was manually walked.
+- Lighting and original 2D mechanics/layout remain unchanged.
+
+Evidence files:
+PlayMode_Summary.json, Runtime_Start.json, Runtime_Return.json.
+Screenshots/Reading_Edit.png (bed and wheelchair), RockingChair_Detail.png,
+Mirror_Return_Play.png. These are real Unity captures.
+Detailed edit/serialization reports in:
+ArtSource/SharedRoom/Elder/Refinement_20261028/Working/
+
+Original scene checkpoint: Working/Level04_BeforeFirstElderImport.unity.txt in source.
+Do not rerun first-import helper bodies against the integrated scene.

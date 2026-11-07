@@ -1,0 +1,102 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath("Assets/_MirrorOfLife/Scenes/Tests/Level1WallProjectionTestScene.unity");
+if (!scene.isLoaded) throw new System.Exception("Test scene not loaded.");
+var roots = scene.GetRootGameObjects();
+var session = roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var room = roots.Single(g=>g.name=="_Room3D");
+var surface = session.presentation.mirrorSurfaceRenderer;
+var frame = room.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name=="Mirror_WallMount.001");
+var delta = new UnityEngine.Vector3(-2.4f,0,0);
+surface.transform.parent.position += delta;
+frame.position += delta;
+UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(frame);
+surface.GetComponent<MirrorOfLife.LabInteractable>().homePosition = surface.transform.position;
+
+string assetRoot = "Assets/_MirrorOfLife/Art/Experiments/WallProjection";
+System.IO.Directory.CreateDirectory(assetRoot + "/Materials");
+System.IO.Directory.CreateDirectory(assetRoot + "/RenderTextures");
+System.IO.Directory.CreateDirectory("Assets/_MirrorOfLife/Prefabs/Experiments");
+UnityEditor.AssetDatabase.Refresh();
+var texture = new UnityEngine.RenderTexture(session.mirrorCamera.targetTexture);
+texture.name = "RT_Level1WallProjectionTest";
+texture.filterMode = UnityEngine.FilterMode.Bilinear;
+texture.wrapMode = UnityEngine.TextureWrapMode.Clamp;
+UnityEditor.AssetDatabase.CreateAsset(texture,assetRoot + "/RenderTextures/RT_Level1WallProjectionTest.renderTexture");
+texture.Create();
+session.mirrorCamera.targetTexture = texture;
+var mirrorMaterial = new UnityEngine.Material(surface.sharedMaterial);
+mirrorMaterial.name = "M_TestMirrorFeed";
+mirrorMaterial.SetTexture("_BaseMap",texture);
+if (mirrorMaterial.HasProperty("_MainTex")) mirrorMaterial.SetTexture("_MainTex",texture);
+UnityEditor.AssetDatabase.CreateAsset(mirrorMaterial,assetRoot + "/Materials/M_TestMirrorFeed.mat");
+surface.sharedMaterial = mirrorMaterial;
+
+var shader = UnityEngine.Shader.Find("MirrorOfLife/Experiments/Soft Mirror Wall Projection");
+if(shader==null || !shader.isSupported) throw new System.Exception("Wall projection shader unavailable.");
+var material = new UnityEngine.Material(shader);
+material.name = "M_SoftWallProjection";
+material.SetTexture("_MirrorTexture",texture);
+material.SetFloat("_BlurRadius",14f);
+material.SetFloat("_Opacity",.68f);
+material.SetFloat("_Brightness",1.12f);
+material.SetFloat("_Saturation",.74f);
+material.SetFloat("_Contrast",.76f);
+material.SetFloat("_EdgeFeather",.045f);
+UnityEditor.AssetDatabase.CreateAsset(material,assetRoot + "/Materials/M_SoftWallProjection.mat");
+
+var effect = new UnityEngine.GameObject("PF_MirrorWallProjection");
+int roomLayer = UnityEngine.LayerMask.NameToLayer("RoomAtmosphere");
+effect.layer = roomLayer;
+var quad = UnityEngine.GameObject.CreatePrimitive(UnityEngine.PrimitiveType.Quad);
+quad.name = "Soft_Projection_OnWall";
+quad.transform.SetParent(effect.transform,false);
+quad.layer = roomLayer;
+UnityEngine.Object.DestroyImmediate(quad.GetComponent<UnityEngine.Collider>());
+var renderer = quad.GetComponent<UnityEngine.MeshRenderer>();
+renderer.sharedMaterial = material;
+renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+renderer.receiveShadows = false;
+renderer.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+renderer.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+var monitor = quad.AddComponent<MirrorOfLife.MirrorFeedMonitor>();
+monitor.screenAspect = 6.72f / 3.7f;
+quad.transform.localScale = new UnityEngine.Vector3(8.05f, 8.05f / monitor.screenAspect,1f);
+var prefab = UnityEditor.PrefabUtility.SaveAsPrefabAsset(effect,"Assets/_MirrorOfLife/Prefabs/Experiments/PF_MirrorWallProjection.prefab");
+UnityEngine.Object.DestroyImmediate(effect);
+var wallEffect = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,room.transform);
+wallEffect.name = "Mirror_WallProjection_Test";
+var wall = room.GetComponentsInChildren<UnityEngine.Renderer>(true).Single(r=>r.name=="Wall_East.001");
+wallEffect.transform.SetPositionAndRotation(new UnityEngine.Vector3(wall.bounds.min.x - .018f,2.36f,surface.transform.position.z),surface.transform.rotation);
+monitor = wallEffect.GetComponentInChildren<MirrorOfLife.MirrorFeedMonitor>();
+monitor.session = session;
+monitor.Refresh();
+UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(monitor);
+UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(wallEffect.transform);
+
+// This copy keeps the same interactions after receiving its distinct test-scene name.
+foreach(var outline in roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.ChildhoodRoomHighlight>(true)))
+{
+    outline.includeChildhoodTestScene = true;
+    UnityEditor.EditorUtility.SetDirty(outline);
+    UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(outline);
+}
+
+var player = session.room.transform;
+player.position = new UnityEngine.Vector3(.7f,player.position.y,-5.1f);
+player.rotation = UnityEngine.Quaternion.Euler(0,53,0);
+session.room.view.localRotation = UnityEngine.Quaternion.identity;
+session.roomCamera.transform.SetPositionAndRotation(session.room.view.position,session.room.view.rotation);
+var rig = session.presentation.cameraRig;
+rig.roomVirtualCamera.transform.SetPositionAndRotation(session.room.view.position,session.room.view.rotation);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+UnityEditor.AssetDatabase.SaveAssets();
+var otherScenes = new System.Collections.Generic.List<UnityEngine.SceneManagement.Scene>();
+for (int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)
+{
+    var other = UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
+    if (other!=scene && !other.isDirty) otherScenes.Add(other);
+}
+foreach (var other in otherScenes) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(other,true);
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+return new {scene=scene.path,mirrorPosition=surface.transform.position.ToString(),framePosition=frame.position.ToString(),wallProjectionPosition=wallEffect.transform.position.ToString(),wallSize=monitor.transform.lossyScale.ToString(),distanceToWall=wallEffect.transform.position.x-surface.transform.position.x,feed=texture.name,linked=monitor.HasLiveTexture,shader=shader.name,remainingScenes=UnityEngine.SceneManagement.SceneManager.sceneCount};

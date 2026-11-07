@@ -1,0 +1,4 @@
+var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(!b.IsComplete)b.TryInteract(s);
+var v=b.smokingVisual;var p=v.Smoke;var main=p.main;var e=p.emission;var r=p.GetComponent<Renderer>();
+return new{walking=v.IsWalking,smoking=v.IsSmoking,t=v.AnimationElapsed,playing=p.isPlaying,paused=p.isPaused,emitting=p.isEmitting,enabled=e.enabled,rate=e.rateOverTime.constant,count=p.particleCount,culled=main.cullingMode.ToString(),visible=r.isVisible,layer=p.gameObject.layer,mask=s.sideCamera.cullingMask,shaders=r.sharedMaterials.Select(m=>m.shader.name).ToArray()};

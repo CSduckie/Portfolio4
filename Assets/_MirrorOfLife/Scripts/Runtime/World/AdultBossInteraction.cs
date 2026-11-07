@@ -11,6 +11,7 @@ namespace MirrorOfLife
         public Collider[] blockerColliders = Array.Empty<Collider>();
         public Renderer[] blockingVisuals = Array.Empty<Renderer>();
         public Transform stepAsidePoint;
+        public AdultBossSmokingVisual smokingVisual;
         private GameSession subscribedSession;
         private bool asidePositionCaptured;
         private Vector3 asidePosition;
@@ -21,6 +22,7 @@ namespace MirrorOfLife
         private void OnEnable()
         {
             subscribedSession = ResolveSession(null);
+            ResolveVisual();
             if (subscribedSession != null) subscribedSession.Changed += RefreshFromState;
             RefreshFromState();
         }
@@ -36,8 +38,18 @@ namespace MirrorOfLife
             if (complete && stepAsidePoint != null)
             {
                 if (!asidePositionCaptured) { asidePosition = stepAsidePoint.position; asidePositionCaptured = true; }
-                transform.position = asidePosition;
+                // The interactive completion starts its animation before Notify. Loading a
+                // previously completed puzzle settles at the destination without replaying it.
+                ResolveVisual();
+                if (smokingVisual != null) smokingVisual.SetCompleted(asidePosition);
+                else transform.position = asidePosition;
             }
+            else if (!complete && smokingVisual != null) smokingVisual.ResetPresentation();
+        }
+        private void ResolveVisual()
+        {
+            if (smokingVisual == null) smokingVisual = GetComponent<AdultBossSmokingVisual>();
+            if (smokingVisual != null && smokingVisual.session == null) smokingVisual.session = session;
         }
         public override bool CanInteract(GameSession user)
         { return base.CanInteract(user) && !IsComplete && !string.IsNullOrWhiteSpace(puzzleId); }
@@ -52,6 +64,12 @@ namespace MirrorOfLife
             if (!CanInteract(user) || !AdultInteractionRules.InReach(this, user) || string.IsNullOrWhiteSpace(itemId) ||
                 !user.State.CanUse(itemId)) return false;
             user.State.CompletedPuzzles.Add(puzzleId);
+            ResolveVisual();
+            if (smokingVisual != null && stepAsidePoint != null)
+            {
+                if (!asidePositionCaptured) { asidePosition = stepAsidePoint.position; asidePositionCaptured = true; }
+                smokingVisual.PlayWalkAndSmoke(asidePosition);
+            }
             RefreshFromState(); user.Notify();
             user.Tell("The boss borrows a light and clears the route. You keep the lighter.");
             return true;

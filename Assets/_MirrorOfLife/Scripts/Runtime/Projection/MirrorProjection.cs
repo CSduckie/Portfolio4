@@ -14,6 +14,8 @@ namespace MirrorOfLife
         [Header("Placed room blocks")]
         public CarryableBlock[] blocks = new CarryableBlock[0];
         public ProjectedPlatform platformPrefab;
+        [Tooltip("Tint each projected silhouette with its room block's base color.")]
+        public bool matchBlockColors;
         [Header("Confirmed platform gravity")]
         [Tooltip("Confirmed blocks become solid immediately and fall in room and mirror views. Disable for the previous static preview/entry workflow.")]
         public bool confirmedPlatformsUseGravity=true;
@@ -78,7 +80,7 @@ namespace MirrorOfLife
             platform.transform.SetPositionAndRotation(new Vector3(center.x,center.y,z),Quaternion.identity);
             platform.transform.localScale=Vector3.one;
             platform.puzzleId=block.puzzleId;
-            platform.Configure(hull,z,session.tuning.projectionDepth,true);
+            platform.Configure(hull,z,session.tuning.projectionDepth,true,BlockVisual(block.GetComponent<LabInteractable>()));
             var motion=platform.GetComponent<ProjectedBlockGravity>();
             if(motion==null) motion=platform.gameObject.AddComponent<ProjectedBlockGravity>();
             motion.Initialize(this,block,(LifeAge)age,hull,z);
@@ -89,7 +91,8 @@ namespace MirrorOfLife
                 if (weight == null) weight = platform.gameObject.AddComponent<StudentWeight>();
                 weight.mass = sourceWeight.mass;
                 weight.SetHeld(false);
-                platform.GetComponent<Renderer>().sharedMaterial = block.GetComponentInChildren<Renderer>().sharedMaterial;
+                if (!matchBlockColors)
+                    platform.GetComponent<Renderer>().sharedMaterial = block.GetComponentInChildren<Renderer>().sharedMaterial;
             }
             Dictionary<string,ProjectedBlockGravity> list;
             if(!gravityMotions.TryGetValue(age,out list))
@@ -292,6 +295,10 @@ namespace MirrorOfLife
         {
             return platforms != null && age >= 0 && age < platforms.Length ? platforms[age] : null;
         }
+        private Renderer BlockVisual(LabInteractable prop)
+        {
+            return matchBlockColors && prop != null ? prop.visual : null;
+        }
         private void HidePreviews()
         {
             if (preview != null) preview.SetVisible(false);
@@ -375,7 +382,7 @@ namespace MirrorOfLife
             {
                 var entry = candidates[i];
                 if(entry.motion!=null) entry.motion.Platform.SetVisible(true);
-                else PreviewFor(entry.id, i == 0, age).Configure(entry.hull, entry.z, session.tuning.projectionDepth, false);
+                else PreviewFor(entry.id, i == 0, age).Configure(entry.hull, entry.z, session.tuning.projectionDepth, false, BlockVisual(entry.prop));
             }
             candidateHull = (Vector2[])candidates[0].hull.Clone();
             if(!candidates.Any(item=>item.motion!=null)) SetPublishedVisible(age, false);
@@ -561,7 +568,7 @@ namespace MirrorOfLife
             IsCandidateVisible = pending.Count > 0;
             for (int i = 0; i < pending.Count; i++)
                 if(pending[i].motion==null)
-                    PreviewFor(pending[i].id, i == 0, pendingAge).Configure(pending[i].hull, pending[i].z, session.tuning.projectionDepth, false);
+                    PreviewFor(pending[i].id, i == 0, pendingAge).Configure(pending[i].hull, pending[i].z, session.tuning.projectionDepth, false, BlockVisual(pending[i].prop));
             SetPublishedVisible(pendingAge, pending.Count == 0 || pending.Any(item=>item.motion!=null));
             foreach (var item in pending) if (item.block != null) item.block.FreezeForEntry();
             return true;
@@ -585,7 +592,7 @@ namespace MirrorOfLife
                     if(item.motion!=null && item.motion.Platform==platform && platform.HasSnapshot) continue;
                     if(confirmedPlatformsUseGravity && item.block!=null && item.block.IsSuspended)
                         RegisterGravity(item.block,item.hull,item.z,pendingAge);
-                    else platform.Configure(item.hull, item.z, session.tuning.projectionDepth, true);
+                    else platform.Configure(item.hull, item.z, session.tuning.projectionDepth, true, BlockVisual(item.prop));
                 }
                 pending = null;
             }

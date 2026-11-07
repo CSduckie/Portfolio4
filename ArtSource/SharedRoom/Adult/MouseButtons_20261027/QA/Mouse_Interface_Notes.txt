@@ -1,0 +1,46 @@
+鼠标左右键缩小：冻结 rev8 只读接口基线 / 2026-10-27
+未操作 Blender/Unity，未修改 Assets、源blend或冻结交付包。
+完整逐mesh/TRS/几何/材质/包hash基线：Mouse_Rev8_Baseline.json。
+复现脚本：inspect_mouse_baseline.py。
+
+实际 FBX
+ViewfinderStyle_20261027/UnityExport/Models/Pickup_mouse.fbx
+SHA256 dc64a1bd545a3bc96d09b8a3c277d2b474674321f1c2d3b10f7c2dd8280c4304
+AssetRoot + 5个直属mesh，无动画；AssetRoot保留原约-90°X的FBX轴修正。
+
+完整导出路径与唯一材质槽
+AssetRoot/Adult_Mouse_Base.001       ADULT_Dark
+AssetRoot/Adult_Mouse_Button_0.001   ADULT_Ceiling
+AssetRoot/Adult_Mouse_Button_1.001   ADULT_Ceiling
+AssetRoot/Adult_Mouse_PalmShell.001  ADULT_Paper
+AssetRoot/Adult_Mouse_Scroll.001     ADULT_Graphite
+材质名保留，按冻结rev8 Materials.json现值映射到Adult专用材质，不能让旧FBX嵌入色覆盖新版配色。
+
+以下为拾取根局部 Unity XYZ、米、Y向上；已经计算FBX内部轴修正，但尚未应用场景功能根姿态。
+整体 min(-.145,-.080,-.090)，max(.145,.026,.090)，size(.290,.106,.180)。
+PalmShell min(-.145,-.080,-.090)，max(.145,.018,.090)。
+Base min(-.1287,-.080,-.078)，max(.1287,-.068,.078)。
+Scroll min(-.081,-.002,-.006)，max(-.053,.026,.006)。
+Button_0 min(-.125653,-.017531,-.075500)，max(-.028347,.015531,-.002500)。
+Button_1 min(-.125653,-.017531,.002500)，max(-.028347,.015531,.075500)。
+每个键轴对齐可视包围盒约(.097307,.033062,.073000)，厚度范围含倾斜。
+原生成脚本04_props_reuse.py:73，原box名义尺寸Blender(.073,.098,.017)，X倾斜-.19rad，bevel .006。
+
+功能接口保持
+sourceObject Adult_Pickup_mouse；sourceRoot AssetRoot；itemId mouse。
+rootPath _Room3D/AdultSupplies/MousePickup。
+场景根 Unity P=(1.853249788,1.054999948,5.065000534)，yaw约90°，scale=(1,1,1)。
+q=(0,.707106650,0,.707106888)。矩阵/原record见JSON。
+Root/root pivot、根姿态、ID/脚本/Collider/Rigidbody/引用保持；不重复rev4->5历史坐标变换。
+本任务没有检查当前Unity的碰撞体参数；不能用视觉bounds推断或改Collider。
+
+最小几何修改边界
+仅修改 Button_0 与 Button_1 的局部mesh顶点，保留原路径、对象TRS、单槽索引和原左右对应。
+Base/PalmShell/Scroll几何和TRS保持；整体外bounds由Shell和Scroll决定，两键不决定任何极值。
+因此缩小两键不需要改root、pivot、外包围盒或功能碰撞体。
+新包只交付鼠标独立模型与必要说明；静态房间、所有其他FBX/JSON和已冻结rev8包不应被重导覆盖。
+
+新版独立QA预期
+比较6节点路径/父子/TRS、4材质名、3个未改mesh的拓扑/UV/法线，整体外bounds与pivot；
+仅两键几何允许变化，核对两键缩小量/对称性、仍包在整体外范围内。
+保留被冻结rev8包全部11文件hash。JSON记录所有输入在审计前后稳定。

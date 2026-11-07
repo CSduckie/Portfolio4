@@ -1,0 +1,18 @@
+新6项铰链门测试与4份旧测试适配：只读审查完成。
+
+已发现并修复的测试布置问题：
+ARealLiftReservationKeepsTheSwingClearUntilCancelled 最初将箱从门X+1.15的落地位置直接斜移到X+2.4/Y3，途中会扫过站X+2.2的玩家。该失败会是生产碰撞正确工作导致的fixture错误。集成代理已改为先同X垂直抬升至Y3，再水平移到X+2.4；两段均使用真实TryMoveTo并保留完整SourceReservation防关门断言。修后新测试源SHA：E9C5D6950F250A6C7610E958F958FD3C3A319D75B44A8186D9643D6B1E466A5C。
+
+新测试覆盖与边界：
+- 实际收集/装箱/部署/落地/压板，验证关闭、半开、全开门姿态与原gate时序。
+- 完全闭门的近距离接触不得自动解锁，开门中不得提前去掉barrier。
+- 连续反向从当前fraction/rotation继续，重复命令不重置；回Room暂停且恢复。
+- 晚到玩家设在门X+0.65；实际CharacterController不交旧薄Box，却与剩余关门、回退开门扫区都相交，能独立暴露迟到占位处理错误。
+- 真实现有鼠标源块放在旧门Box外但与新扫区相交；保留对CanSetOpen/TrySetOpen的断言，不以拖拽预览冒充实体。
+- 真实箱抬起后的旧位预约继续阻挡，手持trigger移开后预约仍是唯一阻挡源；取消/召回后恢复可关闭。
+这些测试明确禁用了部分自动控制并传送玩家/挪动一块现有鼠标块用于隔离诊断，不能作为连续关卡通关证据。截图是可选异步证据，断言不依赖截图成功。
+
+四份旧测试diff：仅增加有15秒上限且带最终状态/Collider断言的WaitOpen/WaitClosed，以及按扫区maxX+实际玩家半径+.1得到SafeExitX后继续真实步行。保留全部压板质量/唯一箱/书HasSnapshot/防夹/退出清投影等断言。没有修改MouseStair测试或其已知无效Slot。
+书门测试在Side模式完成WaitOpen后才切Room进行书投影；不能靠Room内等待完成已暂停的动画。默认未配置hinge的隔离旧门测试未修改。
+
+此文是代码审查结论，不表示6项测试已经在Unity通过。实际native XML/运行截图由根代理单独生成并核对。

@@ -1,0 +1,92 @@
+{
+  "note": "Blender render reference only; not automatically exported game lighting. Unity coordinator adjusts final lighting and exposure for the game. Linear light RGB; positions are Unity x,height,depth.",
+  "engine": "CYCLES",
+  "viewTransform": "AgX",
+  "exposure": 0.0,
+  "lights": [
+    {
+      "name": "Preview_WindowFill",
+      "type": "AREA",
+      "energyBlender": 900.0,
+      "colorLinear": [
+        1.0,
+        0.9399999976158142,
+        0.8199999928474426
+      ],
+      "positionUnity": [
+        -4.73675012588501,
+        2.515000104904175,
+        3.749999761581421
+      ],
+      "directionUnity": [
+        0.8166053891181946,
+        -0.24498166143894196,
+        -0.5226274728775024
+      ],
+      "angleRadians": null
+    },
+    {
+      "name": "Preview_CeilingFill",
+      "type": "AREA",
+      "energyBlender": 1250.0,
+      "colorLinear": [
+        1.0,
+        0.9700000286102295,
+        0.8999999761581421
+      ],
+      "positionUnity": [
+        -0.5367498397827148,
+        4.414999961853027,
+        -0.44999974966049194
+      ],
+      "directionUnity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "angleRadians": null
+    },
+    {
+      "name": "Preview_DeskFill",
+      "type": "AREA",
+      "energyBlender": 260.0,
+      "colorLinear": [
+        1.0,
+        0.9599999785423279,
+        0.8700000047683716
+      ],
+      "positionUnity": [
+        2.9282495975494385,
+        3.515000104904175,
+        2.750000476837158
+      ],
+      "directionUnity": [
+        4.147401000409445e-08,
+        -0.7474093437194824,
+        0.6643637418746948
+      ],
+      "angleRadians": null
+    },
+    {
+      "name": "Preview_AfternoonSun",
+      "type": "SUN",
+      "energyBlender": 1.649999976158142,
+      "colorLinear": [
+        1.0,
+        0.9300000071525574,
+        0.8100000023841858
+      ],
+      "positionUnity": [
+        -5.0,
+        6.0,
+        3.000000238418579
+      ],
+      "directionUnity": [
+        0.8045182228088379,
+        -0.5229365229606628,
+        -0.28158119320869446
+      ],
+      "angleRadians": 0.09000000357627869
+    }
+  ]
+}

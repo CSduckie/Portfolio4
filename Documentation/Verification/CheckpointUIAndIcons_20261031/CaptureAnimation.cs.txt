@@ -1,0 +1,25 @@
+if(!Application.isPlaying)throw new System.Exception("Play Mode required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var toast=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.CheckpointToastHud>();
+var point=UnityEngine.Object.FindObjectsByType<MirrorOfLife.CheckpointPoint>(FindObjectsSortMode.None).Single(p=>p.name=="Checkpoint_TownMarket");
+string output="E:/Portfolio4/Documentation/Verification/CheckpointUIAndIcons_20261031/Screenshots/";
+System.IO.Directory.CreateDirectory(output);
+var samples=new System.Collections.Generic.List<object>();
+bool fadeIn=false,hold=false,fadeOut=false;double start=EditorApplication.timeSinceStartup;
+EditorApplication.CallbackFunction capture=null;
+capture=()=>{
+ if(!Application.isPlaying){EditorApplication.update-=capture;return;}
+ string name=null;
+ if(!fadeIn&&!hold&&toast.Alpha>.15f&&toast.Alpha<.9f){fadeIn=true;name="01_FadeIn";}
+ else if(!hold&&toast.Alpha>.999f){hold=true;name="02_Arrived";}
+ else if(hold&&!fadeOut&&toast.Alpha>.1f&&toast.Alpha<.85f){fadeOut=true;name="03_FadeOut";}
+ else if(hold&&!toast.IsShowing)name="04_Hidden";
+ if(name!=null){ScreenCapture.CaptureScreenshot(output+name+".png");samples.Add(new{name=name,alpha=toast.Alpha,text=toast.DisplayedText});}
+ if(name=="04_Hidden"||EditorApplication.timeSinceStartup-start>10){
+  EditorApplication.update-=capture;Application.runInBackground=false;
+  System.IO.File.WriteAllText(output+"CaptureReceipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{fadeIn=fadeIn,hold=hold,fadeOut=fadeOut,hidden=!toast.IsShowing,activated=point.IsActivated,samples=samples},Newtonsoft.Json.Formatting.Indented));
+ }
+};
+toast.Cancel();EditorApplication.update+=capture;
+s.side.Teleport(point.RespawnPosition);s.side.Tick(0,false,.02f);
+return new{started=true,grounded=s.side.Grounded,checkpoint=point.name};

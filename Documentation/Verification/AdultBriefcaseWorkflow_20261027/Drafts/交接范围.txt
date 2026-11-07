@@ -1,0 +1,18 @@
+运行时交付：4份完整文件草稿；Runtime_Draft_Hashes.json 记录最初源文件SHA与当前草稿SHA。只改 opt-in 成人公文箱流程以及 RoomInteractor/InventoryHud 的窄接口，不改 GameSession、SessionState、AdultWorkSuitcase、重量或压力板代码。
+旧测试交付：7份完整文件草稿及 Test_Draft_Hashes.json；新增 AdultSuitcaseTestFlow.cs.txt 为 API/碰撞测试复用完整采集与装箱动画。该 helper 不宣称真实按键或连续步行。
+新测试交付：AdultSuitcasePackingPlayTests.cs.txt；原5项测试加3项回原位安全回归，用 InputSystem 驱动 E、左键、C、Esc、R、V，保留真实 RoomInteractor/动画 Update。独立站位及移动碰撞体用于测试布置，不宣称无瞬移连续路线。世界切换取消用 GameSession.CompleteTransition 生产入口，转场视觉由主任务另行验收。
+AdultContinuousRoutePlayTests 单独保留真实 CharacterController 步行与交互射线，在 case(3.25,2.3)、files(2,2.65)既有安全站位完成完整装箱，不调用一般诊断采集helper。新增模型绑定后仍需实际重跑，当前不能声称路线已通过。
+AdultRoutePlayTests 仅替换 CollectAndPackSingleSuitcase 为 IEnumerator，并在两调用点 yield；MouseStair 方法没有修改。
+AdultBookDoorSafetyPlayTests 合并验收agent两处固定Y=7测试目标修正：改用既有 DoorClosedBounds 的当前叶片中心，保留原断言/投影/重力流程。
+草稿通过 Roslyn C#6 语法解析。Unity编译和所有真实编辑器执行均由 root 完成；本子任务没有操作 Unity/Blender 或写入 Assets。
+
+实际集成顺序：
+1. 严格校验原文件/现有新安装版本SHA，MCP编辑4运行时文件并编译；最后一版 Pickup 增加 C 对合盖末帧提交的优先级保护。
+2. 导入经核验的独立可开合模型，保留现有功能根/ID。主任务负责新case视觉prefab、3D开盖轴、2D平放视觉拟合；不得运行旧整关builder。
+3. 按配置说明绑定现有case组件；清空本场景 WorkDocuments.requiredItemId。ValidateConfiguration 返回true后保存Level03。PlayMode测试会重新加载磁盘场景，不能只保留未保存的Inspector绑定。
+4. 安装共享helper与7旧测试，以及新5项输入测试；优先跑 AdultSuitcasePackingPlayTests，然后 AdultSuitcaseInventoryPlayTests、AdultRoutePlayTests、AdultBookDoorSafetyPlayTests 和完整连续路线。
+5. 手动/实际输入画面复核：开盖不能穿地/墙/玩家，文件正面和尺寸正常、文件入箱可见、合盖后才进库存；2D同源视觉不能超过现有碰撞包络或阻碍门净空。
+
+当前模型依赖：等待独立 Body、LidPivot/Lid、ContentsTarget 与最终平放/开盖姿态；不猜FBX内部名或模型已就绪。不允许以未绑定状态放开旧 TryCollectFromRoom 来让测试通过。
+
+追加回原位安全修补：HomeSafety_Delta.json 只列 Pickup 与新输入测试两文件，BeforeHomeSafety 保留旧稿/实际已安装测试副本。原位及有界候选均检查真实floor和闭合箱全尺寸碰撞（AllLayers包含角色）。附近路径用完整BoxCast拒绝跨墙；原位当下已占据的物体可在离开起点时忽略，但候选终点一律不能重叠。无安全候选时箱子仍属于未装好的房间物体，不增加任何标记/库存；隐藏视觉、关闭碰撞，借用LabInteractable既有IsHeld防Notify重启碰撞，实际IsHeld/OwnsRoomInput为false。玩家仍可移动/切换，回房间每0.25秒重试；空间释放后恢复同一实例。

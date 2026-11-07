@@ -1,0 +1,12 @@
+if(Application.isPlaying)throw new System.Exception("Edit Mode required");
+string root="Assets/_MirrorOfLife/Art/AdultRoom/OfficeRevision_20261028/Materials/";
+string backup="E:/Portfolio4/Documentation/Verification/CharacterGrounding_20261031/Before/FloorMaterials/";System.IO.Directory.CreateDirectory(backup);
+var changed=new System.Collections.Generic.List<object>();
+for(int i=0;i<5;i++){
+string suffix=i.ToString("D2");string path=root+"ADULT_Redwood_"+suffix+".mat";string src="Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_"+suffix+".mat";
+var m=AssetDatabase.LoadAssetAtPath<Material>(path);var child=AssetDatabase.LoadAssetAtPath<Material>(src);if(m==null||child==null)throw new System.Exception(path);
+string copy=backup+System.IO.Path.GetFileName(path);if(!System.IO.File.Exists(copy))System.IO.File.Copy(path,copy);
+Undo.RecordObject(m,"Remove repeated floor stripe texture");var color=child.GetColor("_BaseColor");m.SetTexture("_BaseMap",null);m.SetColor("_BaseColor",color);if(m.HasProperty("_MainTex"))m.SetTexture("_MainTex",null);if(m.HasProperty("_Color"))m.SetColor("_Color",color);m.SetFloat("_Smoothness",child.GetFloat("_Smoothness"));EditorUtility.SetDirty(m);changed.Add(new{path=path,source=src,color=new[]{color.r,color.g,color.b}});
+}
+AssetDatabase.SaveAssets();
+return changed;

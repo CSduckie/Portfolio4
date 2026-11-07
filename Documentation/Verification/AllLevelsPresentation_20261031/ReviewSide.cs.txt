@@ -1,0 +1,1 @@
+if(!EditorApplication.isPlaying)throw new System.Exception("Play required");Application.runInBackground=true;var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();s.CompleteTransition(MirrorOfLife.WorldMode.Side);EditorApplication.QueuePlayerLoopUpdate();return new{scene=s.gameObject.scene.name,mode=s.State.Mode.ToString()};

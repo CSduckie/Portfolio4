@@ -1,0 +1,3 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();var v=b.smokingVisual;
+var hud=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.ContextualControlsHud>();
+return new{bossComplete=b.IsComplete,isSmoking=v.IsSmoking,wristAngle=v.RightWristBendDegrees,playerGrounded=s.side.Grounded,english=MirrorOfLife.GameLanguage.IsEnglish};

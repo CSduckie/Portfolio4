@@ -95,6 +95,34 @@ namespace MirrorOfLife.Tests
             Assert.IsFalse(owner.TryLift(bag), "Jay must step off his supporting suitcase before lifting it.");
             yield return null;
         }
+        [UnityTest] public IEnumerator PlayerCanCrossExcludedCaseWhileItHoldsThePressurePlate()
+        {
+            var actor = session.side.GetComponent<CharacterController>();
+            bag.gameObject.layer = LayerMask.NameToLayer("SidePuzzleItem");
+            bag.solid.excludeLayers = 1 << actor.gameObject.layer;
+            actor.excludeLayers |= 1 << bag.gameObject.layer;
+            Fill(); Settle();
+            Assert.IsTrue(owner.TryLift(bag));
+            Assert.IsTrue(owner.TryMoveTo(origin), "The case can pass through its holder.");
+            Vector3 abovePlate = plate.transform.position + Vector3.up * 3f;
+            Assert.IsTrue(owner.TryMoveTo(abovePlate));
+            session.side.Teleport(new Vector3(abovePlate.x, session.side.transform.position.y, abovePlate.z));
+            Assert.IsTrue(owner.TryPlace()); Settle();
+            Assert.AreNotSame(actor, bag.SupportCollider, "The case must fall through the player onto the floor.");
+            Assert.IsTrue(plate.IsPressed); Assert.IsTrue(door.IsOpen);
+
+            Vector3 floorStart = new Vector3(abovePlate.x - 1.5f, bag.solid.bounds.min.y + .03f, abovePlate.z);
+            session.side.Teleport(floorStart);
+            for (int step = 0; step < 80 && session.side.transform.position.x < abovePlate.x + 1.4f; step++)
+            {
+                session.side.Tick(1f, false, .02f);
+                Assert.AreNotSame(bag.solid, session.side.SupportCollider);
+                Assert.Less(session.side.transform.position.y, floorStart.y + .08f);
+            }
+            Assert.Greater(session.side.transform.position.x, abovePlate.x + 1f);
+            plate.Evaluate(); Assert.IsTrue(plate.IsPressed); Assert.IsTrue(door.IsOpen);
+            yield return null;
+        }
         [UnityTest] public IEnumerator CancellationDoesNotRestoreASolidInsideAPlayerTeleportedIntoItsSource()
         {
             Fill(); Settle(); Vector3 source = bag.transform.position;

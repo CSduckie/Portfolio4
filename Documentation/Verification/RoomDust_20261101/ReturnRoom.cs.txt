@@ -1,0 +1,3 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.EnterRoom();
+return new { transition=s.IsTransitioning };

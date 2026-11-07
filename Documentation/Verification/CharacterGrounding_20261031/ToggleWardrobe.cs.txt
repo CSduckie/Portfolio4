@@ -1,0 +1,3 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var doors=UnityEngine.Object.FindObjectsByType<MirrorOfLife.AnimatedRoomFurniture>(FindObjectsInactive.Exclude,FindObjectsSortMode.None).Where(d=>d.doorRole==MirrorOfLife.ChildhoodCabinetDoor.WardrobeLeft||d.doorRole==MirrorOfLife.ChildhoodCabinetDoor.WardrobeRight).ToArray();
+var left=doors.First(d=>d.doorRole==MirrorOfLife.ChildhoodCabinetDoor.WardrobeLeft);bool accepted=left.TryInteract(s.checkpoints.interactor);
+return new{accepted=accepted,doors=doors.Select(d=>new{name=d.transform.parent.parent.name,open=d.IsOpen,selected=d.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>().IsSelected}).ToArray()};

@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "message": "Code executed successfully.",
+  "data": {
+    "result": {
+      "scene": "Level4WallProjectionTestScene",
+      "playing": false,
+      "dirty": false,
+      "batKey": "None",
+      "endingActive": true,
+      "endingPrefab": "Assets/_MirrorOfLife/Prefabs/Experiments/Level4Ending/Memorial_Gravestone.prefab",
+      "goal": "elder_level_04",
+      "required": [
+        "elder_lighter_handover",
+        "elder_book_clue"
+      ],
+      "targetRegistered": true,
+      "slopeFix": true,
+      "routeMaterials": [
+        {
+          "name": "Upper_HiddenPassage_02",
+          "fade": 1.2,
+          "materials": [
+            "M_HiddenRoute_FadingBrick"
+          ]
+        },
+        {
+          "name": "Lower_HiddenPassage_04",
+          "fade": 1.2,
+          "materials": [
+            "M_HiddenRoute_FadingBrick"
+          ]
+        },
+        {
+          "name": "Upper_HiddenPassage_03",
+          "fade": 1.2,
+          "materials": [
+            "M_HiddenRoute_FadingBrick",
+            "M_HiddenRoute_FadingBrick"
+          ]
+        },
+        {
+          "name": "Upper_HiddenPassage_01",
+          "fade": 1.2,
+          "materials": [
+            "M_HiddenRoute_FadingBrick"
+          ]
+        }
+      ],
+      "input": [
+        {
+          "name": "Keyboard",
+          "enabled": true
+        },
+        {
+          "name": "Mouse",
+          "enabled": true
+        }
+      ]
+    },
+    "compiler": "codedom"
+  }
+}

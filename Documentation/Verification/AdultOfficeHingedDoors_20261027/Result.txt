@@ -1,0 +1,41 @@
+Level03 侧向办公室门与布景更新（2026-10-27）
+
+已保存正式 Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity，结束于 Edit Mode。
+
+门的修改
+五扇办公室机关门保持竖直及 1.85 高、0.85 宽的原人物比例。闭合门扇与门框由 XY 朝向改为横跨通路的 YZ 朝向；在通路深度边缘设置独立单位缩放的竖直铰链，向 +X 旋转 90 度打开，远离左侧压板。
+原 Door 功能根、固定阻挡 BoxCollider、门头碰撞及压板关联均保留。可见门叶一直存在，按当前角度连续开关；完全打开前保留通路阻挡。反向操作不跳回端点。
+关闭前及关闭途中检查门的固定范围与门扇剩余扫过范围，保护玩家、实体箱及提箱原位预约、真实积木、已确认书籍投影。出现中途占位时暂停/撤销关闭；已稳定锁闭的门不会因角色贴近而自动解锁。未确认预览不作为实体占位。
+仅正式 Level03 的五扇门配置 LockedDoorHinge；其他关卡的 LockedDoor 未配置该组件时仍按原行为执行。
+
+布景修改
+新增 73 件来自项目已导入素材包的纯视觉物件，位于 _MirrorWorld/_AdultOfficeSynty_Level03/12_OfficeLifeDetails。
+重点补齐连廊复印与收纳角、上层归档桌和墙架、中庭饮水与等候角，并增加桌面收纳、线槽、通风管和墙面设备。保留原 11_OfficeDetails 的 211 件摆设，不增加碰撞、脚本、灯光或阴影。
+两处旧 L 形桌的可选小物因采样点无真实桌面而跳过，均记录在 Build/OfficeLifeDetailsAudit.json；未放宽支撑验证，也没有把物件放到空气中。
+
+验证
+Hinge_6_PlayTests.xml：6 项新铰链测试全部通过，涵盖真实装箱后压板开门、持续贴锁门行走、动画反向、回房暂停、关闭中玩家进入、真实鼠标块与箱子原位预约。
+Regression_23_Initial.xml：旧机关回归首次 22/23 通过。唯一失败是 D 门走出新门扇扫区后踏上原 Descent_01 低台，旧测试仍期待门前 3.7 高度。
+只修 D 门测试的出口支撑高度为原 Descent_01 实际顶面 2.8，并检查退出点在该台阶范围内；场景地形、生产代码与防夹范围未改。Targeted_2_Final.xml：五组压板开门/真实 CharacterController 步行通行/关门测试及截图测试复验均通过。
+合计 29 个不同相关测试最终通过，逐项最新结果见 FinalTestResults.json。测试包含明确摆位的组件诊断，不宣称连续游玩整关。
+ProtectionAudit.json：PASS。12968 条原记录严格核对，4574 条原 3D 记录和原碰撞、路线、压板、书籍投影、鼠标 V2、装箱流程保持；只接受本轮明确的门视觉/组件绑定与新背景变化。
+结束时 Unity Console 0 error / 0 warning，无缺失脚本。
+
+截图（路径相对此目录）
+Play/Captures/GateA_Closed.png：稳定镜中状态，门关闭，压板松开，碰撞开启。
+Play/Captures/GateA_HalfOpen.png：真实动画约 30.8%，压板由箱子压住，碰撞仍开启。
+Play/Captures/GateA_FullyOpen.png：真实动画 100%，箱子仍压住压板，碰撞关闭。
+以上三图各有同名 JSON 记录请求帧的模式、动画进度、压板、箱子和阻挡状态。
+Screenshots/Before_Connection.png、After_Connection.png：连廊前后对照。
+Screenshots/Before_UpperRecords.png、After_UpperRecords.png：上层档案区前后对照。
+Screenshots/Before_Atrium.png、After_Atrium.png：中庭前后对照。
+Screenshots/After_Reception.png、After_Departure.png：接待与终点区域。
+
+可调参数与分类
+在原 Door_A～Door_E 节点的 LockedDoorHinge 中调整 openDuration、closeDuration，当前均为 0.55 秒；openDegrees 当前 -90，safetyPadding 当前 0.02。不要旋转原功能门节点或把原 Collider 放入旋转枢轴。
+Runtime：Assets/_MirrorOfLife/Scripts/Runtime/World/LockedDoorHinge.cs。
+门视觉预制体：Assets/_MirrorOfLife/Prefabs/Levels/Level03/OfficeSynty/HingedDoors/PF_OfficeHingedDoor_Visual.prefab。
+门框与门叶视觉组合：同目录 PF_OfficeDoorArchitecture_Hinged_Visual.prefab。它只含视觉，原功能门/压板仍在场景逻辑节点上。
+新增布景组合：Assets/_MirrorOfLife/Prefabs/Levels/Level03/OfficeSynty/LifeDetails/PF_OfficeLifeDetails_All.prefab；Zones 与 Kit 子目录按区域和单件分类。
+
+本轮未触碰此前单独记录的 MouseStair_HighBase 与积木落点重叠问题，也未修改该相关路线测试。

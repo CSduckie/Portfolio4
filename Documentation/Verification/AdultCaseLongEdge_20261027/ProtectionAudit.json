@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "errors": [],
+  "scope": "Frozen long-edge suitcase + prior five frame hides only; excludes subsequent highlight/connected-case tasks.",
+  "baseline": {
+    "path": "AfterFrames_Core.json",
+    "sha256": "f861ca0a13608fa63d1cf5d503d65eae63a894b42900e77f410db2bc445652ae",
+    "sceneSHA256": "64b2ac137e0f2a2ae76329f5cb807a2355d4fe2afddbb88ce052f2d36f4380b3",
+    "records": 13315
+  },
+  "final": {
+    "path": "Core_Saved.json",
+    "sha256": "0b2dd076849148b5f5aa9dfade8fce55a96a501b5c3b17fc07ea9a43f795d1e5",
+    "sceneSHA256": "b240422e5b50a8608d7f90fa3b55b158619f42c41c05261d186fc2e2d42bf2f3",
+    "dirty": false,
+    "records": 13315
+  },
+  "strictOriginalRecordsOutsideTwoVisualTrees": 13231,
+  "changedOutsideVisualTrees": [
+    "_Room3D/StudentSupplies/SuitcasePickup::MirrorOfLife.AdultSuitcasePickup[0]"
+  ],
+  "replacedVisualRecords": 84,
+  "exactTargetRotationCorrections": [
+    "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/ContentsTarget.001::UnityEngine.Transform[0]",
+    "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/ContentsTarget.001::UnityEngine.Transform[0]"
+  ],
+  "allOriginalNonvisualPosesUnchanged": true,
+  "protectedFiles": 1914,
+  "originalFileChanges": [],
+  "guardedOldAssets": 62,
+  "newDependencyFiles": 6,
+  "newModelSHA256": "dc80f32b7d915e22d1242b194538408d38fe53e098217cfe29edf32c6f8c0c94",
+  "productionRuntimeChanged": false,
+  "nativePackingTests": {
+    "cases": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "receiptHashes": {
+    "integration": "14bde41cbfd3e5acac4708116c683e121f606943b93c16badf4473ba249748e2",
+    "targetBasis": "cbcec9e2b0c6c7c040f86dd0750a2603027d0bc9964c0c434aa48d5e989d1aab",
+    "motionContract": "f8f70cf9eca370cc2fc0875f47d471f6160ac0b09aa33cb043e4af3a82e306a6"
+  },
+  "notes": [
+    "No entire Pickup/script exemption. The only changed original field outside visual trees is the measured lidOpenEuler, while references still point to the exact same functional paths.",
+    "Target local position/scale are exact; only two rotations are Q imported * Qx(-90). Prefab numeric text is checked at 1e-6 serialization precision; scene snapshots are exact.",
+    "This audit does not claim full route traversal. The native XML proves the eight listed packing tests only."
+  ]
+}

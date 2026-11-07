@@ -1,0 +1,36 @@
+AdultBreakableGlass 模型碎裂：现有语义与最小验收建议
+状态：只读审查，未操作 Unity/Blender，未修改 Assets。独立测试草稿等待根代理确定新组件 API。
+
+不能悄悄改变的既有语义
+1. 破碎由 session.State.CompletedPuzzles.Contains(puzzleId) 决定。TryInteract 先检查 Age/SideInputActive/同场景/持有球棒，再用 BatController.CanReachInteraction 重新检查实体遮挡，最后只有 CompletedPuzzles.Add(puzzleId)==true 才完成交互。视觉 burst 应仅在此成功分支生成一次。
+2. RefreshFromState/OnEnable/Start/任意 session.Notify 都只同步完成状态，不能以“当前已破碎”为生成条件，否则开菜单、入镜、拾取别的物品或组件重启会重复爆裂。
+3. R 的 ResetCurrentPuzzle 明确保留已完成 puzzle；Respawn 也保留状态。现有 AdultProgressPlayTests.GlassRequiresBatAndClearReachThenRemainsBrokenWithoutConsumingTheBat 明确断言重置后玻璃仍破。视觉补丁不得把 R 改为恢复完整玻璃。
+4. 完整玻璃恢复的有效情形是新会话/新场景没有完成 ID，或明确恢复一份未完成的状态。届时 RefreshFromState 必须清理旧 burst，然后恢复原 solidColliders/closedVisuals。测试可删除该测试 puzzle ID 模拟状态恢复，但须注明这是 fixture 操作，不是现有 R 行为。
+
+门与球棒的跨系统要求
+- 普通 interactionRadius 内也必须经过 CanReachInteraction；该方法通过 OverlapSphere + SphereCastAll 拒绝原门的非 trigger Collider，不能只用距离判定视觉效果。
+- 当前 LockedDoor 铰链动画期间，门 IsOpen 是请求态。原 gate Collider 仍启用到 IsFullyOpen。新测试应分别验证闭门/打开途中均无 burst，完全打开后同位置才能成功。
+- 旧 AdultInteractionAuditPlayTests.ClosedDoorDoesNotOfferNearbyGlassThatTheBatCannotReach 的后半段未等待新铰链，不能直接把该即时断言当作当前正确 fixture。新测试可复用其真实 Level03 左玻璃/门 B/右玻璃站位，再等待 actual collider 关闭。
+- 碎片只应是视觉：无 Collider/Rigidbody/HitSwitch/SideInteractable；不能阻挡球棒、门的安全扫区、鼠标拖块、书投影或玩家。原玻璃 collider/renderer 数组保持原实例，不能把新 burst 的 Renderer 自动加入 closedVisuals。
+
+暂停和销毁
+- 参照 BatController.Tick：仅 session 有效、SideRunning 且 Mode==Side 时推进 elapsed/位移/角度/淡出。Level03 的 pauseSideWorldInRoom=1。不能用 SideInputActive，因为拖箱/拖鼠标只暂停玩家输入，不该暂停世界特效。
+- 返回 Room 和镜子过渡/菜单时应同时冻结位移、旋转、寿命和透明度。若使用 Destroy(go,seconds)、unscaledTime 或自动 Unity 粒子寿命，返回 Room 后可能仍提前销毁，需避免。
+- OnDisable/OnDestroy 及场景卸载必须清理当前 burst；先停止显示/活动，再 Destroy，最后清空引用。不要使用 DontDestroyOnLoad。
+- 若 owner/session 已销毁，不应把 burst 永久留在“暂停”分支；应销毁。正常自然寿命结束后，activeBurst 应可读为 null，不遗留禁用对象。
+- 状态恢复、重复 Notify、组件 disable/enable 后不能补播已完成玻璃的 burst。
+
+有意义的最小测试（建议独立三项，不再扩大整关回归）
+A. 正式 Level03 闭门阻挡：左侧玻璃成功打碎后站到门 B 左边，右玻璃处于普通半径范围内；确认实体门仍 enabled，CanReach/InteractNearest 失败、右 puzzle 未完成且无新 burst。开始开门仍不能提前碎裂，等门实际全开后成功恰好一次，再按交互/Notify 不重复生成。
+B. 成功碎裂、暂停与恢复：原玻璃 collider/renderer 关闭，球棒保留；burst 含有效 MeshRenderer，所有 shard Collider/Rigidbody 为 0。观察至少一个碎片位移；CompleteTransition(Room) 后等待真实时间，记录的位移/旋转/elapsed/透明度不变；回 Side 继续运动直到寿命结束且 burst 引用/对象都清理。此处是切换 API 验证，不声称完整镜子视觉行走。
+C. 生命周期：成功后 R 仍为破碎且不重复播；显式移除 fixture puzzle ID 并 Notify 模拟未完成状态恢复，旧 burst 消失、原玻璃恢复；重新成功只生成一个新 burst。再禁用 owner，确认旧 burst Destroy 后无残留；重新启用已完成玻璃不补播。卸载场景后同样无该 session 的 burst。
+
+关联源码（项目相对路径）
+- Assets/_MirrorOfLife/Scripts/Runtime/World/AdultBreakableGlass.cs
+- Assets/_MirrorOfLife/Scripts/Runtime/Items/BatController.cs
+- Assets/_MirrorOfLife/Scripts/Runtime/Interaction/SideInteractor.cs
+- Assets/_MirrorOfLife/Scripts/Runtime/Core/GameSession.cs
+- Assets/_MirrorOfLife/Scripts/Runtime/World/CheckpointService.cs
+- Assets/_MirrorOfLife/Scripts/Runtime/World/LockedDoor.cs / LockedDoorHinge.cs
+- Assets/_MirrorOfLife/Tests/PlayMode/AdultInteractionAuditPlayTests.cs
+- Assets/_MirrorOfLife/Tests/PlayMode/AdultProgressPlayTests.cs

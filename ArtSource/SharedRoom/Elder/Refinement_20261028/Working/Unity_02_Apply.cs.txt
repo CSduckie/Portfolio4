@@ -1,0 +1,132 @@
+// C# 6 execute_code METHOD BODY. First Elder art integration in formal Level04.
+// Requires Unity_01_Prepare.cs.txt successful receipt. Does NOT save the scene;
+// root owner reviews the returned guard/physics report, then explicitly saves.
+string art="Assets/_MirrorOfLife/Art/ElderRoom/Refinement_20261028";
+string project=System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+string source=System.IO.Path.Combine(project,"ArtSource/SharedRoom/Elder/Refinement_20261028/UnityExport");
+string working=System.IO.Path.Combine(project,"ArtSource/SharedRoom/Elder/Refinement_20261028/Working");
+System.Action<bool,string> require=(ok,msg)=>{if(!ok)throw new System.InvalidOperationException(msg);};
+require(!UnityEditor.EditorApplication.isPlaying && !UnityEditor.EditorApplication.isCompiling,"Stop Play/compilation first.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+require(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity" && !scene.isDirty,"Open clean formal Level04 first.");
+var layout=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(source,"Room_Layout.json")));
+var receipt=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(working,"Unity_Prepared_Receipt.json")));
+System.Func<string,string> hash=p=>{using(var h=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant();};
+foreach(var row in ((Newtonsoft.Json.Linq.JObject)receipt["sourceHashes"]).Properties())require(hash(row.Name)==(string)row.Value,"Source delivery changed after preparation.");
+var roots=scene.GetRootGameObjects();UnityEngine.Transform room=null;
+foreach(var root in roots)if(root.name=="_Room3D")room=root.transform;
+require(room!=null && room.Find("_ElderRoom_Model")==null,"Missing room or Elder art already integrated.");
+System.Func<string,UnityEngine.Transform> find=p=>{require(p.StartsWith("_Room3D/",System.StringComparison.Ordinal),"Path escaped Room3D: "+p);var t=room.Find(p.Substring(8));require(t!=null,"Missing reviewed path: "+p);return t;};
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> vec=t=>new UnityEngine.Vector3((float)t["x"],(float)t["y"],(float)t["z"]);
+var mirror=find("_Room3D/FloorMirror");var surface=find("_Room3D/FloorMirror/Enter the mirror");
+require((mirror.position-new UnityEngine.Vector3(0,0,8.4f)).sqrMagnitude<.0001f && UnityEngine.Quaternion.Angle(mirror.rotation,UnityEngine.Quaternion.identity)<.01f,"Mirror is not the reviewed historical pose; inspect live state, do not migrate twice.");
+require((mirror.localScale-new UnityEngine.Vector3(1.4f,1,1)).sqrMagnitude<.0001f,"Mirror root scale changed.");
+var floor=find("_Room3D/Floor");var floorCollider=floor.GetComponent<UnityEngine.BoxCollider>();require(floorCollider!=null && floorCollider.enabled && UnityEngine.Mathf.Abs(floorCollider.bounds.max.y)<.001f,"Unexpected floor.");
+var player=find("_Room3D/Explorer_Room");var controller=player.GetComponent<UnityEngine.CharacterController>();require(controller!=null,"Missing room controller.");
+var surfaceRenderer=surface.GetComponent<UnityEngine.Renderer>();var oldSurfaceMaterial=surfaceRenderer.sharedMaterial;var oldSurfaceMesh=surface.GetComponent<UnityEngine.MeshFilter>().sharedMesh;
+var allowed=new System.Collections.Generic.Dictionary<UnityEngine.Object,System.Collections.Generic.HashSet<string>>();
+System.Action<UnityEngine.Object,string[]> allow=(obj,fields)=>{require(obj!=null,"Missing allowlisted component.");System.Collections.Generic.HashSet<string> set;if(!allowed.TryGetValue(obj,out set)){set=new System.Collections.Generic.HashSet<string>();allowed.Add(obj,set);}foreach(string f in fields)set.Add(f);};
+allow(room,new[]{"m_Children"});allow(mirror,new[]{"m_LocalPosition","m_LocalRotation","m_LocalEulerAnglesHint"});allow(floor,new[]{"m_LocalPosition"});allow(player,new[]{"m_LocalPosition","m_LocalRotation","m_LocalEulerAnglesHint"});
+var relocations=(Newtonsoft.Json.Linq.JArray)layout["relocations"];
+foreach(Newtonsoft.Json.Linq.JObject row in relocations)
+{
+    var t=find((string)row["rootPath"]);var body=t.Find("Body");require(body!=null,"Missing original Body.");
+    require(UnityEngine.Quaternion.Angle(t.rotation,UnityEngine.Quaternion.identity)<.01f && (t.localScale-UnityEngine.Vector3.one).sqrMagnitude<.00001f,"Unexpected pre-existing functional pose: "+t.name);
+    require((body.localScale-vec(row["preserveBodyScale"])).sqrMagnitude<.00001f,"Original Body scale changed.");
+    var box=t.GetComponent<UnityEngine.BoxCollider>();require(box!=null && (box.size-vec(row["preserveBoxColliderSize"])).sqrMagnitude<.00001f,"Original collider size changed.");
+    allow(t,new[]{"m_LocalPosition","m_LocalRotation","m_LocalEulerAnglesHint"});
+    if((bool)row["updateHomePosition"])allow(t.GetComponent("LabInteractable"),new[]{"homePosition"});
+    allow(body.GetComponent<UnityEngine.Renderer>(),new[]{"m_Materials"});
+    if(!(bool)row["materialOnly"])allow(body.GetComponent<UnityEngine.MeshFilter>(),new[]{"m_Mesh"});
+}
+foreach(var row in (Newtonsoft.Json.Linq.JArray)layout["retireRendererAndColliderPaths"])
+{
+    var t=find((string)row);var r=t.GetComponent<UnityEngine.Renderer>();var c=t.GetComponent<UnityEngine.Collider>();
+    if(r!=null)allow(r,new[]{"m_Enabled"});if(c!=null)allow(c,new[]{"m_Enabled"});
+}
+foreach(var row in (Newtonsoft.Json.Linq.JArray)layout["retireRendererOnlyPaths"])allow(find((string)row).GetComponent<UnityEngine.Renderer>(),new[]{"m_Enabled"});
+System.Func<UnityEngine.Object,Newtonsoft.Json.Linq.JObject> read=obj=>
+{
+    var json=Newtonsoft.Json.Linq.JObject.Parse(UnityEditor.EditorJsonUtility.ToJson(obj));System.Collections.Generic.HashSet<string> fields;
+    if(allowed.TryGetValue(obj,out fields)){string key=obj is UnityEngine.MonoBehaviour?"MonoBehaviour":obj.GetType().Name;var body=json[key] as Newtonsoft.Json.Linq.JObject ?? json;foreach(string f in fields)body.Remove(f);}
+    return json;
+};
+var snapshots=new System.Collections.Generic.Dictionary<UnityEngine.Object,Newtonsoft.Json.Linq.JObject>();
+foreach(var root in roots)foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true))
+{
+    snapshots.Add(t.gameObject,read(t.gameObject));foreach(var c in t.GetComponents<UnityEngine.Component>()){require(c!=null,"Existing missing script on "+t.name);snapshots.Add(c,read(c));}
+}
+// Save an exact on-disk checkpoint before first scene mutation.
+string backup=System.IO.Path.Combine(working,"Level04_BeforeFirstElderImport.unity.txt");require(!System.IO.File.Exists(backup),"First-import backup already exists; inspect before retry.");
+System.IO.File.Copy(System.IO.Path.Combine(project,scene.path),backup,false);
+int undo;UnityEditor.Undo.IncrementCurrentGroup();undo=UnityEditor.Undo.GetCurrentGroup();UnityEditor.Undo.SetCurrentGroupName("Integrate canonical Elder room art");
+UnityEngine.GameObject instance=null;
+var result=new Newtonsoft.Json.Linq.JObject();
+try
+{
+    foreach(var obj in allowed.Keys)UnityEditor.Undo.RecordObject(obj,"Integrate canonical Elder room art");
+    var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(art+"/Prefabs/PF_ElderRoom_Static.prefab");require(prefab!=null,"Prepared prefab missing.");
+    instance=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,room);instance.name="_ElderRoom_Model";UnityEditor.Undo.RegisterCreatedObjectUndo(instance,"Integrate canonical Elder room art");
+    require(instance.transform.localPosition.sqrMagnitude<1e-10f && UnityEngine.Quaternion.Angle(instance.transform.localRotation,UnityEngine.Quaternion.identity)<.001f && (instance.transform.localScale-UnityEngine.Vector3.one).sqrMagnitude<1e-10f,"Static wrapper must remain identity; model already includes canonical transform.");
+    var materialMap=new System.Collections.Generic.Dictionary<string,UnityEngine.Material>();
+    var materials=(Newtonsoft.Json.Linq.JArray)Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(source,"Materials.json")))["materials"];
+    foreach(var m in materials){string name=(string)m["name"];var asset=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(art+"/Materials/"+name+".mat");require(asset!=null,"Prepared material missing.");materialMap.Add(name,asset);}
+    foreach(Newtonsoft.Json.Linq.JObject row in relocations)
+    {
+        var t=find((string)row["rootPath"]);t.SetPositionAndRotation(vec(row["positionUnity"]),UnityEngine.Quaternion.Euler(0,90,0));
+        if((bool)row["updateHomePosition"]){var prop=t.GetComponent("LabInteractable");var serial=new UnityEditor.SerializedObject(prop);serial.FindProperty("homePosition").vector3Value=t.position;serial.ApplyModifiedProperties();}
+        if((bool)row["materialOnly"])t.Find("Body").GetComponent<UnityEngine.Renderer>().sharedMaterials=new[]{materialMap[(string)row["materialName"]]};
+    }
+    foreach(Newtonsoft.Json.Linq.JObject row in (Newtonsoft.Json.Linq.JArray)layout["functionalVisuals"])
+    {
+        var body=find((string)row["bodyPath"]);var data=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(source,(string)row["normalizedMesh"])));
+        var mesh=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(art+"/FunctionalMeshes/"+(string)data["name"]+".asset");require(mesh!=null,"Normalized visual missing.");
+        body.GetComponent<UnityEngine.MeshFilter>().sharedMesh=mesh;var sm=(Newtonsoft.Json.Linq.JArray)data["submeshes"];var mm=new UnityEngine.Material[sm.Count];for(int i=0;i<sm.Count;i++)mm[i]=materialMap[(string)sm[i]["materialName"]];body.GetComponent<UnityEngine.Renderer>().sharedMaterials=mm;
+    }
+    mirror.SetPositionAndRotation(vec(layout["mirrorIntegration"]["rootPositionUnity"]),UnityEngine.Quaternion.Euler(0,90,0));
+    floor.position+=UnityEngine.Vector3.up*((float)layout["roomInteriorBoundsUnity"]["floorY"]-floorCollider.bounds.max.y);
+    player.SetPositionAndRotation(vec(layout["playerStartProposal"]["positionUnity"]),UnityEngine.Quaternion.Euler(0,90,0));
+    // Retire exact old visual leaves. Do not deactivate any parent used by gameplay.
+    foreach(var row in (Newtonsoft.Json.Linq.JArray)layout["retireRendererAndColliderPaths"]){var t=find((string)row);var r=t.GetComponent<UnityEngine.Renderer>();var c=t.GetComponent<UnityEngine.Collider>();if(r!=null)r.enabled=false;if(c!=null)c.enabled=false;}
+    foreach(var row in (Newtonsoft.Json.Linq.JArray)layout["retireRendererOnlyPaths"])find((string)row).GetComponent<UnityEngine.Renderer>().enabled=false;
+    foreach(var obj in allowed.Keys)UnityEditor.EditorUtility.SetDirty(obj);
+    UnityEngine.Physics.SyncTransforms();
+    require(instance.GetComponentsInChildren<UnityEngine.Collider>(true).Length==184,"Imported static collider count mismatch.");
+    require(surfaceRenderer.sharedMaterial==oldSurfaceMaterial && surface.GetComponent<UnityEngine.MeshFilter>().sharedMesh==oldSurfaceMesh,"Mirror surface/material identity changed.");
+    require((surface.position-vec(layout["mirrorIntegration"]["surfaceCenterUnity"])).magnitude<.001f,"Mirror surface center mismatch.");
+    require(UnityEngine.Mathf.Abs(surface.lossyScale.x-6.72f)<.001f && UnityEngine.Mathf.Abs(surface.lossyScale.y-3.70f)<.001f,"Mirror size mismatch.");
+    require(UnityEngine.Mathf.Abs(floorCollider.bounds.max.y-.015f)<.001f,"Floor top mismatch.");
+    var physicsRows=new Newtonsoft.Json.Linq.JArray();
+    System.Func<UnityEngine.Vector3,bool> capsuleClear=pos=>
+    {
+        var center=pos+controller.center;float half=UnityEngine.Mathf.Max(0,controller.height*.5f-controller.radius);
+        var hits=UnityEngine.Physics.OverlapCapsule(center+UnityEngine.Vector3.up*half,center-UnityEngine.Vector3.up*half,controller.radius-.015f,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore);
+        foreach(var c in hits)if(c!=controller && c.enabled && c.gameObject.activeInHierarchy && !c.transform.IsChildOf(player))return false;return true;
+    };
+    require(capsuleClear(player.position),"Authored spawn is obstructed.");
+    foreach(Newtonsoft.Json.Linq.JObject row in relocations)
+    {
+        var target=find((string)row["rootPath"]);var stance=vec(row["standingRootUnity"]);var eye=vec(row["standingEyeUnity"]);var aim=vec(row["aimUnity"]);
+        require(capsuleClear(stance),"Interaction stance obstructed: "+target.name);
+        var hits=UnityEngine.Physics.RaycastAll(eye,(aim-eye).normalized,(aim-eye).magnitude+.15f,UnityEngine.Physics.DefaultRaycastLayers,UnityEngine.QueryTriggerInteraction.Ignore);
+        System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));UnityEngine.Collider first=null;foreach(var h in hits)if(!h.transform.IsChildOf(player)){first=h.collider;break;}
+        require(first!=null && (first.transform==target || first.transform.IsChildOf(target)),"First physics ray misses functional target: "+target.name+" hit="+(first!=null?first.name:"none"));
+        var entry=new Newtonsoft.Json.Linq.JObject();entry["root"]=(string)row["rootPath"];entry["standingCapsuleClear"]=true;entry["firstRayTarget"]=first.name;
+        if((bool)row["materialOnly"])
+        {
+            var p=new UnityEditor.SerializedObject(target.GetComponent("BookProjectionSource"));var scale=p.FindProperty("projectionScale").vector3Value;float units=p.FindProperty("worldUnitsPerSourceUnit").floatValue;float min=float.PositiveInfinity,max=float.NegativeInfinity;
+            foreach(var filter in target.GetComponentsInChildren<UnityEngine.MeshFilter>())foreach(var vertex in filter.sharedMesh.vertices){var local=target.InverseTransformPoint(filter.transform.TransformPoint(vertex));var offset=target.TransformVector(UnityEngine.Vector3.Scale(local,scale));float x=UnityEngine.Vector3.Dot(offset,surface.right)*units;min=UnityEngine.Mathf.Min(min,x);max=UnityEngine.Mathf.Max(max,x);}
+            float expected=target.name=="ProjectionBlock_Long"?5f:6.25f;require(UnityEngine.Mathf.Abs(max-min-expected)<.001f,"Canonical projection length changed.");entry["projectionLengthMetres"]=max-min;
+        }
+        physicsRows.Add(entry);
+    }
+    var differences=new Newtonsoft.Json.Linq.JArray();
+    foreach(var pair in snapshots)if(pair.Key==null || !Newtonsoft.Json.Linq.JToken.DeepEquals(pair.Value,read(pair.Key)))differences.Add(pair.Key!=null?pair.Key.name+"/"+pair.Key.GetType().Name:"deleted original object");
+    require(differences.Count==0,"Protected serialization drift: "+differences.ToString(Newtonsoft.Json.Formatting.None));
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.Undo.CollapseUndoOperations(undo);
+    result["status"]="APPLIED_UNSAVED";result["existingSerializedObjectsVerified"]=snapshots.Count;result["protectedDifferenceCount"]=0;result["staticColliders"]=184;result["functionalPhysicsChecks"]=physicsRows;result["mirrorWidth"]=surface.lossyScale.x;result["mirrorHeight"]=surface.lossyScale.y;result["floorTop"]=floorCollider.bounds.max.y;result["originalSceneBackup"]=backup;
+    result["nextStep"]="Root owner review, explicit SaveScene, then real interaction/transition/cane/book tests and actual screenshots. No Unity gameplay validation is claimed by this Edit Mode operation.";
+    System.IO.File.WriteAllText(System.IO.Path.Combine(working,"Unity_Applied_EditMode_Receipt.json"),result.ToString(Newtonsoft.Json.Formatting.Indented));
+}
+catch{UnityEditor.Undo.RevertAllDownToGroup(undo);UnityEngine.Physics.SyncTransforms();throw;}
+return result.ToString(Newtonsoft.Json.Formatting.None);

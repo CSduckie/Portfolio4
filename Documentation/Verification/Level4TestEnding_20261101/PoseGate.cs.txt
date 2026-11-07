@@ -1,0 +1,4 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();s.side.Teleport(new UnityEngine.Vector3(445.2f,.04f,40));s.presentation.cameraRig.RequestSideSnap();
+var hit=UnityEngine.Object.FindObjectsByType<MirrorOfLife.HitSwitch>(UnityEngine.FindObjectsSortMode.None).Single(g=>g.name=="ElderDoorDiamond");
+var d=hit.doors[0];bool opened=hit.TryInteract(s);bool isOpen=d.IsOpen;bool colliderOff=!d.solidCollider.enabled;bool closed=d.TrySetOpen(false,s);
+return new{switchName=hit.name,door=d.name,opened=opened,isOpen=isOpen,colliderOff=colliderOff,restoredClosed=closed,material=d.GetComponent<UnityEngine.Renderer>().sharedMaterial.name};

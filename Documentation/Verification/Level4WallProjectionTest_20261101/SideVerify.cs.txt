@@ -1,0 +1,6 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s.State.Mode!=MirrorOfLife.WorldMode.Side||s.IsTransitioning) throw new System.Exception("Side entry not complete.");
+var platform=s.projection.GetPlatform(s.projection.blocks.First().blockId,MirrorOfLife.LifeAge.Elder);
+var report=new{scene=s.gameObject.scene.name,enteredSide=true,platformPublished=platform!=null&&platform.HasSnapshot,platformCollision=platform!=null&&platform.solid.enabled,mirrorTexture=s.mirrorCamera.targetTexture.name};
+System.IO.File.WriteAllText("Documentation/Verification/Level4WallProjectionTest_20261101/SideAcceptance.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

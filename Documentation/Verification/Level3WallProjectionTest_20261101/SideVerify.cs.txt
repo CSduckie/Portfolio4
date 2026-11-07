@@ -1,0 +1,6 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s.State.Mode!=MirrorOfLife.WorldMode.Side||s.IsTransitioning) throw new System.Exception("Side entry not complete.");
+var highlight=s.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.AdultSideInteractionHighlight>(true)).Single();
+var report=new{scene=s.gameObject.scene.name,enteredSide=true,platformPublished=s.projection.GetPlatform("adult_book_climb",MirrorOfLife.LifeAge.Adult)!=null,sideOutlineActive=highlight.Active,mirrorTexture=s.mirrorCamera.targetTexture.name};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/Level3WallProjectionTest_20261101/SideAcceptance.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

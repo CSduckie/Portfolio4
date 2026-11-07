@@ -83,13 +83,14 @@ namespace MirrorOfLife.Tests
             var suitcase = Object.FindFirstObjectByType<AdultSuitcasePickup>();
             var suitcaseProp = suitcase.GetComponent<LabInteractable>();
             AimAtRoomPropFromAuthoredApproach(suitcaseProp);
-            Assert.IsTrue(suitcaseProp.Interact(session.checkpoints.interactor));
+            yield return AdultSuitcaseTestFlow.OpenRoomCase(session);
             foreach (string name in new[] { "MousePickup", "WorkDocuments" })
             {
                 var prop = Named<LabInteractable>(name); AimAtRoomPropFromAuthoredApproach(prop);
                 Assert.IsTrue(prop.Interact(session.checkpoints.interactor));
                 Assert.IsTrue(session.State.CanUse(prop.itemId));
             }
+            yield return AdultSuitcaseTestFlow.PackOpenCase(session, false);
             foreach (string name in new[] { "BookProjector_Climb", "BookProjector_Islands" })
             {
                 var prop = Named<LabInteractable>(name); AimAtRoomPropFromAuthoredApproach(prop);

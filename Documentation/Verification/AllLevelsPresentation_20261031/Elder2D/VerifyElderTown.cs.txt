@@ -1,0 +1,20 @@
+// Read-only post-build route/physics audit against root's exact initial MCP inventory.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level04"||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Level04 Edit Mode required");
+const string output="Documentation/Verification/AllLevelsPresentation_20261031/Elder2D";
+var initial=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/AllLevelsPresentation_20261031/Before/Level04.ArtInventory.json"));
+var world=scene.GetRootGameObjects().Single(g=>g.name=="_MirrorWorld").transform;var level=world.Find("Level04_Elder");var art=world.Find("_ElderTown_Level04");
+if(level==null||art==null)throw new System.Exception("Missing route/art");
+System.Func<Newtonsoft.Json.Linq.JToken,Vector3> vec=j=>new Vector3((float)j[0],(float)j[1],(float)j[2]);
+var failures=new System.Collections.Generic.List<string>();int transforms=0,colliders=0;
+foreach(var row in initial["rows"]){string p=(string)row["path"];if(!p.StartsWith("_MirrorWorld/Level04_Elder",System.StringComparison.Ordinal))continue;var t=world.Find(p.Substring("_MirrorWorld/".Length));if(t==null){failures.Add("Missing "+p);continue;}transforms++;
+ if(Vector3.Distance(t.position,vec(row["position"]))>.0001f||Vector3.Distance(t.lossyScale,vec(row["scale"]))>.0001f||Quaternion.Angle(t.rotation,Quaternion.Euler(vec(row["rotation"])))>.001f)failures.Add("Transform drift: "+p);
+ if(t.gameObject.activeSelf!=(bool)row["active"])failures.Add("Active state drift: "+p);
+ var existing=t.GetComponents<Collider>();var old=(Newtonsoft.Json.Linq.JArray)row["colliders"];if(existing.Length!=old.Count)failures.Add("Collider count: "+p);
+ for(int i=0;i<Mathf.Min(existing.Length,old.Count);i++){var c=existing[i];var state=old[i];if(UnityEditor.EditorJsonUtility.ToJson(c)!=(string)state["data"])failures.Add("Collider fields: "+p);if(c.enabled&&(Vector3.Distance(c.bounds.min,vec(state["min"]))>.0001f||Vector3.Distance(c.bounds.max,vec(state["max"]))>.0001f))failures.Add("Collider bounds: "+p);colliders++;}
+}
+if(art.GetComponentsInChildren<Collider>(true).Length!=0)failures.Add("New art collider");if(art.GetComponentsInChildren<MonoBehaviour>(true).Length!=0)failures.Add("New art gameplay script");if(art.GetComponentsInChildren<Light>(true).Length!=0)failures.Add("New art light");if(art.GetComponentsInChildren<TextMesh>(true).Length!=0)failures.Add("New art floating text");
+if(art.GetComponentsInChildren<Renderer>(true).Any(r=>r.shadowCastingMode!=UnityEngine.Rendering.ShadowCastingMode.Off||r.receiveShadows))failures.Add("Shadow-enabled art");
+var wrongMaterials=art.GetComponentsInChildren<Renderer>(true).SelectMany(r=>r.sharedMaterials).Where(m=>m==null||m.shader==null||m.shader.name!="MirrorOfLife/ChildTownPalette").ToArray();if(wrongMaterials.Length>0)failures.Add("Missing or wrong art shader/material");
+var result=new Newtonsoft.Json.Linq.JObject{["passed"]=failures.Count==0,["checkedOriginalTransforms"]=transforms,["checkedOriginalColliders"]=colliders,["artRendererCount"]=art.GetComponentsInChildren<Renderer>(true).Length,["hiddenRoutes"]=level.GetComponentsInChildren<MirrorOfLife.ElderHiddenRoute>(true).Length,["checkpoints"]=level.GetComponentsInChildren<MirrorOfLife.CheckpointPoint>(true).Length,["doorCount"]=level.GetComponentsInChildren<MirrorOfLife.LockedDoor>(true).Length,["hitSwitchCount"]=level.GetComponentsInChildren<MirrorOfLife.HitSwitch>(true).Length,["failures"]=new Newtonsoft.Json.Linq.JArray(failures)};
+System.IO.File.WriteAllText(output+"/Verification_Receipt.json",result.ToString());return result.ToString();

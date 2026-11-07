@@ -1,0 +1,46 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Settled Edit Mode required");
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.Exception("Current scene has unsaved changes");
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path;
+string prefabPath="Assets/_MirrorOfLife/Prefabs/World/PF_Checkpoint.prefab";
+var checkpointRoot=PrefabUtility.LoadPrefabContents(prefabPath);
+try{checkpointRoot.GetComponent<MirrorOfLife.CheckpointPoint>().HideVisuals();PrefabUtility.SaveAsPrefabAsset(checkpointRoot,prefabPath);}finally{PrefabUtility.UnloadPrefabContents(checkpointRoot);}
+string toastPath="Assets/_MirrorOfLife/Prefabs/UI/PF_CheckpointToast.prefab";
+var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+GameObject toastAsset=null;
+try{
+ var go=new GameObject("PF_CheckpointToast",typeof(RectTransform),typeof(CanvasGroup));
+ UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,preview);
+ var view=go.AddComponent<MirrorOfLife.CheckpointToastHud>();view.Build();
+ toastAsset=PrefabUtility.SaveAsPrefabAsset(go,toastPath);
+}finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}
+var results=new System.Collections.Generic.List<object>();
+foreach(var name in new[]{"Level1TestScene","Level02","Level03","Level04","TestScene","Level2Test"}){
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/"+name+".unity",UnityEditor.SceneManagement.OpenSceneMode.Single);
+ var roots=scene.GetRootGameObjects();
+ var points=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.CheckpointPoint>(true)).ToArray();
+ var markers=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.ProgressMarker>(true)).Where(m=>m.kind==MirrorOfLife.MarkerKind.Checkpoint).ToArray();
+ var transforms=points.SelectMany(p=>p.GetComponentsInChildren<Transform>(true)).Concat(markers.SelectMany(p=>p.GetComponentsInChildren<Transform>(true))).Distinct().ToArray();
+ var beforeTransforms=transforms.Select(t=>EditorJsonUtility.ToJson(t)).ToArray();
+ var colliders=points.SelectMany(p=>p.GetComponentsInChildren<Collider>(true)).Concat(markers.SelectMany(p=>p.GetComponentsInChildren<Collider>(true))).Distinct().ToArray();
+ var beforeColliders=colliders.Select(c=>EditorJsonUtility.ToJson(c)).ToArray();
+ foreach(var point in points)point.HideVisuals();
+ foreach(var marker in markers)marker.HideCheckpointVisuals();
+ var visuals=points.SelectMany(p=>p.GetComponentsInChildren<Renderer>(true).Concat(p.indicators.Where(r=>r!=null))).Concat(markers.SelectMany(p=>p.GetComponentsInChildren<Renderer>(true))).Distinct().ToArray();
+ foreach(var point in points)foreach(var component in point.GetComponentsInChildren<Component>(true)){EditorUtility.SetDirty(component);if(PrefabUtility.IsPartOfPrefabInstance(component))PrefabUtility.RecordPrefabInstancePropertyModifications(component);}
+ foreach(var marker in markers)foreach(var component in marker.GetComponentsInChildren<Component>(true)){EditorUtility.SetDirty(component);if(PrefabUtility.IsPartOfPrefabInstance(component))PrefabUtility.RecordPrefabInstancePropertyModifications(component);}
+ foreach(var visual in visuals){EditorUtility.SetDirty(visual);if(PrefabUtility.IsPartOfPrefabInstance(visual))PrefabUtility.RecordPrefabInstancePropertyModifications(visual);}
+ if(!beforeTransforms.SequenceEqual(transforms.Select(t=>EditorJsonUtility.ToJson(t)))||!beforeColliders.SequenceEqual(colliders.Select(c=>EditorJsonUtility.ToJson(c))))throw new System.Exception("Gameplay transform/collider changed in "+name);
+ var session=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+ var canvas=roots.SelectMany(g=>g.GetComponentsInChildren<Canvas>(true)).Single(c=>c.name=="HUD");
+ var toast=canvas.GetComponentInChildren<MirrorOfLife.CheckpointToastHud>(true);
+ if(toast==null){var instance=(GameObject)PrefabUtility.InstantiatePrefab(toastAsset,canvas.transform);instance.name="CheckpointToast";toast=instance.GetComponent<MirrorOfLife.CheckpointToastHud>();}
+ toast.session=session;toast.Build();
+ EditorUtility.SetDirty(toast);PrefabUtility.RecordPrefabInstancePropertyModifications(toast);
+ UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+ if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new System.Exception("Could not save "+name);
+ results.Add(new{scene=name,points=points.Length,legacyMarkers=markers.Length,hiddenRenderers=visuals.Count(r=>!r.enabled),visibleRenderers=visuals.Count(r=>r.enabled),gameplayUnchanged=true,toast=toast.name,dirty=scene.isDirty});
+}
+AssetDatabase.SaveAssets();
+UnityEditor.SceneManagement.EditorSceneManager.OpenScene(original,UnityEditor.SceneManagement.OpenSceneMode.Single);
+System.IO.File.WriteAllText("Documentation/Verification/CheckpointUIAndIcons_20261031/ApplyReceipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(results,Newtonsoft.Json.Formatting.Indented));
+return results;

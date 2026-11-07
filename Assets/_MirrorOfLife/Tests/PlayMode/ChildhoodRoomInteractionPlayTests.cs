@@ -262,6 +262,52 @@ namespace MirrorOfLife.Tests
         }
 
         [UnityTest]
+        public IEnumerator PairedDoorHighlightFollowsEitherRayTargetAndClearsWithoutAffectingDrawers()
+        {
+            var left = MakeDrawer("OutlinePairLeft", Vector3.zero);
+            var right = MakeDrawer("OutlinePairRight", Vector3.right * 3);
+            var drawer = MakeDrawer("IndependentOutlinedDrawer", Vector3.right * 6);
+            var cabinet = NewChild("OutlinedWardrobe", fixture.transform).transform;
+            Pair(left, right, cabinet, ChildhoodCabinetDoor.WardrobeLeft, ChildhoodCabinetDoor.WardrobeRight);
+            drawer.Root.SetParent(cabinet, true);
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(
+                "Assets/_MirrorOfLife/Art/ChildhoodRoom/Shaders/ChildhoodInteractionOutline.shader");
+            Assert.IsNotNull(shader);
+            var leftHighlight = left.Motion.gameObject.AddComponent<ChildhoodRoomHighlight>();
+            var rightHighlight = right.Motion.gameObject.AddComponent<ChildhoodRoomHighlight>();
+            var drawerHighlight = drawer.Motion.gameObject.AddComponent<ChildhoodRoomHighlight>();
+            foreach (var highlight in new[] { leftHighlight, rightHighlight, drawerHighlight })
+            { highlight.session = session; highlight.outlineShader = shader; }
+
+            yield return AimAt(left.Hit); yield return null;
+            Assert.IsTrue(leftHighlight.IsSelected);
+            Assert.IsFalse(rightHighlight.IsSelected, "Existing prefabs must retain independent highlighting until opted in.");
+            leftHighlight.highlightPairedDoor = rightHighlight.highlightPairedDoor = true;
+            yield return AimAt(right.Hit); yield return null;
+            Assert.IsTrue(leftHighlight.IsSelected); Assert.IsTrue(rightHighlight.IsSelected);
+            Assert.IsFalse(drawerHighlight.IsSelected);
+            yield return AimAt(left.Hit); yield return null;
+            Assert.IsTrue(leftHighlight.IsSelected); Assert.IsTrue(rightHighlight.IsSelected);
+            yield return AimAt(drawer.Hit); yield return null;
+            Assert.IsFalse(leftHighlight.IsSelected); Assert.IsFalse(rightHighlight.IsSelected);
+            Assert.IsTrue(drawerHighlight.IsSelected, "A drawer sharing the cabinet is still independent.");
+
+            yield return AimAt(right.Hit); yield return null;
+            Assert.IsTrue(leftHighlight.IsSelected); Assert.IsTrue(rightHighlight.IsSelected);
+            leftHighlight.enabled = false;
+            Assert.IsFalse(leftHighlight.IsSelected); Assert.IsFalse(rightHighlight.IsSelected,
+                "Disabling either component must immediately clear the whole paired selection.");
+            leftHighlight.enabled = true;
+            yield return AimAt(drawer.Hit); yield return null;
+            yield return AimAt(left.Hit); yield return null;
+            Assert.IsTrue(leftHighlight.IsSelected); Assert.IsTrue(rightHighlight.IsSelected);
+            right.Furniture.pairedDoor = null;
+            yield return null; yield return null;
+            Assert.IsFalse(leftHighlight.IsSelected); Assert.IsFalse(rightHighlight.IsSelected,
+                "A broken pair must not leave the previously linked door outlined.");
+        }
+
+        [UnityTest]
         public IEnumerator LegacyRefreshAndSessionNotifyCannotOverwriteTheAnimatedMotionOrRootPose()
         {
             var drawer = MakeDrawer("DrawerWithLegacyLink", Vector3.zero);

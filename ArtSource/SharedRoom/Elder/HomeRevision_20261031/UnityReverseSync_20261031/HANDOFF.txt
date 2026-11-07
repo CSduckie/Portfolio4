@@ -1,0 +1,40 @@
+Level04 Unity 手动布局 -> 完整 Blender 源逆向同步
+状态：COMPLETE，2026-10-31。
+
+完整源：E:/Portfolio4/ArtSource/SharedRoom/Elder/HomeRevision_20261031/Level04_ElderRoom_Current.blend
+SHA256: a22b786c1db5ff6da2a6f3248ba21a954340e378e28ae09bb00fb5ecf30c7f75
+修改前备份：Backup/Level04_ElderRoom_BeforeUnityReverse.blend
+备份SHA256: ed02db069f204e95658c65c2422c88d1683c9571945e93a25183e9b90f482dca
+
+输入来自协调聊天对Unity已保存Edit Mode的只读快照：
+Documentation/Verification/ElderUnityToBlender_20261031/Unity_LiveSnapshot.json
+快照SHA256: 9b8f1bcd428daac5e0041827164d02d803bb459620d781590b68844af98bad3d
+Unity场景SHA256: 3301a435fa43a71c5c0f7f73a413092edc65de6347631ec6c1ef0fd07dbf8418
+
+仅以下六个源对象的局部Transform赋值：
+Elder_Bookshelf
+ELDERLIFE_Storage_FamilyAlbums
+ELDERLIFE_Storage_KeepsakeBox
+Elder_Wheelchair_Root
+Elder_Preview_ProjectionBlock_Long
+Elder_Preview_ProjectionBlock_Longer
+
+旧Unity世界矩阵由冻结prefabWorldMatrix加已完成书柜overlay及四组装饰书平移重建。
+逐对象计算D_B=F*(W_U_new*inverse(W_U_old))*F，再作用当前Blender世界矩阵；F交换Y/Z。
+相册和盒子使用各自的用户delta，不随意绑定书柜delta。轮椅同样单独处理。
+预览代理保留elder_export_exclude，不重复加入静态FBX或更改游戏玩法。
+各根原局部scale、全部父关系/parent inverse、隐藏状态、几何、材质均保留。
+
+验证证据：
+Reverse_Plan.json：精确旧/新世界矩阵、六个目标、预测bounds。
+Before_SourceState.json / After_SourceState.json：全部728对象的状态和几何材质槽digest。
+All_StaticMeshBounds.json：651静态mesh逐项对当前Unity快照的实测bounds。
+Blender_QA.json：PASS；六个局部变化、86世界变化、642原样；651静态mesh+两代理；最大误差0.000004810791m。
+Preview_Bookshelf.png / Preview_Wheelchair.png：从保存后的完整源后台渲染；预览相机变化不保存回模型。
+
+已知Unity现状（记录并交给协调聊天，本轮不修Unity）：
+两投影物现位置为(1.378,.121083,5.712)/(1.378,.596459,5.712)，yaw0。
+LabInteractable.homePosition仍旧(.925,height,4.75)，归还/重置行为可能仍回旧位置。
+Unity灯光只存在Unity，未在Blender中重新生成。
+本轮无Unity、Assets或冻结UnityExport写入。2D与原功能组件均不在本轮修改范围。
+不要重跑本目录应用脚本；guard已记录已完成同步，继续修改以上完整blend。

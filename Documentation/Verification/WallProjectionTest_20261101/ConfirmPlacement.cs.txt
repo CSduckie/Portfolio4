@@ -1,0 +1,15 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var user = s.checkpoints.interactor;
+var grid = user.gridPlacement;
+bool ready = grid.IsReady;
+bool moved = grid.TryMove(UnityEngine.Vector2Int.up);
+bool rotated = grid.Rotate(1);
+bool confirmed = false;
+for (int i=0;i<5;i++)
+{
+    if (grid.CanConfirm() && user.ConfirmPlacement()) { confirmed=true;break; }
+    grid.TryMove(UnityEngine.Vector2Int.up);
+}
+var block = s.projection.blocks.First(b=>b!=null && b.gameObject.activeInHierarchy);
+if (!confirmed) user.ReturnHeld();
+return new {ready=ready,moved=moved,rotated=rotated,confirmed=confirmed,blockState=block.State.ToString(),roomCamera=s.roomCamera.enabled,sideCamera=s.sideCamera.enabled,blockPosition=block.transform.position.ToString(),message=s.Message};

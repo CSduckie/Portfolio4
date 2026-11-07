@@ -12,6 +12,8 @@ namespace MirrorOfLife
         [Tooltip("Age bitmask. Student by default; adult scenes explicitly enable inherited bat use.")]
         public int allowedAgeMask = 2;
         public Key strikeKey = Key.G;
+        [Tooltip("Opt-in: resolve E glass interactions and aimed strikes at the visible swing's contact frame. Requires AdultBatSwingVisual.")]
+        public bool synchronizeHitsWithSwing;
         [Tooltip("Total reach for eligible E interactions and the optional aimed G strike; not an additive range bonus.")]
         [Min(.1f)] public float range = 8f;
         [Min(0)] public float cooldown = .35f;
@@ -20,15 +22,31 @@ namespace MirrorOfLife
         public LayerMask collisionMask = Physics.DefaultRaycastLayers;
         public LineRenderer strikeVisual;
         public Material strikeMaterial;
-        public bool showStrike = true;
+        [Tooltip("Debug only: draw the instantaneous hit/reach query. Disabled for normal gameplay.")]
+        public bool showStrike = false;
         [Min(.01f)] public float flashDuration = .08f;
         public float CooldownRemaining { get; private set; }
         public Collider LastHit { get; private set; }
         public Vector3 LastStrikeEnd { get; private set; }
+        /// <summary>Starts the visible swing. Opt-in timed hits are committed separately at its contact frame.</summary>
+        public event System.Action<Vector3> SwingPresented;
         private bool resolvingHit;
         private Collider activeHit;
         private float flashRemaining;
         private Material runtimeMaterial;
+        private AdultBatSwingVisual timedSwing;
+        private AdultBreakableGlass pendingGlass;
+        private AdultBreakableGlass resolvingGlass;
+        private SessionState swingState;
+        private Vector3 pendingAim;
+        private int timedSwingCount, swingRespawnCount;
+        private bool pendingImpact, pendingWasGlass;
+        public bool HasPendingSwingImpact { get { return pendingImpact; } }
+        private bool TimedSwingBusy { get { return timedSwing != null; } }
+
+        private void OnEnable() { HideStrikeVisual(); }
+        private void OnDisable() { CancelTimedSwing(); HideStrikeVisual(); }
+        private void OnValidate() { if (!showStrike) HideStrikeVisual(); }
 
         private bool CanOperate
         {
@@ -39,7 +57,7 @@ namespace MirrorOfLife
                     (allowedAgeMask & (1 << (int)session.State.Age)) != 0 && session.State.CanUse(itemId);
             }
         }
-        public bool CanStrike { get { return CanOperate && CooldownRemaining <= 0; } }
+        public bool CanStrike { get { return CanOperate && CooldownRemaining <= 0 && !TimedSwingBusy; } }
         public bool ExtendsInteractionRange
         { get { return isActiveAndEnabled && CanOperate && Finite(range) && range > 0; } }
 
@@ -72,7 +90,71 @@ namespace MirrorOfLife
         public void ShowInteractionReach(SideInteractable target)
         {
             if (ExtendsInteractionRange && target != null)
+            {
                 ShowStrike(SideInteractor.InteractionOrigin(session), target.InteractionPosition);
+                PresentSwing(target.InteractionPosition);
+            }
+        }
+
+        public void PresentSwing(Vector3 worldTarget)
+        {
+            if (!TimedSwingBusy && CanOperate && Finite(worldTarget.x) && Finite(worldTarget.y) && Finite(worldTarget.z))
+                SwingPresented?.Invoke(worldTarget);
+        }
+
+        public bool TryQueueGlassSwing(AdultBreakableGlass target)
+        {
+            if (!synchronizeHitsWithSwing || !CanStrike || target == null || !target.CanInteract(session) ||
+                !CanReachInteraction(target, SideInteractor.InteractionOrigin(session))) return false;
+            return BeginTimedSwing(target.InteractionPosition, target);
+        }
+
+        private bool BeginTimedSwing(Vector3 target, AdultBreakableGlass glass)
+        {
+            if (!isActiveAndEnabled || !CanStrike) return false;
+            var visual = session.side.GetComponent<AdultBatSwingVisual>();
+            if (visual == null || !visual.isActiveAndEnabled || visual.IsSwinging) return false;
+            int previous = visual.PlayedSwingCount;
+            PresentSwing(target);
+            // Never clear an obstacle invisibly when the configured animation cannot play.
+            if (!visual.IsSwinging || visual.PlayedSwingCount != previous + 1) return false;
+            timedSwing = visual; timedSwingCount = visual.PlayedSwingCount;
+            pendingGlass = glass; pendingWasGlass = glass != null; pendingAim = target; pendingImpact = true;
+            swingState = session.State;
+            swingRespawnCount = session.checkpoints != null ? session.checkpoints.RespawnCount : 0;
+            CooldownRemaining = Mathf.Max(0, cooldown); LastHit = null;
+            return true;
+        }
+
+        private void LateUpdate()
+        {
+            if (timedSwing == null) { if (pendingImpact) CancelTimedSwing(); return; }
+            // Pausing freezes the same attack; leaving its world, respawning, losing
+            // the item or replacing its animation invalidates it permanently.
+            if (!synchronizeHitsWithSwing || session == null || session.State == null || session.side == null ||
+                !ReferenceEquals(swingState, session.State) || session.State.Mode != WorldMode.Side ||
+                session.IsTransitioning || session.IsChangingScene || !session.State.CanUse(itemId) ||
+                (allowedAgeMask & (1 << (int)session.State.Age)) == 0 ||
+                (session.checkpoints != null && session.checkpoints.RespawnCount != swingRespawnCount) ||
+                !timedSwing.isActiveAndEnabled || !timedSwing.IsSwinging || timedSwing.PlayedSwingCount != timedSwingCount)
+            { CancelTimedSwing(); return; }
+            if (!pendingImpact || !session.SideRunning || !CanOperate ||
+                timedSwing.SwingElapsed < timedSwing.ImpactSeconds) return;
+            pendingImpact = false;
+            if (pendingWasGlass)
+            {
+                if (pendingGlass == null) return;
+                resolvingGlass = pendingGlass; resolvingHit = true;
+                try { pendingGlass.TryBreakOnSwing(this); }
+                finally { resolvingHit = false; resolvingGlass = null; }
+            }
+            else ResolveStrike(pendingAim);
+        }
+
+        private void CancelTimedSwing()
+        {
+            pendingImpact = false; pendingWasGlass = false; pendingGlass = null; timedSwing = null; swingState = null;
+            resolvingGlass = null;
         }
 
         private void Update()
@@ -88,6 +170,9 @@ namespace MirrorOfLife
 
         public void Tick(float dt)
         {
+            // A debug toggle must clear a previously drawn line even when the
+            // side simulation is paused, in the room, or receiving no time step.
+            if (!showStrike) HideStrikeVisual();
             if (session == null || session.State == null || !session.SideRunning ||
                 session.State.Mode != WorldMode.Side || dt <= 0 || !Finite(dt)) return;
             CooldownRemaining = Mathf.Max(0, CooldownRemaining - dt);
@@ -95,7 +180,7 @@ namespace MirrorOfLife
             if (strikeVisual != null && flashRemaining <= 0) strikeVisual.enabled = false;
         }
 
-        /// <summary>Perform one immediate remote strike on the side plane. No projectile is created.</summary>
+        /// <summary>Perform a side-plane strike, optionally timed to the visible swing. No projectile is created.</summary>
         public bool TryStrike(Vector3 worldTarget)
         {
             if (!CanStrike || !Finite(worldTarget.x) || !Finite(worldTarget.y) ||
@@ -104,8 +189,20 @@ namespace MirrorOfLife
             worldTarget.z = origin.z;
             Vector3 direction = worldTarget - origin;
             if (direction.sqrMagnitude < .0001f) return false;
-            direction.Normalize();
+            if (synchronizeHitsWithSwing) return BeginTimedSwing(worldTarget, null);
             CooldownRemaining = Mathf.Max(0, cooldown);
+            ResolveStrike(worldTarget);
+            PresentSwing(LastStrikeEnd);
+            return true;
+        }
+
+        private void ResolveStrike(Vector3 worldTarget)
+        {
+            Vector3 origin = session.side.transform.position + Vector3.up * strikeHeight;
+            worldTarget.z = origin.z;
+            Vector3 direction = worldTarget - origin;
+            if (direction.sqrMagnitude < .0001f) return;
+            direction.Normalize();
             LastHit = null;
             float contactDistance = range;
             Physics.SyncTransforms();
@@ -142,10 +239,14 @@ namespace MirrorOfLife
                 {
                     var target = activeHit.GetComponentInParent<HitSwitch>();
                     if (target != null) target.TryReceiveHit(this);
+                    else if (synchronizeHitsWithSwing)
+                    {
+                        var glass = activeHit.GetComponentInParent<AdultBreakableGlass>();
+                        if (glass != null) glass.TryBreakOnSwing(this);
+                    }
                 }
                 finally { resolvingHit = false; activeHit = null; }
             }
-            return true;
         }
 
         private bool Blocks(Collider collider)
@@ -161,9 +262,15 @@ namespace MirrorOfLife
                 activeHit == target.targetCollider && activeHit.GetComponentInParent<HitSwitch>() == target;
         }
 
+        internal bool IsResolvingGlassContact(AdultBreakableGlass target)
+        {
+            return CanOperate && resolvingHit && target != null &&
+                (resolvingGlass == target || (activeHit != null && activeHit.GetComponentInParent<AdultBreakableGlass>() == target));
+        }
+
         private void ShowStrike(Vector3 start, Vector3 end)
         {
-            if (!showStrike) return;
+            if (!showStrike) { HideStrikeVisual(); return; }
             if (strikeVisual == null)
             {
                 var go = new GameObject("RemoteBatStrike");
@@ -189,6 +296,14 @@ namespace MirrorOfLife
             strikeVisual.SetPosition(0, start); strikeVisual.SetPosition(1, end);
             strikeVisual.enabled = true;
             flashRemaining = Mathf.Max(.01f, flashDuration);
+        }
+
+        private void HideStrikeVisual()
+        {
+            flashRemaining = 0f;
+            if (strikeVisual == null) return;
+            strikeVisual.enabled = false;
+            strikeVisual.positionCount = 0;
         }
 
         private static bool Finite(float value) { return !float.IsNaN(value) && !float.IsInfinity(value); }

@@ -1,0 +1,23 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Settled Edit Mode required");for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.Exception("Unsaved scene");
+var setup=UnityEditor.SceneManagement.EditorSceneManager.GetSceneManagerSetup();var receipts=new System.Collections.Generic.List<object>();
+try{foreach(var name in new[]{"Level1TestScene","Level02","Level03","Level04"}){
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/"+name+".unity",UnityEditor.SceneManagement.OpenSceneMode.Single);var roots=scene.GetRootGameObjects();var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var missing=roots.SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).Sum(t=>GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject));if(missing!=0)throw new System.Exception(name+" missing scripts");
+var world=roots.Single(g=>g.name=="_MirrorWorld");var labels=world.GetComponentsInChildren<TextMesh>(true);if(labels.Any(t=>t.GetComponent<Renderer>()!=null&&t.GetComponent<Renderer>().enabled))throw new System.Exception(name+" saved text renderer enabled");
+var cards=new System.Collections.Generic.List<Renderer>();foreach(var t in labels)MirrorOfLife.ContextualControlsHud.CollectFloatingLabelBackings(t,cards);if(cards.Any(r=>r.enabled))throw new System.Exception(name+" saved instruction card enabled");
+var sideData=session.sideCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();var roomData=session.roomCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+if(sideData.renderPostProcessing||sideData.renderShadows)throw new System.Exception(name+" side camera unexpectedly post-processed or shadowed");
+string profile="";float temperature=0;
+if(name=="Level02"||name=="Level03"){
+var volume=roots.Single(g=>g.name=="_Room3D").transform.Find("Room_TimeOfDayGrade").GetComponent<UnityEngine.Rendering.Volume>();profile=AssetDatabase.GetAssetPath(volume.sharedProfile);UnityEngine.Rendering.Universal.WhiteBalance wb;if(!volume.sharedProfile.TryGet(out wb))throw new System.Exception("Missing white balance");temperature=wb.temperature.value;if(!roomData.renderPostProcessing||temperature!=(name=="Level02"?4f:22f))throw new System.Exception("Wrong room grade");
+}
+if(name=="Level04"){
+var floor=roots.Single(g=>g.name=="_Room3D").GetComponentsInChildren<Renderer>(true).Single(r=>r.name=="Floor_OakPlanks.001"&&r.gameObject.activeInHierarchy);if(floor.sharedMaterials.Any(m=>!m.name.StartsWith("CHILD_Redwood_")))throw new System.Exception("Elder floor mismatch");
+if(world.transform.Find("_ElderTown_Level04")==null)throw new System.Exception("Elder town absent");
+}
+if(name=="Level03"){
+var bat=session.side.GetComponent<MirrorOfLife.AdultBatSwingVisual>();if(bat==null||bat.heldBatVisual==null)throw new System.Exception("Missing bat visual");if(bat.heldBatVisual.GetComponentsInChildren<MeshFilter>(true).Any(f=>AssetDatabase.GetAssetPath(f.sharedMesh).StartsWith("Library/")))throw new System.Exception("Placeholder bat mesh persists");
+}
+receipts.Add(new{scene=name,missingScripts=missing,hiddenTexts=labels.Length,hiddenCards=cards.Count,sidePost=sideData.renderPostProcessing,sideShadows=sideData.renderShadows,roomPost=roomData.renderPostProcessing,profile=profile,temperature=temperature,dirty=scene.isDirty});
+}}finally{UnityEditor.SceneManagement.EditorSceneManager.RestoreSceneManagerSetup(setup);}
+System.IO.File.WriteAllText("Documentation/Verification/AllLevelsPresentation_20261031/FinalSceneAudit.json",Newtonsoft.Json.JsonConvert.SerializeObject(receipts,Newtonsoft.Json.Formatting.Indented));return receipts;
+

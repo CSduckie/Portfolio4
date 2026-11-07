@@ -1,0 +1,15 @@
+if(!Application.isPlaying)throw new System.Exception("Play Mode required");
+Application.runInBackground=true;
+var session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+session.enabled=session.room.enabled=session.side.enabled=false;
+if(session.sideInteractor!=null)session.sideInteractor.enabled=false;
+if(session.checkpoints.interactor!=null)session.checkpoints.interactor.enabled=false;
+session.CompleteTransition(MirrorOfLife.WorldMode.Side);
+string[] ids=session.State.Age==MirrorOfLife.LifeAge.Child?new[]{"bubble_wand"}:new[]{"game_console","lighter","student_weight_1","student_weight_2","student_weight_3","suitcase"};
+foreach(var id in ids)session.State.Acquire(id);
+var spawn=session.checkpoints.stageSpawns[(int)session.State.Age];
+session.side.Teleport(spawn.position+Vector3.right*1.2f);
+for(int i=0;i<8&&!session.side.Grounded;i++)session.side.Tick(0,false,.02f);
+var inventory=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.InventoryHud>();inventory.Refresh();
+var toast=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.CheckpointToastHud>();if(toast!=null)toast.Cancel();
+return new{scene=session.gameObject.scene.name,items=session.State.OwnedItems.ToArray(),count=inventory.DisplayedItemCount,grounded=session.side.Grounded};

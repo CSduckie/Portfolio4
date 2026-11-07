@@ -1,0 +1,28 @@
+Level03 白描边生产代码：只读审查
+
+已检查版本：
+AdultSideInteractionHighlight.cs SHA256 A6DD4FECF3ECB78095E52FFEFBCFC61A8B8A9FE5DBE917E1BE14DF5B7F4991CD
+AdultMouseController.cs SHA256 54608A2E3B3F979448A3B3266A711E2F66FFB289361AA181950BCC420EAE4CCB
+原Mouse备份SHA256 07EB21A978DC5FF98EFADAA4C0A96D33D81665DA92F264C1CD6C9649DB946459
+
+结论：正式Level03正常单场景流程未发现阻塞问题。发现一处可用单行条件补齐的场景隔离边界，已反馈根代理；如下。
+
+具体问题：
+AdultSideInteractionHighlight.RefreshSelection 当前只检查 CurrentTarget != null && target.CanInteract(session)，没有检查目标所属scene。SideInteractor.RefreshTargets实际使用全局FindObjectsByType，RefreshTarget本身也不按scene过滤；因此同时加载其它场景时，已有选择器有可能给出异场景SideInteractable，而新描边会将它作为Level03目标绘制。组件Active检查自己的scene与session一致，不能替代目标scene检查。
+最小修订：给选中的E目标增加 target.gameObject.scene == session.gameObject.scene 条件；只隔离显示，不改选择器或互动。鼠标悬停走CanBeginDrag，已经有同场景条件。此项针对明确的多场景代码路径，不要求扩展新架构。
+
+拖拽资格等价性：
+原TryBeginDrag整个if拒绝条件逐项原样搬入CanBeginDrag：CanOperate、IsDragging、releasedFrame、目标启用、solid存在且启用且非trigger、solid.transform==block.transform、同scene/同session、targets成员、玩家当前支撑、RecoveryPending均保留。
+TryBeginDrag只将原if改为调用该谓词；之后PauseForDrag/原姿态/路径/预览/通知代码没有变化。原Update点击射线、MousePoint、拖放/取消路径没有变化，因此其它使用AdultMouseController的年龄或场景仍走原资格。
+TryGetHoveredBlock只读取鼠标、camera.pixelRect并做与原点击相同的第一命中射线，再调用CanBeginDrag。没有调用PauseForDrag、TryBeginDrag、TryInteract、Acquire、Notify、Tell或任何拖放/场景操作。新增pixelRect限制只影响显示查询，没有改实际点击行为。
+
+显示及清理：
+Active要求组件/session同场景、正式Level03、Adult、Side、SideInputActive以及sideCamera启用。SideInputActive已统一排除菜单、切场景、转场、书摆放和其它占用输入的操作。
+每次RefreshSelection先清SelectedInteraction/HoveredBlock/VisibleMeshCount；不活动时不再DrawMesh。OnDisable清选择字段；Graphics.DrawMesh为本帧绘制，不创建持久Renderer或Collider。OnDestroy销毁新增Material和复制Mesh，源mesh/material/collider均不修改。
+选中E对象直接读取现SideInteractor.CurrentTarget而不RefreshTarget/InteractNearest，鼠标块只查询已有控制器。二者为显示信息，不写入Gameplay选择。
+描边只复制源拓扑与法线，使用已有Childhood Interaction Outline shader，白色、1.25像素范围与第一关一致；禁影，分别只向指定side/mirror摄像机绘制。切回Room后Active=false，不向3D房间持续绘制。原ChildhoodRoomHighlight源码未为此修改，6个新Lab绑定和4个已有家具绑定由根代理另以场景差异验收。
+
+非阻塞边界：
+显示缓存会跳过运行时被换sharedMesh的旧Part而不重建。这次正式目标没有运行时换mesh流程，当前新增箱模型属于Edit接入，故不要求引入缓存重建框架。后续Connected模型如新增Play时动态换mesh，需在其单独任务中验证，不混进本轮。
+
+审查没有操作Unity、修改Assets或运行测试。实际白描边是否可见、菜单/Room切换无残留以及原鼠标拖拽回归仍由根代理用运行时证据确认。

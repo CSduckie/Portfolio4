@@ -1,0 +1,122 @@
+// C#6 execute_code body. READ ONLY: no scene/asset edits, no animation sampling,
+// no dirty flags, no receipt signing. Writes only the named verification report.
+// Run after 10/15 and again after 20. Outer furniture can be exactly old OR final;
+// geometric checks factor out that wrapper pose and test canonical true vertices.
+var doc="Documentation/Verification/AdultOfficeArt_20261027";
+var art="Assets/_MirrorOfLife/Art/AdultRoom";
+var sourcePack="ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027";
+var reportPath=doc+"/RoomIntegration_ActiveGeometry.json";
+var report=new Newtonsoft.Json.Linq.JObject();report["utc"]=System.DateTime.UtcNow.ToString("O");report["readOnly"]=true;report["passed"]=false;
+System.Action<bool,string> need=(ok,msg)=>{if(!ok)throw new System.InvalidOperationException(msg);};
+System.Func<string,string> sha=p=>{using(var h=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant();};
+try {
+    need(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode&&!UnityEditor.EditorApplication.isCompiling&&!UnityEditor.EditorApplication.isUpdating,"Require settled Edit Mode.");
+    var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();need(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity"&&UnityEngine.SceneManagement.SceneManager.sceneCount==1,"Formal Level03 only.");
+    bool dirtyBefore=scene.isDirty;report["sceneDirtyBefore"]=dirtyBefore;
+    var receipt=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(doc+"/RoomIntegration_Receipt.json"));
+    foreach(var f in receipt["frozenInputs"])need(sha((string)f["target"])==(string)f["sha256"],"Installed frozen input changed: "+(string)f["target"]);
+    var slotsPath=sourcePack+"/Renderer_MaterialSlots.json";
+    need(sha(slotsPath)=="dafd2150fc249d732438eeb4fa7b2852007691a12ea1fa8072466ee2dec6047f","Reviewed renderer-slot manifest changed.");
+    var layout=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/Room_Layout.json"));
+    var animations=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/Furniture_Animations.json"));
+    var slots=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(slotsPath));
+    var materials=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/Materials.json"));
+    var baseline=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(doc+"/Before/Core_Baseline.json"));
+    need((int)layout["revision"]==8&&System.Linq.Enumerable.Count(layout["objects"])==943,"Require reviewed revision8 943-object layout.");
+    var all=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.SelectMany(scene.GetRootGameObjects(),g=>g.GetComponentsInChildren<UnityEngine.Transform>(true)));
+    System.Func<UnityEngine.Transform,string> pathOf=t=>{var n=new System.Collections.Generic.List<string>();for(var x=t;x!=null;x=x.parent)n.Add(x.name);n.Reverse();return string.Join("/",n.ToArray());};
+    System.Func<string,UnityEngine.Transform> node=p=>System.Linq.Enumerable.Single(all,t=>pathOf(t)==p);
+    System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> vec=v=>new UnityEngine.Vector3((float)v["x"],(float)v["y"],(float)v["z"]);
+    System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Quaternion> quat=v=>new UnityEngine.Quaternion((float)v["x"],(float)v["y"],(float)v["z"],(float)v["w"]);
+    System.Func<UnityEngine.Vector3,UnityEngine.Vector3,bool> near=(a,b)=>(a-b).sqrMagnitude<.00000001f;
+    System.Action<UnityEngine.Matrix4x4,UnityEngine.Matrix4x4,string> matrixNear=(a,b,label)=>{for(int i=0;i<16;i++)need(UnityEngine.Mathf.Abs(a[i]-b[i])<.00015f,"FBX basis/matrix differs: "+label);};
+    System.Func<UnityEngine.Transform,System.Collections.Generic.Dictionary<string,UnityEngine.Transform>> index=root=>System.Linq.Enumerable.ToDictionary(System.Linq.Enumerable.Where(root.GetComponentsInChildren<UnityEngine.Transform>(true),t=>t!=root),t=>UnityEditor.AnimationUtility.CalculateTransformPath(t,root),t=>t,System.StringComparer.Ordinal);
+    System.Func<UnityEngine.MeshFilter[],UnityEngine.Matrix4x4,UnityEngine.Bounds> bounds=(filters,space)=>{bool first=true;var b=new UnityEngine.Bounds();foreach(var f in filters){need(f!=null&&f.sharedMesh!=null&&f.sharedMesh.isReadable,"Missing readable mesh.");var m=space*f.transform.localToWorldMatrix;foreach(var v in f.sharedMesh.vertices){var p=m.MultiplyPoint3x4(v);if(first){b=new UnityEngine.Bounds(p,UnityEngine.Vector3.zero);first=false;}else b.Encapsulate(p);}}need(!first,"Empty mesh geometry.");return b;};
+    float maxBoundError=0;
+    System.Action<UnityEngine.Bounds,Newtonsoft.Json.Linq.JToken,string> checkBounds=(b,s,label)=>{float e=UnityEngine.Mathf.Max(UnityEngine.Vector3.Distance(b.min,vec(s["minimumUnity"])),UnityEngine.Vector3.Distance(b.max,vec(s["maximumUnity"])));maxBoundError=UnityEngine.Mathf.Max(maxBoundError,e);need(e<.004f,"Frozen true-vertex bounds differ: "+label+" error="+e);};
+    var mats=new System.Collections.Generic.Dictionary<string,UnityEngine.Material>(System.StringComparer.Ordinal);
+    foreach(var s in materials["materials"]){string n=(string)s["name"];var m=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(art+"/Materials/"+n+".mat");need(m!=null&&m.name==n,"Missing independent adult material: "+n);mats.Add(n,m);}
+    var reorderedSlots=new Newtonsoft.Json.Linq.JArray();
+    System.Action<UnityEngine.MeshRenderer,UnityEngine.MeshRenderer,Newtonsoft.Json.Linq.JToken,string> renderer=(actual,imported,ordered,label)=>{
+        need(actual!=null&&imported!=null&&actual.enabled,"Missing/disabled actual renderer: "+label);
+        need((actual.renderingLayerMask&4u)!=0,"Missing adult rendering layer bit4: "+label);
+        var a=actual.sharedMaterials;var b=imported.sharedMaterials;need(a.Length==b.Length&&a.Length>0,"Renderer material count differs from source: "+label);
+        if(ordered!=null){
+            var names=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(ordered,x=>(string)x));
+            var actualNames=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(b,x=>x.name));
+            need(System.Linq.Enumerable.SequenceEqual(System.Linq.Enumerable.OrderBy(names,x=>x),System.Linq.Enumerable.OrderBy(actualNames,x=>x)),"Frozen material name multiset differs: "+label);
+            if(!System.Linq.Enumerable.SequenceEqual(names,actualNames))reorderedSlots.Add(new Newtonsoft.Json.Linq.JObject{["path"]=label,["blenderOrder"]=new Newtonsoft.Json.Linq.JArray(names),["unityImportedOrder"]=new Newtonsoft.Json.Linq.JArray(actualNames)});
+        }
+        for(int i=0;i<a.Length;i++){need(a[i]!=null&&b[i]!=null&&a[i]==b[i],"Renderer no longer references imported mapped slot: "+label+"["+i+"]");string n=b[i].name;need(mats.ContainsKey(n)&&a[i]==mats[n],"Imported material name/order/asset differs: "+label+"["+i+"]");}
+    };
+    System.Action<UnityEngine.Transform,UnityEngine.Transform,string> localPose=(a,b,label)=>need(near(a.localPosition,b.localPosition)&&near(a.localScale,b.localScale)&&UnityEngine.Quaternion.Angle(a.localRotation,b.localRotation)<.002f,"Actual local TRS differs from imported hierarchy: "+label);
+    foreach(string p in new[]{"_Room3D","_Room3D/_AdultRoom_Model","_Room3D/_AdultRoom_Model/StaticRoom","_Room3D/_AdultRoom_Model/AnimatedFurniture"}){var t=node(p);need(near(t.localPosition,UnityEngine.Vector3.zero)&&near(t.localScale,UnityEngine.Vector3.one)&&UnityEngine.Quaternion.Angle(t.localRotation,UnityEngine.Quaternion.identity)<.001f,"Canonical outer wrapper is not identity: "+p);}
+    // STATIC: all 943 declared source nodes, all 913 real meshes and exactly 90 solids.
+    var staticRoot=node("_Room3D/_AdultRoom_Model/StaticRoom");var model=staticRoot.Find("Model");need(model!=null,"Missing existing static Model.");
+    var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(art+"/"+(string)layout["staticModel"]);need(source!=null,"Missing imported static FBX.");
+    var from=index(source.transform);var to=index(model);need(from.Count==to.Count&&System.Linq.Enumerable.All(from.Keys,to.ContainsKey),"Active static hierarchy differs from imported model.");
+    need(model.GetComponentsInChildren<UnityEngine.MeshFilter>(true).Length==913&&model.GetComponentsInChildren<UnityEngine.MeshRenderer>(true).Length==913&&model.GetComponentsInChildren<UnityEngine.Collider>(true).Length==90,"Active static mesh/renderer/collider count differs from 913/913/90.");
+    need(model.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true).Length==0&&model.GetComponentsInChildren<UnityEngine.Rigidbody>(true).Length==0,"Static art gained behavior.");
+    var slotMap=System.Linq.Enumerable.ToDictionary(slots["renderers"],s=>(string)s["exportPath"],s=>s,System.StringComparer.Ordinal);need(slotMap.Count==913,"Frozen slot map count differs.");
+    foreach(var pair in from)localPose(to[pair.Key],pair.Value,"Static/"+pair.Key);
+    int staticMeshes=0,staticColliders=0;
+    foreach(var s in layout["objects"]){string p=(string)s["exportPath"];need(to.ContainsKey(p)&&from.ContainsKey(p),"Missing declared static path: "+p);var t=to[p];need(t.gameObject.activeSelf==(bool)s["defaultVisible"],"Static defaultVisible mismatch: "+p);
+        if((string)s["type"]!="MESH"){need(t.GetComponent<UnityEngine.MeshFilter>()==null&&t.GetComponents<UnityEngine.Collider>().Length==0,"Unexpected geometry on declared EMPTY: "+p);continue;}
+        var f=t.GetComponent<UnityEngine.MeshFilter>();var sf=from[p].GetComponent<UnityEngine.MeshFilter>();need(f!=null&&sf!=null&&f.sharedMesh==sf.sharedMesh,"Active static source mesh reference stale: "+p);staticMeshes++;
+        need(slotMap.ContainsKey(p),"No frozen slot declaration: "+p);renderer(t.GetComponent<UnityEngine.MeshRenderer>(),from[p].GetComponent<UnityEngine.MeshRenderer>(),slotMap[p]["materialSlots"],p);
+        checkBounds(bounds(new[]{f},UnityEngine.Matrix4x4.identity),s["boundsUnity"],p);
+        var cs=t.GetComponents<UnityEngine.Collider>();bool solid=(string)s["collider"]=="mesh";need(solid?cs.Length==1:cs.Length==0,"Active static collider policy mismatch: "+p);
+        if(solid){var c=cs[0] as UnityEngine.MeshCollider;need(c!=null&&c.sharedMesh==f.sharedMesh&&c.enabled&&!c.convex&&!c.isTrigger,"Active static collision mesh/flags differ: "+p);staticColliders++;}
+    }
+    report["static"]=new Newtonsoft.Json.Linq.JObject{["objects"]=943,["meshes"]=staticMeshes,["colliders"]=staticColliders,["importedMaterialSlotBindings"]=913};report["importerReorderedSlots"]=reorderedSlots;
+    // PICKUPS: check visual-only local geometry; old outer gameplay poses are allowed.
+    var pickupReport=new Newtonsoft.Json.Linq.JArray();
+    foreach(var s in layout["pickups"]){string rootPath=(string)s["rootPath"];var functional=node(rootPath);var visual=functional.Find("AdultVisual");need(visual!=null,"Missing original pickup visual wrapper: "+rootPath);var m=visual.Find("Model");var imported=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(art+"/"+(string)s["model"]);need(m!=null&&imported!=null,"Missing pickup model.");
+        need(near(visual.localPosition,UnityEngine.Vector3.zero)&&near(visual.localScale,UnityEngine.Vector3.one)&&UnityEngine.Quaternion.Angle(visual.localRotation,UnityEngine.Quaternion.identity)<.001f,"Pickup visual outer normalization changed.");
+        need(System.Linq.Enumerable.All(visual.GetComponentsInChildren<UnityEngine.Component>(true),c=>c is UnityEngine.Transform||c is UnityEngine.MeshFilter||c is UnityEngine.MeshRenderer),"Pickup visual gained gameplay/physics.");
+        var pf=index(imported.transform);var pt=index(m);need(pf.Count==pt.Count&&System.Linq.Enumerable.All(pf.Keys,pt.ContainsKey),"Pickup actual hierarchy changed.");
+        int count=0;foreach(var pair in pf){var t=pt[pair.Key];localPose(t,pair.Value,"Pickup/"+pair.Key);var sf=pair.Value.GetComponent<UnityEngine.MeshFilter>();var af=t.GetComponent<UnityEngine.MeshFilter>();need((sf==null)==(af==null),"Pickup filter topology mismatch.");if(sf==null)continue;need(af.sharedMesh==sf.sharedMesh,"Pickup source mesh stale.");renderer(t.GetComponent<UnityEngine.MeshRenderer>(),pair.Value.GetComponent<UnityEngine.MeshRenderer>(),null,rootPath+"/"+pair.Key);count++;}
+        var b=bounds(visual.GetComponentsInChildren<UnityEngine.MeshFilter>(true),visual.worldToLocalMatrix);checkBounds(b,s["localBoundsUnity"],rootPath);pickupReport.Add(new Newtonsoft.Json.Linq.JObject{["id"]=(string)s["itemId"],["meshes"]=count,["localBoundsVerified"]=true});
+    }report["pickups"]=pickupReport;
+    // FOUR MOVING PARTS: cloned components/basis and source references are exact.
+    // Virtual canonical matrix cancels the old wrapper, so waiting for 20 is explicit.
+    var partReport=new Newtonsoft.Json.Linq.JArray();int partMeshes=0,partColliders=0,pending=0;
+    foreach(var s in animations["parts"]){string id=(string)s["id"];string group=id.StartsWith("Adult_Archive_",System.StringComparison.Ordinal)?"Adult_ArchivePair":"Adult_WorkDeskDrawers";string p="_Room3D/_AdultRoom_Model/AnimatedFurniture/"+group+"/"+id;var wrapper=node(p);var asset=wrapper.Find("AssetRoot");var imported=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(art+"/"+(string)s["model"]);need(asset!=null&&imported!=null,"Missing original part/basis.");var sourceAsset=imported.transform.Find("AssetRoot");need(sourceAsset!=null,"Imported part AssetRoot missing.");
+        var actualBasis=UnityEngine.Matrix4x4.TRS(asset.localPosition,asset.localRotation,asset.localScale);matrixNear(actualBasis,sourceAsset.localToWorldMatrix,id+"/AssetRoot effective basis");
+        var pf=index(sourceAsset);var pt=index(asset);need(pf.Count==pt.Count&&System.Linq.Enumerable.All(pf.Keys,pt.ContainsKey),"Actual cloned part hierarchy differs: "+id);foreach(var pair in pf)localPose(pt[pair.Key],pair.Value,id+"/AssetRoot/"+pair.Key);
+        var closed=s["closedTransformUnity"];var finalP=vec(closed["positionUnity"]);var finalQ=quat(closed["rotationUnity"]);var finalS=vec(closed["scaleUnity"]);need(near(wrapper.localScale,finalS),"Furniture wrapper scale changed.");
+        bool canonical=near(wrapper.position,finalP)&&UnityEngine.Quaternion.Angle(wrapper.rotation,finalQ)<.002f;
+        var old=baseline["objects"][p+"::UnityEngine.Transform[0]"]["raw"]["Transform"];
+        bool oldPose=near(wrapper.localPosition,vec(old["m_LocalPosition"]))&&UnityEngine.Quaternion.Angle(wrapper.localRotation,quat(old["m_LocalRotation"]))<.002f;
+        need(canonical||oldPose,"Unexpected furniture wrapper pose (neither baseline nor canonical): "+id);if(!canonical)pending++;
+        var virtualSpace=UnityEngine.Matrix4x4.TRS(finalP,finalQ,finalS)*wrapper.worldToLocalMatrix;
+        checkBounds(bounds(asset.GetComponentsInChildren<UnityEngine.MeshFilter>(true),virtualSpace),s["closedBoundsUnity"],id+" virtual canonical closed bounds");
+        int meshes=0,colliders=0;
+        foreach(var d in s["objects"]){string ep=(string)d["exportPath"];need(ep.StartsWith("AssetRoot/",System.StringComparison.Ordinal),"Unexpected part path.");string rel=ep.Substring("AssetRoot/".Length);need(pt.ContainsKey(rel)&&pf.ContainsKey(rel),"Missing part source path: "+ep);var t=pt[rel];var mf=t.GetComponent<UnityEngine.MeshFilter>();var sf=pf[rel].GetComponent<UnityEngine.MeshFilter>();need(mf!=null&&sf!=null&&mf.sharedMesh==sf.sharedMesh,"Part mesh reference stale: "+ep);renderer(t.GetComponent<UnityEngine.MeshRenderer>(),pf[rel].GetComponent<UnityEngine.MeshRenderer>(),null,id+"/"+ep);meshes++;
+            var cs=t.GetComponents<UnityEngine.Collider>();bool solid=(string)d["collider"]=="mesh";need(solid?cs.Length==1:cs.Length==0,"Part collider policy mismatch: "+ep);if(solid){var mc=cs[0] as UnityEngine.MeshCollider;need(mc!=null&&mc.enabled&&!mc.convex&&!mc.isTrigger&&mc.sharedMesh==mf.sharedMesh,"Part collision source/flags stale: "+ep);colliders++;}
+        }
+        need(asset.GetComponentsInChildren<UnityEngine.MeshFilter>(true).Length==meshes&&asset.GetComponentsInChildren<UnityEngine.Collider>(true).Length==colliders,"Undeclared part geometry/collision.");
+        var motion=asset.Find("Motion");var behavior=motion.GetComponent<MirrorOfLife.AnimatedRoomFurniture>();var animator=asset.GetComponent<UnityEngine.Animator>();need(behavior!=null&&animator!=null&&behavior.animator==animator,"Original furniture animator binding broken.");
+        need(UnityEditor.AssetDatabase.GetAssetPath(animator.runtimeAnimatorController)==art+"/AnimatedFurniture/Controllers/"+id+".controller","Original furniture controller changed.");
+        var lab=motion.GetComponent<MirrorOfLife.LabInteractable>();need(lab!=null,"Original furniture interactable missing.");bool homesFinal=near(lab.homePosition,finalP)&&near(lab.placedPosition,finalP);
+        var oldLab=baseline["objects"][p+"/AssetRoot/Motion::MirrorOfLife.LabInteractable[0]"]["raw"]["MonoBehaviour"];bool homesOld=near(lab.homePosition,vec(oldLab["homePosition"]))&&near(lab.placedPosition,vec(oldLab["placedPosition"]));need(homesFinal||homesOld,"Furniture return metadata is neither old nor canonical.");
+        partMeshes+=meshes;partColliders+=colliders;partReport.Add(new Newtonsoft.Json.Linq.JObject{["id"]=id,["meshes"]=meshes,["colliders"]=colliders,["wrapperPose"]=canonical?"canonical":"waitingFor20Scene",["returnMetadata"]=homesFinal?"canonical":"waitingFor20Scene",["basisAndSourceReferencesVerified"]=true});
+    }
+    need(partMeshes==49&&partColliders==12,"Expected 49 moving meshes /12 collisions.");report["furniture"]=partReport;report["furnitureWrappersWaitingFor20Scene"]=pending;
+    // NOTEBOOKS: compare current serialized identity/raw/refs of Book+Proxy trees and
+    // source components against fresh baseline, plus root-local vertices and hashes.
+    var captureMethod=typeof(MirrorOfLife.Editor.AdultRoomTemplateVerification).GetMethod("Capture",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);need(captureMethod!=null,"Read-only Capture API missing.");
+    var current=Newtonsoft.Json.Linq.JObject.Parse(captureMethod.Invoke(null,new object[]{"Current"}).ToString());
+    need(Newtonsoft.Json.Linq.JToken.DeepEquals(current["books"],baseline["books"]),"Notebook local mesh vertices/refs or proxy changed.");
+    foreach(string name in new[]{"BookProjector_Climb","BookProjector_Islands"}){string rootPath="_Room3D/"+name;string bookPath=rootPath+"/Book";var book=node(bookPath);var proxy=node(bookPath+"/ProjectionShape");var mr=book.GetComponent<UnityEngine.MeshRenderer>();var mf=book.GetComponent<UnityEngine.MeshFilter>();need(mr!=null&&mf!=null&&mf.sharedMesh!=null&&mf.sharedMesh.subMeshCount==6&&mr.sharedMaterials.Length==6,"Notebook six-slot geometry lost.");
+        need(near(book.localScale,new UnityEngine.Vector3(.525f,.084f,.385f))&&near(book.localPosition,new UnityEngine.Vector3(name=="BookProjector_Islands"?-.222f:0f,0,0))&&UnityEngine.Quaternion.Angle(book.localRotation,UnityEngine.Quaternion.identity)<.001f,"Notebook child local TRS changed.");
+        need(near(proxy.localPosition,UnityEngine.Vector3.zero)&&near(proxy.localScale,UnityEngine.Vector3.one)&&UnityEngine.Quaternion.Angle(proxy.localRotation,UnityEngine.Quaternion.identity)<.001f&&proxy.GetComponents<UnityEngine.Component>().Length==2&&proxy.GetComponent<UnityEngine.MeshFilter>()!=null,"ProjectionShape must remain identity Transform+MeshFilter only.");
+        need(node(rootPath).GetComponent<MirrorOfLife.BookProjectionSource>().projectionShape==proxy.GetComponent<UnityEngine.MeshFilter>(),"Book source does not bind original proxy.");
+        string cubeGuid;long cubeId;need(UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(proxy.GetComponent<UnityEngine.MeshFilter>().sharedMesh,out cubeGuid,out cubeId)&&cubeId==10202,"Projection proxy must remain original built-in Cube.");
+        foreach(var prop in ((Newtonsoft.Json.Linq.JObject)baseline["objects"]).Properties()){bool child=prop.Name.StartsWith(bookPath+"::",System.StringComparison.Ordinal)||prop.Name.StartsWith(bookPath+"/",System.StringComparison.Ordinal);bool sourceComp=prop.Name==rootPath+"::MirrorOfLife.BookProjectionSource[0]";if(child||sourceComp)need(Newtonsoft.Json.Linq.JToken.DeepEquals(prop.Value,current["objects"][prop.Name]),"Notebook serialized identity/field/reference changed: "+prop.Name);}
+    }
+    foreach(var p in ((Newtonsoft.Json.Linq.JObject)baseline["protectedFiles"]).Properties())if(p.Name.StartsWith(art+"/NotebookPatch/",System.StringComparison.Ordinal))need(sha(p.Name)==(string)p.Value,"NotebookPatch asset bytes changed: "+p.Name);
+    need(scene.isDirty==dirtyBefore,"Read-only inspection unexpectedly changed scene dirty state.");report["notebooks"]=new Newtonsoft.Json.Linq.JObject{["books"]=2,["slotsEach"]=6,["identityRawReferencesAndVerticesPreserved"]=true,["cubeProxyFileId"]=10202};
+    report["maximumBoundsErrorMetres"]=maxBoundError;report["materialCount"]=mats.Count;report["passed"]=true;report["sceneDirtyAfter"]=scene.isDirty;System.IO.File.WriteAllText(reportPath,report.ToString());
+    return "PASS: active static 913 meshes / 90 colliders / 913 ordered slot maps; three pickup local bounds; furniture 49 meshes /12 colliders and exact source basis/refs; two original six-slot notebooks/proxies. Furniture wrappers waiting for 20Scene: "+pending+". Report: "+reportPath;
+}catch(System.Exception e){report["error"]=e.Message;System.IO.File.WriteAllText(reportPath,report.ToString());throw;}

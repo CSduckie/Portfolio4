@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "checks": {
+    "same728Objects": true,
+    "geometryMaterialSlotsParentInverseScaleAndVisibilityUnchanged": true,
+    "onlySixLocalAssignments": true,
+    "exact86InheritedWorldChanges": true,
+    "remaining642StatesIdentical": true,
+    "flatTVDoorsRemainIdentical": true,
+    "sixAssignmentsMatchIndependentMatrices": true,
+    "all651StaticMeshesAnd2ProxiesMatchSnapshot": true,
+    "maximumErrorReportCorrect": true,
+    "sourceAndBackupHashesMatch": true,
+    "snapshotAndSceneUnchanged": true,
+    "frozenStaticFBXUnchanged": true,
+    "functionalHomeMismatchRecordedOnly": true,
+    "materialNodeDigestAssertionRecorded": true
+  },
+  "inputFilesSHA256": {
+    "Blender_QA.json": "b3e14188a5a13d51bd48aa1867aee830cae0c502dc5cc63b4ac354d08d34f9cb",
+    "All_StaticMeshBounds.json": "96e931434a143fb601a0b104d1294d61f2d94633d0c6b01364e0649ba3365f66",
+    "Before_SourceState.json": "7709f727566516b2758a6b74962fd2d8b14ad23131209fe169cc2e78f4cb30af",
+    "After_SourceState.json": "81fd5e58b8e2ccb9bdbbf36e4eb6ab8bb3b6b13cb57fb88fb3717645e23ce8a6",
+    "Reverse_Plan.json": "4573783c6519ae3d5918b9060c78f009c223be71f10ae168d3ec896b4cb70634"
+  },
+  "independentMatrixAuditSHA256": "f5e3e5ccfb34a6f5a8b4266619454e1395e84f06198943466a77cda8b235425f",
+  "sourceObjectCount": 728,
+  "meshGeometryHashesCompared": 675,
+  "localChanges": [
+    "ELDERLIFE_Storage_FamilyAlbums",
+    "ELDERLIFE_Storage_KeepsakeBox",
+    "Elder_Bookshelf",
+    "Elder_Preview_ProjectionBlock_Long",
+    "Elder_Preview_ProjectionBlock_Longer",
+    "Elder_Wheelchair_Root"
+  ],
+  "worldChangedCount": 86,
+  "identicalStateCount": 642,
+  "maximumBoundsErrorMetres": 4.810791015330551e-06,
+  "matrixEvidence": [
+    {
+      "sourceName": "Elder_Bookshelf",
+      "deltaAgreementError": 1.1920931797249068e-07,
+      "finalVsIndependentDeltaError": 5.160000409176746e-07,
+      "finalVsPlanError": 2.980232238769531e-07
+    },
+    {
+      "sourceName": "ELDERLIFE_Storage_FamilyAlbums",
+      "deltaAgreementError": 3.867610436358859e-07,
+      "finalVsIndependentDeltaError": 3.6001129100071694e-07,
+      "finalVsPlanError": 1.7881393432617188e-07
+    },
+    {
+      "sourceName": "ELDERLIFE_Storage_KeepsakeBox",
+      "deltaAgreementError": 3.7788259810156433e-07,
+      "finalVsIndependentDeltaError": 2.5939941350472395e-07,
+      "finalVsPlanError": 2.384185791015625e-07
+    },
+    {
+      "sourceName": "Elder_Wheelchair_Root",
+      "deltaAgreementError": 1.421910820198491e-07,
+      "finalVsIndependentDeltaError": 5.680370147587155e-07,
+      "finalVsPlanError": 1.7881393432617188e-07
+    },
+    {
+      "sourceName": "Elder_Preview_ProjectionBlock_Long",
+      "deltaAgreementError": 2.856254575078765e-07,
+      "finalVsIndependentDeltaError": 4.978179930503757e-07,
+      "finalVsPlanError": 1.1920928955078125e-07
+    },
+    {
+      "sourceName": "Elder_Preview_ProjectionBlock_Longer",
+      "deltaAgreementError": 2.856254575078765e-07,
+      "finalVsIndependentDeltaError": 4.978179930503757e-07,
+      "finalVsPlanError": 1.1920928955078125e-07
+    }
+  ],
+  "protectedFieldDifferences": [],
+  "boundsEvidenceDifferences": [],
+  "materialVerification": "Independent per-mesh geometry hashes include vertex data, face material indices and material slot names. Source-side application explicitly compared all material colors and node input values with digest af522800def74744486e08e2adb33957204ccd04c55f9ddc2463ed738fe82151. No live material queries in this audit.",
+  "customPropertiesLimit": "Before/after files record the IDPropertyGroup view string, not individual custom-property values; this audit does not independently attest their contents. Geometry, parent, parentInverse, scale and visibility use explicit values.",
+  "sourceSHA256After": "a22b786c1db5ff6da2a6f3248ba21a954340e378e28ae09bb00fb5ecf30c7f75",
+  "sourceSHA256Before": "ed02db069f204e95658c65c2422c88d1683c9571945e93a25183e9b90f482dca",
+  "liveAccess": false,
+  "assetsOrSourceModifiedByAudit": false
+}

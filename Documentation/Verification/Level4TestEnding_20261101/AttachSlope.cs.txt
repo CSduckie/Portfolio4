@@ -1,0 +1,9 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(UnityEditor.EditorApplication.isPlaying||scene.name!="Level4WallProjectionTestScene")throw new System.Exception("Wrong edit scene");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var v=s.side.GetComponent<MirrorOfLife.SideCharacterVisual>();
+var c=s.side.GetComponent<MirrorOfLife.ElderSlopeFootClearance>();
+if(c==null)c=s.side.gameObject.AddComponent<MirrorOfLife.ElderSlopeFootClearance>();
+c.characterVisual=v;c.motor=s.side;c.animator=v.animator;
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+return new{scene=scene.name,component=c.GetType().Name,animator=v.animator.name,root=v.facingRoot.name,sceneDirty=scene.isDirty};

@@ -1,0 +1,7 @@
+var scenes=new System.Collections.Generic.List<object>();
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)
+{
+    var sc=UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
+    scenes.Add(new{name=sc.name,path=sc.path,dirty=sc.isDirty,loaded=sc.isLoaded});
+}
+return new{active=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,playStart=UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene!=null?UnityEditor.AssetDatabase.GetAssetPath(UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene):"none",scenes=scenes,sessions=UnityEngine.Object.FindObjectsByType<MirrorOfLife.GameSession>(UnityEngine.FindObjectsSortMode.None).Select(s=>new{name=s.gameObject.scene.name,age=s.State!=null?s.State.Age.ToString():"none"}).ToArray()};

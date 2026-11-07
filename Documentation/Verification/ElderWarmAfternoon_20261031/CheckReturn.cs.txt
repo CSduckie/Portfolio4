@@ -1,0 +1,8 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var d=s.roomCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+var c=s.room.GetComponent<CharacterController>();
+var root=GameObject.Find("_Room3D/_WarmAfternoonLighting");
+if(s.State.Mode!=MirrorOfLife.WorldMode.Room||s.IsTransitioning||!s.roomCamera.enabled||d.renderPostProcessing||!d.renderShadows||root==null||root.GetComponentsInChildren<Light>().Length!=5)throw new System.InvalidOperationException("Room return lighting verification failed");
+var result=new{mode=s.State.Mode.ToString(),transitionComplete=!s.IsTransitioning,roomEnabled=s.roomCamera.enabled,post=d.renderPostProcessing,shadows=d.renderShadows,grounded=c.isGrounded,localLights=root.GetComponentsInChildren<Light>().Length};
+System.IO.File.WriteAllText("Documentation/Verification/ElderWarmAfternoon_20261031/Runtime_Return.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+return result;

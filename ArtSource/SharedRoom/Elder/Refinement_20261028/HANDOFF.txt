@@ -1,0 +1,58 @@
+Level04 老年房 / Refinement 2026-10-28 / Revision6
+
+交付：既有完整房间接续制作，未重建旧家具。独立Blender源与导出已完成；本包未操作Unity、Assets或场景，不能声称Unity运行验证。
+
+源：MirrorOfLife_ElderRoom_Refined.blend。
+导出：UnityExport/Models/ElderRoom_Static.fbx，以及保留原功能局部数据的BookAnnotations、InheritedBat_WalkingSupport独立FBX和*_Mesh.json。
+清单：UnityExport/Room_Layout.json、Materials.json、Furniture_Animations.json、Coordinate_Migration.json。
+预览：Previews/Elder_Overview.png、Elder_Reading.png、Elder_Wheelchair.png、Elder_Desk.png、Elder_ComputerDesk.png。
+
+本轮变更
+原738个对象全部保留，原网格、UV、modifier、材质数据逐项哈希不变。新增一个共同坐标父节点和四个针织毯节点，共743对象。
+保留用户后续明确指定的木摇椅（不恢复旧躺椅）、靠墙轮椅、加大白桌、电脑桌和单屏、带轮电脑椅、茶桌/茶具、收音机、照片、书架、窗帘和床边用品。
+在摇椅扶手轻搭一条低饱和绿灰色针织毯；有细条纹和短流苏，无新增交互或碰撞体，未改摇椅几何。
+所有旧木色和地板材质保留；没有套用本轮中年房的红木地面、双屏、PS5或满垃圾篓要求。
+原版仍在Elder/MirrorOfLife_ElderRoom.blend和Elder/UnityExport，SHA保护不变。template未写入。
+
+坐标与尺寸
+原老年房物理尺寸正确，但使用历史旋转坐标。本版用一次刚体D对齐template、Level01/02和现中年房，没有缩放家具或房间。
+Blender (x,y,z) -> (y-3.73675,-x-.45,z+.015)。
+Unity (x,y,z) -> (z-3.73675,y+.015,-x-.45)，旧世界旋转左乘yaw+90。
+新static FBX已含AssetRoot轴转换与Elder_CanonicalCoordinateRoot；外wrapper须identity，不得再次对新FBX应用D。
+净室内9.8175×12.2325×4.70925m；Unity X[-4.90875,4.90875],Z[-6.11625,6.11625]；地面Y=.015，屋顶底Y=4.72425。
+镜子root(4.66325,.015,-.45)，镜面中心(4.66325,2.015,-.45)，6.72×3.70m。旧root scale(1.4,1,1)和功能表面引用保持。Mirror_Surface不导出静态FBX。
+屋顶游戏默认显示、Blender视口隐藏；另保留Presentation_Cutaway查看层，源保存frame1。
+
+接入关键约定
+实际Level04保存场景可能仍是灰盒：不能直接把灰盒物品原位置乘D，当成新版绝对位置。须先核对当前编辑器与场景，再使用Room_Layout.json最终绝对target。
+所有原功能root/Body组件ID、Renderer引用、Collider尺寸、脚本、root比例与子localTRS必须保留。
+四个最终Unity root位置：
+ProjectionBlock_Long       (-4.207281,.875,-3.132642)
+ProjectionBlock_Longer     (-4.207281,.875,-1.582642)
+BookAnnotations            (-2.036750,.865,-5.400000)
+InheritedBat_WalkingSupport(-.986750,.410,-5.400000)
+原历史世界identity朝向对应新yaw90；若当前root已迁移，不可叠加旋转。
+两Move投影块的homePosition设为新绝对target。BookAnnotations和InheritedBat的homePosition原零值占位保持不变，绝不能对零值应用D。
+两Cube的Body局部(.8,.12,.45)尺寸、5m/6.25m、projectionScale、units、puzzleID保留；不新增proxy、不修改2D投影几何或关卡2D。
+批注书和棒球棍的两份normalized JSON、两份独立FBX与旧版本逐字节相同。normalized JSON已适配原Body局部比例，直接替换其Mesh/材质，不要再次缩放或D。
+保留批注书的四页线索、bat继承/装备、lighter/mouse继承与所有其他玩法。
+原Elder家具没有任何激活动画对象(0)，Furniture_Animations仍为空；未引入柜门新交互。现有父子局部关系保留，共同坐标父节点不会重复变换未来局部动作。
+
+出生与碰撞
+建议Explorer_Room位置(-.03675,.065,-4.30)，朝向随历史站位yaw+90；保留镜头局部眼高、控制参数和引用。
+原Floor collider保持身份，只调整到正确位置/顶高.015（若已正确则不重复改）；导入地板纯视觉，避免重复碰撞。
+导入原184个mesh碰撞声明；新毯子无碰撞。退役旧灰盒组件按Room_Layout.json既有retirement条目执行，不能关闭整个ElderSupplies/FloorMirror/PlacementPreview。
+家具仍避开镜前、中央与门口通路。可用具体standingRootUnity观察点检查E互动。
+
+核验
+QA/Geometry_QA.json：45/45通过。包含全部738原对象保持、旧文件哈希、fresh template75建筑/镜面几何与bounds一致、四个原功能物体射线优先命中、桌面完整支撑、保守30cm玩家半径通路、屋顶与floor、轮椅/摇椅触地及针织毯无穿模。
+QA/FBX_Import_QA.json：新进程实际重导入FBX通过。686节点（含AssetRoot），649mesh，最大世界bounds误差0.000003338m，所有导出路径、材质、碰撞声明一致。
+材质清单68项；静态manifest685节点（不含AssetRoot）。独立功能资产5文件与旧版byte-identical。
+Static FBX SHA256:81cdea4815cadb72efb2dd12d81e0123e6287ee460468e364081b793afa87a65。
+五张预览均为此版真实Blender渲染，已经目视检查；预览的临时切墙和灯光不写回模型。
+还需协调聊天在Unity验证实际导入、四物件E、四页线索、5m/6.25m投影、镜子进入/返回/推出、出生点/行走与继承。建模QA不等于Unity验收。
+
+可复现脚本
+01_refine_source.py：仅在旧revision5源上运行一次，新文件不存在才生成。使用真实parent inverse/local basis避免历史切面层26个隐藏节点过时world cache。所有原数据哈希保持。
+02_export_package.py：仅对新源生成新包，已有FBX时拒绝覆盖。03_verify_geometry.py：只读核验并最后打开template比较，不保存源。04_render_previews.py：只读渲染预览不保存源。05_verify_export.py：空场景重导入交付FBX核验。
+本交付已完成，无需重复构建。Working/为只读检查及运行日志，不是导入资产。

@@ -1,0 +1,87 @@
+[
+  {
+    "scene": "Assets/_MirrorOfLife/Scenes/Tests/Level1WallProjectionTestScene.unity",
+    "age": "Child",
+    "initial": [],
+    "tuning": "Assets/_MirrorOfLife/Data/Settings/GameTuning_Level01.asset",
+    "iris": {
+      "stageCloseSeconds": 0.55,
+      "stageBlackSeconds": 0.12,
+      "stageOpenSeconds": 0.7,
+      "prefab": true
+    },
+    "goals": [
+      {
+        "name": "SchoolNPC",
+        "type": "LevelGoal",
+        "data": "{\"session\":{\"instanceID\":89016},\"displayName\":\"School NPC\",\"interactionPoint\":{\"instanceID\":0},\"interactionRadius\":1.7999999523162842,\"ageMask\":1,\"itemId\":\"bubble_wand\",\"goalId\":\"child_level_01\",\"requiredSwitches\":[{\"instanceID\":88540},{\"instanceID\":88538}],\"advanceToStudent\":true,\"growthNodeId\":\"child_level_01_complete\",\"nextSceneName\":\"Level02\"}"
+      }
+    ]
+  },
+  {
+    "scene": "Assets/_MirrorOfLife/Scenes/Tests/Level2WallProjectionTestScene.unity",
+    "age": "Student",
+    "initial": [],
+    "tuning": "Assets/_MirrorOfLife/Data/Level02/GameTuning_Level02.asset",
+    "iris": {
+      "stageCloseSeconds": 0.55,
+      "stageBlackSeconds": 0.12,
+      "stageOpenSeconds": 0.7,
+      "prefab": true
+    },
+    "goals": [
+      {
+        "name": "WorkArrival",
+        "type": "StudentLevelGoal",
+        "data": "{\"session\":{\"instanceID\":112050},\"displayName\":\"Start work / Return game console\",\"interactionPoint\":{\"instanceID\":110072},\"interactionRadius\":2.0,\"ageMask\":2,\"itemId\":\"game_console\",\"goalId\":\"student_level_02\",\"requiredSwitches\":[],\"advanceToAdult\":true,\"growthNodeId\":\"student_level_02_complete\",\"adultSpawn\":{\"instanceID\":110346},\"nextSceneName\":\"Level03\",\"requiredInventoryIds\":[\"baseball_bat\",\"lighter\",\"suitcase\"]}"
+      }
+    ]
+  },
+  {
+    "scene": "Assets/_MirrorOfLife/Scenes/Tests/Level3WallProjectionTestScene.unity",
+    "age": "Adult",
+    "initial": [
+      "game_console",
+      "baseball_bat",
+      "lighter",
+      "suitcase"
+    ],
+    "tuning": "Assets/_MirrorOfLife/Data/Level03/GameTuning_Level03.asset",
+    "iris": {
+      "stageCloseSeconds": 0.55,
+      "stageBlackSeconds": 0.12,
+      "stageOpenSeconds": 0.7,
+      "prefab": true
+    },
+    "goals": [
+      {
+        "name": "AdultArrival",
+        "type": "AdultLevelGoal",
+        "data": "{\"session\":{\"instanceID\":148026},\"displayName\":\"Complete the adult stage\",\"interactionPoint\":{\"instanceID\":146354},\"interactionRadius\":2.0,\"ageMask\":4,\"goalId\":\"adult_level_03\",\"boss\":{\"instanceID\":145200},\"requiredPuzzleIds\":[\"adult_boss_fire\"],\"advanceToElder\":true,\"growthNodeId\":\"adult_level_03_complete\",\"elderSpawn\":{\"instanceID\":146718},\"nextSceneName\":\"Level04\",\"requiredInventoryIds\":[\"baseball_bat\",\"lighter\",\"mouse\"]}"
+      }
+    ]
+  },
+  {
+    "scene": "Assets/_MirrorOfLife/Scenes/Tests/Level4WallProjectionTestScene.unity",
+    "age": "Elder",
+    "initial": [
+      "baseball_bat",
+      "lighter",
+      "mouse"
+    ],
+    "tuning": "Assets/_MirrorOfLife/Data/Level04/GameTuning_Level04.asset",
+    "iris": {
+      "stageCloseSeconds": 0.55,
+      "stageBlackSeconds": 0.12,
+      "stageOpenSeconds": 0.7,
+      "prefab": true
+    },
+    "goals": [
+      {
+        "name": "Memorial_Gravestone",
+        "type": "ElderMemorialEnding",
+        "data": "{\"session\":{\"instanceID\":197404},\"displayName\":\"回望一生\",\"interactionPoint\":{\"instanceID\":-94750},\"interactionRadius\":1.600000023841858,\"ageMask\":8,\"goalId\":\"elder_level_04\",\"requiredPuzzleIds\":[\"elder_lighter_handover\",\"elder_book_clue\"],\"fadeToBlackSeconds\":1.7999999523162842,\"blackHoldSeconds\":0.3499999940395355,\"textFadeSeconds\":1.2000000476837159,\"chineseMessage\":\"你度过了一生。\",\"englishMessage\":\"You lived a life.\",\"font\":{\"instanceID\":0},\"fontSize\":44}"
+      }
+    ]
+  }
+]

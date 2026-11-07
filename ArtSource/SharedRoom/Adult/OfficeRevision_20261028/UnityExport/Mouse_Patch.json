@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "baseRoomRevision": 8,
+  "patch": "mouse-reference-v2-20261027",
+  "model": "Models/Pickup_mouse.fbx",
+  "sourceBlend": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\MouseReference_20261027\\MirrorOfLife_Adult_MouseReference.blend",
+  "pickupInterface": {
+    "itemId": "mouse",
+    "rootPath": "_Room3D/AdultSupplies/MousePickup",
+    "sourceObject": "Adult_Pickup_mouse",
+    "sourceRoot": "AssetRoot",
+    "model": "Models/Pickup_mouse.fbx",
+    "localBoundsUnity": {
+      "minimumUnity": {
+        "x": -0.14499986171722412,
+        "y": -0.07999999821186066,
+        "z": -0.0899999812245369
+      },
+      "maximumUnity": {
+        "x": 0.1450001299381256,
+        "y": 0.025999965146183968,
+        "z": 0.09000002592802048
+      },
+      "centerUnity": {
+        "x": 1.341104507446289e-07,
+        "y": -0.027000016532838345,
+        "z": 2.2351741790771484e-08
+      },
+      "sizeUnity": {
+        "x": 0.28999999165534973,
+        "y": 0.10599996335804462,
+        "z": 0.18000000715255737
+      }
+    },
+    "positionUnity": {
+      "x": 1.8532497882843018,
+      "y": 1.0549999475479126,
+      "z": 5.065000534057617
+    },
+    "rotationUnity": {
+      "x": 0.0,
+      "y": 0.7071066498756409,
+      "z": 0.0,
+      "w": 0.70710688829422
+    },
+    "scaleUnity": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+    },
+    "yawDegreesUnity": 89.99998884409983,
+    "worldMatrixBlender": [
+      [
+        7.549790126404332e-08,
+        1.0,
+        0.0,
+        1.8532497882843018
+      ],
+      [
+        -1.0,
+        7.549790126404332e-08,
+        0.0,
+        5.065000534057617
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0549999475479126
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "unchangedInterface": true,
+  "localBoundsUnity": {
+    "minimumUnity": {
+      "x": -0.14499986171722412,
+      "y": -0.07999999821186066,
+      "z": -0.0899999812245369
+    },
+    "maximumUnity": {
+      "x": 0.1450001299381256,
+      "y": 0.025999965146183968,
+      "z": 0.09000002592802048
+    },
+    "centerUnity": {
+      "x": 1.341104507446289e-07,
+      "y": -0.027000016532838345,
+      "z": 2.2351741790771484e-08
+    },
+    "sizeUnity": {
+      "x": 0.28999999165534973,
+      "y": 0.10599996335804462,
+      "z": 0.18000000715255737
+    }
+  },
+  "changedObjects": [
+    "Adult_Mouse_Button_0",
+    "Adult_Mouse_Button_1",
+    "Adult_Mouse_PalmShell"
+  ],
+  "rendererMaterials": [
+    {
+      "sourceName": "Adult_Mouse_Base",
+      "exportPath": "AssetRoot/Adult_Mouse_Base.001",
+      "materialSlots": [
+        "ADULT_Dark"
+      ]
+    },
+    {
+      "sourceName": "Adult_Mouse_Button_0",
+      "exportPath": "AssetRoot/Adult_Mouse_Button_0.001",
+      "materialSlots": [
+        "ADULT_Ceiling"
+      ]
+    },
+    {
+      "sourceName": "Adult_Mouse_Button_1",
+      "exportPath": "AssetRoot/Adult_Mouse_Button_1.001",
+      "materialSlots": [
+        "ADULT_Ceiling"
+      ]
+    },
+    {
+      "sourceName": "Adult_Mouse_PalmShell",
+      "exportPath": "AssetRoot/Adult_Mouse_PalmShell.001",
+      "materialSlots": [
+        "ADULT_Paper",
+        "ADULT_Graphite"
+      ]
+    },
+    {
+      "sourceName": "Adult_Mouse_Scroll",
+      "exportPath": "AssetRoot/Adult_Mouse_Scroll.001",
+      "materialSlots": [
+        "ADULT_Graphite"
+      ]
+    }
+  ],
+  "materialsPolicy": "Retain current rev8 Adult-scoped material references by NAME. Four materials unchanged from rev8; do not assign by global palette index.",
+  "staticRoomPolicy": "AdultRoom_Static.fbx excludes the mouse pickup branch; only replace its independent Pickup_mouse visual. The full-room Blender source contains this same corrected branch, not another duplicate.",
+  "integrationPolicy": "Replace model visual in the existing mouse asset/prefab retaining asset meta/GUID, source hierarchy and all existing functional root/Collider/LabInteractable and homePosition. Do not re-run room import or canonical migration. No scale or placement changes.",
+  "sha256": "1ca2d7a3c42c7714c6c1f43c58cb4f45e6fdbc36a52c819875f40e6c1c80c5c9"
+}

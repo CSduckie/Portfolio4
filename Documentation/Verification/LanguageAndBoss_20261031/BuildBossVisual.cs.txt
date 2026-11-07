@@ -1,0 +1,31 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level03"||scene.isDirty)throw new System.Exception("Clean Level03 required");
+System.IO.File.Copy(scene.path,"E:/Portfolio4/Documentation/Verification/LanguageAndBoss_20261031/Level03.Before.unity.txt",true);
+var boss=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();
+var old=boss.transform.Find("BossBody").GetComponent<MeshRenderer>();
+var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Synty/PolygonOffice/Prefabs/Characters/SM_Chr_Boss_Male_01.prefab");
+var instance=(GameObject)PrefabUtility.InstantiatePrefab(source);
+PrefabUtility.UnpackPrefabInstance(instance,PrefabUnpackMode.Completely,InteractionMode.AutomatedAction);
+instance.name="BossAnimatedVisual";
+foreach(var skin in instance.GetComponentsInChildren<SkinnedMeshRenderer>(true))if(!skin.gameObject.activeSelf)UnityEngine.Object.DestroyImmediate(skin.gameObject);
+foreach(var t in instance.GetComponentsInChildren<Transform>(true))t.gameObject.layer=old.gameObject.layer;
+foreach(var c in instance.GetComponentsInChildren<Collider>(true))UnityEngine.Object.DestroyImmediate(c);
+foreach(var r in instance.GetComponentsInChildren<Renderer>(true)){r.sharedMaterials=old.sharedMaterials;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;}
+var renderer=instance.GetComponentInChildren<SkinnedMeshRenderer>();
+instance.transform.localScale=Vector3.one*(1.28f/renderer.bounds.size.y);
+instance.transform.rotation=Quaternion.Euler(0,-90,0);
+instance.transform.position=boss.transform.position;
+instance.transform.position+=Vector3.up*(boss.transform.position.y-renderer.bounds.min.y);
+instance.transform.SetParent(boss.transform,true);
+var animator=instance.GetComponentInChildren<Animator>();animator.applyRootMotion=false;animator.runtimeAnimatorController=null;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+renderer.updateWhenOffscreen=true;
+string folder="Assets/_MirrorOfLife/Prefabs/Characters/Level03";
+System.IO.Directory.CreateDirectory(folder);AssetDatabase.Refresh();
+var prefab=PrefabUtility.SaveAsPrefabAssetAndConnect(instance,folder+"/PF_AdultBossVisual.prefab",InteractionMode.AutomatedAction);
+old.enabled=false;
+// Keep the established depth lane, but give the walk enough room to read on screen.
+boss.stepAsidePoint.position=new Vector3(boss.transform.position.x+2.2f,boss.transform.position.y,boss.stepAsidePoint.position.z);
+EditorUtility.SetDirty(boss);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
+return new{prefab=AssetDatabase.GetAssetPath(prefab),height=renderer.bounds.size.y,human=animator.isHuman,feet=renderer.bounds.min.y,sceneSaved=true};
+

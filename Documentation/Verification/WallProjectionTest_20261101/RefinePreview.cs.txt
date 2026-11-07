@@ -1,0 +1,6 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var monitor = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.MirrorFeedMonitor>();
+var wall = monitor.transform.parent;
+wall.position = new UnityEngine.Vector3(4.79f,wall.position.y,wall.position.z);
+s.room.AdoptViewPose(new UnityEngine.Vector3(-.35f,1.75f,-5.65f),UnityEngine.Quaternion.Euler(0,49f,0));
+return new {texture=new[]{s.mirrorCamera.targetTexture.width,s.mirrorCamera.targetTexture.height}, walls=s.gameObject.scene.GetRootGameObjects().Where(g=>g.name=="_Room3D").SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Renderer>(true)).Where(r=>r.name.Contains("Dado") && r.bounds.center.x>4f).Select(r=>new{name=r.name,bounds=r.bounds.ToString()}).ToArray(),wall=wall.position.ToString()};

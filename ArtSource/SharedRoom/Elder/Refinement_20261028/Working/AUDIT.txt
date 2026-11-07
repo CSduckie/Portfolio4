@@ -1,0 +1,26 @@
+Level04 current-version audit (2026-10-28)
+Read-only inspection of Elder/MirrorOfLife_ElderRoom.blend; no source or Assets changes.
+
+Current saved scene MOL_ElderBedroom, revision5, 738 objects.
+Existing complete features: traditional wooden rocking chair with curved runners, wall-parked wheelchair, 20%-enlarged white projection desk, separate single-monitor computer corner with caster chair, bedside clock, tea cup/pot/table, radio, family photo, bookcase, desk lamp, curtains, rug, bed, four functional object previews.
+
+Room geometry has the correct physical dimensions but still uses historical rotated coordinates:
+current interior X[-6.56625,5.66625], depth[-1.172,8.6455], floor0, ceiling4.70925.
+Required canonical template/Level01/02: X[-4.90875,4.90875], depth[-6.11625,6.11625], floor.015, ceiling4.72425.
+Apply a single rigid room delta, no scale:
+Blender(x,y,z) -> (y-3.73675,-x-.45,z+.015).
+Unity(x,y,z) -> (z-3.73675,y+.015,-x-.45).
+This is exactly the Adult canonical-coordinate migration applied on2026-10-24.
+Mirror transforms from(0,2,8.4) to(4.66325,2.015,-.45) in Unity, retains6.72x3.70.
+
+Keep existing furniture, materials and functional inner meshes. New single coordinate parent should preserve local animation/basis. Propagate migration to four functional root world positions/rotations and home policy (only when Unity later integrates), standing points, floor collider, mirror, spawn, camera root alignment. Do not transform 2D world. Normalized Body meshes remain identical because their local frame is unchanged.
+
+Current source tabletop and furniture bounds (Blender XYZ):
+Desk_Main white top3.03072x1.18790,height.80; keep.
+Elder_ComputerDesk_TopX[-6.464999,-5.664999],Y[6.290000,8.540001],top.780000; same old Adult corner. Canonical transformed corner becomes(4.80325,6.015) in plan.
+Rockingchair boundsX[3.848,4.852],Y[6.375,7.925],Z[0,1.199897]; keep.
+WheelchairboundsX[-6.448539,-5.140160],Y[2.906,3.894],Z[0,1.096714]; keep wall gap. Canonical wallparking transforms together with room, retains118mmgap.
+
+Do not reintroduce recliner: explicit later user replacement is rockingchair. Do not copy Adult's new Ldesk,dualmonitors,PS5,fulltrash requirements.
+
+Potential limited visual refinement after root approval: restrained richer warm oak/wood palette matching user style reference and a folded throw on existing rockingchair; avoid moving good furniture. Preview lighting can be softened/warmed without exporting lights.

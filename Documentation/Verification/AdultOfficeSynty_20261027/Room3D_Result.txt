@@ -1,0 +1,53 @@
+Level03 中年3D房间：rev8接入与实测证据汇总
+日期：2026-10-27。本文仅核对已有文件证据，未操作Unity/Blender或修改Assets。
+
+当前方向与尺寸
+按用户最新要求，3D继续使用我们制作的Blender房间模型；Synty素材用于2D。
+房间沿用Templet建筑尺度，未为美术风格再次缩放：室内宽9.8175m、深12.2325m、
+净高4.70925m，地板Y=.015、天花底Y=4.72425；功能镜面6.72×3.70m。
+正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity。
+3D源：ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/MirrorOfLife_Adult_Viewfinder.blend。
+已安装布局revision=8；布局继续保持rev7的床朝向、白桌、五功能物体与canonical坐标。
+
+模型和资产核对
+源独立审计DeskAudit_Rev8_Export_QA.json：32/32通过；保留原942静态路径，新增
+一个无碰撞桌垫，当前943静态节点、913网格、90静态MeshCollider、67份Adult独立材质。
+4动件另有49网格/12MeshCollider；3拾取视觉分别mouse5、suitcase1、documents14网格。
+本次只读重新计算已安装8FBX+3JSON SHA256，与已签RoomIntegration_Receipt全部一致。
+九个原预制体原位更新并保留GUID；4控制器/16生成动画资源保留，未运行旧整房builder。
+原五功能根、交互/物理组件与Notebook保护证据见ProtectionAudit与几何报告；两本书
+均保留六槽材质、原局部网格、Islands localX=-.222和无Renderer的Cube投影proxy。
+几何实测最大边界误差约0.000006525m，四动件wrapper/home均为canonical位置。
+Unity重排了床与木地板的导入材质槽：保留Unity网格实际槽序，按材质名校验；
+床5槽另做语义/三角与边界验收通过（约0.000002054m误差），没有按Blender数组序误换色。
+
+最新真实输入验收
+证据：Play/AdultOffice_20261027_211600_195.json。
+结果Completed，47/47步骤完成；0丢弃、0恢复、0报错、0重生，约272.83秒。
+使用合成键鼠经Game View和生产输入路径；报告记录未传送、未发放库存、未直接调用
+门交互API、未手动Physics Tick；仅辅助朝向瞄准。测试后输入路由恢复，临时设备已移除。
+10次真实first-hit交互射线通过，6组家具端点断言、3组拾取隐藏/库存唯一断言通过。
+覆盖：档案柜左门E同时开双门、右门E同时关双门；上下抽屉分别开关且互不误联动；
+实际步行到达鼠标、资料、行李箱并E拾取，验证物品可视/碰撞消失与实体箱采集标记；
+步行到镜前E进入2D，Tab回房间并落地，最后为Adult/Room、无手持/摆放/转场。
+最终返回位置约(.85978,.095,-.45)，由正式镜头返回交接产生；不是手工传送。
+报告SHA256：6d146eee8458d020d1c214973ecfe9f06e5ef4bb0d598e61c84afe4de3b91981。
+
+证据边界
+本47步是房间交互和镜子往返定向实测，不宣称整条2D关卡通关或47项独立测试。
+此前8项PlayMode路线/检查点测试全部通过，属于单独证据；Synty替换后的2D视觉还需
+主任务独立验收。此前22步中止报告仅补充两本书E拿起/C返回证据，不能视作完整通过。
+书本最终摆放收镜、平台发布、退出弹出全链路未包含在本47步内；性能/所有镜头帧的
+主观视觉也不由这些状态断言证明。
+原ProtectionAudit涉及旧版2D美术的11个实例位移待处理条目，不能据其宣称当前整个
+磁盘场景最终验收。本汇总只确认3D受控资产和上述实测证据；2D最终保存由主任务负责。
+
+主要证据路径（均相对E:/Portfolio4）
+ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/QA/DeskAudit_Rev8_Export_QA.json
+Documentation/Verification/AdultOfficeArt_20261027/RoomIntegration_Receipt.json
+Documentation/Verification/AdultOfficeArt_20261027/RoomIntegration_PrefabReceipt.json
+Documentation/Verification/AdultOfficeArt_20261027/RoomIntegration_ActiveGeometry.json
+Documentation/Verification/AdultOfficeArt_20261027/BedMaterialSemanticQA.json
+Documentation/Verification/AdultOfficeArt_20261027/ProtectionAudit.json
+Documentation/Verification/AdultOfficeArt_20261027/Route_PlayMode_Results.json
+Documentation/Verification/AdultOfficeSynty_20261027/Play/AdultOffice_20261027_211600_195.json

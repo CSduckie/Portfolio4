@@ -186,7 +186,7 @@ namespace MirrorOfLife.Editor
             var skin = root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(r => r.enabled && r.gameObject.activeInHierarchy);
             var cc = motor.GetComponent<CharacterController>();
             Vector3 parentScale = motor.transform.lossyScale;
-            float modelScale = cc.height * Mathf.Abs(parentScale.y) / skin.sharedMesh.bounds.size.y;
+            float modelScale = driver.visualHeight / skin.sharedMesh.bounds.size.y;
             root.localPosition = new Vector3(cc.center.x, cc.center.y - cc.height * .5f, cc.center.z);
             root.localRotation = Quaternion.Euler(0, 90, 0);
             root.localScale = new Vector3(modelScale / Mathf.Abs(parentScale.x), modelScale / Mathf.Abs(parentScale.y), modelScale / Mathf.Abs(parentScale.z));

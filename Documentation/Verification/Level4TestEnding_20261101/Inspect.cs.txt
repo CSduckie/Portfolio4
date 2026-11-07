@@ -1,0 +1,7 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level4WallProjectionTestScene"||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Level4 test edit mode required.");
+var roots=scene.GetRootGameObjects();
+var s=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var interactions=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.SideInteractable>(true)).Where(i=>i.gameObject.activeInHierarchy).ToArray();
+var stage=roots.Single(g=>g.name=="_MirrorWorld");
+return new{scene=scene.name,dirty=scene.isDirty,side=new{name=s.side.name,pos=s.side.transform.position.ToString(),scale=s.side.transform.lossyScale.ToString(),components=s.side.GetComponents<UnityEngine.Component>().Select(c=>c.GetType().Name).ToArray(),children=s.side.GetComponentsInChildren<UnityEngine.Renderer>(true).Select(r=>new{name=r.name,enabled=r.enabled,bounds=r.bounds.ToString()}).ToArray()},interactions=interactions.Select(i=>new{name=i.name,type=i.GetType().Name,pos=i.transform.position.ToString(),scale=i.transform.lossyScale.ToString()}).ToArray(),worldGroups=stage.GetComponentsInChildren<UnityEngine.Transform>(true).Where(t=>t.parent==stage.transform||t.name.ToLowerInvariant().Contains("slope")||t.name.ToLowerInvariant().Contains("ramp")||t.name.ToLowerInvariant().Contains("gate")||t.name.ToLowerInvariant().Contains("goal")).Select(t=>new{name=t.name,parent=t.parent.name,pos=t.position.ToString(),active=t.gameObject.activeInHierarchy}).ToArray()};

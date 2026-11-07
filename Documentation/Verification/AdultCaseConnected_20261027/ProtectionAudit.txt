@@ -1,0 +1,12 @@
+Connected 公文箱增量保护审核：PASS
+
+原 13698 条记录：两视觉树原 84 条按回执替换为 104 条；树外 13614 条严格核对，仅原 AdultSuitcasePickup 的精确新绑定/偏移字段与 BossBody 授权显示尺寸变化。未豁免整个组件。
+所有原 Collider（222 个）、相机、门、路线、其他机关和房间物件保持；除两视觉树及 BossBody 外，全部 local/world poses 保持。
+BossBody 仅按 BossStandingRefinement.json 调整 local Y/scale，目标可见高度 1.28m，脚底仍 0.8m；没有修改其玩法根或 Collider。
+新箱闭合外观仅 maxX 缩小 6.355mm，其余五个面变化均 <0.1mm，实际 bounds 完全位于原功能 BoxCollider 内。两视觉树无新 Collider/MonoBehaviour。
+2008 个原依赖仅 3 个明确 Runtime 文件换为固定 SHA；旧 LongEdge 模型/预制体及 meta 虽退出场景依赖仍完整保留，62 个旧模型/材质/预制体守卫磁盘 SHA 全通过。新增依赖仅独立 Connected FBX/两 prefab 及 meta 共 6 文件。
+三项新拉杆真实输入测试全部通过；联合 14 项首跑 13 通过，唯一旧取证路径失败项修复 helper 后单项通过，按最新结果合并为 14 个独立用例全部通过。保留首跑失败 XML，不掩盖原结果。
+冻结接入快照时间：2026-10-28T03:45:01.8292090Z，当时 clean 已保存；SHA256：e4041281f25e30ab1440cd925972bffc74ab1a51026dcd2476e93d08530177c1
+此 PASS 仅针对 Core_Before → Core_After；不要求其仍等于当前磁盘。其后的装饰编辑单独列在 AfterToFinalDecorativeChanges.json/txt，不回滚或豁免任何前段变化。
+本审核仅离线读取并写 Documentation，未操作 Unity/Assets；不声称连续通关。
+失败项：无

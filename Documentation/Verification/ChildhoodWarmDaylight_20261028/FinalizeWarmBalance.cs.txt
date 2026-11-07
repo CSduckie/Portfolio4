@@ -1,0 +1,19 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="Level1TestScene"||UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Wrong scene");
+RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
+RenderSettings.ambientSkyColor=new Color(.55f,.61f,.65f);
+RenderSettings.ambientEquatorColor=new Color(.114f,.125f,.133f);
+RenderSettings.ambientGroundColor=new Color(.047f,.043f,.035f);
+var rig=GameObject.Find("_Room3D/_DaylightLighting");
+foreach(var l in rig.GetComponentsInChildren<Light>(true)){
+ UnityEditor.Undo.RecordObject(l,"Final childhood warm balance");
+ if(l.name=="WarmBounce_WindowSide"){l.color=new Color(.92f,.96f,1f);l.intensity=1.15f;}
+ if(l.name=="WarmBounce_DoorSide"){l.color=new Color(1f,.9f,.73f);l.intensity=1.15f;}
+ if(l.name=="SunBounce_FloorToCeiling"){l.intensity=6f;}
+ UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(l);
+}
+var profile=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>("Assets/_MirrorOfLife/Data/Lighting/VP_ChildhoodWarmDaylight.asset");
+UnityEngine.Rendering.Universal.WhiteBalance wb;if(profile.TryGet(out wb)){wb.temperature.Override(25f);wb.tint.Override(2f);UnityEditor.EditorUtility.SetDirty(wb);}
+UnityEngine.Rendering.Universal.ColorAdjustments ca;if(profile.TryGet(out ca)){ca.contrast.Override(18f);ca.postExposure.Override(.25f);ca.saturation.Override(8f);UnityEditor.EditorUtility.SetDirty(ca);}
+UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+var volume=rig.GetComponentInChildren<UnityEngine.Rendering.Volume>(true);
+return new{restoredGlobalAmbient=true,profile=UnityEditor.AssetDatabase.GetAssetPath(volume.sharedProfile),instantiatedProfile=volume.HasInstantiatedProfile()};

@@ -105,18 +105,10 @@ namespace MirrorOfLife.Tests
             Assert.IsFalse(pickup.GetComponent<Collider>().enabled);
             session.CompleteTransition(WorldMode.Side);
         }
-        private AdultWorkSuitcase CollectAndPackSingleSuitcase()
+        private IEnumerator CollectAndPackSingleSuitcase()
         {
-            session.CompleteTransition(WorldMode.Room);
-            var pickup = Object.FindFirstObjectByType<AdultSuitcasePickup>();
-            Assert.IsNotNull(pickup, "The adult suitcase must have a physical room pickup.");
-            var prop = pickup.GetComponent<LabInteractable>();
-            Assert.IsNotNull(prop); Assert.IsTrue(prop.GetComponent<Collider>().enabled);
-            Assert.IsTrue(prop.Interact(session.checkpoints.interactor));
-            Assert.IsTrue(pickup.IsCollected); Assert.IsTrue(session.adultSuitcase.IsCollected);
-            Assert.IsFalse(prop.GetComponent<Collider>().enabled);
-            AcquireRoomItem("work_documents");
-            return session.adultSuitcase.inventorySuitcase;
+            yield return AdultSuitcaseTestFlow.CollectAndPack(session);
+            session.CompleteTransition(WorldMode.Side);
         }
         private AdultWorkSuitcase PlaceSingleSuitcaseOn(WeightedPressurePlate plate, float floor)
         {
@@ -204,7 +196,7 @@ namespace MirrorOfLife.Tests
 
         [UnityTest] public IEnumerator OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors()
         {
-            BreakSceneGlass(); var single = CollectAndPackSingleSuitcase();
+            BreakSceneGlass(); yield return CollectAndPackSingleSuitcase(); var single = session.adultSuitcase.inventorySuitcase;
             foreach (string id in new[] { "A", "B", "C", "D", "E" })
             {
                 var plate = Named<WeightedPressurePlate>("Pressure_" + id);
@@ -212,8 +204,24 @@ namespace MirrorOfLife.Tests
                 Assert.AreSame(single, PlaceSingleSuitcaseOn(plate, floor));
                 Assert.IsFalse(session.adultSuitcase.TryDeploy(), "A deployed case cannot create another case.");
                 yield return null; // Confirmation owns its input frame before Jay may jump.
+                yield return AdultDoorTestFlow.WaitOpen(plate.doors[0]);
                 Assert.IsTrue(session.side.TryJump(), "Cannot start crossing gate " + id);
-                float exitX = plate.doors[0].transform.position.x + .6f;
+                float exitX = AdultDoorTestFlow.SafeExitX(plate.doors[0], session.side.GetComponent<CharacterController>());
+                float expectedFloor = floor;
+                if (id == "D")
+                {
+                    // The complete hinged-leaf clearance extends beyond D's original 3.7m
+                    // shelf onto the existing first descent step. Keep the placement floor
+                    // at 3.7m and verify the actual authored supporting surface at this exit.
+                    var step = GameObject.Find("_MirrorWorld/Level03_Adult/03_SectionConnection/Descent_01");
+                    Assert.IsNotNull(step, "D's safe exit must use the original Descent_01 platform.");
+                    var support = step.GetComponent<BoxCollider>(); Assert.IsNotNull(support);
+                    Assert.IsTrue(support.enabled && support.gameObject.activeInHierarchy);
+                    Bounds supportBounds = support.bounds;
+                    Assert.That(exitX, Is.InRange(supportBounds.min.x, supportBounds.max.x),
+                        "D's hinge-clear exit must remain inside the original first descent step.");
+                    expectedFloor = supportBounds.max.y;
+                }
                 Walk(exitX, 450);
                 // A short door segment can reach its X target before the jump lands.
                 // Finish its real vertical movement without relocating the actor.
@@ -223,10 +231,11 @@ namespace MirrorOfLife.Tests
                 Assert.AreEqual(respawns, session.checkpoints.RespawnCount, landing + " respawned.");
                 Assert.IsTrue(session.side.Grounded, landing + " did not land within two simulated seconds.");
                 Assert.AreEqual(exitX, session.side.transform.position.x, .12f, landing + " left the exit column.");
-                Assert.AreEqual(floor, session.side.transform.position.y, .16f, landing + " has the wrong supporting floor.");
+                Assert.AreEqual(expectedFloor, session.side.transform.position.y, .16f, landing + " has the wrong supporting floor.");
                 Assert.IsTrue(session.adultSuitcase.TryRecall(), "V must bring the same case to the next gate.");
                 plate.Evaluate();
                 Assert.IsFalse(plate.IsPressed); Assert.IsFalse(plate.doors[0].IsOpen);
+                yield return AdultDoorTestFlow.WaitClosed(plate.doors[0]);
                 Assert.IsFalse(single.gameObject.activeInHierarchy); Assert.IsFalse(single.weight.ContributesWeight);
                 Assert.IsFalse(session.adultSuitcase.TryRecall(), "Repeated recall must not add another inventory copy.");
                 Assert.AreEqual(1, Object.FindObjectsByType<AdultWorkSuitcase>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length);
@@ -238,8 +247,9 @@ namespace MirrorOfLife.Tests
 
         [UnityTest] public IEnumerator ArchLuggageGalleryStepAndSectionDescentHaveRealPlayerClearance()
         {
-            BreakSceneGlass(); CollectAndPackSingleSuitcase();
+            BreakSceneGlass(); yield return CollectAndPackSingleSuitcase();
             PlaceSingleSuitcaseOn(Named<WeightedPressurePlate>("Pressure_B"), 0f);
+            yield return AdultDoorTestFlow.WaitOpen(Named<WeightedPressurePlate>("Pressure_B").doors[0]);
             yield return null;
             Settle(StartX + 28.2f, 0f);
             Assert.IsTrue(session.side.TryJump());

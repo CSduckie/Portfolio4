@@ -128,7 +128,7 @@ namespace MirrorOfLife.Tests
             var goal = Object.FindFirstObjectByType<StudentLevelGoal>();
             Assert.AreEqual("Level03", goal.nextSceneName);
             session.side.Teleport(goal.InteractionPosition + Vector3.left * 1.2f + Vector3.down * .8f);
-            Assert.IsTrue(goal.TryInteract(session));
+            Assert.IsTrue(goal.TryInteract(session), "The student exit must accept the inherited inventory: " + session.Message);
             float deadline = Time.realtimeSinceStartup + 15;
             while (SceneManager.GetActiveScene().name != "Level03" && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.AreEqual("Level03", SceneManager.GetActiveScene().name); yield return null;
@@ -143,12 +143,39 @@ namespace MirrorOfLife.Tests
             Assert.AreEqual(ItemStatus.Delivered, session.State.Item("game_console"));
             Assert.IsFalse(hud.IsDisplaying("game_console"));
             Assert.IsFalse(session.State.Acquire("student_weight_1"));
+            Assert.IsNotNull(session.adultSuitcase);
+            Assert.IsTrue(session.adultSuitcase.RequiresRoomPacking, "The saved adult level uses the physical packing workflow.");
+            Assert.IsTrue(session.State.CanUse("suitcase"), "The inherited identity is retained across the scene handoff.");
+            Assert.IsFalse(session.adultSuitcase.IsCollected);
+            Assert.IsFalse(hud.IsDisplaying("suitcase"), "An inherited case stays hidden until its room packing animation completes.");
+            Assert.IsFalse(session.adultSuitcase.TryDeploy(), "Inherited ownership must not bypass room packing.");
             var boss = Object.FindFirstObjectByType<AdultBossInteraction>();
             session.side.Teleport(boss.InteractionPosition + Vector3.left * 1.2f + Vector3.down * .8f);
-            Assert.IsTrue(boss.TryInteract(session)); hud.Refresh();
+            Assert.IsTrue(boss.TryInteract(session), "The inherited lighter must satisfy the boss interaction: " + session.Message); hud.Refresh();
             Assert.AreEqual(ItemStatus.Owned, session.State.Item("lighter")); Assert.IsTrue(hud.IsDisplaying("lighter"));
             Assert.IsFalse(session.State.Acquire("lighter")); Assert.AreEqual("×3", hud.QuantityText("student_weight"));
-            Assert.IsTrue(hud.IsDisplaying("baseball_bat")); Assert.IsTrue(hud.IsDisplaying("suitcase"));
+            Assert.IsTrue(hud.IsDisplaying("baseball_bat"));
+            Assert.IsFalse(hud.IsDisplaying("suitcase"), "The boss interaction must not implicitly pack the suitcase.");
+
+            // Exercise the existing room workflow before expecting the new adult case slot.
+            // These helpers use production pickup, floor placement, animation and commit APIs.
+            yield return AdultSuitcaseTestFlow.OpenRoomCase(session);
+            hud.Refresh();
+            Assert.IsFalse(hud.IsDisplaying("suitcase"), "Opening the empty case is not enough to add it to the HUD.");
+            var documents = Object.FindObjectsByType<LabInteractable>(FindObjectsSortMode.None).Single(value =>
+                value.kind == InteractionKind.Acquire && value.itemId == "work_documents");
+            Assert.IsTrue(documents.Interact(session.checkpoints.interactor), "Collect the real room documents before packing.");
+            hud.Refresh();
+            Assert.IsTrue(hud.IsDisplaying("work_documents"), "Unpacked documents remain a separate inventory item.");
+            Assert.IsFalse(hud.IsDisplaying("suitcase"));
+            yield return AdultSuitcaseTestFlow.PackOpenCase(session, false);
+            session.CompleteTransition(WorldMode.Side); hud.Refresh();
+            Assert.IsTrue(session.adultSuitcase.IsCollected);
+            Assert.IsTrue(hud.IsDisplaying("suitcase"), "The case appears after packing and lid closure complete.");
+            Assert.IsFalse(hud.IsDisplaying("work_documents"), "Packed documents are represented by the single case slot.");
+            Assert.AreEqual("×1", hud.QuantityText("suitcase"));
+            Assert.AreEqual("×3", hud.QuantityText("student_weight"));
+            Assert.IsTrue(hud.IsDisplaying("lighter"));
             Assert.AreEqual(session.State.OwnedItems.Count, session.State.OwnedItems.Distinct().Count());
         }
     }

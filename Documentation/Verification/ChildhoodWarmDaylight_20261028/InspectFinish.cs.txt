@@ -1,0 +1,7 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var list=new System.Collections.Generic.List<object>();
+foreach(var root in scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<Transform>(true)){
+ var r=t.GetComponent<Renderer>();
+ if(r!=null && t.position.x<30 && (t.name.Contains("Exterior")||t.name.Contains("Ceiling")||t.name.Contains("Wall_West")||t.name.Contains("Roof"))){var mats=new System.Collections.Generic.List<object>();foreach(var m in r.sharedMaterials)if(m!=null)mats.Add(new{name=m.name,path=UnityEditor.AssetDatabase.GetAssetPath(m),shader=m.shader.name,color=m.HasProperty("_BaseColor")?new[]{m.GetColor("_BaseColor").r,m.GetColor("_BaseColor").g,m.GetColor("_BaseColor").b}:null});list.Add(new{name=t.name,active=t.gameObject.activeInHierarchy,mats=mats});}
+ var v=t.GetComponent<UnityEngine.Rendering.Volume>();if(v!=null){var c=v.GetComponent<Collider>();list.Add(new{name=t.name,volume=true,profile=UnityEditor.AssetDatabase.GetAssetPath(v.sharedProfile),layer=t.gameObject.layer,active=v.enabled,global=v.isGlobal,bounds=c==null?null:new[]{c.bounds.center.x,c.bounds.center.y,c.bounds.center.z,c.bounds.size.x,c.bounds.size.y,c.bounds.size.z}});}
+}
+return new{items=list,ambient=RenderSettings.ambientMode.ToString(),ambientColor=new[]{RenderSettings.ambientSkyColor.r,RenderSettings.ambientSkyColor.g,RenderSettings.ambientSkyColor.b}};

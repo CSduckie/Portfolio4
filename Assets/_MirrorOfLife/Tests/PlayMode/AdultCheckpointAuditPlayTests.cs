@@ -17,11 +17,7 @@ namespace MirrorOfLife.Tests
             session.enabled = session.side.enabled = session.room.enabled = false;
             session.checkpoints.interactor.enabled = session.sideInteractor.enabled = false;
             var owner = session.adultSuitcase;
-            var pickup = Object.FindFirstObjectByType<AdultSuitcasePickup>().GetComponent<LabInteractable>();
-            Assert.IsTrue(pickup.Interact(session.checkpoints.interactor));
-            var documents = Object.FindObjectsByType<LabInteractable>(FindObjectsSortMode.None)
-                .Single(value => value.itemId == "work_documents");
-            Assert.IsTrue(documents.Interact(session.checkpoints.interactor));
+            yield return AdultSuitcaseTestFlow.CollectAndPack(session);
             session.CompleteTransition(WorldMode.Side);
             var checkpoint = Object.FindObjectsByType<CheckpointPoint>(FindObjectsSortMode.None)
                 .Single(value => value.name == "Checkpoint_AfterStep");

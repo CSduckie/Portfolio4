@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "auditType": "Offline actual frozen binary FBX material-semantic audit, no source re-export or live applications",
+  "inputFile": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\ViewfinderStyle_20261027\\UnityExport\\Models\\AdultRoom_Static.fbx",
+  "inputSHA256": "ff6dddf855f8285b4e91ffad01d7e8b6c9c27f414d0a703c8b92dde0a0365058",
+  "inputFilesStable": true,
+  "matchesFrozenIndependentAuditHash": true,
+  "sourceName": "Bed_Main",
+  "exportPath": "AssetRoot/Adult_CanonicalCoordinateRoot.001/Bed_Main.001",
+  "coordinateConvention": "Metres, final canonical Unity world XYZ (Y up). Evaluate full FBX local TRS hierarchy including AssetRoot axis correction, then reflect FBX world Z for Unity handedness. Equivalent to source Blender world (x,z,y). Do not apply an extra wrapper scale or migration. Each material bound is the union of vertices referenced by that material triangles, not overall renderer bounds.",
+  "fbxSlotOrder": [
+    "MOL_WarmOak",
+    "ADULT_VF_QuiltLinen",
+    "ADULT_VF_QuiltSage",
+    "ADULT_VF_PillowLinen",
+    "ADULT_VF_QuiltBinding"
+  ],
+  "unityReportedSubmeshOrder": [
+    "ADULT_VF_PillowLinen",
+    "ADULT_VF_QuiltSage",
+    "MOL_WarmOak",
+    "ADULT_VF_QuiltBinding",
+    "ADULT_VF_QuiltLinen"
+  ],
+  "totalTriangles": 774,
+  "totalTriangleIndices": 2322,
+  "allUnityReportedCountsMatchByMaterialName": true,
+  "materialsInUnityReportedOrder": [
+    {
+      "materialName": "ADULT_VF_PillowLinen",
+      "fbxSlot": 3,
+      "unityReportedSubmeshIndex": 0,
+      "triangleCount": 320,
+      "triangleIndexCount": 960,
+      "unityReportedTriangleIndexCount": 960,
+      "indexCountMatches": true,
+      "uniqueReferencedFbxVertices": 164,
+      "worldUnityBounds": {
+        "minimumUnity": {
+          "x": -4.2951771219868835,
+          "y": 0.7624702129458176,
+          "z": 4.842394911832493
+        },
+        "maximumUnity": {
+          "x": -2.335771529348848,
+          "y": 0.9596912908348305,
+          "z": 5.539003056620556
+        },
+        "centerUnity": {
+          "x": -3.315474325667866,
+          "y": 0.8610807518903241,
+          "z": 5.1906989842265245
+        },
+        "sizeUnity": {
+          "x": 1.9594055926380354,
+          "y": 0.19722107788901289,
+          "z": 0.6966081447880637
+        }
+      }
+    },
+    {
+      "materialName": "ADULT_VF_QuiltSage",
+      "fbxSlot": 2,
+      "unityReportedSubmeshIndex": 1,
+      "triangleCount": 148,
+      "triangleIndexCount": 444,
+      "unityReportedTriangleIndexCount": 444,
+      "indexCountMatches": true,
+      "uniqueReferencedFbxVertices": 84,
+      "worldUnityBounds": {
+        "minimumUnity": {
+          "x": -4.485159212823577,
+          "y": 0.48015394052585114,
+          "z": 4.68742038116397
+        },
+        "maximumUnity": {
+          "x": -2.074838094249061,
+          "y": 1.0525453650997143,
+          "z": 5.532965016113888
+        },
+        "centerUnity": {
+          "x": -3.2799986535363193,
+          "y": 0.7663496528127827,
+          "z": 5.110192698638929
+        },
+        "sizeUnity": {
+          "x": 2.4103211185745157,
+          "y": 0.5723914245738632,
+          "z": 0.8455446349499178
+        }
+      }
+    },
+    {
+      "materialName": "MOL_WarmOak",
+      "fbxSlot": 0,
+      "unityReportedSubmeshIndex": 2,
+      "triangleCount": 144,
+      "triangleIndexCount": 432,
+      "unityReportedTriangleIndexCount": 432,
+      "indexCountMatches": true,
+      "uniqueReferencedFbxVertices": 86,
+      "worldUnityBounds": {
+        "minimumUnity": {
+          "x": -4.481970110867737,
+          "y": 0.02499908003672288,
+          "z": 2.1487094832662943
+        },
+        "maximumUnity": {
+          "x": -2.0780242371152595,
+          "y": 1.2068030616103984,
+          "z": 5.790661479213547
+        },
+        "centerUnity": {
+          "x": -3.2799971739914984,
+          "y": 0.6159010708235606,
+          "z": 3.969685481239921
+        },
+        "sizeUnity": {
+          "x": 2.4039458737524773,
+          "y": 1.1818039815736756,
+          "z": 3.641951995947253
+        }
+      }
+    },
+    {
+      "materialName": "ADULT_VF_QuiltBinding",
+      "fbxSlot": 4,
+      "unityReportedSubmeshIndex": 3,
+      "triangleCount": 18,
+      "triangleIndexCount": 54,
+      "unityReportedTriangleIndexCount": 54,
+      "indexCountMatches": true,
+      "uniqueReferencedFbxVertices": 20,
+      "worldUnityBounds": {
+        "minimumUnity": {
+          "x": -4.545000996460091,
+          "y": 0.45684575960499174,
+          "z": 3.793414240223634
+        },
+        "maximumUnity": {
+          "x": -2.0150007492470094,
+          "y": 0.8665424797252044,
+          "z": 4.034631524757787
+        },
+        "centerUnity": {
+          "x": -3.2800008728535506,
+          "y": 0.6616941196650981,
+          "z": 3.9140228824907104
+        },
+        "sizeUnity": {
+          "x": 2.530000247213082,
+          "y": 0.40969672012021263,
+          "z": 0.24121728453415248
+        }
+      }
+    },
+    {
+      "materialName": "ADULT_VF_QuiltLinen",
+      "fbxSlot": 1,
+      "unityReportedSubmeshIndex": 4,
+      "triangleCount": 144,
+      "triangleIndexCount": 432,
+      "unityReportedTriangleIndexCount": 432,
+      "indexCountMatches": true,
+      "uniqueReferencedFbxVertices": 96,
+      "worldUnityBounds": {
+        "minimumUnity": {
+          "x": -4.545000996460091,
+          "y": 0.45684574483794355,
+          "z": 2.0906615907241375
+        },
+        "maximumUnity": {
+          "x": -2.0150007492470094,
+          "y": 0.8665427160566139,
+          "z": 5.055934859750319
+        },
+        "centerUnity": {
+          "x": -3.2800008728535506,
+          "y": 0.6616942304472787,
+          "z": 3.5732982252372283
+        },
+        "sizeUnity": {
+          "x": 2.530000247213082,
+          "y": 0.4096969712186704,
+          "z": 2.965273269026181
+        }
+      }
+    }
+  ]
+}

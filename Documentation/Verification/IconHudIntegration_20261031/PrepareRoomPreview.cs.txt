@@ -1,0 +1,4 @@
+if(!Application.isPlaying)throw new System.Exception("Play Mode required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+s.CompleteTransition(MirrorOfLife.WorldMode.Room);
+return new{scene=s.gameObject.scene.name,mode=s.State.Mode.ToString()};

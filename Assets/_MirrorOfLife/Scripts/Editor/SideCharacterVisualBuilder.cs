@@ -156,8 +156,11 @@ namespace MirrorOfLife.Editor
             var animator=root.GetComponentInChildren<Animator>();
             var mesh=root.GetComponentsInChildren<SkinnedMeshRenderer>(true)
                 .First(r=>r.gameObject.activeSelf && r.enabled);
-            // Fit the original bind-pose height without changing the gameplay root or collider.
-            float worldHeight=cc.height*Mathf.Abs(motor.transform.lossyScale.y);
+            var driver=motor.GetComponent<SideCharacterVisual>();
+            if(driver==null) driver=motor.gameObject.AddComponent<SideCharacterVisual>();
+            // Art scale is independent of collision tolerance; a smaller capsule
+            // must never shrink the already established character silhouette.
+            float worldHeight=driver.visualHeight;
             float modelScale=worldHeight/mesh.sharedMesh.bounds.size.y;
             var parentScale=motor.transform.lossyScale;
             root.localPosition=new Vector3(cc.center.x,cc.center.y-cc.height*.5f,cc.center.z);
@@ -166,8 +169,6 @@ namespace MirrorOfLife.Editor
                 modelScale/Mathf.Abs(parentScale.y),modelScale/Mathf.Abs(parentScale.z));
             animator.transform.localPosition=Vector3.up*(-mesh.sharedMesh.bounds.min.y);
             animator.applyRootMotion=false;
-            var driver=motor.GetComponent<SideCharacterVisual>();
-            if(driver==null) driver=motor.gameObject.AddComponent<SideCharacterVisual>();
             driver.motor=motor; driver.animator=animator; driver.facingRoot=root;
             foreach(var name in new[]{"Body","Head"})
             {

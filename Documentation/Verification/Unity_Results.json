@@ -1,8 +1,8 @@
 {
     "mode": "Unity",
-    "result": "Passed",
+    "result": "Failed(Child)",
     "passed": 2,
-    "failed": 0,
+    "failed": 10,
     "skipped": 0,
     "testInputRouting": true,
     "backgroundBehavior": "IgnoreFocus",
@@ -10,14 +10,64 @@
     "runInBackground": true,
     "tests": [
         {
-            "name": "MirrorOfLife.Tests.M2WeightRoomReturnPlayTests.ReturnedWeightRequiresRealEPickupBeforeBAndRepeatedRoundTripsNeverDuplicateIt",
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.ASecondBookCannotOverlapTheFirstProjectionAndCancellingItKeepsTheFirstStored",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.ParallelAndBackwardCameraRaysKeepTheLastValidBookPlacement",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealCancelReturnsThePhysicalSourceAndARealSecondPickupDoesNotDuplicateIt",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealConfirmAcceptsStaticTerrainOverlapAndEntryKeepsTheEmbeddedBookStable",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealConfirmStillRejectsJayWhenStaticTerrainOverlapIsAllowed",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealPickupPlacementRotationAndConfirmationPublishTheSameBookHull",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealScrollCameraTranslationAndFourWayAimKeepTheBookAtFixedDepth",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RealThreeAxisRotationAndCancelThenReenterPreserveFixedDepth",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookPlacementPlayTests.RoomReturnClearsTheProjectionEjectsTheBookAndAllowsTheSameSourceToBePickedUpAgain",
+            "result": "Failed",
+            "message": "  Physical book is occluded by Wall_West_Solid.002\r\n  Expected: same as <BookProjector_Climb (MirrorOfLife.LabInteractable)>\r\n  But was:  null\r\n"
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookRoomLockPlayTests.CarryingCanWalkButPlacementClickImmediatelyLocksAllWasdAndCancelRestoresWalking",
             "result": "Passed",
             "message": ""
         },
         {
-            "name": "MirrorOfLife.Tests.M2WeightRoomReturnPlayTests.RoomReturnUnloadsTheRealPressurePlateButItsPermanentlyOpenedDoorStaysOpen",
+            "name": "MirrorOfLife.Tests.AdultBookRoomLockPlayTests.PlacementLocksTranslationButRealMouseLookAndAllThreeRotationAxesRemainAvailable",
             "result": "Passed",
             "message": ""
+        },
+        {
+            "name": "MirrorOfLife.Tests.AdultBookRoomLockPlayTests.RealConfirmationPublishesAValidProjectionAndRestoresWasd",
+            "result": "Failed",
+            "message": "  Successful confirmation must restore actual WASD movement.\r\n  Expected: greater than 0.0599999987f\r\n  But was:  0.0f\r\n"
         }
     ]
 }

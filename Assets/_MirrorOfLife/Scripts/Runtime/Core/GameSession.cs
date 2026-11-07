@@ -10,6 +10,8 @@ namespace MirrorOfLife
         public LifeAge startingAge = LifeAge.Child;
         [Tooltip("Inherited inventory for direct scene entry only. Never applied to transferred progress.")]
         public string[] initialInventory = Array.Empty<string>();
+        [Tooltip("Opt-in arrival rule: put carried items back into this room for physical collection. Delivered items and story progress are preserved.")]
+        public bool returnOwnedItemsToRoomOnArrival;
         public GameInput input;
         public SideMotor side;
         public RoomMotor room;
@@ -53,6 +55,14 @@ namespace MirrorOfLife
                 State = new SessionState(startingAge);
                 if (initialInventory != null) foreach (var id in initialInventory)
                     if (!string.IsNullOrWhiteSpace(id)) State.Acquire(id);
+            }
+            else if (returnOwnedItemsToRoomOnArrival)
+            {
+                // Only run on arrival, never on mirror crossings or checkpoint resets.
+                // ReturnToWorld leaves delivered quest items and completion records intact.
+                for (int i = State.OwnedItems.Count - 1; i >= 0; i--)
+                    State.ReturnToWorld(State.OwnedItems[i]);
+                State.CaneEquipped = false;
             }
             Message = "Explore the room. Face the mirror and press E.";
         }

@@ -1,0 +1,52 @@
+{
+  "scene": "Level2WallProjectionTestScene",
+  "switchName": "Diamond_HitSwitch",
+  "linked": [
+    "Door_F"
+  ],
+  "success": true,
+  "before": [
+    {
+      "name": "Door_A",
+      "open": false
+    },
+    {
+      "name": "Door_F",
+      "open": false
+    },
+    {
+      "name": "Door_D",
+      "open": false
+    },
+    {
+      "name": "Door_C",
+      "open": false
+    },
+    {
+      "name": "Door_B",
+      "open": false
+    }
+  ],
+  "after": [
+    {
+      "name": "Door_A",
+      "open": false
+    },
+    {
+      "name": "Door_F",
+      "open": true
+    },
+    {
+      "name": "Door_D",
+      "open": false
+    },
+    {
+      "name": "Door_C",
+      "open": false
+    },
+    {
+      "name": "Door_B",
+      "open": false
+    }
+  ]
+}

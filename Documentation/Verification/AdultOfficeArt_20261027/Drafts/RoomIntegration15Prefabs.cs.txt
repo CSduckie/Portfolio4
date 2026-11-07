@@ -1,0 +1,93 @@
+// C#6 execute_code body. After 10Assets. Preserves original wrapper prefab assets/GUIDs.
+// Existing nested Model hierarchy must already reflect imported FBX; no replacement,
+// unpacking, old builder, broad SaveAssets, controller rebuild or scene save occurs.
+// If orphan overrides or changed CLONED furniture topology are detected, this rejects
+// and restores the nine prefab files; root reviews the exact unexpected paths first.
+var doc="Documentation/Verification/AdultOfficeArt_20261027";var art="Assets/_MirrorOfLife/Art/AdultRoom";
+var roomPrefabs="Assets/_MirrorOfLife/Prefabs/Rooms/Adult";
+var pickupPrefabs="Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals";
+System.Action<bool,string> need=(ok,msg)=>{if(!ok)throw new System.InvalidOperationException(msg);};
+System.Func<string,string> sha=p=>{using(var h=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant();};
+need(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode&&!UnityEditor.EditorApplication.isCompiling&&!UnityEditor.EditorApplication.isUpdating,"Require settled Edit Mode.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();need(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity"&&UnityEngine.SceneManagement.SceneManager.sceneCount==1,"Formal Level03 only.");
+var receipt=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(doc+"/RoomIntegration_Receipt.json"));
+foreach(var f in receipt["frozenInputs"])need(sha((string)f["target"])==(string)f["sha256"],"Installed inputs not frozen.");
+var layout=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/Room_Layout.json"));
+var animText=System.IO.File.ReadAllText(art+"/Furniture_Animations.json");var anim=Newtonsoft.Json.Linq.JObject.Parse(animText);
+var typed=UnityEngine.JsonUtility.FromJson<MirrorOfLife.Editor.AdultRoomFurnitureIntegration.Manifest>(animText);
+var files=new System.Collections.Generic.List<string>();files.Add(roomPrefabs+"/PF_AdultRoom_Static.prefab");
+foreach(var spec in layout["pickups"])files.Add(pickupPrefabs+"/PF_AdultVisual_"+(string)spec["itemId"]+".prefab");
+foreach(var spec in anim["parts"])files.Add(roomPrefabs+"/AnimatedFurniture/PF_"+(string)spec["id"]+".prefab");
+files.Add(roomPrefabs+"/AnimatedFurniture/PF_Adult_AnimatedFurniture.prefab");need(files.Count==9,"Unexpected prefab scope.");
+var backup=new System.Collections.Generic.Dictionary<string,byte[]>();var guids=new System.Collections.Generic.Dictionary<string,string>();
+foreach(var p in files){need(System.IO.File.Exists(p)&&System.IO.File.Exists(p+".meta"),"Existing prefab required.");backup[p]=System.IO.File.ReadAllBytes(p);backup[p+".meta"]=System.IO.File.ReadAllBytes(p+".meta");guids[p]=UnityEditor.AssetDatabase.AssetPathToGUID(p);}
+var animationHashes=new System.Collections.Generic.Dictionary<string,string>();foreach(var p in System.IO.Directory.GetFiles(art+"/AnimatedFurniture","*",System.IO.SearchOption.AllDirectories))animationHashes[p]=sha(p);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> vec=v=>new UnityEngine.Vector3((float)v["x"],(float)v["y"],(float)v["z"]);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Quaternion> quat=v=>new UnityEngine.Quaternion((float)v["x"],(float)v["y"],(float)v["z"],(float)v["w"]);
+System.Action<UnityEngine.Object> dirty=o=>{UnityEditor.EditorUtility.SetDirty(o);if(UnityEditor.PrefabUtility.IsPartOfPrefabInstance(o))UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(o);};
+System.Func<UnityEngine.Transform,System.Collections.Generic.Dictionary<string,UnityEngine.Transform>> index=root=>System.Linq.Enumerable.ToDictionary(System.Linq.Enumerable.Where(root.GetComponentsInChildren<UnityEngine.Transform>(true),t=>t!=root),t=>UnityEditor.AnimationUtility.CalculateTransformPath(t,root),t=>t,System.StringComparer.Ordinal);
+System.Action<UnityEngine.Transform,UnityEngine.Transform,bool,Newtonsoft.Json.Linq.JToken> sync=(target,source,staticRoom,specs)=>{
+    var from=index(source);var to=index(target);need(from.Count==to.Count&&System.Linq.Enumerable.All(from.Keys,to.ContainsKey),"Imported hierarchy differs: "+target.name+". Do not unpack/rebuild automatically.");
+    var declared=new System.Collections.Generic.Dictionary<string,Newtonsoft.Json.Linq.JToken>(System.StringComparer.Ordinal);
+    if(specs!=null)foreach(var s in specs)declared.Add((string)s["exportPath"],s);
+    foreach(var pair in from){var a=pair.Value;var b=to[pair.Key];
+        b.localPosition=a.localPosition;b.localRotation=a.localRotation;b.localScale=a.localScale;dirty(b);
+        var af=a.GetComponent<UnityEngine.MeshFilter>();var bf=b.GetComponent<UnityEngine.MeshFilter>();need((af==null)==(bf==null),"Unexpected mesh component topology.");
+        if(af==null)continue;need(af.sharedMesh!=null&&af.sharedMesh.isReadable,"Missing readable imported mesh.");
+        bf.sharedMesh=af.sharedMesh;dirty(bf);var ar=a.GetComponent<UnityEngine.MeshRenderer>();var br=b.GetComponent<UnityEngine.MeshRenderer>();need(ar!=null&&br!=null,"Missing imported/original renderer.");
+        need(System.Linq.Enumerable.All(ar.sharedMaterials,m=>m!=null&&UnityEditor.AssetDatabase.GetAssetPath(m).StartsWith(art+"/Materials/",System.StringComparison.Ordinal)),"Material escaped Adult-only mapping.");
+        br.sharedMaterials=ar.sharedMaterials;br.renderingLayerMask|=4u;dirty(br);
+        Newtonsoft.Json.Linq.JToken d=null;declared.TryGetValue(pair.Key,out d);
+        var colliders=b.GetComponents<UnityEngine.Collider>();
+        if(staticRoom){need(d!=null,"Undeclared static mesh: "+pair.Key);bool want=(string)d["collider"]=="mesh";
+            need(colliders.Length<=1&&(colliders.Length==0||colliders[0] is UnityEngine.MeshCollider),"Unexpected static collider type/count.");
+            need(want||colliders.Length==0,"Orphan/undeclared collider: "+pair.Key);
+            if(want&&colliders.Length==0){var added=b.gameObject.AddComponent<UnityEngine.MeshCollider>();added.convex=false;added.isTrigger=false;colliders=new UnityEngine.Collider[]{added};}
+            b.gameObject.SetActive((bool)d["defaultVisible"]);dirty(b.gameObject);
+        }
+        foreach(var c in colliders){var mc=c as UnityEngine.MeshCollider;need(mc!=null,"Visual contains unsupported collider.");mc.sharedMesh=af.sharedMesh;dirty(mc);}
+    }
+    if(staticRoom){need(target.GetComponentsInChildren<UnityEngine.MeshFilter>(true).Length==System.Linq.Enumerable.Count(specs,s=>(string)s["type"]=="MESH"),"Static mesh count mismatch.");need(target.GetComponentsInChildren<UnityEngine.Collider>(true).Length==System.Linq.Enumerable.Count(specs,s=>(string)s["collider"]=="mesh"),"Static collision count mismatch.");}
+};
+System.Func<UnityEngine.MeshFilter[],UnityEngine.Matrix4x4,UnityEngine.Bounds> bounds=(filters,matrix)=>{bool first=true;var value=new UnityEngine.Bounds();foreach(var f in filters){need(f.sharedMesh!=null&&f.sharedMesh.isReadable,"Readable mesh required.");var mat=matrix*f.transform.localToWorldMatrix;foreach(var v in f.sharedMesh.vertices){var p=mat.MultiplyPoint3x4(v);if(first){value=new UnityEngine.Bounds(p,UnityEngine.Vector3.zero);first=false;}else value.Encapsulate(p);}}need(!first,"Empty mesh set.");return value;};
+System.Action<UnityEngine.Bounds,Newtonsoft.Json.Linq.JToken,string> checkBounds=(b,s,label)=>need(UnityEngine.Vector3.Distance(b.min,vec(s["minimumUnity"]))<.004f&&UnityEngine.Vector3.Distance(b.max,vec(s["maximumUnity"]))<.004f,"Actual vertices disagree with frozen bounds: "+label);
+System.Action<UnityEngine.Transform,Newtonsoft.Json.Linq.JToken> syncPart=(wrapper,spec)=>{
+    var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(art+"/"+(string)spec["model"]).transform;
+    var asset=wrapper.Find("AssetRoot");var imported=source.Find("AssetRoot");need(asset!=null&&imported!=null,"Part FBX basis missing.");
+    // Preserve the old importer basis convention (effective imported AssetRoot, not
+    // Unity world Euler decomposition of each mesh and never unit-scale normalization).
+    var basis=UnityEngine.Matrix4x4.TRS(imported.position,imported.rotation,imported.lossyScale);for(int r=0;r<4;r++)for(int c=0;c<4;c++)need(UnityEngine.Mathf.Abs(basis[r,c]-imported.localToWorldMatrix[r,c])<.0001f,"Unexpected FBX root shear.");
+    sync(asset,imported,false,null);asset.localPosition=imported.position;asset.localRotation=imported.rotation;asset.localScale=imported.lossyScale;dirty(asset);
+    var s=spec["closedTransformUnity"];wrapper.SetPositionAndRotation(vec(s["positionUnity"]),quat(s["rotationUnity"]));need(UnityEngine.Vector3.Distance(wrapper.localScale,vec(s["scaleUnity"]))<.0001f,"Part root scale changed.");dirty(wrapper);
+    var lab=asset.Find("Motion").GetComponent<MirrorOfLife.LabInteractable>();need(lab!=null,"Original part interaction missing.");lab.homePosition=vec(s["positionUnity"]);lab.placedPosition=lab.homePosition;dirty(lab);
+    var id=(string)spec["id"];var typedSpec=System.Linq.Enumerable.Single(typed.parts,s2=>s2.id==id);
+    var open=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.AnimationClip>(art+"/AnimatedFurniture/Animations/"+id+"_Open.anim");var close=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.AnimationClip>(art+"/AnimatedFurniture/Animations/"+id+"_Close.anim");
+    MirrorOfLife.Editor.AdultRoomFurnitureIntegration.ValidateEndpoints(wrapper.gameObject,asset,typedSpec,open,close);
+};
+try {
+    foreach(var p in files){var root=UnityEditor.PrefabUtility.LoadPrefabContents(p);try{
+        if(p==roomPrefabs+"/PF_AdultRoom_Static.prefab"){
+            var model=root.transform.Find("Model");need(model!=null&&UnityEditor.PrefabUtility.IsPartOfModelPrefab(model),"Preserve existing nested static model.");
+            var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(art+"/"+(string)layout["staticModel"]);need(source!=null,"Missing current static FBX.");sync(model,source.transform,true,layout["objects"]);
+            foreach(var s in layout["objects"]){if((string)s["type"]!="MESH")continue;var t=model.Find((string)s["exportPath"]);checkBounds(bounds(new[]{t.GetComponent<UnityEngine.MeshFilter>()},root.transform.worldToLocalMatrix),s["boundsUnity"],(string)s["sourceName"]);}
+        }else if(p.StartsWith(pickupPrefabs+"/",System.StringComparison.Ordinal)){
+            var spec=System.Linq.Enumerable.Single(layout["pickups"],s=>p.EndsWith("PF_AdultVisual_"+(string)s["itemId"]+".prefab",System.StringComparison.Ordinal));var model=root.transform.Find("Model");var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(art+"/"+(string)spec["model"]);
+            need(model!=null&&source!=null,"Missing pickup nested model.");sync(model,source.transform,false,null);
+            need(System.Linq.Enumerable.All(root.GetComponentsInChildren<UnityEngine.Component>(true),c=>c is UnityEngine.Transform||c is UnityEngine.MeshFilter||c is UnityEngine.MeshRenderer),"Pickup visual gained gameplay components.");checkBounds(bounds(root.GetComponentsInChildren<UnityEngine.MeshFilter>(true),root.transform.worldToLocalMatrix),spec["localBoundsUnity"],(string)spec["itemId"]);
+        }else if(p.EndsWith("PF_Adult_AnimatedFurniture.prefab",System.StringComparison.Ordinal)){
+            foreach(var spec in anim["parts"]){string id=(string)spec["id"];string group=id.StartsWith("Adult_Archive_",System.StringComparison.Ordinal)?"Adult_ArchivePair":"Adult_WorkDeskDrawers";syncPart(root.transform.Find(group+"/"+id),spec);}
+        }else{var spec=System.Linq.Enumerable.Single(anim["parts"],s=>p.EndsWith("PF_"+(string)s["id"]+".prefab",System.StringComparison.Ordinal));syncPart(root.transform,spec);}
+        need(UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,p)!=null,"Could not save same prefab: "+p);
+    }finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}}
+    foreach(var pair in guids)need(UnityEditor.AssetDatabase.AssetPathToGUID(pair.Key)==pair.Value,"Prefab GUID changed.");
+    foreach(var pair in animationHashes)need(sha(pair.Key)==pair.Value,"Animation/controller asset unexpectedly changed.");
+    // No geometryValidated receipt is auto-signed: root separately checks the ACTIVE
+    // scene, where pre-existing nested instance overrides can differ from prefab files.
+    var report=new Newtonsoft.Json.Linq.JObject();report["prefabsUpdated"]=new Newtonsoft.Json.Linq.JArray(files);report["preservedGuids"]=Newtonsoft.Json.Linq.JObject.FromObject(guids);report["animationFilesUnchanged"]=true;
+    System.IO.File.WriteAllText(doc+"/RoomIntegration_PrefabReceipt.json",report.ToString());
+    return "Nine original prefab assets updated in place; GUIDs and animation files preserved. Validate active scene geometry/overrides before signing prefabGeometryValidated and running 20Scene.";
+}catch{
+    foreach(var pair in backup)System.IO.File.WriteAllBytes(pair.Key,pair.Value);
+    foreach(var p in files)UnityEditor.AssetDatabase.ImportAsset(p,UnityEditor.ImportAssetOptions.ForceUpdate|UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+    throw;
+}

@@ -1,0 +1,96 @@
+{
+  "status": "Docs-only candidate; not compiled or installed; final imported hierarchy/offset pending",
+  "source": "Assets/_MirrorOfLife/Scripts/Runtime/Items/AdultSuitcasePickup.cs",
+  "sourceSha256": "6476184E72974B93472D833288E9F7DAD16A3592111A6A2E719C81021A20FEED",
+  "draftSha256": "5CC8E7896AB306B0CB9E3C5FC21DDF2FE396D17D33C1DD166F360E8E79D6CF5D",
+  "edits": [
+    {
+      "oldText": "        public Transform lidPivot;\n",
+      "newText": "        public Transform lidPivot;\n        [Tooltip(\"Optional connected-model telescoping handle. A separate branch from the lid; authored in its extended pose.\")]\n        public Transform handleSlide;\n        [Tooltip(\"Retraction offset in handleSlide.parent local coordinates; derive from the actual Unity import.\")]\n        public Vector3 retractedLocalOffset = Vector3.zero;\n",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "            phaseTime >= Mathf.Max(.05f, closeSeconds) && HasDocuments && user != null; } }",
+      "newText": "            phaseTime >= Mathf.Max(.05f, closeSeconds) + HandleSlideDuration && HasDocuments && user != null; } }",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "        private Bounds openingBounds;\n",
+      "newText": "        private const float HandleSlideSeconds = .25f;\n        private float HandleSlideDuration { get { return handleSlide != null ? HandleSlideSeconds : 0f; } }\n        private Vector3 handleExtendedLocalPosition;\n        private Bounds openingBounds;\n",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "            if (reason == null && documentsVisual != null)\n",
+      "newText": "            if (reason == null && handleSlide != null &&\n                (handleSlide == caseVisual || !handleSlide.IsChildOf(caseVisual) ||\n                 handleSlide.IsChildOf(lidPivot) || lidPivot.IsChildOf(handleSlide) ||\n                 handleSlide.GetComponentsInChildren<MeshFilter>(true).Length == 0 ||\n                 !Finite(retractedLocalOffset) || retractedLocalOffset.sqrMagnitude < .00000001f))\n                reason = \"公文箱拉杆须是独立于箱盖的可移动视觉分支，并配置有效的收杆位移\";\n            if (reason == null && documentsVisual != null)\n",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "            lidClosedRotation = lidPivot.localRotation;\n            openingBounds = CalculateOpeningBounds();",
+      "newText": "            lidClosedRotation = lidPivot.localRotation;\n            if (handleSlide != null) handleExtendedLocalPosition = handleSlide.localPosition;\n            openingBounds = CalculateOpeningBounds();",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "                SetLid(0); session.Tell(Prompt); session.Notify(); return true;",
+      "newText": "                SetLid(0); SetHandle(0); session.Tell(Prompt); session.Notify(); return true;",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "            interactable.IsHeld = false; solid.enabled = true; SetLid(0);",
+      "newText": "            interactable.IsHeld = false; solid.enabled = true; SetLid(0); SetHandle(0);",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "        private Bounds CalculateOpeningBounds()\n        {\n            var result = new Bounds(solid.center, solid.size);",
+      "newText": "        private static bool Finite(Vector3 v)\n        {\n            return !float.IsNaN(v.x) && !float.IsNaN(v.y) && !float.IsNaN(v.z) &&\n                !float.IsInfinity(v.x) && !float.IsInfinity(v.y) && !float.IsInfinity(v.z);\n        }\n        private Bounds CalculateOpeningBounds()\n        {\n            var result = new Bounds(solid.center, solid.size);",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "                bool moves = filter.transform.IsChildOf(lidPivot);\n                for (int sample = 0; sample <= (moves ? 24 : 0); sample++)",
+      "newText": "                bool moves = filter.transform.IsChildOf(lidPivot);\n                bool movesHandle = handleSlide != null && filter.transform.IsChildOf(handleSlide);\n                for (int sample = 0; sample <= (moves ? 24 : movesHandle ? 1 : 0); sample++)",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "                    Bounds b = filter.sharedMesh.bounds;\n                    for (int corner = 0; corner < 8; corner++)\n                        result.Encapsulate(matrix.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents,\n                            new Vector3((corner & 1) == 0 ? -1 : 1, (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1))));",
+      "newText": "                    else if (movesHandle)\n                    {\n                        // Linear translation is enclosed by its two endpoints, in the imported parent basis.\n                        matrix = transform.worldToLocalMatrix * handleSlide.parent.localToWorldMatrix *\n                            Matrix4x4.TRS(handleExtendedLocalPosition + retractedLocalOffset * sample,\n                                handleSlide.localRotation, handleSlide.localScale) *\n                            handleSlide.worldToLocalMatrix * filter.transform.localToWorldMatrix;\n                    }\n                    Bounds b = filter.sharedMesh.bounds;\n                    for (int corner = 0; corner < 8; corner++)\n                    {\n                        Vector3 point = matrix.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents,\n                            new Vector3((corner & 1) == 0 ? -1 : 1, (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1)));\n                        result.Encapsulate(point);\n                    }",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "                float t = Mathf.Clamp01(phaseTime / Mathf.Max(.05f, openSeconds)); SetLid(Smooth(t));\n                if (t >= 1) { phase = PackingPhase.Open; phaseTime = 0; session.Tell(Prompt); }",
+      "newText": "                float lead = HandleSlideDuration;\n                SetHandle(lead > 0 ? Smooth(Mathf.Clamp01(phaseTime / lead)) : 1f);\n                float t = Mathf.Clamp01((phaseTime - lead) / Mathf.Max(.05f, openSeconds)); SetLid(Smooth(t));\n                if (t >= 1) { phase = PackingPhase.Open; phaseTime = 0; session.Tell(Prompt); }",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "                float t = Mathf.Clamp01(phaseTime / Mathf.Max(.05f, closeSeconds)); SetLid(1f - Smooth(t));\n                if (t < 1) return;",
+      "newText": "                float lidDuration = Mathf.Max(.05f, closeSeconds), tail = HandleSlideDuration;\n                float t = Mathf.Clamp01(phaseTime / lidDuration); SetLid(1f - Smooth(t));\n                float handleT = tail > 0 ? Mathf.Clamp01((phaseTime - lidDuration) / tail) : 1f;\n                SetHandle(1f - Smooth(handleT));\n                if (t < 1 || handleT < 1) return;",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "        private void CreateFlyingDocuments(Transform view)\n",
+      "newText": "        private void SetHandle(float retractedFraction)\n        {\n            if (handleSlide != null) handleSlide.localPosition = handleExtendedLocalPosition +\n                retractedLocalOffset * Mathf.Clamp01(retractedFraction);\n        }\n        private void CreateFlyingDocuments(Transform view)\n",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "            transform.SetPositionAndRotation(position, homeRotation); SetLid(0);",
+      "newText": "            transform.SetPositionAndRotation(position, homeRotation); SetLid(0); SetHandle(0);",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "                    transform.SetPositionAndRotation(homePosition, homeRotation); SetLid(0);",
+      "newText": "                    transform.SetPositionAndRotation(homePosition, homeRotation); SetLid(0); SetHandle(0);",
+      "expectedCount": 1
+    },
+    {
+      "oldText": "            else { phase = PackingPhase.Open; SetLid(1); }",
+      "newText": "            else { phase = PackingPhase.Open; SetLid(1); SetHandle(1); }",
+      "expectedCount": 1
+    }
+  ],
+  "serializedAdditions": [
+    "handleSlide (null by default)",
+    "retractedLocalOffset (zero by default)"
+  ],
+  "runtimeFilesChangedByProposal": [
+    "AdultSuitcasePickup.cs"
+  ],
+  "otherRuntimeFiles": "Unchanged, including AdultSuitcaseController and LabInteractable"
+}

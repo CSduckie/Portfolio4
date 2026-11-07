@@ -1,0 +1,16 @@
+Independent long-edge suitcase review — 2026-10-27
+
+Result: PASS, 24/24 file-only checks.
+FBX SHA256: dc80f32b7d915e22d1242b194538408d38fe53e098217cfe29edf32c6f8c0c94
+
+The binary FBX contains 12 nodes and six meshes. Its two actual takes are Adult_Suitcase_Open and Adult_Suitcase_Close, each 0.75 seconds at 24 fps with 19 keys. The only varying property is LidPivot local rotation d|Z, 0 to -110.00001525878906 degrees and reverse. Existing exported node paths match the previous package. Consumers should use the new manifest quaternions or takes, not the previous X-axis assumption.
+
+All 5,184 preserved original exterior triangles retain their original named materials. Maximum original exterior vertex error: 5.745863162209819e-7 metres. Closed bounds error: 5.742517467377528e-7 metres. All 13 material records and ordered per-renderer slots match the original palette.
+
+The configured raw hinge is approximately (-0.28, 0.00631362, 0.48736427). Independent hierarchical matrix evaluation sampled 111 angles between 0 and -110 degrees. The lowest world-up coordinate stayed at -0.4500006350010407 metres throughout, matching the configured -0.45 support plane within export precision.
+
+Ten direct triangle-ray probes reach the recessed body/lid linings with correct facing normals. ContentsTarget total scale is approximately one. The original work-document mesh at world scale 0.70 fits the actual cavity; its minimum bottom clearance is approximately 3.72 mm in world space.
+
+The entire previous SuitcasePacking package (29 files), and the 20 separately frozen rev8/mouse files, remained byte-identical. Only files in this new directory's QA folder were written by this audit.
+
+Scope: independent binary-FBX data, hierarchy/animation, coordinate, material, cavity and fit verification; no live Blender or Unity was used. This does not independently prove arbitrary mesh-mesh collision clearance. The builder's separate Motion_Geometry_QA reports original zipper engagement contacts at 0 through 5 degrees and body/lining clearance for the opening motion. Do not describe the package as having zero contact everywhere at every angle.

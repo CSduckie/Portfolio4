@@ -1,0 +1,163 @@
+Level03 成人房：床与白色阅读桌互换 / 只读接入审查 / 2026-10-26
+
+范围
+本审查只读取 Blender 源脚本、冻结 DimensionAlignedExport、NotebookPatch、
+Unity 保存场景与 Assets 文件。未操作实时 Blender/Unity，未修改 Assets，未重导冻结包。
+根建模 agent 负责 revision6 源与新导出；协调聊天负责 Unity 接入与实际验收。
+
+已确定修改与对象边界（Blender 坐标 x,depth,height）
+1. Bed_Main 整体 worldY +9.38；它是一个模板床 mesh，保留原非单位 scale。
+2. Desk_Main 及其 17 个 WritingDesk_* 子 mesh、独立 Chair_Desk、以下 6 个灯 mesh、
+   Adult_WasteBasket 整个子树及两个纸本预览，统一 worldY -9.38：
+   Adult_ReadingLamp_Base / Diffuser / Joint / LowerArm / Shade / UpperArm。
+   垃圾桶子树包含篮体细节及 Adult_WastePaper_00..09，勿只移动纸张或空根。
+   Desk_Main 的 WritingDesk_Drawer_1/2/3 是静态几何，不是 4 个成人独立动画部件。
+3. Preview_ProjectionBook_Climb、Preview_ProjectionBook_Islands 保持 export-excluded。
+   Unity 真正的两本纸笔记本是原 BookProjector 的 Book 子 Mesh，不在 StaticRoom 中。
+4. Adult_Slippers_Root 单独 worldY +6.04，新 Blender depth3.01。
+   完整分支包含 Adult_Slipper_L/R 以及各自 _Mesh；新 static 已带这双拖鞋。
+5. 相框根 Adult_LowArchive_OldPicture 的 localX +7度 -> -12度，并校正脚接触柜面。
+   6 个子件为 PictureFrame/Mat/Sky/Hills/Sun/Stand，均以 Adult_LowArchive_ 为前缀。
+   这是低兴趣柜顶部相框，不应移动整个 Adult_LowArchive_Root。
+   PictureStand 是明确例外：20_bed_reading_swap.py 另行重定位/旋转并沿杆长缩放，
+   把原支架两端重新接到相框和柜面；其网格复用，不能要求它只继承相框根的刚体差量。
+
+冻结导出边界
+DimensionAlignedExport 是 revision5，8 FBX + 3 JSON，共 11 文件。
+桌、椅、床、阅读灯、垃圾桶、相框、拖鞋都在 Models/AdultRoom_Static.fbx。
+只有 4 个 adult_motion 部件及 3 个 adult_pickup 视觉独立导出。
+本次没有改变它们的几何、闭合姿态或动作，因此新独立交付目录：
+  BedReadingSwap_20261026/UnityExport/
+只需重新输出：
+  Models/AdultRoom_Static.fbx
+  Room_Layout.json
+其余 9 文件从冻结 DimensionAlignedExport 原样复制，必须字节哈希相等：
+  Furniture_Animations.json、Materials.json；
+  Models/Adult_Archive_Door_Left.fbx、Adult_Archive_Door_Right.fbx；
+  Models/Adult_WorkDesk_Drawer_Lower.fbx、Adult_WorkDesk_Drawer_Upper.fbx；
+  Models/Pickup_mouse.fbx、Pickup_work_documents.fbx、Pickup_suitcase.fbx。
+NotebookPatch 的 Climb_Mesh.json、Islands_Mesh.json、Notebook_Manifest.json 及 FBX
+均保持冻结；已有 Unity Notebook_Climb.asset / Notebook_Islands.asset 继续复用。
+相框只变姿态，不需要新材质。禁止运行原 16_export_dimension_aligned.py 覆盖旧冻结包。
+新 FBX 保留 AssetRoot 和 Adult_CanonicalCoordinateRoot 内部坐标约定，外部 wrapper identity。
+
+当前真实保存文件基准（不能假定 Unity 已接入 revision5）
+Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity SHA256：
+4883a23ba005d93821d939fb1cb318421f704ebb5dd0ea0c9653ab55e27c62b8
+当前 Assets/_MirrorOfLife/Art/AdultRoom/Room_Layout.json 是 revision4，
+layoutRevision=template-desks-in-corners；StaticFBX SHA256：
+30cbaae4cadefc03ec2a71e22e1e5ea61408770f05aac4d2393fa174cc26c5e7
+它与旧 UnityExport 完全一致，尚非 DimensionAlignedExport 的 canonical 静态模型。
+DimensionAlignedExport 静态 FBX SHA256：
+3fb677e673838a0dfc06d3fa4b04796356d4e7cdbf56b4898c7a5c1da5ca8a02
+实际 live 状态仍需协调聊天接入前读取；不能依据本保存快照覆盖更新过的 live 场景。
+
+两本功能书：原身份与三阶段位置（Unity XYZ，米）
+Climb：_Room3D/BookProjector_Climb
+  GO488131842 / Transform488131843 / LabInteractable488131847
+  CarryableBlock488131845 / Rigidbody488131846 / BoxCollider488131848
+  保存旧根 P(-5.6,.842,-.29), Qidentity, S(1,1,1)
+  canonical rev5 P(-4.02675,.857,5.15), yaw+90
+  新 rev6 P(-4.02675,.857,-4.23), yaw+90
+  Book T2106865517 / MeshFilter2106865519 / MeshRenderer2106865518
+  Book local P0, Qidentity, S(.525,.084,.385)，全部保持。
+  Book/ProjectionShape T878395911 / MeshFilter878395912，localTRS identity。
+  视觉 Mesh GUID e66eccc60688faf44b91b077d225e436：
+  Assets/_MirrorOfLife/Art/AdultRoom/NotebookPatch/Meshes/Notebook_Climb.asset
+Islands：_Room3D/BookProjector_Islands
+  GO73526477 / Transform73526478 / LabInteractable73526482
+  CarryableBlock73526480 / Rigidbody73526481 / BoxCollider73526483
+  保存旧根 P(-4.4,.842,-.29), Qidentity, S(1,1,1)
+  canonical rev5 P(-4.02675,.857,3.95), yaw+90
+  新 rev6 P(-4.02675,.857,-5.43), yaw+90
+  Book T1432793414 / MeshFilter1432793416 / MeshRenderer1432793415
+  Book local P(-.222,0,0), Qidentity, S(.525,.084,.385)，全部保持。
+  Book/ProjectionShape T692953813 / MeshFilter692953814，localTRS identity。
+  视觉 Mesh GUID7774a6a417697334d9b05ec17b7cd0d3：
+  Assets/_MirrorOfLife/Art/AdultRoom/NotebookPatch/Meshes/Notebook_Islands.asset
+两根的 homePosition 同步最终 P，原为零的 placedPosition 保持零。
+ProjectionShape 继续只含原 Cube MeshFilter（fileID10202），不得添加 Renderer/Collider。
+BookProjectionSource 的 projectionShape 引用、projectionScale、worldUnitsPerSourceUnit、
+previewOrthographicSize、placementMirrorDistance、storeInMirror 保持不变。
+根 Collider size(.525,.084,.385)、center0、Rigidbody、脚本和所有引用均不变。
+注意 Islands 的可视/Proxy 中心不是根中心：yaw90 把 localX-.222 转为 worldZ+.222，
+因此新可视/Proxy中心 Z=-5.208；不要从预览 mesh 原点直接覆写功能根为这个位置。
+
+支撑几何静态核算（根据冻结 rev5 bounds 加统一平移；尚未替代新源/Unity 实测）
+新白桌顶 X[-4.721706,-3.736106], Z[-5.912800,-3.387200], topY=.815。
+两根 Collider 底面 .857-.084/2=.815，与桌面一致；两者完整平面足迹均在桌面内。
+Climb Cube/Collider footprint Z[-4.4925,-3.9675]。
+Islands root Collider footprint Z[-5.6925,-5.1675]；
+Islands Book/Proxy footprint Z[-5.4705,-4.9455]。
+共同 X footprint[-4.21925,-3.83425]，桌前侧最小余量约 .0981m。
+纸本真实可视薄度仍约 .0282m，原 .084m 功能 Collider/proxy 的既有约定不改。
+
+两种接入路径（先确认 live 基准，禁止混用）
+A. 若 live 与上述保存快照一致，仍是旧 revision4：
+   先按 Documentation/Verification/AdultDimensionAudit_20261024/
+   Migration_From_SavedScene.json/.txt 执行整房 canonical 接入，随后将两本书的
+   canonical Z 再减9.38；也可直接设置上述 rev6 最终 P 和 yaw90，避免中间写入。
+   其他三功能根、玩家/镜面/地面/灯光仍按既有 canonical 迁移，不随本次桌床互换。
+   新 static 已 canonical，不得对 StaticRoom/_AdultRoom_Model/_Room3D 再整体 D。
+   4 个独立动画 wrapper 用本包 Furniture_Animations 的最终 closed/open pose；
+   旧 home/placed 存在 before-corner 残留，按清单刷新，不能机械变换旧元数据。
+B. 若 live 已正式接入 canonical revision5：
+   只更新新版静态模型/布局，两原 BookProjector 根 worldZ 各减9.38，
+   homePosition 跟随；X/Y/rotation/scale 及所有子 localTRS 保持。
+   不再执行 10/24 的 yaw90/平移，不动其他三个功能根、镜面/玩家或4动画部件。
+两条路径都退役旧独立 _Room3D/_AdultRoom_Model/Slippers wrapper，因为新 static 已含
+随床移动的新拖鞋。不要同时移动旧独立双鞋并保留 static 双鞋。
+床/桌 mesh 碰撞须随新版 static 的相应节点更新；不要留下旧位置的独立碰撞复制体。
+白桌、床、灯等不新增功能脚本。2D 世界、2D 相机、关卡数据、投影算法完全不动。
+
+Room_Layout 更新要求
+revision/layoutRevision 标识 rev6；刷新 changed static object TRS/bounds、reading_desk
+supportSurfaces、两书 relocation.positionUnity，记录 rev5 到 rev6 的纯Z-9.38增量。
+最终 book quaternion 是 Unity(0,.7071067812,0,.7071067812)，只是作为权威目标核验；
+需要区分“从旧保存场景 yaw0 接入”与“已 canonical yaw90 无需再旋转”。
+保留历史 coordinateMigration 作为旧基准说明，不把它标成每次导入都要重做的动作。
+notebookPatch 相对引用若新包在 BedReadingSwap_20261026/UnityExport 内，应改为
+../../NotebookPatch/Notebook_Manifest.json 或写明确项目绝对/项目相对路径；
+照抄原 ../NotebookPatch/Notebook_Manifest.json 会指向不存在的目录。
+sourceBlend、交付/验证报告路径、slippersIntegration、protectedRootPolicy 同步新事实。
+只改变姿态的相框与几何的 collider/material 策略维持原值。
+
+完成接入后的必要检查
+实际新床/桌/椅/垃圾桶/灯/拖鞋无穿墙与互相穿模，相框支脚接触柜面；
+两书 E 拿取、C归位回新桌面，投影凸包、镜中存储/弹出及2D玩法不变；
+原镜面中心(4.66325,2.015,-.45)、尺寸6.72x3.70、门窗/顶高和其他三个功能位置不变；
+旧独立拖鞋仅一套退役，新 static 可见一双；四动画开合和双门联动不受影响。
+
+新交付只读复核结果（导出完成后追加）
+新 Room_Layout.json 的 942 个 sourceName 与冻结 rev5 完全相同，无增加/删除，
+912 mesh，全部 exportPath、type、collider、defaultVisible 保持对应。
+分组核验：844 个其余对象；桌18节点；椅1；灯6；垃圾桶60（包括篮格/纸张）；
+床1；拖鞋5；相框7。除相框组外，逐节点 worldMatrix 与对应预期平移的最大差
+6.01e-7，mesh bounds 平移最大差8.40e-7m，尺寸没有额外改变。
+相框根及5个图框/画面子件符合统一倾斜差量，最大矩阵差2.63e-7；PictureStand
+单独拟合是源码中的明确修改，不是误移动。导出实际 evaluated bounds 中图框底
+Y1.257663、支架底Y1.257576，柜面Y1.255，约2.6mm余隙，无穿入。
+Changes.json 的 frameBounds 用旋转对象的 bound_box，较 evaluated mesh 更保守，
+其1mm底部余隙与上述2.6mm实测差来自边界算法，不应被误认成不同姿态。
+两功能书最终位置、其他三功能原位、尺寸/镜面/pickup元数据均核对一致。
+9个复制文件逐字节相等；NotebookPatch、Changes、basePackage 与3个包资源引用
+均存在，../../NotebookPatch/Notebook_Manifest.json 路径已正确。
+本轮独立核验基于实际新旧 JSON 与文件字节，不替代实时 Unity 碰撞/交互验收。
+检查时新manifest SHA256：
+083179f448880bb3fd07616bb7fa3723a072ffb8d0e62b2e5499682d8794efff
+检查时新static FBX SHA256：
+c0e47a113bb444175677b85457f1e85d622d5c4531dc76ae74baeed6b81894cc
+
+元数据语义提醒：新 relocation.rotationPolicy 已区分 rev4/rev5，但仍继承
+worldYawDeltaDegreesUnity=90；mirrorIntegration/playerStartProposal 也带历史+90字段。
+这些数值只描述旧rev4到canonical的迁移，不能对已canonical的场景再次执行。
+建议在最终手册/manifest明确 appliesOnlyFromRevision4；本 notes 的接入A/B已经明确。
+若根agent之后只补充这段语义，应更新其 Export_QA 的manifest哈希；本次检查哈希
+保留作当时证据，不能替代后续修订的最终哈希。
+
+最终复核：上述历史旋转字段歧义已修正；coordinateMigration 明确仅适用于revision4、
+revision5已完成、不得重复应用到canonical场景；各relocation改用
+worldYawDeltaDegreesOnlyFromRevision4，镜面策略明确revision5/6保持当前姿态。
+最终manifest SHA256为
+8c64f7ba1e04a6002cbe2dcce9b439a4f5dd0c91c77a0e0e8016b5694032a225，
+与刷新后的 Export_QA.json 一致。当前只读接入审查没有未解决的文件问题。

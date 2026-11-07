@@ -1,0 +1,8 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(original.isDirty)throw new System.Exception("Save current user changes before scene inspection");string originalPath=original.path;
+var paths=new[]{"Level1TestScene","Level02","Level03","Level04","TestScene","Level2Test"};var rows=new System.Collections.Generic.List<object>();
+foreach(string name in paths){var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/"+name+".unity");var m=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.SideMotor>();var c=m.GetComponent<CharacterController>();var v=m.GetComponent<MirrorOfLife.SideCharacterVisual>();
+ rows.Add(new{scene=name,motor=m.name,prefab=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(m.gameObject),h=c.height,r=c.radius,skin=c.skinWidth,center=c.center.y,scaleY=m.transform.lossyScale.y,visual=v==null?null:v.facingRoot.name,visualY=v==null?0:v.facingRoot.localPosition.y,visualScale=v==null?0:v.facingRoot.localScale.y,npcs=UnityEngine.Object.FindObjectsByType<MirrorOfLife.SideInteractable>(FindObjectsSortMode.None).Where(x=>x.GetType().Name.Contains("Npc")||x.GetType().Name.Contains("NPC")||x is MirrorOfLife.AdultBossInteraction).Select(x=>new{name=x.name,type=x.GetType().Name,position=new[]{x.transform.position.x,x.transform.position.y,x.transform.position.z}}).ToArray()});
+}
+UnityEditor.SceneManagement.EditorSceneManager.OpenScene(originalPath);
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/CharacterGrounding_20261031/ScenesBefore.json",Newtonsoft.Json.JsonConvert.SerializeObject(rows,Newtonsoft.Json.Formatting.Indented));return rows;

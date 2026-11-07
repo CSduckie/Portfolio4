@@ -1,0 +1,6105 @@
+{
+  "scene": "Level02",
+  "dirty": false,
+  "roots": [
+    "_Systems",
+    "_Room3D",
+    "_MirrorWorld",
+    "_Presentation",
+    "_Lighting"
+  ],
+  "volumes": [],
+  "cameras": [
+    {
+      "path": "_Room3D/Explorer_Room/Camera_Room",
+      "position": [
+        0.0,
+        1.745,
+        -5.41625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.0,
+      "fov": 65.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":true,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":2,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/Camera_Side",
+      "position": [
+        186.0,
+        3.2,
+        20.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": true,
+      "orthoSize": 5.6,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":false,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/Camera_MirrorFeed",
+      "position": [
+        186.0,
+        3.2,
+        20.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": true,
+      "orthoSize": 5.6,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":false,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/MirrorTransition/Camera_Transition",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.0,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":true,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":-1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    }
+  ],
+  "floors": [
+    {
+      "path": "_Room3D/Floor",
+      "active": false,
+      "position": [
+        0.0,
+        -0.25,
+        0.0
+      ],
+      "scale": [
+        24.0,
+        0.5,
+        21.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            -12.0,
+            -0.5,
+            -10.5
+          ],
+          "max": [
+            12.0,
+            0.0,
+            10.5
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Floor.mat",
+              "name": "M_Floor",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.139999956,
+                0.199999958,
+                0.24999997,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_0",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        0.5
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            0.3
+          ],
+          "max": [
+            0.03,
+            0.022,
+            0.7
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_1",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        1.95
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            1.75
+          ],
+          "max": [
+            0.03,
+            0.022,
+            2.15
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_2",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        3.4
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            3.2
+          ],
+          "max": [
+            0.03,
+            0.022,
+            3.60000014
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_3",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        4.85000038
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            4.65000057
+          ],
+          "max": [
+            0.03,
+            0.022,
+            5.05
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_4",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        6.3
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            6.10000038
+          ],
+          "max": [
+            0.03,
+            0.022,
+            6.5
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Floor_Fascia.001",
+      "active": true,
+      "position": [
+        0.0,
+        -0.179249987,
+        -1.49011612E-08
+      ],
+      "scale": [
+        1.05,
+        1.04999971,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.20274973,
+            -0.242250741,
+            -6.368249
+          ],
+          "max": [
+            5.20274973,
+            -0.116249241,
+            6.368249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_Edge.mat",
+              "name": "CHILD_Redwood_Edge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.3490196,
+                0.188235253,
+                0.149019569,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Floor_OakPlanks.001",
+      "active": true,
+      "position": [
+        0.0,
+        -0.000749998668,
+        -1.16415322E-10
+      ],
+      "scale": [
+        1.05,
+        1.04999971,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -4.9045496,
+            -0.0480007231,
+            -6.112049
+          ],
+          "max": [
+            4.9045496,
+            0.0150007308,
+            6.112049
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_03.mat",
+              "name": "CHILD_Redwood_03",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.450980365,
+                0.223529369,
+                0.184313685,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_02.mat",
+              "name": "CHILD_Redwood_02",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.5019608,
+                0.262745082,
+                0.203921527,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_04.mat",
+              "name": "CHILD_Redwood_04",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.521568537,
+                0.278431326,
+                0.2156862,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_01.mat",
+              "name": "CHILD_Redwood_01",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.470588148,
+                0.2313725,
+                0.188235253,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_00.mat",
+              "name": "CHILD_Redwood_00",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.443137228,
+                0.2196078,
+                0.184313685,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Floor_Substrate.001",
+      "active": true,
+      "position": [
+        0.0,
+        -0.14774999,
+        -1.49011612E-08
+      ],
+      "scale": [
+        1.05,
+        1.04999971,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.18175,
+            -0.29475072,
+            -6.347249
+          ],
+          "max": [
+            5.18175,
+            -0.0007492602,
+            6.347249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_Edge.mat",
+              "name": "CHILD_Redwood_Edge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.3490196,
+                0.188235253,
+                0.149019569,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Aged_ViolinCase_Root.001/StudentV2_Aged_ViolinCase_BaseFloor.001",
+      "active": false,
+      "position": [
+        -1.62,
+        0.0169994831,
+        3.47999978
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            -1.78000009,
+            0.0209995322,
+            3.06
+          ],
+          "max": [
+            -1.45999992,
+            0.0319996327,
+            3.89999962
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Aged_CHADD_ViolinCase_Navy.mat",
+              "name": "StudentV2_Aged_CHADD_ViolinCase_Navy",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.164999962,
+                0.214999974,
+                0.244999945,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Decor_Root.001/StudentV2_Aged_ViolinCase_Root.001/StudentV2_Aged_ViolinCase_FloorLining.001",
+      "active": false,
+      "position": [
+        -1.62,
+        0.0169994831,
+        3.47999978
+      ],
+      "scale": [
+        0.999999762,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            -1.7636801,
+            0.0319995359,
+            3.07763982
+          ],
+          "max": [
+            -1.47631991,
+            0.0369996279,
+            3.88235974
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Aged_CHADD_ViolinCase_Burgundy.mat",
+              "name": "StudentV2_Aged_CHADD_ViolinCase_Burgundy",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.37499997,
+                0.124999978,
+                0.154999971,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        0.9999999,
+        0.9999999
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001",
+      "active": true,
+      "position": [
+        2.48,
+        0.0159995556,
+        3.71999979
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001/StudentV2_FloorExam_00_Header.001",
+      "active": true,
+      "position": [
+        2.36939573,
+        0.0175995827,
+        3.805747
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.36749268,
+            0.01759954,
+            3.80428886
+          ],
+          "max": [
+            2.47056437,
+            0.0175995436,
+            3.840664
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001/StudentV2_FloorExam_00_Line_0.001",
+      "active": true,
+      "position": [
+        2.381159,
+        0.0177996159,
+        3.750557
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.38042068,
+            0.0177995488,
+            3.75002646
+          ],
+          "max": [
+            2.466588,
+            0.0177995525,
+            3.77625632
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001/StudentV2_FloorExam_00_Line_1.001",
+      "active": true,
+      "position": [
+        2.38858867,
+        0.0177996159,
+        3.7157
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.38745451,
+            0.0177995525,
+            3.71456027
+          ],
+          "max": [
+            2.47265482,
+            0.0177995563,
+            3.7402966
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001/StudentV2_FloorExam_00_Line_2.001",
+      "active": true,
+      "position": [
+        2.396018,
+        0.0177996159,
+        3.68084288
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.394967,
+            0.0177995563,
+            3.681036
+          ],
+          "max": [
+            2.44079542,
+            0.01779956,
+            3.69708776
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001/StudentV2_FloorExam_00_Line_3.001",
+      "active": true,
+      "position": [
+        2.40344715,
+        0.0177996159,
+        3.64598584
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.40205264,
+            0.0177995618,
+            3.64574671
+          ],
+          "max": [
+            2.47352672,
+            0.0177995656,
+            3.66798258
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001/StudentV2_FloorExam_00_Note.001",
+      "active": true,
+      "position": [
+        2.418896,
+        0.0177996159,
+        3.60372782
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.41770363,
+            0.0177995656,
+            3.60292125
+          ],
+          "max": [
+            2.49405813,
+            0.01779957,
+            3.62741828
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_RedMark.mat",
+              "name": "StudentV2_RedMark",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6784314,
+                0.368627429,
+                0.2862745,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001/StudentV2_FloorExam_00_Rule.001",
+      "active": true,
+      "position": [
+        2.462046,
+        0.01769948,
+        3.80423784
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.37259865,
+            0.0174495447,
+            3.784706
+          ],
+          "max": [
+            2.55149317,
+            0.01794955,
+            3.82376957
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_00.001/StudentV2_FloorExam_00_Sheet.001",
+      "active": true,
+      "position": [
+        2.48,
+        0.0166995525,
+        3.72000027
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.34635043,
+            0.015999537,
+            3.55287433
+          ],
+          "max": [
+            2.61364961,
+            0.0173995756,
+            3.88712621
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001",
+      "active": true,
+      "position": [
+        2.4,
+        0.01679945,
+        3.52999973
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001/StudentV2_FloorExam_01_Header.001",
+      "active": true,
+      "position": [
+        2.3315177,
+        0.018399477,
+        3.65204954
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.33215976,
+            0.018399559,
+            3.63091278
+          ],
+          "max": [
+            2.435335,
+            0.0183995627,
+            3.665348
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001/StudentV2_FloorExam_01_Line_0.001",
+      "active": true,
+      "position": [
+        2.32086062,
+        0.01859951,
+        3.596635
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.32159138,
+            0.0185995679,
+            3.57945037
+          ],
+          "max": [
+            2.40793657,
+            0.0185995717,
+            3.60402179
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001/StudentV2_FloorExam_01_Line_1.001",
+      "active": true,
+      "position": [
+        2.31412959,
+        0.01859951,
+        3.56163645
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.31419945,
+            0.0185995717,
+            3.544244
+          ],
+          "max": [
+            2.39958,
+            0.0185995754,
+            3.568339
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001/StudentV2_FloorExam_01_Line_2.001",
+      "active": true,
+      "position": [
+        2.3073988,
+        0.01859951,
+        3.52663779
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30779815,
+            0.0185995772,
+            3.51809978
+          ],
+          "max": [
+            2.35367513,
+            0.0185995772,
+            3.533288
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001/StudentV2_FloorExam_01_Line_3.001",
+      "active": true,
+      "position": [
+        2.30066776,
+        0.01859951,
+        3.49163938
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30073023,
+            0.018599581,
+            3.4778533
+          ],
+          "max": [
+            2.37234116,
+            0.0185995847,
+            3.49871826
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001/StudentV2_FloorExam_01_Note.001",
+      "active": true,
+      "position": [
+        2.29844069,
+        0.01859951,
+        3.446701
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.29871964,
+            0.0185995847,
+            3.43131781
+          ],
+          "max": [
+            2.37520432,
+            0.0185995884,
+            3.45435667
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_RedMark.mat",
+              "name": "StudentV2_RedMark",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6784314,
+                0.368627429,
+                0.2862745,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001/StudentV2_FloorExam_01_Rule.001",
+      "active": true,
+      "position": [
+        2.4162662,
+        0.0184996128,
+        3.61457968
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.32646561,
+            0.0182495657,
+            3.59683633
+          ],
+          "max": [
+            2.5060668,
+            0.01874957,
+            3.632323
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_01.001/StudentV2_FloorExam_01_Sheet.001",
+      "active": true,
+      "position": [
+        2.39999986,
+        0.0174994469,
+        3.52999949
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.268844,
+            0.016799558,
+            3.36434174
+          ],
+          "max": [
+            2.53115582,
+            0.0181995966,
+            3.69565725
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001",
+      "active": true,
+      "position": [
+        2.04,
+        0.0175995827,
+        3.49999976
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001/StudentV2_FloorExam_02_Header.001",
+      "active": true,
+      "position": [
+        1.92138767,
+        0.01919961,
+        3.574277
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.918133,
+            0.0191995669,
+            3.572957
+          ],
+          "max": [
+            2.02007174,
+            0.01919957,
+            3.61879826
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001/StudentV2_FloorExam_02_Line_0.001",
+      "active": true,
+      "position": [
+        1.93860173,
+        0.0193994045,
+        3.52053642
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.93709755,
+            0.0193995759,
+            3.52011013
+          ],
+          "max": [
+            2.02186084,
+            0.01939958,
+            3.55446053
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001/StudentV2_FloorExam_02_Line_1.001",
+      "active": true,
+      "position": [
+        1.949474,
+        0.0193994045,
+        3.48659515
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.94766676,
+            0.01939958,
+            3.485517
+          ],
+          "max": [
+            2.03145719,
+            0.0193995833,
+            3.51929283
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001/StudentV2_FloorExam_02_Line_2.001",
+      "active": true,
+      "position": [
+        1.96034634,
+        0.0193994045,
+        3.452654
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.95862412,
+            0.0193995833,
+            3.452881
+          ],
+          "max": [
+            2.00393534,
+            0.0193995871,
+            3.47314763
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001/StudentV2_FloorExam_02_Line_3.001",
+      "active": true,
+      "position": [
+        1.97121859,
+        0.0193994045,
+        3.418713
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.96912277,
+            0.0193995871,
+            3.4184916
+          ],
+          "max": [
+            2.03948426,
+            0.01939959,
+            3.44744
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001/StudentV2_FloorExam_02_Note.001",
+      "active": true,
+      "position": [
+        1.99080873,
+        0.0193994045,
+        3.37820816
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.988843,
+            0.0193995927,
+            3.37746978
+          ],
+          "max": [
+            2.06409025,
+            0.0193995964,
+            3.40910077
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_RedMark.mat",
+              "name": "StudentV2_RedMark",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6784314,
+                0.368627429,
+                0.2862745,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001/StudentV2_FloorExam_02_Rule.001",
+      "active": true,
+      "position": [
+        2.013725,
+        0.0192995071,
+        3.58202457
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.92657685,
+            0.0190495681,
+            3.55368137
+          ],
+          "max": [
+            2.10087323,
+            0.0195495766,
+            3.61036777
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_02.001/StudentV2_FloorExam_02_Sheet.001",
+      "active": true,
+      "position": [
+        2.04,
+        0.01829958,
+        3.49999976
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.89470375,
+            0.01759956,
+            3.32654715
+          ],
+          "max": [
+            2.1852963,
+            0.0189996026,
+            3.67345238
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001",
+      "active": true,
+      "position": [
+        2.15,
+        0.018399477,
+        3.63999987
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001/StudentV2_FloorExam_03_Header.001",
+      "active": true,
+      "position": [
+        2.09276462,
+        0.0199995041,
+        3.76771069
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.0932374,
+            0.0199995488,
+            3.73759055
+          ],
+          "max": [
+            2.19562387,
+            0.0199995525,
+            3.7806356
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001/StudentV2_FloorExam_03_Line_0.001",
+      "active": true,
+      "position": [
+        2.07716966,
+        0.0201995373,
+        3.71347833
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.077818,
+            0.0201995559,
+            3.68868
+          ],
+          "max": [
+            2.16309214,
+            0.02019956,
+            3.72062659
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001/StudentV2_FloorExam_03_Line_1.001",
+      "active": true,
+      "position": [
+        2.06732,
+        0.0201995373,
+        3.67922616
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.06727576,
+            0.0201995615,
+            3.65436172
+          ],
+          "max": [
+            2.15157771,
+            0.0201995652,
+            3.68575764
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001/StudentV2_FloorExam_03_Line_2.001",
+      "active": true,
+      "position": [
+        2.05747128,
+        0.0201995373,
+        3.64497447
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.05787277,
+            0.0201995634,
+            3.63242626
+          ],
+          "max": [
+            2.10338688,
+            0.0201995671,
+            3.65144777
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001/StudentV2_FloorExam_03_Line_3.001",
+      "active": true,
+      "position": [
+        2.04762173,
+        0.0201995373,
+        3.610722
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04765821,
+            0.0201995671,
+            3.5906775
+          ],
+          "max": [
+            2.118428,
+            0.02019957,
+            3.6176393
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001/StudentV2_FloorExam_03_Note.001",
+      "active": true,
+      "position": [
+        2.04136467,
+        0.0201995373,
+        3.5661664
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.041553,
+            0.0201995727,
+            3.54409552
+          ],
+          "max": [
+            2.1172123,
+            0.0201995764,
+            3.5736165
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_RedMark.mat",
+              "name": "StudentV2_RedMark",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6784314,
+                0.368627429,
+                0.2862745,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001/StudentV2_FloorExam_03_Rule.001",
+      "active": true,
+      "position": [
+        2.17380261,
+        0.02009964,
+        3.72277522
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.085872,
+            0.0198495537,
+            3.69704962
+          ],
+          "max": [
+            2.26173329,
+            0.0203495584,
+            3.74850082
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_03.001/StudentV2_FloorExam_03_Sheet.001",
+      "active": true,
+      "position": [
+        2.14999986,
+        0.019099474,
+        3.63999939
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.0080502,
+            0.0183995441,
+            3.4682653
+          ],
+          "max": [
+            2.29194951,
+            0.0197995864,
+            3.81173348
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001",
+      "active": true,
+      "position": [
+        2.45,
+        0.0191993713,
+        4.13999939
+      ],
+      "scale": [
+        0.9999998,
+        0.9999998,
+        0.99999994
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001/StudentV2_FloorExam_04_Header.001",
+      "active": true,
+      "position": [
+        2.37788773,
+        0.0207996368,
+        4.259939
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.378585,
+            0.020799486,
+            4.24183846
+          ],
+          "max": [
+            2.48183751,
+            0.02079949,
+            4.27333832
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001/StudentV2_FloorExam_04_Line_0.001",
+      "active": true,
+      "position": [
+        2.368897,
+        0.0209994316,
+        4.20423
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.3696537,
+            0.0209994949,
+            4.189617
+          ],
+          "max": [
+            2.456201,
+            0.0209994987,
+            4.21168327
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001/StudentV2_FloorExam_04_Line_1.001",
+      "active": true,
+      "position": [
+        2.363219,
+        0.0209994316,
+        4.169046
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.36332655,
+            0.0209994987,
+            4.15417862
+          ],
+          "max": [
+            2.44891357,
+            0.0209995024,
+            4.17579365
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001/StudentV2_FloorExam_04_Line_2.001",
+      "active": true,
+      "position": [
+        2.357541,
+        0.0209994316,
+        4.13386059
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.35793924,
+            0.0209995043,
+            4.12667656
+          ],
+          "max": [
+            2.40385437,
+            0.0209995043,
+            4.14055824
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001/StudentV2_FloorExam_04_Line_3.001",
+      "active": true,
+      "position": [
+        2.35186315,
+        0.0209994316,
+        4.09867668
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.35193419,
+            0.020999508,
+            4.08700466
+          ],
+          "max": [
+            2.42369676,
+            0.0209995117,
+            4.105797
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001/StudentV2_FloorExam_04_Note.001",
+      "active": true,
+      "position": [
+        2.350985,
+        0.0209994316,
+        4.053692
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.35129356,
+            0.0209995136,
+            4.04056835
+          ],
+          "max": [
+            2.427916,
+            0.0209995173,
+            4.06140232
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_RedMark.mat",
+              "name": "StudentV2_RedMark",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6784314,
+                0.368627429,
+                0.2862745,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001/StudentV2_FloorExam_04_Rule.001",
+      "active": true,
+      "position": [
+        2.46372175,
+        0.0208992958,
+        4.22502851
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.37345886,
+            0.0206494927,
+            4.209981
+          ],
+          "max": [
+            2.55398464,
+            0.0211494975,
+            4.240076
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ink.mat",
+              "name": "StudentV2_Ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.2313725,
+                0.3098039,
+                0.3490196,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorExam_04.001/StudentV2_FloorExam_04_Sheet.001",
+      "active": true,
+      "position": [
+        2.44999981,
+        0.0198993683,
+        4.13999939
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.32268214,
+            0.019199485,
+            3.97666764
+          ],
+          "max": [
+            2.57731748,
+            0.0205995236,
+            4.303331
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001",
+      "active": true,
+      "position": [
+        2.17257547,
+        0.0169997215,
+        4.017819
+      ],
+      "scale": [
+        0.9999998,
+        0.999999642,
+        0.9999998
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_Cover_0.001",
+      "active": true,
+      "position": [
+        2.17257524,
+        0.0199995041,
+        4.01781845
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.011655,
+            0.0169994961,
+            3.80976439
+          ],
+          "max": [
+            2.33349538,
+            0.0229995456,
+            4.22587252
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Rust.mat",
+              "name": "StudentV2_Rust",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6627451,
+                0.376470566,
+                0.2823529,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_Cover_0.002",
+      "active": true,
+      "position": [
+        2.17257524,
+        0.0609996319,
+        4.01781845
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.011655,
+            0.05799949,
+            3.80976439
+          ],
+          "max": [
+            2.33349538,
+            0.06399954,
+            4.22587252
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Rust.mat",
+              "name": "StudentV2_Rust",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6627451,
+                0.376470566,
+                0.2823529,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_CoverRule.001",
+      "active": true,
+      "position": [
+        2.17569876,
+        0.06479955,
+        3.96190667
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.05879712,
+            0.06449953,
+            3.95388412
+          ],
+          "max": [
+            2.29260039,
+            0.06509952,
+            3.96992922
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_PageLine_0.001",
+      "active": true,
+      "position": [
+        2.31734967,
+        0.028999567,
+        4.025905
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30634856,
+            0.0286994968,
+            3.835183
+          ],
+          "max": [
+            2.32835078,
+            0.02929954,
+            4.2166276
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_PageLine_1.001",
+      "active": true,
+      "position": [
+        2.31734967,
+        0.04199958,
+        4.025905
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30634856,
+            0.0416994952,
+            3.835183
+          ],
+          "max": [
+            2.32835078,
+            0.0422995426,
+            4.2166276
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_PageLine_2.001",
+      "active": true,
+      "position": [
+        2.31734967,
+        0.05499959,
+        4.025905
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30634856,
+            0.05469949,
+            3.835183
+          ],
+          "max": [
+            2.32835078,
+            0.05529954,
+            4.2166276
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_Pages.001",
+      "active": true,
+      "position": [
+        2.17257524,
+        0.04049945,
+        4.01781845
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.01789665,
+            0.0214994941,
+            3.81459212
+          ],
+          "max": [
+            2.32725382,
+            0.05949954,
+            4.221045
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_PageEdge.mat",
+              "name": "StudentV2_PageEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.8117647,
+                0.768627465,
+                0.670588255,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_Spine.001",
+      "active": true,
+      "position": [
+        2.025804,
+        0.04049945,
+        4.009621
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.01165533,
+            0.016999498,
+            3.809765
+          ],
+          "max": [
+            2.03995323,
+            0.06399954,
+            4.20947742
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Rust.mat",
+              "name": "StudentV2_Rust",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6627451,
+                0.376470566,
+                0.2823529,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_Sub.001",
+      "active": true,
+      "position": [
+        2.05365419,
+        0.06479955,
+        3.99515176
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.053585,
+            0.06479952,
+            3.99485278
+          ],
+          "max": [
+            2.12715,
+            0.06479952,
+            4.00792
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_00.001/StudentV2_FloorTextbook_00_Title.001",
+      "active": true,
+      "position": [
+        2.04896975,
+        0.06479931,
+        4.07902145
+      ],
+      "scale": [
+        0.99999994,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04888272,
+            0.06479951,
+            4.076182
+          ],
+          "max": [
+            2.18329978,
+            0.06479951,
+            4.108496
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001",
+      "active": true,
+      "position": [
+        2.17525554,
+        0.06519961,
+        4.025176
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_Cover_0.001",
+      "active": true,
+      "position": [
+        2.17525578,
+        0.0681993961,
+        4.02517653
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.0237534,
+            0.06519949,
+            3.82405233
+          ],
+          "max": [
+            2.32675815,
+            0.07119953,
+            4.22630072
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Blue.mat",
+              "name": "StudentV2_Blue",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.388235271,
+                0.5372548,
+                0.6039216,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_Cover_0.002",
+      "active": true,
+      "position": [
+        2.17525578,
+        0.116199493,
+        4.02517653
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.0237534,
+            0.113199487,
+            3.82405233
+          ],
+          "max": [
+            2.32675815,
+            0.119199529,
+            4.22630072
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Blue.mat",
+              "name": "StudentV2_Blue",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.388235271,
+                0.5372548,
+                0.6039216,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_CoverRule.001",
+      "active": true,
+      "position": [
+        2.17567754,
+        0.119999409,
+        3.9691782
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.05866957,
+            0.119699515,
+            3.96679688
+          ],
+          "max": [
+            2.29268551,
+            0.120299511,
+            3.97155952
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_PageLine_0.001",
+      "active": true,
+      "position": [
+        2.320252,
+        0.07719946,
+        4.02626848
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.318463,
+            0.07689949,
+            3.83527136
+          ],
+          "max": [
+            2.3220408,
+            0.07749953,
+            4.21726561
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_PageLine_1.001",
+      "active": true,
+      "position": [
+        2.320252,
+        0.0936994553,
+        4.02626848
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.318463,
+            0.09339949,
+            3.83527136
+          ],
+          "max": [
+            2.3220408,
+            0.09399953,
+            4.21726561
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_PageLine_2.001",
+      "active": true,
+      "position": [
+        2.320252,
+        0.110199451,
+        4.02626848
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.318463,
+            0.109899491,
+            3.83527136
+          ],
+          "max": [
+            2.3220408,
+            0.110499531,
+            4.21726561
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_Pages.001",
+      "active": true,
+      "position": [
+        2.17525578,
+        0.092199564,
+        4.02517653
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.029787,
+            0.06969949,
+            3.82859731
+          ],
+          "max": [
+            2.32072449,
+            0.114699535,
+            4.221756
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_PageEdge.mat",
+              "name": "StudentV2_PageEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.8117647,
+                0.768627465,
+                0.670588255,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_Spine.001",
+      "active": true,
+      "position": [
+        2.02826023,
+        0.092199564,
+        4.02406931
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.02375364,
+            0.06519949,
+            3.82405233
+          ],
+          "max": [
+            2.03276682,
+            0.119199537,
+            4.22408628
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Blue.mat",
+              "name": "StudentV2_Blue",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.388235271,
+                0.5372548,
+                0.6039216,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_Sub.001",
+      "active": true,
+      "position": [
+        2.05537939,
+        0.119999409,
+        4.008273
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.05572939,
+            0.119999513,
+            4.007953
+          ],
+          "max": [
+            2.12887955,
+            0.119999513,
+            4.01750326
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_01.001/StudentV2_FloorTextbook_01_Title.001",
+      "active": true,
+      "position": [
+        2.05474663,
+        0.119999409,
+        4.09227
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.055516,
+            0.119999506,
+            4.089577
+          ],
+          "max": [
+            2.18914,
+            0.119999506,
+            4.115193
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001",
+      "active": true,
+      "position": [
+        2.159504,
+        0.120399475,
+        4.03429556
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_Cover_0.001",
+      "active": true,
+      "position": [
+        2.159504,
+        0.123399496,
+        4.03429556
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.99339449,
+            0.120399468,
+            3.82251644
+          ],
+          "max": [
+            2.3256135,
+            0.126399517,
+            4.24607468
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ochre.mat",
+              "name": "StudentV2_Ochre",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7607843,
+                0.5921568,
+                0.313725471,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_Cover_0.057999999999999996.001",
+      "active": true,
+      "position": [
+        2.159504,
+        0.178399563,
+        4.03429556
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.99339449,
+            0.175399467,
+            3.82251644
+          ],
+          "max": [
+            2.3256135,
+            0.181399509,
+            4.24607468
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ochre.mat",
+              "name": "StudentV2_Ochre",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7607843,
+                0.5921568,
+                0.313725471,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_CoverRule.001",
+      "active": true,
+      "position": [
+        2.15484762,
+        0.182199478,
+        3.978489
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.038128,
+            0.181899488,
+            3.96726632
+          ],
+          "max": [
+            2.27156734,
+            0.1824995,
+            3.98971152
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_PageLine_0.001",
+      "active": true,
+      "position": [
+        2.30400157,
+        0.132399559,
+        4.02223969
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.28777218,
+            0.132099465,
+            3.831872
+          ],
+          "max": [
+            2.320231,
+            0.1326995,
+            4.21260738
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_PageLine_1.001",
+      "active": true,
+      "position": [
+        2.30400157,
+        0.15239954,
+        4.02223969
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.28777218,
+            0.152099475,
+            3.831872
+          ],
+          "max": [
+            2.320231,
+            0.152699515,
+            4.21260738
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_PageLine_2.001",
+      "active": true,
+      "position": [
+        2.30400157,
+        0.172399521,
+        4.02223969
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.28777218,
+            0.172099486,
+            3.831872
+          ],
+          "max": [
+            2.320231,
+            0.172699526,
+            4.21260738
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_Pages.001",
+      "active": true,
+      "position": [
+        2.159504,
+        0.15089941,
+        4.03429556
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.99974787,
+            0.124899462,
+            3.82749963
+          ],
+          "max": [
+            2.31926012,
+            0.176899508,
+            4.24109125
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_PageEdge.mat",
+              "name": "StudentV2_PageEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.8117647,
+                0.768627465,
+                0.670588255,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_Spine.001",
+      "active": true,
+      "position": [
+        2.01301265,
+        0.15089941,
+        4.04651737
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.99339414,
+            0.12039946,
+            3.84696054
+          ],
+          "max": [
+            2.03263116,
+            0.181399509,
+            4.246074
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ochre.mat",
+              "name": "StudentV2_Ochre",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7607843,
+                0.5921568,
+                0.313725471,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_Sub.001",
+      "active": true,
+      "position": [
+        2.03858924,
+        0.182199478,
+        4.02832747
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.03897619,
+            0.1821995,
+            4.02188873
+          ],
+          "max": [
+            2.11262512,
+            0.1821995,
+            4.03693962
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_02.001/StudentV2_FloorTextbook_02_Title.001",
+      "active": true,
+      "position": [
+        2.045573,
+        0.182199478,
+        4.11203671
+      ],
+      "scale": [
+        0.99999994,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04700446,
+            0.182199478,
+            4.10044861
+          ],
+          "max": [
+            2.15402913,
+            0.182199478,
+            4.13363075
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001",
+      "active": true,
+      "position": [
+        2.16977167,
+        0.182599545,
+        4.01807451
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_Cover_0.001",
+      "active": true,
+      "position": [
+        2.16977167,
+        0.185599566,
+        4.01807451
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.01517367,
+            0.18259947,
+            3.81464958
+          ],
+          "max": [
+            2.32436967,
+            0.188599512,
+            4.22149944
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Sage.mat",
+              "name": "StudentV2_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.5098039,
+                0.5803921,
+                0.478431284,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_Cover_0.002",
+      "active": true,
+      "position": [
+        2.16977167,
+        0.226599455,
+        4.01807451
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.01517367,
+            0.223599464,
+            3.81464958
+          ],
+          "max": [
+            2.32436967,
+            0.2295995,
+            4.22149944
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Sage.mat",
+              "name": "StudentV2_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.5098039,
+                0.5803921,
+                0.478431284,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_CoverRule.001",
+      "active": true,
+      "position": [
+        2.16847277,
+        0.23039937,
+        3.96208954
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.05146956,
+            0.230099484,
+            3.95787644
+          ],
+          "max": [
+            2.285476,
+            0.2306995,
+            3.96630263
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_PageLine_0.001",
+      "active": true,
+      "position": [
+        2.31473231,
+        0.19459939,
+        4.014712
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30995274,
+            0.194299459,
+            3.82375526
+          ],
+          "max": [
+            2.319512,
+            0.1948995,
+            4.20566845
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_PageLine_1.001",
+      "active": true,
+      "position": [
+        2.31473231,
+        0.2075994,
+        4.014712
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30995274,
+            0.207299471,
+            3.82375526
+          ],
+          "max": [
+            2.319512,
+            0.207899511,
+            4.20566845
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_PageLine_2.001",
+      "active": true,
+      "position": [
+        2.31473231,
+        0.220599413,
+        4.014712
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30995274,
+            0.220299467,
+            3.82375526
+          ],
+          "max": [
+            2.319512,
+            0.2208995,
+            4.20566845
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_Pages.001",
+      "active": true,
+      "position": [
+        2.16977167,
+        0.20609951,
+        4.01807451
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.02127647,
+            0.187099457,
+            3.81928754
+          ],
+          "max": [
+            2.31826687,
+            0.2250995,
+            4.21686172
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_PageEdge.mat",
+              "name": "StudentV2_PageEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.8117647,
+                0.768627465,
+                0.670588255,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_Spine.001",
+      "active": true,
+      "position": [
+        2.022811,
+        0.20609951,
+        4.021484
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.01517344,
+            0.182599455,
+            3.821468
+          ],
+          "max": [
+            2.03044844,
+            0.2295995,
+            4.22149944
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Sage.mat",
+              "name": "StudentV2_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.5098039,
+                0.5803921,
+                0.478431284,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_Sub.001",
+      "active": true,
+      "position": [
+        2.04943252,
+        0.230399609,
+        4.00486135
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04984021,
+            0.230399489,
+            4.00287342
+          ],
+          "max": [
+            2.12140679,
+            0.230399489,
+            4.013526
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_03.001/StudentV2_FloorTextbook_03_Title.001",
+      "active": true,
+      "position": [
+        2.05138087,
+        0.230399609,
+        4.088839
+      ],
+      "scale": [
+        0.9999998,
+        0.9999997,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.05214882,
+            0.230399475,
+            4.08366251
+          ],
+          "max": [
+            2.158659,
+            0.230399475,
+            4.110414
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001",
+      "active": true,
+      "position": [
+        2.15954137,
+        0.230799437,
+        4.048392
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_Cover_0.001",
+      "active": true,
+      "position": [
+        2.15954137,
+        0.233799458,
+        4.048392
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00824881,
+            0.2307995,
+            3.84742427
+          ],
+          "max": [
+            2.310834,
+            0.236799538,
+            4.249359
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Rust.mat",
+              "name": "StudentV2_Rust",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6627451,
+                0.376470566,
+                0.2823529,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_Cover_0.002",
+      "active": true,
+      "position": [
+        2.15954137,
+        0.281799555,
+        4.048392
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00824881,
+            0.278799474,
+            3.84742427
+          ],
+          "max": [
+            2.310834,
+            0.284799516,
+            4.249359
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Rust.mat",
+              "name": "StudentV2_Rust",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6627451,
+                0.376470566,
+                0.2823529,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_CoverRule.001",
+      "active": true,
+      "position": [
+        2.1591785,
+        0.28559947,
+        3.99239326
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04217124,
+            0.2852995,
+            3.99013519
+          ],
+          "max": [
+            2.27618575,
+            0.2858995,
+            3.99465084
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_PageLine_0.001",
+      "active": true,
+      "position": [
+        2.30453825,
+        0.24279952,
+        4.047453
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30295086,
+            0.242499486,
+            3.85645413
+          ],
+          "max": [
+            2.30612564,
+            0.243099526,
+            4.23845053
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_PageLine_1.001",
+      "active": true,
+      "position": [
+        2.30453825,
+        0.259299517,
+        4.047453
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30295086,
+            0.258999467,
+            3.85645413
+          ],
+          "max": [
+            2.30612564,
+            0.2595995,
+            4.23845053
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_PageLine_2.001",
+      "active": true,
+      "position": [
+        2.30453825,
+        0.2757995,
+        4.047453
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.30295086,
+            0.275499463,
+            3.85645413
+          ],
+          "max": [
+            2.30612564,
+            0.2760995,
+            4.23845053
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_Pages.001",
+      "active": true,
+      "position": [
+        2.15954137,
+        0.257799625,
+        4.048392
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.014278,
+            0.235299483,
+            3.851963
+          ],
+          "max": [
+            2.3048048,
+            0.280299544,
+            4.24482059
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_PageEdge.mat",
+              "name": "StudentV2_PageEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.8117647,
+                0.768627465,
+                0.670588255,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_Spine.001",
+      "active": true,
+      "position": [
+        2.01254439,
+        0.257799625,
+        4.049344
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00824881,
+            0.230799481,
+            3.84932876
+          ],
+          "max": [
+            2.01684,
+            0.284799516,
+            4.249359
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Rust.mat",
+              "name": "StudentV2_Rust",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6627451,
+                0.376470566,
+                0.2823529,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_Sub.001",
+      "active": true,
+      "position": [
+        2.03944063,
+        0.28559947,
+        4.03316975
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.03985381,
+            0.2855995,
+            4.03237057
+          ],
+          "max": [
+            2.11299539,
+            0.2855995,
+            4.04184341
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_04.001/StudentV2_FloorTextbook_04_Title.001",
+      "active": true,
+      "position": [
+        2.03998446,
+        0.28559947,
+        4.11716747
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04110861,
+            0.2855995,
+            4.11366844
+          ],
+          "max": [
+            2.147449,
+            0.2855995,
+            4.13907146
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001",
+      "active": true,
+      "position": [
+        2.18029881,
+        0.285999537,
+        4.045353
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_Cover_0.001",
+      "active": true,
+      "position": [
+        2.18029881,
+        0.288999557,
+        4.04535246
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.02566528,
+            0.285999477,
+            3.8419013
+          ],
+          "max": [
+            2.33493233,
+            0.291999519,
+            4.24880362
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Blue.mat",
+              "name": "StudentV2_Blue",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.388235271,
+                0.5372548,
+                0.6039216,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_Cover_0.057999999999999996.001",
+      "active": true,
+      "position": [
+        2.18029881,
+        0.3439994,
+        4.04535246
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.02566528,
+            0.340999484,
+            3.8419013
+          ],
+          "max": [
+            2.33493233,
+            0.346999526,
+            4.24880362
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Blue.mat",
+              "name": "StudentV2_Blue",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.388235271,
+                0.5372548,
+                0.6039216,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_CoverRule.001",
+      "active": true,
+      "position": [
+        2.17898941,
+        0.34779954,
+        3.98936725
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.06198621,
+            0.34749952,
+            3.98513317
+          ],
+          "max": [
+            2.29599261,
+            0.3480995,
+            3.99360132
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_PageLine_0.001",
+      "active": true,
+      "position": [
+        2.32525921,
+        0.297999382,
+        4.04196262
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.3204453,
+            0.297699481,
+            3.85100651
+          ],
+          "max": [
+            2.330073,
+            0.298299521,
+            4.23291874
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_PageLine_1.001",
+      "active": true,
+      "position": [
+        2.32525921,
+        0.3179996,
+        4.04196262
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.3204453,
+            0.3176995,
+            3.85100651
+          ],
+          "max": [
+            2.330073,
+            0.318299532,
+            4.23291874
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_PageLine_2.001",
+      "active": true,
+      "position": [
+        2.32525921,
+        0.337999582,
+        4.04196262
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.3204453,
+            0.337699473,
+            3.85100651
+          ],
+          "max": [
+            2.330073,
+            0.3382995,
+            4.23291874
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_Pages.001",
+      "active": true,
+      "position": [
+        2.18029881,
+        0.316499472,
+        4.04535246
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.0317688,
+            0.290499479,
+            3.84654021
+          ],
+          "max": [
+            2.32882881,
+            0.342499524,
+            4.24416447
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_PageEdge.mat",
+              "name": "StudentV2_PageEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.8117647,
+                0.768627465,
+                0.670588255,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_Spine.001",
+      "active": true,
+      "position": [
+        2.03333879,
+        0.316499472,
+        4.048788
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.02566528,
+            0.285999477,
+            3.84877253
+          ],
+          "max": [
+            2.04101229,
+            0.346999526,
+            4.24880362
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Blue.mat",
+              "name": "StudentV2_Blue",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.388235271,
+                0.5372548,
+                0.6039216,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_Sub.001",
+      "active": true,
+      "position": [
+        2.05995774,
+        0.34779954,
+        4.03216076
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.06036568,
+            0.3477995,
+            4.03012037
+          ],
+          "max": [
+            2.1336174,
+            0.3477995,
+            4.04082537
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_05.001/StudentV2_FloorTextbook_05_Title.001",
+      "active": true,
+      "position": [
+        2.061921,
+        0.34779954,
+        4.11613846
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.06268835,
+            0.3477995,
+            4.11093044
+          ],
+          "max": [
+            2.1697216,
+            0.3477995,
+            4.13771248
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001",
+      "active": true,
+      "position": [
+        2.168177,
+        0.348199368,
+        4.01749325
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_Cover_0.001",
+      "active": true,
+      "position": [
+        2.168177,
+        0.351199627,
+        4.01749325
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00688076,
+            0.3481995,
+            3.80916715
+          ],
+          "max": [
+            2.329473,
+            0.354199529,
+            4.22581959
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ochre.mat",
+              "name": "StudentV2_Ochre",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7607843,
+                0.5921568,
+                0.313725471,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_Cover_0.002",
+      "active": true,
+      "position": [
+        2.168177,
+        0.392199516,
+        4.01749325
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00688076,
+            0.3891995,
+            3.80916715
+          ],
+          "max": [
+            2.329473,
+            0.395199537,
+            4.22581959
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ochre.mat",
+              "name": "StudentV2_Ochre",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7607843,
+                0.5921568,
+                0.313725471,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_CoverRule.001",
+      "active": true,
+      "position": [
+        2.17140985,
+        0.395999432,
+        3.961587
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.05451846,
+            0.395699531,
+            3.95333481
+          ],
+          "max": [
+            2.28830123,
+            0.3962995,
+            3.969839
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_PageLine_0.001",
+      "active": true,
+      "position": [
+        2.312935,
+        0.360199451,
+        4.025864
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.301559,
+            0.3598995,
+            3.8351624
+          ],
+          "max": [
+            2.32431126,
+            0.360499531,
+            4.21656561
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_PageLine_1.001",
+      "active": true,
+      "position": [
+        2.312935,
+        0.373199463,
+        4.025864
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.301559,
+            0.3728995,
+            3.8351624
+          ],
+          "max": [
+            2.32431126,
+            0.373499542,
+            4.21656561
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_PageLine_2.001",
+      "active": true,
+      "position": [
+        2.312935,
+        0.386199474,
+        4.025864
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.301559,
+            0.385899484,
+            3.8351624
+          ],
+          "max": [
+            2.32431126,
+            0.386499524,
+            4.21656561
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_Pages.001",
+      "active": true,
+      "position": [
+        2.168177,
+        0.371699572,
+        4.01749372
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.01313066,
+            0.3526995,
+            3.814006
+          ],
+          "max": [
+            2.323223,
+            0.390699536,
+            4.22098064
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_PageEdge.mat",
+              "name": "StudentV2_PageEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.8117647,
+                0.768627465,
+                0.670588255,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_Spine.001",
+      "active": true,
+      "position": [
+        2.021422,
+        0.371699572,
+        4.009006
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00688076,
+            0.3481995,
+            3.80916643
+          ],
+          "max": [
+            2.035963,
+            0.395199537,
+            4.20884562
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Ochre.mat",
+              "name": "StudentV2_Ochre",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.7607843,
+                0.5921568,
+                0.313725471,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_Sub.001",
+      "active": true,
+      "position": [
+        2.04930067,
+        0.395999432,
+        3.99459219
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04921436,
+            0.395999521,
+            3.99429345
+          ],
+          "max": [
+            2.1231575,
+            0.395999521,
+            4.00752449
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_06.001/StudentV2_FloorTextbook_06_Title.001",
+      "active": true,
+      "position": [
+        2.04445124,
+        0.395999432,
+        4.078452
+      ],
+      "scale": [
+        1.0,
+        0.9999998,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04432082,
+            0.395999521,
+            4.07561541
+          ],
+          "max": [
+            2.151765,
+            0.395999521,
+            4.106627
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001",
+      "active": true,
+      "position": [
+        2.16597271,
+        0.3963995,
+        4.04962
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_Cover_0.001",
+      "active": true,
+      "position": [
+        2.16597271,
+        0.399399519,
+        4.04962063
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00145245,
+            0.396399468,
+            3.83897448
+          ],
+          "max": [
+            2.330493,
+            0.4023995,
+            4.260266
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Sage.mat",
+              "name": "StudentV2_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.5098039,
+                0.5803921,
+                0.478431284,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_Cover_0.002",
+      "active": true,
+      "position": [
+        2.16597271,
+        0.447399616,
+        4.04962
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00145245,
+            0.444399476,
+            3.83897448
+          ],
+          "max": [
+            2.330493,
+            0.450399518,
+            4.260266
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Sage.mat",
+              "name": "StudentV2_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.5098039,
+                0.5803921,
+                0.478431284,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_CoverRule.001",
+      "active": true,
+      "position": [
+        2.17015576,
+        0.451199532,
+        3.9937768
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.05337048,
+            0.4508995,
+            3.98354149
+          ],
+          "max": [
+            2.286941,
+            0.4514995,
+            4.004012
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_PageLine_0.001",
+      "active": true,
+      "position": [
+        2.31056714,
+        0.408399582,
+        4.06045
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.295951,
+            0.408099473,
+            3.86995745
+          ],
+          "max": [
+            2.32518339,
+            0.4086995,
+            4.25094271
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_PageLine_1.001",
+      "active": true,
+      "position": [
+        2.31056714,
+        0.424899578,
+        4.06045
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.295951,
+            0.424599469,
+            3.86995745
+          ],
+          "max": [
+            2.32518339,
+            0.4251995,
+            4.25094271
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_PageLine_2.001",
+      "active": true,
+      "position": [
+        2.31056714,
+        0.441399574,
+        4.06045
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.295951,
+            0.441099465,
+            3.86995745
+          ],
+          "max": [
+            2.32518339,
+            0.4416995,
+            4.25094271
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_Pages.001",
+      "active": true,
+      "position": [
+        2.16597271,
+        0.423399448,
+        4.04962
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.00777173,
+            0.40089947,
+            3.84391
+          ],
+          "max": [
+            2.32417369,
+            0.445899546,
+            4.25533056
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_PageEdge.mat",
+              "name": "StudentV2_PageEdge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.8117647,
+                0.768627465,
+                0.670588255,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_Spine.001",
+      "active": true,
+      "position": [
+        2.019383,
+        0.423399448,
+        4.03863955
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.001452,
+            0.3963995,
+            3.83897424
+          ],
+          "max": [
+            2.037314,
+            0.450399518,
+            4.238305
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Sage.mat",
+              "name": "StudentV2_Sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.5098039,
+                0.5803921,
+                0.478431284,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_Sub.001",
+      "active": true,
+      "position": [
+        2.04750252,
+        0.451199532,
+        4.024701
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04726863,
+            0.4511995,
+            4.02441
+          ],
+          "max": [
+            2.12084413,
+            0.4511995,
+            4.03884554
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_FloorStudy.001/StudentV2_FloorTextbook_07.001/StudentV2_FloorTextbook_07_Title.001",
+      "active": true,
+      "position": [
+        2.041228,
+        0.451199532,
+        4.10846663
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.04052329,
+            0.4511995,
+            4.10574055
+          ],
+          "max": [
+            2.148152,
+            0.4511995,
+            4.13831043
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/StudentRoom/Materials/StudentV2_Paper.mat",
+              "name": "StudentV2_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.8784314,
+                0.7882353,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "path": "_Room3D/AgeTitle",
+      "text": "STUDENT / LEVEL 2 TEST",
+      "active": false,
+      "position": [
+        -1.9,
+        4.85,
+        8.28
+      ]
+    },
+    {
+      "path": "_Room3D/DeskLabel",
+      "text": "STUDENT / SUPPLY TABLE",
+      "active": false,
+      "position": [
+        -8.0,
+        2.65,
+        4.55
+      ]
+    },
+    {
+      "path": "_Room3D/StateLabel",
+      "text": "LEVEL 02 / STUDENT YEARS",
+      "active": false,
+      "position": [
+        4.5,
+        2.65,
+        4.55
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror/MirrorLabel",
+      "text": "THE MIRROR / LEVEL 02 [ E ]",
+      "active": false,
+      "position": [
+        -2.4,
+        4.4,
+        -0.12
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level02_Student/01_UpperDrawingRoute/Balance_02/LeftPan/FinalGateLink",
+      "text": "LINK / F",
+      "active": true,
+      "position": [
+        233.43,
+        3.0,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level02_Student/01_UpperDrawingRoute/RouteIntroduction",
+      "text": "STUDENT YEARS\nSPACE / DOUBLE JUMP",
+      "active": true,
+      "position": [
+        181.0,
+        4.0,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level02_Student/02_LowerDrawingRoute/ConsoleStairPuzzle/Hint",
+      "text": "F / GAME CONSOLE\nBUILD A CLIMBABLE STAIR",
+      "active": true,
+      "position": [
+        262.24,
+        5.5,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level02_Student/02_LowerDrawingRoute/SuitcaseHint",
+      "text": "V / SUITCASE    E / LIFT\nWASD / MOVE    F / UNFOLD",
+      "active": true,
+      "position": [
+        245.6,
+        4.1,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level02_Student/02_LowerDrawingRoute/LowerRoute",
+      "text": "THE WAY TO WORK",
+      "active": true,
+      "position": [
+        244.0,
+        4.7,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level02_Student/GatePuzzles/FinalGateLabel",
+      "text": "GATE F",
+      "active": true,
+      "position": [
+        289.7,
+        2.6,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level02_Student/StrikeHint",
+      "text": "AIM + G / REMOTE BAT STRIKE",
+      "active": true,
+      "position": [
+        281.5,
+        5.8,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level02_Student/WorkArrival/WorkLabel",
+      "text": "START WORK\nE / RETURN GAME CONSOLE",
+      "active": true,
+      "position": [
+        293.9,
+        3.0,
+        41.0
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/02_CampusBookshops/BookshopSign_Chinese",
+      "text": "校园书店",
+      "active": true,
+      "position": [
+        202.7,
+        2.95,
+        45.378
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/02_CampusBookshops/CafeSign_Chinese",
+      "text": "课间咖啡",
+      "active": true,
+      "position": [
+        209.2,
+        3.25,
+        45.978
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/03_ParkAndWindGardens/GardenName_Chinese",
+      "text": "校园花园",
+      "active": true,
+      "position": [
+        224.2,
+        1.6,
+        44.958
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/04_TravelAndStudentWorkshop/WorkshopSign_Chinese",
+      "text": "创作工坊",
+      "active": true,
+      "position": [
+        257.0,
+        3.35,
+        46.178
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/05_WorkArrival/CareerCenterSign_Chinese",
+      "text": "职业发展中心",
+      "active": true,
+      "position": [
+        296.1,
+        4.1,
+        46.078
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/06_Wayfinding/Start_Chinese",
+      "text": "学生时代 · 向前出发",
+      "active": true,
+      "position": [
+        183.1,
+        3.15,
+        42.558
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/06_Wayfinding/Weight_Chinese",
+      "text": "放下重物 · 开启闸门",
+      "active": true,
+      "position": [
+        201.4,
+        1.75,
+        42.558
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/06_Wayfinding/Balance_Chinese",
+      "text": "天平 · 重量改变高度",
+      "active": true,
+      "position": [
+        218.8,
+        4.4,
+        42.558
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/06_Wayfinding/Wind_Chinese",
+      "text": "点燃草丛 · 借风上升",
+      "active": true,
+      "position": [
+        228.2,
+        6.15,
+        42.558
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/06_Wayfinding/Luggage_Chinese",
+      "text": "行李箱 · 展开搭桥",
+      "active": true,
+      "position": [
+        246.0,
+        4.25,
+        42.558
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/06_Wayfinding/Console_Chinese",
+      "text": "游戏机 · 搭出阶梯",
+      "active": true,
+      "position": [
+        265.8,
+        7.15,
+        42.558
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/06_Wayfinding/Bat_Chinese",
+      "text": "棒球棍 · 远击开关",
+      "active": true,
+      "position": [
+        286.0,
+        4.6,
+        42.558
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_StudentTown_Level02/06_Wayfinding/Arrival_Chinese",
+      "text": "E · 报到 / 交还游戏机",
+      "active": true,
+      "position": [
+        296.0,
+        2.65,
+        42.558
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "path": "_Room3D/_StudentRoomLighting/Sunlight_ThroughWestWindow",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -32.2849,
+        9.604967,
+        17.3578339
+      ],
+      "rotation": [
+        13.999999,
+        116.565063,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.5019608,
+        0.34117648,
+        1.0
+      ],
+      "intensity": 3800.0,
+      "range": 63.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_StudentRoomLighting/SkyBounce_WindowSide",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -2.31,
+        3.55,
+        3.36
+      ],
+      "rotation": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.698039234,
+        0.619607866,
+        1.0
+      ],
+      "intensity": 1.35,
+      "range": 9.5,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_StudentRoomLighting/WarmBounce_DoorSide",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        1.575,
+        3.5,
+        -3.36
+      ],
+      "rotation": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        0.9529412,
+        0.7137255,
+        0.6745098,
+        1.0
+      ],
+      "intensity": 1.5,
+      "range": 9.5,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_StudentRoomLighting/Ceiling_SoftDownlight",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        0.0,
+        4.59,
+        0.0
+      ],
+      "rotation": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        0.827451,
+        0.768627465,
+        0.8627451,
+        1.0
+      ],
+      "intensity": 0.75,
+      "range": 9.975,
+      "mask": 1
+    },
+    {
+      "path": "_Lighting/Key_Directional",
+      "type": "Directional",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        48.0000038,
+        328.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 1.6,
+      "range": 10.0,
+      "mask": -1
+    }
+  ],
+  "sideRoot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "session": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.GameSession\",\"tuning\":{\"fileID\":11400000,\"guid\":\"0087c5627f029fb43b740edf7b510ba2\",\"type\":2},\"startingAge\":1,\"initialInventory\":[],\"input\":{\"instanceID\":0},\"side\":{\"instanceID\":0},\"room\":{\"instanceID\":0},\"sideCamera\":{\"instanceID\":0},\"roomCamera\":{\"instanceID\":0},\"mirrorCamera\":{\"instanceID\":0},\"checkpoints\":{\"instanceID\":0},\"presentation\":{\"instanceID\":0},\"transition\":{\"instanceID\":0},\"projection\":{\"instanceID\":0},\"bubbles\":{\"instanceID\":0},\"sideInteractor\":{\"instanceID\":0},\"studentConsole\":{\"instanceID\":0},\"suitcase\":{\"instanceID\":0},\"weights\":{\"instanceID\":0},\"adultMouse\":{\"instanceID\":0},\"adultSuitcase\":{\"instanceID\":0},\"elderBookReader\":{\"instanceID\":0}}}",
+  "textMeshCount": 25
+}

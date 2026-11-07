@@ -2,22 +2,36 @@ using UnityEngine;
 using UnityEngine.UI;
 namespace MirrorOfLife
 {
-    // Small vector-like icons keep the prototype readable without imported artwork.
+    // Imported inventory sprites retain the original component and unknown-item fallback.
     [RequireComponent(typeof(CanvasRenderer))]
     [AddComponentMenu("Mirror Of Life/UI/Inventory Item Icon")]
     public sealed class InventoryItemIcon : MaskableGraphic
     {
         [SerializeField] private string itemId = "";
+        private Sprite displayedSprite;
         public string ItemId { get { return itemId; } }
+        public Sprite DisplayedSprite { get { return displayedSprite; } }
+        public override Texture mainTexture
+        { get { return displayedSprite != null ? displayedSprite.texture : Texture2D.whiteTexture; } }
+        protected override void OnEnable() { base.OnEnable(); SetItem(itemId); }
         public void SetItem(string value)
         {
             value = value ?? "";
-            if (itemId == value) return;
-            itemId = value; SetVerticesDirty();
+            var library = UiIconLibrary.Default;
+            var sprite = library != null ? library.GetItemSprite(value) : null;
+            if (itemId == value && displayedSprite == sprite) return;
+            itemId = value;
+            displayedSprite = sprite;
+            SetAllDirty();
         }
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();
+            if (displayedSprite != null)
+            {
+                PopulateSprite(mesh);
+                return;
+            }
             if (itemId == "bubble_wand")
             {
                 Line(mesh, new Vector2(.12f,-.39f), new Vector2(-.10f,.01f), .08f);
@@ -174,6 +188,22 @@ namespace MirrorOfLife
                 Line(mesh, new Vector2(-.07f,0), new Vector2(.07f,0), .025f);
                 Line(mesh, new Vector2(0,-.07f), new Vector2(0,.07f), .025f);
             }
+        }
+        private void PopulateSprite(VertexHelper mesh)
+        {
+            Rect bounds = GetPixelAdjustedRect();
+            Vector2 sourceSize = displayedSprite.rect.size;
+            float scale = Mathf.Min(bounds.width / Mathf.Max(1, sourceSize.x),
+                bounds.height / Mathf.Max(1, sourceSize.y));
+            Vector2 half = sourceSize * scale * .5f;
+            Vector2 center = bounds.center;
+            Vector4 uv = UnityEngine.Sprites.DataUtility.GetOuterUV(displayedSprite);
+            mesh.AddVert(center + new Vector2(-half.x, -half.y), color, new Vector2(uv.x, uv.y));
+            mesh.AddVert(center + new Vector2(-half.x, half.y), color, new Vector2(uv.x, uv.w));
+            mesh.AddVert(center + new Vector2(half.x, half.y), color, new Vector2(uv.z, uv.w));
+            mesh.AddVert(center + new Vector2(half.x, -half.y), color, new Vector2(uv.z, uv.y));
+            mesh.AddTriangle(0, 1, 2);
+            mesh.AddTriangle(2, 3, 0);
         }
         private void Ring(VertexHelper mesh, Vector2 center, float radius, float width)
         {

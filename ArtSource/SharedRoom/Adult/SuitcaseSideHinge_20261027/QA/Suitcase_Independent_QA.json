@@ -1,0 +1,964 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "Entire previous short-edge package stays byte-identical",
+      "passed": true,
+      "detail": {
+        "files": 29
+      }
+    },
+    {
+      "check": "Long-edge hinge uses raw Z with config-consistent opening radians",
+      "passed": true
+    },
+    {
+      "check": "Frozen rev8 and mouse sources/packages remain byte-identical",
+      "passed": true,
+      "detail": {
+        "files": 20
+      }
+    },
+    {
+      "check": "Manifest SHA matches actual model",
+      "passed": true
+    },
+    {
+      "check": "Exactly 12 FBX nodes, six meshes, no old merged duplicate",
+      "passed": true
+    },
+    {
+      "check": "Manifest sourceName/path set matches actual FBX",
+      "passed": true
+    },
+    {
+      "check": "Original pickup interface unchanged",
+      "passed": true
+    },
+    {
+      "check": "All visual nodes declare no new collider",
+      "passed": true
+    },
+    {
+      "check": "Closed combined bounds unchanged within 20 micrometres",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "minimumUnity": {
+            "x": -0.2423221331275485,
+            "y": -0.4499999924623151,
+            "z": -0.16656491961154898
+          },
+          "maximumUnity": {
+            "x": 0.24232310970821658,
+            "y": 0.5100001421492171,
+            "z": 0.16656420857143894
+          },
+          "centerUnity": {
+            "x": 4.88290334041408e-07,
+            "y": 0.03000007484345099,
+            "z": -3.555200550203752e-07
+          },
+          "sizeUnity": {
+            "x": 0.48464524283576504,
+            "y": 0.9600001346115321,
+            "z": 0.3331291281829879
+          }
+        },
+        "maxErrorMetres": 5.742517467377528e-07
+      }
+    },
+    {
+      "check": "Closed FBX bounds match manifest",
+      "passed": true
+    },
+    {
+      "check": "All 13 materials resolve to unchanged rev8 palette",
+      "passed": true
+    },
+    {
+      "check": "Every renderer ordered material name/index map matches FBX",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "All 5184 uncut exterior triangles preserved with original material names",
+      "passed": true,
+      "detail": {
+        "retained": 5184,
+        "missingOrWrongMaterial": []
+      }
+    },
+    {
+      "check": "Every preserved exterior vertex retains closed position within 20 micrometres",
+      "passed": true,
+      "detail": {
+        "maxWorldErrorMetres": 5.745863162209819e-07
+      }
+    },
+    {
+      "check": "Only eight hidden caps and two crossing belt islands replace original faces",
+      "passed": true
+    },
+    {
+      "check": "Long-edge hinge bind position matches final config and manifest",
+      "passed": true,
+      "detail": {
+        "actualRaw": [
+          -0.2799997627735139,
+          0.006314036436378953,
+          0.48736423254013067
+        ],
+        "configRaw": [
+          -0.2800000011920929,
+          0.006313620135188103,
+          0.487364262342453
+        ]
+      }
+    },
+    {
+      "check": "Exactly two named 0.75 second 24fps clips, frames 0..18",
+      "passed": true,
+      "detail": [
+        {
+          "name": "Adult_Suitcase_Open",
+          "startSeconds": 0.0,
+          "stopSeconds": 0.75,
+          "durationSeconds": 0.75,
+          "firstFrameZeroBased": 0.0,
+          "lastFrameZeroBased": 18.0,
+          "curveCount": 108,
+          "varyingCurves": [
+            {
+              "modelPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+              "property": "Lcl Rotation",
+              "axis": "d|Z",
+              "keyCount": 19,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 18.0,
+              "first": 0.0,
+              "last": -110.00001525878906,
+              "minimum": -110.00001525878906,
+              "maximum": 0.0,
+              "varying": true
+            }
+          ],
+          "allCurvesHaveDeclaredRange": true
+        },
+        {
+          "name": "Adult_Suitcase_Close",
+          "startSeconds": 0.0,
+          "stopSeconds": 0.75,
+          "durationSeconds": 0.75,
+          "firstFrameZeroBased": 0.0,
+          "lastFrameZeroBased": 18.0,
+          "curveCount": 108,
+          "varyingCurves": [
+            {
+              "modelPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+              "property": "Lcl Rotation",
+              "axis": "d|Z",
+              "keyCount": 19,
+              "firstFrameZeroBased": 0.0,
+              "lastFrameZeroBased": 18.0,
+              "first": -110.00001525878906,
+              "last": 0.0,
+              "minimum": -110.00001525878906,
+              "maximum": 0.0,
+              "varying": true
+            }
+          ],
+          "allCurvesHaveDeclaredRange": true
+        }
+      ]
+    },
+    {
+      "check": "Only LidPivot rotates on configured raw axis to configured angle and reverse",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Actual flat closed/open bounds match manifest",
+      "passed": true
+    },
+    {
+      "check": "Flat lid sweep remains above configured ground support plane at 111 angles",
+      "passed": true,
+      "detail": [
+        {
+          "degrees": 0.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -1.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -2.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -3.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -4.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -5.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -6.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -7.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -8.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -9.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -10.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -11.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -12.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -13.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -14.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -15.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -16.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -17.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -18.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -19.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -20.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -21.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -22.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -23.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -24.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -25.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -26.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -27.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -28.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -29.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -30.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -31.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -32.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -33.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -34.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -35.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -36.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -37.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -38.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -39.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -40.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -41.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -42.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -43.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -44.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -45.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -46.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -47.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -48.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -49.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -50.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -51.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -52.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -53.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -54.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -55.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -56.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -57.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -58.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -59.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -60.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -61.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -62.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -63.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -64.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -65.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -66.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -67.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -68.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -69.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -70.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -71.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -72.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -73.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -74.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -75.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -76.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -77.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -78.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -79.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -80.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -81.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -82.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -83.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -84.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -85.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -86.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -87.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -88.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -89.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -90.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -91.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -92.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -93.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -94.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -95.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -96.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -97.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -98.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -99.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -100.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -101.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -102.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -103.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -104.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -105.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -106.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -107.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -108.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -109.0,
+          "minimumY": -0.4500006350010407
+        },
+        {
+          "degrees": -110.0,
+          "minimumY": -0.4500006350010407
+        }
+      ]
+    },
+    {
+      "check": "True empty cavity: ten opening rays reach recessed lining, not hidden solid caps",
+      "passed": true,
+      "detail": [
+        {
+          "part": "body",
+          "probeOffset": [
+            0,
+            0
+          ],
+          "expectedFloorRawY": 0.13,
+          "hit": {
+            "distance": 0.12368686731158363,
+            "point": [
+              -0.01707317,
+              0.13000048731158362,
+              0.48736427
+            ],
+            "normal": [
+              1.490115941749102e-08,
+              -1.0,
+              6.332613273104328e-25
+            ],
+            "face": 3455
+          }
+        },
+        {
+          "part": "body",
+          "probeOffset": [
+            -0.08,
+            0
+          ],
+          "expectedFloorRawY": 0.13,
+          "hit": {
+            "distance": 0.1236868661194909,
+            "point": [
+              -0.09707317,
+              0.1300004861194909,
+              0.48736427
+            ],
+            "normal": [
+              1.4901159350282273e-08,
+              -1.0,
+              -4.2497454424579633e-17
+            ],
+            "face": 3446
+          }
+        },
+        {
+          "part": "body",
+          "probeOffset": [
+            0.08,
+            0
+          ],
+          "expectedFloorRawY": 0.13,
+          "hit": {
+            "distance": 0.12368686850367638,
+            "point": [
+              0.06292683,
+              0.13000048850367638,
+              0.48736427
+            ],
+            "normal": [
+              1.490115941749102e-08,
+              -1.0,
+              6.332613273104328e-25
+            ],
+            "face": 3455
+          }
+        },
+        {
+          "part": "body",
+          "probeOffset": [
+            0,
+            -0.16
+          ],
+          "expectedFloorRawY": 0.13,
+          "hit": {
+            "distance": 0.12368686731158365,
+            "point": [
+              -0.01707317,
+              0.13000048731158365,
+              0.32736427
+            ],
+            "normal": [
+              1.4901159350282273e-08,
+              -1.0,
+              -4.2497454424579633e-17
+            ],
+            "face": 3446
+          }
+        },
+        {
+          "part": "body",
+          "probeOffset": [
+            0,
+            0.16
+          ],
+          "expectedFloorRawY": 0.13,
+          "hit": {
+            "distance": 0.12368686731158363,
+            "point": [
+              -0.01707317,
+              0.13000048731158362,
+              0.64736427
+            ],
+            "normal": [
+              1.490115941749102e-08,
+              -1.0,
+              6.332613273104328e-25
+            ],
+            "face": 3455
+          }
+        },
+        {
+          "part": "lid",
+          "probeOffset": [
+            0,
+            0
+          ],
+          "expectedFloorRawY": -0.117,
+          "hit": {
+            "distance": 0.12331322682211715,
+            "point": [
+              -0.01707317,
+              -0.11699960682211714,
+              0.48736427
+            ],
+            "normal": [
+              -1.4901159455770696e-08,
+              0.9999999999999998,
+              -2.1248725224102763e-17
+            ],
+            "face": 1986
+          }
+        },
+        {
+          "part": "lid",
+          "probeOffset": [
+            -0.08,
+            0
+          ],
+          "expectedFloorRawY": -0.117,
+          "hit": {
+            "distance": 0.12331322801420991,
+            "point": [
+              -0.09707317,
+              -0.1169996080142099,
+              0.48736427
+            ],
+            "normal": [
+              -1.4901159455770696e-08,
+              0.9999999999999998,
+              -2.1248725224102763e-17
+            ],
+            "face": 1986
+          }
+        },
+        {
+          "part": "lid",
+          "probeOffset": [
+            0.08,
+            0
+          ],
+          "expectedFloorRawY": -0.117,
+          "hit": {
+            "distance": 0.12331322563002438,
+            "point": [
+              0.06292683,
+              -0.11699960563002437,
+              0.48736427
+            ],
+            "normal": [
+              -1.4901159455770696e-08,
+              0.9999999999999998,
+              -2.12487239915399e-17
+            ],
+            "face": 1995
+          }
+        },
+        {
+          "part": "lid",
+          "probeOffset": [
+            0,
+            -0.16
+          ],
+          "expectedFloorRawY": -0.117,
+          "hit": {
+            "distance": 0.12331322682211715,
+            "point": [
+              -0.01707317,
+              -0.11699960682211714,
+              0.32736427
+            ],
+            "normal": [
+              -1.4901159455770696e-08,
+              0.9999999999999998,
+              -2.1248725224102763e-17
+            ],
+            "face": 1986
+          }
+        },
+        {
+          "part": "lid",
+          "probeOffset": [
+            0,
+            0.16
+          ],
+          "expectedFloorRawY": -0.117,
+          "hit": {
+            "distance": 0.12331322682211712,
+            "point": [
+              -0.01707317,
+              -0.11699960682211712,
+              0.64736427
+            ],
+            "normal": [
+              -1.4901159455770696e-08,
+              0.9999999999999998,
+              -2.12487239915399e-17
+            ],
+            "face": 1995
+          }
+        }
+      ]
+    },
+    {
+      "check": "ContentsTarget total scale is unit with original parent scaling compensated",
+      "passed": true,
+      "detail": {
+        "actualScale": [
+          1.000000110873277,
+          1.0000003372197688,
+          1.000000337219769
+        ]
+      }
+    },
+    {
+      "check": "Actual work-document mesh at 0.70 fits body interior and stays above lining",
+      "passed": true,
+      "detail": {
+        "documentRawMin": [
+          -0.2183227196513376,
+          0.058458565844310924,
+          0.21483820122274055
+        ],
+        "documentRawMax": [
+          0.18417736450003083,
+          0.12554192625163635,
+          0.7598902638575207
+        ],
+        "clearanceRaw": {
+          "leftRaw": 0.005238238018874186,
+          "rightRaw": 0.005237254468932778,
+          "nearRaw": 0.054029681263290774,
+          "farRaw": 0.05402975576909674,
+          "bottomRaw": 0.004458073748363656,
+          "topRaw": 0.039985385844310925
+        },
+        "actualWorldScale": 0.7
+      }
+    },
+    {
+      "check": "Inputs stayed frozen during audit",
+      "passed": true
+    }
+  ],
+  "issues": [],
+  "files": {
+    "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\SuitcaseSideHinge_20261027\\UnityExport\\Materials.json": "e2a492e4cb7381ab3ff4976a31a4400f654e5d6ef7af1a316dbba778568f9e99",
+    "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\SuitcaseSideHinge_20261027\\UnityExport\\Suitcase_Packing.json": "c4dcad5b8c50c0759a78d371453830181598d02285b02fee1e2846ccefda7293",
+    "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\SuitcaseSideHinge_20261027\\UnityExport\\Models\\Pickup_suitcase.fbx": "dc80f32b7d915e22d1242b194538408d38fe53e098217cfe29edf32c6f8c0c94",
+    "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\SuitcaseSideHinge_20261027\\Rig_Config.json": "af81e292a2ad80c3c2851101ec6d8aa21651504055d7950cb94c583408704ab7",
+    "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\SuitcaseSideHinge_20261027\\QA\\Exterior_Provenance.json": "f6b9c94d180d712f40bb660da65c11a64c2e30e03c5600908ce90f4b09d2932b"
+  },
+  "animationSummary": [
+    {
+      "name": "Adult_Suitcase_Open",
+      "startSeconds": 0.0,
+      "stopSeconds": 0.75,
+      "durationSeconds": 0.75,
+      "firstFrameZeroBased": 0.0,
+      "lastFrameZeroBased": 18.0,
+      "curveCount": 108,
+      "varyingCurves": [
+        {
+          "modelPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+          "property": "Lcl Rotation",
+          "axis": "d|Z",
+          "keyCount": 19,
+          "firstFrameZeroBased": 0.0,
+          "lastFrameZeroBased": 18.0,
+          "first": 0.0,
+          "last": -110.00001525878906,
+          "minimum": -110.00001525878906,
+          "maximum": 0.0,
+          "varying": true
+        }
+      ],
+      "allCurvesHaveDeclaredRange": true
+    },
+    {
+      "name": "Adult_Suitcase_Close",
+      "startSeconds": 0.0,
+      "stopSeconds": 0.75,
+      "durationSeconds": 0.75,
+      "firstFrameZeroBased": 0.0,
+      "lastFrameZeroBased": 18.0,
+      "curveCount": 108,
+      "varyingCurves": [
+        {
+          "modelPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+          "property": "Lcl Rotation",
+          "axis": "d|Z",
+          "keyCount": 19,
+          "firstFrameZeroBased": 0.0,
+          "lastFrameZeroBased": 18.0,
+          "first": -110.00001525878906,
+          "last": 0.0,
+          "minimum": -110.00001525878906,
+          "maximum": 0.0,
+          "varying": true
+        }
+      ],
+      "allCurvesHaveDeclaredRange": true
+    }
+  ],
+  "retainedOriginalExteriorTriangles": 5184,
+  "maximumExteriorVertexErrorMetres": 5.745863162209819e-07,
+  "reportScope": "Independent file-only FBX audit; not a Unity playtest or arbitrary mesh-mesh collision proof"
+}

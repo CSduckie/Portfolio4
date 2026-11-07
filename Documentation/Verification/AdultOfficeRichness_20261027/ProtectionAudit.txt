@@ -1,0 +1,13 @@
+Level03 办公布景 95 props 精确保护审核：PASS
+
+比对范围：Core_Before.json → Core_After.json，结合 Build/OfficeRichnessAudit.json；全程离线，仅写 Documentation。
+原有 13298 条记录全部保留；13297 条逐字段相同，唯一变化为原 Office 根 Transform 的 m_Children[13] 追加 13_OfficeRichness。原对象 globalObjectId、其他引用和原始序列化值未变。
+原有 3442 个 local/world pose 全部相同；房间、相机、路线、全部原机关、书几何记录、RenderSettings/LightmapSettings 保持。
+新增仅限指定根：400 条记录 = 105 GameObject + 105 Transform + 95 MeshFilter + 95 MeshRenderer，95 件摆设；无 Collider、MonoBehaviour、Light、Animator。95 个 Renderer 均禁投影/接收阴影，renderingLayerMask=1。
+新对象 raw/refs 与收据精确一致；仅将收据中 380 个 m_PrefabInstance 的 UnityEngine.Object: 表示规范为快照的 object:UnityEngine.Object:，未忽略任何对象引用。
+1904 个原依赖文件 SHA 全部不变；新增 104 个依赖文件均在收据清单及 Richness 专属资源/预制体目录内。没有放宽任何旧 Runtime、场景或配置文件哈希。
+Core_After 已保存且 dirty=false；scene SHA256：86e57bd85002666273fe8b1191f07f5d861f42a8fd042ec07c7634cd529ef711
+
+边界：结果只覆盖两次快照之间的布景变更，不包含后续 Connected/描边工作；未在正在编辑的工作目录重新计算资源哈希，避免混入后续任务。未操作 Unity，也不声称完整通关。
+Build 收据的 sceneSaved=false 是保存前状态；最终保存状态由 Core_After 独立确认。
+失败项：无

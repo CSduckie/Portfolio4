@@ -1,0 +1,38 @@
+AdultBriefcaseWorkflow：最终保存态保护审计准备
+状态：等待主线程最终模型接入回执与 Final/Core_Saved 快照；本文件不表示场景验收已通过。
+只读准备，未操作 Unity/Blender，未修改 Assets。
+
+基准
+Before/Core_Baseline.json：2026-10-27T22:06:39.5004036Z，dirty=false，12896条原对象/组件、1666个保护文件。
+该基线已包含正常门、211个新背景道具、原19个作者地形修改及mouse V1。场景SHA15c84a3cc9516085759ead04f4140e8617897de01055138eacbaad7672b3b8b7。
+这次不能再使用门修改之前的11935记录基线；门/过梁现在属于全部保护的既有对象。
+
+已完成的源码预核对
+CodeInstallation_Precheck.json记录13个代码文件：4个Runtime、7个既有测试、2个新测试/helper。
+4 Runtime与7旧测试和新AdultSuitcaseTestFlow逐字节匹配当前草稿SHA；新AdultSuitcasePackingPlayTests实际仅末尾多一个空行，实际SHA8864f1bc10fbafc38a3ea28c70ec8d471bce8b0e019a43eac9593990989c7d66。原件备份SHA均匹配声明。
+最终仍须重新查实际安装哈希，不能把整个Runtime/Tests目录列为例外。其他Gameplay、Player、MirrorProjection、AdultWorkSuitcase、重量/压力板源码及Data不在改动范围。
+
+场景精确例外
+1. _Room3D/StudentSupplies/SuitcasePickup::AdultSuitcasePickup：保留既有组件身份、session和owner。只新增并配置enablePackingWorkflow、packedPuzzleId、placementFloor、caseVisual、lidPivot、packingTarget、documentsVisual、heldLocalPosition/heldLocalEuler、floorEulerOffset/lidOpenEuler、documentFlightStartEuler、openSeconds/packSeconds/closeSeconds、placeDistance、floorClearance、documentFlightArc、packedDocumentScale、placementMask。数值和绑定须以最终manifest/接入回执为准，不猜未冻结的开盖轴或模型wrapper。
+2. _Systems::AdultSuitcaseController 仅新增roomPickup，指向上述原组件。既有2D箱子引用、ID、重量/拖动/重力参数保持。
+3. _Room3D/AdultSupplies/WorkDocuments::LabInteractable.requiredItemId由suitcase清空；其他字段/Collider/TRS/视觉树完整保留。文件飞入为运行时副本/临时显示，不应改变保存态原文件模型。
+4. _Room3D/StudentSupplies/SuitcasePickup/AdultVisual 可替换为真正分离的箱体/箱盖铰链/ContentsTarget视觉子树。例外不得扩大到功能根：原功能根/TRS/BoxCollider/Lab ID/Highlight/灰盒Shell和Handle节点保持。原LabInteractable.visual需精确重绑新body Renderer，不能留旧删除对象的MissingReference；父Transform仅允许该视觉根替换所必需的childref变化。
+5. _MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/BlueShell及/Handle：只允许原MeshFilter.mesh=null；保留两个节点身份/TRS/Renderer/材料。新增一个明确命名的2D视觉子树，沿用现有功能根、Box1.4×.25×1.2、StudentWeight、AdultWorkSuitcase、ID。新2D视觉须按真实顶点或可靠bounds证据落在原物理包络，不另加Collider/脚本/灯光，不投影/接收阴影。
+6. Mouse V2：唯一源为ArtSource/SharedRoom/Adult/MouseReference_20261027/UnityExport/Models/Pickup_mouse.fbx，SHA1ca2d7a3c42c7714c6c1f43c58cb4f45e6fdbc36a52c819875f40e6c1c80c5c9。源独立FBX QA已记录5mesh/6nodes、只有PalmShell/Button_0/Button_1网格变化，Base/Scroll不变，外部bounds完全一致。实际导入保留原FBX .meta/GUID和所有原对象/功能根/Collider/TRS；PalmShell两槽材质按名称Paper/Graphite绑定，其余槽保留。快照中的同GUID Mesh引用可能完全不变，不能据此声称顶点未变化；需同时核对实际资产SHA及独立QA中的输入SHA。
+
+新视觉的限制
+新3D/2D树仅Transform/MeshFilter/MeshRenderer及必要空marker；程序直接驱动lidPivot，不应引入未列明Animator/Mono/Collider。3D源材质的房间灯层处理按最终接入回执，新2D独立材质/阴影设置按2D规则。不得全局改共享成人房材质，以免其它家具变化。
+正式模型未交付/未冻结前，不使用Rig_Config的中间值作为最终hash或姿态授权。须保留原物理根尺寸，防止重复执行历史坐标迁移。
+
+其他全部保护
+原玩家、房间地板/墙/床/两书/原投影proxy、镜面、Cinemachine设置和目标、原家具开合、所有2D地形/门/过梁/背景/玻璃/鼠标块/吸附点/检查点/出口/StageTransfer保持本轮基线。原book数组、RenderSettings、ProjectSettings、其他Scene、全部未列出的文件SHA保持。
+鼠标台阶已知地形回归继续保留：不改Slot_0/MouseStair方法，不把本轮装箱改动与该问题混为一项。
+
+最终需要的最小证据
+- 本轮clean Final/Core_Saved快照及当前磁盘Level03 SHA。
+- 箱子最终接入回执：新3D/2D visual确切根路径；原Lab.visual新目标；Pickup所有新增字段实际值；新/修改资产路径和实际SHA。
+- 冻结开合模型/manifest、材质映射、铰链及ContentsTarget路径；新2D视觉与旧Box包络核对。
+- Mouse V2资产SHA匹配源独立QA，原TRS/Collider/五mesh节点身份与slot语义核对。
+- 最后代码/测试安装哈希；若修Bug改变草稿，按精确新hash复核，不能沿用此预核对结论。
+
+最终报告会逐项列出原记录保持数、精确批准差异、被替换视觉树记录数、新视觉记录数、文件hash差异与未解决问题。不会将Play测试/实际输入结果混入仅结构保护的结论。

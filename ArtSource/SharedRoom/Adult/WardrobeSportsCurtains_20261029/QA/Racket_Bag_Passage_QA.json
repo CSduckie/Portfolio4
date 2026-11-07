@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "method": "Conservative actual evaluated AABB against orthogonal swept upright player capsule; radius .30m. Existing room unchanged.",
+  "scope": "Checks the new bag does not intrude into the existing central-to-bedside approach. Does not replace whole-room navigation QA.",
+  "paths": [
+    {
+      "centerlineBlenderXY": [
+        [
+          0,
+          3.0
+        ],
+        [
+          0,
+          4.55
+        ]
+      ],
+      "capsuleRadius": 0.3,
+      "minimumDistanceToEnclosingBagAABB": 1.338407910079689,
+      "minimumGuaranteedSurfaceClearance": 1.038407910079689
+    },
+    {
+      "centerlineBlenderXY": [
+        [
+          0,
+          4.55
+        ],
+        [
+          -1.55,
+          4.55
+        ]
+      ],
+      "capsuleRadius": 0.3,
+      "minimumDistanceToEnclosingBagAABB": 1.2271167755126955,
+      "minimumGuaranteedSurfaceClearance": 0.9271167755126954
+    }
+  ],
+  "bedsideCabinetHorizontalGap": 0.30684077739715576,
+  "northDadoGap": 0.07568693161010742,
+  "existingPaperGroupHorizontalGap": 1.0243408584594726,
+  "sourceObjectFingerprintPreserved": 1263,
+  "moduleSHA256": "cf15e6e3bb8063d0b27b9c4f5e3da2cab75dec727a36fd82d4b0b184efdaace6",
+  "visualInspection": "Close and context renders inspected. Full sleeve silhouette, strap, zipper and grip visible beside bedside cabinet; neither bed nor curtains hides it.",
+  "previews": [
+    "Racket_Bag_Close.png",
+    "Racket_Bag_Context.png"
+  ]
+}

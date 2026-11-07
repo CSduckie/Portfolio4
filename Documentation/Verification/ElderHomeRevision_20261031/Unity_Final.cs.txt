@@ -1,0 +1,14 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity"||scene.isDirty||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling)throw new System.InvalidOperationException("Expected clean saved Level04 Edit Mode");
+string project=System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+string doc=System.IO.Path.Combine(project,"Documentation/Verification/ElderHomeRevision_20261031");
+var qa=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(doc,"Unity_QA_Receipt.json")));
+if(!(bool)qa["passed"])throw new System.InvalidOperationException("QA failed");
+var receipt=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(doc,"Integration_Receipt.json")));
+receipt["sceneSaved"]=true;receipt["sceneClean"]=true;receipt["visualReview"]="TV, Reading, ComputerDesk, Clues/cane, Bed/clock: actual Unity positioned captures reviewed";
+receipt["blenderSource"]="ArtSource/SharedRoom/Elder/HomeRevision_20261031/Level04_ElderRoom_Current.blend";
+receipt["unityGeometricQA"]=true;receipt["canePromptChinese"]=true;receipt["playModeRetested"]=false;
+using(var sha=System.Security.Cryptography.SHA256.Create())receipt["savedSceneSHA256"]=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(System.IO.Path.Combine(project,scene.path)))).Replace("-","").ToLowerInvariant();
+receipt.Remove("nextStep");
+System.IO.File.WriteAllText(System.IO.Path.Combine(doc,"Final_Receipt.json"),receipt.ToString());
+return new {passed=true,sceneSaved=true,sceneDirty=scene.isDirty,sceneSHA256=(string)receipt["savedSceneSHA256"],meshes=(int)receipt["meshes"]};

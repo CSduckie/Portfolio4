@@ -1,0 +1,6 @@
+var room=GameObject.Find("_Room3D");var result=new System.Collections.Generic.List<object>();
+foreach(var name in new[]{"ProjectionBlock_Long","ProjectionBlock_Longer"}){
+var t=room.transform.Find("ElderSupplies/"+name);var b=t.Find("Body").GetComponent<Renderer>().bounds;
+result.Add(new{name=name,center=new[]{b.center.x,b.center.y,b.center.z},size=new[]{b.size.x,b.size.y,b.size.z},localPosition=new[]{t.localPosition.x,t.localPosition.y,t.localPosition.z},localRotation=new[]{t.localRotation.x,t.localRotation.y,t.localRotation.z,t.localRotation.w},localScale=new[]{t.localScale.x,t.localScale.y,t.localScale.z}});
+}
+return result;

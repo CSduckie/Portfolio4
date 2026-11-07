@@ -1,0 +1,7 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var route=UnityEngine.Object.FindObjectsByType<MirrorOfLife.ElderHiddenRoute>(UnityEngine.FindObjectsSortMode.None).OrderBy(routeItem=>routeItem.transform.position.x).First();
+s.State.CompletedPuzzles.Add(route.requiredClueId);s.Notify();route.Refresh();
+var r=route.closedBlockers[0].GetComponent<UnityEngine.Renderer>();
+s.side.Teleport(new UnityEngine.Vector3(r.bounds.center.x-2, r.bounds.max.y+.1f,40));s.presentation.cameraRig.RequestSideSnap();
+return new{route=route.name,blocker=r.name,center=r.bounds.center.ToString(),shader=r.sharedMaterial.shader.name,clue=route.requiredClueId,discovered=route.IsDiscovered};
+

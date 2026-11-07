@@ -11,8 +11,17 @@ namespace MirrorOfLife
         public string puzzleId;
         public Transform checkpoint;
         private bool visited;
+        private bool visualsHidden;
+        private void Start() { HideCheckpointVisuals(); }
+        public void HideCheckpointVisuals()
+        {
+            if (kind != MarkerKind.Checkpoint) return;
+            CheckpointPoint.HideVisualsUnder(transform);
+            visualsHidden = true;
+        }
         private void Update()
         {
+            if (kind == MarkerKind.Checkpoint && !visualsHidden) HideCheckpointVisuals();
             if (!session.SideRunning || session.State.Age != age) return;
             Vector3 d = session.side.transform.position - transform.position;
             if (Mathf.Abs(d.x) > 0.8f || Mathf.Abs(d.y) > 2f || Mathf.Abs(d.z) > 1f) return;
@@ -22,7 +31,7 @@ namespace MirrorOfLife
                 session.Advance(age, stableId); return;
             }
             if (visited) return; visited = true;
-            if (kind == MarkerKind.Checkpoint) session.checkpoints.SetCheckpoint(checkpoint.position, puzzleId);
+            if (kind == MarkerKind.Checkpoint) session.checkpoints.ArriveAtCheckpoint(checkpoint.position, puzzleId, this);
             else if (kind == MarkerKind.CompletePuzzle)
             {
                 session.State.CompletedPuzzles.Add(puzzleId);

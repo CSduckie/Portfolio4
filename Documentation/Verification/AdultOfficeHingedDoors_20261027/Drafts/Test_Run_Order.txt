@@ -1,0 +1,21 @@
+Level03 hinged doors: proposed test order (root installs and runs through Unity MCP)
+
+1. Install new AdultDoorTestFlow.cs and AdultHingedDoorPlayTests.cs, then apply the four exact existing-test drafts in Test_Draft_Hashes.json.
+2. Run AdultHingedDoorPlayTests (6 component diagnostics in the actual Level03 scene).
+   - RealPressureCaseProducesClosedHalfOpenAndFullyOpenPoses: actual room packing, one real case, actual pressure measurement and LateUpdate. Optional screenshots in ../Play/Captures.
+   - ClosedDoorContactNeverUnlocksAndOpeningContactKeepsBarrier: contact with safety padding must not unlock a fully closed door or release an opening barrier early.
+   - ReversalIsContinuousAndRoomPausePreservesIntermediatePose: request direction changes preserve current angle; room pause holds angle.
+   - LatePlayerInSwingOutsideClosedGateAbortsClosureAndRecovers: real LateUpdate notices new actor occupancy outside the old thin gate, preserves angle and resumes safely.
+   - RealMouseBlockOutsideGateStillReservesTheHingeSweep: explicit relocated-source diagnostic, not route evidence.
+   - ARealLiftReservationKeepsTheSwingClearUntilCancelled: real case placement/lift/move/cancel/recall tests source reservation while the held trigger is elsewhere.
+3. Run AdultRoutePlayTests.OneRoomSuitcaseIsReusedToOpenCrossAndReleaseAllFivePressureDoors.
+4. Run both AdultBookDoorSafetyPlayTests and AdultSuitcaseAuditPlayTests.
+5. Run unchanged WeightedPressurePlatePlayTests and AdultFreeBlockDoorPlayTests for legacy opt-out behavior.
+6. AdultContinuousRoutePlayTests receives the same necessary door waits and sweep-clear exit. Its unrelated known MouseStair terrain mismatch is not changed by these drafts.
+
+Safety and evidence limits:
+- Old assertions are preserved. Waits require real animation and original gate disable/enable; no manual pivot pose or collider bypass.
+- New component tests explicitly relocate the actor and one block for isolated occupancy diagnostics. They are not a continuous input walkthrough.
+- Half-open screenshot is requested only when actual OpenFraction is between .3 and .7. Screenshot output is optional; root can capture through MCP if asynchronous ScreenCapture is unavailable.
+- Generated visual uses the original static gate collider. Tests never add a moving leaf collider.
+- Runtime scripts remain the reviewed frozen hashes recorded in Runtime_Draft_Hashes.json.

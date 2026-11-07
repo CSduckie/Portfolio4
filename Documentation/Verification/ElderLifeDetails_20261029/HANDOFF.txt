@@ -1,0 +1,41 @@
+Level04 Elder living details — delivered 2026-10-29
+
+CURRENT FULL SOURCE
+ArtSource/SharedRoom/Elder/LifeDetails_20261029/Level04_ElderRoom_Current.blend
+MOL_ElderBedroom revision7, 760 objects; previous complete revision6 retained.
+All 743 previous source objects' geometry/material assignment/parent/world matrices unchanged.
+
+DELIVERY
+16 static mesh additions / 14 new materials / 0 colliders / 0 scripts.
+Reading: lumbar pillow, magazine basket, folded paper.
+Bedside: fitted foot blanket, glasses case, folded handkerchief.
+Computer desk: notebook/pencil, flip calendar, pencil pot, lidded mug.
+Storage: two fabric boxes, family albums, keepsake box; two wall photos.
+Original curtains, furniture, pale oak floor, mirror and full source details retained.
+
+UNITY
+Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity saved, clean Edit Mode.
+Added only _Room3D/_ElderRoom_Model/_LifeDetails_20261029.
+Prefab: Assets/_MirrorOfLife/Art/ElderRoom/LifeDetails_20261029/Prefabs/PF_ElderRoom_LifeDetails.prefab
+This patch FBX is additive. Original Refinement_20261028 full room assets are still required.
+No repeated coordinate migration; source already canonical. Blender world (x,z,y) becomes Unity XYZ.
+
+VERIFICATION
+Final_Receipt.json supersedes initial Integration_Receipt and intermediate Geometry_Update_Receipt.
+3750 existing Unity objects/components/reference states unchanged except the intended parent's appended child.
+153 original Elder asset files unchanged byte-for-byte.
+16 imported meshes checked against final source bounds: maximum error 0.000001436 m.
+Material names verified by used submesh, not raw slot order. Corrected outward normals verified visually in Unity.
+Blanket moved onto flat foot area; side drops clear the duvet sides. Fabric boxes now contact each other.
+Three protected walk/door/mirror zones and four interaction aim lines clear in layout audit.
+No PlayMode suite rerun for static noncolliding decoration; prior room gameplay validation remains separate.
+Console error count after final save: 0.
+
+FINAL ACTUAL UNITY PREVIEWS
+Screenshots/Unity_Final_Reading.png
+Screenshots/Unity_Final_Bedside_1.png
+Screenshots/Unity_Final_ComputerDesk.png
+Blender render previews are in the source LifeDetails_20261029/Previews directory.
+
+No old source model, old prefab, gameplay scripts, lighting, camera controls, 2D content, mirror size or 4 functional roots were modified.
+Entry pointer: ArtSource/SharedRoom/Elder/LEVEL04_CURRENT_MODEL.txt

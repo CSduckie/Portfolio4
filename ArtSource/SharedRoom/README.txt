@@ -1,4 +1,6 @@
 镜中人生 / 四阶段共用基础房间
+后续建模风格参考（用户于 2026-10-26 指定）：StyleReference/STYLE_DIRECTION.txt。
+对应原图：StyleReference/WarmWoodRoom_20261026.jpg。
 当前实际维护文件（2026-10-21）：
   Childhood/MirrorOfLife_ChildhoodRoom.blend：儿童房，已同步 Level1TestScene。
   Templates/MirrorOfLife_RoomTemplate.blend：后续关卡共用模板。

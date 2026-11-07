@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "C#6 offline compile and source-schema compatibility; no Unity Editor execution",
+  "script": "ArtSource/SharedRoom/Elder/HomeRevision_20261031/Unity_Integrate.cs.txt",
+  "scriptSHA256": "722b17059d7794bc0d686bce769c92bed11b7805715eaf42bf599a1a04021b3e",
+  "compilerExitCode": 0,
+  "diagnostics": [],
+  "compiler": "SDK8.0.303 Roslyn csc with 328 current Unity 6000.2.12f1/project Newtonsoft references",
+  "layoutCountsAtReview": {
+    "nodes": 687,
+    "meshes": 651,
+    "colliderModes": {
+      "none": 515,
+      "box": 2,
+      "mesh": 170
+    }
+  },
+  "materialCountsAtReview": {
+    "all": 75,
+    "new": 6,
+    "reused": 69
+  },
+  "allowedOriginalSerializedChanges": {
+    "_Room3D Transform": [
+      "m_Children"
+    ],
+    "old _ElderRoom_Model GameObject": [
+      "m_Name",
+      "m_IsActive"
+    ],
+    "InheritedBat_WalkingSupport/Body MeshFilter": [
+      "m_Mesh"
+    ],
+    "InheritedBat_WalkingSupport/Body MeshRenderer": [
+      "m_Materials"
+    ],
+    "InheritedBat_WalkingSupport existing BoxCollider": [
+      "m_Center",
+      "m_Size"
+    ]
+  },
+  "sceneSaved": false,
+  "sourceStillUnderRootQA": true,
+  "caneWindingObservedVolumeAtReview": -0.0009025037367972254,
+  "caneWindingPositiveAtReview": false,
+  "caneWindingPreflight": "Require positive signed volume BEFORE any asset creation. Exporter must reverse triangle winding after Blender Y/Z reflection. Importer does not auto-correct indices.",
+  "canePaddingPerSideMetres": 0.006,
+  "note": "Source winding issue was reported to root. This PASS describes compiled importer, not final package or live import acceptance."
+}

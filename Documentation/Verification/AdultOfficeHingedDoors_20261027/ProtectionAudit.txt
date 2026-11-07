@@ -1,0 +1,19 @@
+最终离线保护审核：PASS，ProtectionAudit.json errors=[]。
+
+基线12968条原对象/组件记录全部逐字段、引用和globalObjectId核对；41条仅发生明确授权的门视觉绑定/网格、组件及子节点追加。其余原记录精确不变。所有原Transform局部/世界pose、原Collider、五压板与门控制关联、原路线和19处用户地形改动均完全保留。
+
+新增35条门动画/视觉记录（每门1个hinge组件及6条视觉记录），新增背景312条记录、73件物品。背景与完整实际接入receipt逐项一致，无新增Collider、脚本、Animator或灯；旧211件背景保持。两件缺少适当支撑面的可选物品按builder校验跳过，未绕过支撑检查。
+
+4574条原3D房间记录严格保护；鼠标V2、箱Packing、两本Notebook与ProjectionShape、相机、Systems、关卡切换和其它场景没有额外变化。1690个基线文件实际SHA核验：只有批准的LockedDoor.cs变化；新增LockedDoorHinge.cs为批准精确SHA。已验收装箱/鼠标相关Runtime和资产原样保留。
+
+原scene SHA：bad537319330cb5391f0d21fe71a384d5bf0a2abad6e833631edac1bb75ee099
+最终保存scene SHA：17e14ff37c57e08ebe004f206b0ef8554d231a6f5a51ee8f7f9d5963e3d192f2
+最终scene 13315条记录，clean。
+
+校验器两处精确边界校正：
+1. 仅5个新增pivot：localScale仍精确(1,1,1)，Unity派生worldScale为(1.00000024,1,1.00000024)，采用1e-6容差。原场景全部pose仍无容差比较。
+2. 新数字时钟SM_Prop_Clock_02显示材质引用原Synty Screen_02 / Sceen_02.png。只允许这张纹理及meta作为新依赖，验证其GUID、原材质与新材质关联及精确SHA；没有泛化允许Synty目录变化。
+
+本报告证明保存场景/文件保护，不代替Unity运行时测试。新门中途防夹、开合时序、压板真实交互、连续输入与截图证据由根代理单独记录。已知MouseStair地图/Slot问题保留；本轮没有修改它。
+
+复跑脚本：Documentation/Verification/AdultOfficeHingedDoors_20261027/Drafts/VerifyHingedProtection.py

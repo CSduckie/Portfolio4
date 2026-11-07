@@ -1,0 +1,34 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level4WallProjectionTestScene") throw new System.Exception("Wrong scene.");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var supplies=UnityEngine.GameObject.Find("_Room3D/ElderSupplies").transform;
+var shader=UnityEngine.Shader.Find("MirrorOfLife/Childhood Interaction Outline");
+var mouseParts=UnityEngine.Object.FindObjectsByType<UnityEngine.Transform>(UnityEngine.FindObjectsSortMode.None).Where(t=>t.name.StartsWith("Elder_ComputerDesk_Mouse_")).ToArray();
+if(mouseParts.Length!=7) throw new System.Exception("Expected seven authored mouse pieces.");
+var mouse=new UnityEngine.GameObject("Pickup_Mouse");
+mouse.transform.SetParent(supplies,false);
+mouse.transform.position=mouseParts.First(t=>t.name.Contains("_Body")).position;
+foreach(var t in mouseParts){
+var copy=UnityEngine.Object.Instantiate(t.gameObject,mouse.transform);
+copy.name=t.name; copy.transform.SetPositionAndRotation(t.position,t.rotation); copy.transform.localScale=t.lossyScale;
+t.gameObject.SetActive(false); UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(t.gameObject);
+}
+var mouseCol=mouse.AddComponent<UnityEngine.BoxCollider>(); mouseCol.center=new UnityEngine.Vector3(0,.015f,.005f); mouseCol.size=new UnityEngine.Vector3(.12f,.075f,.15f);
+var mouseProp=mouse.AddComponent<MirrorOfLife.LabInteractable>(); mouseProp.session=s; mouseProp.kind=MirrorOfLife.InteractionKind.Acquire; mouseProp.itemId="mouse"; mouseProp.ageMask=8; mouseProp.displayName="拾取鼠标"; mouseProp.description="在镜中拖动可移动物体。"; mouseProp.visual=mouse.GetComponentsInChildren<UnityEngine.Renderer>().First(r=>r.name.Contains("_Body"));
+var mh=mouse.AddComponent<MirrorOfLife.ChildhoodRoomHighlight>();mh.session=s;mh.includeElderTestScene=true;mh.widthPixels=1.5f;mh.outlineShader=shader;
+var lighter=new UnityEngine.GameObject("Pickup_Lighter");lighter.transform.SetParent(supplies,false); lighter.transform.position=new UnityEngine.Vector3(-1.53f,.82f,-5.35f);
+var asset=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/_MirrorOfLife/Prefabs/Levels/Level02/StudentVisuals/PF_StudentVisual_lighter.prefab");
+if(asset==null)throw new System.Exception("Lighter visual missing");
+var model=(UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(asset,scene);model.transform.SetParent(lighter.transform,false);model.name="Lighter_Model";
+var renderers=model.GetComponentsInChildren<UnityEngine.Renderer>();var bounds=renderers[0].bounds;foreach(var rr in renderers)bounds.Encapsulate(rr.bounds);
+model.transform.localScale*=.13f/bounds.size.y;
+bounds=renderers[0].bounds;foreach(var rr in renderers)bounds.Encapsulate(rr.bounds);
+model.transform.position+=new UnityEngine.Vector3(lighter.transform.position.x-bounds.center.x,lighter.transform.position.y-bounds.min.y,lighter.transform.position.z-bounds.center.z);
+bounds=renderers[0].bounds;foreach(var rr in renderers)bounds.Encapsulate(rr.bounds);
+var lighterCol=lighter.AddComponent<UnityEngine.BoxCollider>();lighterCol.center=lighter.transform.InverseTransformPoint(bounds.center);lighterCol.size=new UnityEngine.Vector3(UnityEngine.Mathf.Max(.10f,bounds.size.x),bounds.size.y+.025f,UnityEngine.Mathf.Max(.10f,bounds.size.z));
+var lp=lighter.AddComponent<MirrorOfLife.LabInteractable>();lp.session=s;lp.kind=MirrorOfLife.InteractionKind.Acquire;lp.itemId="lighter";lp.ageMask=8;lp.displayName="拾取打火机";lp.description="带给镜中等待你的老朋友。";lp.visual=renderers[0];
+var lh=lighter.AddComponent<MirrorOfLife.ChildhoodRoomHighlight>();lh.session=s;lh.includeElderTestScene=true;lh.widthPixels=1.5f;lh.outlineShader=shader;
+s.initialInventory=new string[0]; UnityEditor.EditorUtility.SetDirty(s);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+return new {mouse=mouse.transform.position.ToString(),lighter=lighter.transform.position.ToString(),mouseParts=mouseParts.Length};

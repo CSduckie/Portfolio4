@@ -1,0 +1,6 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var v=s.side.GetComponent<MirrorOfLife.SideCharacterVisual>();
+var rows=new System.Collections.Generic.List<object>();foreach(var r in v.animator.GetComponentsInChildren<SkinnedMeshRenderer>()){
+ if(!r.enabled)continue;var mesh=new Mesh();r.BakeMesh(mesh);float minY=float.PositiveInfinity;foreach(var p in mesh.vertices)minY=Mathf.Min(minY,r.transform.TransformPoint(p).y);UnityEngine.Object.DestroyImmediate(mesh);
+ RaycastHit hit;bool found=Physics.Raycast(s.side.transform.position+Vector3.up*.18f,Vector3.down,out hit,.5f,s.side.groundMask,QueryTriggerInteraction.Ignore);
+ rows.Add(new{name=r.name,sole=minY,rootY=s.side.transform.position.y,surface=found?hit.point.y:float.NaN,gap=found?minY-hit.point.y:float.NaN,leftFootY=v.animator.GetBoneTransform(HumanBodyBones.LeftFoot).position.y,rightFootY=v.animator.GetBoneTransform(HumanBodyBones.RightFoot).position.y});}
+return rows;

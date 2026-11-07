@@ -1,0 +1,1317 @@
+{
+  "passed": true,
+  "checks": {
+    "snapshotComplete": true,
+    "Elder_Bookshelf_rigidAndBounds": true,
+    "ELDERLIFE_Storage_FamilyAlbums_rigidAndBounds": true,
+    "ELDERLIFE_Storage_KeepsakeBox_rigidAndBounds": true,
+    "Elder_Wheelchair_Root_rigidAndBounds": true,
+    "exactlyFourStaticLocalEdits": true,
+    "Elder_Preview_ProjectionBlock_Long_rootAndBody": true,
+    "Elder_Preview_ProjectionBlock_Longer_rootAndBody": true
+  },
+  "sourceSnapshotSHA256": "9b8f1bcd428daac5e0041827164d02d803bb459620d781590b68844af98bad3d",
+  "sourceMoveManifestSHA256": "7d83daabfe280537d703d3ddc43252437374137938b46d4fe8f71cc827ce51cd",
+  "frozenFBXSHA256": "80b6b1729d925f2c163cd9dccb1eada243e95154062ea6838cab983116052dd6",
+  "coordinateReflectionF": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "formula": "D_B = F * (W_U_new * inverse(W_U_old)) * F; M_B_new = D_B * cachedCurrentSourceWorld",
+  "oldMatrixPrecisionNote": "Old matrices are the prefab baseline plus the already-applied manifest overlay, not the historical prefab alone. They reconstruct the source-aligned old pose. Unity setters/JSON float rounding in the prior receipt introduce only several micrometres; no exact post-overlay full matrices were stored in that receipt.",
+  "staticRoots": [
+    {
+      "sourceName": "Elder_Bookshelf",
+      "targetPath": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Bookshelf.001",
+      "oldWorldConstruction": "Move_Manifest.deltaMatrixUnity * snapshot.prefabWorldMatrix",
+      "oldWorldMatrixUnity": [
+        [
+          -1.195411778316255e-05,
+          1.2894731799990833,
+          1.46719131e-07,
+          0.9499970900966579
+        ],
+        [
+          -1.41370867e-12,
+          1.537172e-07,
+          -1.23076916,
+          0.0150006823
+        ],
+        [
+          -1.2592519999991048,
+          -1.2241010318826272e-05,
+          -1.1076986465784237e-14,
+          5.100000897649086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "newWorldMatrixUnity": [
+        [
+          1.25925207,
+          -6.148689e-07,
+          0.0,
+          0.949995756
+        ],
+        [
+          -7.15802e-14,
+          -1.5371721e-07,
+          -1.23076916,
+          0.0149993189
+        ],
+        [
+          6.004582e-07,
+          1.2894733,
+          -1.46719131e-07,
+          5.704001
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixUnity": [
+        [
+          -9.969869941882371e-06,
+          -1.1795011722389148e-12,
+          -1.0000000554946225,
+          6.0500064080191605
+        ],
+        [
+          -2.3841861525615874e-07,
+          0.9999999999999716,
+          1.1975011661460532e-12,
+          -1.1369091161145262e-06
+        ],
+        [
+          1.0000000929672992,
+          2.384186126667261e-07,
+          -9.969868695474658e-06,
+          4.7540546643475325
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixBlender": [
+        [
+          -9.969869941882371e-06,
+          -1.0000000554946225,
+          -1.1795011722389148e-12,
+          6.0500064080191605
+        ],
+        [
+          1.0000000929672992,
+          -9.969868695474658e-06,
+          2.384186126667261e-07,
+          4.7540546643475325
+        ],
+        [
+          -2.3841861525615874e-07,
+          1.1975011661460532e-12,
+          0.9999999999999716,
+          -1.1369091161145262e-06
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "oldOriginUnity": [
+        0.9499970900966579,
+        0.0150006823,
+        5.100000897649086
+      ],
+      "newOriginUnity": [
+        0.949995756,
+        0.0149993189,
+        5.704001
+      ],
+      "deltaYawDegreesUnity": -90.00057123143824,
+      "rigidWithinFloatTolerance": true,
+      "determinant": 1.0000001485613534,
+      "singularValues": [
+        1.0000000930170267,
+        1.0000000555443214,
+        0.9999999999999997
+      ],
+      "maximumScaleDeviation": 9.301702674768819e-08,
+      "meshCount": 11,
+      "predictedBoundsUnity": {
+        "minimumUnity": [
+          0.10000018791746346,
+          0.014999552116748594,
+          5.459001848287574
+        ],
+        "maximumUnity": [
+          1.7999908579554278,
+          2.4149995941549576,
+          5.949002889458127
+        ]
+      },
+      "snapshotBoundsUnity": {
+        "minimumUnity": [
+          0.100000858,
+          0.01499939,
+          5.45899963
+        ],
+        "maximumUnity": [
+          1.79999137,
+          2.41499949,
+          5.94900227
+        ]
+      },
+      "maximumMeshBoundsErrorMetres": 4.14932747825035e-06,
+      "meshEvidence": [
+        {
+          "sourceName": "Elder_Reuse_Child_Bookshelf_Case",
+          "boundsErrorMetres": 2.3229490324248376e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_00_A",
+          "boundsErrorMetres": 3.115652777773965e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_00_B",
+          "boundsErrorMetres": 3.2735299570666685e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_01_A",
+          "boundsErrorMetres": 3.285004417644504e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_01_B",
+          "boundsErrorMetres": 4.14932747825035e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_02_A",
+          "boundsErrorMetres": 1.6055162318660838e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_02_B",
+          "boundsErrorMetres": 1.9694311307359956e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_03_A",
+          "boundsErrorMetres": 1.8838736721874948e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_03_B",
+          "boundsErrorMetres": 2.2335736166549844e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_04_A",
+          "boundsErrorMetres": 2.7163452553367715e-06
+        },
+        {
+          "sourceName": "Elder_Reuse_Child_Library_Books_04_B",
+          "boundsErrorMetres": 2.192344998803281e-06
+        }
+      ]
+    },
+    {
+      "sourceName": "ELDERLIFE_Storage_FamilyAlbums",
+      "targetPath": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_LifeDetails_Root.001/ELDERLIFE_Storage_FamilyAlbums.001",
+      "oldWorldConstruction": "Move_Manifest.deltaMatrixUnity * snapshot.prefabWorldMatrix",
+      "oldWorldMatrixUnity": [
+        [
+          7.549790126404332e-08,
+          -0.99999994,
+          1.1920929e-07,
+          -4.784999370574951
+        ],
+        [
+          0.0,
+          -1.1920929e-07,
+          -0.99999994,
+          0.0
+        ],
+        [
+          1.0,
+          7.549789673416925e-08,
+          -9.000051206176708e-15,
+          3.2367494106292725
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "newWorldMatrixUnity": [
+        [
+          -0.996670961,
+          -0.08153018,
+          -5.9555024e-08,
+          1.9527967
+        ],
+        [
+          4.98358652e-08,
+          1.21244256e-07,
+          -0.99999994,
+          1.38332589e-05
+        ],
+        [
+          0.0815301761,
+          -0.9966709,
+          -1.16777478e-07,
+          -0.166797131
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixUnity": [
+        [
+          0.08153010964523655,
+          6.927418361097157e-08,
+          -0.9966709671553522,
+          5.5688923888667565
+        ],
+        [
+          -2.404535566647056e-07,
+          0.9999999999999714,
+          4.983588335373888e-08,
+          1.2521382516633471e-05
+        ],
+        [
+          0.996670965955581,
+          2.355899296167997e-07,
+          0.08153010085343383,
+          4.338380307881886
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixBlender": [
+        [
+          0.08153010964523655,
+          -0.9966709671553522,
+          6.927418361097157e-08,
+          5.5688923888667565
+        ],
+        [
+          0.996670965955581,
+          0.08153010085343383,
+          2.355899296167997e-07,
+          4.338380307881886
+        ],
+        [
+          -2.404535566647056e-07,
+          4.983588335373888e-08,
+          0.9999999999999714,
+          1.2521382516633471e-05
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "oldOriginUnity": [
+        -4.784999370574951,
+        0.0,
+        3.2367494106292725
+      ],
+      "newOriginUnity": [
+        1.9527967,
+        1.38332589e-05,
+        -0.166797131
+      ],
+      "deltaYawDegreesUnity": -85.32347850382874,
+      "rigidWithinFloatTolerance": true,
+      "determinant": 1.0000001736366073,
+      "singularValues": [
+        1.0000000912549487,
+        1.0000000823816497,
+        1.0000000000000013
+      ],
+      "maximumScaleDeviation": 9.125494870865225e-08,
+      "meshCount": 1,
+      "predictedBoundsUnity": {
+        "minimumUnity": [
+          0.7691263395028987,
+          2.4150134067637086,
+          5.534759028152671
+        ],
+        "maximumUnity": [
+          1.1158743014982768,
+          2.4977635138430303,
+          5.79480246977691
+        ]
+      },
+      "snapshotBoundsUnity": {
+        "minimumUnity": [
+          0.7691264,
+          2.41501284,
+          5.53475857
+        ],
+        "maximumUnity": [
+          1.11587429,
+          2.49776316,
+          5.79480267
+        ]
+      },
+      "maximumMeshBoundsErrorMetres": 7.312898672185134e-07,
+      "meshEvidence": [
+        {
+          "sourceName": "ELDERLIFE_Storage_FamilyAlbums",
+          "boundsErrorMetres": 7.312898672185134e-07
+        }
+      ]
+    },
+    {
+      "sourceName": "ELDERLIFE_Storage_KeepsakeBox",
+      "targetPath": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_LifeDetails_Root.001/ELDERLIFE_Storage_KeepsakeBox.001",
+      "oldWorldConstruction": "Move_Manifest.deltaMatrixUnity * snapshot.prefabWorldMatrix",
+      "oldWorldMatrixUnity": [
+        [
+          7.549790126404332e-08,
+          -0.99999994,
+          1.1920929e-07,
+          -4.784999370574951
+        ],
+        [
+          0.0,
+          -1.1920929e-07,
+          -0.99999994,
+          0.0
+        ],
+        [
+          1.0,
+          7.549789673416925e-08,
+          -9.000051206176708e-15,
+          3.2367494106292725
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "newWorldMatrixUnity": [
+        [
+          -0.9995525,
+          -0.0299193673,
+          -6.324396e-08,
+          2.378
+        ],
+        [
+          5.611022e-08,
+          2.39271543e-07,
+          -0.99999994,
+          9.417534e-09
+        ],
+        [
+          0.0299193654,
+          -0.9995524,
+          -2.37485636e-07,
+          -0.0789999962
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixUnity": [
+        [
+          0.029919293631038055,
+          6.681063075571911e-08,
+          -0.9995525022588438,
+          5.756464773771892
+        ],
+        [
+          -3.5848085027264024e-07,
+          0.9999999999999574,
+          5.6110247064551845e-08,
+          -1.887527918034208e-06
+        ],
+        [
+          0.9995524622319486,
+          3.566415964696431e-07,
+          0.0299192899358869,
+          4.6070166623700874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixBlender": [
+        [
+          0.029919293631038055,
+          -0.9995525022588438,
+          6.681063075571911e-08,
+          5.756464773771892
+        ],
+        [
+          0.9995524622319486,
+          0.0299192899358869,
+          3.566415964696431e-07,
+          4.6070166623700874
+        ],
+        [
+          -3.5848085027264024e-07,
+          5.6110247064551845e-08,
+          0.9999999999999574,
+          -1.887527918034208e-06
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "oldOriginUnity": [
+        -4.784999370574951,
+        0.0,
+        3.2367494106292725
+      ],
+      "newOriginUnity": [
+        2.378,
+        9.417534e-09,
+        -0.0789999962
+      ],
+      "deltaYawDegreesUnity": -88.28549520644677,
+      "rigidWithinFloatTolerance": true,
+      "determinant": 1.0000003287838457,
+      "singularValues": [
+        1.0000001844904156,
+        1.0000001442933801,
+        1.000000000000023
+      ],
+      "maximumScaleDeviation": 1.8449041561119373e-07,
+      "meshCount": 1,
+      "predictedBoundsUnity": {
+        "minimumUnity": [
+          0.2758818960694347,
+          2.414998941700113,
+          5.582199664974576
+        ],
+        "maximumUnity": [
+          0.5649005132361395,
+          2.570998900027156,
+          5.842129064157342
+        ]
+      },
+      "snapshotBoundsUnity": {
+        "minimumUnity": [
+          0.275881767,
+          2.41499853,
+          5.582199
+        ],
+        "maximumUnity": [
+          0.5649005,
+          2.57099867,
+          5.84212875
+        ]
+      },
+      "maximumMeshBoundsErrorMetres": 7.926834731678233e-07,
+      "meshEvidence": [
+        {
+          "sourceName": "ELDERLIFE_Storage_KeepsakeBox",
+          "boundsErrorMetres": 7.926834731678233e-07
+        }
+      ]
+    },
+    {
+      "sourceName": "Elder_Wheelchair_Root",
+      "targetPath": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001",
+      "oldWorldConstruction": "snapshot.prefabWorldMatrix",
+      "oldWorldMatrixUnity": [
+        [
+          -0.9999999,
+          7.152557e-07,
+          0.0,
+          -0.3367524
+        ],
+        [
+          8.526512e-14,
+          1.19209275e-07,
+          -0.99999994,
+          0.0149993571
+        ],
+        [
+          -7.152556e-07,
+          -0.9999998,
+          -1.1920929e-07,
+          5.380001
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "newWorldMatrixUnity": [
+        [
+          0.229562089,
+          0.97329396,
+          2.21965365e-07,
+          -4.15675
+        ],
+        [
+          -1.05939684e-07,
+          2.53042856e-07,
+          -0.99999994,
+          0.0149999261
+        ],
+        [
+          -0.9732939,
+          0.229562074,
+          1.61199466e-07,
+          0.609999657
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixUnity": [
+        [
+          -0.2295614158019296,
+          -1.0593964664476131e-07,
+          -0.9732943188539877,
+          1.002269052599102
+        ],
+        [
+          1.0593987558429078e-07,
+          1.000000000000016,
+          -1.338335319926046e-07,
+          1.3247000430725853e-06
+        ],
+        [
+          0.9732941615245101,
+          -1.338336196924245e-07,
+          -0.2295614237581039,
+          2.1727994931868078
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixBlender": [
+        [
+          -0.2295614158019296,
+          -0.9732943188539877,
+          -1.0593964664476131e-07,
+          1.002269052599102
+        ],
+        [
+          0.9732941615245101,
+          -0.2295614237581039,
+          -1.338336196924245e-07,
+          2.1727994931868078
+        ],
+        [
+          1.0593987558429078e-07,
+          -1.338335319926046e-07,
+          1.000000000000016,
+          1.3247000430725853e-06
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "oldOriginUnity": [
+        -0.3367524,
+        0.0149993571,
+        5.380001
+      ],
+      "newOriginUnity": [
+        -4.15675,
+        0.0149999261,
+        0.609999657
+      ],
+      "deltaYawDegreesUnity": -103.27124998922956,
+      "rigidWithinFloatTolerance": true,
+      "determinant": 1.0000001234370233,
+      "singularValues": [
+        1.0000001404837586,
+        1.0000000000000302,
+        0.9999999829532364
+      ],
+      "maximumScaleDeviation": 1.4048375862607543e-07,
+      "meshCount": 69,
+      "predictedBoundsUnity": {
+        "minimumUnity": [
+          -4.827906351659118,
+          0.014999578397790194,
+          0.01716646136032507
+        ],
+        "maximumUnity": [
+          -3.4217445084723668,
+          1.1117131288437185,
+          1.1018261860498495
+        ]
+      },
+      "snapshotBoundsUnity": {
+        "minimumUnity": [
+          -4.82790565,
+          0.0149998367,
+          0.0171660781
+        ],
+        "maximumUnity": [
+          -3.42174435,
+          1.11171317,
+          1.10182571
+        ]
+      },
+      "maximumMeshBoundsErrorMetres": 1.3912772780186996e-06,
+      "meshEvidence": [
+        {
+          "sourceName": "Elder_Wheelchair_Armrest_-1",
+          "boundsErrorMetres": 8.842877823363068e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_Armrest_1",
+          "boundsErrorMetres": 7.780336134849242e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_ArmSupport_-1_0",
+          "boundsErrorMetres": 7.217487637486046e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_ArmSupport_-1_1",
+          "boundsErrorMetres": 1.1170014418477683e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_ArmSupport_1_0",
+          "boundsErrorMetres": 9.353845949528509e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_ArmSupport_1_1",
+          "boundsErrorMetres": 5.320588718281236e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_BackFabric",
+          "boundsErrorMetres": 8.886185805019141e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_BackRail_-1",
+          "boundsErrorMetres": 7.882831898570467e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_BackRail_1",
+          "boundsErrorMetres": 1.0964819773661395e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FoldingCross_A",
+          "boundsErrorMetres": 7.637473899273417e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FoldingCross_B",
+          "boundsErrorMetres": 4.8245673074859e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_Footrest_Bracket_-1",
+          "boundsErrorMetres": 5.235015085678586e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_Footrest_Bracket_1",
+          "boundsErrorMetres": 6.893344522423887e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_Footrest_Hanger_-1",
+          "boundsErrorMetres": 6.285113535623648e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_Footrest_Hanger_1",
+          "boundsErrorMetres": 6.570645978364368e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_Footrest_Plate_-1",
+          "boundsErrorMetres": 6.733263529289878e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_Footrest_Plate_1",
+          "boundsErrorMetres": 3.739076260718389e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Fork_-1_0",
+          "boundsErrorMetres": 6.314279443963694e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Fork_-1_1",
+          "boundsErrorMetres": 6.164372596656858e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Fork_1_0",
+          "boundsErrorMetres": 5.125051065617668e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Fork_1_1",
+          "boundsErrorMetres": 6.541283524074197e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_ForkBridge_-1",
+          "boundsErrorMetres": 7.482989085809351e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_ForkBridge_1",
+          "boundsErrorMetres": 6.299077265822449e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Hub_-1",
+          "boundsErrorMetres": 7.191506191470648e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Hub_1",
+          "boundsErrorMetres": 5.464417564359682e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Swivel_-1",
+          "boundsErrorMetres": 7.320010628730758e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Swivel_1",
+          "boundsErrorMetres": 7.03133148831541e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Tire_-1",
+          "boundsErrorMetres": 6.624862916304767e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontCaster_Tire_1",
+          "boundsErrorMetres": 5.701245160168245e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontFrame_-1",
+          "boundsErrorMetres": 6.531997725550729e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_FrontFrame_1",
+          "boundsErrorMetres": 3.799543132930736e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_PushHandleGrip_-1",
+          "boundsErrorMetres": 8.824806869357317e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_PushHandleGrip_1",
+          "boundsErrorMetres": 8.587303647203741e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_PushHandleTube_-1",
+          "boundsErrorMetres": 6.779424657919519e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_PushHandleTube_1",
+          "boundsErrorMetres": 1.3148910587329445e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Axle",
+          "boundsErrorMetres": 9.132047828031261e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Hub_-1",
+          "boundsErrorMetres": 8.993433311223999e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Hub_1",
+          "boundsErrorMetres": 1.3664333130371951e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_PushRing_-1",
+          "boundsErrorMetres": 8.777316186184823e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_PushRing_1",
+          "boundsErrorMetres": 5.432746342721435e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_PushRingMount_-1_0",
+          "boundsErrorMetres": 7.143323308387899e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_PushRingMount_-1_1",
+          "boundsErrorMetres": 6.361172512736245e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_PushRingMount_-1_2",
+          "boundsErrorMetres": 9.221656608256735e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_PushRingMount_1_0",
+          "boundsErrorMetres": 4.377541981710346e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_PushRingMount_1_1",
+          "boundsErrorMetres": 7.322429667880079e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_PushRingMount_1_2",
+          "boundsErrorMetres": 6.66199550274046e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Rim_-1",
+          "boundsErrorMetres": 8.122537596480788e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Rim_1",
+          "boundsErrorMetres": 1.2982673728292037e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_-1_0",
+          "boundsErrorMetres": 6.438378475047041e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_-1_1",
+          "boundsErrorMetres": 8.189264852774669e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_-1_2",
+          "boundsErrorMetres": 5.911937688713676e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_-1_3",
+          "boundsErrorMetres": 7.793857738976554e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_-1_4",
+          "boundsErrorMetres": 1.2746278799302678e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_-1_5",
+          "boundsErrorMetres": 1.3912772780186996e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_-1_6",
+          "boundsErrorMetres": 7.402588024539187e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_-1_7",
+          "boundsErrorMetres": 8.112264669723592e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_1_0",
+          "boundsErrorMetres": 1.1575912574846622e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_1_1",
+          "boundsErrorMetres": 9.438252106810117e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_1_2",
+          "boundsErrorMetres": 7.329196397648137e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_1_3",
+          "boundsErrorMetres": 1.0795840557921802e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_1_4",
+          "boundsErrorMetres": 5.130773300179571e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_1_5",
+          "boundsErrorMetres": 9.805475678669495e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_1_6",
+          "boundsErrorMetres": 6.029361472599531e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Spoke_1_7",
+          "boundsErrorMetres": 9.316895495716532e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Tire_-1",
+          "boundsErrorMetres": 1.3115539322961511e-06
+        },
+        {
+          "sourceName": "Elder_Wheelchair_RearWheel_Tire_1",
+          "boundsErrorMetres": 9.186528686758385e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_SeatFabric",
+          "boundsErrorMetres": 6.49499424035537e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_SeatRail_-1",
+          "boundsErrorMetres": 5.557427176624989e-07
+        },
+        {
+          "sourceName": "Elder_Wheelchair_SeatRail_1",
+          "boundsErrorMetres": 6.399784977932847e-07
+        }
+      ]
+    }
+  ],
+  "independentStaticLocalChanges": [
+    {
+      "sourceName": "Elder_Bookshelf",
+      "targetPath": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Bookshelf.001",
+      "maximumLocalMatrixDifference": 1.289486131110541
+    },
+    {
+      "sourceName": "Elder_Wheelchair_Root",
+      "targetPath": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001",
+      "maximumLocalMatrixDifference": 4.770000453861863
+    },
+    {
+      "sourceName": "ELDERLIFE_Storage_FamilyAlbums",
+      "targetPath": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_LifeDetails_Root.001/ELDERLIFE_Storage_FamilyAlbums.001",
+      "maximumLocalMatrixDifference": 6.737796070574952
+    },
+    {
+      "sourceName": "ELDERLIFE_Storage_KeepsakeBox",
+      "targetPath": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_LifeDetails_Root.001/ELDERLIFE_Storage_KeepsakeBox.001",
+      "maximumLocalMatrixDifference": 7.162999370574951
+    }
+  ],
+  "functionalPreviewMappings": [
+    {
+      "sourcePreviewObject": "Elder_Preview_ProjectionBlock_Long",
+      "unityFunctionalRoot": "_Room3D/ElderSupplies/ProjectionBlock_Long",
+      "oldRootWorldMatrixUnity": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.925000011920929
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.12108287215232849
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          4.75
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "newRootWorldMatrixUnity": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.378
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.121083
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.712
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixUnity": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          6.128
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.27847671504977e-07
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.786999988079071
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixBlender": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          6.128
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.786999988079071
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.27847671504977e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "snapshotBoundsUnity": {
+        "minimumUnity": [
+          0.978000045,
+          0.06108299,
+          5.487
+        ],
+        "maximumUnity": [
+          1.778,
+          0.181083,
+          5.937
+        ]
+      },
+      "bodyLocalScale": [
+        0.8,
+        0.12,
+        0.45
+      ],
+      "currentWorldSizeUnity": [
+        0.799999955,
+        0.12000000999999999,
+        0.4500000000000002
+      ],
+      "homePositionUnchanged": [
+        0.925,
+        0.121083,
+        4.75
+      ],
+      "currentPosition": [
+        1.378,
+        0.121083,
+        5.712
+      ],
+      "homePositionDelta": [
+        0.45299999999999985,
+        0.0,
+        0.9619999999999997
+      ],
+      "unityEditsApplied": false
+    },
+    {
+      "sourcePreviewObject": "Elder_Preview_ProjectionBlock_Longer",
+      "unityFunctionalRoot": "_Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "oldRootWorldMatrixUnity": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.925000011920929
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5964592695236206
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          4.75
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "newRootWorldMatrixUnity": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.378
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.596459
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.712
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixUnity": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          6.128
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -2.695236206440299e-07
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.786999988079071
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "deltaMatrixBlender": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          6.128
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.786999988079071
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.695236206440299e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "snapshotBoundsUnity": {
+        "minimumUnity": [
+          0.978000045,
+          0.536458969,
+          5.487
+        ],
+        "maximumUnity": [
+          1.778,
+          0.656459,
+          5.937
+        ]
+      },
+      "bodyLocalScale": [
+        0.8,
+        0.12,
+        0.45
+      ],
+      "currentWorldSizeUnity": [
+        0.799999955,
+        0.12000003100000001,
+        0.4500000000000002
+      ],
+      "homePositionUnchanged": [
+        0.925,
+        0.596459,
+        4.75
+      ],
+      "currentPosition": [
+        1.378,
+        0.596459,
+        5.712
+      ],
+      "homePositionDelta": [
+        0.45299999999999985,
+        0.0,
+        0.9619999999999997
+      ],
+      "unityEditsApplied": false
+    }
+  ],
+  "lightsPolicy": "Unity lighting and gameplay metadata are recorded only; not applied or created by this audit.",
+  "liveAccess": false,
+  "assetsOrSourceChanged": false
+}

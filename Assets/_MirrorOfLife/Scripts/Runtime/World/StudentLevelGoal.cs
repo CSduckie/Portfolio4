@@ -18,6 +18,8 @@ namespace MirrorOfLife
         public string nextSceneName = "";
         [Tooltip("Optional inherited items that must still be owned before leaving this stage. Empty keeps legacy test-scene behavior.")]
         public string[] requiredInventoryIds = Array.Empty<string>();
+        [Tooltip("HUD action when the console can be handed in, without the E key prefix.")]
+        public string handInAction = "Return game console";
 
         // Pure serialized defaults; no Unity object access occurs in the constructor.
         public StudentLevelGoal() { ageMask = 2; displayName = "Return game console"; }
@@ -92,7 +94,7 @@ namespace MirrorOfLife
             string missing = MissingInventory(user);
             if (!string.IsNullOrEmpty(missing)) return "E / Before leaving, collect: " + missing;
             if (!SwitchesReady()) return "E / Talk — activate the remaining switches first";
-            return "E / Return game console";
+            return "E / " + handInAction;
         }
         public override bool TryInteract(GameSession user)
         {

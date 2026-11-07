@@ -1,0 +1,16 @@
+Level03 门与背景加密：保存态离线保护审核通过
+
+基线：Before/Core_Baseline.json，2026-10-27T21:45:38.7865482Z。
+结果：Core_Saved.json，2026-10-27T21:57:35.3718227Z，dirty=false。
+场景 SHA256：15c84a3cc9516085759ead04f4140e8617897de01055138eacbaad7672b3b8b7，执行时磁盘文件与快照一致。
+
+11935 条原对象/组件记录中，11923 条完全相同。12 条获准差异仅为：5个原门 MeshFilter 换新门叶网格；5个原 BoxCollider 的 center.y/size.y 调整；_MirrorWorld 和 _AdultOfficeSynty_Level03 的 Transform 分别追加精确新根 childref。
+原 Renderer、门/压力板的脚本字段和引用、全部原 Transform pose、其他原 Collider、相机、书本与投影几何保持不变。
+_Room3D 的4546条原记录完全相同。新基线已包含的19个用户地形 Transform 调整全部保留，未恢复旧位置。
+1416个原保护文件的当前磁盘 SHA 均与基线相同；无新增 Runtime/Data/其他场景/Settings 文件。
+
+新增961条对象/组件记录，包含211个背景prop；新增碰撞恰好为5个OfficeHeader BoxCollider，均有启用的对应墙体Renderer。背景细节无新物理/脚本/灯光/动画/粒子；新2D显示无阴影或房间bit4灯光污染。
+5门叶实际世界高度约1.85000003、X=.3、Z=2。过梁从当地地面+1.85填到原门顶，X约.29998779（Unity Bounds浮点转换），世界几何意图误差在2e-5米内。原序列化字段和接入回执仍逐值精确比较，未使用该容差放行原对象漂移。
+
+执行工具：Drafts/VerifyDoorDetails.py；详细结果：ProtectionAudit.json，passed=true，errors=[]。
+此结果只证明本轮门/背景的保存态结构和文件保护，不代表正在运行的8项Unity测试结果，也不代表无传送完整通关；后续箱子Runtime/3D修改应另外建立增量证据。

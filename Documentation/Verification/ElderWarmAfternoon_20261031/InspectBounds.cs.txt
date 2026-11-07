@@ -1,0 +1,9 @@
+var root=GameObject.Find("_Room3D/_ElderRoom_Model");
+if(root==null) throw new System.Exception("Current Elder model missing");
+var rows=new System.Collections.Generic.List<object>();
+foreach(var r in root.GetComponentsInChildren<Renderer>()) {
+ var n=r.name;
+ if(n.IndexOf("Window",System.StringComparison.OrdinalIgnoreCase)<0 && n.IndexOf("Roof",System.StringComparison.OrdinalIgnoreCase)<0 && n.IndexOf("TV",System.StringComparison.OrdinalIgnoreCase)<0 && n.IndexOf("Reading",System.StringComparison.OrdinalIgnoreCase)<0 && n.IndexOf("Rocking",System.StringComparison.OrdinalIgnoreCase)<0 && n.IndexOf("TeaTable",System.StringComparison.OrdinalIgnoreCase)<0)continue;
+ rows.Add(new {name=n,center=new[]{r.bounds.center.x,r.bounds.center.y,r.bounds.center.z},size=new[]{r.bounds.size.x,r.bounds.size.y,r.bounds.size.z}});
+}
+return rows;

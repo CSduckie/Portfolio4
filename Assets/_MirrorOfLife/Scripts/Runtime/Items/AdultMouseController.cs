@@ -97,12 +97,31 @@ namespace MirrorOfLife
         }
         private bool Supported(AdultDraggableBlock block)
         { return session.side.SupportCollider != null && session.side.SupportCollider.transform.IsChildOf(block.transform); }
-        public bool TryBeginDrag(AdultDraggableBlock block)
+        public bool CanBeginDrag(AdultDraggableBlock block)
         {
             if (!CanOperate || IsDragging || releasedFrame == Time.frameCount || block == null || !block.isActiveAndEnabled ||
                 block.solid == null || !block.solid.enabled || block.solid.isTrigger || block.solid.transform != block.transform ||
                 block.gameObject.scene != session.gameObject.scene || (block.session != null && block.session != session) ||
                 (targets != null && targets.Length > 0 && Array.IndexOf(targets, block) < 0) || Supported(block) || block.RecoveryPending) return false;
+            return true;
+        }
+
+        public bool TryGetHoveredBlock(out AdultDraggableBlock block)
+        {
+            block = null;
+            if (!CanOperate || IsDragging || Mouse.current == null || session.sideCamera == null) return false;
+            var point = Mouse.current.position.ReadValue();
+            if (!session.sideCamera.pixelRect.Contains(point)) return false;
+            RaycastHit hit;
+            if (!Physics.Raycast(session.sideCamera.ScreenPointToRay(point), out hit, 1000, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return false;
+            var candidate = hit.collider.GetComponentInParent<AdultDraggableBlock>();
+            if (!CanBeginDrag(candidate)) return false;
+            block = candidate; return true;
+        }
+
+        public bool TryBeginDrag(AdultDraggableBlock block)
+        {
+            if (!CanBeginDrag(block)) return false;
             block.PauseForDrag(session, obstacleMask);
             DraggedBlock = block; originalPosition = block.transform.position; originalRotation = block.transform.rotation;
             originalScale = block.transform.localScale; lastClearPosition = originalPosition; PreviewPosition = originalPosition;
@@ -132,9 +151,11 @@ namespace MirrorOfLife
                 AdultPlacementGeometry.Clear(DraggedBlock.solid, candidate, originalRotation, obstacleMask, session);
             if (!pathClear && snapped)
             {
-                // A diagonal pointer gesture into a tight recess cuts through its
-                // rim. Guide the block over the rim only if both complete legs fit.
-                Vector3 corner = new Vector3(candidate.x, lastClearPosition.y, originalPosition.z);
+                // Recesses are entered from above. A raised ledge is approached from the side.
+                bool liftFirst = DraggedBlock.liftIntoRaisedSlots && candidate.y > lastClearPosition.y;
+                Vector3 corner = liftFirst
+                    ? new Vector3(lastClearPosition.x, candidate.y, originalPosition.z)
+                    : new Vector3(candidate.x, lastClearPosition.y, originalPosition.z);
                 bool cornerInside = DraggedBlock.IsWithinMovementBounds(corner, originalRotation);
                 PreviewOutsideMovementBounds |= !cornerInside;
                 pathClear = cornerInside && !PreviewOutsideMovementBounds &&

@@ -1,0 +1,97 @@
+READ-ONLY LUGGAGE STRUCTURE RESEARCH — 2026-10-27
+No Blender, Unity, Assets, source blend or frozen export was modified.
+
+Inputs
+Adult/ViewfinderStyle_20261027/UnityExport/Models/Pickup_suitcase.fbx
+SHA256 02a46274ba87c5d8cce353a7617337729ca8eb9360347a4ddf69834b856ba957
+Original authored geometry: Student/Revision20261022/Pickups/build_pickups_revision.py lines 160-210.
+Original independent source: Student/Revision20261022/Pickups/StudentPickupsRevision.blend.
+Adult reused it from Student/MirrorOfLife_StudentRoom.blend via 04_props_reuse.py, then fit and enlarged it 1.2x around its bottom in 11_corner_suitcase.py.
+
+Actual FBX: 3 hierarchy nodes, one mesh, 11 material slots, 2872 vertices, 5280 triangles,
+119 disconnected mesh islands. Source geometry was joined, not welded into one solid shell.
+Suitcase_Islands.json records every island's vertex/triangle IDs and raw/local-Unity bounds.
+Those IDs are FBX indices, not a promise about Blender datablock indices: classify source
+islands by material, raw bounds and connectivity when necessary.
+
+Coordinates
+The raw mesh is already fitted to the Student .56 x .34 x 1.15 m design dimensions.
+Its natural seam is raw Blender Y=0.006313620; front has smaller Y, rear has larger Y.
+Its raw center X=-0.017073170, shell height Z=.112852804..861875713.
+The imported visual parent still rotates about raw Z by 170.832675 degrees and scales
+.695652..., while the mesh node has an additional 1.2 scale. Do NOT split by Unity Z=0
+or assume source/FBX/local-world axes match. Keep these existing transforms or bake
+them deliberately once into the new visual, and document the new basis explicitly.
+The total exported local-Unity visual dimensions are .484645351 x .960000156 x .333128991.
+Min=(-.242322015,-.449999964,-.166564345); max=(.242323336,.510000192,.166564646).
+
+Natural shell pieces (no exterior cut needed)
+Island 2 = FrontShell, material CaseSageBlue. Raw Y[-.137262717,-.001636864].
+Island 3 = RearShell, material CaseSageBlue. Raw Y[ .014264104, .149889946].
+Both have raw X[-.270731688,.236585364], Z[.112852804,.861875713].
+Their inward faces are the only caps that must be removed for a real cavity.
+See Suitcase_InwardCaps.json for exact FBX triangle IDs and 4 opening corners.
+Front inward cap: Y=-.001636864; rear inward cap: Y=.014264104.
+Opening rectangle: X[-.237560958,.203414619], Z[.146808520,.827920020].
+At actual adult scale this is about .36812 x .56855 m.
+Keep all outside faces and chamfers; add inner walls/base about .010-.014 raw units
+inside each outer shell, with rim strips joining the existing opening to the lining.
+Do not simply reveal the double-sided interior of a solid box.
+
+Core issue
+Island 1 (RubberCharcoal) is an entire solid ZipperCore slab spanning the cavity.
+It must become a rim/frame, not remain a solid object beneath the opened cover.
+Its near/far caps at raw Y=-.005845940 and .018473180 can be removed and the remaining
+outer perimeter bridged to a new inner perimeter. Remove the central fill completely.
+Its outer side surfaces retain the original black closed seam appearance.
+
+Suggested island assignment
+LID, unchanged exterior islands: 0 (buckle), 2 (front shell with inward cap removed),
+4..9 (six front ribs), 15,16,33,34 (four front corner guards), 51 (front belt face),
+55 (buckle inset), 56 (returning belt tail), 57..76 (two front caster assemblies),
+105..107 (front top carry loop and its anchors), 113..118 (tag, ink, travel patch).
+BODY: 3 (rear shell with inward cap removed), 10..14 (rear ribs), 17..32 and 35..50
+(zipper teeth/rails), 52 (rear belt face), 77..96 (rear casters), 97..104 (rear pull
+rails and handle), 108..112 (side grip and zipper pulls).
+MODIFY/SPLIT: 1 (zipper slab -> rim), 53 and 54 (two long side belt segments crossing
+the seam). Split the belt sides at raw Y=.006313620; front portions follow Lid, back
+portions stay Body, cap only the new internal cut edges. Closed outer silhouette stays.
+These sets cover all 119 islands without overlap.
+
+Hinge recommendation for the requested backward flip
+Use the upper short edge (width axis) for an easy-to-read backward-opening packing box:
+raw pivot approximately (-.017073170,.006313620,.857381582), local axis raw +X.
+If the flat packing pose maps raw +Y down and raw +Z horizontally away from the player,
+the front lid faces up. An opening rotation of approximately -110 degrees about raw X
+raises the lid and carries it backward past the hinge; +110 would drive it into floor.
+This is a design recommendation, not a verified final animation clip. Parent must test
+the actual lid/inner walls through intermediate angles after modeling and choose the
+final manifest angle. The telescopic handle stays on Body and extends on the ground
+behind that hinge, under the upward moving lid, rather than rotating with it.
+For the current natural raw basis, use a replacement assembly empty with exactly the
+old merged mesh node TRS; Body geometry stays raw, LidPivot is expressed in raw space,
+and lid vertex positions subtract the pivot. This preserves the closed matrix exactly.
+
+Contents target and document fit
+Suggested raw contents center (-.017073170,.105,.487364270), inside rear/body cavity.
+Its final local-Unity and placed-world position must be computed from the actual new
+assembly, not copied from the standing pickup root position.
+The existing work-documents visual footprint is about .65 x .48 m; it cannot fit the
+~.368 x .569 m cavity at full scale. The Unity packing animation should rotate the
+document length along the suitcase length and shrink the flying visual to roughly
+.73-.75 of current scale (or use a separate smaller packed visual), leaving functional
+pickup/collider/root semantics unchanged. Parent should pass this dimensional fact to
+the gameplay agent; do not silently enlarge the case or alter the original item asset.
+
+Materials
+Keep all 11 existing material names and values. Interior may reuse RubberEdge/DarkSteel
+or introduce one clearly named Adult-only fabric lining material; do not global-recolor
+Student or other rooms. Parent supplies final per-renderer material-name mapping after
+split. Unity importer submesh order may differ from Blender order.
+
+Recommended final validation
+Closed combined exterior bounds and original vertex positions must match baseline;
+all pre-existing exterior islands should be rigidly preserved, with only hidden cap,
+rim, belt cut and new interior exceptions. Inspect open/half-open/closed and flat ground
+contact. Final game model remains visual-only, retaining the original functional root
+and gameplay Collider supplied by the Unity coordinator. No whole-room export needed.

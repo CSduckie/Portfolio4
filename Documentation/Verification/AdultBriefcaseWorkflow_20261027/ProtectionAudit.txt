@@ -1,0 +1,15 @@
+最终保护审核：通过（ProtectionAudit.json，errors=[]）。
+
+范围：将本轮 Before/Core_Baseline.json 与已保存 Core_Saved.json 离线逐项比较，并对磁盘文件实际计算 SHA256。此审核不代替 Unity Play 输入验收，也不声称完整关卡通关。
+
+原场景 12896 条组件/对象记录中，12 条属于获准替换的旧 AdultVisual 纯视觉子树；其余 12884 条保留原 globalObjectId，逐字段与引用精确比较。装箱 receipt 仅授权明确的 10 条记录字段，鼠标只追加原 PalmShell 的 Graphite 材质槽。所有新 84 条视觉记录与实际接入 receipt 完全一致，未加入 Collider、脚本或 Animator。
+
+AdultSuitcasePickup 没有整组件豁免：原 session/owner、类标识和启用状态逐项保护；新增工作流字段先核对代码默认值，再只应用 receipt 的精确绑定；安全归位仅允许 cancelSearchRadius=1.5。取消逻辑其它 private 字段没有形成额外序列化变动。
+
+所有原功能 Collider/Transform、镜面、玩家、相机、两书及 ProjectionShape、2D机关、五门与门头、211个背景物件、19处用户地形改动均保持。工作资料 requiredItemId 清空和箱控制器 roomPickup 绑定属于明确例外。蓝壳与把手原对象及 Collider 不动，只清空两个 MeshFilter 网格和两个 Renderer 材质列表。3D 箱原功能根、碰撞体、所有其它字段保留。
+
+1666 个基线文件直接核验，包含最终依赖表不再引用的旧箱资产。唯一修改是 4 个指定 Runtime 文件和鼠标 V2 FBX，SHA 与精确值相同；旧 FBX/meta、原材质、书本、数据、其它场景和项目设置不变。新增 32 个模型/材质/预制体及其 meta 依赖严格匹配 receipt，装箱 contract 与交付字节相同。
+
+已知 MouseStair 残留无效吸附点未修改，失败证据保留在上一轮 AdultOfficeDetail_20261027。正在单独复测的测试 fixture 不作为本审核的放行条件或场景白名单。
+
+复跑：在 E:/Portfolio4 执行 Python Documentation/Verification/AdultBriefcaseWorkflow_20261027/Drafts/VerifyPackingProtection.py。脚本不操作 Unity，不写 Assets，仅生成 ProtectionAudit.json。

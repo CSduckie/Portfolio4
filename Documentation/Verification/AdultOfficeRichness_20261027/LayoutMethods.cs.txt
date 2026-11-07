@@ -1,0 +1,103 @@
+        // All additions stay under 13_OfficeRichness. Existing furniture is read-only.
+        static void DressExisting(string zone, Transform existing, Transform g)
+        {
+            foreach (var r in existing.GetComponentsInChildren<MeshRenderer>(false)) {
+                if (r.name.StartsWith("SM_Prop_Table_Conference_", StringComparison.Ordinal)) {
+                    FreeOnTop("SM_Prop_Coffee_Tray_01_Full", g, r, .67f);
+                    FreeOnTop("SM_Prop_Paper_Pile_03", g, r, .65f);
+                    FreeOnTop("SM_Prop_Cup_Pens_01", g, r, .60f);
+                    FreeOnTop("SM_Prop_Folder_Holder_02", g, r, .62f);
+                }
+                if (r.name == "SM_Prop_Desk_01" || r.name == "SM_Prop_Desk_05" || r.name == "SM_Prop_Desk_03") {
+                    FreeOnTop("SM_Prop_Cup_Pens_01", g, r, .64f);
+                    FreeOnTop("SM_Prop_Cup_Red_01", g, r, .62f);
+                    FreeOnTop("SM_Prop_Folder_Holder_02", g, r, .65f);
+                }
+            }
+        }
+        static void Cubicle(Transform g, float x, string floorPath, int variant)
+        {
+            var f = Floor(floorPath); float y = f.bounds.max.y;
+            var back = Ground("SM_Prop_CubicalWall_01", g, x, 49.10f, .90f, floorPath);
+            for (int side = -1; side <= 1; side += 2) {
+                var panel = Put("SM_Prop_CubicalWall_01_Half", g, x + side * .90f, y + .008f, 48.66f, .88f, 90, PathOf(f.transform), "half-height side divider, original route floor support");
+                Footprint(panel, f);
+                Ground("SM_Prop_CubicalWall_Pillar_01", g, x + side * .90f, 49.10f, .90f, floorPath);
+            }
+            var desk = Ground("SM_Prop_Desk_04", g, x, 48.20f, .80f, floorPath);
+            Ground("SM_Prop_Chair_03", g, x + (variant == 0 ? .38f : -.38f), 47.25f, .78f, floorPath);
+            OnTop("SM_Prop_Computer_Setup_02", g, desk, .54f, .64f, .64f);
+            OnTop("SM_Prop_Paper_Pile_03", g, desk, .13f, .38f, .58f);
+            OnTop("SM_Prop_Folder_Holder_02", g, desk, .16f, .79f, .58f);
+            OnTop("SM_Prop_Cup_Pens_01", g, desk, .88f, .78f, .62f);
+            OnTop("SM_Prop_Cup_Red_01", g, desk, .84f, .20f, .62f);
+            Mount(variant == 0 ? "SM_Prop_Poster_01" : "SM_Prop_Poster_03", g, x - .49f, y + .98f, .31f, .38f, back);
+        }
+        static void MeetingGraphics(Transform g)
+        {
+            var boards = owner.Find("02_Meeting").GetComponentsInChildren<MeshRenderer>(false)
+                .Where(r => r.name == "SM_Prop_Whiteboard_01").ToArray();
+            Need(boards.Length > 0, "Accepted meeting whiteboard missing.");
+            foreach (var board in boards) {
+                Bounds b = board.bounds;
+                // Original printed chart prefab supplies the actual graphics. No custom drawn chart.
+                Mount("SM_Prop_Poster_Stocks_01", g, b.center.x, b.center.y, b.size.x * .80f, b.size.y * .72f, board);
+            }
+        }
+        static void CoffeePoint(Transform g, float x, string floorPath)
+        {
+            var f = Floor(floorPath); float y = f.bounds.max.y;
+            var back = Screen(g, x, y, 1.75f, 1.90f, f);
+            var counter = Ground("SM_Prop_Kitchen_Counter_01", g, x - .37f, 48.12f, .74f, floorPath);
+            var cabinet = Ground("SM_Prop_Kitchen_Cabinet_01", g, x + .37f, 48.12f, .74f, floorPath);
+            OnTop("SM_Prop_CoffeeMachine_Dripper_01", g, counter, .50f, .67f, .58f);
+            OnTop("SM_Prop_Coffee_Tray_01_Full", g, cabinet, .42f, .47f, .64f);
+            OnTop("SM_Prop_Plant_08", g, cabinet, .77f, .76f, .55f);
+            Mount("SM_Prop_Sign_Kitchen_01", g, x - .33f, y + 1.52f, .52f, .17f, back);
+            Mount("SM_Prop_Poster_03", g, x + .38f, y + 1.42f, .38f, .49f, back);
+        }
+        static void FilingPoint(Transform g, float x, string floorPath)
+        {
+            var f = Floor(floorPath); float y = f.bounds.max.y;
+            var back = Screen(g, x, y, 1.72f, 1.86f, f);
+            var left = Ground("SM_Prop_Cabinets_02", g, x - .30f, 48.08f, .84f, floorPath);
+            var right = Ground("SM_Prop_Cabinets_02", g, x + .30f, 48.08f, .84f, floorPath);
+            OnTop("SM_Prop_PaperTray_01_Full_01", g, left, .5f, .48f, .65f);
+            OnTop("SM_Prop_Folder_Holder_02", g, right, .32f, .52f, .64f);
+            OnTop("SM_Prop_Folder_PVC_01", g, right, .70f, .52f, .64f);
+            var shelf = Against("SM_Prop_Shelf_Wall_03", g, x, y + 1.02f, back.bounds.min.z - .012f, .88f, back, "mounted archive shelf with source brackets");
+            OnTop("SM_Prop_Book_Group_05", g, shelf, .23f, .5f, .63f);
+            OnTop("SM_Prop_Folder_PVC_01", g, shelf, .55f, .5f, .62f);
+            OnTop("SM_Prop_Folder_PVC_01", g, shelf, .75f, .5f, .62f);
+            Mount("SM_Prop_Poster_Stocks_01", g, x, y + 1.66f, .72f, .38f, back);
+        }
+        static Renderer FreeOnTop(string source, Transform parent, Renderer support, float scale)
+        {
+            // Try existing desktop free areas; reject unsupported corners of L-shaped desks
+            // and space already used by the accepted 211 + 73 props. No forced placement.
+            Bounds b = support.bounds;
+            var candidates = new[] {
+                new Vector2(.10f,.23f), new Vector2(.87f,.21f), new Vector2(.12f,.78f),
+                new Vector2(.86f,.76f), new Vector2(.32f,.20f), new Vector2(.72f,.43f),
+                new Vector2(.45f,.80f), new Vector2(.54f,.20f)
+            };
+            var size = Kit(source).GetComponent<MeshFilter>().sharedMesh.bounds.size * scale;
+            foreach (Vector2 uv in candidates) {
+                float x = Mathf.Lerp(b.min.x, b.max.x, uv.x), z = Mathf.Lerp(b.min.z, b.max.z, uv.y), y;
+                try {
+                    y = SurfaceY(support, x, z);
+                    bool supported = true;
+                    foreach (float sx in new[] { -1f, 1f }) foreach (float sz in new[] { -1f, 1f })
+                        if (Mathf.Abs(SurfaceY(support, x + sx * size.x * .43f, z + sz * size.z * .43f) - y) > .016f) supported = false;
+                    if (!supported) continue;
+                }
+                catch (InvalidOperationException ex) { if (!ex.Message.StartsWith("No actual upper support face at ", StringComparison.Ordinal)) throw; continue; }
+                var test = new Bounds(new Vector3(x, y + .004f + size.y * .5f, z), size);
+                test.Expand(new Vector3(.018f,0,.018f));
+                if (owner.GetComponentsInChildren<MeshRenderer>(false).Any(r => r != support && r.enabled && r.bounds.Intersects(test))) continue;
+                if (root.GetComponentsInChildren<MeshRenderer>(false).Any(r => r.bounds.Intersects(test))) continue;
+                return Put(source, parent, x, y + .004f, z, scale, 180, PathOf(support.transform), "verified empty desktop footprint, all contact corners have triangle support");
+            }
+            skippedOptional.Add(new { source, support = PathOf(support.transform), reason = "No free supported footprint; accepted desktop objects preserved." });
+            return null;
+        }

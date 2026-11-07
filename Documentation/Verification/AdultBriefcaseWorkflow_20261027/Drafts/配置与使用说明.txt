@@ -1,0 +1,25 @@
+适用：Level03 中年房间。其他阶段不启用 enablePackingWorkflow。
+
+操作：E 拿起公文箱 → 左键放到前方地面并打开 → E 拾取工作文件 → 对打开的箱子按 E → 文件飞入、合盖完成后加入可用物品栏。镜中仍用 V 取出/收回，原重量与压力板逻辑不变。
+C 取消手持或尚未完成的装箱；暂停时动画停住。重置或世界切换不会提前解锁。取消时原位被占据，会在附近真实地面寻找空位；附近全被挡住时暂时隐藏箱子并关闭碰撞，腾出空间后自动恢复，玩家操作不被锁住。文件装好后不再单独显示一格，但底层 work_documents 状态保留。
+
+Inspector 入口：Level03 / _Room3D / StudentSupplies / SuitcasePickup / AdultSuitcasePickup。
+heldLocalPosition：手持时相对相机的位置，初值 (0.28, -0.35, 0.72)。
+heldLocalEuler：手持朝向，初值 (0, 180, 0)，以最终模型正面校准。
+placeDistance：前方地面距离，初值 1 米；会自动增加必要距离，避免箱盖与玩家重叠。
+floorEulerOffset：落地朝向相对朝向玩家的偏移，以本轮模型 manifest 的平放姿态填写。
+lidOpenEuler：相对箱盖闭合局部旋转的开盖偏移，以模型 manifest 填写。
+openSeconds：开盖时长，默认 0.55 秒。
+packSeconds：文件飞入时长，默认 0.8 秒。
+closeSeconds：合盖时长，默认 0.45 秒。
+documentFlightStartEuler：文件开始飞入时的展示角度，默认 (-65, 0, 0)。
+documentFlightArc：文件轨迹向上的弧高，默认 0.22 米。
+packedDocumentScale：进入箱内时相对原文件的尺寸，默认 0.5；最终按模型内腔和 manifest 调整（不能修改原文件模型尺寸）。
+floorClearance：地面间隙，默认 0.015 米。
+cancelSearchRadius：取消操作时原位附近的安全恢复范围，默认 1.5 米，限制在 0.25～2 米。
+
+绑定要求：owner.roomPickup 指向该组件；placementFloor 指向现有 _Room3D/Floor 的 BoxCollider（顶面 Y=0.015）。
+caseVisual 指向新公文箱的纯视觉子树；lidPivot 是真正独立箱盖铰链；packingTarget 是箱内 ContentsTarget；documentsVisual 指向 WorkDocuments 的纯视觉子树。
+WorkDocuments 保留原 itemId=work_documents，requiredItemId 清空，避免未继承箱子时无法拿文件。
+新视觉不能添加额外 Collider 或玩法脚本；沿用原功能根、交互ID、原BoxCollider与2D重量组件。新可开合视觉预制体路径由本轮模型导入完成后填写。
+不要把整个公文箱设为 lidPivot，也不要用原合并模型冒充可开盖模型。不要改两本投影笔记本的 mesh/proxy。

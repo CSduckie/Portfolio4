@@ -1,0 +1,21 @@
+Level04 老年房 revision8 — 2026-10-31
+
+完整源文件：ArtSource/SharedRoom/Elder/HomeRevision_20261031/Level04_ElderRoom_Current.blend
+模型入口：ArtSource/SharedRoom/Elder/LEVEL04_CURRENT_MODEL.txt
+正式场景：Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity
+新Prefab：Assets/_MirrorOfLife/Art/ElderRoom/HomeRevision_20261031/Prefabs/PF_ElderRoom_Static.prefab
+新模型_Room3D/_ElderRoom_Model；旧模型_Room3D/_ElderRoom_Model_ArchiveRev7停用保留。
+
+用户要求的电视柜/电视、木拐杖、茶几放大、闹钟转正、电脑桌放大和老人生活物件均已在Blender MCP中完成并同步。
+茶几直径1.10m、桌面高.635m；电脑桌2.90×1.00m、桌面高.795m；电视柜3.04×1.00m、顶高.815m。
+电视柜承托原两投影块，10次柜体独立支撑射线通过，原物块游戏组件未动。
+拐杖原InheritedBat_WalkingSupport itemId仍为baseball_bat，根/Body TRS和组件ID保留。Body新mesh/mats，原BoxCollider贴合新模型并留每侧6mm余量；脚底Y=.015m。
+ElderCaneController仅显示提示改为中文“拐杖”，继承/装备/缓坡逻辑不变。
+651网格与Blender边界误差最大.00000521m；170 MeshCollider+2 BoxCollider；69旧材质复用+6新材质。
+3822原对象/组件保护检查、193旧艺术资产文件哈希保护通过。
+镜子、2D、灯光、功能绑定保持。旧模型保留回退。
+未重新执行PlayMode功能流程；验证覆盖导入一致性、碰撞/支撑射线、引用保护和实际Unity渲染。
+
+真实Unity截图：Screenshots/Elder_TV_Unity_1.png、Elder_Reading_Unity.png、Elder_ComputerDesk_Unity.png、Elder_Clues_Unity.png、Elder_Bed_Unity.png。
+Blender渲染在完整源同目录Previews。Unity现有灯光比Blender预览暗，后续打光可围绕新电视和茶几阅读区调整，保留功能与镜子。
+MCP HTTP恢复使用原插件公开API。一次性Editor脚本已从Assets移除，记录在ConnectionOnce.cs.txt；没有新建bridge。

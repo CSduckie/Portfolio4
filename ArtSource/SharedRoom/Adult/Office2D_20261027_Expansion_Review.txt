@@ -1,0 +1,68 @@
+Level03 2D 办公室增补：离线视觉建议 / 2026-10-27
+仅审阅文件；未写 Assets，未操作 Unity/Blender，未向其他聊天发送消息。
+
+已看截图：00_FullRoute、04_Records、08_Atrium、09_Departure。
+已读 AdultOfficeSynty2DBuilder.cs、AdultOfficeDetailBuilder.cs 和 OfficeAssetCatalog.json。
+Build/OfficeDetailsAudit.json 已有211件细节：桌面杯/笔筒/文件、书架箱子、每区日历/海报/公告板，
+接待与资料区咖啡角、中庭茶几和植物、终点证书均已存在。不建议再普遍堆纸箱、加第二套咖啡角，
+也不要重跑已有Builder。建议以下4处每处2～4件，总计约11件，保留整体留白。
+
+坐标说明：以下是候选 Unity 世界坐标窗口，不是未经现场检查的最终落点。
+路线基底为(180,0,40)，原Synty Builder的局部X需加180、depth需加40；DetailBuilder用世界坐标。
+所有新增仅作背景，建议Z=47.4～49.2，远离玩法所在Z≈40；但仍需检查屏幕投影不遮角色/机关。
+
+1. 接待区：柜台与现有沙发之间的空档（总览左端）
+   候选X188.0～189.6，落地Y0，Z47.6。
+   SM_Prop_VendingMachine_01 ×1，scale约.75，中心X188.55；
+   SM_Prop_Plant_08 ×1，scale约.85，中心X189.25。
+   形成一个窄的补给角，避免与现有X196.2咖啡角、X199饮水机、X193.1沙发重复。
+   自动售货机原尺寸1.20×1.988×.80米，.75缩放后约.90×1.49×.60；别放大成另一道门。
+
+2. 档案与设备区：高处空墙，而非已经很满的书架底部
+   04_Records截图中公告板上方、荧光灯下方有大块空白。
+   候选X241.0～243.5，Y7.3～8.3，墙前Z约49.1。
+   SM_Prop_CableTray_01_ShortHalf ×2拼成约2米短线槽；
+   SM_Prop_CableTray_01_Cable_End_02 ×1作短垂线；
+   SM_Prop_Security_Camera_01 ×1，scale约.8，靠线槽端部。
+   保持低对比灰米色并贴墙安装，让设备区区别于普通工位。避开X244.7大公告板与X248.1服务器，
+   不把线槽画成新的平台，也不沿门D上方跨到门扇扫掠区。
+
+3. 采光中庭：窗带以上空白墙面，保持桥接缺口完全干净
+   08_Atrium截图的沙发/茶几/植物已经完整；空的是窗上方的大面积墙面。
+   候选X306.0～309.5、Y7.6～9.0、Z49.0～49.2。
+   SM_Prop_Ducting_01_Long ×1 + SM_Prop_Ducting_01_RightAngle_Vent ×1，scale约.65，
+   组合为一段贴墙、带出风口的短风管，不延伸贯穿整间。原直管长3米，缩放后约1.95米。
+   用现有暖灰材质、比平台更浅的背景层次。中间跳跃缺口、书本投影轮廓和“连起平台”文字不添物。
+   若这一高度不在当前游玩镜头里，此组合可直接省略，不为展示它改摄像机。
+
+4. 终点前的等候椅旁：少量可读的交接故事物件
+   09_Departure截图中，单椅与右侧人事柜台之间仍有余地；右墙证书/海报已较挤。
+   候选X321.7～324.3，落地Y=.5，Z47.4～47.8。
+   SM_Prop_CoffeeTable_03 ×1，scale约.65，中心X321.75；桌面放SM_Prop_Phone_Desk_01 ×1，scale约.60。
+   SM_Prop_CoatRack_01 ×1，scale约.75，中心X324.2；躲开已有X323.4纸箱。
+   保留X326.3交接柜台、完成交接提示和玩家站位，电话作为背景不新增可互动误导。
+   侧桌用实际bounds贴地、电话用实际桌面maxY承托；平台边缘至少留约.4米视觉余量。
+
+资产核实
+上述11件用到的10种资产都在OfficeAssetCatalog中，且对应prefab文件实际存在：
+SM_Prop_VendingMachine_01
+SM_Prop_Plant_08
+SM_Prop_CableTray_01_ShortHalf
+SM_Prop_CableTray_01_Cable_End_02
+SM_Prop_Security_Camera_01
+SM_Prop_Ducting_01_Long
+SM_Prop_Ducting_01_RightAngle_Vent
+SM_Prop_CoffeeTable_03
+SM_Prop_Phone_Desk_01
+SM_Prop_CoatRack_01
+以上名称未在这两份已有布景Builder中直接放置；
+“未直接放置”基于源码与已有回执，不保证之后的实时场景没有其他增量。
+
+接入约束
+- 延续已有Kit只复制MeshFilter/MeshRenderer的做法；源prefab通常带Collider，不能整prefab直接带入。
+- 不添加新的碰撞、脚本、Animator、灯、粒子；不改平台、压力板、鼠标积木、投影书或NPC根。
+- 新门先由唯一Unity所有者完成方向与开合；之后根据关门/开门完整扫掠体留至少.3米余量。
+  门保持竖直，不为“横在通路”绕Z放倒。当前五门与既有过梁的具体变更由该聊天处理。
+- 背景物体即使无碰撞，也不能在当前侧视画面覆盖压力板红色条、门把手、箱子落点、平台上缘或跳跃缺口。
+- 保持当前Synty暖灰/米白/浅木色调和背景弱对比，不改源Synty共享材质；新增道具实际尺寸按角色比例检查。
+优先落地1和4；2和3只在当前镜头能看到且留白仍舒适时安装。

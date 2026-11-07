@@ -1,0 +1,19 @@
+本轮门＋背景增量保护（在后续箱子 Runtime/3D 修改之前运行）
+
+& 'C:/Users/cs200/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' `
+  'Documentation/Verification/AdultOfficeDetail_20261027/Drafts/VerifyDoorDetails.py' `
+  'Documentation/Verification/AdultOfficeDetail_20261027/Before/Core_Baseline.json' `
+  'Documentation/Verification/AdultOfficeDetail_20261027/Core_Saved.json' `
+  'Documentation/Verification/AdultOfficeDetail_20261027/DoorInstall.json' `
+  'Documentation/Verification/AdultOfficeDetail_20261027/Build/OfficeDetailsAudit.json' `
+  'Documentation/Verification/AdultOfficeDetail_20261027/ProtectionAudit.json' `
+  --project 'E:/Portfolio4'
+
+只读运行，只写最后指定的报告。要求主线程已完成 clean Saved Capture；若实际文件名不同，替换 Core_Saved 参数即可。
+脚本消耗已有两个接入回执，不需创建大范围 policy。5个原Collider仅center.y/size.y接受DoorInstall精确值，并另核对世界高1.85、X/Z厚度及地面高度；其他原记录/refs/poses/3D/书本/文件SHA完整比较。
+5个原MF只能指向确切OfficeLeaf_Door_*.asset（由实际.meta/mesh fileID核对）；原MR无需豁免：Source Door_02仅一个submesh，原五门已经使用源码指定同一个Gate材质。
+新增仅两个根：_MirrorWorld/_AdultOfficeDoorFrames_Level03；_MirrorWorld/_AdultOfficeSynty_Level03/11_OfficeDetails。仅五个OfficeHeader_Door_A..E可新增BoxCollider，并检查其世界bounds对应旧门上段、可见Renderer存在且启用；其他新增全部静态显示组件。
+原父Transform只允许精确追加新根。新baseline已存在的19个地形TRS变化保持原样，不能回退上轮位置。
+几何意图核对容差2e-5米，用于float world转换；原serialized值/identity/refs/poses及接入回执值比较保持精确，不以此容差放行原对象变化。
+
+离线自检：Verifier_SelfCheck.json记录4个内存合成正反例；合法5门/5可见过梁可过，3D变化、不可见过梁、加宽碰撞均被拒绝。自检mock了新mesh metadata（尚未导入），不是Unity或真实场景验收；正式运行会读取实际资产Meta。

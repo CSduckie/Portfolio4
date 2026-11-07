@@ -1,0 +1,5 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var visual=s.side.GetComponent<MirrorOfLife.SideCharacterVisual>();var slope=s.side.GetComponent<MirrorOfLife.ElderSlopeFootClearance>();
+var boneHeights=(float[])typeof(MirrorOfLife.ElderSlopeFootClearance).GetField("boneHeights",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(slope);
+var skin=visual.animator.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>().First(r=>r.enabled&&r.gameObject.activeInHierarchy);var baked=new UnityEngine.Mesh();skin.BakeMesh(baked);var vertices=baked.vertices;
+float min=vertices.Min(p=>skin.transform.TransformPoint(p).y);UnityEngine.Object.DestroyImmediate(baked);
+return new{currentRoot=s.side.transform.position.ToString(),boneHeights=boneHeights,soleMin=min,lift=slope.CurrentLift,aligned=visual.facingRoot.position.ToString(),pose=visual.animator.GetCurrentAnimatorStateInfo(0).shortNameHash};

@@ -1,0 +1,18 @@
+Level04 墙面投影测试（2026-11-01）
+
+场景：Assets/_MirrorOfLife/Scenes/Tests/Level4WallProjectionTestScene.unity
+由正式 Level04 复制，原场景、其他投影测试场景及 Build Settings 保持不变。
+
+与前三个测试场景一致：镜子向房间中央移动2.4单位、尺寸为原来的70%、连续木框与细黄铜边、20厘米同色底座；墙面投影8.05×4.43229，采用模糊、降低对比度和柔边。
+只处理启用中的房间模型；保留场景内停用的旧模型。
+独立材质和渲染纹理位于 Art/Experiments/WallProjection。
+后墙根节点：_Room3D/Mirror_WallProjection_Test。
+底座：_Room3D/Mirror_Plinth_Test04。
+
+保留两个老年投影道具的倍率和平台尺寸配置。
+验证通过：镜面与后墙实时同步、拐杖使用/收起、投影道具拾取摆放、进出镜子转场、平台生成与碰撞、返回后道具弹出、平台快照与碰撞清理、玩家落地。
+本次没有完整通关整条老年关卡路线。
+
+按用户追加要求，共用的 PlacementMirrorPreview 去除标题和黑底，只保留实时视窗，画面位置、尺寸、裁切及显隐逻辑保持不变。
+该显示调整适用于所有使用自由摆放预览窗的关卡。
+截图、运行验证记录和原文件校验位于 Documentation/Verification/Level4WallProjectionTest_20261101。

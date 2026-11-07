@@ -1,0 +1,78 @@
+UI implementation, 2026-10-31
+
+Changed runtime files:
+Presentation/ContextualControlsHud.cs (new shared context-aware presenter)
+Presentation/LabHud.cs
+Presentation/StudentTestHud.cs
+Presentation/AdultStageHud.cs
+Presentation/ElderStageHud.cs
+Presentation/ConsoleHud.cs
+Presentation/InventoryHud.cs (transition/book-reading visibility guard only)
+
+The four legacy HUD scripts keep every public serialized field and their existing GUIDs.
+Each binds exactly one shared presenter on its existing HUD root. No scene re-binding is needed.
+Top title/status/age line and the four legacy backings are hidden. Prompt text is merged into
+the bottom-left controls. Short localized event feedback appears above those controls.
+Menu and inventory remain. Controls reserve the complete inventory height, including multiple rows.
+ConsoleHud has only a small transparent selected-piece preview at bottom-right; duplicate
+central instructions are hidden. Mirror placement visual preview remains at bottom-right.
+
+Root coordinator must compile via Unity MCP, then run UI/ApplyScene.cs.txt in each formal scene
+and save it. The snippet updates HUD presentation and disables non-room TextMesh renderers
+(serialized enabled=false plus runtime forceRenderingOff). No world text GameObjects,
+colliders, behaviours, meshes or links are deleted.
+Runtime presenter also suppresses newly spawned 2D labels and the active bubble countdown.
+The bubble inventory cooldown remains visible. No changes to gameplay input or item logic.
+
+Offline validation: Unity's existing MirrorOfLife.Runtime.rsp compiled with its own Roslyn csc
+and new presenter appended. Output written only to this UI verification directory; exit 0,
+no diagnostics. Root coordinator owns actual editor refresh/console/runtime validation.
+
+Recommended live acceptance:
+1. Each scene in room: top corners empty; bottom-left WASD/mouse/Esc only when not targeting;
+   aim at an accessible target and E appears; aim away and E disappears; no central black strip.
+2. Child side: no F before owning wand. F appears after pickup, disappears during cooldown,
+   then returns; inside bubble Space says pop. Inventory and controls do not overlap.
+3. Student side: F console only while owned, grounded and in a ConsoleUseZone; operating
+   console replaces character controls with actual configured board keys. B/V only when owned.
+4. Adult/elder side: E only for reachable target, mouse drag only when hovering valid target;
+   dragging and case placement replace movement instructions. G only when actual BatController
+   permits a strike. Elder hidden-wall left click only on a discovered eligible hovered wall.
+5. Run UI/InspectPlay.cs.txt after settling each room/side state. Transition hides all HUD;
+   pause menu, chapter end narrative and book reader remain available.
+
+No Unity, Blender, scenes or imported assets were operated by the UI sub-agent.
+HUD root CanvasGroup stays at alpha 1. Only the owned controls, inventory, crosshair and menu
+hide during crossing; mirror/scene-iris overlays are never hidden via a common ancestor.
+
+Additional floating instruction cards are included after the user's dark rectangle screenshot.
+InspectFloatingBackings.cs.txt is a read-only MCP candidate receipt. ApplyScene.cs.txt persists
+renderer.enabled=false and records prefab overrides for these cards; runtime continues to force
+them off. CollectFloatingLabelBackings requires the paired TextMesh, the known art root and
+known instruction name, plus no Collider or MonoBehaviour on the candidate card.
+Level1: Signboard_01 / LITTLE OAK, Signboard_GATE A/B, Signboard_E / HAND IN WAND.
+Level02: 06_Wayfinding Start/Weight/Balance/Wind/Luggage/Console/Bat/Arrival _Board + _Trim.
+Level03: old procedural art Department/Reception/GlassNotice/NextDepartment/Manager/Climb/
+Bridge/Exit and Door_[A-E]_Instructions/MouseBlock_0[1-3]_Guide _Board + _Index.
+Physical shop signs, Synty noticeboards, furniture, door frames and gameplay geometry remain.
+InspectPlay includes an assertion that none of the known floating cards is still rendered.
+
+PlayMode regression fixture added: MirrorOfLife.Tests.ContextualControlsHudPlayTests.
+Six UnityTests, in Assets/_MirrorOfLife/Tests/PlayMode/ContextualControlsHudPlayTests.cs:
+- Level01HasCleanContextualPresentation
+- Level02HasCleanContextualPresentation
+- Level03HasCleanContextualPresentation
+- Level04HasCleanContextualPresentation
+- WandPromptTracksOwnershipCooldownAndBubblePopWithoutOverlappingInventory
+- MirrorAndSceneIrisRemainVisibleWhileContextualControlsHide
+The first four reload the saved scene; independently verify known authored card counts
+4/16/50/0 and serialized renderer disable, top/center HUD removal, bottom-left layout,
+absence of world labels, a genuine authored mirror first-hit ray with E, and no-target
+ray without E. The bubble test uses public gameplay APIs, tests hidden F before pickup/
+during cooldown, icon/CD visibility, hidden spawned countdown, Space-pop instruction and
+inventory clearance. The final test runs the real mirror sheet and actual Level1-to-Level02
+scene iris, checking black/opening phases and preventing ancestor CanvasGroup fade.
+This does not claim route traversal or puzzle completion. Input-driven locomotion is frozen;
+presentation, localization, camera rig, inventory and transition coroutines remain live.
+Offline full PlayMode test assembly compile passed using CompilePlayTests.rsp, no diagnostics.
+Editor refresh and actual test execution have not been performed by the UI sub-agent.

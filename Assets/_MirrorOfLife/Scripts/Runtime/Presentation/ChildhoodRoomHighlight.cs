@@ -16,9 +16,20 @@ namespace MirrorOfLife
         public bool includeAdultRoom;
         [Tooltip("Explicit opt-in for props in the formal Level02 student room.")]
         public bool includeStudentRoom;
+        [Tooltip("Explicit opt-in for a copied childhood test scene; formal scenes keep their existing rules.")]
+        public bool includeChildhoodTestScene;
+        [Tooltip("Explicit opt-in for a copied student test scene; formal scenes keep their existing rules.")]
+        public bool includeStudentTestScene;
+        [Tooltip("Explicit opt-in for a copied adult test scene; formal scenes keep their existing rules.")]
+        public bool includeAdultTestScene;
+        [Tooltip("Explicit opt-in for Level4WallProjectionTestScene only; formal elder scenes keep their existing rules.")]
+        public bool includeElderTestScene;
+        [Tooltip("Select both doors of this AnimatedRoomFurniture pair. Enable on both doors; drawers and other props stay independent.")]
+        public bool highlightPairedDoor;
         [Tooltip("Visible contents that should not receive the container's interaction outline.")]
         public Renderer[] excludedRenderers = System.Array.Empty<Renderer>();
         private bool selected;
+        private ChildhoodRoomHighlight selectedPartner;
         private LabInteractable prop;
         private Material material;
         private MaterialPropertyBlock properties;
@@ -39,21 +50,73 @@ namespace MirrorOfLife
             {
                 if (!isActiveAndEnabled || session == null || session.State == null ||
                     gameObject.scene != session.gameObject.scene) return false;
-                return (session.State.Age == LifeAge.Child && gameObject.scene.name == "Level1TestScene") ||
-                    (includeStudentRoom && session.State.Age == LifeAge.Student && gameObject.scene.name == "Level02") ||
-                    (includeAdultRoom && session.State.Age == LifeAge.Adult && gameObject.scene.name == "Level03");
+                return (session.State.Age == LifeAge.Child && (gameObject.scene.name == "Level1TestScene" || includeChildhoodTestScene)) ||
+                    (includeStudentRoom && session.State.Age == LifeAge.Student && (gameObject.scene.name == "Level02" || includeStudentTestScene)) ||
+                    (includeAdultRoom && session.State.Age == LifeAge.Adult && (gameObject.scene.name == "Level03" || includeAdultTestScene)) ||
+                    (includeElderTestScene && session.State.Age == LifeAge.Elder && gameObject.scene.name == "Level4WallProjectionTestScene");
             }
         }
         public bool IsSelected { get { return selected && OwnsHighlight && session.RoomInputActive; } }
 
         public void SetSelected(bool value)
         {
+            ClearSelectionWithPartner();
+            SetLocalSelection(value);
+            if (!selected) return;
+            var partner = ResolvePairedHighlight();
+            if (partner == null) return;
+            partner.ClearSelectionWithPartner();
+            selectedPartner = partner;
+            partner.selectedPartner = this;
+            // Do not call SetSelected recursively: each component owns its mesh copy.
+            partner.SetLocalSelection(true);
+        }
+
+        private void SetLocalSelection(bool value)
+        {
             selected = value && OwnsHighlight;
             if (selected && parts.Count == 0) PrepareMeshes();
         }
 
+        private void ClearSelectionWithPartner()
+        {
+            selected = false;
+            var previous = selectedPartner;
+            selectedPartner = null;
+            if (previous != null && previous.selectedPartner == this)
+            {
+                previous.selectedPartner = null;
+                previous.selected = false;
+            }
+        }
+
+        private ChildhoodRoomHighlight ResolvePairedHighlight()
+        {
+            if (!highlightPairedDoor || !OwnsHighlight || !session.RoomInputActive) return null;
+            var furniture = GetComponent<AnimatedRoomFurniture>();
+            if (furniture == null || !furniture.isActiveAndEnabled) return null;
+            var other = furniture.pairedDoor;
+            if (other == null || other == furniture || !other.isActiveAndEnabled || other.pairedDoor != furniture ||
+                furniture.cabinetRoot == null || other.cabinetRoot != furniture.cabinetRoot ||
+                !furniture.transform.IsChildOf(furniture.cabinetRoot) || !other.transform.IsChildOf(furniture.cabinetRoot)) return null;
+            bool oppositeRoles =
+                (furniture.doorRole == ChildhoodCabinetDoor.WardrobeLeft && other.doorRole == ChildhoodCabinetDoor.WardrobeRight) ||
+                (furniture.doorRole == ChildhoodCabinetDoor.WardrobeRight && other.doorRole == ChildhoodCabinetDoor.WardrobeLeft) ||
+                (furniture.doorRole == ChildhoodCabinetDoor.ToyCabinetLeft && other.doorRole == ChildhoodCabinetDoor.ToyCabinetRight) ||
+                (furniture.doorRole == ChildhoodCabinetDoor.ToyCabinetRight && other.doorRole == ChildhoodCabinetDoor.ToyCabinetLeft);
+            if (!oppositeRoles) return null;
+            if (prop == null) prop = GetComponent<LabInteractable>();
+            var otherProp = other.GetComponent<LabInteractable>();
+            var partner = other.GetComponent<ChildhoodRoomHighlight>();
+            if (prop == null || prop.session != session || !prop.AgeAllowed || otherProp == null ||
+                otherProp.session != session || !otherProp.AgeAllowed || partner == null ||
+                !partner.highlightPairedDoor || partner.session != session || !partner.OwnsHighlight) return null;
+            return partner;
+        }
+
         private void LateUpdate()
         {
+            if (selectedPartner != null && ResolvePairedHighlight() != selectedPartner) ClearSelectionWithPartner();
             if (!IsSelected || session.roomCamera == null || !session.roomCamera.isActiveAndEnabled) return;
             if (prop == null) prop = GetComponent<LabInteractable>();
             if (prop == null || prop.session != session || !prop.AgeAllowed || prop.IsHeld) return;
@@ -111,7 +174,7 @@ namespace MirrorOfLife
             }
         }
 
-        private void OnDisable() { selected = false; }
+        private void OnDisable() { ClearSelectionWithPartner(); }
         private void OnDestroy()
         {
             if (material != null) Destroy(material);

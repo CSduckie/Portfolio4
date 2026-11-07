@@ -1,0 +1,32 @@
+Level03 当前完整 3D 房间模型（2026-10-29）
+
+Blender 当前文件：
+E:/Portfolio4/ArtSource/SharedRoom/Adult/WardrobeReference_20261029/Level03_AdultRoom_Current.blend
+场景 MOL_AdultOffice，版本 15。后续中年房建模从这份完整文件继续。
+文件包含当前房间主体、L 形电脑桌、床、镜子、柜子、衣物、球拍袋、窗帘及家具动画。
+Blender 默认隐藏房顶便于查看；Unity 房顶显示。柜门动画第 1 帧关闭、第 16 帧打开。
+
+Unity 场景：Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity
+Hierarchy：_Room3D/_AdultRoom_Model
+房间由 StaticRoom、AnimatedFurniture、_Dressing_20261029、_ReferenceClothes_20261029、_WardrobeStacks_20261029 和 _RearHanging_20261029 组成。
+灯光、交互、镜面画面等运行功能仍由 Unity 场景负责。
+
+本次衣柜样式复用学生房真实衣物网格，通过 live Blender MCP 修改。
+最终内容：前排 5 件、后排 4 件彩色挂衣（共 9 件，双挂杆），中层 4 小摞叠衣（每摞 4 件，共 16 件）、下层 3 个带盖收纳盒。
+球拍袋沿床旁墙壁放置；四个年龄房间和 template 均有窗帘。
+
+完整导出包：WardrobeReference_20261029/UnityExport_RearHanging/
+本轮新增后排 4 件挂衣及独立挂杆，原前排、叠衣和三个盒子的几何、位置和材质保持原样。
+新增 prefab：Assets/_MirrorOfLife/Art/AdultRoom/RearHanging_20261029/Prefabs/PF_AdultRoom_RearHanging.prefab
+前轮叠衣 prefab：Assets/_MirrorOfLife/Art/AdultRoom/WardrobeStacks_20261029/Prefabs/PF_AdultRoom_WardrobeStacks.prefab
+Unity 实际使用的本次局部衣柜 prefab：
+Assets/_MirrorOfLife/Art/AdultRoom/WardrobeReference_20261029/Prefabs/PF_AdultRoom_ReferenceClothes.prefab
+仅替换旧衣服的可见表现，87 个旧衣物节点在场景中停用，原互动柜门继续使用。
+不要用旧 ViewfinderStyle_20261027 文件覆盖当前完整房间。
+
+验证：Documentation/Verification/RoomDressing_20261029/
+实际 Unity 展示图：Screenshots/Unity_Final_TwoHangingRows.png
+门碰撞：Blender 8 个动画采样帧均无穿插；Unity 原导入开门姿态已实际截图核验。
+FBX 材质合同按实际三角面核对；条纹短袖饰边的 16 个零面积面由 Unity 正常去除。
+Room_Layout 的 currentRevisionChange 是历史累计信息，不能作为本次增量清单。
+本轮新增增量以 UnityExport_RearHanging/RearHanging_Patch.json 及验证目录 RearHanging/Integration_Receipt.json 为准；此前叠衣改动见 Stacks_Patch.json，基础衣物改动见 Reference_Clothes_Patch.json。

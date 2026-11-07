@@ -1,0 +1,28 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity") throw new System.Exception("Read-only review expects Level03; will not switch scenes.");
+var root = GameObject.Find("_Room3D/_AdultRoom_Model");
+if (root == null) throw new System.Exception("Adult room root missing.");
+var lights = UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+var groups = new System.Collections.Generic.List<object>();
+foreach (var groupName in new [] { "_Dressing_20261029", "_ReferenceClothes_20261029" })
+{
+    var group = root.transform.Find(groupName);
+    if (group == null) throw new System.Exception("Missing new room dressing group: " + groupName);
+    var rows = new System.Collections.Generic.List<object>();
+    foreach (var renderer in group.GetComponentsInChildren<Renderer>(true))
+    {
+        var mats = new System.Collections.Generic.List<object>();
+        foreach (var mat in renderer.sharedMaterials)
+            mats.Add(mat == null ? (object)new { missing = true } : new { name = mat.name, path = AssetDatabase.GetAssetPath(mat), shader = mat.shader == null ? "missing" : mat.shader.name, supported = mat.shader != null && mat.shader.isSupported });
+        var includedLights = new System.Collections.Generic.List<string>();
+        foreach (var light in lights)
+            if (light.enabled && light.gameObject.activeInHierarchy && light.intensity > 0 && ((light.cullingMask & (1 << renderer.gameObject.layer)) != 0)) includedLights.Add(light.name);
+        rows.Add(new { name = renderer.name, visible = renderer.enabled && renderer.gameObject.activeInHierarchy, layer = renderer.gameObject.layer, shadow = renderer.shadowCastingMode.ToString(), receiveShadows = renderer.receiveShadows, candidateLightCount = includedLights.Count, materials = mats });
+    }
+    groups.Add(new { name = groupName, renderers = rows });
+}
+var result = new { scene = scene.path, dirty = scene.isDirty, playing = EditorApplication.isPlaying, animationMode = AnimationMode.InAnimationMode(), groups = groups };
+var folder = "Documentation/Verification/RoomDressing_20261029/LightingReview";
+System.IO.Directory.CreateDirectory(folder);
+System.IO.File.WriteAllText(folder + "/LiveRenderers.json", Newtonsoft.Json.JsonConvert.SerializeObject(result, Newtonsoft.Json.Formatting.Indented));
+return result;

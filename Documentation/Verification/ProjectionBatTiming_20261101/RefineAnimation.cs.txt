@@ -1,0 +1,31 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling)throw new System.Exception("Edit mode after compilation required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="Level3WallProjectionTestScene")throw new System.Exception("Wrong scene");
+string dir="Assets/_MirrorOfLife/Art/Experiments/Level3Bat";
+foreach(string p in new[]{dir,dir+"/Animations",dir+"/Controllers"})if(!UnityEditor.AssetDatabase.IsValidFolder(p))UnityEditor.AssetDatabase.CreateFolder(System.IO.Path.GetDirectoryName(p).Replace('\\','/'),System.IO.Path.GetFileName(p));
+var visual=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBatSwingVisual>();
+string controllerPath=dir+"/Controllers/AC_Projection03Bat.controller";
+if(!UnityEditor.AssetDatabase.CopyAsset(UnityEditor.AssetDatabase.GetAssetPath(visual.animator.runtimeAnimatorController),controllerPath))throw new System.Exception("Controller copy failed");
+var controller=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(controllerPath);
+var adjustments=new System.Collections.Generic.List<object>();
+foreach(string n in new[]{"Swing","Recovery"}){
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.AnimationClip>("Assets/_MirrorOfLife/Art/Animation/AdultBat/Animations/AdultBat_"+n+".anim");
+var clip=UnityEngine.Object.Instantiate(source);clip.name="Projection03_Bat"+n;
+foreach(var binding in UnityEditor.AnimationUtility.GetCurveBindings(clip)){
+float factor=1,limit=2;
+switch(binding.propertyName){case "Right Shoulder Front-Back":factor=.72f;limit=.85f;break;case "Right Forearm Twist In-Out":factor=.72f;limit=.85f;break;case "Chest Front-Back":factor=.75f;limit=.85f;break;case "Right Hand In-Out":factor=.65f;limit=.65f;break;}
+if(factor==1)continue;
+var curve=UnityEditor.AnimationUtility.GetEditorCurve(clip,binding);var keys=curve.keys;
+for(int k=0;k<keys.Length;k++){keys[k].value=UnityEngine.Mathf.Clamp(keys[k].value*factor,-limit,limit);keys[k].inTangent*=factor;keys[k].outTangent*=factor;}
+curve.keys=keys;UnityEditor.AnimationUtility.SetEditorCurve(clip,binding,curve);adjustments.Add(new{clip=n,muscle=binding.propertyName,factor=factor,limit=limit});
+}
+UnityEditor.AssetDatabase.CreateAsset(clip,dir+"/Animations/"+clip.name+".anim");
+var state=controller.layers[1].stateMachine.states.First(st=>st.state.name==(n=="Swing"?"Swing":"Recover")).state;
+state.motion=clip;if(n=="Recovery")state.speed=clip.length/.58f;
+UnityEditor.EditorUtility.SetDirty(state);
+}
+UnityEditor.EditorUtility.SetDirty(controller);
+visual.animator.runtimeAnimatorController=controller;visual.smoothRecovery=true;visual.blendInSeconds=.09f;visual.recoverySeconds=.58f;visual.impactNormalizedTime=.74f;
+visual.bat.synchronizeHitsWithSwing=true;
+UnityEditor.EditorUtility.SetDirty(visual.animator);UnityEditor.EditorUtility.SetDirty(visual);UnityEditor.EditorUtility.SetDirty(visual.bat);
+UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+var json=Newtonsoft.Json.JsonConvert.SerializeObject(new{controller=controllerPath,impact=visual.ImpactSeconds,swing=visual.swingSeconds,recovery=visual.recoverySeconds,adjustments=adjustments},Newtonsoft.Json.Formatting.Indented);System.IO.File.WriteAllText("Documentation/Verification/ProjectionBatTiming_20261101/AnimationChanges.json",json);return json;

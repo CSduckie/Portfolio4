@@ -1,0 +1,26 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if (s.State.Mode != MirrorOfLife.WorldMode.Room || s.IsTransitioning) throw new System.Exception("Room view required.");
+UnityEngine.Application.runInBackground = true;
+string folder = "E:/Portfolio4/Documentation/Verification/RoomDust_20261101/Frames/";
+System.IO.Directory.CreateDirectory(folder);
+double start = UnityEditor.EditorApplication.timeSinceStartup;
+double next = 0;
+int count = 0, lastFrame = -1;
+UnityEditor.EditorApplication.CallbackFunction tick = null;
+tick = () => {
+    if (!UnityEditor.EditorApplication.isPlaying) {UnityEditor.EditorApplication.update -= tick; return;}
+    double elapsed = UnityEditor.EditorApplication.timeSinceStartup - start;
+    if (elapsed >= 6.0)
+    {
+        UnityEditor.EditorApplication.update -= tick;
+        System.IO.File.WriteAllText(folder + "Recording.json", Newtonsoft.Json.JsonConvert.SerializeObject(new {complete=true,frames=count,duration=elapsed}));
+        return;
+    }
+    if (elapsed < next || lastFrame == UnityEngine.Time.frameCount) return;
+    UnityEngine.ScreenCapture.CaptureScreenshot(folder + count.ToString("D4") + ".png");
+    lastFrame = UnityEngine.Time.frameCount;
+    count++;
+    next = elapsed + .1;
+};
+UnityEditor.EditorApplication.update += tick;
+return "Recording actual room view for six seconds.";

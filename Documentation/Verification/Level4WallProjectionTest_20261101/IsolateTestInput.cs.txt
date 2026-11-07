@@ -1,0 +1,6 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+var devices=UnityEngine.InputSystem.InputSystem.devices.Where(d=>d.enabled&&(d is UnityEngine.InputSystem.Keyboard||d is UnityEngine.InputSystem.Mouse||d is UnityEngine.InputSystem.Gamepad)).ToArray();
+UnityEditor.SessionState.SetString("Level4ProjectionTest.DisabledInputIds",string.Join(",",devices.Select(d=>d.deviceId.ToString()).ToArray()));
+foreach(var d in devices) UnityEngine.InputSystem.InputSystem.DisableDevice(d);
+UnityEngine.Application.runInBackground=true;
+return new{disabledForAutomatedTestOnly=devices.Select(d=>d.name).ToArray()};

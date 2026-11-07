@@ -1,0 +1,5 @@
+UnityEngine.Application.runInBackground=true;
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var monitors=s.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.MirrorFeedMonitor>(true)).ToArray();
+var wall=monitors.Single(m=>m.transform.parent.name=="Mirror_WallProjection_Test");
+return new{scene=s.gameObject.scene.name,age=s.State.Age.ToString(),mode=s.State.Mode.ToString(),camera=s.roomCamera.transform.position.ToString(),ortho=s.sideCamera.orthographicSize,source=s.mirrorCamera.targetTexture.name,monitors=monitors.Select(m=>new{name=m.name,live=m.HasLiveTexture,sameSource=m.SourceTexture==s.mirrorCamera.targetTexture,crop=m.SourceCrop.ToString()}).ToArray(),wallMaskedFrom2D=(s.sideCamera.cullingMask&(1<<wall.gameObject.layer))==0,mirrorOutline=s.projection.mirrorSurface.GetComponent<MirrorOfLife.ChildhoodRoomHighlight>().OwnsHighlight};

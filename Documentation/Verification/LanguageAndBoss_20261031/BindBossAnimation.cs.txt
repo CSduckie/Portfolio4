@@ -1,0 +1,11 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="Level03")throw new System.Exception("Level03 required");
+var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();
+var a=b.transform.Find("BossAnimatedVisual").GetComponent<Animator>();
+var v=b.GetComponent<MirrorOfLife.AdultBossSmokingVisual>();if(v==null)v=b.gameObject.AddComponent<MirrorOfLife.AdultBossSmokingVisual>();
+v.session=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();v.animator=a;v.visualRoot=a.transform;
+b.smokingVisual=v;b.blockingVisuals=a.GetComponentsInChildren<Renderer>(true);
+b.transform.Find("BossBody").GetComponent<Renderer>().enabled=false;
+EditorUtility.SetDirty(b);EditorUtility.SetDirty(v);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+AssetDatabase.SaveAssets();
+return new{scene=scene.name,saved=!scene.isDirty,visual=a.name,human=a.isHuman,rendererCount=b.blockingVisuals.Length};

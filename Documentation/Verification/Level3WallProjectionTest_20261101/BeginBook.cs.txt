@@ -1,0 +1,6 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var interactor=s.checkpoints.interactor;
+var book=s.projection.blocks.First().GetComponent<MirrorOfLife.LabInteractable>();
+bool picked=interactor.PickUp(book);
+bool began=picked&&interactor.BeginPlacement(book);
+return new{picked=picked,began=began,book=book.name,message=s.Message};

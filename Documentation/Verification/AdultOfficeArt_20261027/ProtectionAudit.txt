@@ -1,0 +1,26 @@
+Level03 成人房间与办公楼2D美术：保护审计
+审计方式：仅文件读取、快照递归比较和SHA256核对；未调用Unity/Blender、未修改Assets。
+
+比较基准：Before/Core_Baseline.json（2026-10-27 20:40:32Z，5539条记录）。
+比较结果：Core_Saved.json（21:00:17Z，10735条记录，dirty=false）。
+详细字段清单及文件哈希见 ProtectionAudit.json。
+
+快照内容审核通过：
+- 原90个玩法组件的身份及非授权字段保留；仅批准的homePosition/家具placedPosition和成人中文opt-in有变化。
+- 原134个功能物理组件逐字段不变，包括76个2D碰撞/物理记录；156个原路线Transform完全不变。
+- 5个功能根、镜子、地板、出生点、房间灯光父级、4个家具wrapper和CM_Room均按批准canonical位置/旋转迁移，原缩放保留。
+- 两本笔记本的Book局部几何、材质/网格引用、ProjectionShape、Collider、投影参数保留；最终Saved快照的books部分与基准逐值完全一致。
+- 2D仅ArtInstallAudit精确白名单中的Renderer/MeshFilter变化，另有明确批准的ArrivalDesk鼠尾草绿材质。踏板/门/玻璃/Boss/检查点/终点关联未改变。
+- 新2D美术1361对象、1227 Renderer、25 TextMesh；未新增Collider、Rigidbody、Light或玩法组件。新标牌尺寸/颜色调整属于新增美术范围。
+- 原独立Slippers仅停用根对象，避免与新FBX中的拖鞋重复。
+- 房间4盏灯仅按批准值修改intensity：1600、16、14、12；其他Light字段不变。RenderSettings及保存的LightmapSettings完全不变。
+- 616项原受保护文件保持哈希，53项变化均属于批准的11输入/8FBX importer meta、指定成人材质、9个prefab或ChildhoodRoomChinese扩展；其他场景/ProjectSettings、原Runtime/Data和Notebook资源无额外变化。
+- 成人静态FBX路径迁入CanonicalRoot造成3782旧路径记录被替代，不等于删除功能根。依赖主代理MCP实际几何验收：913网格、90静态Collider、三个拾取视觉及四动画部件通过。
+- 床的5槽由Unity按材质名称重排，逐材质三角数和world bounds验收通过，最大误差0.0000020544米；没有按数组下标错误换色。
+
+当前唯一待闭合项：
+Core_Saved记录的Level03 SHA为19c1dd8fe3f8ffaa70be0875d0753ee5d3571c22a9ea1892fc563b1fd9ceb6ac；审计时磁盘场景在21:01:52Z再次保存为a39879b80e7978c414b69684b0104b14dafd2c18a1de82952acddcfaca428df8。
+进一步读取Core_PostTests.json，明确后续保存只有新美术11个分区实例的localPosition变化：Y=0改为.07、Z=40改为39.99；X/旋转/缩放不变，00_ExactTerrainShells未移动，所有原玩法/路线/相机和Notebook完全相同。每条精确GlobalObjectId与差异见ProtectionAudit_PostTestsDelta.json。对应Prefab资产root仍Y0/Z40，差异是场景实例覆盖，不能归因于Cinemachine。
+因此报告暂不宣称“当前磁盘最终通过”。已建议主代理复原这11条非预期显示位移并保存，再提供最终快照；其他保护检查没有失败。
+
+本审计不证明实际游玩通关、真实键鼠交互或镜头视觉质量；这些须使用主代理的Play与截图证据。

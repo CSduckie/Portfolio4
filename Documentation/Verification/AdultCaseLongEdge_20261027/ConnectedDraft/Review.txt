@@ -1,0 +1,42 @@
+Connected 公文箱拉杆补丁：只读设计与待接入草稿
+
+状态：仅 Documentation 草稿；没有修改 Assets，没有调用 Unity/Blender，没有编译或执行 Play 测试。模型尚未冻结，handleSlide 路径与 retractedLocalOffset 数值必须由实际 Unity 导入确定。
+
+交付
+- AdultSuitcasePickup.cs.txt：完整最小候选源码。
+- HandleSlide_Delta.json：原文件 SHA、候选 SHA、16 处精确 oldText/newText/expectedCount。
+- BuildDraft.py：只读取生产源码并在本目录生成上述两文件；原 SHA 不符即停止。
+- 原生产 SHA：6476184E72974B93472D833288E9F7DAD16A3592111A6A2E719C81021A20FEED。
+
+时序及库存保护
+1. 新增可选 Transform handleSlide 和 Vector3 retractedLocalOffset，默认 null/zero。固定 0.25 秒使用私有常量，不增加阶段枚举、不改变已有 enum 序号。
+2. 绑定后 Opening：前 0.25 秒平滑收杆，箱盖保持关闭；随后按原 openSeconds 开盖。整个过程仍为 Opening，仍独占房间输入。
+3. 绑定后 Closing：先按原 closeSeconds 合盖，拉杆保持收回；再用 0.25 秒平滑伸出拉杆。整个过程仍为 Closing，仍独占房间输入。
+4. CanCommitPacking 同步要求 closeSeconds + 0.25 秒，Update 也要求盖与杆都已完成，之后才调用原 owner.TryCompletePackingFromRoom。不得只延后画面而让 owner 提前提交。
+5. 原 AdultSuitcaseController 的库存 Acquire、两个 puzzle ID、Notify 原子提交路径不动；文件持有状态、owner/roomPickup 关系和第二世界逻辑不动。
+6. 未绑定 handleSlide 时延时为 0，原开盖/合盖时序不变；SetHandle 是空操作，开盖包络仍采用原 lid 24 段采样。enablePackingWorkflow=false 的旧拾取路径不变。
+
+暂停和取消
+- 沿用 Update 中 RoomInputActive / ShortcutPressed / ReleasedFrame 门控，动画仍用 Time.deltaTime。菜单暂停不推进盖或杆，不增加协程或 unscaled 提交路径。
+- CancelPressed 检查仍在 phaseTime 增加与最终提交之前，所以伸杆最后一帧取消也应优先，不能入库。
+- Held/Opening 取消：恢复闭盖、拉杆伸出，再沿用原安全归位/待空位重试；重试期间原视觉整体隐藏。
+- Packing/Closing 取消：恢复 Open、盖打开、拉杆收回，销毁临时飞行文件；原文件库存保留。保持既有取消复原的即时行为，不引入新阶段。
+- 世界切换、场景切换、OnDisable 继续调用同一取消入口。
+
+动作包络与导入条件
+- 现 CalculateOpeningBounds 继续包住原 BoxCollider 与所有视觉 mesh.bounds。拉杆分支新增收回/伸出两端点采样；固定 parent basis 下的直线平移，其任意中间姿态严格位于两端点包络中。正反两个方向的包络相同。原盖采样及 0.04 扩张保持。
+- 拉杆位置采用 imported parent 的局部坐标；矩阵保留全部 FBX 上级旋转/非单位 scale。不能拿 Blender 辅助轴或 world 位移直接填入 localOffset。
+- 配置要求 handleSlide 是 caseVisual 下的独立可移动分支，不能等于 caseVisual，也不能位于 lidPivot 下或成为 lidPivot 的祖先。杆分支须含 MeshFilter，偏移须有限且非零。盖杆嵌套不属于本候选支持的运动结构；不能通过放宽此检查来迁就未核对的导入层级。
+- 根代理已确认新模型闭箱外观 bounds 与旧模型不变，拉杆只是从旧 Rod 拆分。因此原闭箱 BoxCast、原安全归位查询、原角色及所有 Collider 完全不变。导入时以实际伸杆闭箱全 mesh bounds 做 <=3mm 比较门控；不满足则停止接入，不能声称现补丁已保护突出部分。
+- 新节点只能由此脚本驱动 localPosition；禁用或移除会写同一节点的源 FBX Animator 动画。2D 库存实例保持制作好的闭盖伸杆姿态，本补丁只绑定原 3D pickup 实例。
+- 该检测是原放置前完整动作空间检查，不是新建实时碰撞物理系统。没有扩大原有物理 Collider，也未添加新碰撞组件。
+
+最小必要实测（由根代理 MCP 执行）
+1. 新模型：真实 E/左键放置，Opening 前 0.25 秒只动杆，之后才开盖；收杆结束时偏移等于实际导入契约，盖/杆互不穿插。
+2. 装文件后：盖先完全关闭，再伸杆 0.25 秒；尾段内仍 Closing、不能重复拾取/部署、库存未提交；尾段完成后只提交一次，2D V 取出为闭箱伸杆。
+3. 分别在收杆和伸杆中途开菜单，至少等 0.3 秒核对 phaseTime、盖 rotation、杆 position 均冻结；恢复后继续。伸杆临近末帧按 C，验证取消先于库存提交。
+4. Opening 取消回到闭盖伸杆/安全归位；Closing 取消返回开盖收杆、文件仍持有。原被占归位候选、无可用归位点的延迟恢复用例保留。
+5. 实际导入几何：将杆中间姿态的全部 mesh.bounds 角点与 CalculateOpeningBounds 对照，确认包含；在“仅杆动作包络碰到障碍”的位置拒绝摆放，同时证明正常地面仍可放。
+6. 临时移除 optional handle 绑定做旧模型兼容用例，盖时长仍原 openSeconds/closeSeconds。无需改现有 8 项装箱回归断言；AdultSuitcaseTestFlow 与现有 PlayTests 的等待已有 +4/+6/+8 秒余量，足够新的各 0.25 秒。
+
+本草稿不改变当前已验收 LongEdge 模型、材质、场景、库存控制器、门、鼠标、路线或其他关卡。模型冻结和实际运行结果应形成新的独立收据，不覆盖旧 LongEdge PASS。

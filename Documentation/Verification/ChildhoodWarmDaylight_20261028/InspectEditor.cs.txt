@@ -1,0 +1,4 @@
+var s = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var scenes = new System.Collections.Generic.List<object>();
+for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++) { var x = UnityEngine.SceneManagement.SceneManager.GetSceneAt(i); scenes.Add(new { path=x.path, dirty=x.isDirty, loaded=x.isLoaded }); }
+return new { playing=UnityEditor.EditorApplication.isPlaying, active=s.path, scenes=scenes, selection=UnityEditor.Selection.activeGameObject == null ? null : UnityEditor.Selection.activeGameObject.name };

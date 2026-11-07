@@ -1,0 +1,30 @@
+Level04 TV doors simple patch — 2026-10-31
+
+Human request relayed by coordination chat: 柜门太多竖条了，干净一点。
+Complete current Blender source was updated in place:
+../Level04_ElderRoom_Current.blend
+Backup before this patch: Backup/Level04_ElderRoom_BeforeSimpleDoors.blend
+
+Only changed Blender object: ELDERHOME_TVConsole_Case.
+Removed exactly 20 disconnected decorative vertical reeds, 1120 vertices / 2160 triangles.
+All remaining 896 vertices / 1728 triangles retain exact coordinates, faces, material assignments and smoothing.
+All other 727 scene objects retain their digests. No object, transform or material was added or removed.
+Flat sage doors, handles, cabinet frame, feet, shelves and top remain.
+Overall world bounds and .815m support height are exact matches to the previous cabinet.
+
+TVConsole_SimpleDoors.fbx: exactly one cabinet mesh, AssetRoot/ELDERHOME_TVConsole_Case.001.
+TVConsole_Case_WorldMesh.json: exact Unity-world positions/normals, five named material submeshes, reflected axis winding already corrected.
+Patch_Manifest.json: precise source/target mapping and constraints.
+Blender_QA.json: exact removal and unchanged-object verification.
+Preview_SimpleDoors.png: Blender preview.
+
+Unity target:
+_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_HomeRevision_Root.001/ELDERHOME_TVConsole_Case.001
+Only allowed scene change: existing target MeshFilter.sharedMesh.
+Preserve existing Renderer materials/order, Transform, BoxCollider, hierarchy, all lights, two supported gameplay blocks and all other components.
+Use Unity_ApplyDoorPatch.cs.txt on current dirty Level04 after reading/review. It does not load/save/revert the scene or replace the whole prefab.
+Creates a separate mesh asset and records the existing instance's mesh override.
+Coordinator owns Unity integration and saving after current lighting work.
+The existing full UnityExport remains frozen as the first rev8 baseline; apply this overlay for the latest visual.
+
+This chat has not touched Unity for the door patch.

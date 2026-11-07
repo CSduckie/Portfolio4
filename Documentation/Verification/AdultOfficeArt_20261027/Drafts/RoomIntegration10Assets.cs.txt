@@ -1,0 +1,71 @@
+// C#6 execute_code body; ROOT reviews source freeze and creates the receipt first.
+// No scene/prefab rebuilding. Reuses only the two audited PRIVATE leaf helpers:
+// PrepareMaterials (same-path asset updates), PrepareModel (FBX importer/remap).
+// Never invoke PrepareAssets, IntegrateStatic, BuildStaticPrefab or furniture Rebuild.
+// Receipt schema, all hashes lowercase, paths project relative:
+// { "frozenInputs":[{"source":"ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/...",
+//   "target":"Assets/_MirrorOfLife/Art/AdultRoom/...","sha256":"...","beforeSha256":"..."}],
+//   "allowNewMaterials":[], "layoutSha256":"...", "furnitureSha256":"..." }
+// Require exactly existing 8 FBX + 3 JSON targets. Source geometry/texture policy is
+// reviewed by root before signing the receipt. This color-only helper rejects images.
+var doc="Documentation/Verification/AdultOfficeArt_20261027";
+var art="Assets/_MirrorOfLife/Art/AdultRoom";
+System.Action<bool,string> need=(ok,msg)=>{if(!ok)throw new System.InvalidOperationException(msg);};
+System.Func<string,string> sha=p=>{using(var h=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant();};
+need(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode&&!UnityEditor.EditorApplication.isCompiling&&!UnityEditor.EditorApplication.isUpdating,"Require settled Edit Mode.");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+need(scene.path=="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity"&&!scene.isDirty&&UnityEngine.SceneManagement.SceneManager.sceneCount==1,"Require clean formal Level03 only; never discard dirty work.");
+var receipt=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(doc+"/RoomIntegration_Receipt.json"));
+var entries=System.Linq.Enumerable.ToArray(receipt["frozenInputs"]);
+var allowed=new System.Collections.Generic.HashSet<string>(new[]{"Room_Layout.json","Furniture_Animations.json","Materials.json","Models/AdultRoom_Static.fbx","Models/Adult_Archive_Door_Left.fbx","Models/Adult_Archive_Door_Right.fbx","Models/Adult_WorkDesk_Drawer_Lower.fbx","Models/Adult_WorkDesk_Drawer_Upper.fbx","Models/Pickup_mouse.fbx","Models/Pickup_work_documents.fbx","Models/Pickup_suitcase.fbx"},System.StringComparer.Ordinal);
+need(entries.Length==11,"Exactly 11 reviewed files required.");
+var targets=new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+foreach(var f in entries){var target=(string)f["target"];var source=(string)f["source"];
+    need(target.StartsWith(art+"/",System.StringComparison.Ordinal)&&allowed.Contains(target.Substring(art.Length+1))&&targets.Add(target),"Unexpected/duplicate target.");
+    need(source.StartsWith("ArtSource/SharedRoom/Adult/ViewfinderStyle_20261027/UnityExport/",System.StringComparison.Ordinal)&&!source.Contains("..")&&!source.Contains("\\"),"Unexpected frozen source.");
+    need(System.IO.File.Exists(target)&&System.IO.File.Exists(target+".meta")&&sha(target)==(string)f["beforeSha256"]&&sha(source)==(string)f["sha256"],"Source/before hash mismatch: "+target);
+}
+var materialsEntry=System.Linq.Enumerable.Single(entries,f=>(string)f["target"]==art+"/Materials.json");
+var materialText=System.IO.File.ReadAllText((string)materialsEntry["source"]);
+var materialJson=Newtonsoft.Json.Linq.JObject.Parse(materialText);
+var allowedNew=new System.Collections.Generic.HashSet<string>(System.Linq.Enumerable.Select(receipt["allowNewMaterials"],v=>(string)v),System.StringComparer.Ordinal);
+var mutable=new System.Collections.Generic.HashSet<string>(targets,System.StringComparer.Ordinal);
+foreach(var m in materialJson["materials"]){string name=(string)m["name"];
+    need(!string.IsNullOrEmpty(name)&&name.IndexOfAny(System.IO.Path.GetInvalidFileNameChars())<0&&name!="."&&name!="..","Unsafe material name.");
+    need(m["images"]==null||!System.Linq.Enumerable.Any(m["images"]),"Texture delivery needs explicit texture import; color-only helper refuses it.");
+    string path=art+"/Materials/"+name+".mat";var value=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(path);
+    need(value!=null||allowedNew.Contains(name),"Unreviewed new material: "+name);need(value==null||!UnityEditor.EditorUtility.IsDirty(value),"Unsaved material edits: "+name);mutable.Add(path);
+}
+var bytes=new System.Collections.Generic.Dictionary<string,byte[]>();
+var guids=new System.Collections.Generic.Dictionary<string,string>();
+foreach(var p in mutable){if(System.IO.File.Exists(p)){bytes[p]=System.IO.File.ReadAllBytes(p);guids[p]=UnityEditor.AssetDatabase.AssetPathToGUID(p);}else bytes[p]=null;bytes[p+".meta"]=System.IO.File.Exists(p+".meta")?System.IO.File.ReadAllBytes(p+".meta"):null;}
+need(sha("Assets/_MirrorOfLife/Scripts/Editor/Rooms/Adult/AdultRoomModelIntegration.cs")=="155bfcd63b1dd05de459c7671b6490c5694ceef63ebc35712ef65c440831decb","Audited leaf-helper source changed; review before invoking.");
+var tool=typeof(MirrorOfLife.Editor.AdultRoomModelIntegration);
+var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+var prepareMaterials=tool.GetMethod("PrepareMaterials",flags);var prepareModel=tool.GetMethod("PrepareModel",flags);
+var envelopeType=tool.GetNestedType("MaterialEnvelope",System.Reflection.BindingFlags.NonPublic);
+need(prepareMaterials!=null&&prepareModel!=null&&envelopeType!=null,"Audited helper API missing.");
+try {
+    foreach(var f in entries)System.IO.File.WriteAllBytes((string)f["target"],System.IO.File.ReadAllBytes((string)f["source"]));
+    foreach(var f in entries)if(((string)f["target"]).EndsWith(".json",System.StringComparison.Ordinal))UnityEditor.AssetDatabase.ImportAsset((string)f["target"],UnityEditor.ImportAssetOptions.ForceUpdate|UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+    var envelope=UnityEngine.JsonUtility.FromJson(materialText,envelopeType);
+    var specs=envelopeType.GetField("materials",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance).GetValue(envelope);
+    var mats=(System.Collections.Generic.Dictionary<string,UnityEngine.Material>)prepareMaterials.Invoke(null,new object[]{specs});
+    foreach(var f in entries){string p=(string)f["target"];if(!p.EndsWith(".fbx",System.StringComparison.OrdinalIgnoreCase))continue;
+        bool animated=System.IO.Path.GetFileName(p).StartsWith("Adult_",System.StringComparison.Ordinal);
+        prepareModel.Invoke(null,new object[]{p.Substring(art.Length+1),animated,mats});
+    }
+    foreach(var f in entries){string p=(string)f["target"];need(sha(p)==(string)f["sha256"],"Installed input bytes changed: "+p);}
+    foreach(var pair in guids)need(UnityEditor.AssetDatabase.AssetPathToGUID(pair.Key)==pair.Value,"Asset GUID changed: "+pair.Key);
+    // Keep ceiling/plaster matte. The helper deliberately disables specular highlights
+    // on all opaque non-metallic materials; it never edits shared Student/Template mats.
+    var report=new Newtonsoft.Json.Linq.JObject();report["utc"]=System.DateTime.UtcNow.ToString("O");report["materialCount"]=mats.Count;report["existingGuidsPreserved"]=true;report["sceneDirtyAfterImport"]=scene.isDirty;
+    report["inputs"]=receipt["frozenInputs"].DeepClone();System.IO.File.WriteAllText(doc+"/RoomIntegration_AssetReceipt.json",report.ToString());
+    return "Frozen 11 inputs imported; existing material/FBX GUIDs preserved. Nested prefab overrides MUST now be audited/repaired. Scene was not saved.";
+} catch {
+    // Only restore exact files captured by this call; never remove/replace a directory.
+    foreach(var pair in bytes){if(pair.Value==null){if(System.IO.File.Exists(pair.Key))System.IO.File.Delete(pair.Key);}else System.IO.File.WriteAllBytes(pair.Key,pair.Value);}
+    foreach(var p in mutable)if(System.IO.File.Exists(p))UnityEditor.AssetDatabase.ImportAsset(p,UnityEditor.ImportAssetOptions.ForceUpdate|UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+    UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+    throw;
+}

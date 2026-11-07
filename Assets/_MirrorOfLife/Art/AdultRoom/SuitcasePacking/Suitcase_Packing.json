@@ -1,0 +1,1809 @@
+{
+  "schemaVersion": 1,
+  "patch": "suitcase-packing-20261027",
+  "baseRoomRevision": 8,
+  "sourceBlend": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\SuitcasePacking_20261027\\MirrorOfLife_Adult_Packing.blend",
+  "sourceScene": "MOL_AdultOffice",
+  "model": "Models/Pickup_suitcase.fbx",
+  "sourceRoot": "AssetRoot",
+  "materialsManifest": "Materials.json",
+  "unit": "meter",
+  "coordinateConvention": "Unity=(Blender x,z,y). Retain FBX AssetRoot axis conversion and all original nested wrapper/assembly transforms. Manifest motion values are local to their explicitly named parent. Do not recenter, remove wrapper rotation/scale, or repeat historical canonical migration.",
+  "pickupInterface": {
+    "itemId": "suitcase",
+    "rootPath": "_Room3D/StudentSupplies/SuitcasePickup",
+    "sourceObject": "Adult_Pickup_suitcase",
+    "sourceRoot": "AssetRoot",
+    "model": "Models/Pickup_suitcase.fbx",
+    "localBoundsUnity": {
+      "minimumUnity": {
+        "x": -0.2423219531774521,
+        "y": -0.44999998807907104,
+        "z": -0.16656434535980225
+      },
+      "maximumUnity": {
+        "x": 0.2423233687877655,
+        "y": 0.5100001096725464,
+        "z": 0.16656459867954254
+      },
+      "centerUnity": {
+        "x": 7.078051567077637e-07,
+        "y": 0.03000006079673767,
+        "z": 1.2665987014770508e-07
+      },
+      "sizeUnity": {
+        "x": 0.4846453219652176,
+        "y": 0.9600000977516174,
+        "z": 0.3331289440393448
+      }
+    },
+    "positionUnity": {
+      "x": 3.2932498455047607,
+      "y": 0.4649999737739563,
+      "z": 3.4000003337860107
+    },
+    "rotationUnity": {
+      "x": 0.0,
+      "y": 0.7071066498756409,
+      "z": 0.0,
+      "w": 0.70710688829422
+    },
+    "scaleUnity": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+    },
+    "yawDegreesUnity": 89.99998884409983,
+    "worldMatrixBlender": [
+      [
+        7.549790126404332e-08,
+        1.0,
+        0.0,
+        3.2932498455047607
+      ],
+      [
+        -1.0,
+        7.549790126404332e-08,
+        0.0,
+        3.4000003337860107
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.4649999737739563
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "visualResize": {
+      "uniformFactor": 1.2,
+      "pivot": "floor beneath unchanged functional root",
+      "functionalRootScaleUnchanged": true,
+      "oldBoxColliderCenterUnity": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "oldBoxColliderSizeUnity": {
+        "x": 1.2,
+        "y": 0.8,
+        "z": 0.7
+      },
+      "suggestedBoxColliderCenterUnity": {
+        "x": 0.0,
+        "y": 0.04,
+        "z": 0.0
+      },
+      "suggestedBoxColliderSizeUnity": {
+        "x": 0.505,
+        "y": 0.98,
+        "z": 0.354
+      },
+      "colliderPolicy": "Preserve original collider identity and flags; fit resized visual with approximately 1cm side padding and 2cm top padding. Collider bottom remains world Y=.015. Do not scale functional root. The old oversized collider reaches the newly moved office chair."
+    }
+  },
+  "unchangedFunctionalRoot": true,
+  "defaultState": "standing_closed",
+  "defaultFrame": 1,
+  "standingClosedBoundsPickupLocalUnity": {
+    "minimumUnity": {
+      "x": -0.24232208728790283,
+      "y": -0.44999998807907104,
+      "z": -0.16656485199928284
+    },
+    "maximumUnity": {
+      "x": 0.24232280254364014,
+      "y": 0.5100001096725464,
+      "z": 0.1665640026330948
+    },
+    "centerUnity": {
+      "x": 3.5762786865234375e-07,
+      "y": 0.03000006079673767,
+      "z": -4.246830940246582e-07
+    },
+    "sizeUnity": {
+      "x": 0.48464488983154297,
+      "y": 0.9600000977516174,
+      "z": 0.3331288546323776
+    }
+  },
+  "sourceStandingClosedBoundsPickupLocalUnity": {
+    "minimumUnity": {
+      "x": -0.2423219531774521,
+      "y": -0.44999998807907104,
+      "z": -0.16656434535980225
+    },
+    "maximumUnity": {
+      "x": 0.24232327938079834,
+      "y": 0.5100001096725464,
+      "z": 0.16656450927257538
+    },
+    "centerUnity": {
+      "x": 6.631016731262207e-07,
+      "y": 0.03000006079673767,
+      "z": 8.195638656616211e-08
+    },
+    "sizeUnity": {
+      "x": 0.4846452325582504,
+      "y": 0.9600000977516174,
+      "z": 0.3331288546323776
+    }
+  },
+  "objects": [
+    {
+      "sourceName": "Suitcase_PackingPose",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001",
+      "parentSourceName": "Adult_Pickup_suitcase",
+      "type": "EMPTY",
+      "collider": "none",
+      "parent": "Adult_Pickup_suitcase",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": 1.0214847634415491e-08,
+          "y": 0.0,
+          "z": 1.8274306512466865e-08
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.0214847634415491e-08
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.8274306512466865e-08
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "sourceName": "AdultReuse_Visual_suitcase",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001",
+      "parentSourceName": "Suitcase_PackingPose",
+      "type": "EMPTY",
+      "collider": "none",
+      "parent": "Suitcase_PackingPose",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": -0.008179187774658203,
+          "y": -0.44999998807907104,
+          "z": 0.007473945617675781
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968017339706421,
+          "z": -0.0,
+          "w": 0.07991471886634827
+        },
+        "scaleUnity": {
+          "x": 0.6956521272659302,
+          "y": 0.6956522464752197,
+          "z": 0.6956521272659302
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.6867667436599731,
+            -0.11083005368709564,
+            0.0,
+            -0.008179187774658203
+          ],
+          [
+            0.11083005368709564,
+            -0.6867667436599731,
+            0.0,
+            0.007473945617675781
+          ],
+          [
+            0.0,
+            0.0,
+            0.6956522464752197,
+            -0.44999998807907104
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": -0.008179176598787308,
+          "y": -0.44999998807907104,
+          "z": 0.007473964709788561
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968017339706421,
+          "z": -0.0,
+          "w": 0.07991471886634827
+        },
+        "scaleUnity": {
+          "x": 0.6956521272659302,
+          "y": 0.6956522464752197,
+          "z": 0.6956521272659302
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.6867667436599731,
+            -0.11083005368709564,
+            0.0,
+            -0.008179176598787308
+          ],
+          [
+            0.11083005368709564,
+            -0.6867667436599731,
+            0.0,
+            0.007473964709788561
+          ],
+          [
+            0.0,
+            0.0,
+            0.6956522464752197,
+            -0.44999998807907104
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "sourceName": "Suitcase_Assembly",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001",
+      "parentSourceName": "AdultReuse_Visual_suitcase",
+      "type": "EMPTY",
+      "collider": "none",
+      "parent": "AdultReuse_Visual_suitcase",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": -9.5367431640625e-07,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": -6.208816127895034e-09,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.2000001668930054,
+          "y": 1.2000000476837158,
+          "z": 1.2000001668930054
+        },
+        "yawDegreesUnity": -7.114779198022868e-07,
+        "worldMatrixBlender": [
+          [
+            1.2000001668930054,
+            -1.4901161193847656e-08,
+            0.0,
+            -9.5367431640625e-07
+          ],
+          [
+            1.4901161193847656e-08,
+            1.2000001668930054,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.2000000476837158,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": -0.008178461343050003,
+          "y": -0.44999998807907104,
+          "z": 0.007473964709788561
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968016743659973,
+          "z": -0.0,
+          "w": 0.07991468906402588
+        },
+        "scaleUnity": {
+          "x": 0.8347826600074768,
+          "y": 0.8347827196121216,
+          "z": 0.8347826600074768
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.8241202235221863,
+            -0.132996067404747,
+            0.0,
+            -0.008178461343050003
+          ],
+          [
+            0.132996067404747,
+            -0.8241202235221863,
+            0.0,
+            0.007473964709788561
+          ],
+          [
+            0.0,
+            0.0,
+            0.8347827196121216,
+            -0.44999998807907104
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "sourceName": "ContentsTarget",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/ContentsTarget.001",
+      "parentSourceName": "Suitcase_Assembly",
+      "type": "EMPTY",
+      "collider": "none",
+      "parent": "Suitcase_Assembly",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": -0.017072677612304688,
+          "y": 0.4873642921447754,
+          "z": 0.09200024604797363
+        },
+        "rotationUnity": {
+          "x": -0.5,
+          "y": -0.5,
+          "z": 0.5,
+          "w": 0.5
+        },
+        "scaleUnity": {
+          "x": 1.1979166269302368,
+          "y": 1.1979167461395264,
+          "z": 1.1979167461395264
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            -5.236259781327135e-08,
+            -1.1979167461395264,
+            5.960464477539063e-08,
+            -0.017072677612304688
+          ],
+          [
+            -8.881784197001252e-16,
+            -5.960464477539063e-08,
+            -1.1979167461395264,
+            0.09200024604797363
+          ],
+          [
+            1.1979166269302368,
+            -5.236259781327135e-08,
+            2.2888422656752033e-15,
+            0.4873642921447754
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": -0.006343836896121502,
+          "y": -0.043156713247299194,
+          "z": -0.0706157460808754
+        },
+        "rotationUnity": {
+          "x": 0.5383582711219788,
+          "y": 0.5383581519126892,
+          "z": 0.45844346284866333,
+          "w": 0.4584434926509857
+        },
+        "scaleUnity": {
+          "x": 1.0000001192092896,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -0.0,
+        "worldMatrixBlender": [
+          [
+            4.315307577940075e-08,
+            0.9872273206710815,
+            0.15931816399097443,
+            -0.006343836896121502
+          ],
+          [
+            -6.964019583222125e-09,
+            -0.15931816399097443,
+            0.9872273206710815,
+            -0.0706157460808754
+          ],
+          [
+            1.0000001192092896,
+            -4.371139183945161e-08,
+            1.9106858886811786e-15,
+            -0.043156713247299194
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "sourceName": "Suitcase_Body",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Body.001",
+      "parentSourceName": "Suitcase_Assembly",
+      "type": "MESH",
+      "collider": "none",
+      "parent": "Suitcase_Assembly",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": 0.0,
+          "y": 1.862645149230957e-09,
+          "z": 4.76837158203125e-07
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": -7.450580596923828e-09,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -8.537736462515939e-07,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            -1.4901161193847656e-08,
+            0.0,
+            0.0
+          ],
+          [
+            1.4901161193847656e-08,
+            1.0,
+            0.0,
+            4.76837158203125e-07
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.862645149230957e-09
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": -0.008178461343050003,
+          "y": -0.44999998807907104,
+          "z": 0.007473964709788561
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968016743659973,
+          "z": -0.0,
+          "w": 0.07991468906402588
+        },
+        "scaleUnity": {
+          "x": 0.8347826600074768,
+          "y": 0.8347827196121216,
+          "z": 0.8347826600074768
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.8241202235221863,
+            -0.132996067404747,
+            0.0,
+            -0.008178461343050003
+          ],
+          [
+            0.132996067404747,
+            -0.8241202235221863,
+            0.0,
+            0.007473964709788561
+          ],
+          [
+            0.0,
+            0.0,
+            0.8347827196121216,
+            -0.44999998807907104
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "materialSlots": [
+        "ADULT_Reuse_STUDENT_Revision_DarkSteel.001",
+        "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003",
+        "ADULT_Reuse_STUDENT_Revision_CaseSageBlue.001",
+        "ADULT_Reuse_STUDENT_Revision_CaseRibs.001",
+        "ADULT_Reuse_STUDENT_Revision_RubberEdge.003",
+        "ADULT_Reuse_STUDENT_Revision_WarmMetal.001",
+        "ADULT_Reuse_STUDENT_Revision_LuggageWebbing.001",
+        "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001"
+      ],
+      "usedSlotIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sourceName": "Suitcase_BodyInterior",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_BodyInterior.001",
+      "parentSourceName": "Suitcase_Assembly",
+      "type": "MESH",
+      "collider": "none",
+      "parent": "Suitcase_Assembly",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": 0.0,
+          "y": 1.862645149230957e-09,
+          "z": 4.76837158203125e-07
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": -7.450580596923828e-09,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -8.537736462515939e-07,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            -1.4901161193847656e-08,
+            0.0,
+            0.0
+          ],
+          [
+            1.4901161193847656e-08,
+            1.0,
+            0.0,
+            4.76837158203125e-07
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.862645149230957e-09
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": -0.008178461343050003,
+          "y": -0.44999998807907104,
+          "z": 0.007473964709788561
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968016743659973,
+          "z": -0.0,
+          "w": 0.07991468906402588
+        },
+        "scaleUnity": {
+          "x": 0.8347826600074768,
+          "y": 0.8347827196121216,
+          "z": 0.8347826600074768
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.8241202235221863,
+            -0.132996067404747,
+            0.0,
+            -0.008178461343050003
+          ],
+          [
+            0.132996067404747,
+            -0.8241202235221863,
+            0.0,
+            0.007473964709788561
+          ],
+          [
+            0.0,
+            0.0,
+            0.8347827196121216,
+            -0.44999998807907104
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "materialSlots": [
+        "ADULT_Dark",
+        "ADULT_Fabric"
+      ],
+      "usedSlotIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "sourceName": "Suitcase_Hinge",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Hinge.001",
+      "parentSourceName": "Suitcase_Assembly",
+      "type": "MESH",
+      "collider": "none",
+      "parent": "Suitcase_Assembly",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": 0.0,
+          "y": 1.862645149230957e-09,
+          "z": 4.76837158203125e-07
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": -7.450580596923828e-09,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -8.537736462515939e-07,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            -1.4901161193847656e-08,
+            0.0,
+            0.0
+          ],
+          [
+            1.4901161193847656e-08,
+            1.0,
+            0.0,
+            4.76837158203125e-07
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.862645149230957e-09
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": -0.008178461343050003,
+          "y": -0.44999998807907104,
+          "z": 0.007473964709788561
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968016743659973,
+          "z": -0.0,
+          "w": 0.07991468906402588
+        },
+        "scaleUnity": {
+          "x": 0.8347826600074768,
+          "y": 0.8347827196121216,
+          "z": 0.8347826600074768
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.8241202235221863,
+            -0.132996067404747,
+            0.0,
+            -0.008178461343050003
+          ],
+          [
+            0.132996067404747,
+            -0.8241202235221863,
+            0.0,
+            0.007473964709788561
+          ],
+          [
+            0.0,
+            0.0,
+            0.8347827196121216,
+            -0.44999998807907104
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "materialSlots": [
+        "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001"
+      ],
+      "usedSlotIndices": [
+        0
+      ]
+    },
+    {
+      "sourceName": "Suitcase_LidPivot",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+      "parentSourceName": "Suitcase_Assembly",
+      "type": "EMPTY",
+      "collider": "none",
+      "parent": "Suitcase_Assembly",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": -0.017072677612304688,
+          "y": 0.8693816065788269,
+          "z": 0.006314277648925781
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": -7.450580596923828e-09,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -8.537736462515939e-07,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            -1.4901161193847656e-08,
+            0.0,
+            -0.017072677612304688
+          ],
+          [
+            1.4901161193847656e-08,
+            1.0,
+            0.0,
+            0.006314277648925781
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.8693816065788269
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": 0.00505209993571043,
+          "y": 0.2757447361946106,
+          "z": 1.7892887171910843e-08
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968016743659973,
+          "z": -0.0,
+          "w": 0.07991468906402588
+        },
+        "scaleUnity": {
+          "x": 0.8347826600074768,
+          "y": 0.8347827196121216,
+          "z": 0.8347826600074768
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.8241202235221863,
+            -0.132996067404747,
+            0.0,
+            0.00505209993571043
+          ],
+          [
+            0.132996067404747,
+            -0.8241202235221863,
+            0.0,
+            1.7892887171910843e-08
+          ],
+          [
+            0.0,
+            0.0,
+            0.8347827196121216,
+            0.2757447361946106
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "sourceName": "Suitcase_Lid",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_Lid.001",
+      "parentSourceName": "Suitcase_LidPivot",
+      "type": "MESH",
+      "collider": "none",
+      "parent": "Suitcase_LidPivot",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": 0.0,
+          "y": 5.960464477539063e-08,
+          "z": 0.0
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": -7.450580596923828e-09,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -8.537736462515939e-07,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            -1.4901161193847656e-08,
+            0.0,
+            0.0
+          ],
+          [
+            1.4901161193847656e-08,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            5.960464477539063e-08
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": 0.00505209993571043,
+          "y": 0.2757447361946106,
+          "z": 1.7892887171910843e-08
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968016743659973,
+          "z": -0.0,
+          "w": 0.07991468906402588
+        },
+        "scaleUnity": {
+          "x": 0.8347826600074768,
+          "y": 0.8347827196121216,
+          "z": 0.8347826600074768
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.8241202235221863,
+            -0.132996067404747,
+            0.0,
+            0.00505209993571043
+          ],
+          [
+            0.132996067404747,
+            -0.8241202235221863,
+            0.0,
+            1.7892887171910843e-08
+          ],
+          [
+            0.0,
+            0.0,
+            0.8347827196121216,
+            0.2757447361946106
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "materialSlots": [
+        "ADULT_Reuse_STUDENT_Revision_DarkSteel.001",
+        "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003",
+        "ADULT_Reuse_STUDENT_Revision_CaseSageBlue.001",
+        "ADULT_Reuse_STUDENT_Revision_CaseRibs.001",
+        "ADULT_Reuse_STUDENT_Revision_RubberEdge.003",
+        "ADULT_Reuse_STUDENT_Revision_WarmMetal.001",
+        "ADULT_Reuse_STUDENT_Revision_LuggageWebbing.001",
+        "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001",
+        "ADULT_Reuse_STUDENT_Revision_TravelTag.001",
+        "ADULT_Reuse_STUDENT_Revision_TravelTagInk.001",
+        "ADULT_Reuse_STUDENT_Revision_OchreMark.001"
+      ],
+      "usedSlotIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "sourceName": "Suitcase_LidInterior",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_LidInterior.001",
+      "parentSourceName": "Suitcase_LidPivot",
+      "type": "MESH",
+      "collider": "none",
+      "parent": "Suitcase_LidPivot",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": 0.0,
+          "y": 5.960464477539063e-08,
+          "z": 0.0
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": -7.450580596923828e-09,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -8.537736462515939e-07,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            -1.4901161193847656e-08,
+            0.0,
+            0.0
+          ],
+          [
+            1.4901161193847656e-08,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            5.960464477539063e-08
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": 0.00505209993571043,
+          "y": 0.2757447361946106,
+          "z": 1.7892887171910843e-08
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968016743659973,
+          "z": -0.0,
+          "w": 0.07991468906402588
+        },
+        "scaleUnity": {
+          "x": 0.8347826600074768,
+          "y": 0.8347827196121216,
+          "z": 0.8347826600074768
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.8241202235221863,
+            -0.132996067404747,
+            0.0,
+            0.00505209993571043
+          ],
+          [
+            0.132996067404747,
+            -0.8241202235221863,
+            0.0,
+            1.7892887171910843e-08
+          ],
+          [
+            0.0,
+            0.0,
+            0.8347827196121216,
+            0.2757447361946106
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "materialSlots": [
+        "ADULT_Dark",
+        "ADULT_Fabric"
+      ],
+      "usedSlotIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "sourceName": "Suitcase_ZipperRim",
+      "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_ZipperRim.001",
+      "parentSourceName": "Suitcase_Assembly",
+      "type": "MESH",
+      "collider": "none",
+      "parent": "Suitcase_Assembly",
+      "localTransformUnity": {
+        "positionUnity": {
+          "x": 0.0,
+          "y": 1.862645149230957e-09,
+          "z": 4.76837158203125e-07
+        },
+        "rotationUnity": {
+          "x": 0.0,
+          "y": -7.450580596923828e-09,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scaleUnity": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "yawDegreesUnity": -8.537736462515939e-07,
+        "worldMatrixBlender": [
+          [
+            1.0,
+            -1.4901161193847656e-08,
+            0.0,
+            0.0
+          ],
+          [
+            1.4901161193847656e-08,
+            1.0,
+            0.0,
+            4.76837158203125e-07
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.862645149230957e-09
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rootLocalTransformUnity": {
+        "positionUnity": {
+          "x": -0.008178461343050003,
+          "y": -0.44999998807907104,
+          "z": 0.007473964709788561
+        },
+        "rotationUnity": {
+          "x": -0.0,
+          "y": -0.9968016743659973,
+          "z": -0.0,
+          "w": 0.07991468906402588
+        },
+        "scaleUnity": {
+          "x": 0.8347826600074768,
+          "y": 0.8347827196121216,
+          "z": 0.8347826600074768
+        },
+        "yawDegreesUnity": -170.83267536912695,
+        "worldMatrixBlender": [
+          [
+            -0.8241202235221863,
+            -0.132996067404747,
+            0.0,
+            -0.008178461343050003
+          ],
+          [
+            0.132996067404747,
+            -0.8241202235221863,
+            0.0,
+            0.007473964709788561
+          ],
+          [
+            0.0,
+            0.0,
+            0.8347827196121216,
+            -0.44999998807907104
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "materialSlots": [
+        "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003"
+      ],
+      "usedSlotIndices": [
+        0
+      ]
+    }
+  ],
+  "sourceNameToExportPath": {
+    "Adult_Pickup_suitcase": "AssetRoot",
+    "Suitcase_PackingPose": "AssetRoot/Suitcase_PackingPose.001",
+    "AdultReuse_Visual_suitcase": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001",
+    "Suitcase_Assembly": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001",
+    "ContentsTarget": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/ContentsTarget.001",
+    "Suitcase_Body": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Body.001",
+    "Suitcase_BodyInterior": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_BodyInterior.001",
+    "Suitcase_Hinge": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Hinge.001",
+    "Suitcase_LidPivot": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+    "Suitcase_Lid": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_Lid.001",
+    "Suitcase_LidInterior": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_LidInterior.001",
+    "Suitcase_ZipperRim": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_ZipperRim.001"
+  },
+  "packingPose": {
+    "sourceName": "Suitcase_PackingPose",
+    "exportPath": "AssetRoot/Suitcase_PackingPose.001",
+    "parentPath": "AssetRoot",
+    "standingLocalTransformUnity": {
+      "positionUnity": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotationUnity": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scaleUnity": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "yawDegreesUnity": -0.0,
+      "worldMatrixBlender": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "flatLocalTransformUnity": {
+      "positionUnity": {
+        "x": -0.009264737367630005,
+        "y": -0.3141624927520752,
+        "z": -0.03000006079673767
+      },
+      "rotationUnity": {
+        "x": 0.05650821700692177,
+        "y": 0.7048452496528625,
+        "z": 0.7048451900482178,
+        "w": 0.056508228182792664
+      },
+      "scaleUnity": {
+        "x": 0.9999995827674866,
+        "y": 1.0,
+        "z": 0.9999995827674866
+      },
+      "yawDegreesUnity": -3.909553590006175e-07,
+      "worldMatrixBlender": [
+        [
+          -0.9872269034385681,
+          0.15931814908981323,
+          0.0,
+          -0.009264737367630005
+        ],
+        [
+          6.964017362776076e-09,
+          4.315305801583236e-08,
+          1.0,
+          -0.03000006079673767
+        ],
+        [
+          0.15931814908981323,
+          0.9872269034385681,
+          -4.371138828673793e-08,
+          -0.3141624927520752
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "flatPoseMatrixBlender": [
+      [
+        -0.9872269034385681,
+        0.15931814908981323,
+        0.0,
+        -0.009264737367630005
+      ],
+      [
+        6.964017362776076e-09,
+        4.315305801583236e-08,
+        1.0,
+        -0.03000006079673767
+      ],
+      [
+        0.15931814908981323,
+        0.9872269034385681,
+        -4.371138828673793e-08,
+        -0.3141624927520752
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "sourceConfig": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\SuitcasePacking_20261027\\Rig_Config.json",
+    "motionIsSeparateFromLidAnimation": true,
+    "supportPlanePickupLocalUnityY": -0.44999998807907104,
+    "rootGroundOffsetMetres": 0.44999998807907104,
+    "rootGroundPlacementRule": "Visual-only reference: root worldY=floorY+.45 and apply full flat transform to PackingPose. Actual coordinator runtime instead applies equivalent flat rotation to the whole pickup root and recomputes grounding from Bounds; in that strategy keep PackingPose identity and do not also apply this child transform.",
+    "flatClosedBoundsPickupLocalUnity": {
+      "minimumUnity": {
+        "x": -0.2337389588356018,
+        "y": -0.45000046491622925,
+        "z": -0.4800000488758087
+      },
+      "maximumUnity": {
+        "x": 0.23373904824256897,
+        "y": -0.16617469489574432,
+        "z": 0.4800000488758087
+      },
+      "centerUnity": {
+        "x": 4.470348358154297e-08,
+        "y": -0.3080875799059868,
+        "z": 0.0
+      },
+      "sizeUnity": {
+        "x": 0.4674780070781708,
+        "y": 0.2838257700204849,
+        "z": 0.9600000977516174
+      }
+    },
+    "flatOpenBoundsPickupLocalUnity": {
+      "minimumUnity": {
+        "x": -0.2337389588356018,
+        "y": -0.45000046491622925,
+        "z": -0.4800000488758087
+      },
+      "maximumUnity": {
+        "x": 0.23373904824256897,
+        "y": 0.34231144189834595,
+        "z": 0.5959557890892029
+      },
+      "centerUnity": {
+        "x": 4.470348358154297e-08,
+        "y": -0.05384451150894165,
+        "z": 0.05797787010669708
+      },
+      "sizeUnity": {
+        "x": 0.4674780070781708,
+        "y": 0.7923119068145752,
+        "z": 1.0759558379650116
+      }
+    }
+  },
+  "lidAnimation": {
+    "sourceName": "Suitcase_LidPivot",
+    "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001",
+    "parentPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001",
+    "openTake": "Adult_Suitcase_Open",
+    "closeTake": "Adult_Suitcase_Close",
+    "frameRate": 24,
+    "openFrames": [
+      0,
+      18
+    ],
+    "closeFrames": [
+      0,
+      18
+    ],
+    "durationSeconds": 0.75,
+    "sourceNlaOpenFrames": [
+      1,
+      19
+    ],
+    "sourceNlaCloseFrames": [
+      33,
+      51
+    ],
+    "kind": "rotation",
+    "motionAxisBlender": "X",
+    "motionAmountBlender": -1.9198621771937625,
+    "closedLocalTransformUnity": {
+      "positionUnity": {
+        "x": -0.017072677612304688,
+        "y": 0.8693816065788269,
+        "z": 0.006314277648925781
+      },
+      "rotationUnity": {
+        "x": 0.0,
+        "y": -7.450580596923828e-09,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scaleUnity": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "yawDegreesUnity": -8.537736462515939e-07,
+      "worldMatrixBlender": [
+        [
+          1.0,
+          -1.4901161193847656e-08,
+          0.0,
+          -0.017072677612304688
+        ],
+        [
+          1.4901161193847656e-08,
+          1.0,
+          0.0,
+          0.006314277648925781
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.8693816065788269
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "openedLocalTransformUnity": {
+      "positionUnity": {
+        "x": -0.017072677612304688,
+        "y": 0.8693816065788269,
+        "z": 0.006314277648925781
+      },
+      "rotationUnity": {
+        "x": 0.8191519975662231,
+        "y": -4.27347801590372e-09,
+        "z": 6.103159311265927e-09,
+        "w": 0.5735765099525452
+      },
+      "scaleUnity": {
+        "x": 1.0,
+        "y": 0.9999999403953552,
+        "z": 0.9999999403953552
+      },
+      "yawDegreesUnity": -8.537737480293437e-07,
+      "worldMatrixBlender": [
+        [
+          1.0,
+          5.096497002199385e-09,
+          -1.4002511150579267e-08,
+          -0.017072677612304688
+        ],
+        [
+          1.4901161193847656e-08,
+          -0.3420201241970062,
+          0.9396926164627075,
+          0.006314277648925781
+        ],
+        [
+          0.0,
+          -0.9396926164627075,
+          -0.3420201241970062,
+          0.8693816065788269
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "rawHingePositionBlender": [
+      -0.017072677612304688,
+      0.006314277648925781,
+      0.8693816065788269
+    ],
+    "policy": "Only LidPivot local X rotates 0 to -110 degrees; all body and packing-pose nodes remain fixed during these clips. The parent Assembly retains original scale and orientation.",
+    "sourceActionsInstalled": true,
+    "sourceActionNames": [
+      "__Source_Adult_Suitcase_Open",
+      "__Source_Adult_Suitcase_Close"
+    ]
+  },
+  "contentsTarget": {
+    "sourceName": "ContentsTarget",
+    "exportPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/ContentsTarget.001",
+    "parentPath": "AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001",
+    "localTransformUnity": {
+      "positionUnity": {
+        "x": -0.017072677612304688,
+        "y": 0.4873642921447754,
+        "z": 0.09200024604797363
+      },
+      "rotationUnity": {
+        "x": -0.5,
+        "y": -0.5,
+        "z": 0.5,
+        "w": 0.5
+      },
+      "scaleUnity": {
+        "x": 1.1979166269302368,
+        "y": 1.1979167461395264,
+        "z": 1.1979167461395264
+      },
+      "yawDegreesUnity": -0.0,
+      "worldMatrixBlender": [
+        [
+          -5.236259781327135e-08,
+          -1.1979167461395264,
+          5.960464477539063e-08,
+          -0.017072677612304688
+        ],
+        [
+          -8.881784197001252e-16,
+          -5.960464477539063e-08,
+          -1.1979167461395264,
+          0.09200024604797363
+        ],
+        [
+          1.1979166269302368,
+          -5.236259781327135e-08,
+          2.2888422656752033e-15,
+          0.4873642921447754
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "standingPickupLocalTransformUnity": {
+      "positionUnity": {
+        "x": -0.006343836896121502,
+        "y": -0.043156713247299194,
+        "z": -0.0706157460808754
+      },
+      "rotationUnity": {
+        "x": 0.5383582711219788,
+        "y": 0.5383581519126892,
+        "z": 0.45844346284866333,
+        "w": 0.4584434926509857
+      },
+      "scaleUnity": {
+        "x": 1.0000001192092896,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "yawDegreesUnity": -0.0,
+      "worldMatrixBlender": [
+        [
+          4.315307577940075e-08,
+          0.9872273206710815,
+          0.15931816399097443,
+          -0.006343836896121502
+        ],
+        [
+          -6.964019583222125e-09,
+          -0.15931816399097443,
+          0.9872273206710815,
+          -0.0706157460808754
+        ],
+        [
+          1.0000001192092896,
+          -4.371139183945161e-08,
+          1.9106858886811786e-15,
+          -0.043156713247299194
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "flatPickupLocalTransformUnity": {
+      "positionUnity": {
+        "x": -0.014251920394599438,
+        "y": -0.3848872780799866,
+        "z": -0.07315677404403687
+      },
+      "rotationUnity": {
+        "x": -3.510152524199839e-08,
+        "y": -0.7071067690849304,
+        "z": -4.5876884513518235e-09,
+        "w": 0.7071067690849304
+      },
+      "scaleUnity": {
+        "x": 1.0000001192092896,
+        "y": 0.9999996423721313,
+        "z": 0.9999996423721313
+      },
+      "yawDegreesUnity": -90.00000933466734,
+      "worldMatrixBlender": [
+        [
+          -4.3570803853754114e-08,
+          -0.9999996423721313,
+          5.612900366713802e-08,
+          -0.014251920394599438
+        ],
+        [
+          1.0000001192092896,
+          -4.35708393808909e-08,
+          -4.3153061568546036e-08,
+          -0.07315677404403687
+        ],
+        [
+          4.315308288482811e-08,
+          5.6129000114424343e-08,
+          0.9999996423721313,
+          -0.3848872780799866
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "unitScaleRelativeToPickupRoot": true,
+    "inheritanceCompensationIsAuthored": true,
+    "rawAssemblyLocalCenterBlender": [
+      -0.017073169350624084,
+      0.09200000017881393,
+      0.487364262342453
+    ],
+    "rawAssemblyAxisDirectionsBlender": {
+      "localX": [
+        0,
+        0,
+        1
+      ],
+      "localY": [
+        -1,
+        0,
+        0
+      ],
+      "localZ": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "documentAlignment": {
+      "documentOriginalLongAxisUnity": "X",
+      "targetLongAxisUnity": "X",
+      "recommendedDocumentWorldScale": 0.7,
+      "recommendedDocumentWorldScaleVector": {
+        "x": 0.7,
+        "y": 0.7,
+        "z": 0.7
+      },
+      "targetWorldRotationPolicy": "Use ContentsTarget world rotation for document visual: its local X aligns the existing document long edge to the cavity long direction.",
+      "parentingPolicy": "Animate visual only toward ContentsTarget. Preserve gameplay root/Collider/homePosition. Target already compensates suitcase inherited scale; do not multiply the document by Assembly scale. Keep flying-document final world scale at .70."
+    }
+  },
+  "materialsPolicy": "Reference existing rev8 Adult-scoped materials by exact name and per-renderer ordered slots. Do not overwrite shared materials in other levels.",
+  "integrationPolicy": "Replace only independent suitcase visual and add/use its internal PackingPose, LidPivot and ContentsTarget. Keep functional root identity, scripts, Collider and Rigidbody; preserve initial standing root TRS. Runtime may rotate/move the whole root for flat placement with Bounds grounding, while PackingPose stays identity. Do not combine root and child flat rotations. Two lid clips are independent of whole-case packing pose. Do not reimport the static room.",
+  "twoDimensionalReuse": {
+    "closedAppearanceAvailable": true,
+    "defaultState": "standing_closed",
+    "sizeAndLogicOwner": "Unity coordinator",
+    "policy": "Reuse closed mesh appearance with clips stopped at closed; 2D size, placement and behavior are deliberately unspecified here."
+  },
+  "sha256": "14bb1c29d46ca51b4814a17264dbf3ac670be7b87aec8abe0c2a879e7cc68671"
+}

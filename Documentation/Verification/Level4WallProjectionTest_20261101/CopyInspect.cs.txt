@@ -1,0 +1,13 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit mode required.");
+string target="Assets/_MirrorOfLife/Scenes/Tests/Level4WallProjectionTestScene.unity";
+if(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(target)!=null) throw new System.Exception("Test scene already exists.");
+if(!UnityEditor.AssetDatabase.CopyAsset("Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity",target)) throw new System.Exception("Copy failed.");
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(target,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+var roots=scene.GetRootGameObjects();
+var s=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+var room=roots.Single(g=>g.name=="_Room3D");
+var surface=s.presentation.mirrorSurfaceRenderer;
+return new {scene=scene.path,mirror=new{name=surface.name,position=surface.transform.position.ToString("F5"),size=surface.transform.lossyScale.ToString("F5"),rotation=surface.transform.eulerAngles.ToString(),parent=surface.transform.parent.name},projectionScale=s.presentation.projectionWorldScale,blockGeometryScale=s.projection.blockGeometryScale,startingAge=s.startingAge.ToString(),matchScale=s.presentation.cameraRig.matchMirrorProjectionScale,modelFrames=room.GetComponentsInChildren<UnityEngine.Transform>(true).Where(t=>t.name.Contains("Mirror_WallMount")).Select(t=>new{name=t.name,position=t.position.ToString(),rotation=t.eulerAngles.ToString(),scale=t.lossyScale.ToString()}).ToArray(),parts=room.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.name.StartsWith("Mirror_")||r.name=="Wall_East.001"||r.name.StartsWith("Dado_East")||r.name.StartsWith("Dado_Cap_East")).Select(r=>new{name=r.name,active=r.gameObject.activeInHierarchy,bounds=r.bounds.ToString(),material=UnityEditor.AssetDatabase.GetAssetPath(r.sharedMaterial)}).ToArray(),monitors=room.GetComponentsInChildren<MirrorOfLife.MirrorFeedMonitor>(true).Select(m=>new{name=m.name,position=m.transform.position.ToString()}).ToArray(),camera=new{position=s.roomCamera.transform.position.ToString(),rotation=s.roomCamera.transform.eulerAngles.ToString(),body=s.room.transform.position.ToString()},highlights=room.GetComponentsInChildren<MirrorOfLife.ChildhoodRoomHighlight>(true).Length};
+
+

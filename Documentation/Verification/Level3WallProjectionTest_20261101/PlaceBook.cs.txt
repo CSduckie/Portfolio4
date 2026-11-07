@@ -1,0 +1,14 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var user=s.checkpoints.interactor;
+var book=user.HeldProp;
+if(book==null) throw new System.Exception("No held book.");
+var mirror=s.projection.mirrorSurface;
+var target=mirror.position-mirror.forward*book.GetComponent<MirrorOfLife.BookProjectionSource>().placementMirrorDistance+mirror.up*.65f;
+user.view.transform.rotation=UnityEngine.Quaternion.LookRotation(target-user.view.transform.position,UnityEngine.Vector3.up);
+bool moved=user.UpdatePlacementPose();
+System.Collections.Generic.List<UnityEngine.Vector2> hull;
+bool projected=s.projection.TryGetProjectedHull(book,out hull);
+string reason;
+bool clear=projected&&MirrorOfLife.ProjectedPlacementValidator.CanPlace(s,book,hull,out reason);
+bool placed=moved&&projected&&clear&&user.ConfirmPlacement();
+return new{placed=placed,moved=moved,projected=projected,clear=clear,position=book.transform.position.ToString(),hull=hull.Select(p=>p.ToString()).ToArray(),state=book.GetComponent<MirrorOfLife.CarryableBlock>().State.ToString(),message=s.Message};

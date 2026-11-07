@@ -1,0 +1,53 @@
+Level03 long-edge suitcase lid: read-only preparation, 2026-10-27
+
+Status: inspected current Assets and saved Level03; no Assets/editor/Blender changes. Await the frozen new model contract before drafting an installer. Existing runtime already supports an arbitrary local lid rotation; a production code change is not currently needed.
+
+Current functional binding
+- Runtime: Assets/_MirrorOfLife/Scripts/Runtime/Items/AdultSuitcasePickup.cs.
+- 3D root: _Room3D/StudentSupplies/SuitcasePickup, GO 1878240345, Transform 1878240346, LabInteractable 1878240347, BoxCollider 1878240348, AdultSuitcasePickup 1878240349.
+- Root local position (3.29325,.465,3.4), rotation quaternion (0,.7071068,0,.7071068), unit scale. Lab homePosition matches. Preserve all original root/component identities.
+- Original 3D BoxCollider size (.505,.98,.354), center (0,.04,0). Preserve.
+- caseVisual=1264529397; lidPivot=1264529396; packingTarget=1264529394; documentsVisual=1347030807; placementFloor=1263878766427361758.
+- Actual saved parameters: floorEulerOffset=(279.1673,90.00003,89.99997); lidOpenEuler=(70.000015,180,180), equivalent to about +110 degrees local X. The source-code default (-105,0,0) is NOT the current scene value.
+- openSeconds=.55, packSeconds=.8, closeSeconds=.45, packedDocumentScale=.7; heldLocalPosition=(.28,-.35,.72), heldLocalEuler=(0,180,0), placeDistance=1, floorClearance=.015, flightArc=.22, documentFlightStartEuler=(-65,0,0), cancelSearchRadius=1.5. Preserve unless the new explicit contract requires a specific model binding change.
+
+Current model / prefab assets
+- Independent rig FBX: Assets/_MirrorOfLife/Art/AdultRoom/Models/SuitcasePacking/Pickup_suitcase.fbx.
+- Rig manifest: Assets/_MirrorOfLife/Art/AdultRoom/SuitcasePacking/Suitcase_Packing.json.
+- Prefabs: Assets/_MirrorOfLife/Prefabs/Levels/Level03/AdultVisuals/SuitcasePacking/PF_AdultSuitcasePacking_Visual3D.prefab and PF_AdultSuitcasePacking_Visual2D.prefab.
+- 3D instance: _Room3D/StudentSupplies/SuitcasePickup/AdultVisual.
+- 2D instance: _MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual.
+- Six source meshes: Suitcase_Body, BodyInterior, Hinge, Lid, LidInterior, ZipperRim (actual names have .001 suffix). Body and target must not become children of the moving lid. Eleven manifest objects plus AssetRoot.
+- Existing source hierarchy: AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001. Pivot beneath Assembly is Suitcase_LidPivot.001; target is ContentsTarget.001.
+- Both prefab trees are cloned transforms/MeshFilters/MeshRenderers referencing imported meshes, not embedded FBX instances. Reimport alone cannot update their node transforms and may invalidate mesh fileIDs. Explicit path-based rebinding/transform updates in both prefabs are necessary.
+- 3D old closed visual bounds center approximately (0,.03000006,0), size (.48464507,.96000004,.333129). New closed shape should preserve this envelope within the reviewed tolerance.
+- 2D uses Fit/Orientation/Model. Orientation=Y90 * flatRotation; Fit nonuniformly fits original collider center0/size(1.4,.25,1.2). Preserve this collision envelope, inventory identity, weight, placement, source reservation, and pressure-plate behavior.
+- 3D materials use existing AdultRoom/Materials exact-name mappings, renderingLayerMask=5. 2D uses thirteen existing independent SuitcasePacking/Materials2D URP/Unlit clones, no shadows/probes, renderingLayerMask=5. Preserve material assets when manifest names/slots/colors are unchanged.
+- The older Art/AdultRoom/Models/Pickup_suitcase.fbx and PF_AdultVisual_suitcase.prefab are not this rig package; do not overwrite them or reimport the static room.
+
+Runtime interpretation / minimum model contract
+- Initialize caches the actual imported closed lid.localRotation and calculates the complete opening bounds. SetLid is Slerp(closed, closed * Quaternion.Euler(lidOpenEuler), t), not a hard-coded X rotation.
+- New delta must be derived from actual Unity-basis closed/open quaternions: inverse(closed) * open. Do not guess axis/sign from Blender labels or copy the current 110-degree X setting to the new long edge.
+- Opening-bound safety samples all lid mesh bounds through 24 angular intervals plus .04 overall padding, and includes the original closed collider. Changing the hinge position/axis is naturally reflected after fresh Play initialization. Install only in Edit Mode; no hot replacement of an initialized held/open case.
+- Whole-case flat rotation belongs to the runtime pickup root. Keep PackingPose identity in the 3D standing visual; do not apply the same flat transform to both root and child. 2D remains closed and uses its own fit/orientation.
+- Required frozen contract: FBX/JSON SHA; exact hierarchy and ordered renderer material slots; closed/open pivot local TRS in Unity basis; long-edge axis/hinge endpoint evidence; flat orientation; target local/world basis and expected document fit; closed/open/swept bounds; no extra colliders/Animator/Rigidbody/scripts. Do not normalize inherited non-unit scales.
+
+Minimal safe installation, once contract arrives
+1. Parent captures a fresh clean Level03 baseline and controlled asset/meta hashes. Latest parent decision: create independent Models/SuitcaseLongEdge and Prefabs/.../SuitcaseLongEdge assets; preserve all old FBX/prefab bytes, metas and GUIDs.
+2. Import the new rig into the independent SuitcaseLongEdge directory; use readable/bakeAxisConversion/preserveHierarchy/globalScale1, importAnimation=false, addCollider=false, animationType=None. Existing runtime drives the lid, so imported clips or an Animator must not drive it simultaneously.
+3. Build two independent new visual prefabs from actual new imported transforms and meshes; preserve exact material slot order and reuse existing materials read-only. Replace only the scene AdultVisual and AdultPackingVisual trees after checking external references. Old visual prefab assets remain unchanged.
+4. Bind the two new visual instances and only pickup caseVisual/lidPivot/packingTarget/floorEulerOffset/lidOpenEuler plus Lab.visual. Preserve case root, original colliders, owner/inventory links, .70 file scale and all other parameters, file pickup, notebook proxy/geometry, rest of 3D and 2D, all other stages. Recompute 2D Fit against the existing box rather than changing box dimensions.
+5. Do NOT rerun AdultSuitcasePackingIntegration.Build: it explicitly rejects enablePackingWorkflow=true and an existing AdultPackingVisual; it is a first-install tool with visual deletion semantics. Use a narrowly bounded incremental installer.
+6. The new draft exposes PrepareImport(sourceFbx) first: import/remap only and write source/model/meta hashes. Root inspects the actual Unity hierarchy/basis after this step. Build(sourceFbx, flatRotation, lidDeltaEuler) then requires those exact prepared hashes, creates the two new prefabs, and binds the scene; it never reimports. Equivalent flat rotations within .001 degrees retain the original serialized Euler values.
+
+Validation after binding
+- Exact geometry/material/path checks for all six or newly contracted mesh nodes, 3D closed envelope, 2D collider-fit envelope, retained GUIDs/functional component identities, no null mesh/material refs.
+- Long-edge hinge really follows the long side in standing and flat views; half-open and full-open lid remain attached, body/target do not move. Confirm the opposite long edge rises away from the floor and no inherited-scale deformation occurs.
+- Work files .7 final world scale fit within the cavity at ContentsTarget; the entire fly-in/close sequence has no body or lid clipping. Verify full opening swept clearance on real floor near wall and bed.
+- Run existing AdultSuitcasePackingPlayTests (8 actual-input tests: inherited inventory gate, missing documents, complete E/click/pack sequence, cancel/pause/reset/world switch, wall/bed refusal, player/furniture-blocked home, fully blocked recoverable home). Old recorded result is 8/8; must rerun against new rig.
+- Verify actual held view / placed-open / packing / closed inventory snapshots; physics-free 2D visual remains closed, pressure mass3, original deploy/lift/recall and reserved-source occupancy work. Run full-five-door route plus suitcase door safety; no map-fixture changes are implied.
+
+Five foreground door frames: separate narrow change
+- Exact paths: _MirrorWorld/_AdultOfficeDoorFrames_Level03/Door_[A-E]_Architecture/OfficeFrameLeft_Door_[A-E].
+- The current builder places Left at world Z39.54, Right Z40.46, Top Z40.0. Only disable each Left MeshRenderer to remove the foreground vertical trim; preserve its GO/MF asset identity and all other fields.
+- Do not disable a parent, right/top frame, new hinge/leaf, door root, original static BoxCollider, header collider, pressure plate, or animator settings. The frame meshes themselves are visual and should not gain colliders.

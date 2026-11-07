@@ -1,0 +1,29 @@
+Level03：Polygon Office 2D 办公楼拼装与比例调整
+完成日期：2026-10-27
+
+已保存场景：Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity
+当前 Unity 为 Edit Mode，场景 dirty=false，Console Error/Warning=0。
+
+2D 场景使用已导入的 Synty Polygon Office 建筑、桌椅、电脑、文件柜、书架、绿植及人物模型，组成接待、会议、工位、档案、主管、阅览、中庭及交接区域。保留原贴图及 UV，并使用独立无阴影材质；原素材包未改写。深灰蓝可行走地形与浅色背景分开，门和玻璃保留原动态 Renderer 绑定。
+
+美术根：_MirrorWorld/_AdultOfficeSynty_Level03。
+独立材质及网格：Assets/_MirrorOfLife/Art/AdultOfficeSynty2D。
+可调整预制体：Assets/_MirrorOfLife/Prefabs/Levels/Level03/OfficeSynty/Kit 和 Sections。
+旧版 _AdultOffice_Level03 仅停用保留。
+场景及 Sections 中的最终编辑结果为当前版本；一次性初始构建器不会覆盖已存在的美术根。
+
+按用户确认，角色尺寸保持不变。会议桌椅、接待家具及多数绿植等缩小约20%；工位桌椅及附件缩小28%；主管桌椅组缩小25%；饮水机缩小30%。桌面物品、架上书本按组缩放，保留接触面。原玩法平台、门、玻璃、可拖动机关柜及其碰撞尺寸均未改变。具体77个实例调整见 Build/FurnitureProportionAdjustment.json。
+
+3D 房间继续使用自建 Blender rev8 模型，Templet 房间边界与 Level01/02 相同；家具门、抽屉、拾取及镜子功能已接入。详细结果见 Room3D_Result.txt。本轮2D及家具比例修改没有改变3D房间。
+
+验证：
+1. ProtectionAudit.json：通过，10735条原对象/组件记录按明确视觉白名单对比；原路线、碰撞、脚本字段/引用、检查点、相机、投影书本和3D房间均保留。
+2. Route_PlayMode_Results.xml/json：8/8通过，包含五道压力门、公文箱重用、台阶/低顶/连接通道、鼠标机关、检查点及Adult出口到Level04的数据转移。
+3. RuntimeVisualDiagnostic.json：5道门通过直接API开关视觉检查并安全恢复；7块玻璃视觉、碰撞与状态绑定通过；Boss静态模型及原引用通过。此项是直接API诊断。
+4. Play/AdultOffice_20261027_211600_195.json：3D房间47/47真实输入步骤完成，柜门、上下抽屉、鼠标/资料/公文箱拾取、入镜及返回，0错误/重生，无传送或库存注入。
+5. Play/AdultOffice_20261027_213157_208.json：最终家具比例后27/27真实输入步骤完成，从房间进镜、起点到第一个门前（含两次台阶跳跃）、返回再入镜；0错误/重生，无传送或库存注入。
+
+验收边界：上述段落验证及自动回归不等于无传送完整通关；本轮未重新走完两本投影书的全关流程。家具比例修改后仅复查新布景、保护数据和受影响的实际画面，不重复无关测试。
+
+最终画面：Screenshots/01_Reception.png 至09_Departure.png；实际运行比例画面见 Play/AdultOffice_20261027_213157_208_02_Synty_FurnitureScale_Final.png。
+临时真实输入验证脚本已从Assets移除，归档在Drafts/AdultOfficeVisualQA.cs.txt。

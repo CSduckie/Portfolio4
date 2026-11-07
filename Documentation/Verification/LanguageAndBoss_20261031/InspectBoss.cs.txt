@@ -1,0 +1,7 @@
+var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();
+if(b==null)throw new System.Exception("Boss missing");
+System.Func<Vector3,float[]> v=p=>new[]{p.x,p.y,p.z};
+var a=b.GetComponentInChildren<Animator>(true);
+var result=new {name=b.name,position=v(b.transform.position),scale=v(b.transform.lossyScale),aside=b.stepAsidePoint==null?null:v(b.stepAsidePoint.position),animator=a==null?null:new{name=a.name,humanoid=a.isHuman,avatar=a.avatar==null?null:AssetDatabase.GetAssetPath(a.avatar),controller=a.runtimeAnimatorController==null?null:AssetDatabase.GetAssetPath(a.runtimeAnimatorController)},hierarchy=b.GetComponentsInChildren<Transform>(true).Select(t=>new{name=t.name,parent=t.parent==null?null:t.parent.name,local=v(t.localPosition),euler=v(t.localEulerAngles),components=t.GetComponents<Component>().Select(c=>c==null?"Missing":c.GetType().Name).ToArray()}).ToArray(),renderers=b.GetComponentsInChildren<Renderer>(true).Select(r=>new{name=r.name,center=v(r.bounds.center),size=v(r.bounds.size)}).ToArray()};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/LanguageAndBoss_20261031/BossInspection.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+return result;

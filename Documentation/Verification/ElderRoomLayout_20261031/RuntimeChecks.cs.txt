@@ -1,0 +1,37 @@
+if(!EditorApplication.isPlaying)throw new System.Exception("Play Mode required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s==null||s.State.Mode!=MirrorOfLife.WorldMode.Room||s.IsTransitioning)throw new System.Exception("Settled room state required");
+var user=s.checkpoints.interactor;
+var eye=new Vector3(.15f,1.715f,3.8f);
+s.room.AdoptViewPose(eye,Quaternion.LookRotation(new Vector3(.72f,.5f,4.75f)-eye),true);
+Physics.SyncTransforms();eye=s.roomCamera.transform.position;
+var rows=new System.Collections.Generic.List<object>();
+foreach(var b in s.projection.blocks){
+ var prop=b.GetComponent<MirrorOfLife.LabInteractable>();var col=b.GetComponent<BoxCollider>();
+ if((b.HomePosition-prop.homePosition).magnitude>.0001f || Vector3.Distance(b.transform.position,prop.homePosition)>.035f)throw new System.Exception("Prop not settled at new shelf home: "+b.name);
+ var bounds=col.bounds;bool visible=false;Vector3 aim=Vector3.zero;string blocking="";
+ foreach(float z in new[]{bounds.center.z-.28f,bounds.center.z,bounds.center.z+.28f})foreach(float y in new[]{bounds.center.y-.025f,bounds.center.y,bounds.center.y+.025f}){
+  var target=new Vector3(bounds.min.x+.003f,y,z);var direction=target-eye;RaycastHit hit;
+  if(Physics.Raycast(eye,direction.normalized,out hit,s.tuning.interactionDistance,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)){
+   blocking=hit.collider.name;if(hit.collider.GetComponentInParent<MirrorOfLife.LabInteractable>()==prop){visible=true;aim=target;}
+  }
+ }
+ if(!visible)throw new System.Exception("No usable interaction ray for "+b.name+"; blocker="+blocking);
+ var rotation=b.HomeRotation;
+ if(!prop.Interact(user)||user.HeldProp!=prop)throw new System.Exception("Pickup failed "+b.name);
+ var mirror=s.projection.mirrorSurface;
+ b.transform.SetPositionAndRotation(mirror.position-mirror.forward*b.GetComponent<MirrorOfLife.BookProjectionSource>().placementMirrorDistance,mirror.rotation);
+ var hull=new System.Collections.Generic.List<Vector2>();
+ if(!s.projection.TryGetProjectedHull(prop,out hull)||hull.Count<3)throw new System.Exception("Projection hull failed "+b.name);
+ user.ReturnHeld();
+ if(user.IsHolding||Vector3.Distance(b.transform.position,prop.homePosition)>.01f||Quaternion.Angle(b.transform.rotation,rotation)>.1f)throw new System.Exception("C return home failed "+b.name);
+ rows.Add(new{name=b.name,interactionRay=true,aim=new[]{aim.x,aim.y,aim.z},pickup=true,returnHome=true,projectionHullVertices=hull.Count,newHome=new[]{prop.homePosition.x,prop.homePosition.y,prop.homePosition.z}});
+}
+foreach(var b in s.projection.blocks){b.transform.position=b.HomePosition+Vector3.up*.4f;b.Body.position=b.transform.position;}
+Physics.SyncTransforms();
+s.checkpoints.SetCheckpoint(s.checkpoints.CurrentPosition,s.projection.blocks[0].puzzleId);
+s.checkpoints.ResetCurrentPuzzle();
+foreach(var b in s.projection.blocks)if(Vector3.Distance(b.transform.position,b.HomePosition)>.01f)throw new System.Exception("R reset failed "+b.name);
+var result=new{checks=rows,puzzleReset=true,puzzle=s.checkpoints.CurrentPuzzle,actorEye=new[]{eye.x,eye.y,eye.z}};
+System.IO.File.WriteAllText("Documentation/Verification/ElderRoomLayout_20261031/Runtime_Receipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+return result;

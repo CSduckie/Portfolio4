@@ -1,0 +1,16 @@
+if(!Application.isPlaying)throw new System.Exception("Play required");
+Application.runInBackground=true;MirrorOfLife.GameLanguage.SetEnglish(true);
+var scenes=new[]{"Level1TestScene","Level02","Level03","Level04"};
+var records=new System.Collections.Generic.List<object>();int index=-1,phase=0;double next=0,start=EditorApplication.timeSinceStartup;
+string receipt="E:/Portfolio4/Documentation/Verification/LanguageAndBoss_20261031/LanguageSceneAudit.json";
+System.Func<string[]> chinese=()=>UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None).Where(t=>t.enabled&&t.color.a>.01f&&MirrorOfLife.EnglishTextCatalog.ContainsChinese(t.text)).Select(t=>t.name+": "+t.text).Concat(UnityEngine.Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None).Where(t=>t.GetComponent<Renderer>()!=null&&t.GetComponent<Renderer>().enabled&&MirrorOfLife.EnglishTextCatalog.ContainsChinese(t.text)).Select(t=>t.name+": "+t.text)).Concat(UnityEngine.Object.FindObjectsByType<TMPro.TMP_Text>(FindObjectsSortMode.None).Where(t=>t.enabled&&t.color.a>.01f&&MirrorOfLife.EnglishTextCatalog.ContainsChinese(t.text)).Select(t=>t.name+": "+t.text)).ToArray();
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+System.Action<string> finish=error=>{EditorApplication.update-=tick;System.IO.File.WriteAllText(receipt,Newtonsoft.Json.JsonConvert.SerializeObject(new{complete=error==null,error=error,results=records},Newtonsoft.Json.Formatting.Indented));};
+tick=()=>{try{
+ if(!EditorApplication.isPlaying){finish("Play stopped");return;}double now=EditorApplication.timeSinceStartup;if(now-start>75){finish("Timed out");return;}if(now<next)return;
+ if(phase==0){index++;if(index>=scenes.Length){finish(null);return;}MirrorOfLife.StageTransfer.Clear();UnityEngine.SceneManagement.SceneManager.LoadScene(scenes[index]);phase=1;next=now+1.5;return;}
+ var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();if(s==null||!s.HasStarted){next=now+.3;return;}
+ if(phase==1){s.enabled=s.side.enabled=s.room.enabled=false;if(s.sideInteractor!=null)s.sideInteractor.enabled=false;if(s.checkpoints.interactor!=null)s.checkpoints.interactor.enabled=false;records.Add(new{scene=scenes[index],mode="Room",english=MirrorOfLife.GameLanguage.IsEnglish,remainingChinese=chinese()});s.CompleteTransition(MirrorOfLife.WorldMode.Side);phase=2;next=now+.8;return;}
+ records.Add(new{scene=scenes[index],mode="Side",english=MirrorOfLife.GameLanguage.IsEnglish,remainingChinese=chinese()});phase=0;
+}catch(System.Exception ex){finish(ex.ToString());}};
+EditorApplication.update+=tick;return new{started=true,receipt=receipt};

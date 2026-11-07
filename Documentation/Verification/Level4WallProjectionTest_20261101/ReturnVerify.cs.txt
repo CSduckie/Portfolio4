@@ -1,0 +1,11 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s.State.Mode!=MirrorOfLife.WorldMode.Room||s.IsTransitioning) throw new System.Exception("Room return not complete.");
+var book=s.projection.blocks.First();
+var wall=s.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.MirrorFeedMonitor>(true)).Single();
+var platform=s.projection.GetPlatform(book.blockId,MirrorOfLife.LifeAge.Elder);
+// Runtime platforms are pooled: the snapshot, collider and renderer must be cleared.
+bool cleared=platform==null||(!platform.HasSnapshot&&!platform.solid.enabled&&!platform.GetComponent<UnityEngine.Renderer>().enabled);
+var report=new{scene=s.gameObject.scene.name,returned=true,playerGrounded=s.room.GetComponent<UnityEngine.CharacterController>().isGrounded,bookEjected=book.State==MirrorOfLife.CarryableBlockState.Dynamic&&book.Body.useGravity&&!book.Body.isKinematic,bookPosition=book.transform.position.ToString(),platformCleared=cleared,wallLive=wall.HasLiveTexture&&wall.SourceTexture==s.mirrorCamera.targetTexture};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/Level4WallProjectionTest_20261101/RuntimeAcceptance.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;
+

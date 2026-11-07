@@ -1,0 +1,38 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Settled Edit Mode required");
+var items=Newtonsoft.Json.JsonConvert.DeserializeObject<System.Collections.Generic.Dictionary<string,string>>(System.IO.File.ReadAllText("Documentation/Verification/IconHudIntegration_20261031/ItemMap.json"));
+var controls=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Documentation/Verification/IconHudIntegration_20261031/ControlBounds.json"));
+AssetDatabase.Refresh();
+AssetDatabase.StartAssetEditing();
+try{
+ foreach(var path in items.Values.Distinct()){
+  var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+  if(importer==null)throw new System.Exception("Missing item texture "+path);
+  importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
+  importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.isReadable=false;
+  importer.wrapMode=TextureWrapMode.Clamp;importer.filterMode=FilterMode.Bilinear;
+  importer.textureCompression=TextureImporterCompression.Uncompressed;importer.SaveAndReimport();
+ }
+}finally{AssetDatabase.StopAssetEditing();}
+System.Action<string> ensure=null;ensure=path=>{if(AssetDatabase.IsValidFolder(path))return;int at=path.LastIndexOf('/');ensure(path.Substring(0,at));AssetDatabase.CreateFolder(path.Substring(0,at),path.Substring(at+1));};
+ensure("Assets/_MirrorOfLife/Resources/UI");
+string libraryPath="Assets/_MirrorOfLife/Resources/UI/DefaultUiIcons.asset";
+var library=AssetDatabase.LoadAssetAtPath<MirrorOfLife.UiIconLibrary>(libraryPath);
+if(library==null){library=ScriptableObject.CreateInstance<MirrorOfLife.UiIconLibrary>();AssetDatabase.CreateAsset(library,libraryPath);}
+library.items=items.Select(pair=>new MirrorOfLife.UiIconLibrary.IconEntry{id=pair.Key,sprite=AssetDatabase.LoadAssetAtPath<Sprite>(pair.Value)}).ToArray();
+if(library.items.Any(entry=>entry.sprite==null))throw new System.Exception("Some item sprites were not imported");
+var oldSprites=AssetDatabase.LoadAllAssetsAtPath(libraryPath).OfType<Sprite>().ToDictionary(sprite=>sprite.name);
+var entries=new System.Collections.Generic.List<MirrorOfLife.UiIconLibrary.IconEntry>();
+foreach(var property in controls.Properties()){
+ var info=property.Value;string id=property.Name;Sprite sprite;
+ if(!oldSprites.TryGetValue(id,out sprite)){
+  var texture=AssetDatabase.LoadAssetAtPath<Texture2D>((string)info["path"]);
+  if(texture==null)throw new System.Exception("Missing key texture "+id);
+  var rect=new Rect((float)info["x"],(float)info["y"],(float)info["width"],(float)info["height"]);
+  sprite=Sprite.Create(texture,rect,new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect);
+  sprite.name=id;AssetDatabase.AddObjectToAsset(sprite,library);
+ }
+ entries.Add(new MirrorOfLife.UiIconLibrary.IconEntry{id=id,sprite=sprite});
+}
+library.controls=entries.ToArray();EditorUtility.SetDirty(library);AssetDatabase.SaveAssets();
+var missing=library.controls.Where(entry=>entry.sprite==null).Select(entry=>entry.id).ToArray();
+return new{library=libraryPath,items=library.items.Length,controls=library.controls.Length,missing=missing};

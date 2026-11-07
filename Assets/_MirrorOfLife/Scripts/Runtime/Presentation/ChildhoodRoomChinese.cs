@@ -26,6 +26,11 @@ namespace MirrorOfLife
         [Header("Adult room font only (explicit opt-in)")]
         public bool includeAdultRoomFont;
         public AdultStageHud adultHud;
+        [Header("Adult stage signs and HUD (explicit opt-in)")]
+        public bool includeAdultStage;
+        public Transform adultWorldRoot;
+        [Tooltip("Explicit opt-in for a copied adult test scene; formal scenes keep their existing rules.")]
+        public bool includeAdultTestScene;
 
         private static readonly List<ChildhoodRoomChinese> active = new List<ChildhoodRoomChinese>();
         private readonly List<Text> uiTexts = new List<Text>();
@@ -53,11 +58,11 @@ namespace MirrorOfLife
         {
             get
             {
-                return isActiveAndEnabled && session != null && session.gameObject.scene == gameObject.scene &&
+                return !GameLanguage.IsEnglish && isActiveAndEnabled && session != null && session.gameObject.scene == gameObject.scene &&
                     (session.State == null || (session.State.Age == LifeAge.Child && session.State.Mode == WorldMode.Room) ||
                         (includeStudentStage && session.State.Age == LifeAge.Student) ||
-                        (includeAdultRoomFont && gameObject.scene.name == "Level03" &&
-                            session.State.Age == LifeAge.Adult && session.State.Mode == WorldMode.Room));
+                        ((includeAdultRoomFont || includeAdultStage) && (gameObject.scene.name == "Level03" || includeAdultTestScene) &&
+                            session.State.Age == LifeAge.Adult && (includeAdultStage || session.State.Mode == WorldMode.Room)));
             }
         }
         private void OnEnable()
@@ -99,8 +104,8 @@ namespace MirrorOfLife
 
         private string TranslateCurrent(string original)
         {
-            if (includeAdultRoomFont && session != null && session.State != null && session.State.Age == LifeAge.Adult)
-                return original;
+            if ((includeAdultRoomFont || includeAdultStage) && session != null && session.State != null && session.State.Age == LifeAge.Adult)
+                return includeAdultStage ? AdultChineseText.Translate(original) : original;
             return includeStudentStage && session != null && session.State != null && session.State.Age == LifeAge.Student
                 ? StudentChineseText.Translate(original) : TranslateLabel(original);
         }
@@ -181,10 +186,12 @@ namespace MirrorOfLife
                 hud.GetComponentsInChildren(true, uiTexts);
             if (includeStudentStage && studentHud != null && studentHud.session == session && studentHud.gameObject.scene == session.gameObject.scene)
                 uiTexts.AddRange(studentHud.GetComponentsInChildren<Text>(true));
-            if (includeAdultRoomFont && adultHud != null && adultHud.session == session && adultHud.gameObject.scene == session.gameObject.scene)
+            if ((includeAdultRoomFont || includeAdultStage) && adultHud != null && adultHud.session == session && adultHud.gameObject.scene == session.gameObject.scene)
                 uiTexts.AddRange(adultHud.GetComponentsInChildren<Text>(true));
             if (includeStudentStage && studentWorldRoot != null && studentWorldRoot.gameObject.scene == session.gameObject.scene)
                 worldTexts.AddRange(studentWorldRoot.GetComponentsInChildren<TextMesh>(true));
+            if (includeAdultStage && adultWorldRoot != null && adultWorldRoot.gameObject.scene == session.gameObject.scene)
+                worldTexts.AddRange(adultWorldRoot.GetComponentsInChildren<TextMesh>(true));
             var subtitle = session.GetComponent<ChildhoodRoomSubtitle>();
             if (subtitle != null && subtitle.session == session && subtitle.Label != null)
                 uiTexts.Add(subtitle.Label);

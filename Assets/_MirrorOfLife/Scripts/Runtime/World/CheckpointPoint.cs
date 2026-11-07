@@ -16,7 +16,7 @@ namespace MirrorOfLife
         public int ageMask = 15;
         [Tooltip("默认仅角色落地且不在泡泡中时激活。关闭可允许空中经过，但仍使用指定的安全复活点。")]
         public bool requireGrounded = true;
-        [Tooltip("检查点外观；颜色通过 PropertyBlock 修改，不改变共享材质。")]
+        [Tooltip("旧版检查点外观引用，包括根节点之外的装饰；运行时和制作流程统一隐藏，不影响触发与复活。")]
         public Renderer[] indicators = new Renderer[0];
         public Color inactiveColor = new Color(1f, .73f, .32f);
         public Color activeColor = new Color(.24f, 1f, .56f);
@@ -28,16 +28,14 @@ namespace MirrorOfLife
         }
         private BoxCollider volume;
         private bool inside;
-        private bool hasVisualState, visualCurrent;
-        private MaterialPropertyBlock colorBlock;
         private void Awake()
         {
             volume = GetComponent<BoxCollider>();
             volume.isTrigger = true;
             ResolveSession(null);
-            RefreshVisual();
+            HideVisuals();
         }
-        private void OnEnable() { inside = false; hasVisualState = false; }
+        private void OnEnable() { inside = false; HideVisuals(); }
         private void LateUpdate() { Evaluate(); }
         private GameSession ResolveSession(GameSession user)
         {
@@ -66,11 +64,10 @@ namespace MirrorOfLife
             string puzzle = useCurrentPuzzle ? user.checkpoints.CurrentPuzzle : puzzleId;
             if (string.IsNullOrEmpty(puzzle)) puzzle = puzzleId;
             if (string.IsNullOrEmpty(puzzle)) return false;
-            user.checkpoints.SetCheckpoint(RespawnPosition, puzzle);
+            user.checkpoints.ArriveAtCheckpoint(RespawnPosition, puzzle, this);
             inside = true;
             IsActivated = true;
             ActivationCount++;
-            RefreshVisual(user);
             return true;
         }
         public void Evaluate()
@@ -78,7 +75,6 @@ namespace MirrorOfLife
             GameSession user = ResolveSession(null);
             if (!ContainsPlayer(user)) inside = false;
             else if (!inside) TryActivate(user);
-            RefreshVisual(user);
         }
         // A safety fallback is not a new player arrival. Rearm normally when Jay
         // leaves the volume so deliberately walking back can still activate it.
@@ -86,31 +82,26 @@ namespace MirrorOfLife
         {
             if (ContainsPlayer(user)) inside = true;
         }
-        private void RefreshVisual(GameSession user = null)
+        // Keep the volume and respawn child active; only presentation components
+        // are disabled. This also serves prefab/scene authoring passes.
+        public void HideVisuals()
         {
-            user = ResolveSession(user);
-            bool current = IsActivated && user != null && user.checkpoints != null &&
-                (user.checkpoints.CurrentPosition - RespawnPosition).sqrMagnitude < .000001f;
-            if (hasVisualState && current == visualCurrent) return;
-            hasVisualState = true;
-            visualCurrent = current;
-            if (colorBlock == null) colorBlock = new MaterialPropertyBlock();
-            foreach (Renderer indicator in indicators)
-            {
-                if (indicator == null) continue;
-                indicator.GetPropertyBlock(colorBlock);
-                Color color = current ? activeColor : inactiveColor;
-                colorBlock.SetColor("_BaseColor", color);
-                colorBlock.SetColor("_Color", color);
-                indicator.SetPropertyBlock(colorBlock);
-            }
+            HideVisualsUnder(transform, indicators);
+        }
+        public static void HideVisualsUnder(Transform root, Renderer[] externalIndicators = null)
+        {
+            if (root == null) return;
+            foreach (var visual in root.GetComponentsInChildren<Renderer>(true)) visual.enabled = false;
+            foreach (var light in root.GetComponentsInChildren<Light>(true)) light.enabled = false;
+            foreach (var canvas in root.GetComponentsInChildren<Canvas>(true)) canvas.enabled = false;
+            if (externalIndicators != null)
+                foreach (var visual in externalIndicators) if (visual != null) visual.enabled = false;
         }
         private void OnValidate()
         {
             BoxCollider box = GetComponent<BoxCollider>();
             if (box != null) box.isTrigger = true;
             ageMask = Mathf.Clamp(ageMask, 0, 15);
-            hasVisualState = false;
         }
         private void OnDrawGizmosSelected()
         {

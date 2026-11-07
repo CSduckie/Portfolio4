@@ -1,0 +1,21 @@
+Offline integration review: 2026-10-29
+Reviewed body SHA256: 8e3b37711025fc803c87a0a5c8049fbcf27ecc1a3864669e11049843143bcbf1
+Compile: PASS, Unity 6000.2.12f1 reference assemblies, -langversion:6, csc exit 0.
+Only warning: inherited response-file -noconfig is ignored (CS2023); not a source diagnostic.
+No Unity execution and no changes to Assets or the reviewed integration body.
+
+Code review findings: no blocking defect found for the intended additive operation.
+- Requires formal Level03, clean Edit Mode, no active compilation and a new art folder.
+- Existing room parent world pose must be identity; inserted patch local pose must be identity.
+- Imported readable mesh world bounds must match each named exported source node within 3 mm.
+- Captures every original GameObject and Component, normalizing volatile instance IDs and preserving stable reference identities.
+- Only intended old-parent m_Children references/serialization are excluded from equality checks.
+- Hashes existing Assets/_MirrorOfLife files and verifies unchanged contents, except the target scene file.
+- Material lookup reuses existing assets without modification. Newly created materials require opaque source alpha/transmission and are authored as opaque URP/Lit.
+- Model imports no animations, lights, cameras or colliders; new hierarchy rejects colliders and MonoBehaviours.
+- New prefab created in a preview scene; final hierarchy insertion is undoable; scene is not saved by the helper.
+
+Operational notes:
+- GameObject.Find(...).transform dereferences before the explicit null guard. If the expected room parent is absent, it fails safely before any file/scene mutation, with a less descriptive exception.
+- Any failure during asset creation leaves the new art folder for review; the fail-closed existing-folder guard prevents an automatic duplicate rerun. Final scene insertion has Undo rollback.
+- Actual Dressing_Patch.json was not yet present during review. Its counts/material availability and runtime importer behavior still require the root's export and live validation.

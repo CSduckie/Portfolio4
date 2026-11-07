@@ -1,0 +1,3 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+UnityEngine.Physics.SyncTransforms();
+return new[]{new UnityEngine.Vector3(-.8f,.07f,-4.7f),new UnityEngine.Vector3(-.3f,.07f,-4.8f),new UnityEngine.Vector3(-1f,.07f,-3.5f),new UnityEngine.Vector3(-1f,.07f,-5.3f),new UnityEngine.Vector3(-2.8f,.07f,-3.2f),s.room.transform.position}.Select(p=>new{position=p.ToString(),blocked=UnityEngine.Physics.OverlapCapsule(p+UnityEngine.Vector3.up*.38f,p+UnityEngine.Vector3.up*1.48f,.3f,-1,UnityEngine.QueryTriggerInteraction.Ignore).Where(c=>c.gameObject.scene==s.gameObject.scene&&!c.transform.IsChildOf(s.room.transform)).Select(c=>c.name).ToArray()}).ToArray();

@@ -1,0 +1,6 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var room=s.gameObject.scene.GetRootGameObjects().Single(g=>g.name=="_Room3D");
+var pickup=room.GetComponentInChildren<MirrorOfLife.AdultSuitcasePickup>(true);
+string reason;
+bool valid=pickup!=null&&pickup.ValidateConfiguration(out reason);
+return new{books=s.projection.blocks.Select(b=>new{name=b.name,id=b.GetComponent<MirrorOfLife.CarryableBlock>().blockId,pos=b.transform.position.ToString(),scale=b.GetComponent<MirrorOfLife.BookProjectionSource>().projectionScale.ToString()}).ToArray(),suitcaseConfigurationValid=valid,occluders=room.GetComponentsInChildren<UnityEngine.Renderer>().Where(r=>r.enabled&&r.bounds.min.x>4.3f&&r.bounds.min.x<4.8f&&r.bounds.max.y>1.4f&&r.bounds.min.y<1.6f).Select(r=>new{name=r.name,min=r.bounds.min.ToString("F4"),max=r.bounds.max.ToString("F4")}).ToArray()};

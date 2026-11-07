@@ -1,0 +1,41 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using UnityEditor;
+using UnityEngine;
+using MCPForUnity.Editor.Services;
+
+// Temporary one-shot invocation of the installed MCP plugin's own services.
+[InitializeOnLoad]
+public static class ElderRevisionConnectionOnce
+{
+    static ElderRevisionConnectionOnce()
+    {
+        if (!SessionState.GetBool("ElderRevisionConnectionOnce_20261031", false))
+            EditorApplication.delayCall += Connect;
+    }
+    private static async void Connect()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+        { EditorApplication.delayCall += Connect; return; }
+        SessionState.SetBool("ElderRevisionConnectionOnce_20261031", true);
+        string path = Path.Combine(Application.dataPath, "../Documentation/Verification/ElderHomeRevision_20261031/Connection.txt");
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        try
+        {
+            var config = EditorConfigurationCache.Instance;
+            config.UnpinStdioForSession();
+            config.SetUseHttpTransport(true);
+            config.SetHttpTransportScope("local");
+            config.SetHttpBaseUrl("http://127.0.0.1:8080");
+            var server = MCPServiceLocator.Server;
+            if (!server.IsLocalHttpServerReachable() && !server.StartLocalHttpServer(quiet: true))
+                throw new InvalidOperationException("Existing MCP plugin server launch failed.");
+            for (int i = 0; i < 90 && !server.IsLocalHttpServerReachable(); i++) await Task.Delay(500);
+            if (!server.IsLocalHttpServerReachable()) throw new TimeoutException("Existing MCP server not reachable.");
+            bool connected = await MCPServiceLocator.Bridge.StartAsync();
+            File.WriteAllText(path, "Existing plugin HTTP session connected=" + connected);
+        }
+        catch (Exception ex) { File.WriteAllText(path, ex.ToString()); Debug.LogError(ex); }
+    }
+}

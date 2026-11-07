@@ -1,0 +1,20 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+string asset="Assets/_MirrorOfLife/Art/Animation/Quaternius/UAL2_Standard.fbx";
+string source="ArtSource/Animation/Quaternius/UniversalAnimationLibrary2/UAL2_Standard.fbx";
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(asset));
+if(!System.IO.File.Exists(asset))System.IO.File.Copy(source,asset);
+UnityEditor.AssetDatabase.ImportAsset(asset,UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var importer=UnityEditor.AssetImporter.GetAtPath(asset) as UnityEditor.ModelImporter;
+importer.animationType=UnityEditor.ModelImporterAnimationType.Human;
+importer.avatarSetup=UnityEditor.ModelImporterAvatarSetup.CreateFromThisModel;
+importer.bakeAxisConversion=true;importer.importAnimation=true;
+importer.importCameras=false;importer.importLights=false;
+importer.materialImportMode=UnityEditor.ModelImporterMaterialImportMode.None;
+importer.SaveAndReimport();
+var clips=importer.defaultClipAnimations;
+foreach(var clip in clips){clip.loopTime=false;clip.loopPose=false;clip.lockRootRotation=true;clip.lockRootHeightY=true;clip.lockRootPositionXZ=true;}
+importer.clipAnimations=clips;importer.SaveAndReimport();
+var all=UnityEditor.AssetDatabase.LoadAllAssetsAtPath(asset);
+var avatar=System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.OfType<Avatar>(all));
+var report=new {source=asset,avatarValid=avatar!=null&&avatar.isValid,humanoid=avatar!=null&&avatar.isHuman,clips=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(System.Linq.Enumerable.OfType<AnimationClip>(all),a=>!a.name.StartsWith("__")),a=>new{name=a.name,length=a.length,humanMotion=a.humanMotion}))};
+System.IO.File.WriteAllText("Documentation/Verification/AllLevelsPresentation_20261031/BatAnimation/ImportReceipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));return report;

@@ -1,0 +1,14 @@
+var initial=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Edit Mode required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath("Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity");bool ownsElder=!scene.IsValid()||!scene.isLoaded;if(ownsElder)scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/Level04.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+var folder="E:/Portfolio4/Documentation/Verification/AllLevelsPresentation_20261031/";
+System.Func<Transform,string> path=t=>{string p=t.name;while(t.parent!=null){t=t.parent;p=t.name+"/"+p;}return p;};
+System.Func<Vector3,float[]> vec=v=>new[]{v.x,v.y,v.z};
+System.Func<UnityEngine.SceneManagement.Scene,object> inspect=sc=>{
+ var ts=sc.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).ToArray();
+ var rows=ts.Where(t=>path(t).StartsWith("_MirrorWorld")||path(t).Contains("ChildTown")).Select(t=>new{path=path(t),name=t.name,active=t.gameObject.activeSelf,activeInHierarchy=t.gameObject.activeInHierarchy,position=vec(t.position),rotation=vec(t.eulerAngles),scale=vec(t.lossyScale),layer=t.gameObject.layer,components=t.GetComponents<Component>().Select(c=>c==null?"MISSING":c.GetType().FullName).ToArray(),mesh=t.GetComponent<MeshFilter>()==null?null:AssetDatabase.GetAssetPath(t.GetComponent<MeshFilter>().sharedMesh),renderers=t.GetComponents<Renderer>().Select(r=>new{min=vec(r.bounds.min),max=vec(r.bounds.max),enabled=r.enabled,materials=r.sharedMaterials.Select(m=>AssetDatabase.GetAssetPath(m)).ToArray()}).ToArray(),colliders=t.GetComponents<Collider>().Select(c=>new{type=c.GetType().Name,min=vec(c.bounds.min),max=vec(c.bounds.max),trigger=c.isTrigger,enabled=c.enabled,data=EditorJsonUtility.ToJson(c)}).ToArray()}).ToArray();
+ return new{scene=sc.name,rows};
+};
+System.IO.File.WriteAllText(folder+"Before/Level04.ArtInventory.json",Newtonsoft.Json.JsonConvert.SerializeObject(inspect(scene),Newtonsoft.Json.Formatting.Indented));
+var child=UnityEngine.SceneManagement.SceneManager.GetSceneByPath("Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity");bool ownsChild=!child.IsValid()||!child.isLoaded;if(ownsChild)child=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/Level1TestScene.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try{System.IO.File.WriteAllText(folder+"Before/Level01.ArtInventory.json",Newtonsoft.Json.JsonConvert.SerializeObject(inspect(child),Newtonsoft.Json.Formatting.Indented));}finally{if(ownsChild)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(child,true);if(ownsElder)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(initial);}
+return new{exported=true,scene=initial.name,dirty=initial.isDirty};

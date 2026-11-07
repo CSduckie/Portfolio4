@@ -1,0 +1,67 @@
+Level03 rev8 3D 剩余验收路线（2026-10-27，仅离线准备）
+
+边界
+本轮不改模型、材质、Assets 或实时编辑器。2D 的 Synty 替换由主任务另验。
+主任务唯一操作 Unity MCP。下列站位是碰撞包络筛选通过的候选，实际 E 射线
+必须由生产 RoomInteractor 命中正确 Collider；不能直接调用交互 API 代替。
+
+已有证据，不重复计为整条路线通过
+Play/AdultOffice_20261027_210320_936.json 完成22步，最终因用户结束 Play 而中止。
+已实测：出生；两本纸书 E 拿起、C 返回；左档案门 E 后双门同时打开，且通过
+两个真实动画端点断言；右门关闭输入已送达并等待1秒。
+尚缺：档案柜关闭端点断言、两抽屉独立开关、mouse/work_documents/实体行李箱
+拾取、书本放置/收镜及进出镜头交接。8项关卡自动测试不能代替这些真实输入。
+原报告的 grounded 来自 session.side.Grounded，不能把 Room 模式下 false 当作
+3D悬空；waitGround 在 Room 模式实际检查 CharacterController.isGrounded。
+
+已发现的测试路线问题
+1. 不再走到(-2.9,-4.23)。旧报告在(-2.75,-4.16)被椅子阻挡，不是镜子功能失败。
+   椅子XZ包络[-3.664,-3.090]×[-4.883,-4.296]；站位应在它的房间内侧。
+2. Held 状态书会被挂到 _Room3D/Explorer_Room/Camera_Room/BookProjector_*。
+   assertBook(Held)要使用该真实路径；C 返回后才恢复 _Room3D/BookProjector_*。
+3. 新会话的行李箱库存可能继承 Owned。仍须E拾取房间实体并核对
+   AdultSuitcasePickup.IsCollected 和 adultSuitcase.IsCollected，不把 Owned 当拾取完成。
+
+站位和行走顺序（XZ；Y交给CharacterController落地，不传送）
+出生(-2.73675,-.45) → 中央(0,0) → 南中央(0,-3.5) → 档案柜(1.6,-3.6)。
+柜门验完关闭 → (0,-3.5) → (0,0) → 北过道(1.3,2.3) → 鼠标(1.3,3.3)
+→ 文件(2.0,2.65) → 抽屉(4.1,1.85) → 行李箱(3.25,2.3) → 镜前(2.5,0)。
+读书站位：由中央经(0,-3.5)到(-2.35,-4.2)，再到(-2.35,-5.2)。后两点旧实测已到达。
+不要穿过桌面/椅子去取文件；在上述斜向站位远取即可，interactionDistance=3.5m。
+
+静态离线核算范围
+读取已安装rev8 Room_Layout，筛选与角色高度相交的90个静态MeshCollider包络，
+XZ向外扩.42m（半径.30 + skin .08 + 余量.04）；上述10个站位无包络交集。
+按每段101个样点核对连接路线，也无该保守静态包络交集。
+文件/鼠标/行李箱/镜面中心到约Y1.745眼高距离分别3.191/1.974/1.658/2.226m。
+抽屉闭合前端约Z2.815，打开后Z2.415；站位Z1.85仍离打开前端.565m。
+这不是Unity PhysX射线或移动验证：实际碰撞、角色宽度、门打开后的扫掠与射线遮挡
+仍须在Play下验证。若 roomWalk 停滞，不直接越过，先记录 first collider/实际位置。
+
+建议按独立段 Enqueue，勿一次长排队
+同目录 Room3D_Remaining_Segments.json 内每段值都是现有 AdultOfficeVisualQA.Enqueue
+可读的数组。先新开干净Play，用已审 RuntimePolicy.json Begin；每段完成后Status，
+检查真实截图/报错，再排下一段。不要 Resume 已结束的旧Play报告。
+1 archive_pair：双门开、双门关都做端点断言，最后保持全闭。
+2 desk_pickups：真实E拾取mouse和work_documents，assertPickup确认库存唯一、
+  所有物品Renderer/Collider消失；文件点是远取候选，射线不通则先改站位，非改模型。
+3 desk_drawers：先lower再upper，分别开→断言→关→断言；另一抽屉和柜门不应跟动。
+4 suitcase_and_mirror：实体箱拾取检查后，从镜前真实E进入，waitMode Side，再Tab
+  返回Room。检查视角摆正、全程无穿墙、玩家位置匹配返回镜头、两相机无拖影。
+  该段不宣称2D全关通关；Synty只应替换装饰，不应改变运行玩法。
+
+书本收镜专项（现有四段完成后，自适应短段执行，不猜2D空白位置）
+到读书站位E取Climb，assertBook使用Camera_Room子路径确认Held。
+经中央走到镜前(2.5,0)，roomAim目标原功能镜面，然后MouseLeft一次开始摆放。
+此时书已回到房间父级，使用实际Hierarchy路径断言Placing；检查玩家/深度锁定、
+XY预览与六槽纸本外观。选择镜中无地形/玩家重叠的空位，MouseLeft确认。
+若提示碰撞/投影冲突，移动目标空位再试，不能直接强制Confirm或写入状态。
+断言StoredInMirror及真实Platform.HasSnapshot；实体Renderer/Collider关闭。
+E进入镜中、Tab退出：源书弹出且受重力、投影移除；ray选择落地书E拾取后C返回
+新白桌homePosition，检验Book局部scale和Islands localX保持。重复Islands。
+如果暂只验证取消路径：摆放时C应回新桌面、不发布平台、恢复正常行走。
+
+结束要求
+所有排队步骤结束且无待发送输入时调用Finish，保存新报告/截图；不得仅Stop或
+结束Play后写“通过”。只读检查Console错误、四动件最后关闭、5功能根/Notebook
+未重建。退出Play后恢复既定CM_Room作者pose；不把运行中的镜头/拾取位置保存进Scene。

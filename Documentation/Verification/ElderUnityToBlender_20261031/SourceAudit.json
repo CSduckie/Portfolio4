@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "scope": "Independent file-only comparison of source before/after snapshots, all exported mesh bounds against original live Unity snapshot, matrix calculations, hierarchy change scope, and file hashes. No Unity/Blender operations performed.",
+  "checks": {
+    "all728ObjectNamesPreserved": true,
+    "exactSixLocalAssignments": true,
+    "exact86WorldChangesAreOnlyAssignedRootsAndDescendants": true,
+    "other642ObjectStatesExactlyEqual": true,
+    "allGeometryAndMaterialSlotDigestsUnchanged": true,
+    "allParentsParentInversesScalesTypesVisibilityPreserved": true,
+    "all651StaticMeshBoundsMatchLiveUnity": true,
+    "bothFunctionalProxyBoundsMatchUnityBody": true,
+    "allSixMatricesMatchIndependentDeltaAndLiveInput": true,
+    "sourceBackupFileMatchesBeforeHash": true,
+    "currentSourceMatchesWrittenResultHash": true,
+    "initialSnapshotMatchesFinalInput": true,
+    "savedUnitySceneUnchanged": true
+  },
+  "actualLocalChangedNames": [
+    "Elder_Bookshelf",
+    "Elder_Preview_ProjectionBlock_Long",
+    "Elder_Preview_ProjectionBlock_Longer",
+    "Elder_Wheelchair_Root",
+    "ELDERLIFE_Storage_FamilyAlbums",
+    "ELDERLIFE_Storage_KeepsakeBox"
+  ],
+  "worldChangedCount": 86,
+  "exactUnchangedObjectCount": 642,
+  "staticMeshBoundsCount": 651,
+  "maximumStaticBoundsErrorMetres": 4.810791015330551e-06,
+  "maximumStaticBoundsErrorObject": "Elder_Reuse_Child_DoorClock_Body",
+  "proxyBoundsChecks": [
+    {
+      "sourceName": "Elder_Preview_ProjectionBlock_Long",
+      "maxBoundsErrorMetres": 4.7397613522903725e-07
+    },
+    {
+      "sourceName": "Elder_Preview_ProjectionBlock_Longer",
+      "maxBoundsErrorMetres": 4.7397613522903725e-07
+    }
+  ],
+  "matrixChecks": [
+    {
+      "sourceName": "Elder_Bookshelf",
+      "newUnityMatrixVsInitialSnapshotError": 5.0140380736252155e-08,
+      "actualSourceVsIndependentDeltaError": 4.768069423732868e-07,
+      "actualSourceVsPlanError": 2.980232238769531e-07
+    },
+    {
+      "sourceName": "ELDERLIFE_Storage_FamilyAlbums",
+      "newUnityMatrixVsInitialSnapshotError": 3.5536956849435697e-09,
+      "actualSourceVsIndependentDeltaError": 3.5762786909643296e-07,
+      "actualSourceVsPlanError": 1.7881393432617188e-07
+    },
+    {
+      "sourceName": "ELDERLIFE_Storage_KeepsakeBox",
+      "newUnityMatrixVsInitialSnapshotError": 2.8722381584245227e-08,
+      "actualSourceVsIndependentDeltaError": 2.384185791015625e-07,
+      "actualSourceVsPlanError": 2.384185791015625e-07
+    },
+    {
+      "sourceName": "Elder_Wheelchair_Root",
+      "newUnityMatrixVsInitialSnapshotError": 2.0217895535523667e-07,
+      "actualSourceVsIndependentDeltaError": 4.2877887462822173e-07,
+      "actualSourceVsPlanError": 1.7881393432617188e-07
+    },
+    {
+      "sourceName": "Elder_Preview_ProjectionBlock_Long",
+      "newUnityMatrixVsInitialSnapshotError": 1.0681152318170462e-07,
+      "actualSourceVsIndependentDeltaError": 4.76837158203125e-07,
+      "actualSourceVsPlanError": 1.1920928955078125e-07
+    },
+    {
+      "sourceName": "Elder_Preview_ProjectionBlock_Longer",
+      "newUnityMatrixVsInitialSnapshotError": 1.0681152318170462e-07,
+      "actualSourceVsIndependentDeltaError": 4.76837158203125e-07,
+      "actualSourceVsPlanError": 1.1920928955078125e-07
+    }
+  ],
+  "protectedDifferences": [],
+  "materialShaderParameterEvidence": {
+    "type": "runtime assertion reviewed, not independently recomputed from the blend",
+    "digest": "af522800def74744486e08e2adb33957204ccd04c55f9ddc2463ed738fe82151",
+    "note": "All per-mesh geometry/material-slot digests independently compare equal. Global material node parameter equality is asserted in apply script and recorded in Blender_QA; no separate before/after material-node arrays are supplied."
+  },
+  "customPropertyLimitation": "The object customProperties snapshot is a string representation of an IDPropertyGroup view rather than serialized values; this audit does not independently verify custom property values. No gameplay logic is present in these Blender proxy meshes.",
+  "sourceSHA256": "a22b786c1db5ff6da2a6f3248ba21a954340e378e28ae09bb00fb5ecf30c7f75",
+  "unitySceneSHA256": "3301a435fa43a71c5c0f7f73a413092edc65de6347631ec6c1ef0fd07dbf8418",
+  "sourceReadOnlyBackupsPreserved": true
+}

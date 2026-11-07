@@ -1,0 +1,123 @@
+{
+  "name": "Boss_BorrowsFire",
+  "position": [
+    273.3,
+    0.8,
+    40.0
+  ],
+  "scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "aside": [
+    274.0,
+    0.8,
+    40.95
+  ],
+  "animator": null,
+  "hierarchy": [
+    {
+      "name": "Boss_BorrowsFire",
+      "parent": "02_LowerRoute",
+      "local": [
+        17.3,
+        0.8,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "components": [
+        "Transform",
+        "AdultBossInteraction"
+      ]
+    },
+    {
+      "name": "InteractionPoint",
+      "parent": "Boss_BorrowsFire",
+      "local": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "components": [
+        "Transform"
+      ]
+    },
+    {
+      "name": "BossBody",
+      "parent": "Boss_BorrowsFire",
+      "local": [
+        -1.14440918E-05,
+        0.5169231,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer",
+        "BoxCollider"
+      ]
+    },
+    {
+      "name": "BossHead",
+      "parent": "Boss_BorrowsFire",
+      "local": [
+        0.0,
+        2.35,
+        0.0
+      ],
+      "euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    }
+  ],
+  "renderers": [
+    {
+      "name": "BossBody",
+      "center": [
+        273.3,
+        1.44,
+        40.0
+      ],
+      "size": [
+        0.482653052,
+        1.28000009,
+        0.277768373
+      ]
+    },
+    {
+      "name": "BossHead",
+      "center": [
+        273.3,
+        3.14999986,
+        40.0
+      ],
+      "size": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

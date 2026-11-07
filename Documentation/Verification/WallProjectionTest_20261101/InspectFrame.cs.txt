@@ -1,0 +1,5 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level1WallProjectionTestScene") throw new System.Exception("Expected test scene.");
+var room=scene.GetRootGameObjects().Single(g=>g.name=="_Room3D");
+var frame=room.GetComponentsInChildren<UnityEngine.Transform>(true).Single(t=>t.name=="Mirror_WallMount.001");
+return new {framePosition=frame.position.ToString("F5"),frameRotation=frame.eulerAngles.ToString(),frameScale=frame.lossyScale.ToString(),parts=frame.GetComponentsInChildren<UnityEngine.Renderer>(true).Select(r=>new{name=r.name,active=r.gameObject.activeSelf,enabled=r.enabled,center=r.bounds.center.ToString("F5"),size=r.bounds.size.ToString("F5"),material=r.sharedMaterial.name,path=UnityEditor.AssetDatabase.GetAssetPath(r.sharedMaterial),colliders=r.GetComponents<UnityEngine.Collider>().Select(c=>c.GetType().Name).ToArray()}).ToArray()};

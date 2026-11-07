@@ -1,0 +1,56 @@
+// Explicit MCP editor operation: dedicated room grades and Level04 floor material references.
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)throw new System.Exception("Idle Edit Mode required");
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.Exception("Unsaved scene must be preserved before this operation");
+var setup=UnityEditor.SceneManagement.EditorSceneManager.GetSceneManagerSetup();
+var folder="E:/Portfolio4/Documentation/Verification/AllLevelsPresentation_20261031/";System.IO.Directory.CreateDirectory(folder+"Screenshots");
+System.Func<Transform,string> path=t=>{string p=t.name;while(t.parent!=null){t=t.parent;p=t.name+"/"+p;}return p;};
+System.Func<Vector3,float[]> vec=v=>new[]{v.x,v.y,v.z};
+System.Func<UnityEngine.SceneManagement.Scene,string> protectedState=sc=>Newtonsoft.Json.JsonConvert.SerializeObject(sc.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).Select(t=>new{path=path(t),position=vec(t.position),rotation=new[]{t.rotation.x,t.rotation.y,t.rotation.z,t.rotation.w},scale=vec(t.localScale),components=t.GetComponents<Component>().Where(c=>c is Collider||c is Rigidbody||c is MirrorOfLife.GameSession||c is MirrorOfLife.LabInteractable||c is MirrorOfLife.CarryableBlock).Select(c=>EditorJsonUtility.ToJson(c)).ToArray()}).Where(r=>!r.path.Contains("Room_TimeOfDayGrade")&&!r.path.Contains("RoomLighting/")&&!r.path.Contains("_AdultRoomLighting/")));
+System.Action<Camera,string,Vector3,Quaternion> capture=(source,label,pos,rot)=>{
+ var g=new GameObject("__PresentationCapture");g.hideFlags=HideFlags.HideAndDontSave;var c=g.AddComponent<Camera>();c.CopyFrom(source);c.enabled=false;var d=g.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();EditorUtility.CopySerialized(source.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(),d);d.volumeTrigger=g.transform;
+ g.transform.SetPositionAndRotation(pos,rot);c.targetTexture=null;c.rect=new Rect(0,0,1,1);c.aspect=16f/9f;var rt=new RenderTexture(1280,720,24,RenderTextureFormat.ARGB32);rt.Create();var previous=RenderTexture.active;Texture2D tex=null;
+ try{UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(c,new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest{destination=rt});RenderTexture.active=rt;tex=new Texture2D(1280,720,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1280,720),0,0);tex.Apply();System.IO.File.WriteAllBytes(folder+"Screenshots/"+label+".png",tex.EncodeToPNG());}
+ finally{RenderTexture.active=previous;if(tex!=null)UnityEngine.Object.DestroyImmediate(tex);rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(g);}
+};
+var receipts=new System.Collections.Generic.List<object>();
+try{
+ foreach(string name in new[]{"Level02","Level03","Level04"}){
+  var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_MirrorOfLife/Scenes/Prototype/"+name+".unity",UnityEditor.SceneManagement.OpenSceneMode.Single);
+  var room=scene.GetRootGameObjects().Single(g=>g.name=="_Room3D");var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var before=protectedState(scene);
+  var view=new Vector3(2.5f,1.7f,-3.6f);var look=Quaternion.LookRotation(new Vector3(-2.8f,1.2f,3.4f)-view);
+  capture(s.roomCamera,name+"_Before_Room",view,look);capture(s.sideCamera,name+"_Before_Side",s.sideCamera.transform.position,s.sideCamera.transform.rotation);
+  if(name=="Level02"||name=="Level03"){
+   bool noon=name=="Level02";string profilePath="Assets/_MirrorOfLife/Data/Lighting/"+(noon?"VP_StudentNoon":"VP_AdultAfternoon")+".asset";
+   var profile=AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>(profilePath);
+   if(profile==null){if(!AssetDatabase.CopyAsset("Assets/_MirrorOfLife/Data/Lighting/VP_ChildhoodWarmDaylight.asset",profilePath))throw new System.Exception("Profile clone failed");profile=AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>(profilePath);}
+   UnityEngine.Rendering.Universal.WhiteBalance wb;if(profile.TryGet(out wb)){wb.temperature.Override(noon?4f:22f);wb.tint.Override(noon?0f:3f);EditorUtility.SetDirty(wb);}
+   UnityEngine.Rendering.Universal.ColorAdjustments ca;if(profile.TryGet(out ca)){ca.postExposure.Override(noon?.3f:.15f);ca.contrast.Override(noon?15f:18f);ca.saturation.Override(noon?6f:5f);EditorUtility.SetDirty(ca);}
+   UnityEngine.Rendering.Universal.Bloom bloom;if(profile.TryGet(out bloom)){bloom.intensity.Override(.12f);EditorUtility.SetDirty(bloom);}
+   var grade=room.transform.Find("Room_TimeOfDayGrade");GameObject go=grade==null?new GameObject("Room_TimeOfDayGrade"):grade.gameObject;if(grade==null){UnityEditor.Undo.RegisterCreatedObjectUndo(go,"Add room grade");go.transform.SetParent(room.transform,false);}
+   go.transform.localPosition=new Vector3(0,2.5f,0);var box=go.GetComponent<BoxCollider>();if(box==null)box=go.AddComponent<BoxCollider>();box.isTrigger=true;box.size=new Vector3(13,8,17);
+   var volume=go.GetComponent<UnityEngine.Rendering.Volume>();if(volume==null)volume=go.AddComponent<UnityEngine.Rendering.Volume>();volume.isGlobal=false;volume.priority=10;volume.weight=1;volume.blendDistance=.5f;volume.sharedProfile=profile;
+   var data=s.roomCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();Undo.RecordObject(data,"Room post processing");data.renderPostProcessing=true;data.SetRenderer(2);data.antialiasing=UnityEngine.Rendering.Universal.AntialiasingMode.SubpixelMorphologicalAntiAliasing;data.antialiasingQuality=UnityEngine.Rendering.Universal.AntialiasingQuality.High;PrefabUtility.RecordPrefabInstancePropertyModifications(data);
+   var rig=room.GetComponentsInChildren<Transform>(true).Single(t=>t.name==(noon?"_StudentRoomLighting":"_AdultRoomLighting"));
+   foreach(var l in rig.GetComponentsInChildren<Light>(true)){
+    Undo.RecordObject(l,"Time of day room lighting");
+    if(noon){if(l.name=="Sunlight_ThroughWestWindow"){l.color=new Color(1,.97f,.88f);l.intensity=5300;Undo.RecordObject(l.transform,"Noon sunlight angle");var direction=new Vector3(.7f,-.95f,-.35f).normalized;var center=new Vector3(-5.07675f,2.0205f,3.75375f);l.transform.SetPositionAndRotation(center-direction*30,Quaternion.LookRotation(direction));PrefabUtility.RecordPrefabInstancePropertyModifications(l.transform);}else if(l.name=="SkyBounce_WindowSide"){l.color=new Color(.88f,.95f,1);l.intensity=1.6f;}else if(l.name=="WarmBounce_DoorSide"){l.color=new Color(1,.97f,.9f);l.intensity=1.7f;}else{l.color=new Color(1,.98f,.94f);l.intensity=.9f;}}
+    else{if(l.name=="Window_Daylight"){l.color=new Color(1,.85f,.65f);l.intensity=2100;}else{l.color=new Color(1,.94f,.84f);l.intensity=l.name=="Office_Ceiling_Left"?13.12f:l.name=="Office_Ceiling_Right"?11.48f:9.84f;}}
+    PrefabUtility.RecordPrefabInstancePropertyModifications(l);
+   }
+   if(noon){var sky=room.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r=>r.name=="Student_WindowSkyCard");if(sky!=null){string p="Assets/_MirrorOfLife/Materials/Lighting/MAT_StudentNoonSky.mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(p);if(mat==null){mat=new Material(sky.sharedMaterial);AssetDatabase.CreateAsset(mat,p);}mat.SetColor("_BaseColor",new Color(.72f,.84f,.92f,1));EditorUtility.SetDirty(mat);Undo.RecordObject(sky,"Noon sky colour");sky.sharedMaterial=mat;PrefabUtility.RecordPrefabInstancePropertyModifications(sky);}}
+   EditorUtility.SetDirty(profile);receipts.Add(new{scene=name,profile=profilePath,temperature=noon?4:22,postProcessing=true});
+  }else{
+   var renderers=room.GetComponentsInChildren<Renderer>(true).Where(r=>r.gameObject.activeInHierarchy).ToArray();var floor=renderers.Single(r=>r.name=="Floor_OakPlanks.001");var mats=floor.sharedMaterials;
+   for(int i=0;i<mats.Length;i++){string suffix=mats[i].name.Substring(mats[i].name.LastIndexOf('_')+1);var m=AssetDatabase.LoadAssetAtPath<Material>("Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_"+suffix+".mat");if(m==null)throw new System.Exception("Missing matching floor material: "+suffix);mats[i]=m;}
+   Undo.RecordObject(floor,"Match redwood floor");floor.sharedMaterials=mats;PrefabUtility.RecordPrefabInstancePropertyModifications(floor);
+   var edge=AssetDatabase.LoadAssetAtPath<Material>("Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_Edge.mat");foreach(var r in renderers.Where(r=>r.name=="Floor_Fascia.001"||r.name=="Floor_Substrate.001")){Undo.RecordObject(r,"Match redwood floor edges");r.sharedMaterial=edge;PrefabUtility.RecordPrefabInstancePropertyModifications(r);}
+   receipts.Add(new{scene=name,floorMaterials=mats.Select(m=>AssetDatabase.GetAssetPath(m)).ToArray()});
+  }
+  if(before!=protectedState(scene))throw new System.Exception("Unrelated gameplay or transform changed in "+name);
+  capture(s.roomCamera,name+"_After_Room",view,look);capture(s.sideCamera,name+"_After_Side",s.sideCamera.transform.position,s.sideCamera.transform.rotation);
+  AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+ }
+ System.IO.File.WriteAllText(folder+"RoomPresentation_Receipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(receipts,Newtonsoft.Json.Formatting.Indented));
+}finally{UnityEditor.SceneManagement.EditorSceneManager.RestoreSceneManagerSetup(setup);}
+return receipts;
+

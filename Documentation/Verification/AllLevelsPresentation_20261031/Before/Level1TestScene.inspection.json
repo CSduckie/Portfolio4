@@ -1,0 +1,2207 @@
+{
+  "scene": "Level1TestScene",
+  "dirty": false,
+  "roots": [
+    "_Systems",
+    "_Room3D",
+    "_MirrorWorld",
+    "_Presentation",
+    "_Lighting"
+  ],
+  "volumes": [
+    {
+      "path": "_Room3D/_DaylightLighting/Room_DaylightGrade",
+      "active": true,
+      "global": false,
+      "priority": 10.0,
+      "weight": 1.0,
+      "blendDistance": 0.5,
+      "profile": "Assets/_MirrorOfLife/Data/Lighting/VP_ChildhoodWarmDaylight.asset",
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume\",\"m_IsGlobal\":false,\"priority\":10.0,\"blendDistance\":0.5,\"weight\":1.0,\"sharedProfile\":{\"fileID\":11400000,\"guid\":\"c26bc18f334ac484c82d172183eea776\",\"type\":2}}}",
+      "components": [
+        {
+          "name": "Tonemapping",
+          "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Tonemapping\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.Tonemapping\",\"active\":true,\"mode\":{\"m_OverrideState\":true,\"m_Value\":2},\"neutralHDRRangeReductionMode\":{\"m_OverrideState\":true,\"m_Value\":2},\"acesPreset\":{\"m_OverrideState\":true,\"m_Value\":3},\"hueShiftAmount\":{\"m_OverrideState\":true,\"m_Value\":0.0},\"detectPaperWhite\":{\"m_OverrideState\":true,\"m_Value\":false},\"paperWhite\":{\"m_OverrideState\":true,\"m_Value\":300.0},\"detectBrightnessLimits\":{\"m_OverrideState\":true,\"m_Value\":true},\"minNits\":{\"m_OverrideState\":true,\"m_Value\":0.004999999888241291},\"maxNits\":{\"m_OverrideState\":true,\"m_Value\":1000.0}}}"
+        },
+        {
+          "name": "WhiteBalance",
+          "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"WhiteBalance\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.WhiteBalance\",\"active\":true,\"temperature\":{\"m_OverrideState\":true,\"m_Value\":25.0},\"tint\":{\"m_OverrideState\":true,\"m_Value\":2.0}}}"
+        },
+        {
+          "name": "ColorAdjustments",
+          "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"ColorAdjustments\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ColorAdjustments\",\"active\":true,\"postExposure\":{\"m_OverrideState\":true,\"m_Value\":0.25},\"contrast\":{\"m_OverrideState\":true,\"m_Value\":18.0},\"colorFilter\":{\"m_OverrideState\":true,\"m_Value\":{\"r\":1.0,\"g\":1.0,\"b\":1.0,\"a\":1.0}},\"hueShift\":{\"m_OverrideState\":true,\"m_Value\":0.0},\"saturation\":{\"m_OverrideState\":true,\"m_Value\":8.0}}}"
+        },
+        {
+          "name": "Bloom",
+          "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Bloom\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.Bloom\",\"active\":true,\"skipIterations\":{\"m_OverrideState\":true,\"m_Value\":1},\"threshold\":{\"m_OverrideState\":true,\"m_Value\":1.100000023841858},\"intensity\":{\"m_OverrideState\":true,\"m_Value\":0.11999999731779099},\"scatter\":{\"m_OverrideState\":true,\"m_Value\":0.550000011920929},\"clamp\":{\"m_OverrideState\":true,\"m_Value\":65472.0},\"tint\":{\"m_OverrideState\":true,\"m_Value\":{\"r\":1.0,\"g\":1.0,\"b\":1.0,\"a\":1.0}},\"highQualityFiltering\":{\"m_OverrideState\":true,\"m_Value\":true},\"downscale\":{\"m_OverrideState\":true,\"m_Value\":0},\"maxIterations\":{\"m_OverrideState\":true,\"m_Value\":6},\"dirtTexture\":{\"m_OverrideState\":true,\"m_Value\":{\"instanceID\":0},\"dimension\":1},\"dirtIntensity\":{\"m_OverrideState\":true,\"m_Value\":0.0}}}"
+        },
+        {
+          "name": "Vignette",
+          "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Vignette\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.Vignette\",\"active\":true,\"color\":{\"m_OverrideState\":true,\"m_Value\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":1.0}},\"center\":{\"m_OverrideState\":true,\"m_Value\":{\"x\":0.5,\"y\":0.5}},\"intensity\":{\"m_OverrideState\":true,\"m_Value\":0.07999999821186066},\"smoothness\":{\"m_OverrideState\":true,\"m_Value\":0.6000000238418579},\"rounded\":{\"m_OverrideState\":true,\"m_Value\":false}}}"
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "path": "_Room3D/Explorer_Room/Camera_Room",
+      "position": [
+        0.0,
+        1.74500036,
+        -5.41625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.0,
+      "fov": 65.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":true,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":2,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":true,\"m_Antialiasing\":2,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/Camera_Side",
+      "position": [
+        186.0,
+        3.2,
+        20.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": true,
+      "orthoSize": 5.6,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":false,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/Camera_MirrorFeed",
+      "position": [
+        186.0,
+        3.2,
+        20.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.6,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":false,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    },
+    {
+      "path": "_Presentation/MirrorTransition/Camera_Transition",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orthographic": false,
+      "orthoSize": 5.0,
+      "fov": 60.0,
+      "data": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData\",\"m_RenderShadows\":true,\"m_RequiresDepthTextureOption\":2,\"m_RequiresOpaqueTextureOption\":2,\"m_CameraType\":0,\"m_Cameras\":[],\"m_RendererIndex\":-1,\"m_VolumeLayerMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1},\"m_VolumeTrigger\":{\"instanceID\":0},\"m_VolumeFrameworkUpdateModeOption\":2,\"m_RenderPostProcessing\":false,\"m_Antialiasing\":0,\"m_AntialiasingQuality\":2,\"m_StopNaN\":false,\"m_Dithering\":false,\"m_ClearDepth\":true,\"m_AllowXRRendering\":true,\"m_AllowHDROutput\":true,\"m_UseScreenCoordOverride\":false,\"m_ScreenSizeOverride\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_ScreenCoordScaleBias\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_RequiresDepthTexture\":false,\"m_RequiresColorTexture\":false,\"m_TaaSettings\":{\"m_Quality\":3,\"m_FrameInfluence\":0.10000000149011612,\"m_JitterScale\":1.0,\"m_MipBias\":0.0,\"m_VarianceClampScale\":0.8999999761581421,\"m_ContrastAdaptiveSharpening\":0.0},\"m_Version\":2}}"
+    }
+  ],
+  "floors": [
+    {
+      "path": "_Room3D/Floor",
+      "active": false,
+      "position": [
+        0.0,
+        -0.25,
+        0.0
+      ],
+      "scale": [
+        24.0,
+        0.5,
+        21.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            -12.0,
+            -0.5,
+            -10.5
+          ],
+          "max": [
+            12.0,
+            0.0,
+            10.5
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Floor.mat",
+              "name": "M_Floor",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.139999956,
+                0.199999958,
+                0.24999997,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_0",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        0.5
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            0.3
+          ],
+          "max": [
+            0.03,
+            0.022,
+            0.7
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_1",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        1.95
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            1.75
+          ],
+          "max": [
+            0.03,
+            0.022,
+            2.15
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_2",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        3.4
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            3.2
+          ],
+          "max": [
+            0.03,
+            0.022,
+            3.60000014
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_3",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        4.85000038
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            4.65000057
+          ],
+          "max": [
+            0.03,
+            0.022,
+            5.05
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorGuide_4",
+      "active": false,
+      "position": [
+        0.0,
+        0.012,
+        6.3
+      ],
+      "scale": [
+        0.06,
+        0.02,
+        0.4
+      ],
+      "renderers": [
+        {
+          "min": [
+            -0.03,
+            0.00200000033,
+            6.10000038
+          ],
+          "max": [
+            0.03,
+            0.022,
+            6.5
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/Materials/M_Cyan.mat",
+              "name": "M_Cyan",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.159999967,
+                0.77,
+                0.76,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_Floor_NewBook_01.001",
+      "active": true,
+      "position": [
+        2.52945042,
+        0.0384993553,
+        4.07963
+      ],
+      "scale": [
+        1.0,
+        0.9999999,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.385571,
+            0.0384994969,
+            3.951863
+          ],
+          "max": [
+            2.67332983,
+            0.0624995232,
+            4.207397
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_teal.mat",
+              "name": "CHILD_Box_teal",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.372549,
+                0.572549045,
+                0.5960784,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Art_Paper.mat",
+              "name": "CHILD_Art_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9098039,
+                0.8901961,
+                0.807843149,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_Floor_NewBook_02.001",
+      "active": true,
+      "position": [
+        2.29445028,
+        0.0154995918,
+        3.7596302
+      ],
+      "scale": [
+        0.9999997,
+        0.9999997,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.147758,
+            0.0154995369,
+            3.631189
+          ],
+          "max": [
+            2.44114256,
+            0.0414995663,
+            3.8880713
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Block_Blue.mat",
+              "name": "CHILD_Block_Blue",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.392156839,
+                0.498039126,
+                0.6431373,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Art_Paper.mat",
+              "name": "CHILD_Art_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9098039,
+                0.8901961,
+                0.807843149,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_Floor_NewBook_03.001",
+      "active": true,
+      "position": [
+        3.73445034,
+        0.0154995918,
+        4.00962973
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.57359982,
+            0.0154995043,
+            3.868035
+          ],
+          "max": [
+            3.89530087,
+            0.04049954,
+            4.151224
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_sage.mat",
+              "name": "CHILD_Box_sage",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.6,
+                0.6509804,
+                0.545098,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Art_Paper.mat",
+              "name": "CHILD_Art_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9098039,
+                0.8901961,
+                0.807843149,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_Floor_NewBook_04.001",
+      "active": true,
+      "position": [
+        3.7364502,
+        0.0409994125,
+        4.00763
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.59586787,
+            0.0409995057,
+            3.88576722
+          ],
+          "max": [
+            3.87703252,
+            0.06299953,
+            4.12949276
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_coral.mat",
+              "name": "CHILD_Box_coral",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.745098054,
+                0.470588148,
+                0.3960784,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Art_Paper.mat",
+              "name": "CHILD_Art_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9098039,
+                0.8901961,
+                0.807843149,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_01.001",
+      "active": true,
+      "position": [
+        2.53445029,
+        0.0159993172,
+        4.07963
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.36576533,
+            0.0159994923,
+            3.926996
+          ],
+          "max": [
+            2.70313525,
+            0.03799953,
+            4.23226357
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_coral.mat",
+              "name": "CHILD_Box_coral",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.745098054,
+                0.470588148,
+                0.3960784,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Art_Paper.mat",
+              "name": "CHILD_Art_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9098039,
+                0.8901961,
+                0.807843149,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_02.001",
+      "active": true,
+      "position": [
+        2.65445042,
+        0.0159995556,
+        3.63963
+      ],
+      "scale": [
+        1.0,
+        0.999999762,
+        0.9999998
+      ],
+      "renderers": [
+        {
+          "min": [
+            2.47977924,
+            0.0159995444,
+            3.47762918
+          ],
+          "max": [
+            2.82912159,
+            0.03799958,
+            3.801631
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Textile_Mustard.mat",
+              "name": "CHILD_Textile_Mustard",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.827451,
+                0.6392157,
+                0.2980392,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Art_Paper.mat",
+              "name": "CHILD_Art_Paper",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9098039,
+                0.8901961,
+                0.807843149,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.10115886,
+            0.01599954,
+            3.529268
+          ],
+          "max": [
+            3.48774171,
+            0.0483995751,
+            3.849992
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_coral.mat",
+              "name": "CHILD_Box_coral",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.745098054,
+                0.470588148,
+                0.3960784,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_label.mat",
+              "name": "CHILD_Box_label",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.9137255,
+                0.894117653,
+                0.8235294,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_-1_00.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.20974088,
+            0.0351951979,
+            3.75216675
+          ],
+          "max": [
+            3.287309,
+            0.0486795343,
+            3.79098558
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_teal.mat",
+              "name": "CHILD_Box_teal",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.372549,
+                0.572549045,
+                0.5960784,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_-1_01.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.185821,
+            0.03348164,
+            3.73850513
+          ],
+          "max": [
+            3.28064585,
+            0.0486795343,
+            3.78574061
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_-1_02.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.17915773,
+            0.0334816426,
+            3.7248435
+          ],
+          "max": [
+            3.27398252,
+            0.0486795679,
+            3.772079
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_-1_03.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.18975115,
+            0.03519522,
+            3.71118188
+          ],
+          "max": [
+            3.2673192,
+            0.04867957,
+            3.75000072
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_-1_04.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.16583133,
+            0.0334816463,
+            3.69752026
+          ],
+          "max": [
+            3.260656,
+            0.04867957,
+            3.74475574
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_-1_05.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.159168,
+            0.0334816463,
+            3.68385839
+          ],
+          "max": [
+            3.2539928,
+            0.04867957,
+            3.731094
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_-1_06.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.16976142,
+            0.03519521,
+            3.67019677
+          ],
+          "max": [
+            3.24732947,
+            0.04867956,
+            3.70901561
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_1_00.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.3485148,
+            0.0351952054,
+            3.68448234
+          ],
+          "max": [
+            3.42608285,
+            0.04867954,
+            3.72330117
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_teal.mat",
+              "name": "CHILD_Box_teal",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.372549,
+                0.572549045,
+                0.5960784,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_1_01.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.34185171,
+            0.0334816463,
+            3.662404
+          ],
+          "max": [
+            3.4366765,
+            0.0486795567,
+            3.70963955
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_1_02.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.33518839,
+            0.03348165,
+            3.6487422
+          ],
+          "max": [
+            3.43001318,
+            0.04867956,
+            3.69597769
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_1_03.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.328525,
+            0.0351952128,
+            3.64349723
+          ],
+          "max": [
+            3.40609312,
+            0.04867955,
+            3.682316
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_1_04.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.321862,
+            0.0334816538,
+            3.621419
+          ],
+          "max": [
+            3.41668677,
+            0.0486795641,
+            3.66865444
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_1_05.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.31519866,
+            0.0334816538,
+            3.60775733
+          ],
+          "max": [
+            3.41002345,
+            0.0486795641,
+            3.65499282
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Child_FloorBook_03_Open.001/Child_FloorBook_Print_1_06.001",
+      "active": true,
+      "position": [
+        3.29445028,
+        0.0159995556,
+        3.68963051
+      ],
+      "scale": [
+        1.0,
+        0.99999994,
+        0.99999994
+      ],
+      "renderers": [
+        {
+          "min": [
+            3.30853534,
+            0.0351952165,
+            3.60251236
+          ],
+          "max": [
+            3.38610339,
+            0.0486795679,
+            3.6413312
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Box_ink.mat",
+              "name": "CHILD_Box_ink",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.239215642,
+                0.352941155,
+                0.376470566,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Floor_Fascia.001",
+      "active": true,
+      "position": [
+        0.0,
+        -0.179249987,
+        -1.49011612E-08
+      ],
+      "scale": [
+        1.05,
+        1.04999971,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.20274973,
+            -0.242250741,
+            -6.368249
+          ],
+          "max": [
+            5.20274973,
+            -0.116249241,
+            6.368249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_Edge.mat",
+              "name": "CHILD_Redwood_Edge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.3490196,
+                0.188235253,
+                0.149019569,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Floor_OakPlanks.001",
+      "active": true,
+      "position": [
+        0.0,
+        -0.000749998668,
+        -1.16415322E-10
+      ],
+      "scale": [
+        1.05,
+        1.04999971,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -4.9045496,
+            -0.0480007231,
+            -6.112049
+          ],
+          "max": [
+            4.9045496,
+            0.0150007308,
+            6.112049
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_03.mat",
+              "name": "CHILD_Redwood_03",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.450980365,
+                0.223529369,
+                0.184313685,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_02.mat",
+              "name": "CHILD_Redwood_02",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.5019608,
+                0.262745082,
+                0.203921527,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_04.mat",
+              "name": "CHILD_Redwood_04",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.521568537,
+                0.278431326,
+                0.2156862,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_01.mat",
+              "name": "CHILD_Redwood_01",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.470588148,
+                0.2313725,
+                0.188235253,
+                1.0
+              ]
+            },
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_00.mat",
+              "name": "CHILD_Redwood_00",
+              "shader": "MirrorOfLife/Childhood Redwood",
+              "color": [
+                0.443137228,
+                0.2196078,
+                0.184313685,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodRoom_Model/StaticRoom/AssetRoot/Floor_Substrate.001",
+      "active": true,
+      "position": [
+        0.0,
+        -0.14774999,
+        -1.49011612E-08
+      ],
+      "scale": [
+        1.05,
+        1.04999971,
+        1.04999971
+      ],
+      "renderers": [
+        {
+          "min": [
+            -5.18175,
+            -0.29475072,
+            -6.347249
+          ],
+          "max": [
+            5.18175,
+            -0.0007492602,
+            6.347249
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodRoom/Materials/CHILD_Redwood_Edge.mat",
+              "name": "CHILD_Redwood_Edge",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.3490196,
+                0.188235253,
+                0.149019569,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_DaylightLighting/SunBounce_FloorToCeiling",
+      "active": true,
+      "position": [
+        -0.1,
+        0.55,
+        0.25
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/_ChildhoodAdditions/ViolinCase/ViolinCase/AssetRoot/Child_ViolinCase_Root.001/Child_ViolinCase_BaseFloor.001",
+      "active": true,
+      "position": [
+        1.95,
+        0.015,
+        -5.66125
+      ],
+      "scale": [
+        1.0,
+        0.9999999,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.53000009,
+            0.0189999789,
+            -5.82125
+          ],
+          "max": [
+            2.37000012,
+            0.0300000161,
+            -5.50125027
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodAdditions/Materials/CHADD_ViolinCase_Navy.mat",
+              "name": "CHADD_ViolinCase_Navy",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.164999962,
+                0.214999974,
+                0.244999945,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ChildhoodAdditions/ViolinCase/ViolinCase/AssetRoot/Child_ViolinCase_Root.001/Child_ViolinCase_FloorLining.001",
+      "active": true,
+      "position": [
+        1.95,
+        0.015,
+        -5.66125
+      ],
+      "scale": [
+        1.0,
+        0.9999999,
+        0.9999999
+      ],
+      "renderers": [
+        {
+          "min": [
+            1.54764009,
+            0.0299999826,
+            -5.80493
+          ],
+          "max": [
+            2.35236,
+            0.0350000151,
+            -5.51757
+          ],
+          "materials": [
+            {
+              "path": "Assets/_MirrorOfLife/Art/ChildhoodAdditions/Materials/CHADD_ViolinCase_Burgundy.mat",
+              "name": "CHADD_ViolinCase_Burgundy",
+              "shader": "Universal Render Pipeline/Lit",
+              "color": [
+                0.37499997,
+                0.124999978,
+                0.154999971,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "path": "_Room3D/AgeTitle",
+      "text": "CHILD / M1 SYSTEMS LAB",
+      "active": false,
+      "position": [
+        -1.9,
+        4.85,
+        8.28
+      ]
+    },
+    {
+      "path": "_Room3D/DeskLabel",
+      "text": "BUILDING BLOCKS\nE PICK UP > CLICK PLACE",
+      "active": false,
+      "position": [
+        -8.0,
+        2.65,
+        4.55
+      ]
+    },
+    {
+      "path": "_Room3D/StateLabel",
+      "text": "LEVEL 01 / SUPPLY TABLE",
+      "active": false,
+      "position": [
+        4.5,
+        2.65,
+        4.55
+      ]
+    },
+    {
+      "path": "_Room3D/FloorMirror/MirrorLabel",
+      "text": "01 / MIRROR  [ E ]",
+      "active": false,
+      "position": [
+        -2.4,
+        4.4,
+        -0.12
+      ]
+    },
+    {
+      "path": "_Room3D/Level01Items/BubbleWandStand/PickupLabel",
+      "text": "BUBBLE WAND",
+      "active": false,
+      "position": [
+        1.3,
+        1.8,
+        0.1
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Child/StageLabel",
+      "text": "CHILD  /  FOUNDATION TEST",
+      "active": false,
+      "position": [
+        2.0,
+        5.4,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Child/BridgeHint",
+      "text": "GAP\nCARRY BLOCK TO MIRROR\nALIGN PROJECTION > ENTER",
+      "active": false,
+      "position": [
+        8.1,
+        2.4,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Child/SlopeHint",
+      "text": "SLOPE TEST",
+      "active": false,
+      "position": [
+        18.0,
+        4.5,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Child/NextLabel",
+      "text": "GROWTH",
+      "active": false,
+      "position": [
+        28.4,
+        4.3,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Student/StageLabel",
+      "text": "STUDENT  /  FOUNDATION TEST",
+      "active": false,
+      "position": [
+        38.0,
+        5.4,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Student/BridgeHint",
+      "text": "GAP\nCARRY BLOCK TO MIRROR\nALIGN PROJECTION > ENTER",
+      "active": false,
+      "position": [
+        44.1,
+        2.4,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Student/SlopeHint",
+      "text": "SLOPE TEST",
+      "active": false,
+      "position": [
+        54.0,
+        4.5,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Student/NextLabel",
+      "text": "GROWTH",
+      "active": false,
+      "position": [
+        64.4,
+        4.3,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Adult/StageLabel",
+      "text": "ADULT  /  FOUNDATION TEST",
+      "active": false,
+      "position": [
+        74.0,
+        5.4,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Adult/BridgeHint",
+      "text": "GAP\nCARRY BLOCK TO MIRROR\nALIGN PROJECTION > ENTER",
+      "active": false,
+      "position": [
+        80.1,
+        2.4,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Adult/SlopeHint",
+      "text": "SLOPE TEST",
+      "active": false,
+      "position": [
+        90.0,
+        4.5,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Adult/NextLabel",
+      "text": "GROWTH",
+      "active": false,
+      "position": [
+        100.4,
+        4.3,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Elder/StageLabel",
+      "text": "ELDER  /  FOUNDATION TEST",
+      "active": false,
+      "position": [
+        110.0,
+        5.4,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Elder/BridgeHint",
+      "text": "GAP\nCARRY BLOCK TO MIRROR\nALIGN PROJECTION > ENTER",
+      "active": false,
+      "position": [
+        116.1,
+        2.4,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Elder/SlopeHint",
+      "text": "ELDER: USE CANE FIRST",
+      "active": false,
+      "position": [
+        126.0,
+        4.5,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_LegacyAcceptance/Stage_Elder/NextLabel",
+      "text": "M1 COMPLETE",
+      "active": false,
+      "position": [
+        136.4,
+        4.3,
+        41.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level01_Child/Section_01/Route01_Title",
+      "text": "THE COURTYARD",
+      "active": true,
+      "position": [
+        181.0,
+        5.3,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level01_Child/Section_01/BuildHint",
+      "text": "1 UNIT BLOCKS / 1 UNIT SLOTS\nTAB > ROOM > E PICK UP\nCLICK > WASD / Q Z > CLICK",
+      "active": true,
+      "position": [
+        181.0,
+        4.6,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level01_Child/Section_02/Route02_Title",
+      "text": "CLOUD GARDEN",
+      "active": true,
+      "position": [
+        236.7,
+        5.7,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level01_Child/Section_02/BubbleHint",
+      "text": "F / BUBBLE AROUND JAY\nA / D STEER\n3 SECOND TIMER",
+      "active": true,
+      "position": [
+        243.6,
+        4.4,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level01_Child/Section_02/SchoolHint",
+      "text": "E / HAND IN WAND",
+      "active": true,
+      "position": [
+        287.5,
+        5.3,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Lettering_CORNER CAFE",
+      "text": "CORNER CAFE",
+      "active": true,
+      "position": [
+        206.5,
+        3.27,
+        43.89
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Lettering_BOOKS & TOYS",
+      "text": "BOOKS & TOYS",
+      "active": true,
+      "position": [
+        226.0,
+        2.47,
+        45.89
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Lettering_LITTLE OAK SCHOOL",
+      "text": "LITTLE OAK SCHOOL",
+      "active": false,
+      "position": [
+        280.0,
+        5.9,
+        44.89
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Lettering_GATE A",
+      "text": "GATE A",
+      "active": true,
+      "position": [
+        219.0,
+        5.32,
+        39.01
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Switch_Off_0",
+      "text": "E / A",
+      "active": true,
+      "position": [
+        217.0,
+        1.44,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Switch_On_0",
+      "text": "OPEN",
+      "active": false,
+      "position": [
+        217.0,
+        1.44,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Lettering_GATE B",
+      "text": "GATE B",
+      "active": true,
+      "position": [
+        244.0,
+        3.32,
+        39.01
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Switch_Off_1",
+      "text": "E / B",
+      "active": true,
+      "position": [
+        238.0,
+        3.65,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Switch_On_1",
+      "text": "OPEN",
+      "active": false,
+      "position": [
+        238.0,
+        3.65,
+        38.8
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Lettering_01 / LITTLE OAK",
+      "text": "01 / LITTLE OAK",
+      "active": true,
+      "position": [
+        183.5,
+        6.0,
+        38.96
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Build_Guidance",
+      "text": "1 UNIT BLOCKS / 1 UNIT SLOTS\nTAB > ROOM > E PICK UP\nCLICK > WASD / Q Z > CLICK",
+      "active": true,
+      "position": [
+        183.5,
+        5.1,
+        38.9
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Bubble_Guidance",
+      "text": "F / BUBBLE\nA / D STEER / 3 SECONDS",
+      "active": true,
+      "position": [
+        247.8,
+        5.7,
+        38.9
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/Lettering_E / HAND IN WAND",
+      "text": "E / HAND IN WAND",
+      "active": true,
+      "position": [
+        288.8,
+        5.8,
+        38.86
+      ]
+    },
+    {
+      "path": "_MirrorWorld/_ChildTown_Level01/_SunnyPass/Lettering_TOWN MARKET",
+      "text": "TOWN MARKET",
+      "active": true,
+      "position": [
+        233.1,
+        2.49,
+        44.78
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "path": "_Room3D/_DaylightLighting/Sunlight_ThroughWestWindow",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -31.3267479,
+        13.0455,
+        16.87875
+      ],
+      "rotation": [
+        20.5891628,
+        116.565063,
+        2.73608543E-06
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.68,
+        1.0
+      ],
+      "intensity": 6300.0,
+      "range": 62.9999962,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_DaylightLighting/WarmBounce_WindowSide",
+      "type": "Point",
+      "active": true,
+      "position": [
+        -2.9,
+        2.75,
+        3.2
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        0.92,
+        0.96,
+        1.0,
+        1.0
+      ],
+      "intensity": 1.15,
+      "range": 11.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_DaylightLighting/WarmBounce_DoorSide",
+      "type": "Point",
+      "active": true,
+      "position": [
+        0.8,
+        2.9,
+        -2.4
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.9,
+        0.73,
+        1.0
+      ],
+      "intensity": 1.15,
+      "range": 11.0,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_DaylightLighting/Fill_AwardsAndCertificates",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -2.39999986,
+        2.9135,
+        -4.05515
+      ],
+      "rotation": [
+        39.2697754,
+        180.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.96,
+        0.88,
+        1.0
+      ],
+      "intensity": 1.6,
+      "range": 3.96,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_DaylightLighting/Fill_ViolinCase",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        1.65,
+        1.1,
+        -4.94125
+      ],
+      "rotation": [
+        50.21391,
+        158.1986,
+        -1.33418143E-06
+      ],
+      "color": [
+        1.0,
+        0.96,
+        0.88,
+        1.0
+      ],
+      "intensity": 0.7,
+      "range": 2.4,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_DaylightLighting/Fill_StudyDesk",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        2.71375012,
+        2.35,
+        4.54125
+      ],
+      "rotation": [
+        56.9512,
+        57.99461,
+        -6.26216843E-06
+      ],
+      "color": [
+        1.0,
+        0.96,
+        0.88,
+        1.0
+      ],
+      "intensity": 0.85,
+      "range": 3.1,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_DaylightLighting/CeilingTube_Downlight",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        0.0,
+        4.593,
+        0.0
+      ],
+      "rotation": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        0.96,
+        0.88,
+        1.0
+      ],
+      "intensity": 0.65,
+      "range": 9.974999,
+      "mask": 1
+    },
+    {
+      "path": "_Room3D/_DaylightLighting/SunBounce_FloorToCeiling",
+      "type": "Spot",
+      "active": true,
+      "position": [
+        -0.1,
+        0.55,
+        0.25
+      ],
+      "rotation": [
+        295.357971,
+        35.7538872,
+        3.98706061E-06
+      ],
+      "color": [
+        1.0,
+        0.86,
+        0.64,
+        1.0
+      ],
+      "intensity": 6.0,
+      "range": 8.5,
+      "mask": 1
+    },
+    {
+      "path": "_Lighting/Key_Directional",
+      "type": "Directional",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        48.0000038,
+        328.0,
+        0.0
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 1.6,
+      "range": 10.0,
+      "mask": -1
+    }
+  ],
+  "sideRoot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "session": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.GameSession\",\"tuning\":{\"fileID\":11400000,\"guid\":\"e430fbc668e59c944a6be7b3776be36e\",\"type\":2},\"startingAge\":0,\"initialInventory\":[],\"input\":{\"instanceID\":0},\"side\":{\"instanceID\":0},\"room\":{\"instanceID\":0},\"sideCamera\":{\"instanceID\":0},\"roomCamera\":{\"instanceID\":0},\"mirrorCamera\":{\"instanceID\":0},\"checkpoints\":{\"instanceID\":0},\"presentation\":{\"instanceID\":0},\"transition\":{\"instanceID\":0},\"projection\":{\"instanceID\":0},\"bubbles\":{\"instanceID\":0},\"sideInteractor\":{\"instanceID\":0},\"studentConsole\":{\"instanceID\":0},\"suitcase\":{\"instanceID\":0},\"weights\":{\"instanceID\":0},\"adultMouse\":{\"instanceID\":0},\"adultSuitcase\":{\"instanceID\":0},\"elderBookReader\":{\"instanceID\":0}}}",
+  "textMeshCount": 40
+}

@@ -1,0 +1,57 @@
+{
+  "archive_pair": [
+    {"kind":"waitGround"},
+    {"kind":"roomWalk","x":0,"z":0},
+    {"kind":"roomWalk","x":0,"z":-3.5},
+    {"kind":"roomWalk","x":1.6,"z":-3.6},
+    {"kind":"roomInteract","target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion"},
+    {"kind":"wait","seconds":1.1},
+    {"kind":"assertFurniture","targets":[{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion","open":true},{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion","open":true}]},
+    {"kind":"capture","name":"Archive_BothOpen"},
+    {"kind":"roomInteract","target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion"},
+    {"kind":"wait","seconds":1.1},
+    {"kind":"assertFurniture","targets":[{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion","open":false},{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion","open":false}]}
+  ],
+  "desk_pickups": [
+    {"kind":"roomWalk","x":0,"z":-3.5},
+    {"kind":"roomWalk","x":0,"z":0},
+    {"kind":"roomWalk","x":1.3,"z":2.3},
+    {"kind":"roomWalk","x":1.3,"z":3.3},
+    {"kind":"roomInteract","target":"_Room3D/AdultSupplies/MousePickup","expectedItem":"mouse"},
+    {"kind":"assertPickup","target":"_Room3D/AdultSupplies/MousePickup","item":"mouse"},
+    {"kind":"roomWalk","x":2.0,"z":2.65},
+    {"kind":"roomInteract","target":"_Room3D/AdultSupplies/WorkDocuments","expectedItem":"work_documents"},
+    {"kind":"assertPickup","target":"_Room3D/AdultSupplies/WorkDocuments","item":"work_documents"},
+    {"kind":"capture","name":"MouseAndDocuments_Collected"}
+  ],
+  "desk_drawers": [
+    {"kind":"roomWalk","x":4.1,"z":1.85},
+    {"kind":"roomInteract","target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion"},
+    {"kind":"wait","seconds":1.1},
+    {"kind":"assertFurniture","targets":[{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion","open":true},{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion","open":false}]},
+    {"kind":"capture","name":"LowerDrawer_Open"},
+    {"kind":"roomInteract","target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion"},
+    {"kind":"wait","seconds":1.1},
+    {"kind":"assertFurniture","targets":[{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion","open":false},{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion","open":false}]},
+    {"kind":"roomInteract","target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion"},
+    {"kind":"wait","seconds":1.1},
+    {"kind":"assertFurniture","targets":[{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion","open":false},{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion","open":true}]},
+    {"kind":"capture","name":"UpperDrawer_Open"},
+    {"kind":"roomInteract","target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion"},
+    {"kind":"wait","seconds":1.1},
+    {"kind":"assertFurniture","targets":[{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion","open":false},{"target":"_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion","open":false}]}
+  ],
+  "suitcase_and_mirror": [
+    {"kind":"roomWalk","x":3.25,"z":2.3},
+    {"kind":"roomInteract","target":"_Room3D/StudentSupplies/SuitcasePickup","expectedItem":"suitcase"},
+    {"kind":"assertPickup","target":"_Room3D/StudentSupplies/SuitcasePickup","item":"suitcase"},
+    {"kind":"roomWalk","x":2.5,"z":0},
+    {"kind":"roomInteract","target":"_Room3D/FloorMirror/Enter the mirror"},
+    {"kind":"waitMode","mode":"Side"},
+    {"kind":"capture","name":"Mirror_Entered"},
+    {"kind":"press","key":"Tab"},
+    {"kind":"waitMode","mode":"Room"},
+    {"kind":"waitGround"},
+    {"kind":"capture","name":"Mirror_Returned"}
+  ]
+}

@@ -65,3 +65,10 @@ MirrorOfLife_RoomTemplate.blend
 已保存并重新打开验证，不重复渲染。
 当前复核记录：../../../Documentation/Verification/ChildhoodBedLength370_20261021/Template_BedLength.json
 重新打开核验：../../../Documentation/Verification/ChildhoodBedLength370_20261021/Template_BedLength_Reopen.json
+
+2026-10-29：基础 template 补齐窗帘。
+沿用儿童/学生/老年房现有暖白褶皱布帘、浅青绑带和木杆，新增1父节点及5网格；窗中央保持开放。
+现有建筑、床、书桌、镜面及材质参数保持不变。以后从此 template 创建的房间默认包含窗帘。
+修改前完整副本：../Curtains_20261029/Before/MirrorOfLife_RoomTemplate_BeforeCurtains.blend。
+独立完成版副本：../Curtains_20261029/MirrorOfLife_RoomTemplate_Curtains.blend。
+检查和保存记录：../Curtains_20261029/Apply_QA.json、Template_Promotion.json。

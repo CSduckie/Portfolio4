@@ -1,0 +1,39 @@
+var doc="Documentation/Verification/AdultOfficeRevision_20261028";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity"||scene.isDirty||UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling||UnityEditor.EditorApplication.isUpdating)throw new System.InvalidOperationException("Require clean formal Level03 in settled Edit Mode.");
+if(System.IO.File.Exists(doc+"/Protected_Before.json"))throw new System.InvalidOperationException("Baseline exists; do not overwrite.");
+System.IO.Directory.CreateDirectory(doc+"/Backup");
+System.IO.File.Copy(scene.path,doc+"/Backup/Level03.unity");
+var pf="Assets/_MirrorOfLife/Prefabs/Rooms/Adult/PF_AdultRoom_Static.prefab";
+System.IO.File.Copy(pf,doc+"/Backup/PF_AdultRoom_Static.prefab");
+System.Func<UnityEngine.Transform,string> path=t=>{var p=t.name;for(var a=t.parent;a!=null;a=a.parent)p=a.name+"/"+p;return p;};
+System.Func<UnityEngine.Object,string> stable=o=>{if(o==null)return "null";if(UnityEditor.EditorUtility.IsPersistent(o)){string g;long id;UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out g,out id);return "asset:"+g+":"+id;}return UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(o).ToString();};
+var rootAllow=new System.Collections.Generic.HashSet<string>{"_Room3D/AdultSupplies/MousePickup","_Room3D/AdultSupplies/WorkDocuments","_Room3D/BookProjector_Climb","_Room3D/BookProjector_Islands"};
+var books=new System.Collections.Generic.HashSet<string>{"_Room3D/BookProjector_Climb/Book","_Room3D/BookProjector_Islands/Book"};
+var snapshot=new Newtonsoft.Json.Linq.JObject();int glasses=0;
+foreach(var rt in scene.GetRootGameObjects())foreach(var t in rt.GetComponentsInChildren<UnityEngine.Transform>(true)){
+ var p=path(t);if(p.StartsWith("_Room3D/_AdultRoom_Model/StaticRoom/Model",System.StringComparison.Ordinal))continue;
+ var all=new System.Collections.Generic.List<UnityEngine.Object>{t.gameObject};all.AddRange(t.GetComponents<UnityEngine.Component>());
+ foreach(var value in all){if(value==null)throw new System.Exception("Existing missing script at "+p);
+  var raw=Newtonsoft.Json.Linq.JObject.Parse(UnityEditor.EditorJsonUtility.ToJson(value));var body=raw[value is UnityEngine.MonoBehaviour?"MonoBehaviour":value.GetType().Name] as Newtonsoft.Json.Linq.JObject??raw;
+  var allowed=new System.Collections.Generic.HashSet<string>();
+  if(rootAllow.Contains(p)&&value is UnityEngine.Transform)allowed.Add("m_LocalPosition");
+  if(rootAllow.Contains(p)&&value is MirrorOfLife.LabInteractable)allowed.Add("homePosition");
+  if(books.Contains(p)&&value is UnityEngine.MeshFilter)allowed.Add("m_Mesh");
+  if(books.Contains(p)&&value is UnityEngine.Renderer)allowed.Add("m_Materials");
+  foreach(var a in allowed)body.Remove(a);
+  foreach(var j in System.Linq.Enumerable.ToArray(System.Linq.Enumerable.OfType<Newtonsoft.Json.Linq.JProperty>(raw.Descendants())))if(j.Name=="instanceID")j.Value=0;
+  var refs=new Newtonsoft.Json.Linq.JObject();var so=new UnityEditor.SerializedObject(value);var it=so.GetIterator();
+  while(it.Next(true))if(it.propertyType==UnityEditor.SerializedPropertyType.ObjectReference){bool skip=false;foreach(var a in allowed)if(it.propertyPath==a||it.propertyPath.StartsWith(a+".",System.StringComparison.Ordinal))skip=true;if(!skip)refs[it.propertyPath]=stable(it.objectReferenceValue);}
+  var id=stable(value);snapshot[id]=new Newtonsoft.Json.Linq.JObject{{"path",p},{"type",value.GetType().FullName},{"raw",raw},{"refs",refs}};
+  if(value.GetType().Name=="AdultBreakableGlass")glasses++;
+ }
+}
+if(glasses!=7)throw new System.Exception("Expected seven protected breakable glass components, got "+glasses);
+var files=new Newtonsoft.Json.Linq.JObject();
+foreach(var f in System.IO.Directory.GetFiles("Assets/_MirrorOfLife","*",System.IO.SearchOption.AllDirectories)){
+ var n=f.Replace('\\','/');if(n==scene.path||n==pf)continue;
+ using(var h=System.Security.Cryptography.SHA256.Create())files[n]=System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(f))).Replace("-","").ToLowerInvariant();
+}
+System.IO.File.WriteAllText(doc+"/Protected_Before.json",snapshot.ToString());System.IO.File.WriteAllText(doc+"/Files_Before.json",files.ToString());
+return "Baseline saved: "+snapshot.Count+" protected serialized entries, "+files.Count+" existing files, seven glass references. Scene remains clean.";

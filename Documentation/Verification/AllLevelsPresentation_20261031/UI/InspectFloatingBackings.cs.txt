@@ -1,0 +1,14 @@
+// Read-only candidate listing. Known decorative instruction cards only; no mutation.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var backings=new System.Collections.Generic.List<Renderer>();
+foreach(var root in scene.GetRootGameObjects())
+ foreach(var text in root.GetComponentsInChildren<TextMesh>(true))
+  MirrorOfLife.ContextualControlsHud.CollectFloatingLabelBackings(text,backings);
+return backings.ConvertAll(r=>{
+ string path=r.name;for(var p=r.transform.parent;p!=null;p=p.parent)path=p.name+"/"+path;
+ return new{path,enabled=r.enabled,active=r.gameObject.activeInHierarchy,
+  position=new[]{r.bounds.center.x,r.bounds.center.y,r.bounds.center.z},
+  size=new[]{r.bounds.size.x,r.bounds.size.y,r.bounds.size.z},
+  colliders=r.GetComponentsInChildren<Collider>(true).Length,
+  behaviours=r.GetComponentsInChildren<MonoBehaviour>(true).Length};
+});

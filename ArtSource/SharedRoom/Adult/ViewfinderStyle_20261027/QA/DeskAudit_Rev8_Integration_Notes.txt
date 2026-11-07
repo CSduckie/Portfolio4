@@ -1,0 +1,53 @@
+rev8 Viewfinder 美术精修：独立文件验收与 Unity 接入注意
+2026-10-27 / adult_desks / 文件只读审计，无 Blender、Unity 或 Assets 操作
+
+验收结果：PASS，32/32 项。
+权威报告：DeskAudit_Rev8_Export_QA.json（含 inputFilesStable=true 与 inputSHA256）。
+重现脚本：DeskAudit_Rev8_Export.py。
+UV 差异量化：DeskAudit_Rev8_SemanticAttributeDiff.json。
+
+交付实测
+- manifest 943 节点 / 913 mesh；实际 FBX 多一个 AssetRoot，共944模型节点。
+- 原942路径和所有原对象 localProperties/worldTRS、collider/defaultVisible 保持。
+- 五功能根、两笔记本、房间9.8175×12.2325×4.70925、镜面6.72×3.70及其坐标保持。
+- 8文件与rev7逐字节相同：4动件FBX、3道具FBX、Furniture_Animations.json。
+- 4独立动件 / 8动画，原clip名、0..15帧、.625秒、左右门配对及抽屉独立身份保持。
+- 62旧材质名全部保留，34旧项改色/粗糙度/金属度，5新增，共67项；39条配色均匹配Changes。
+- 所有913实际FBX renderer的slot数组与Renderer_MaterialSlots.json一致，逐面索引有效。
+- 原rev7源blend、冻结rev7完整包、NotebookPatch全部保持原文件hash。
+
+允许的几何/材料分配例外
+- 133个Changes.beveledObjects确实出现倒角导出几何变化，单槽语义不变；原包围盒全部保持在0.1mm内。
+- Bed_Main顶点/三角拓扑/UV/法线不变；五槽为：
+  0 MOL_WarmOak
+  1 ADULT_VF_QuiltLinen
+  2 ADULT_VF_QuiltSage
+  3 ADULT_VF_PillowLinen
+  4 ADULT_VF_QuiltBinding
+  唯一112顶点duvet岛中原slot0的9原面，导出后对应18三角面，精确改到slot4；无其他面索引改变。
+- 唯一新增 Adult_VF_WorkDeskPad：无Collider，底面Y=.975与办公桌顶面贴合，水平范围在桌面内。
+- 其余778原mesh无几何/槽分配变化，其中728连属性数组都逐字节一致；50存在UV序列化差异。
+
+50项UV差异的明确界限
+不是扩大倒角白名单，也不是放过拓扑改变。
+50项顶点最大误差0、三角索引与面材质索引完全相同，Normals/Smoothing完全相同。
+只有UV direct表/indices重排及float32末位误差；按IndexToDirect展开到三角角点，最大误差
+5.960464477539063e-08，验收容差1e-7，仅应用于UV；不对顶点、法线、材质索引放宽。
+代表 Cornice_East / Cornice_North 均24顶点、44三角、132角点，UV误差如上。
+
+Unity增量接入
+1. 本轮必须更新static模型和床renderer的完整5槽；只更新旧4槽材质会丢失被褥分区。
+2. 以Renderer_MaterialSlots逐renderer顺序映射，不可把按字母排序的67项调色板当slot数组。
+3. 新Materials.json是本轮配色权威。复制保留的动件/道具FBX内部可能仍带旧颜色，但其材料名不变；
+   为这些renderer按名称更新同一套Adult专用材质，保留原FBX/clip GUID与Animation身份。
+4. 保留NotebookPatch两个normalized mesh、原Book localTRS、六槽语义、renderless Cube proxy；
+   房间与NotebookPatch共7个材料名，旧patch材料不得覆盖新版房间配色。
+5. Materials必须限定中年场景专用资产，避免同名MOL材质影响Level01/02/04及正式template。
+6. 原镜面功能surface/反射材质不在static；不以MOL_Mirror_Preview替换真实镜面。
+7. 当前Window_Glass、Lamp、Screen记录完全没改；保留玻璃透明、灯/屏发光语义。
+8. 不重跑旧AdultRoomModelIntegration整套入口：其旧57材质/90collider断言和Book单槽赋值已过时。
+9. 保留当前房间、床、白桌、两书的rev7最终位置，不再应用rev4→5坐标迁移或rev6床桌互换。
+10. 保留2D、功能根/碰撞体/运行时代码、摄像机参数及共享全局灯光；本审计没有验证live Unity显示。
+
+后续仅需协调人在Unity检查新的床5槽、deskpad显示、67项局部材质、动画仍可交互和室内光照。
+渲染美感属于主线程预览审阅；本报告确认的是导出范围、几何/材质映射与功能结构的保持。

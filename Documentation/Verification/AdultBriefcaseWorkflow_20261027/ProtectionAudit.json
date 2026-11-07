@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "errors": [],
+  "scope": "Offline scene/component/asset protection; not a replacement for Play input verification.",
+  "baseline": {
+    "path": "Before/Core_Baseline.json",
+    "sha256": "7bbafa086905526c587b7cff45d9279bb735d5900ad54404e54404b0e4d76e09",
+    "records": 12896,
+    "sceneSha256": "15c84a3cc9516085759ead04f4140e8617897de01055138eacbaad7672b3b8b7"
+  },
+  "final": {
+    "path": "E:\\Portfolio4\\Documentation\\Verification\\AdultBriefcaseWorkflow_20261027\\Core_Saved.json",
+    "sha256": "47e37bee9b0759714a92e0ef8dcc8bc297a461bb0f7e45379dc2aba9df5b9a55",
+    "records": 12968,
+    "sceneSha256": "bad537319330cb5391f0d21fe71a384d5bf0a2abad6e833631edac1bb75ee099",
+    "dirty": false
+  },
+  "receiptSha256": "be9f68361aede0bec81a6b2c99b6e6abb5363caf79141b614db61eeffe172dc5",
+  "originalRecordsStrictlyComparedOutsideVisualReplacement": 12884,
+  "originalVisualRecordsReplaced": 12,
+  "newVisualRecordsComparedToReceipt": 84,
+  "approvedChangedOriginalRecords": [
+    "_Systems::MirrorOfLife.AdultSuitcaseController[0]",
+    "_Room3D/StudentSupplies/SuitcasePickup::MirrorOfLife.LabInteractable[0]",
+    "_Room3D/StudentSupplies/SuitcasePickup::MirrorOfLife.AdultSuitcasePickup[0]",
+    "_Room3D/AdultSupplies/MousePickup/AdultVisual/Model/AssetRoot/Adult_Mouse_PalmShell.001::UnityEngine.MeshRenderer[0]",
+    "_Room3D/AdultSupplies/WorkDocuments::MirrorOfLife.LabInteractable[0]",
+    "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory::UnityEngine.Transform[0]",
+    "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/BlueShell::UnityEngine.MeshFilter[0]",
+    "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/BlueShell::UnityEngine.MeshRenderer[0]",
+    "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/Handle::UnityEngine.MeshFilter[0]",
+    "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/Handle::UnityEngine.MeshRenderer[0]"
+  ],
+  "allRemainingOriginalRecordsUnchanged": true,
+  "protectedOriginalFiles": 1666,
+  "exactApprovedFileChanges": [
+    "Assets/_MirrorOfLife/Art/AdultRoom/Models/Pickup_mouse.fbx",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Interaction/RoomInteractor.cs",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Items/AdultSuitcaseController.cs",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Items/AdultSuitcasePickup.cs",
+    "Assets/_MirrorOfLife/Scripts/Runtime/Presentation/InventoryHud.cs"
+  ],
+  "newDependencyFiles": 32,
+  "cancelSearchRadius": 1.5,
+  "protectedBooksProjectionAndSettings": true,
+  "notes": [
+    "All original gameplay/colliders/TRS/IDs except the two exact parent child lists are compared without numerical tolerance.",
+    "Only the replaced 3D visual subtree may change existing IDs; new trees match actual integration receipt raw fields and references.",
+    "Mouse geometry evidence is the exact source/imported FBX SHA; this offline snapshot does not resample vertices.",
+    "The 19 authored terrain edits and known MouseStair issue are preserved; no terrain/slot correction is allowed here.",
+    "Tests are reported separately; their evolving fixture source is not used as an allowance for scene differences."
+  ]
+}

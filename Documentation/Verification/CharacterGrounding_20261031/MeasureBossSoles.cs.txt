@@ -1,0 +1,3 @@
+var b=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.AdultBossInteraction>();var v=b.smokingVisual;float minY=float.PositiveInfinity;
+foreach(var skin in v.animator.GetComponentsInChildren<SkinnedMeshRenderer>()){var mesh=new Mesh();skin.BakeMesh(mesh);foreach(var p in mesh.vertices)minY=Mathf.Min(minY,skin.transform.TransformPoint(p).y);UnityEngine.Object.DestroyImmediate(mesh);}
+var result=new{rootY=b.transform.position.y,sole=minY,visualLocalY=v.visualRoot.localPosition.y,delta=minY-b.transform.position.y};return result;

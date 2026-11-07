@@ -1,0 +1,12 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var session = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var room = UnityEngine.GameObject.Find("_Room3D");
+return new {
+    scene = scene.path, dirty = scene.isDirty,
+    roomPosition = room.transform.position.ToString(), roomScale = room.transform.lossyScale.ToString(),
+    cameras = UnityEngine.Object.FindObjectsByType<UnityEngine.Camera>(UnityEngine.FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Select(c => new {name=c.name, mask=c.cullingMask, position=c.transform.position.ToString(), active=c.enabled}).ToArray(),
+    bounds = room.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.name.Contains("Ceiling") || r.name.Contains("Window") || r.name.Contains("Floor")).Select(r=>new {name=r.name, center=r.bounds.center.ToString(),size=r.bounds.size.ToString()}).Take(30).ToArray(),
+    dustTexture = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>("Assets/Synty/PolygonGeneric/Textures/FX/Generic_Circle_01.png") != null,
+    shader = UnityEngine.Shader.Find("Universal Render Pipeline/Particles/Unlit") != null,
+    layer9 = UnityEngine.LayerMask.LayerToName(9)
+};

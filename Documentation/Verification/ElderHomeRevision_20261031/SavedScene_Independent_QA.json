@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "checks": {
+    "all901OriginalYAMLBlocksRemain": true,
+    "noOriginalClassOrHeaderChanged": true,
+    "onlyExplicitlyAllowedOldFieldsChanged": true,
+    "noUnexplainedFormattingOnlyChanges": true,
+    "allOriginalGameObjectBlocksIdentical": true,
+    "allOriginalMonoBehaviourBlocksIdentical": true,
+    "all481Original2DBlocksByteIdentical": true,
+    "mirrorRootAndSurfaceBlocksByteIdentical": true,
+    "mirrorWidth6_72Height3_70": true,
+    "allFourFunctionalRootAndBodyTransformsIdentical": true,
+    "oldModelOnlyRenamedAndDisabled": true,
+    "roomChildrenOnlyAppendNewModel": true,
+    "onlyTwoExpectedNewPrefabBlocks": true,
+    "newPrefabUnderOriginalRoomRoot": true,
+    "newStrippedTransformReferencesNewInstance": true,
+    "oldCaneColliderIdentityAndOtherFieldsRemain": true,
+    "noUnreviewedSerializedDefaultsAdded": true
+  },
+  "scope": "Read-only comparison of saved scene YAML. Only this receipt is written. No live Unity/Blender access; no Assets changes. This does not test runtime gameplay or compare external prefab contents.",
+  "beforeFile": "E:\\Portfolio4\\Documentation\\Verification\\ElderHomeRevision_20261031\\Backup\\Level04_BeforeHomeRevision.unity.txt",
+  "afterFile": "E:\\Portfolio4\\Assets\\_MirrorOfLife\\Scenes\\Prototype\\Level04.unity",
+  "beforeSHA256": "9ea82e13c07b80f725d9e3c8066d7f1392dedaa8256a642ce4b1aa49677568be",
+  "afterSHA256": "1ce1d8082bd2e99aaa27e120e3bd9af94a552d3102af2d3c8fbecb5484ece6c7",
+  "originalBlockCount": 901,
+  "currentBlockCount": 903,
+  "missingOldIDs": [],
+  "addedIDs": [
+    558508067,
+    558508068
+  ],
+  "changedOldIDs": [
+    64956647,
+    64956648,
+    572444254,
+    1045841294,
+    1071285649
+  ],
+  "allowedChanges": [
+    {
+      "id": 64956647,
+      "class": 23,
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport/Body",
+      "field": "m_Materials",
+      "before": "\n  - {fileID: 2100000, guid: 4123bf3edaf20f04c988697336e406c5, type: 2}\n  - {fileID: 2100000, guid: 96bcee8acbd6674478cbc45595023a01, type: 2}\n  - {fileID: 2100000, guid: bd3be09af3acf2043a658b9fa950ca6a, type: 2}\n  - {fileID: 2100000, guid: 4016fff1ad7abc84aaf6a216542a785e, type: 2}\n  - {fileID: 2100000, guid: 6d4996bc34ecc01428f4b7b796f7c7aa, type: 2}",
+      "after": "\n  - {fileID: 2100000, guid: 52a3215aa59642543940c63bf570231c, type: 2}\n  - {fileID: 2100000, guid: 1a36611c5342286449843d9590aacfce, type: 2}\n  - {fileID: 2100000, guid: 4ab57f24035966945b9aea9ac4eb3a29, type: 2}\n  - {fileID: 2100000, guid: 3df69611d94063541a8e7dee7f27cd7f, type: 2}\n  - {fileID: 2100000, guid: 7bf9acffd98bf3d43b76623e37571dd4, type: 2}"
+    },
+    {
+      "id": 64956648,
+      "class": 33,
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport/Body",
+      "field": "m_Mesh",
+      "before": " {fileID: 4300000, guid: a9e7be25dc77c0f4197f173a02d1a35c, type: 2}",
+      "after": " {fileID: 4300000, guid: a46d49cbba467074a812ad06731bf7d6, type: 2}"
+    },
+    {
+      "id": 572444254,
+      "class": 65,
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "field": "m_Center",
+      "before": " {x: 0, y: 0, z: 0}",
+      "after": " {x: 0.0000002849847, y: 0.053860694, z: -0.12102465}"
+    },
+    {
+      "id": 572444254,
+      "class": 65,
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "field": "m_Size",
+      "before": " {x: 0.17, y: 0.75, z: 0.17}",
+      "after": " {x: 0.06999962, y: 0.9097215, z: 0.30591}"
+    },
+    {
+      "id": 1045841294,
+      "class": 1001,
+      "path": "<scene settings / prefab link>",
+      "field": "m_Modification",
+      "before": "\n    serializedVersion: 3\n    m_TransformParent: {fileID: 1071285649}\n    m_Modifications:\n    - target: {fileID: 1871617461028737274, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_Name\n      value: _ElderRoom_Model\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}\n    m_RemovedComponents: []\n    m_RemovedGameObjects: []\n    m_AddedGameObjects:\n    - targetCorrespondingSourceObject: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      insertIndex: -1\n      addedObject: {fileID: 1152894794}\n    m_AddedComponents: []",
+      "after": "\n    serializedVersion: 3\n    m_TransformParent: {fileID: 1071285649}\n    m_Modifications:\n    - target: {fileID: 1871617461028737274, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_Name\n      value: _ElderRoom_Model_ArchiveRev7\n      objectReference: {fileID: 0}\n    - target: {fileID: 1871617461028737274, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_IsActive\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}\n    - target: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}\n    m_RemovedComponents: []\n    m_RemovedGameObjects: []\n    m_AddedGameObjects:\n    - targetCorrespondingSourceObject: {fileID: 2639748343628687721, guid: 03d6edf203d7e4a4895553b588de7600, type: 3}\n      insertIndex: -1\n      addedObject: {fileID: 1152894794}\n    m_AddedComponents: []",
+      "scope": "Only the exact previous model root m_Name/m_IsActive prefab overrides."
+    },
+    {
+      "id": 1071285649,
+      "class": 4,
+      "path": "_Room3D",
+      "field": "m_Children",
+      "before": "\n  - {fileID: 177123913562217803}\n  - {fileID: 4478488665740845518}\n  - {fileID: 4478488665504184053}\n  - {fileID: 4478488666001646287}\n  - {fileID: 4478488666818639447}\n  - {fileID: 4478488667190884508}\n  - {fileID: 4478488665291158634}\n  - {fileID: 4478488665296000246}\n  - {fileID: 801005001}\n  - {fileID: 4478488665906656856}\n  - {fileID: 4478488665462290719}\n  - {fileID: 4478488665835421624}\n  - {fileID: 4478488666358959000}\n  - {fileID: 4478488665720135174}\n  - {fileID: 4478488667090247141}\n  - {fileID: 2027096533}\n  - {fileID: 4478488665181781688}\n  - {fileID: 1063549946}\n  - {fileID: 674854432}\n  - {fileID: 817058526}\n  - {fileID: 1858271598}\n  - {fileID: 1208871818}\n  - {fileID: 3160328343413584437}\n  - {fileID: 447682192}\n  - {fileID: 1153636700}\n  - {fileID: 1045841295}",
+      "after": "\n  - {fileID: 177123913562217803}\n  - {fileID: 4478488665740845518}\n  - {fileID: 4478488665504184053}\n  - {fileID: 4478488666001646287}\n  - {fileID: 4478488666818639447}\n  - {fileID: 4478488667190884508}\n  - {fileID: 4478488665291158634}\n  - {fileID: 4478488665296000246}\n  - {fileID: 801005001}\n  - {fileID: 4478488665906656856}\n  - {fileID: 4478488665462290719}\n  - {fileID: 4478488665835421624}\n  - {fileID: 4478488666358959000}\n  - {fileID: 4478488665720135174}\n  - {fileID: 4478488667090247141}\n  - {fileID: 2027096533}\n  - {fileID: 4478488665181781688}\n  - {fileID: 1063549946}\n  - {fileID: 674854432}\n  - {fileID: 817058526}\n  - {fileID: 1858271598}\n  - {fileID: 1208871818}\n  - {fileID: 3160328343413584437}\n  - {fileID: 447682192}\n  - {fileID: 1153636700}\n  - {fileID: 1045841295}\n  - {fileID: 558508068}"
+    }
+  ],
+  "unexpectedChanges": [],
+  "newSerializationFields": [],
+  "formattingOnlyChanges": [],
+  "twoDBlockCount": 481,
+  "twoDChangedIDs": [],
+  "mirrorBlockCount": 8,
+  "mirrorChangedIDs": [],
+  "mirrorSizeMetres": {
+    "width": 6.72,
+    "height": 3.7
+  },
+  "mirrorSurfaceReferences": [
+    {
+      "class": 33,
+      "mesh": " {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}",
+      "materials": null,
+      "visual": null
+    },
+    {
+      "class": 23,
+      "mesh": null,
+      "materials": "\n  - {fileID: 2100000, guid: e6c9fc05e8c8c8a4683da5da9e3b1d06, type: 2}",
+      "visual": null
+    },
+    {
+      "class": 114,
+      "mesh": null,
+      "materials": null,
+      "visual": " {fileID: 3349117941680893924}"
+    }
+  ],
+  "originalScriptCount": 87,
+  "functionalTransformIDs": [
+    64956646,
+    366380755,
+    508572414,
+    572444251,
+    872065083,
+    1527305034,
+    1857623653,
+    2031784884
+  ],
+  "oldModelPrefabRootOverrides": {
+    "m_Name": "_ElderRoom_Model_ArchiveRev7",
+    "m_IsActive": "0"
+  },
+  "caneCollider": {
+    "m_Center": "{x: 0.0000002849847, y: 0.053860694, z: -0.12102465}",
+    "m_Size": "{x: 0.06999962, y: 0.9097215, z: 0.30591}"
+  }
+}

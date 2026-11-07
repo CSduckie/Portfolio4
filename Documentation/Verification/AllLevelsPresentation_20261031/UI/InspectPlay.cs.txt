@@ -1,0 +1,31 @@
+// Read-only assertions once at least two frames have run in the scene.
+if(!EditorApplication.isPlaying)throw new System.Exception("Play Mode required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var hud=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.ContextualControlsHud>();
+if(s==null||hud==null)throw new System.Exception("Missing live session or contextual HUD");
+var labels=hud.GetComponentsInChildren<UnityEngine.UI.Text>(true);
+var controls=System.Array.Find(labels,t=>t.name=="Controls");
+if(controls==null)throw new System.Exception("Missing Controls Text");
+foreach(string name in new[]{"TitleBacking","StatusBacking","ControlsBacking","PromptBacking"}){
+ var t=hud.transform.Find(name);if(t!=null&&t.gameObject.activeSelf)throw new System.Exception("Legacy backing still active: "+name);
+}
+if(controls.rectTransform.anchorMin!=Vector2.zero||controls.rectTransform.anchorMax!=Vector2.zero||controls.rectTransform.pivot!=Vector2.zero)throw new System.Exception("Controls are not bottom-left anchored");
+var inventory=hud.GetComponentInChildren<MirrorOfLife.InventoryHud>(true);bool clear=true;
+if(s.State.Mode==MirrorOfLife.WorldMode.Side&&inventory!=null&&inventory.DisplayedItemCount>0){
+ var inventoryTop=inventory.screenMargin.y+((RectTransform)inventory.transform).rect.height;
+ clear=controls.rectTransform.anchoredPosition.y>=inventoryTop+15;
+ if(!clear)throw new System.Exception("Controls overlap inventory");
+}
+int visibleText=0;
+var backings=new System.Collections.Generic.List<Renderer>();
+foreach(var text in UnityEngine.Object.FindObjectsByType<TextMesh>(FindObjectsInactive.Include,FindObjectsSortMode.None)){
+ if(text.gameObject.scene!=s.gameObject.scene)continue;
+ Transform root=text.transform;while(root.parent!=null)root=root.parent;
+ if(root.name=="_Room3D")continue;
+ var r=text.GetComponent<Renderer>();if(r!=null&&r.enabled&&!r.forceRenderingOff&&r.gameObject.activeInHierarchy)visibleText++;
+ MirrorOfLife.ContextualControlsHud.CollectFloatingLabelBackings(text,backings);
+}
+if(visibleText!=0)throw new System.Exception("2D floating text still visible: "+visibleText);
+var visibleBackings=backings.FindAll(r=>r.enabled&&!r.forceRenderingOff&&r.gameObject.activeInHierarchy);
+if(visibleBackings.Count!=0)throw new System.Exception("Floating instruction backing still visible: "+string.Join(", ",visibleBackings.ConvertAll(r=>r.name)));
+return new{scene=s.gameObject.scene.name,mode=s.State.Mode.ToString(),controls=controls.text,position=new[]{controls.rectTransform.anchoredPosition.x,controls.rectTransform.anchoredPosition.y},inventoryClear=clear,visible2DLabels=visibleText,hiddenFloatingBackings=backings.Count};

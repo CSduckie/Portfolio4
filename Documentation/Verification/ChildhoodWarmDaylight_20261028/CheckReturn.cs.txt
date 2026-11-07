@@ -1,0 +1,5 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();var d=s.roomCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+var v=GameObject.Find("_Room3D/_DaylightLighting").GetComponentInChildren<UnityEngine.Rendering.Volume>(true);
+var c=s.room.GetComponent<CharacterController>();
+if(s.State.Mode!=MirrorOfLife.WorldMode.Room||s.IsTransitioning||!s.roomCamera.enabled||!d.renderPostProcessing)throw new System.InvalidOperationException("Room return verification failed");
+return new{mode=s.State.Mode.ToString(),transitionComplete=!s.IsTransitioning,roomEnabled=s.roomCamera.enabled,post=d.renderPostProcessing,shadows=d.renderShadows,grounded=c.isGrounded,profile=UnityEditor.AssetDatabase.GetAssetPath(v.sharedProfile),temperature=UnityEngine.Rendering.VolumeManager.instance.stack.GetComponent<UnityEngine.Rendering.Universal.WhiteBalance>().temperature.value};

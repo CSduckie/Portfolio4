@@ -1,0 +1,20 @@
+Level04 局部午后暖光验证，2026-10-31
+
+灯光已通过真实 Unity MCP 创建并保存。新增 _Room3D/_WarmAfternoonLighting，包含 5 盏实时灯：
+- Sunlight_WestWindow：暖色窗光，Spot，强度4200，range63，Soft Shadows。
+- Daylight_WindowBounce：Point，强度2，range11。
+- WarmBounce_Room：Point，强度1.8，range13.5。
+- WarmFill_TVConsole：Point，强度3.2，range5。
+- WarmFill_ReadingArea：Point，强度2.6，range5。
+后四盏不投射阴影；全部 cullingMask=1，范围仅覆盖房间附近。
+没有修改全局环境光、原方向光、相机、后处理、模型或材质。后续柜门简化单独审核。
+
+修改前场景：Level04.before.unity.txt
+独立灯光版本：Level04.lighting.unity.txt
+灯光版本 SHA256：24c83622e2a3f3c3fc1988e10c2abd317e4d800aab54fcbb7919d70bcb11bf2a
+独立文件审核：903 -> 925 块；无原块删除；902 原块字节相同。唯一原块变化是 _Room3D Transform 的子列表追加新灯光根。新增22块全部属于灯光组。
+481个2D块、87个原脚本、4个Camera、8个镜面块、53个功能物件块、RenderSettings和原方向光均保持。
+Before_Side.png / WarmV1_Side.png 解码像素最大差0，变化像素0。
+Play Mode Room -> Side -> Room 通过。2D post=false/shadows=false；回房 post=false/shadows=true，玩家 grounded=true，5灯保留。
+临时 Application.runInBackground 恢复false；PlayerSettings仍为false。已退出PlayMode。
+范围：视觉与镜子往返验证，不是完整老年关卡通关。

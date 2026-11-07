@@ -51,7 +51,7 @@ namespace MirrorOfLife.Tests
                 new Vector2(262,2),new Vector2(261,2)},40,.6f,true);
             Assert.IsTrue(block.HasSnapshot);Assert.IsTrue(block.solid.enabled);
             actor=session.side.GetComponent<CharacterController>();
-            Assert.AreEqual(.25f,actor.radius,.001f);
+            Assert.AreEqual(.20f,actor.radius,.001f);
             referenceObject=new GameObject("SafeRespawn_FullCapsuleReference",typeof(CapsuleCollider));
             referenceObject.layer=2;referenceObject.transform.position=new Vector3(0,-10000,0);
             reference=referenceObject.GetComponent<CapsuleCollider>();
@@ -134,7 +134,7 @@ namespace MirrorOfLife.Tests
             Assert.AreEqual(count+1,session.checkpoints.RespawnCount);
             Vector3 actual=session.side.transform.position;
             Assert.AreEqual(checkpoint.z,actual.z,.0001f);
-            Assert.AreEqual(260.5f,actual.x,.003f,"The nearest safe side column is left of the low roof.");
+            Assert.AreEqual(260.75f,actual.x,.003f,"The compact capsule fits the nearest quarter-unit column left of the obstruction.");
             Assert.AreEqual(1f,actual.y,.12f,"Use the real island, not the ceiling roof.");
             Assert.IsFalse(Overlaps(block.solid,actual,out depth));
             Assert.IsFalse(Overlaps(roof,actual,out depth));

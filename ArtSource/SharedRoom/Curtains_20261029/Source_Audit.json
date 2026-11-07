@@ -1,0 +1,7118 @@
+{
+  "Childhood": {
+    "source": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Childhood\\MirrorOfLife_ChildhoodRoom.blend",
+    "sourceSHA256": "cc905afe1921c7acb265a02883491cae0d31288f43081d71a8c28ecc8f3c8d82",
+    "scene": "MOL_ChildhoodBedroom",
+    "sceneObjectCount": 1085,
+    "sceneProps": {
+      "presentation_note": "Default overview uses all four walls and no ceiling. Cutaway is optional only.",
+      "revision_notes": "Only bed and desk/chair furniture retained. Mirror kept as the core gameplay object. Previous large version remains in its original file.",
+      "room_enclosure": "Four walls, complete 16cm roof, closed door and 3.60 x 1.95 window glazing.",
+      "setting": "A villa second-floor bedroom facing the exterior on its left side.",
+      "template_role": "Childhood variation of preserved RoomTemplate",
+      "template_file": "E:/Portfolio4/ArtSource/SharedRoom/Templates/MirrorOfLife_RoomTemplate.blend",
+      "age_stage": "Childhood / Level 01",
+      "childhood_prop_manifest": "Five .20m blocks in one cardboard tray; .3172m bubble wand in open coral box; study desk and front-left library shelf",
+      "childhood_evidence": "Documentation/Level01_验收说明.txt; Level1TestScene; item prefabs",
+      "cabinet_preview": "Frame 1 closed; frame 36 open; frame 60-95 closes again",
+      "visual_reference": "Official Viewfinder screenshots: warm neutral whites, teal color fields, restrained ochre/coral, directional daylight",
+      "reference_url": "https://www.playstation.com/en-us/games/viewfinder/",
+      "style_revision": "Daylight and graphic matte color pass; authored interpretation, not extracted game assets",
+      "storage_box_count": "9",
+      "childhood_game_corner": "Half-height cabinet next to library, PS-inspired console and GBA-inspired handheld; clock above entry",
+      "childhood_backpack": "Large ochre and teal school backpack on floor at left end of desk",
+      "childhood_wardrobe": "Hinged doors and pull-out drawer: frame 1 closed, 36 open, 60 hold, 95 closed; three hanging garments and five folded clothes",
+      "childhood_study_refinement": "Three floor books beside desk chair; four additional desk books; sill-length ivory curtains; potted grass on game cabinet",
+      "childhood_wardrobe_clothing": "Left trousers, two shirts; three folded shirts below hanging clothes; existing drawer clothes retained",
+      "childhood_bedside_slippers": "Two open-toe teal house slippers with cream soles beside bed; original geometry",
+      "childhood_bedside_update": "Nightstand and twin-bell alarm; 16% narrower toy cabinet; slippers; round entry knob; reddish natural-wood flooring",
+      "childhood_additional_books": "Six more desk books in two stacks; four more floor books beside chair; seven floor books total",
+      "interaction_animation_manifest": "Interaction_Animations.json",
+      "interaction_animation_guide": "MOL_Interaction_Animation_Guide",
+      "interaction_animation_summary": "14 moving components in six interaction groups; independent Open/Close clips; 1-95 timeline preview. Open bookcase unchanged.",
+      "unity_independent_package": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Childhood\\UnityIndependent",
+      "refinement35_applied": "True",
+      "refinement41_applied": "True",
+      "refinement41_cameras_moved": "True",
+      "phase2_room_scale": "1.05"
+    },
+    "curtainRows": [
+      {
+        "name": "Camera_WindowCurtains",
+        "type": "CAMERA",
+        "parent": null,
+        "world": [
+          [
+            0.4973840117454529,
+            -0.13287945091724396,
+            0.8572935461997986,
+            -0.30000001192092896
+          ],
+          [
+            0.8675304651260376,
+            0.07618408650159836,
+            -0.4915148615837097,
+            1.0500000715255737
+          ],
+          [
+            9.918780108364444e-08,
+            0.9881998896598816,
+            0.15316972136497498,
+            2.450000047683716
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": null,
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "99_Cameras"
+        ],
+        "materials": [],
+        "props": {},
+        "vertices": null
+      },
+      {
+        "name": "Child_WindowCurtains_Root",
+        "type": "EMPTY",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            7.927279455088865e-08,
+            -1.0499999523162842,
+            0.0,
+            -4.667250156402588
+          ],
+          [
+            1.0499999523162842,
+            7.927279455088865e-08,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            1.091249942779541
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": null,
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "22_Childhood_Curtains"
+        ],
+        "materials": [],
+        "props": {
+          "description": "Warm ivory curtains tied back on both sides, ending above the sill, preserving daylight and bed clearance",
+          "source_asset": "Assets/Synty/PolygonTown/Models/Buildings/SM_Bld_House_Window_Curtains_01.fbx",
+          "asset_owner": "Synty Studios / existing project assets"
+        },
+        "vertices": null
+      },
+      {
+        "name": "Child_WindowCurtains_DrapesAndRod",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            7.927279455088865e-08,
+            -1.0499999523162842,
+            0.0,
+            -4.667250156402588
+          ],
+          [
+            1.0499999523162842,
+            7.927279455088865e-08,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            1.091249942779541
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.735500335693359,
+            1.7062499523162842,
+            1.091249942779541
+          ],
+          "max": [
+            -4.598999977111816,
+            5.74875020980835,
+            3.159749984741211
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "22_Childhood_Curtains"
+        ],
+        "materials": [
+          "CHILD_Textile_Cream",
+          "CHILD_Box_teal",
+          "MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 234
+      },
+      {
+        "name": "Child_CurtainMount_-1",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            -1.7106671634792292e-07,
+            7.927280876174336e-08,
+            -1.0499999523162842,
+            -4.777500152587891
+          ],
+          [
+            -1.0499999523162842,
+            9.179392179703427e-08,
+            1.7106671634792292e-07,
+            1.9057499170303345
+          ],
+          [
+            9.179393600788899e-08,
+            1.0499999523162842,
+            7.927279455088865e-08,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.887750148773193,
+            1.8931498527526855,
+            3.08204984664917
+          ],
+          "max": [
+            -4.667250156402588,
+            1.9183499813079834,
+            3.1072497367858887
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "22_Childhood_Curtains"
+        ],
+        "materials": [
+          "MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 16
+      },
+      {
+        "name": "Child_CurtainMountPlate_-1",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            7.927279455088865e-08,
+            -1.0499999523162842,
+            0.0,
+            -4.8961501121521
+          ],
+          [
+            1.0499999523162842,
+            7.927279455088865e-08,
+            0.0,
+            1.9057499170303345
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.905600070953369,
+            1.8784499168395996,
+            3.067349910736084
+          ],
+          "max": [
+            -4.88670015335083,
+            1.9330499172210693,
+            3.1219496726989746
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "22_Childhood_Curtains"
+        ],
+        "materials": [
+          "MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Child_CurtainMount_1",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            -1.7106671634792292e-07,
+            7.927280876174336e-08,
+            -1.0499999523162842,
+            -4.777500152587891
+          ],
+          [
+            -1.0499999523162842,
+            9.179392179703427e-08,
+            1.7106671634792292e-07,
+            5.601749897003174
+          ],
+          [
+            9.179393600788899e-08,
+            1.0499999523162842,
+            7.927279455088865e-08,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.887750148773193,
+            5.5891499519348145,
+            3.08204984664917
+          ],
+          "max": [
+            -4.667250156402588,
+            5.614349842071533,
+            3.1072497367858887
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "22_Childhood_Curtains"
+        ],
+        "materials": [
+          "MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 16
+      },
+      {
+        "name": "Child_CurtainMountPlate_1",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            7.927279455088865e-08,
+            -1.0499999523162842,
+            0.0,
+            -4.8961501121521
+          ],
+          [
+            1.0499999523162842,
+            7.927279455088865e-08,
+            0.0,
+            5.601749897003174
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.905600070953369,
+            5.5744500160217285,
+            3.067349910736084
+          ],
+          "max": [
+            -4.88670015335083,
+            5.629049777984619,
+            3.1219496726989746
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "22_Childhood_Curtains"
+        ],
+        "materials": [
+          "MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 8
+      }
+    ],
+    "windowRows": [
+      {
+        "name": "Window_Mullion",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            1.8637499809265137
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.824375033378601,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            1.9031249284744263,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.1237497329711914
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.0843746662139893,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.1631247997283936,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.002",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            4.383749961853027
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.344375133514404,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.42312479019165,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.003",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.643749713897705
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            5.604374885559082,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.683124542236328,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.002",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.003",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.004",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.005",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.006",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.007",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.008",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_InnerSill",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.835249900817871
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9809999465942383
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.108249664306641,
+            1.7797499895095825,
+            0.9284999370574951
+          ],
+          "max": [
+            -4.562250137329102,
+            5.727749824523926,
+            1.0334999561309814
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterSill",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.244750022888184
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9547500014305115
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.412750244140625,
+            1.7587499618530273,
+            0.8917499780654907
+          ],
+          "max": [
+            -5.076749801635742,
+            5.748749732971191,
+            1.0177500247955322
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.924499988555908
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            1.784999966621399
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987500190734863,
+            1.7456250190734863,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.861499786376953,
+            1.8243749141693115,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.924499988555908
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.722499370574951
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987500190734863,
+            5.683124542236328,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.861499786376953,
+            5.761874198913574,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterHeader",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.260499954223633
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.1282498836517334
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.302499771118164,
+            1.7587499618530273,
+            3.059999942779541
+          ],
+          "max": [
+            -5.218500137329102,
+            5.748749732971191,
+            3.196499824523926
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Glass_Closed",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.076749801635742
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.089874744415283,
+            1.8585000038146973,
+            0.9914997816085815
+          ],
+          "max": [
+            -5.063624858856201,
+            5.6489996910095215,
+            3.04949951171875
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Window_Glass"
+        ],
+        "props": {
+          "purpose": "Large closed outer-wall window of a second-floor villa bedroom.",
+          "lighting_note": "Preview glass does not block direct sun; window frame still casts its shadow"
+        },
+        "vertices": 8
+      }
+    ],
+    "layerCollections": [
+      {
+        "name": "/Scene Collection",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/01_Architecture",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/02_Front_Right_Walls",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/03_CentralMirror",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/04_SleepArea",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/05_WorkAndProps",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/06_StorageReading",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/07_Decor",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/90_Lighting",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/99_Cameras",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/10_Childhood_GameplayProps",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/11_Childhood_Decor",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/12_Childhood_OpenableCabinet",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/13_Childhood_StorageBoxes",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/14_Childhood_StudyDetails",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/15_Childhood_ReadingCorner",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/16_Childhood_GameCabinet",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/17_Childhood_DoorClock",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/18_Childhood_SchoolBackpack",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/19_Childhood_Wardrobe",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/21_Childhood_FloorBooks",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/20_Childhood_AwardCertificates",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/22_Childhood_Curtains",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/23_Childhood_PottedGrass",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/24_Childhood_DeskBooks",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/25_Childhood_Bedside",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/26_Childhood_Slippers",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/27_Childhood_AnimatedBoxes",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/29_Optional_Roof_Hidden",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/28_Childhood_AdditionalBooks",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/36_Childhood_AwardsAndDecor",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/37_Childhood_ViolinCase",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/38_Childhood_LDesk_Study",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/35_Childhood_MusicStand",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/36_Childhood_Globe",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      }
+    ]
+  },
+  "Student": {
+    "source": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Student\\MirrorOfLife_StudentRoom.blend",
+    "sourceSHA256": "2b68111599e5c0e6791be28d1eeeb64f1cec10cbd0cfc1722e014f02027bc1bb",
+    "scene": "MOL_StudentBedroom",
+    "sceneObjectCount": 1626,
+    "sceneProps": {
+      "presentation_note": "Roof hidden only in viewport; toggle it for an interior overview render.",
+      "revision_notes": "Only bed and desk/chair furniture retained. Mirror kept as the core gameplay object. Previous large version remains in its original file.",
+      "room_enclosure": "Four walls, complete 16.8cm roof, closed door and glazing.",
+      "setting": "A villa second-floor bedroom facing the exterior on its left side.",
+      "template_role": "Shared base room with 6.72 x 3.70 meter mirror, before age-specific customizations",
+      "phase2_scale_note": "Architecture 1.05 about finished floor; chair 1.15; bed, desk and calibrated mirror sizes preserved.",
+      "student_room_stage1": "True",
+      "student_scope": "Student room and independent inventory visuals; no childhood projection toys.",
+      "student_room_modules": "True",
+      "student_weights_push_size_v2": "False",
+      "student_weight_behavior": "Keep 0.25x0.28x0.25; Level02 RoomMotor uses existing low-block detection.",
+      "student_revision_20261022": "True",
+      "revision_description": "Lived-in student room; ergonomic study/gaming zone, posters, dumbbells, travel luggage, original Level01 redwood.",
+      "student_computer_corner_20261022": "True",
+      "computer_corner_note": "Original functional GBA and computer moved from L study desk to west wall; four sneakers removed, slippers/bat/glove kept.",
+      "computer_monitor_clearance_10mm": "True",
+      "student_screen_bin_20261022": "True",
+      "student_monitor_lowered_12cm": "True",
+      "student_computer_chair_cabinet_20261022": "True",
+      "student_computer_drawers_20261022": "True",
+      "student_drawer_contents_20261022": "True",
+      "student_navy_headphones_20261022": "True"
+    },
+    "curtainRows": [
+      {
+        "name": "Child_WindowCurtains_DrapesAndRod",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            2.0444252868401236e-07,
+            -1.0499999523162842,
+            0.0,
+            -4.667250156402588
+          ],
+          [
+            1.0499999523162842,
+            2.0444252868401236e-07,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            1.091249942779541
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.735500335693359,
+            1.7062499523162842,
+            1.091249942779541
+          ],
+          "max": [
+            -4.598999977111816,
+            5.74875020980835,
+            3.159749984741211
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "STUDENT_CHILD_Textile_Cream",
+          "STUDENT_CHILD_Box_teal",
+          "STUDENT_MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 234
+      },
+      {
+        "name": "Child_CurtainMount_1",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            -2.962364362701919e-07,
+            7.927282297259808e-08,
+            -1.0499999523162842,
+            -4.777499675750732
+          ],
+          [
+            -1.0499999523162842,
+            9.179391469160691e-08,
+            2.9623646469190135e-07,
+            5.601749897003174
+          ],
+          [
+            9.179393600788899e-08,
+            1.0499999523162842,
+            7.927279455088865e-08,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.887749671936035,
+            5.5891499519348145,
+            3.08204984664917
+          ],
+          "max": [
+            -4.66724967956543,
+            5.614349842071533,
+            3.1072497367858887
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "STUDENT_MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 16
+      },
+      {
+        "name": "Child_WindowCurtains_Root",
+        "type": "EMPTY",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            2.0444252868401236e-07,
+            -1.0499999523162842,
+            0.0,
+            -4.667250156402588
+          ],
+          [
+            1.0499999523162842,
+            2.0444252868401236e-07,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            1.091249942779541
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": null,
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [],
+        "props": {
+          "description": "Warm ivory curtains tied back on both sides, ending above the sill, preserving daylight and bed clearance",
+          "source_asset": "Assets/Synty/PolygonTown/Models/Buildings/SM_Bld_House_Window_Curtains_01.fbx",
+          "asset_owner": "Synty Studios / existing project assets"
+        },
+        "vertices": null
+      },
+      {
+        "name": "Child_CurtainMountPlate_1",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            2.0444252868401236e-07,
+            -1.0499999523162842,
+            0.0,
+            -4.896149635314941
+          ],
+          [
+            1.0499999523162842,
+            2.0444252868401236e-07,
+            0.0,
+            5.601749897003174
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.905599594116211,
+            5.5744500160217285,
+            3.067349910736084
+          ],
+          "max": [
+            -4.886699676513672,
+            5.629049777984619,
+            3.1219496726989746
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "STUDENT_MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Child_CurtainMount_-1",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            -2.962364362701919e-07,
+            7.927282297259808e-08,
+            -1.0499999523162842,
+            -4.777500629425049
+          ],
+          [
+            -1.0499999523162842,
+            9.179391469160691e-08,
+            2.9623646469190135e-07,
+            1.9057499170303345
+          ],
+          [
+            9.179393600788899e-08,
+            1.0499999523162842,
+            7.927279455088865e-08,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.887750625610352,
+            1.8931498527526855,
+            3.08204984664917
+          ],
+          "max": [
+            -4.667250633239746,
+            1.9183499813079834,
+            3.1072497367858887
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "STUDENT_MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 16
+      },
+      {
+        "name": "Child_CurtainMountPlate_-1",
+        "type": "MESH",
+        "parent": "Child_WindowCurtains_Root",
+        "world": [
+          [
+            2.0444252868401236e-07,
+            -1.0499999523162842,
+            0.0,
+            -4.896150588989258
+          ],
+          [
+            1.0499999523162842,
+            2.0444252868401236e-07,
+            0.0,
+            1.9057499170303345
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.905600547790527,
+            1.8784499168395996,
+            3.067349910736084
+          ],
+          "max": [
+            -4.886700630187988,
+            1.9330499172210693,
+            3.1219496726989746
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "STUDENT_MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 8
+      }
+    ],
+    "windowRows": [
+      {
+        "name": "Window_Mullion",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            1.8637499809265137
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.824375033378601,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            1.9031249284744263,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.1237497329711914
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.0843746662139893,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.1631247997283936,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.002",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            4.383749961853027
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.344375133514404,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.42312479019165,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.003",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.643749713897705
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            5.604374885559082,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.683124542236328,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.002",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.003",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.004",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.005",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.006",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.007",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.008",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_InnerSill",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.835249900817871
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9809999465942383
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.108249664306641,
+            1.7797499895095825,
+            0.9284999370574951
+          ],
+          "max": [
+            -4.562250137329102,
+            5.727749824523926,
+            1.0334999561309814
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_HoneyOak.001"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterSill",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.244750022888184
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9547500014305115
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.412750244140625,
+            1.7587499618530273,
+            0.8917499780654907
+          ],
+          "max": [
+            -5.076749801635742,
+            5.748749732971191,
+            1.0177500247955322
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.924499988555908
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            1.784999966621399
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987500190734863,
+            1.7456250190734863,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.861499786376953,
+            1.8243749141693115,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.924499988555908
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.722499370574951
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987500190734863,
+            5.683124542236328,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.861499786376953,
+            5.761874198913574,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterHeader",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.260499954223633
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.1282498836517334
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.302499771118164,
+            1.7587499618530273,
+            3.059999942779541
+          ],
+          "max": [
+            -5.218500137329102,
+            5.748749732971191,
+            3.196499824523926
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Glass_Closed",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.076749801635742
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.089874744415283,
+            1.8585000038146973,
+            0.9914997816085815
+          ],
+          "max": [
+            -5.063624858856201,
+            5.6489996910095215,
+            3.04949951171875
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "STUDENT_MOL_Window_Glass"
+        ],
+        "props": {
+          "purpose": "Large closed outer-wall window of a second-floor villa bedroom.",
+          "student_export_exclude": "True"
+        },
+        "vertices": 8
+      }
+    ],
+    "layerCollections": [
+      {
+        "name": "/Scene Collection",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/01_Architecture",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/02_Front_Right_Walls",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/03_CentralMirror",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/04_SleepArea",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/05_WorkAndProps",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/06_StorageReading",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/07_Decor",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/90_Lighting",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/99_Cameras",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/Student_Study_Revision",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/Student_PickupRevision",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/Student_Decor_Revision",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/Student_ComputerCorner_20261022",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/Student_Badminton_20261023",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      }
+    ]
+  },
+  "Adult": {
+    "source": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\OfficeFollowup_20261028\\MirrorOfLife_Adult_OfficeFollowup.blend",
+    "sourceSHA256": "4cc5ce0ae59f7cdb902965ee5e45452b711eee297053d4b4d76f3edaad265719",
+    "scene": "MOL_AdultOffice",
+    "sceneObjectCount": 1263,
+    "sceneProps": {
+      "presentation_note": "Roof hidden only in viewport; toggle it for an interior overview render.",
+      "revision_notes": "Only bed and desk/chair furniture retained. Mirror kept as the core gameplay object. Previous large version remains in its original file.",
+      "room_enclosure": "Four walls, complete 16.8cm roof, closed door and glazing.",
+      "setting": "A villa second-floor bedroom facing the exterior on its left side.",
+      "template_role": "Shared base room with 6.72 x 3.70 meter mirror, before age-specific customizations",
+      "phase2_scale_note": "Architecture 1.05 about finished floor; chair 1.15; bed, desk and calibrated mirror sizes preserved.",
+      "adult_room_version": "10",
+      "adult_layout_revision": "bed-heading-matches-student-20261026",
+      "adult_wall_layout": "True",
+      "adult_template_source": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Templates\\MirrorOfLife_RoomTemplate.blend",
+      "adult_functional_positions": "{\"mouse\": {\"x\": 3.1600000858306885, \"y\": 1.1180000305175781, \"z\": 4.989999771118164}, \"work_documents\": {\"x\": 3.9532501697540283, \"y\": 1.0749999856948853, \"z\": 5.065000057220459}, \"suitcase\": {\"x\": 3.293250322341919, \"y\": 0.4649999737739563, \"z\": 3.3999998569488525}, \"book_climb\": {\"x\": -4.026750087",
+      "adult_dimensions": "{\"interiorWidth\": 9.8175, \"interiorDepth\": 12.2325, \"wallHeight\": 4.70925, \"floorVisualY\": 0.015, \"mirrorWidth\": 6.72, \"mirrorHeight\": 3.7}",
+      "adult_roof_name": "Room_Roof_Optional",
+      "adult_reading_top": "WritingDesk_Top",
+      "unity_live_edit_authority": "Project coordination chat only",
+      "adult_previous_revision_folder": "Revision_BeforeDimensionAudit_20261024",
+      "adult_inheritance_report": "Documentation/Verification/AdultDimensionAudit_20261024/Source_Alignment.json",
+      "adult_notebook_patch": "paper-notebooks-v1",
+      "adult_notebook_manifest": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\NotebookPatch\\Notebook_Manifest.json",
+      "adult_slippers_revision": "source-sync-20261024",
+      "adult_coordinate_revision": "template-native-20261024",
+      "adult_world_migration": "{\"oldToNewBlender\": [[0.0, 1.0, 0.0, -3.7367498874664307], [-1.0, 0.0, 0.0, -0.44999998807907104], [0.0, 0.0, 1.0, 0.014999999664723873], [0.0, 0.0, 0.0, 1.0]], \"oldToNewUnity\": [[0.0, 0.0, 1.0, -3.7367498874664307], [0.0, 1.0, 0.0, 0.014999999664723873], [-1.0, 0.0, 0.0, -0.44999998807907104], [0.0",
+      "adult_bed_reading_swap_report": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\BedReadingSwap_20261026\\Changes.json",
+      "adult_bed_reading_swap_delta_unity": "{\"readingDesk\": [0, 0, -9.38], \"bed\": [0, 0, 9.38], \"slippers\": [0, 0, 6.04]}",
+      "adult_bed_orientation_report": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Adult\\BedOrientation_20261026\\Changes.json",
+      "adult_bed_orientation_reference": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Student\\MirrorOfLife_StudentRoom.blend",
+      "adult_style_revision": "Warm low-poly adult office; lived-in solitary overtime",
+      "adult_style_baseline": "BedOrientation_20261026 revision 7; Student bed heading preserved",
+      "adult_style_material_scope": "Adult-scene material instances only. Do not recolor shared MOL materials in other stages.",
+      "adult_mouse_geometry_revision": "reference-integrated-front-buttons-20261027",
+      "office_living_revision": "20261028",
+      "adult_office_desks_20261028": "{\"status\": \"APPLIED\", \"before\": {\"Adult_WorkDesk_Top\": {\"matrix\": [[1.0, 2.384185791015625e-07, 0.0, 2.928250551223755], [-2.384185791015625e-07, 1.0, 0.0, 5.189999580383301], [0.0, 0.0, 1.0, 0.9399999976158142], [0.0, 0.0, 0.0, 1.0]], \"bounds\": {\"min\": [1.0532503128051758, 4.364999294281006, 0.9049",
+      "office_garment_clearance": "True",
+      "adult_mouse_bin_followup_20261028": "{\"status\": \"APPLIED\", \"request\": \"鼠标放键盘右边，垃圾篓靠墙且装满\", \"before\": {\"mouse\": {\"world\": [[7.549790126404332e-08, 1.0, 0.0, 1.8532497882843018], [-1.0, 7.549790126404332e-08, 0.0, 5.065001010894775], [0.0, 0.0, 1.0, 1.1149998903274536], [0.0, 0.0, 0.0, 1.0]], \"bounds\": {\"min\": [1.7632497549057007, 4.92000"
+    },
+    "curtainRows": [],
+    "windowRows": [
+      {
+        "name": "Window_Mullion",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934999465942383
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            1.8637514114379883
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499530792236,
+            1.8243763446807861,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.840499401092529,
+            1.9031264781951904,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Mullion",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.001",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.123751163482666
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            3.084376096725464,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.840498924255371,
+            3.163126230239868,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Mullion.001",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.002",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            4.383751392364502
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            4.344376564025879,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.840498924255371,
+            4.423126220703125,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Mullion.002",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.003",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998512268066
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.64375114440918
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.02949857711792,
+            5.604376316070557,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.840498447418213,
+            5.683125972747803,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Mullion.003",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934999465942383
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            2.493751287460327
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499530792236,
+            1.9031262397766113,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.840499401092529,
+            3.084376335144043,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail",
+          "unity_collider": "none"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.001",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            3.163126230239868,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.840498924255371,
+            4.344376087188721,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.001",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.002",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998512268066
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.01375150680542
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.02949857711792,
+            4.423126697540283,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.840498447418213,
+            5.604376316070557,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.002",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.003",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934999465942383
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            2.493751287460327
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499530792236,
+            1.9031262397766113,
+            2.353874683380127
+          ],
+          "max": [
+            -4.840499401092529,
+            3.084376335144043,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.003",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.004",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            3.163126230239868,
+            2.353874683380127
+          ],
+          "max": [
+            -4.840498924255371,
+            4.344376087188721,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.004",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.005",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998512268066
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.01375150680542
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.02949857711792,
+            4.423126697540283,
+            2.353874683380127
+          ],
+          "max": [
+            -4.840498447418213,
+            5.604376316070557,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.005",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.006",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934999465942383
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            2.493751287460327
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499530792236,
+            1.9031262397766113,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.840499401092529,
+            3.084376335144043,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.006",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.007",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            3.163126230239868,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.840498924255371,
+            4.344376087188721,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.007",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.008",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998512268066
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.01375150680542
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.02949857711792,
+            4.423126697540283,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.840498447418213,
+            5.604376316070557,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.008",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_InnerSill",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.835248947143555
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9809999465942383
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.108249187469482,
+            1.7797513008117676,
+            0.9284999370574951
+          ],
+          "max": [
+            -4.562248706817627,
+            5.7277512550354,
+            1.0334999561309814
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_HoneyOak"
+        ],
+        "props": {
+          "template_source_object": "Window_InnerSill",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterSill",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -5.244749069213867
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9547500014305115
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.412749290466309,
+            1.758751392364502,
+            0.8917499780654907
+          ],
+          "max": [
+            -5.076748847961426,
+            5.748751163482666,
+            1.0177500247955322
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {
+          "template_source_object": "Window_OuterSill",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.92449951171875
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            1.7850013971328735
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987499713897705,
+            1.7456263303756714,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.861499309539795,
+            1.8243764638900757,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {
+          "template_source_object": "Window_Reveal_Trim",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim.001",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.924498558044434
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.722500801086426
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987498760223389,
+            5.683125972747803,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.8614983558654785,
+            5.761875629425049,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {
+          "template_source_object": "Window_Reveal_Trim.001",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterHeader",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -5.260499000549316
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.1282498836517334
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.302499294281006,
+            1.758751392364502,
+            3.059999942779541
+          ],
+          "max": [
+            -5.218498706817627,
+            5.748751163482666,
+            3.196499824523926
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {
+          "template_source_object": "Window_OuterHeader",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Glass_Closed",
+        "type": "MESH",
+        "parent": "Adult_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -5.076748847961426
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.089874267578125,
+            1.8585014343261719,
+            0.9914997816085815
+          ],
+          "max": [
+            -5.063623428344727,
+            5.649001121520996,
+            3.04949951171875
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Window_Glass"
+        ],
+        "props": {
+          "purpose": "Large closed outer-wall window of a second-floor villa bedroom.",
+          "template_source_object": "Window_Glass_Closed",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      }
+    ],
+    "layerCollections": [
+      {
+        "name": "/Scene Collection",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/01_Architecture",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/02_Front_Right_Walls",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/03_CentralMirror",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/04_SleepArea",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/05_WorkAndProps",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/06_StorageReading",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/07_Decor",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/90_Lighting",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/99_Cameras",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      }
+    ]
+  },
+  "Elder": {
+    "source": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Elder\\Refinement_20261028\\MirrorOfLife_ElderRoom_Refined.blend",
+    "sourceSHA256": "ed66e4cfc0ad106035e889919e450c26237485ad7340efd31b73c5545d222ec6",
+    "scene": "MOL_ElderBedroom",
+    "sceneObjectCount": 743,
+    "sceneProps": {
+      "presentation_note": "Roof hidden only in viewport; toggle it for an interior overview render.",
+      "revision_notes": "Only bed and desk/chair furniture retained. Mirror kept as the core gameplay object. Previous large version remains in its original file.",
+      "room_enclosure": "Four walls, complete 16.8cm roof, closed door and glazing.",
+      "setting": "A villa second-floor bedroom facing the exterior on its left side.",
+      "template_role": "Shared base room with 6.72 x 3.70 meter mirror, before age-specific customizations",
+      "phase2_scale_note": "Architecture 1.05 about finished floor; chair 1.15; bed, desk and calibrated mirror sizes preserved.",
+      "elder_room_revision": "6",
+      "elder_template_source": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Templates\\MirrorOfLife_RoomTemplate.blend",
+      "elder_mirror_contract": "6.72 x 3.70; Unity centre (0,2,8.4)",
+      "unity_live_edit_authority": "Project coordination chat only",
+      "elder_reuse_facing_refined": "True",
+      "elder_bookshelf_front_resolved": "True",
+      "elder_revision_changes": "{\"revision\": 5, \"userRequest\": \"\\u684c\\u5b50\\u9760\\u5899\\u89d2\\uff1b\\u7136\\u540e\\u7535\\u8111\\u684c\\u8ddf\\u4e2d\\u5e74\\u7535\\u8111\\u684c\\u653e\\u5728\\u76f8\\u540c\\u4f4d\\u7f6e\", \"previousVersionFolder\": \"E:\\\\Portfolio4\\\\ArtSource\\\\SharedRoom\\\\Elder\\\\Revision_BeforeAdultCornerAlignment\", \"previousRevision",
+      "elder_inheritance_report": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Elder\\Refinement_20261028\\QA\\Source_Alignment.json",
+      "elder_functional_layout": "{\"ProjectionBlock_Long\": {\"positionUnity\": {\"x\": -4.207281112670898, \"y\": 0.875, \"z\": -3.1326420307159424}, \"standingRootUnity\": {\"x\": -2.6572811603546143, \"y\": 0.06499999761581421, \"z\": -3.1326422691345215}, \"updateHomePosition\": true, \"worldYawDeltaUnity\": 90, \"preserveChildLocalTRS\": true}, \"Proj",
+      "elder_computer_layout": "{\"wall\": \"Same left/rear corner as Adult_WorkDesk_Top\", \"deskPositionUnity\": {\"x\": -6.064999580383301, \"y\": 0.0, \"z\": 7.415000915527344}, \"chairPositionUnity\": {\"x\": -4.864999294281006, \"y\": 0.0, \"z\": 7.4150004386901855}, \"viewingPointUnity\": {\"x\": -4.0, \"y\": 0.05, \"z\": 6.5}, \"adultCornerAlignment\":",
+      "elder_coordinate_revision": "template-native-20261028",
+      "elder_canonical_migration": "{\"schema\": \"ElderCanonicalMigration1\", \"sourceRevision\": 5, \"revision\": 6, \"oldToNewBlender\": [[0.0, 1.0, 0.0, -3.7367498874664307], [-1.0, 0.0, 0.0, -0.44999998807907104], [0.0, 0.0, 1.0, 0.014999999664723873], [0.0, 0.0, 0.0, 1.0]], \"oldToNewUnity\": [[0.0, 0.0, 1.0, -3.7367498874664307], [0.0, 1.0"
+    },
+    "curtainRows": [
+      {
+        "name": "Elder_WindowCurtains",
+        "type": "EMPTY",
+        "parent": "Elder_CanonicalCoordinateRoot",
+        "world": [
+          [
+            7.927279455088865e-08,
+            -1.0499999523162842,
+            0.0,
+            -4.667250156402588
+          ],
+          [
+            1.0499999523162842,
+            7.927279455088865e-08,
+            0.0,
+            3.7537500858306885
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            1.091249942779541
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": null,
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [],
+        "props": {
+          "description": "Warm ivory curtains tied back on both sides, ending above the sill, preserving daylight and bed clearance",
+          "source_asset": "Assets/Synty/PolygonTown/Models/Buildings/SM_Bld_House_Window_Curtains_01.fbx",
+          "asset_owner": "Synty Studios / existing project assets",
+          "elder_reuse_source": ":Child_WindowCurtains_Root",
+          "unity_collider": "none"
+        },
+        "vertices": null
+      },
+      {
+        "name": "Elder_Reuse_Child_CurtainMount_-1",
+        "type": "MESH",
+        "parent": "Elder_WindowCurtains",
+        "world": [
+          [
+            -1.7106671634792292e-07,
+            7.927280876174336e-08,
+            -1.0499999523162842,
+            -4.777500152587891
+          ],
+          [
+            -1.0499999523162842,
+            9.179392179703427e-08,
+            1.7106671634792292e-07,
+            1.9057501554489136
+          ],
+          [
+            9.179393600788899e-08,
+            1.0499999523162842,
+            7.927279455088865e-08,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.887750148773193,
+            1.8931500911712646,
+            3.08204984664917
+          ],
+          "max": [
+            -4.667250156402588,
+            1.9183502197265625,
+            3.1072497367858887
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "MOL_HoneyOak.001"
+        ],
+        "props": {
+          "elder_reuse_source": ":Child_CurtainMount_-1",
+          "unity_collider": "none"
+        },
+        "vertices": 16
+      },
+      {
+        "name": "Elder_Reuse_Child_CurtainMount_1",
+        "type": "MESH",
+        "parent": "Elder_WindowCurtains",
+        "world": [
+          [
+            -1.7106671634792292e-07,
+            7.927280876174336e-08,
+            -1.0499999523162842,
+            -4.777500152587891
+          ],
+          [
+            -1.0499999523162842,
+            9.179392179703427e-08,
+            1.7106671634792292e-07,
+            5.601749897003174
+          ],
+          [
+            9.179393600788899e-08,
+            1.0499999523162842,
+            7.927279455088865e-08,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.887750148773193,
+            5.5891499519348145,
+            3.08204984664917
+          ],
+          "max": [
+            -4.667250156402588,
+            5.614349842071533,
+            3.1072497367858887
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "MOL_HoneyOak.001"
+        ],
+        "props": {
+          "elder_reuse_source": ":Child_CurtainMount_1",
+          "unity_collider": "none"
+        },
+        "vertices": 16
+      },
+      {
+        "name": "Elder_Reuse_Child_CurtainMountPlate_-1",
+        "type": "MESH",
+        "parent": "Elder_WindowCurtains",
+        "world": [
+          [
+            7.927279455088865e-08,
+            -1.0499999523162842,
+            0.0,
+            -4.8961501121521
+          ],
+          [
+            1.0499999523162842,
+            7.927279455088865e-08,
+            0.0,
+            1.9057501554489136
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.905600070953369,
+            1.8784501552581787,
+            3.067349910736084
+          ],
+          "max": [
+            -4.88670015335083,
+            1.9330501556396484,
+            3.1219496726989746
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "MOL_HoneyOak.001"
+        ],
+        "props": {
+          "elder_reuse_source": ":Child_CurtainMountPlate_-1",
+          "unity_collider": "none"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Elder_Reuse_Child_CurtainMountPlate_1",
+        "type": "MESH",
+        "parent": "Elder_WindowCurtains",
+        "world": [
+          [
+            7.927279455088865e-08,
+            -1.0499999523162842,
+            0.0,
+            -4.8961501121521
+          ],
+          [
+            1.0499999523162842,
+            7.927279455088865e-08,
+            0.0,
+            5.601749897003174
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.0946497917175293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.905600070953369,
+            5.5744500160217285,
+            3.067349910736084
+          ],
+          "max": [
+            -4.88670015335083,
+            5.629049777984619,
+            3.1219496726989746
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "MOL_HoneyOak.001"
+        ],
+        "props": {
+          "elder_reuse_source": ":Child_CurtainMountPlate_1",
+          "unity_collider": "none"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Elder_Reuse_Child_WindowCurtains_DrapesAndRod",
+        "type": "MESH",
+        "parent": "Elder_WindowCurtains",
+        "world": [
+          [
+            7.927279455088865e-08,
+            -1.0499999523162842,
+            0.0,
+            -4.667250156402588
+          ],
+          [
+            1.0499999523162842,
+            7.927279455088865e-08,
+            0.0,
+            3.7537500858306885
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            1.091249942779541
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.735500335693359,
+            1.7062501907348633,
+            1.091249942779541
+          ],
+          "max": [
+            -4.598999977111816,
+            5.748750686645508,
+            3.159749984741211
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "Scene Collection"
+        ],
+        "materials": [
+          "CHILD_Textile_Cream",
+          "CHILD_Box_teal",
+          "MOL_HoneyOak.001"
+        ],
+        "props": {
+          "elder_reuse_source": ":Child_WindowCurtains_DrapesAndRod",
+          "unity_collider": "none"
+        },
+        "vertices": 234
+      }
+    ],
+    "windowRows": [
+      {
+        "name": "Window_Mullion",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934999465942383
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            1.8637514114379883
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499530792236,
+            1.8243763446807861,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.840499401092529,
+            1.9031264781951904,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Mullion",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.001",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.123751163482666
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            3.084376096725464,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.840498924255371,
+            3.163126230239868,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Mullion.001",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.002",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            4.383751392364502
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            4.344376564025879,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.840498924255371,
+            4.423126220703125,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Mullion.002",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.003",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998512268066
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.64375114440918
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.02949857711792,
+            5.604376316070557,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.840498447418213,
+            5.683125972747803,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Mullion.003",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934999465942383
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            2.493751287460327
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499530792236,
+            1.9031262397766113,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.840499401092529,
+            3.084376335144043,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail",
+          "unity_collider": "none"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.001",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            3.163126230239868,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.840498924255371,
+            4.344376087188721,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.001",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.002",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998512268066
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.01375150680542
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.02949857711792,
+            4.423126697540283,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.840498447418213,
+            5.604376316070557,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.002",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.003",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934999465942383
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            2.493751287460327
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499530792236,
+            1.9031262397766113,
+            2.353874683380127
+          ],
+          "max": [
+            -4.840499401092529,
+            3.084376335144043,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.003",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.004",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            3.163126230239868,
+            2.353874683380127
+          ],
+          "max": [
+            -4.840498924255371,
+            4.344376087188721,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.004",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.005",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998512268066
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.01375150680542
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.02949857711792,
+            4.423126697540283,
+            2.353874683380127
+          ],
+          "max": [
+            -4.840498447418213,
+            5.604376316070557,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.005",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.006",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934999465942383
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            2.493751287460327
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499530792236,
+            1.9031262397766113,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.840499401092529,
+            3.084376335144043,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.006",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.007",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998989105225
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.029499053955078,
+            3.163126230239868,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.840498924255371,
+            4.344376087188721,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.007",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.008",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.934998512268066
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.01375150680542
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.02949857711792,
+            4.423126697540283,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.840498447418213,
+            5.604376316070557,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {
+          "template_source_object": "Window_Rail.008",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_InnerSill",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.835248947143555
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9809999465942383
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.108249187469482,
+            1.7797513008117676,
+            0.9284999370574951
+          ],
+          "max": [
+            -4.562248706817627,
+            5.7277512550354,
+            1.0334999561309814
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_HoneyOak"
+        ],
+        "props": {
+          "template_source_object": "Window_InnerSill",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterSill",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -5.244749069213867
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9547500014305115
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.412749290466309,
+            1.758751392364502,
+            0.8917499780654907
+          ],
+          "max": [
+            -5.076748847961426,
+            5.748751163482666,
+            1.0177500247955322
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {
+          "template_source_object": "Window_OuterSill",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.92449951171875
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            1.7850013971328735
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987499713897705,
+            1.7456263303756714,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.861499309539795,
+            1.8243764638900757,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {
+          "template_source_object": "Window_Reveal_Trim",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim.001",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -4.924498558044434
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            5.722500801086426
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987498760223389,
+            5.683125972747803,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.8614983558654785,
+            5.761875629425049,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {
+          "template_source_object": "Window_Reveal_Trim.001",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterHeader",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -5.260499000549316
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.1282498836517334
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.302499294281006,
+            1.758751392364502,
+            3.059999942779541
+          ],
+          "max": [
+            -5.218498706817627,
+            5.748751163482666,
+            3.196499824523926
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {
+          "template_source_object": "Window_OuterHeader",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      },
+      {
+        "name": "Window_Glass_Closed",
+        "type": "MESH",
+        "parent": "Elder_TemplateShell",
+        "world": [
+          [
+            1.0499999523162842,
+            2.5033949668795685e-07,
+            0.0,
+            -5.076748847961426
+          ],
+          [
+            -2.5033949668795685e-07,
+            1.0499999523162842,
+            0.0,
+            3.753751277923584
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.089874267578125,
+            1.8585014343261719,
+            0.9914997816085815
+          ],
+          "max": [
+            -5.063623428344727,
+            5.649001121520996,
+            3.04949951171875
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Window_Glass"
+        ],
+        "props": {
+          "purpose": "Large closed outer-wall window of a second-floor villa bedroom.",
+          "template_source_object": "Window_Glass_Closed",
+          "unity_collider": "mesh"
+        },
+        "vertices": 8
+      }
+    ],
+    "layerCollections": [
+      {
+        "name": "/Scene Collection",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/01_Architecture",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/02_Front_Right_Walls",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/03_CentralMirror",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/04_SleepArea",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/05_WorkAndProps",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/06_StorageReading",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/07_Decor",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/90_Lighting",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/99_Cameras",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      }
+    ]
+  },
+  "Template": {
+    "source": "E:\\Portfolio4\\ArtSource\\SharedRoom\\Templates\\MirrorOfLife_RoomTemplate.blend",
+    "sourceSHA256": "52d008545f2f9633fc2a80e4646858c7401cbe47549df72b1c48e95733363114",
+    "scene": "MOL_VillaBedroom",
+    "sceneObjectCount": 109,
+    "sceneProps": {
+      "presentation_note": "Roof hidden only in viewport; toggle it for an interior overview render.",
+      "revision_notes": "Only bed and desk/chair furniture retained. Mirror kept as the core gameplay object. Previous large version remains in its original file.",
+      "room_enclosure": "Four walls, complete 16.8cm roof, closed door and glazing.",
+      "setting": "A villa second-floor bedroom facing the exterior on its left side.",
+      "template_role": "Shared base room with 6.72 x 3.70 meter mirror, before age-specific customizations",
+      "phase2_scale_note": "Architecture 1.05 about finished floor; chair 1.15; bed, desk and calibrated mirror sizes preserved."
+    },
+    "curtainRows": [],
+    "windowRows": [
+      {
+        "name": "Window_Mullion",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            1.8637499809265137
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.824375033378601,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            1.9031249284744263,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.1237497329711914
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.0843746662139893,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.1631247997283936,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.002",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            4.383749961853027
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.344375133514404,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.42312479019165,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Mullion.003",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.643749713897705
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            5.604374885559082,
+            0.9573746919631958
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.683124542236328,
+            3.083624839782715
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.002",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9967499375343323
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            0.9573749303817749
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            1.0361249446868896
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.003",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.004",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.005",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.393249750137329
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            2.353874683380127
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            2.4326248168945312
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.006",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            2.4937498569488525
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            1.9031248092651367,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            3.0843749046325684,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.007",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            3.1631247997283936,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            4.344374656677246,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Rail.008",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.934999942779541
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.013750076293945
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.044250011444092
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.0295000076293945,
+            4.423125267028809,
+            3.0048749446868896
+          ],
+          "max": [
+            -4.8404998779296875,
+            5.604374885559082,
+            3.083625078201294
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Desk_PaintedWhite"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_InnerSill",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.835249900817871
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9809999465942383
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.108249664306641,
+            1.7797499895095825,
+            0.9284999370574951
+          ],
+          "max": [
+            -4.562250137329102,
+            5.727749824523926,
+            1.0334999561309814
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_HoneyOak"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterSill",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.244750022888184
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            0.9547500014305115
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.412750244140625,
+            1.7587499618530273,
+            0.8917499780654907
+          ],
+          "max": [
+            -5.076749801635742,
+            5.748749732971191,
+            1.0177500247955322
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.924499988555908
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            1.784999966621399
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987500190734863,
+            1.7456250190734863,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.861499786376953,
+            1.8243749141693115,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Reveal_Trim.001",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -4.924499988555908
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            5.722499370574951
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -4.987500190734863,
+            5.683124542236328,
+            0.9022496938705444
+          ],
+          "max": [
+            -4.861499786376953,
+            5.761874198913574,
+            3.138749599456787
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_OuterHeader",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.260499954223633
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            3.1282498836517334
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.302499771118164,
+            1.7587499618530273,
+            3.059999942779541
+          ],
+          "max": [
+            -5.218500137329102,
+            5.748749732971191,
+            3.196499824523926
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_IvoryTrim"
+        ],
+        "props": {},
+        "vertices": 8
+      },
+      {
+        "name": "Window_Glass_Closed",
+        "type": "MESH",
+        "parent": "MOL_SharedRoom_Root",
+        "world": [
+          [
+            1.0499999523162842,
+            0.0,
+            0.0,
+            -5.076749801635742
+          ],
+          [
+            0.0,
+            1.0499999523162842,
+            0.0,
+            3.7537498474121094
+          ],
+          [
+            0.0,
+            0.0,
+            1.0499999523162842,
+            2.0204997062683105
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "boundsBlender": {
+          "min": [
+            -5.089874744415283,
+            1.8585000038146973,
+            0.9914997816085815
+          ],
+          "max": [
+            -5.063624858856201,
+            5.6489996910095215,
+            3.04949951171875
+          ]
+        },
+        "hideRender": false,
+        "hideViewport": false,
+        "hideSet": false,
+        "visibleGet": true,
+        "collections": [
+          "01_Architecture"
+        ],
+        "materials": [
+          "MOL_Window_Glass"
+        ],
+        "props": {
+          "purpose": "Large closed outer-wall window of a second-floor villa bedroom."
+        },
+        "vertices": 8
+      }
+    ],
+    "layerCollections": [
+      {
+        "name": "/Scene Collection",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/01_Architecture",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/02_Front_Right_Walls",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/03_CentralMirror",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/04_SleepArea",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/05_WorkAndProps",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/06_StorageReading",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/07_Decor",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/90_Lighting",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      },
+      {
+        "name": "/Scene Collection/99_Cameras",
+        "exclude": false,
+        "hideViewport": false,
+        "collectionHideRender": false,
+        "collectionHideViewport": false
+      }
+    ]
+  },
+  "allSourceFilesUnchanged": true
+}

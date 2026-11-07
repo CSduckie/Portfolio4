@@ -1,0 +1,93 @@
+// C# 6 execute_code body. ROOT REVIEW REQUIRED; draft only, never run old room builders.
+// Run after frozen input import + prefab repair passes, before saving Level03.
+// This transaction changes scene poses/metadata only; it does not save any scene or asset.
+// Receipt is created by root after reviewing the frozen style package, not by this snippet:
+// {"layoutSha256":"...", "furnitureSha256":"...", "prefabGeometryValidated":true}
+var doc = "Documentation/Verification/AdultOfficeArt_20261027";
+var art = "Assets/_MirrorOfLife/Art/AdultRoom";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+System.Action<bool,string> need = (ok,msg) => { if(!ok) throw new System.InvalidOperationException(msg); };
+need(!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode && !UnityEditor.EditorApplication.isCompiling && !UnityEditor.EditorApplication.isUpdating, "Require settled Edit Mode.");
+need(scene.path == "Assets/_MirrorOfLife/Scenes/Prototype/Level03.unity" && UnityEngine.SceneManagement.SceneManager.sceneCount == 1, "Open formal Level03 alone.");
+System.Func<string,string> sha = p => { using(var h=System.Security.Cryptography.SHA256.Create()) return System.BitConverter.ToString(h.ComputeHash(System.IO.File.ReadAllBytes(p))).Replace("-","").ToLowerInvariant(); };
+var receipt = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(doc+"/RoomIntegration_Receipt.json"));
+need((bool?)receipt["prefabGeometryValidated"] == true, "Import/geometry verification receipt required.");
+need(sha(art+"/Room_Layout.json") == (string)receipt["layoutSha256"] && sha(art+"/Furniture_Animations.json") == (string)receipt["furnitureSha256"], "Reviewed installed manifests changed.");
+var layout = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/Room_Layout.json"));
+var furniture = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(art+"/Furniture_Animations.json"));
+var baseline = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(doc+"/Before/Core_Baseline.json"));
+need((int)layout["revision"] >= 7, "Require canonical rev7-compatible delivery, never rev4.");
+var all = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.SelectMany(scene.GetRootGameObjects(), g=>g.GetComponentsInChildren<UnityEngine.Transform>(true)));
+System.Func<UnityEngine.Transform,string> pathOf = t => { var n=new System.Collections.Generic.List<string>(); for(var x=t;x!=null;x=x.parent)n.Add(x.name); n.Reverse(); return string.Join("/",n.ToArray()); };
+System.Func<string,UnityEngine.Transform> node = p => System.Linq.Enumerable.Single(all,t=>pathOf(t)==p);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector3> vec = v=>new UnityEngine.Vector3((float)v["x"],(float)v["y"],(float)v["z"]);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Quaternion> quat = v=>new UnityEngine.Quaternion((float)v["x"],(float)v["y"],(float)v["z"],(float)v["w"]);
+System.Func<UnityEngine.Vector3,UnityEngine.Vector3,bool> near=(a,b)=>(a-b).sqrMagnitude<0.00000001f;
+System.Action<UnityEngine.Object> dirty=o=>{UnityEditor.EditorUtility.SetDirty(o);if(UnityEditor.PrefabUtility.IsPartOfPrefabInstance(o))UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(o);};
+var captureMethod=typeof(MirrorOfLife.Editor.AdultRoomTemplateVerification).GetMethod("Capture",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+need(captureMethod!=null,"Missing reviewed read-only Capture API.");
+System.Func<Newtonsoft.Json.Linq.JObject> capture=()=>Newtonsoft.Json.Linq.JObject.Parse(captureMethod.Invoke(null,new object[]{"Current"}).ToString());
+var before=capture();
+var originals=new string[]{"_Room3D/BookProjector_Climb","_Room3D/BookProjector_Islands","_Room3D/AdultSupplies/MousePickup","_Room3D/AdultSupplies/WorkDocuments","_Room3D/StudentSupplies/SuitcasePickup"};
+var oldPositions=new UnityEngine.Vector3[]{new UnityEngine.Vector3(-5.6f,.842f,-.29f),new UnityEngine.Vector3(-4.4f,.842f,-.29f),new UnityEngine.Vector3(-5.515f,1.04f,5.59f),new UnityEngine.Vector3(-5.515f,1f,7.69f),new UnityEngine.Vector3(-3.85f,.45f,7.03f)};
+var finalPositions=new UnityEngine.Vector3[]{new UnityEngine.Vector3(-4.02675f,.857f,-4.23f),new UnityEngine.Vector3(-4.02675f,.857f,-5.43f),new UnityEngine.Vector3(1.85325f,1.055f,5.065f),new UnityEngine.Vector3(3.95325f,1.015f,5.065f),new UnityEngine.Vector3(3.29325f,.465f,3.4f)};
+var yaw=UnityEngine.Quaternion.Euler(0,90,0);
+var moves=new System.Collections.Generic.Dictionary<string,UnityEngine.Vector3>();
+var rotations=new System.Collections.Generic.Dictionary<string,UnityEngine.Quaternion>();
+var labMoves=new System.Collections.Generic.Dictionary<string,UnityEngine.Vector3>();
+var labBoth=new System.Collections.Generic.HashSet<string>();
+for(int i=0;i<originals.Length;i++) {
+    var p=originals[i]; var t=node(p);
+    need(near(t.position,oldPositions[i]) && UnityEngine.Quaternion.Angle(t.rotation,UnityEngine.Quaternion.identity)<.001f,"Already migrated/mixed/live pose: "+p);
+    var spec=System.Linq.Enumerable.Single(layout["relocations"],v=>(string)v["rootPath"]==p);
+    need(near(vec(spec["positionUnity"]),finalPositions[i]),"Style package moved a protected functional target: "+p);
+    var key=p+"::UnityEngine.Transform[0]";
+    need((string)before["objects"][key]["globalObjectId"]==(string)baseline["objects"][key]["globalObjectId"],"Original root identity changed: "+p);
+    var lab=t.GetComponent<MirrorOfLife.LabInteractable>(); need(lab!=null && near(lab.placedPosition,UnityEngine.Vector3.zero),"Unexpected placed state: "+p);
+    moves.Add(p,finalPositions[i]); rotations.Add(p,yaw); labMoves.Add(p,finalPositions[i]);
+}
+var extraPaths=new string[]{"_Room3D/FloorMirror","_Room3D/Floor","_Room3D/Explorer_Room","_Room3D/_AdultRoom_Model/_AdultRoomLighting"};
+var extraOld=new UnityEngine.Vector3[]{new UnityEngine.Vector3(0,0,8.4f),new UnityEngine.Vector3(0,-.25f,0),new UnityEngine.Vector3(0,.05f,1),UnityEngine.Vector3.zero};
+var extraNew=new UnityEngine.Vector3[]{new UnityEngine.Vector3(4.66325f,.015f,-.45f),new UnityEngine.Vector3(-3.73675f,-.235f,-.45f),new UnityEngine.Vector3(-2.73675f,.065f,-.45f),new UnityEngine.Vector3(-3.73675f,.015f,-.45f)};
+for(int i=0;i<extraPaths.Length;i++){var t=node(extraPaths[i]);need(near(t.position,extraOld[i])&&UnityEngine.Quaternion.Angle(t.rotation,UnityEngine.Quaternion.identity)<.001f,"Unexpected migration base: "+extraPaths[i]);moves.Add(extraPaths[i],extraNew[i]);rotations.Add(extraPaths[i],yaw);}
+foreach(var p in new[]{"_Room3D","_Room3D/_AdultRoom_Model","_Room3D/_AdultRoom_Model/StaticRoom","_Room3D/_AdultRoom_Model/AnimatedFurniture"}){
+    var t=node(p);need(near(t.localPosition,UnityEngine.Vector3.zero)&&near(t.localScale,UnityEngine.Vector3.one)&&UnityEngine.Quaternion.Angle(t.localRotation,UnityEngine.Quaternion.identity)<.001f,"Do not double-transform canonical wrapper: "+p);
+}
+var mirror="_Room3D/FloorMirror/Enter the mirror";
+need(near(node(mirror).localScale,new UnityEngine.Vector3(4.8f,3.7f,.12f))&&near(node("_Room3D/FloorMirror").localScale,new UnityEngine.Vector3(1.4f,1,1)),"Original functional mirror size changed.");
+labMoves.Add(mirror,new UnityEngine.Vector3(4.66325f,2.015f,-.45f));
+foreach(var s in furniture["parts"]){
+    var id=(string)s["id"]; var group=id.StartsWith("Adult_Archive_",System.StringComparison.Ordinal)?"Adult_ArchivePair":"Adult_WorkDeskDrawers";
+    var p="_Room3D/_AdultRoom_Model/AnimatedFurniture/"+group+"/"+id;
+    var t=node(p);var pose=s["closedTransformUnity"];need(near(t.localScale,vec(pose["scaleUnity"])),"Furniture scale change not authorized: "+p);
+    moves.Add(p,vec(pose["positionUnity"]));rotations.Add(p,quat(pose["rotationUnity"]));
+    var motion=p+"/AssetRoot/Motion";need(node(motion).GetComponent<MirrorOfLife.AnimatedRoomFurniture>()!=null,"Missing original furniture behavior.");
+    labMoves.Add(motion,vec(pose["positionUnity"]));labBoth.Add(motion);
+}
+var slippers="_Room3D/_AdultRoom_Model/Slippers";need(node(slippers).gameObject.activeSelf,"Old slippers already retired: mixed migration state.");
+var cm="_Presentation/PF_CinemachineRig/CM_Room";
+var rig=node("_Presentation/PF_CinemachineRig").GetComponent<MirrorOfLife.CinemachineRig>();
+need(rig!=null&&rig.roomViewTarget==node("_Room3D/Explorer_Room/ViewTarget_Cinemachine")&&rig.roomVirtualCamera.transform==node(cm),"Unexpected room camera binding.");
+need(Newtonsoft.Json.Linq.JToken.DeepEquals(before["books"],baseline["books"]),"Notebook local meshes/proxy/active state changed before migration.");
+UnityEditor.Undo.IncrementCurrentGroup();int undo=UnityEditor.Undo.GetCurrentGroup();UnityEditor.Undo.SetCurrentGroupName("Adult room rev4 to canonical poses");
+try {
+    foreach(var item in moves){var t=node(item.Key);UnityEditor.Undo.RecordObject(t,"Canonical room pose");t.SetPositionAndRotation(item.Value,rotations[item.Key]);dirty(t);}
+    foreach(var item in labMoves){var lab=node(item.Key).GetComponent<MirrorOfLife.LabInteractable>();need(lab!=null,"Missing original interactable.");UnityEditor.Undo.RecordObject(lab,"Canonical return position");lab.homePosition=item.Value;if(labBoth.Contains(item.Key))lab.placedPosition=item.Value;dirty(lab);}
+    // Only explicit room virtual camera author pose changes. No Brain update or shared-rig move.
+    var camera=node(cm);UnityEditor.Undo.RecordObject(camera,"Use migrated room eye author pose");camera.SetPositionAndRotation(rig.roomViewTarget.position,rig.roomViewTarget.rotation);dirty(camera);
+    moves.Add(cm,camera.position);rotations.Add(cm,camera.rotation);
+    need(near(camera.position,new UnityEngine.Vector3(-2.73675f,1.715f,-.45f)),"Unexpected room eye; do not save a stale out-of-room camera pose.");
+    UnityEditor.Undo.RecordObject(node(slippers).gameObject,"Retire duplicated standalone slippers");node(slippers).gameObject.SetActive(false);dirty(node(slippers).gameObject);
+    UnityEngine.Physics.SyncTransforms();
+    var after=capture();var expected=(Newtonsoft.Json.Linq.JObject)before["objects"].DeepClone();
+    foreach(var p in moves.Keys){var k=p+"::UnityEngine.Transform[0]";foreach(var field in new[]{"m_LocalPosition","m_LocalRotation"})expected[k]["raw"]["Transform"][field]=after["objects"][k]["raw"]["Transform"][field].DeepClone();}
+    foreach(var p in labMoves.Keys){var k=p+"::MirrorOfLife.LabInteractable[0]";expected[k]["raw"]["MonoBehaviour"]["homePosition"]=after["objects"][k]["raw"]["MonoBehaviour"]["homePosition"].DeepClone();if(labBoth.Contains(p))expected[k]["raw"]["MonoBehaviour"]["placedPosition"]=after["objects"][k]["raw"]["MonoBehaviour"]["placedPosition"].DeepClone();}
+    expected[slippers+"::GameObject"]["raw"]["GameObject"]["m_IsActive"]=false;
+    need(Newtonsoft.Json.Linq.JToken.DeepEquals(expected,after["objects"]),"Unexpected serialized scene delta; reverting scene transaction.");
+    foreach(var k in new[]{"books","renderSettings","savedRenderAndLightmapSettings","protectedFiles"})need(Newtonsoft.Json.Linq.JToken.DeepEquals(before[k],after[k]),"Protected section changed: "+k);
+    foreach(var item in moves){need(near(node(item.Key).position,item.Value)&&UnityEngine.Quaternion.Angle(node(item.Key).rotation,rotations[item.Key])<.001f,"Pose did not persist: "+item.Key);}
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.Undo.CollapseUndoOperations(undo);
+    System.IO.File.WriteAllText(doc+"/RoomIntegration_SceneBefore.json",before.ToString());
+    System.IO.File.WriteAllText(doc+"/RoomIntegration_SceneAfter.json",after.ToString());
+    return "Canonical scene pose transaction passed. Scene remains unsaved. Root must run geometry + full baseline protection + functional checks, then save with CM_Room author pose at migrated ViewTarget.";
+} catch {UnityEditor.Undo.RevertAllDownToGroup(undo);throw;}

@@ -1,0 +1,9 @@
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s.State.Mode!=MirrorOfLife.WorldMode.Room||s.IsTransitioning) throw new System.Exception("Return not finished.");
+string id=s.weights.itemIds[0];
+var pickup=UnityEngine.Object.FindObjectsByType<MirrorOfLife.StudentWeightRoomPickup>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Single(p=>p.Pickup.session==s&&p.Pickup.itemId==id);
+var monitors=s.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.MirrorFeedMonitor>(true)).ToArray();
+bool ejected=s.weights.DeployedCount==0&&s.State.Item(id)==MirrorOfLife.ItemStatus.Available&&pickup.Motion.State==MirrorOfLife.CarryableBlockState.Dynamic&&pickup.Motion.Body.useGravity&&!pickup.Motion.Body.isKinematic;
+var report=new{scene=s.gameObject.scene.name,returned=true,grounded=s.room.GetComponent<UnityEngine.CharacterController>().isGrounded,roomEye=s.roomCamera.transform.position.ToString(),bookEjected=ejected,bookPosition=pickup.transform.position.ToString(),allScreensLive=monitors.All(m=>m.HasLiveTexture&&m.SourceTexture==s.mirrorCamera.targetTexture),monitorCount=monitors.Length};
+System.IO.File.WriteAllText("E:/Portfolio4/Documentation/Verification/Level2WallProjectionTest_20261101/RuntimeAcceptance.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+return report;

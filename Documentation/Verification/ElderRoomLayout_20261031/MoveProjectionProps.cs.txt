@@ -1,0 +1,36 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="Level04"||EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Level04 Edit Mode required");
+var room=GameObject.Find("_Room3D");
+var shelf=room.transform.Find("_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Bookshelf.001");
+if(shelf==null || (shelf.position-new Vector3(.95f,.015f,5.10f)).magnitude>.001f)throw new System.Exception("Bookshelf move must be applied first");
+var names=new[]{"ProjectionBlock_Long","ProjectionBlock_Longer"};
+var heights=new[]{.121083f,.596459f};
+var evidence=new System.Collections.Generic.List<object>();
+Undo.IncrementCurrentGroup();var group=Undo.GetCurrentGroup();Undo.SetCurrentGroupName("Relocate elder projection props to lower shelves");
+try{
+ for(int i=0;i<names.Length;i++){
+  var t=room.transform.Find("ElderSupplies/"+names[i]);if(t==null)throw new System.Exception("Missing original projection prop");
+  var prop=t.GetComponent<MirrorOfLife.LabInteractable>();var block=t.GetComponent<MirrorOfLife.CarryableBlock>();
+  if(prop==null||block==null||!t.gameObject.activeInHierarchy)throw new System.Exception("Projection prop unavailable");
+  var position=new Vector3(.925f,heights[i],4.75f);
+  Undo.RecordObject(t,"Move projection prop");Undo.RecordObject(prop,"Update projection prop reset position");
+  t.SetPositionAndRotation(position,Quaternion.Euler(0,90,0));prop.homePosition=position;
+  EditorUtility.SetDirty(t);EditorUtility.SetDirty(prop);
+  if(PrefabUtility.IsPartOfPrefabInstance(t))PrefabUtility.RecordPrefabInstancePropertyModifications(t);
+  if(PrefabUtility.IsPartOfPrefabInstance(prop))PrefabUtility.RecordPrefabInstancePropertyModifications(prop);
+  Physics.SyncTransforms();
+  var hits=new System.Collections.Generic.List<object>();
+  foreach(float z in new[]{4.40f,4.75f,5.10f}){
+   bool supported=false;string hitName="";float top=0;
+   foreach(var hit in Physics.RaycastAll(new Vector3(.925f,position.y,z),Vector3.down,.15f,Physics.AllLayers,QueryTriggerInteraction.Ignore))
+    if(hit.collider.transform.IsChildOf(shelf)&&hit.normal.y>.8f){supported=true;hitName=hit.collider.name;top=hit.point.y;break;}
+   if(!supported)throw new System.Exception(names[i]+" has no shelf support at "+z);
+   hits.Add(new{z=z,collider=hitName,supportTop=top});
+  }
+  evidence.Add(new{name=names[i],blockId=block.blockId,position=new[]{position.x,position.y,position.z},homeMatches=(prop.homePosition-t.position).sqrMagnitude<.0000001f,support=hits});
+ }
+ Undo.FlushUndoRecordObjects();Undo.CollapseUndoOperations(group);
+ UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+ System.IO.File.WriteAllText("Documentation/Verification/ElderRoomLayout_20261031/ProjectionProps_Receipt.json",Newtonsoft.Json.JsonConvert.SerializeObject(evidence,Newtonsoft.Json.Formatting.Indented));
+ return evidence;
+}catch{Undo.FlushUndoRecordObjects();Undo.RevertAllDownToGroup(group);throw;}

@@ -1,0 +1,6 @@
+var s = UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+var user = s.checkpoints.interactor;
+var block = s.projection.blocks.First(b=>b!=null && b.gameObject.activeInHierarchy);
+bool held = user.PickUp(block.GetComponent<MirrorOfLife.LabInteractable>());
+bool placing = held && user.BeginPlacement();
+return new {held=held,placing=placing,transition=s.IsTransitioning,block=block.name,position=block.transform.position.ToString(),mirror=s.projection.mirrorSurface.position.ToString()};

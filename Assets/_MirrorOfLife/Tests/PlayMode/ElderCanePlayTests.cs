@@ -82,7 +82,7 @@ namespace MirrorOfLife.Tests
             Assert.IsFalse(prop.Interact(user));
             Assert.IsFalse(session.State.CaneEquipped);
             Assert.AreEqual(ItemStatus.Available, session.State.Item("cane"));
-            StringAssert.Contains("baseball bat", prop.Prompt);
+            StringAssert.DoesNotContain("E /", prop.Prompt, "An unavailable inherited tool must not advertise an actionable interaction.");
 
             Assert.IsTrue(session.State.Acquire(ElderCaneController.BatItemId));
             int count = session.State.OwnedItems.Count;

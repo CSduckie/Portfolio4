@@ -1,0 +1,11 @@
+if(!Application.isPlaying)throw new System.Exception("Play Mode required");
+var s=UnityEngine.Object.FindFirstObjectByType<MirrorOfLife.GameSession>();
+if(s.gameObject.scene.name!="Level1TestScene")throw new System.Exception("Expected Level1TestScene");
+Application.runInBackground=true;
+s.enabled=false;s.room.enabled=false;s.side.enabled=false;
+if(s.sideInteractor!=null)s.sideInteractor.enabled=false;
+if(s.checkpoints.interactor!=null)s.checkpoints.interactor.enabled=false;
+s.CompleteTransition(MirrorOfLife.WorldMode.Side);
+var point=UnityEngine.Object.FindObjectsByType<MirrorOfLife.CheckpointPoint>(FindObjectsSortMode.None).Single(p=>p.name=="Checkpoint_TownMarket");
+s.side.Teleport(point.RespawnPosition+Vector3.left*2.5f);
+return new{scene=s.gameObject.scene.name,checkpoint=point.name,at=new[]{point.RespawnPosition.x,point.RespawnPosition.y,point.RespawnPosition.z}};

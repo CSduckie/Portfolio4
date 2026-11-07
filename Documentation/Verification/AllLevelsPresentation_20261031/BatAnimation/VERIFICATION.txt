@@ -1,0 +1,40 @@
+Level03 adult bat presentation -- 2026-10-31
+
+Animation: Quaternius Universal Animation Library 2 (Standard, CC0).
+Sword_Regular_A and Sword_Regular_A_Rec are real authored humanoid melee clips
+retargeted to the existing Synty character. They are adapted for a baseball bat,
+not baseball-sport motion capture. SOURCE.txt next to the imported FBX records
+author pages, license and original archive/FBX SHA256 hashes.
+
+The Level03-only AC_AdultBat controller copies the existing locomotion controller
+and adds a full-body action layer. AdultBatSwingVisual drives presentation from
+BatController.SwingPresented; original hit, cooldown, interaction and break
+timing stay authoritative. Root motion is disabled. Pause freezes the action;
+room/mirror transitions cancel it. Inventory possession remains unchanged.
+The bat is equipped visually during the swing and recovery, then hidden so the
+existing empty-hand idle animation does not display a bat through an open hand.
+
+Held art: 18 MeshRenderers copied from the existing Level02 wooden baseball bat
+prefab. No collision, item scripts, shared meshes or shared materials are changed.
+PF_AdultHeldBatVisual is the dedicated display prefab. The actual hand has no
+mapped Humanoid finger bones. The fallback uses local +Z for the bat shaft and
+palm offset (0.10, -0.002, 0), based on its existing unmapped finger transforms.
+
+Installed via coordinator Unity MCP. All 2 adult animation PlayMode tests passed
+before the final palm/idle adjustment; coordinator repeats them after adjustment.
+Tests cover actual arm/spine movement, held mesh existence without colliders,
+root stability, pause, visual recovery, unchanged ownership, and immediate glass
+break with same-frame E event deduplication. Idle/recovery-hidden assertions were
+added for the final change.
+
+Visual evidence:
+05_CaptureAcrossRealFrames.cs.txt waits >=4 real player-loop frames per pose and
+captures both URP closeup and actual GameView screenshots. The initial corrected
+wooden-bat run rendered 50 game camera frames and completed successfully.
+Screenshots/RealFrames/03_Strike_018_GameView.png and 04_FollowThrough_032_Closeup.png
+show actual full-body skinning and the wooden bat following the right hand.
+Earlier files at Screenshots root and 03_CaptureSwingPlay.cs.txt are superseded:
+the old same-call sampler showed stale GPU skinning and placeholder geometry.
+Sampling changes are temporary Play state and restored by Stop; never save them.
+
+The coordinator owns final scene save and final post-adjustment tests/screenshots.

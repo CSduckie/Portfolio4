@@ -225,6 +225,47 @@ namespace MirrorOfLife.Tests
             Assert.IsTrue(prop.Interact(user), "Physical room interaction failed: " + prop.name + ": " + Context);
             Trace("Room tool collected: " + prop.name); yield return null;
         }
+        private IEnumerator CollectAndPackRoomSuitcaseContinuous()
+        {
+            var pickup = session.adultSuitcase.roomPickup; Assert.IsNotNull(pickup);
+            var prop = pickup.GetComponent<LabInteractable>();
+            // Stations reuse the previously measured clear canonical room aisle; every move uses the real CC.
+            yield return RoomCorridorTo(new Vector2(3.25f, 2.3f));
+            AimAndVerify(prop, prop.GetComponent<Collider>().bounds.center);
+            Assert.IsTrue(prop.Interact(user)); Assert.IsTrue(pickup.IsHeld);
+            Assert.IsFalse(pickup.IsCollected); Assert.IsNull(user.HeldProp);
+            Vector3 eye = session.room.transform.position + Vector3.up * roomEyeHeight;
+            AdultBookTestFlow.AimRoomView(session, eye, Quaternion.LookRotation(Vector3.back, Vector3.up));
+            Assert.IsTrue(pickup.TryPlaceOnFloor(user), "The actual case must fit in the clear floor aisle.");
+            float deadline = Time.realtimeSinceStartup + pickup.openSeconds + 8f;
+            while (pickup.Phase != AdultSuitcasePickup.PackingPhase.Open && Time.realtimeSinceStartup < deadline)
+            { NoRespawn(); Assert.IsFalse(pickup.IsCollected); yield return null; }
+            Assert.AreEqual(AdultSuitcasePickup.PackingPhase.Open, pickup.Phase);
+            Assert.IsFalse(pickup.IsPacked); Trace("Carried case placed on real floor and opened");
+            // Step sideways before approaching the files; do not walk through the newly placed case.
+            yield return RoomSegment(new Vector2(2f, 2.3f));
+            yield return RoomSegment(new Vector2(2f, 2.65f));
+            var documents = Named<LabInteractable>("WorkDocuments");
+            AimAndVerify(documents, documents.GetComponent<Collider>().bounds.center);
+            Assert.IsTrue(documents.Interact(user)); Assert.IsTrue(session.State.CanUse("work_documents"));
+            Assert.IsFalse(pickup.IsCollected);
+            yield return RoomSegment(new Vector2(3.25f, 2.3f));
+            AimAndVerify(prop, prop.GetComponent<Collider>().bounds.center);
+            Assert.IsTrue(prop.Interact(user)); Assert.AreEqual(AdultSuitcasePickup.PackingPhase.Packing, pickup.Phase);
+            deadline = Time.realtimeSinceStartup + pickup.packSeconds + pickup.closeSeconds + 8f;
+            bool closingSeen = false;
+            while (!pickup.IsCollected && Time.realtimeSinceStartup < deadline)
+            {
+                NoRespawn(); Assert.IsFalse(pickup.IsPacked);
+                if (pickup.Phase == AdultSuitcasePickup.PackingPhase.Closing) closingSeen = true;
+                yield return null;
+            }
+            Assert.IsTrue(closingSeen); Assert.IsTrue(pickup.IsCollected); Assert.IsTrue(pickup.IsPacked);
+            Assert.IsFalse(prop.GetComponent<Collider>().enabled);
+            Assert.AreEqual(1, session.State.OwnedItems.Count(value => value == "suitcase"));
+            Trace("Work files entered the real open case; closed case unlocked inventory");
+            yield return null;
+        }
         private IEnumerator WaitForTransition(WorldMode mode, Vector3 preservedSide)
         {
             Assert.IsTrue(session.IsTransitioning, "The real mirror transition did not start: " + Context);
@@ -276,11 +317,13 @@ namespace MirrorOfLife.Tests
             for (int i = 0; i < 150 && !single.IsSettled; i++) SideStep();
             plate.Evaluate(); Assert.IsTrue(single.IsSettled); Assert.IsTrue(plate.IsPressed); Assert.IsTrue(plate.doors[0].IsOpen);
             Assert.AreEqual(3f, plate.DetectedMass, .01f);
+            yield return AdultDoorTestFlow.WaitOpen(plate.doors[0]);
             if (id == "B") BreakGlass("UpperArch_RightGlass");
             Assert.IsTrue(session.side.TryJump(), "Cannot jump past the deployed case at " + id + ": " + Context);
-            Walk(plate.doors[0].transform.position.x + .6f, floor);
+            Walk(AdultDoorTestFlow.SafeExitX(plate.doors[0], session.side.GetComponent<CharacterController>()), floor);
             Assert.IsTrue(owner.TryRecall()); plate.Evaluate();
             Assert.IsFalse(plate.IsPressed); Assert.IsFalse(plate.doors[0].IsOpen, "Door did not close behind Jay: " + id);
+            yield return AdultDoorTestFlow.WaitClosed(plate.doors[0]);
             Assert.IsFalse(single.gameObject.activeInHierarchy);
             Assert.AreEqual(1, Object.FindObjectsByType<AdultWorkSuitcase>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length);
             crossedDoors.Add(id); Trace("Crossed and released gate " + id); yield return null;
@@ -411,8 +454,7 @@ namespace MirrorOfLife.Tests
         [UnityTest] public IEnumerator InitialSpawnToAdultGoalUsesEveryToolWithoutTeleportingOrRespawning()
         {
             yield return TakeRoomProp(Named<LabInteractable>("MousePickup"));
-            yield return TakeRoomProp(Object.FindFirstObjectByType<AdultSuitcasePickup>().GetComponent<LabInteractable>());
-            yield return TakeRoomProp(Named<LabInteractable>("WorkDocuments"));
+            yield return CollectAndPackRoomSuitcaseContinuous();
             Assert.IsTrue(session.State.CanUse("mouse")); Assert.IsTrue(session.adultSuitcase.IsCollected);
             Assert.IsTrue(session.State.CanUse("work_documents"));
             yield return EnterMirror(); Assert.AreEqual(initialSidePosition, session.side.transform.position);

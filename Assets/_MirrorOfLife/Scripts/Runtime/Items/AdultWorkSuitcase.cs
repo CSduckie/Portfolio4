@@ -82,8 +82,9 @@ namespace MirrorOfLife
             Vector3 half = HalfSize;
             Vector3 probe = new Vector3(Mathf.Max(.001f, half.x - .002f), Mathf.Max(.001f, half.y - .002f), Mathf.Max(.001f, half.z - .002f));
             var actor = session.side != null ? session.side.GetComponent<CharacterController>() : null;
-            int mask = owner.collisionMask;
-            if (actor != null) mask |= 1 << actor.gameObject.layer;
+            bool blocksActor = AdultPlacementGeometry.BlocksActor(solid, actor);
+            int mask = owner.collisionMask.value & ~solid.excludeLayers.value;
+            if (blocksActor) mask |= 1 << actor.gameObject.layer;
             foreach (var hit in Physics.BoxCastAll(Center, probe, Vector3.down,
                 transform.rotation, distance + .018f, mask, QueryTriggerInteraction.Ignore))
             {
@@ -91,7 +92,7 @@ namespace MirrorOfLife
                 float clearance = Mathf.Max(0, hit.distance - .012f);
                 if (clearance < allowed) { allowed = clearance; support = hit.collider; }
             }
-            if (actor != null && actor.enabled)
+            if (blocksActor && actor.enabled)
                 foreach (var hit in Physics.BoxCastAll(Center, half, Vector3.down, transform.rotation,
                     distance + .018f, 1 << actor.gameObject.layer, QueryTriggerInteraction.Ignore))
                     if (hit.collider == actor)

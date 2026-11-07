@@ -1,0 +1,19 @@
+Level04 暖光与简洁电视柜门交付 / 2026-10-31
+
+正式 Level04 已保存，Edit Mode，dirty=false，Console error/warning=0。
+最终 SHA256：9e39eb7d6ba3df8b20f69a4b9af7ffd91171406f09aa3d805ef8eddbcea93110
+
+用户最新要求：柜门太多竖条了，干净一点。
+通过建模聊天的 live Blender MCP 从完整源移除20条柜门装饰竖条，保留平整浅绿色门板、外框和把手。完整源仍为 ArtSource/SharedRoom/Elder/HomeRevision_20261031/Level04_ElderRoom_Current.blend。
+通过 Unity MCP 仅覆盖电视柜原 MeshFilter.sharedMesh，复用原5材质，保留 Transform、BoxCollider 和 .815m 柜顶承托。新资产见 Final_Receipt.json。
+
+同时完成老年房电视和阅读区局部午后暖光。详细灯光参数和镜子往返验证见 Lighting_Review.txt。
+没有改变全局环境光、原方向光、相机或后处理。
+
+独立最终保存检查：灯光中间版与最终版同为925块，唯一变化是指定柜体的mesh override；其余924块字节完全一致。全部灯光、481个2D块、92个脚本组件、4相机、镜面及功能对象均保持。
+Before_Side.png 与 Final_Side.png 的1600x900像素完全一致。
+镜子 Room -> Side -> Room 已通过；没有进行完整关卡通关测试。
+
+Unity 实际渲染截图：Screenshots/Final_TV_Close.png、Final_TV.png、Final_Reading.png、Final_Window.png。
+截图为复制房间相机参数后的固定位置渲染，不是 Blender 预览。
+不要重跑初始整屋导入覆盖此结果；模型导出基线需叠加 TVDoors_Simple_20261031 的最新门板增量。

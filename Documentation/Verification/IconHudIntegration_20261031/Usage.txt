@@ -1,0 +1,17 @@
+库存及按键图标接入 / 2026-10-31
+
+全部六个原型场景共用图标库：Assets/_MirrorOfLife/Resources/UI/DefaultUiIcons.asset。
+Items 按道具 ID 绑定 Sprite；Controls 按按键 PNG 文件基名绑定 Sprite。
+库存使用白色图标，保持现有方格、数量标记、冷却遮罩。
+成人公文箱显示141图标，学生轮箱显示142图标；公文箱仍须完成装箱动画才能进入库存。
+泡泡棒、GBA、棒球棍和拐杖的配套图标位于 Art/UI/Icons/Custom，保留 SVG 源文件。
+
+按键提示由 ContextualControlsHud 驱动 ControlPromptIcons：
+按键帽与鼠标图标在动作文字前方；原有状态决定提示何时增减。
+暂停、镜子过渡和场景转场时同步隐藏，不影响原有库存及左上角检查点提示。
+按钮 Sprite 已裁去透明留白，原 Kenney PNG 没有改动。
+运行时可在 HUD 上的 ControlPromptIcons 调整 iconHeight、actionGap、rowGap。
+
+验证：2项EditMode图标测试通过；PlayMode共9项，8项首轮通过。
+旧跨关测试未覆盖既有装箱流程，已按真实拾取/放地/文件装箱/合盖流程更新，单项重跑通过。
+截图均为 Unity MCP 实际 Game View；仅在运行时准备了道具持有状态，未把截图用库存状态保存进场景。

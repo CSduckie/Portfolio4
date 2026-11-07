@@ -1,0 +1,7 @@
+var sc=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(sc.name!="Level4WallProjectionTestScene") throw new System.Exception("Wrong scene.");
+var roots=sc.GetRootGameObjects(); var room=roots.Single(g=>g.name=="_Room3D");
+var s=roots.SelectMany(g=>g.GetComponentsInChildren<MirrorOfLife.GameSession>(true)).Single();
+UnityEngine.Physics.SyncTransforms();
+var spot=new UnityEngine.Vector3(-1.8f,.1f,-4.7f);
+return new{floor=room.GetComponentsInChildren<UnityEngine.Renderer>(true).Where(r=>r.gameObject.activeInHierarchy&&r.name.Contains("Floor_OakPlanks")).Select(r=>new{name=r.name,min=r.bounds.min.ToString("F4"),max=r.bounds.max.ToString("F4")}).ToArray(),blocks=s.projection.blocks.Select(b=>new{name=b.name,id=b.blockId,position=b.transform.position.ToString(),book=b.GetComponent<MirrorOfLife.BookProjectionSource>()!=null}).ToArray(),grid=s.checkpoints.interactor.gridPlacement!=null,language=roots.SelectMany(r=>r.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true)).Where(m=>m!=null&&(m.GetType().Name.Contains("Chinese")||m.GetType().Name.Contains("Highlight"))).Select(m=>m.GetType().Name).ToArray(),spawnColliders=UnityEngine.Physics.OverlapCapsule(spot+UnityEngine.Vector3.up*.35f,spot+UnityEngine.Vector3.up*1.45f,.3f,-1,UnityEngine.QueryTriggerInteraction.Ignore).Where(c=>c.gameObject.scene==sc&& !c.transform.IsChildOf(s.room.transform)).Select(c=>c.name).ToArray()};
