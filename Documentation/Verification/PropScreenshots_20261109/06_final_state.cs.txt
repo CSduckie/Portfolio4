@@ -1,0 +1,6 @@
+var expected="Assets/_MirrorOfLife/Scenes/Tests/Level2WallProjectionTestScene.unity";
+var s=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(s.path!=expected||s.isDirty||UnityEngine.SceneManagement.SceneManager.sceneCount!=1)throw new System.Exception("Editor state changed");
+int temp=0;foreach(var go in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.GameObject>())if(go.name=="PropCapture")temp++;
+if(temp!=0)throw new System.Exception("Temporary captures remain");
+var data=new Newtonsoft.Json.Linq.JObject{["passed"]=true,["activeScene"]=s.path,["dirty"]=s.isDirty,["sceneCount"]=UnityEngine.SceneManagement.SceneManager.sceneCount,["remainingCaptureRoots"]=temp,["playing"]=UnityEditor.EditorApplication.isPlaying};
+string output=System.IO.Path.Combine(System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName,"Documentation/Verification/PropScreenshots_20261109/Final_EditorState.json");System.IO.File.WriteAllText(output,data.ToString());return data.ToString();

@@ -1,0 +1,45 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling) throw new System.Exception("Editor is busy");
+string project=System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+var request=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Documentation/Verification/PropScreenshots_20261109/capture_request.json")));
+string scenePath=(string)request["scene"];var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();bool dirty=original.isDirty;
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(scenePath);
+var result=new Newtonsoft.Json.Linq.JArray();
+System.Func<UnityEngine.Transform,string> path=null;path=t=>t.parent!=null?path(t.parent)+"/"+t.name:t.name;
+var transforms=new System.Collections.Generic.Dictionary<string,UnityEngine.Transform>();foreach(var root in scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true))transforms[path(t)]=t;
+try{
+ foreach(var item in (Newtonsoft.Json.Linq.JArray)request["items"]){
+  string targetPath=(string)item["path"];var target=transforms[targetPath];var renderers=new System.Collections.Generic.List<UnityEngine.Renderer>();
+  foreach(var r in target.GetComponentsInChildren<UnityEngine.Renderer>(true))if(r.enabled&&r.gameObject.activeInHierarchy&&(r is UnityEngine.MeshRenderer||r is UnityEngine.SkinnedMeshRenderer))renderers.Add(r);
+  if(renderers.Count==0)throw new System.Exception("No visible mesh: "+targetPath);
+  UnityEngine.Bounds bounds=renderers[0].bounds;foreach(var r in renderers)bounds.Encapsulate(r.bounds);
+  var preview=new UnityEditor.PreviewRenderUtility();var ownedMeshes=new System.Collections.Generic.List<UnityEngine.Mesh>();UnityEngine.Texture2D image=null;
+  try{
+   var root=new UnityEngine.GameObject("PropCapture");root.hideFlags=UnityEngine.HideFlags.HideAndDontSave;preview.AddSingleGO(root);
+   foreach(var r in renderers){
+    var mf=r.GetComponent<UnityEngine.MeshFilter>();var sk=r as UnityEngine.SkinnedMeshRenderer;UnityEngine.Mesh mesh=null;
+    if(sk!=null){mesh=new UnityEngine.Mesh();sk.BakeMesh(mesh);}else if(mf!=null&&mf.sharedMesh!=null){if(!mf.sharedMesh.isReadable)throw new System.Exception("Unreadable mesh: "+path(r.transform));mesh=UnityEngine.Object.Instantiate(mf.sharedMesh);}
+    if(mesh==null)continue;ownedMeshes.Add(mesh);var matrix=r.localToWorldMatrix;var normalMatrix=matrix.inverse.transpose;var vertices=mesh.vertices;var normals=mesh.normals;var tangents=mesh.tangents;
+    for(int i=0;i<vertices.Length;i++)vertices[i]=matrix.MultiplyPoint3x4(vertices[i])-bounds.center;
+    for(int i=0;i<normals.Length;i++)normals[i]=normalMatrix.MultiplyVector(normals[i]).normalized;
+    for(int i=0;i<tangents.Length;i++){var t=matrix.MultiplyVector(new UnityEngine.Vector3(tangents[i].x,tangents[i].y,tangents[i].z)).normalized;tangents[i]=new UnityEngine.Vector4(t.x,t.y,t.z,tangents[i].w);}
+    mesh.vertices=vertices;if(normals.Length>0)mesh.normals=normals;if(tangents.Length>0)mesh.tangents=tangents;mesh.RecalculateBounds();
+    var go=new UnityEngine.GameObject(r.name);go.hideFlags=UnityEngine.HideFlags.HideAndDontSave;go.transform.SetParent(root.transform,false);go.AddComponent<UnityEngine.MeshFilter>().sharedMesh=mesh;var renderer=go.AddComponent<UnityEngine.MeshRenderer>();renderer.sharedMaterials=r.sharedMaterials;renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;renderer.receiveShadows=true;
+    var block=new UnityEngine.MaterialPropertyBlock();r.GetPropertyBlock(block);renderer.SetPropertyBlock(block);
+   }
+   var camera=preview.camera;camera.orthographic=true;camera.clearFlags=UnityEngine.CameraClearFlags.SolidColor;camera.backgroundColor=new UnityEngine.Color(.92f,.93f,.94f,1);camera.allowHDR=false;camera.allowMSAA=true;camera.aspect=1;
+   var direction=new UnityEngine.Vector3(-1,.8f,-1).normalized;if(item["viewDirection"]!=null){var d=item["viewDirection"];direction=new UnityEngine.Vector3((float)d[0],(float)d[1],(float)d[2]).normalized;}
+   float radius=Mathf.Max(.05f,bounds.extents.magnitude);camera.transform.position=direction*(radius*4+1);camera.transform.rotation=UnityEngine.Quaternion.LookRotation(-direction,UnityEngine.Vector3.up);
+   float maxX=0,maxY=0;var ext=bounds.extents;for(int ix=-1;ix<=1;ix+=2)for(int iy=-1;iy<=1;iy+=2)for(int iz=-1;iz<=1;iz+=2){var v=UnityEngine.Quaternion.Inverse(camera.transform.rotation)*new UnityEngine.Vector3(ix*ext.x,iy*ext.y,iz*ext.z);maxX=Mathf.Max(maxX,Mathf.Abs(v.x));maxY=Mathf.Max(maxY,Mathf.Abs(v.y));}
+   float padding=item["padding"]!=null?(float)item["padding"]:1.14f;
+   camera.orthographicSize=Mathf.Max(.01f,Mathf.Max(maxX,maxY))*padding;camera.nearClipPlane=.001f;camera.farClipPlane=radius*10+10;
+   preview.ambientColor=new UnityEngine.Color(.45f,.45f,.45f,1);
+   preview.lights[0].intensity=1.25f;preview.lights[0].transform.rotation=UnityEngine.Quaternion.Euler(40,30,0);preview.lights[0].color=new UnityEngine.Color(1,.97f,.92f);
+   preview.lights[1].intensity=.8f;preview.lights[1].transform.rotation=UnityEngine.Quaternion.Euler(340,210,0);preview.lights[1].color=new UnityEngine.Color(.88f,.93f,1);
+   preview.BeginStaticPreview(new UnityEngine.Rect(0,0,640,640));preview.Render(true,false);image=preview.EndStaticPreview();
+   if(image.width!=640||image.height!=640)throw new System.Exception("Wrong output size");
+   string output=System.IO.Path.Combine(project,(string)item["output"]);System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(output));System.IO.File.WriteAllBytes(output,image.EncodeToPNG());
+   result.Add(new Newtonsoft.Json.Linq.JObject{["path"]=targetPath,["output"]=output,["width"]=image.width,["height"]=image.height,["renderers"]=renderers.Count,["boundsSize"]=new Newtonsoft.Json.Linq.JArray(bounds.size.x,bounds.size.y,bounds.size.z)});
+  }finally{if(image!=null)UnityEngine.Object.DestroyImmediate(image);preview.Cleanup();foreach(var mesh in ownedMeshes)UnityEngine.Object.DestroyImmediate(mesh);}
+ }
+ string receipt=System.IO.Path.Combine(project,(string)request["receipt"]);System.IO.File.WriteAllText(receipt,result.ToString());return new {count=result.Count,receipt,items=result};
+}finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);if(UnityEngine.SceneManagement.SceneManager.GetActiveScene()!=original||original.isDirty!=dirty)throw new System.Exception("Original scene changed");}

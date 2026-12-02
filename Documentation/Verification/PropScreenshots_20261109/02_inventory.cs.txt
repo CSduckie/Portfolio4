@@ -1,0 +1,34 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling) throw new System.Exception("Editor is busy");
+string rootFolder=System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+string requestPath=System.IO.Path.Combine(rootFolder,"Documentation/Verification/PropScreenshots_20261109/request.json");
+var request=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(requestPath));
+string scenePath=(string)request["scene"];
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();bool dirty=original.isDirty;
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(scenePath);
+try{
+ var items=new Newtonsoft.Json.Linq.JArray();var roots=new Newtonsoft.Json.Linq.JArray();
+ System.Func<UnityEngine.Transform,string> path=null;path=t=>t.parent!=null?path(t.parent)+"/"+t.name:t.name;
+ System.Func<UnityEngine.Vector3,Newtonsoft.Json.Linq.JArray> vec=v=>new Newtonsoft.Json.Linq.JArray(v.x,v.y,v.z);
+ foreach(var root in scene.GetRootGameObjects()){
+  roots.Add(root.name);
+  foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true)){
+   var components=new Newtonsoft.Json.Linq.JArray();bool interesting=false;var itemIds=new Newtonsoft.Json.Linq.JArray();var names=new Newtonsoft.Json.Linq.JArray();var kinds=new Newtonsoft.Json.Linq.JArray();
+   foreach(var c in t.GetComponents<UnityEngine.MonoBehaviour>()){
+    if(c==null)continue;string ty=c.GetType().FullName;if(!ty.StartsWith("MirrorOfLife"))continue;components.Add(ty);
+    var so=new UnityEditor.SerializedObject(c);var id=so.FindProperty("itemId");var dn=so.FindProperty("displayName");var kind=so.FindProperty("kind");
+    if(id!=null&&id.propertyType==UnityEditor.SerializedPropertyType.String&&!string.IsNullOrEmpty(id.stringValue))itemIds.Add(id.stringValue);
+    if(dn!=null&&dn.propertyType==UnityEditor.SerializedPropertyType.String&&!string.IsNullOrEmpty(dn.stringValue))names.Add(dn.stringValue);
+    if(kind!=null&&kind.propertyType==UnityEditor.SerializedPropertyType.Enum)kinds.Add(kind.enumNames[kind.enumValueIndex]);
+    if(ty.Contains("Interactable")||ty.Contains("Pickup")||ty.Contains("Carryable")||id!=null||dn!=null)interesting=true;
+   }
+   if(!interesting)continue;
+   var rr=t.GetComponentsInChildren<UnityEngine.Renderer>(true);var renderers=new Newtonsoft.Json.Linq.JArray();
+   foreach(var r in rr){if(r is UnityEngine.ParticleSystemRenderer||r is UnityEngine.TrailRenderer||r is UnityEngine.LineRenderer)continue;var mf=r.GetComponent<UnityEngine.MeshFilter>();var sm=r as UnityEngine.SkinnedMeshRenderer;var mesh=mf!=null?mf.sharedMesh:sm!=null?sm.sharedMesh:null;var mats=new Newtonsoft.Json.Linq.JArray();foreach(var m in r.sharedMaterials)mats.Add(m!=null?m.name:null);renderers.Add(new Newtonsoft.Json.Linq.JObject{["path"]=path(r.transform),["type"]=r.GetType().Name,["active"]=r.gameObject.activeInHierarchy,["enabled"]=r.enabled,["mesh"]=mesh!=null?mesh.name:null,["boundsCenter"]=vec(r.bounds.center),["boundsSize"]=vec(r.bounds.size),["materials"]=mats});}
+   items.Add(new Newtonsoft.Json.Linq.JObject{["path"]=path(t),["active"]=t.gameObject.activeInHierarchy,["itemIds"]=itemIds,["displayNames"]=names,["kinds"]=kinds,["components"]=components,["renderers"]=renderers});
+  }
+ }
+ var data=new Newtonsoft.Json.Linq.JObject{["scene"]=scenePath,["roots"]=roots,["items"]=items};
+ string outfile=System.IO.Path.Combine(rootFolder,"Documentation/Verification/PropScreenshots_20261109/"+System.IO.Path.GetFileNameWithoutExtension(scenePath)+".Inventory.json");System.IO.File.WriteAllText(outfile,data.ToString());
+ var methods=new Newtonsoft.Json.Linq.JArray();foreach(var m in typeof(UnityEditor.PreviewRenderUtility).GetMethods(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance))if(m.Name.Contains("Render")||m.Name.Contains("Preview")||m.Name.Contains("Add")||m.Name.Contains("Cleanup"))methods.Add(m.ToString());
+ return new {scene=scenePath,items=items.Count,output=outfile,previewRenderAPI=methods};
+}finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);if(UnityEngine.SceneManagement.SceneManager.GetActiveScene()!=original||original.isDirty!=dirty)throw new System.Exception("Original scene changed");}

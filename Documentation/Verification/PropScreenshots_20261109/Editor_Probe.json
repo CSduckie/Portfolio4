@@ -1,0 +1,139 @@
+{
+  "project": "E:/Portfolio4/Assets",
+  "scenes": [
+    {
+      "path": "Assets/_MirrorOfLife/Scenes/Tests/Level2WallProjectionTestScene.unity",
+      "dirty": false,
+      "rootCount": 5
+    }
+  ],
+  "previewAPI": [
+    "UnityEngine.SceneManagement.Scene OpenPreviewScene(System.String)",
+    "UnityEngine.SceneManagement.Scene NewPreviewScene()",
+    "Boolean ClosePreviewScene(UnityEngine.SceneManagement.Scene)",
+    "Boolean IsPreviewScene(UnityEngine.SceneManagement.Scene)",
+    "Boolean IsPreviewSceneObject(UnityEngine.Object)"
+  ],
+  "currentComponents": [
+    {
+      "path": "_Systems",
+      "type": "MirrorOfLife.WeightInventoryController",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.WeightInventoryController\",\"session\":{\"instanceID\":0},\"weightPrefab\":{\"fileID\":2548146829637649563,\"guid\":\"8ca25ebbc5f663341a85a592895ad493\",\"type\":3},\"itemIds\":[\"student_weight_1\",\"student_weight_2\",\"student_weight_3\"],\"deployKey\":16,\"recallKey\":19,\"leftKey\":15,\"rightKey\":18,\"upKey\":37,\"downKey\":33,\"rotateLeftKey\":31,\"rotateRightKey\":19,\"confirmKey\":0,\"useMouseConfirm\":true,\"confirmMouseButton\":0,\"maxHoldDistance\":5.5,\"moveSpeed\":2.5,\"rotateSpeed\":60.0,\"deployDistance\":1.7999999523162842,\"deployClearance\":0.03999999910593033,\"obstacleMask\":{\"serializedVersion\":\"2\",\"m_Bits\":819},\"gravity\":22.0,\"maximumFallSpeed\":14.0,\"groundClearance\":0.0020000000949949028}}"
+    },
+    {
+      "path": "_Systems/MirrorProjection",
+      "type": "MirrorOfLife.MirrorProjection",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.MirrorProjection\",\"session\":{\"instanceID\":0},\"mirrorSurface\":{\"instanceID\":0},\"blockGeometryScale\":0.699999988079071,\"blocks\":[],\"platformPrefab\":{\"fileID\":1502528173659358902,\"guid\":\"a46ebd8ca7822ea46912c1ae01fca5c3\",\"type\":3},\"matchBlockColors\":false,\"confirmedPlatformsUseGravity\":true,\"gravityOnlyInSide\":true,\"projectionGravityAcceleration\":22.0,\"maximumProjectionFallSpeed\":14.0,\"projectionGroundClearance\":0.0020000000949949028,\"source\":{\"instanceID\":0},\"preview\":{\"instanceID\":0},\"platforms\":[]}}"
+    },
+    {
+      "path": "_Room3D/Explorer_Room",
+      "type": "MirrorOfLife.RoomInteractor",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.RoomInteractor\",\"session\":{\"instanceID\":0},\"view\":{\"instanceID\":0},\"gridPlacement\":{\"instanceID\":0},\"allowBlockDrop\":false,\"blockDropDistance\":0.8999999761581421,\"blockDropBelowEye\":0.550000011920929,\"blockDropForwardSpeed\":0.6000000238418579,\"preview\":{\"instanceID\":0},\"previewRenderer\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/FloorMirror/Enter the mirror",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":0,\"displayName\":\"Enter Level 02\",\"description\":\"\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":15,\"stageLinks\":[],\"homePosition\":{\"x\":2.2632498741149904,\"y\":1.6150016784667969,\"z\":-0.44999998807907107},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/GameConsole",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":4,\"displayName\":\"Pick up game console\",\"description\":\"Use the console inside the marked mirror-world area.\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"game_console\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.119999885559082,\"y\":0.5304077863693237,\"z\":-0.36000001430511477},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/StudentSupplies/WeightPickup_1",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":4,\"displayName\":\"Pick up weight 1\",\"description\":\"\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"student_weight_1\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.440000057220459,\"y\":1.2243599891662598,\"z\":-3.8499999046325685},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/StudentSupplies/WeightPickup_2",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":4,\"displayName\":\"Pick up weight 2\",\"description\":\"\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"student_weight_2\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.440000057220459,\"y\":1.2243599891662598,\"z\":-3.3450000286102297},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/StudentSupplies/WeightPickup_3",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":4,\"displayName\":\"Pick up weight 3\",\"description\":\"\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"student_weight_3\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.440000057220459,\"y\":1.2243599891662598,\"z\":-2.8399999141693117},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/StudentSupplies/BaseballBat",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":4,\"displayName\":\"Pick up baseball bat\",\"description\":\"\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"baseball_bat\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.369999885559082,\"y\":0.017000000923871995,\"z\":-2.049999952316284},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/StudentSupplies/SuitcasePickup",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":4,\"displayName\":\"Pick up suitcase\",\"description\":\"\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"suitcase\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":2.5999999046325685,\"y\":0.017000000923871995,\"z\":-5.5},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Child_BedsideTable_Root.001/StudentV9_Bedside_Phone.001",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":7,\"displayName\":\"手机\",\"description\":\"这是你的手机，但是上学不能带手机\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Child_GameCabinet_Root.001/Child_GameCabinet_Drawer_01.001",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":3,\"displayName\":\"抽屉\",\"description\":\"\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Child_Wardrobe_Root.001/Child_Wardrobe_Door_L.001",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":3,\"displayName\":\"衣柜\",\"description\":\"按 E 打开或关闭衣柜。\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":4.489449501037598,\"y\":1.5220003128051758,\"z\":-5.282147407531738},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/Child_Wardrobe_Root.001/Child_Wardrobe_Door_R.001",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":3,\"displayName\":\"衣柜\",\"description\":\"按 E 打开或关闭衣柜。\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":3.3080496788024904,\"y\":1.5220003128051758,\"z\":-5.282148361206055},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_DesktopStationery.001/StudentV2_OpenNotebook.001",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":7,\"displayName\":\"作业\",\"description\":\"不知道什么时候可以把作业写完\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV2_Study_Root.001/StudentV2_Gaming.001/StudentV2_Monitor_Body.001",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":7,\"displayName\":\"电脑\",\"description\":\"除了游戏机，你平时也爱跟朋友们玩电脑游戏\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/StaticRoom/Model/AssetRoot/StudentV9_Badminton_Root.001",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":7,\"displayName\":\"羽毛球用具\",\"description\":\"你有羽毛球的爱好，但是由于学业繁忙，你已经很久没有跟人打球了。\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/AnimatedDrawers/Drawer_Lower/AssetRoot/Motion",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":3,\"displayName\":\"电脑柜下层抽屉\",\"description\":\"按 E 打开或关闭电脑柜下层抽屉。\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.091000080108643,\"y\":0.18400000035762788,\"z\":-0.36000001430511477},\"placedPosition\":{\"x\":-4.091000080108643,\"y\":0.18400000035762788,\"z\":-0.36000001430511477},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/AnimatedDrawers/Drawer_Upper/AssetRoot/Motion",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":3,\"displayName\":\"电脑柜上层抽屉\",\"description\":\"按 E 打开或关闭电脑柜上层抽屉。\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.091000080108643,\"y\":0.3840000033378601,\"z\":-0.36000001430511477},\"placedPosition\":{\"x\":-4.091000080108643,\"y\":0.3840000033378601,\"z\":-0.36000001430511477},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/AnimatedSupplyCabinet/Drawer_GameCabinet_Left/AssetRoot/Motion",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":3,\"displayName\":\"储物柜左侧抽屉\",\"description\":\"按 E 打开或关闭储物柜左侧抽屉。\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.4455342292785648,\"y\":0.34147995710372927,\"z\":-3.681225538253784},\"placedPosition\":{\"x\":-4.4455342292785648,\"y\":0.34147995710372927,\"z\":-3.681225538253784},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/AnimatedSupplyCabinet/Drawer_GameCabinet_Left/AssetRoot/Motion/PickupAnchor_Lighter/GameLighter",
+      "type": "MirrorOfLife.LabInteractable",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.LabInteractable\",\"session\":{\"instanceID\":0},\"kind\":4,\"displayName\":\"Pick up lighter\",\"description\":\"\",\"inspectSubtitle\":{\"instanceID\":0},\"itemId\":\"lighter\",\"requiredItemId\":\"\",\"ageMask\":2,\"stageLinks\":[],\"homePosition\":{\"x\":-4.409999847412109,\"y\":0.38951197266578677,\"z\":-3.681225538253784},\"placedPosition\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"visual\":{\"instanceID\":0}}}"
+    },
+    {
+      "path": "_Room3D/_StudentRoom_Model/AnimatedSupplyCabinet/Drawer_GameCabinet_Left/AssetRoot/Motion/PickupAnchor_Lighter/GameLighter",
+      "type": "MirrorOfLife.DrawerContainedPickup",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.DrawerContainedPickup\",\"drawer\":{\"instanceID\":0},\"pickupAnchor\":{\"instanceID\":0},\"collectedParent\":{\"instanceID\":0},\"storedLocalScale\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"openIdleStateName\":\"OpenIdle\"}}"
+    },
+    {
+      "path": "_MirrorWorld/Jay_Side",
+      "type": "MirrorOfLife.SideInteractor",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.SideInteractor\",\"session\":{\"instanceID\":0},\"targets\":[{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0}]}}"
+    },
+    {
+      "path": "_Presentation/HUD/Inventory",
+      "type": "MirrorOfLife.InventoryHud",
+      "serialized": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"MirrorOfLife.Runtime::MirrorOfLife.InventoryHud\",\"session\":{\"instanceID\":0},\"screenMargin\":{\"x\":24.0,\"y\":24.0},\"columns\":4,\"slotSize\":72.0,\"slotGap\":8.0,\"pausedAlpha\":0.4000000059604645,\"slotColor\":{\"r\":0.054999999701976779,\"g\":0.09000000357627869,\"b\":0.11999999731779099,\"a\":0.9200000166893005},\"iconColor\":{\"r\":1.0,\"g\":1.0,\"b\":1.0,\"a\":1.0},\"cooldownColor\":{\"r\":0.009999999776482582,\"g\":0.02500000037252903,\"b\":0.03999999910593033,\"a\":0.800000011920929},\"timerColor\":{\"r\":0.949999988079071,\"g\":0.9700000286102295,\"b\":0.9800000190734863,\"a\":1.0},\"slots\":[]}}"
+    }
+  ]
+}

@@ -1,0 +1,4098 @@
+{
+  "scene": "Assets/_MirrorOfLife/Scenes/Tests/Level3WallProjectionTestScene.unity",
+  "roots": [
+    "_Systems",
+    "_Room3D",
+    "_MirrorWorld",
+    "_Presentation",
+    "_Lighting",
+    "SM_Prop_Cellotape_01",
+    "SM_Prop_Flash_Drive_01",
+    "SM_Prop_Folder_Holder_03",
+    "SM_Prop_Folder_Holder_03 (1)",
+    "SM_Prop_Folder_Holder_03 (2)",
+    "SM_Prop_Modem_03",
+    "SM_Prop_Spaceship_01",
+    "SM_Prop_Stapler_01",
+    "SM_Prop_Photo_04"
+  ],
+  "items": [
+    {
+      "path": "_Systems",
+      "active": true,
+      "itemIds": [
+        "game_console",
+        "baseball_bat",
+        "suitcase",
+        "mouse"
+      ],
+      "displayNames": [],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.GameSession",
+        "MirrorOfLife.GameInput",
+        "MirrorOfLife.CheckpointService",
+        "MirrorOfLife.StudentConsoleController",
+        "MirrorOfLife.BatController",
+        "MirrorOfLife.SuitcaseController",
+        "MirrorOfLife.WeightInventoryController",
+        "MirrorOfLife.AdultSuitcaseController",
+        "MirrorOfLife.AdultMouseController",
+        "MirrorOfLife.AdultSideInteractionHighlight",
+        "MirrorOfLife.ChildhoodRoomSubtitle"
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/FloorMirror/Enter the mirror",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Enter Adult Level 03"
+      ],
+      "kinds": [
+        "Mirror"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/FloorMirror/Enter the mirror",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            2.26324987,
+            1.61500072,
+            -0.45
+          ],
+          "boundsSize": [
+            0.0840005651,
+            2.59,
+            4.70400047
+          ],
+          "materials": [
+            "M_Level3TestMirrorFeed"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/GameConsole",
+      "active": false,
+      "itemIds": [
+        "game_console"
+      ],
+      "displayNames": [
+        "Pick up game console"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/GameConsole/Body",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            6.0,
+            1.51,
+            1.9
+          ],
+          "boundsSize": [
+            1.2,
+            0.4,
+            0.8
+          ],
+          "materials": [
+            "M_ConsoleBody"
+          ]
+        },
+        {
+          "path": "_Room3D/GameConsole/Screen",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            6.0,
+            1.72,
+            1.9
+          ],
+          "boundsSize": [
+            0.56,
+            0.03,
+            0.53
+          ],
+          "materials": [
+            "M_ConsoleScreen"
+          ]
+        },
+        {
+          "path": "_Room3D/GameConsole/Pad_Horizontal",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            5.56,
+            1.73,
+            1.9
+          ],
+          "boundsSize": [
+            0.2,
+            0.035,
+            0.065
+          ],
+          "materials": [
+            "M_ConsoleDetail"
+          ]
+        },
+        {
+          "path": "_Room3D/GameConsole/Pad_Vertical",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            5.56,
+            1.73,
+            1.9
+          ],
+          "boundsSize": [
+            0.065,
+            0.035,
+            0.2
+          ],
+          "materials": [
+            "M_ConsoleDetail"
+          ]
+        },
+        {
+          "path": "_Room3D/GameConsole/Button_A",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            6.41,
+            1.73,
+            2.0
+          ],
+          "boundsSize": [
+            0.09,
+            0.035,
+            0.09
+          ],
+          "materials": [
+            "M_ConsoleDetail"
+          ]
+        },
+        {
+          "path": "_Room3D/GameConsole/Button_B",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            6.49,
+            1.73,
+            1.81999993
+          ],
+          "boundsSize": [
+            0.09,
+            0.035,
+            0.09
+          ],
+          "materials": [
+            "M_ConsoleDetail"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/StudentSupplies/GameLighter",
+      "active": false,
+      "itemIds": [
+        "lighter"
+      ],
+      "displayNames": [
+        "Pick up lighter"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/StudentSupplies/GameLighter/Body",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            4.8,
+            1.52,
+            1.9
+          ],
+          "boundsSize": [
+            0.3,
+            0.4,
+            0.2
+          ],
+          "materials": [
+            "M_Level02_Amber"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/GameLighter/Cap",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            4.8,
+            1.76,
+            1.9
+          ],
+          "boundsSize": [
+            0.3,
+            0.12,
+            0.2
+          ],
+          "materials": [
+            "M_Level02_White"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/StudentSupplies/WeightPickup_1",
+      "active": false,
+      "itemIds": [
+        "student_weight_1"
+      ],
+      "displayNames": [
+        "Pick up weight 1"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/StudentSupplies/WeightPickup_1",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            4.7,
+            1.41,
+            2.55
+          ],
+          "boundsSize": [
+            0.52,
+            0.22,
+            0.3
+          ],
+          "materials": [
+            "M_Level02_Weight"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/StudentSupplies/WeightPickup_2",
+      "active": false,
+      "itemIds": [
+        "student_weight_2"
+      ],
+      "displayNames": [
+        "Pick up weight 2"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/StudentSupplies/WeightPickup_2",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            5.31999969,
+            1.41,
+            2.55
+          ],
+          "boundsSize": [
+            0.52,
+            0.22,
+            0.3
+          ],
+          "materials": [
+            "M_Level02_Weight"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/StudentSupplies/WeightPickup_3",
+      "active": false,
+      "itemIds": [
+        "student_weight_3"
+      ],
+      "displayNames": [
+        "Pick up weight 3"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/StudentSupplies/WeightPickup_3",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            5.93999958,
+            1.41,
+            2.55
+          ],
+          "boundsSize": [
+            0.52,
+            0.22,
+            0.3
+          ],
+          "materials": [
+            "M_Level02_Weight"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/StudentSupplies/BaseballBat",
+      "active": false,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Pick up baseball bat"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/StudentSupplies/BaseballBat/Grip",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            6.60999966,
+            1.42,
+            2.75
+          ],
+          "boundsSize": [
+            0.45,
+            0.12,
+            0.12
+          ],
+          "materials": [
+            "M_Level02_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/BaseballBat/Barrel",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            7.14999962,
+            1.42,
+            2.75
+          ],
+          "boundsSize": [
+            0.65,
+            0.2,
+            0.2
+          ],
+          "materials": [
+            "M_Level02_Amber"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/StudentSupplies/SuitcasePickup",
+      "active": true,
+      "itemIds": [
+        "suitcase"
+      ],
+      "displayNames": [
+        "Pick up the work suitcase"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.AdultSuitcasePickup",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/Shell",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            3.29325,
+            0.465,
+            3.4
+          ],
+          "boundsSize": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "materials": []
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/Handle",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            3.29325,
+            0.914999962,
+            3.4
+          ],
+          "boundsSize": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "materials": []
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Body.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Suitcase_Body.001",
+          "boundsCenter": [
+            3.23215675,
+            0.3801585,
+            3.4231627
+          ],
+          "boundsSize": [
+            0.213538513,
+            0.730316937,
+            0.47650978
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_CaseSageBlue.001",
+            "ADULT_Reuse_STUDENT_Revision_CaseRibs.001",
+            "ADULT_Reuse_STUDENT_Revision_WarmMetal.001",
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001",
+            "ADULT_Reuse_STUDENT_Revision_LuggageWebbing.001",
+            "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003",
+            "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001",
+            "ADULT_Reuse_STUDENT_Revision_RubberEdge.003"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_BodyInterior.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Suitcase_BodyInterior.001",
+          "boundsCenter": [
+            3.23900747,
+            0.4218433,
+            3.40370178
+          ],
+          "boundsSize": [
+            0.154028475,
+            0.5685801,
+            0.3788095
+          ],
+          "materials": [
+            "ADULT_Dark",
+            "ADULT_Fabric"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_HandleSlide.001/Suitcase_TelescopicHandle.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Suitcase_TelescopicHandle.001",
+          "boundsCenter": [
+            3.17685223,
+            0.843067765,
+            3.41373229
+          ],
+          "boundsSize": [
+            0.0680112541,
+            0.2638646,
+            0.1981319
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001",
+            "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003",
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Hinge.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Suitcase_Hinge.001",
+          "boundsCenter": [
+            3.25633049,
+            0.4218433,
+            3.20078325
+          ],
+          "boundsSize": [
+            0.0221223775,
+            0.450782657,
+            0.0216433033
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001",
+            "ADULT_Reuse_STUDENT_Revision_WarmMetal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_Lid.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Suitcase_Lid.001",
+          "boundsCenter": [
+            3.36619329,
+            0.39141342,
+            3.38503265
+          ],
+          "boundsSize": [
+            0.214656442,
+            0.75282675,
+            0.4531978
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001",
+            "ADULT_Reuse_STUDENT_Revision_CaseSageBlue.001",
+            "ADULT_Reuse_STUDENT_Revision_CaseRibs.001",
+            "ADULT_Reuse_STUDENT_Revision_RubberEdge.003",
+            "ADULT_Reuse_STUDENT_Revision_LuggageWebbing.001",
+            "ADULT_Reuse_STUDENT_Revision_WarmMetal.001",
+            "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003",
+            "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001",
+            "ADULT_Reuse_STUDENT_Revision_TravelTag.001",
+            "ADULT_Reuse_STUDENT_Revision_TravelTagInk.001",
+            "ADULT_Reuse_STUDENT_Revision_OchreMark.001"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_LidHinge.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Suitcase_LidHinge.001",
+          "boundsCenter": [
+            3.267217,
+            0.4218433,
+            3.19902635
+          ],
+          "boundsSize": [
+            0.02212238,
+            0.449113071,
+            0.0216433071
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001",
+            "ADULT_Reuse_STUDENT_Revision_WarmMetal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_LidInterior.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Suitcase_LidInterior.001",
+          "boundsCenter": [
+            3.34733844,
+            0.4218433,
+            3.3862195
+          ],
+          "boundsSize": [
+            0.153721288,
+            0.568580151,
+            0.37875995
+          ],
+          "materials": [
+            "ADULT_Dark",
+            "ADULT_Fabric"
+          ]
+        },
+        {
+          "path": "_Room3D/StudentSupplies/SuitcasePickup/AdultVisual/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_ZipperRim.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Suitcase_ZipperRim.001",
+          "boundsCenter": [
+            3.29062033,
+            0.4218433,
+            3.41051054
+          ],
+          "boundsSize": [
+            0.07130306,
+            0.6177681,
+            0.381355852
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/AdultSupplies/MousePickup",
+      "active": true,
+      "itemIds": [
+        "mouse"
+      ],
+      "displayNames": [
+        "Pick up the computer mouse"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/AdultSupplies/MousePickup/Body",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            3.16,
+            1.118,
+            4.99
+          ],
+          "boundsSize": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "materials": []
+        },
+        {
+          "path": "_Room3D/AdultSupplies/MousePickup/AdultVisual/Model/AssetRoot/Adult_Mouse_Base.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Mouse_Base.001",
+          "boundsCenter": [
+            3.16,
+            1.044,
+            4.99
+          ],
+          "boundsSize": [
+            0.156000122,
+            0.0120000178,
+            0.257400066
+          ],
+          "materials": [
+            "ADULT_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/MousePickup/AdultVisual/Model/AssetRoot/Adult_Mouse_Button_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Mouse_Button_0.001",
+          "boundsCenter": [
+            3.120477,
+            1.10890186,
+            5.07052326
+          ],
+          "boundsSize": [
+            0.07424582,
+            0.0586586222,
+            0.105512857
+          ],
+          "materials": [
+            "ADULT_Ceiling"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/MousePickup/AdultVisual/Model/AssetRoot/Adult_Mouse_Button_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Mouse_Button_1.001",
+          "boundsCenter": [
+            3.199523,
+            1.10890186,
+            5.07052326
+          ],
+          "boundsSize": [
+            0.0742458254,
+            0.0586586148,
+            0.10551285
+          ],
+          "materials": [
+            "ADULT_Ceiling"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/MousePickup/AdultVisual/Model/AssetRoot/Adult_Mouse_PalmShell.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Mouse_PalmShell.001",
+          "boundsCenter": [
+            3.16,
+            1.087,
+            4.99
+          ],
+          "boundsSize": [
+            0.180000156,
+            0.09800001,
+            0.290000081
+          ],
+          "materials": [
+            "ADULT_Paper",
+            "ADULT_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/MousePickup/AdultVisual/Model/AssetRoot/Adult_Mouse_Scroll.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Mouse_Scroll.001",
+          "boundsCenter": [
+            3.16,
+            1.13,
+            5.05699968
+          ],
+          "boundsSize": [
+            0.0120000057,
+            0.027999999,
+            0.0280000083
+          ],
+          "materials": [
+            "ADULT_Graphite"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/AdultSupplies/WorkDocuments",
+      "active": true,
+      "itemIds": [
+        "work_documents"
+      ],
+      "displayNames": [
+        "Pack work files into the suitcase"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/Body",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            3.95325017,
+            1.07499993,
+            5.06500053
+          ],
+          "boundsSize": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "materials": []
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocFolder.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocFolder.001",
+          "boundsCenter": [
+            3.95325017,
+            1.041,
+            5.06500053
+          ],
+          "boundsSize": [
+            0.480000079,
+            0.012000056,
+            0.6500001
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocPageLine.004",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocPageLine.004",
+          "boundsCenter": [
+            3.72925019,
+            1.056,
+            5.06500053
+          ],
+          "boundsSize": [
+            0.002000073,
+            0.00150000013,
+            0.6100001
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocPageLine.005",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocPageLine.005",
+          "boundsCenter": [
+            3.72925019,
+            1.06899989,
+            5.06500053
+          ],
+          "boundsSize": [
+            0.002000073,
+            0.00150000013,
+            0.6100001
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocPageLine.006",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocPageLine.006",
+          "boundsCenter": [
+            3.72925019,
+            1.083,
+            5.06500053
+          ],
+          "boundsSize": [
+            0.002000073,
+            0.00150000013,
+            0.6100001
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocPageLine.007",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocPageLine.007",
+          "boundsCenter": [
+            3.72925019,
+            1.09699988,
+            5.06500053
+          ],
+          "boundsSize": [
+            0.002000073,
+            0.00150000013,
+            0.6100001
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocPages.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocPages.001",
+          "boundsCenter": [
+            3.95625019,
+            1.07499993,
+            5.06500053
+          ],
+          "boundsSize": [
+            0.452000052,
+            0.05600005,
+            0.6200001
+          ],
+          "materials": [
+            "ADULT_PaperEdge"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocSpine.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocSpine.001",
+          "boundsCenter": [
+            3.95325017,
+            1.07499993,
+            5.38300037
+          ],
+          "boundsSize": [
+            0.48,
+            0.08000005,
+            0.0140000591
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocSubtitle.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocSubtitle.001",
+          "boundsCenter": [
+            3.891002,
+            1.109,
+            5.20787144
+          ],
+          "boundsSize": [
+            0.0215773266,
+            0.0008000025,
+            0.090662
+          ],
+          "materials": [
+            "ADULT_Ink"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocTextRule.003",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocTextRule.003",
+          "boundsCenter": [
+            3.83825016,
+            1.109,
+            5.02500057
+          ],
+          "boundsSize": [
+            0.00400004536,
+            0.0010000004,
+            0.380000055
+          ],
+          "materials": [
+            "ADULT_PaperEdge"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocTextRule.004",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocTextRule.004",
+          "boundsCenter": [
+            3.81325,
+            1.109,
+            5.02500057
+          ],
+          "boundsSize": [
+            0.00400004536,
+            0.0010000004,
+            0.380000055
+          ],
+          "materials": [
+            "ADULT_PaperEdge"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocTextRule.005",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocTextRule.005",
+          "boundsCenter": [
+            3.78825021,
+            1.109,
+            5.02500057
+          ],
+          "boundsSize": [
+            0.00400004536,
+            0.0010000004,
+            0.380000055
+          ],
+          "materials": [
+            "ADULT_PaperEdge"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocTitle.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocTitle.001",
+          "boundsCenter": [
+            4.01190662,
+            1.109,
+            5.165314
+          ],
+          "boundsSize": [
+            0.04425106,
+            0.0008000052,
+            0.178758428
+          ],
+          "materials": [
+            "ADULT_Ink"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocTitleStripe.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocTitleStripe.001",
+          "boundsCenter": [
+            4.06325,
+            1.109,
+            5.15500069
+          ],
+          "boundsSize": [
+            0.0120000355,
+            0.00200000126,
+            0.300000042
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/WorkDocuments/AdultVisual/Model/AssetRoot/Adult_DocTopSheet.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_DocTopSheet.001",
+          "boundsCenter": [
+            3.95325017,
+            1.1049999,
+            5.06500053
+          ],
+          "boundsSize": [
+            0.435000062,
+            0.00600005127,
+            0.600000143
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "拾取棒球棍"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_00.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_00.001",
+          "boundsCenter": [
+            -2.387216,
+            0.06575732,
+            -5.834635
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717075,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_01.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_01.001",
+          "boundsCenter": [
+            -2.38624167,
+            0.07938774,
+            -5.837532
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717075,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_02.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_02.001",
+          "boundsCenter": [
+            -2.38526726,
+            0.09301816,
+            -5.84042931
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717112,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_03.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_03.001",
+          "boundsCenter": [
+            -2.38429284,
+            0.106648564,
+            -5.84332657
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717112,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_04.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_04.001",
+          "boundsCenter": [
+            -2.38331842,
+            0.120278984,
+            -5.846224
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717038,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_05.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_05.001",
+          "boundsCenter": [
+            -2.382344,
+            0.1339094,
+            -5.849121
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212716982,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_06.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_06.001",
+          "boundsCenter": [
+            -2.38136959,
+            0.147539824,
+            -5.852018
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717038,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_07.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_07.001",
+          "boundsCenter": [
+            -2.38039517,
+            0.161170229,
+            -5.854915
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717112,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_08.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_08.001",
+          "boundsCenter": [
+            -2.37942052,
+            0.174800664,
+            -5.8578124
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717261,
+            0.036950998
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_09.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_09.001",
+          "boundsCenter": [
+            -2.378446,
+            0.188431069,
+            -5.86070967
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717112,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_10.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_10.001",
+          "boundsCenter": [
+            -2.37747169,
+            0.2020615,
+            -5.863607
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717112,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripBand_11.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripBand_11.001",
+          "boundsCenter": [
+            -2.37649727,
+            0.215691909,
+            -5.866504
+          ],
+          "boundsSize": [
+            0.0354734771,
+            0.0212717112,
+            0.0369509943
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatGrip.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_GripCuff.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_GripCuff.001",
+          "boundsCenter": [
+            -2.37527943,
+            0.232729942,
+            -5.870126
+          ],
+          "boundsSize": [
+            0.0357421525,
+            0.0223004185,
+            0.03735603
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_Label.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_Label.001",
+          "boundsCenter": [
+            -2.340026,
+            0.7178721,
+            -6.012519
+          ],
+          "boundsSize": [
+            0.0320946462,
+            0.0751694962,
+            0.01737559
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatEndGrain.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_LabelMark_00.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_LabelMark_00.001",
+          "boundsCenter": [
+            -2.34100032,
+            0.7040343,
+            -6.01059771
+          ],
+          "boundsSize": [
+            0.0142133338,
+            0.005013435,
+            0.00181114441
+          ],
+          "materials": [
+            "STUDENT_Pickup_SuitcaseTrim.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_LabelMark_01.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_LabelMark_01.001",
+          "boundsCenter": [
+            -2.33926034,
+            0.728374362,
+            -6.015771
+          ],
+          "boundsSize": [
+            0.0142133338,
+            0.005013435,
+            0.00181114441
+          ],
+          "materials": [
+            "STUDENT_Pickup_SuitcaseTrim.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_TopEnd.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_TopEnd.001",
+          "boundsCenter": [
+            -2.32732368,
+            0.903541148,
+            -6.012711
+          ],
+          "boundsSize": [
+            0.0539578274,
+            0.01751869,
+            0.05278376
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatEndGrain.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultBaseballBatPickup/PF_StudentVisual_baseball_bat/Model/AssetRoot/Student_Bat_Wood.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Bat_Wood.001",
+          "boundsCenter": [
+            -2.35867929,
+            0.4649338,
+            -5.919482
+          ],
+          "boundsSize": [
+            0.14226979,
+            0.8978675,
+            0.2635291
+          ],
+          "materials": [
+            "STUDENT_Pickup_BatWarmWood.001"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup",
+      "active": true,
+      "itemIds": [
+        "lighter"
+      ],
+      "displayNames": [
+        "拾取打火机"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_Base.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Base.001",
+          "boundsCenter": [
+            -2.73859882,
+            0.9004634,
+            -5.14721537
+          ],
+          "boundsSize": [
+            0.06003197,
+            0.009925427,
+            0.0457589
+          ],
+          "materials": [
+            "STUDENT_Pickup_SuitcaseTrim.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_Body.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Body.001",
+          "boundsCenter": [
+            -2.73859882,
+            0.948849857,
+            -5.14721537
+          ],
+          "boundsSize": [
+            0.06350679,
+            0.106698304,
+            0.04709277
+          ],
+          "materials": [
+            "STUDENT_Pickup_LighterCoral.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_Collar.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Collar.001",
+          "boundsCenter": [
+            -2.73859882,
+            1.00343966,
+            -5.14721537
+          ],
+          "boundsSize": [
+            0.0627931356,
+            0.0136474632,
+            0.04780641
+          ],
+          "materials": [
+            "STUDENT_Pickup_BrushedSteel.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_Outlet.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Outlet.001",
+          "boundsCenter": [
+            -2.7529428,
+            1.04066,
+            -5.14303827
+          ],
+          "boundsSize": [
+            0.0155842975,
+            0.00248136441,
+            0.0148706436
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_Striker.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Striker.001",
+          "boundsCenter": [
+            -2.725858,
+            1.02949393,
+            -5.15210629
+          ],
+          "boundsSize": [
+            0.0279628187,
+            0.0223322045,
+            0.02653551
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_ThumbLever.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_ThumbLever.001",
+          "boundsCenter": [
+            -2.72620916,
+            1.01212442,
+            -5.159945
+          ],
+          "boundsSize": [
+            0.0306305327,
+            0.0111661088,
+            0.0334851444
+          ],
+          "materials": [
+            "STUDENT_Pickup_LighterCoral.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_Vent_00.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Vent_00.001",
+          "boundsCenter": [
+            -2.765408,
+            1.02577186,
+            -5.151277
+          ],
+          "boundsSize": [
+            0.003919435,
+            0.008684743,
+            0.00249213027
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_Vent_01.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Vent_01.001",
+          "boundsCenter": [
+            -2.75730014,
+            1.02577186,
+            -5.15438938
+          ],
+          "boundsSize": [
+            0.00391943846,
+            0.008684743,
+            0.00249213167
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_Vent_02.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Vent_02.001",
+          "boundsCenter": [
+            -2.74919224,
+            1.02577186,
+            -5.1575017
+          ],
+          "boundsSize": [
+            0.003919438,
+            0.008684743,
+            0.00249213143
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/AdultSupplies/CatchUpTools/AdultLighterPickup/PF_StudentVisual_lighter/Model/AssetRoot/Student_Lighter_WindGuard.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_WindGuard.001",
+          "boundsCenter": [
+            -2.75134,
+            1.02329051,
+            -5.142325
+          ],
+          "boundsSize": [
+            0.03829382,
+            0.0334983021,
+            0.03543921
+          ],
+          "materials": [
+            "STUDENT_Pickup_BrushedSteel.001"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/BookProjector_Climb",
+      "active": true,
+      "itemIds": [
+        "book"
+      ],
+      "displayNames": [
+        "Pick up the book"
+      ],
+      "kinds": [
+        "Move"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.CarryableBlock",
+        "MirrorOfLife.BookProjectionSource",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/BookProjector_Climb/Book",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Notebook_Climb_SeatedFacing",
+          "boundsCenter": [
+            -4.02675,
+            0.9091,
+            -4.23
+          ],
+          "boundsSize": [
+            0.3850001,
+            0.0281999987,
+            0.5250001
+          ],
+          "materials": [
+            "ADULT_ProjectionBook_Climb",
+            "ADULT_Paper",
+            "ADULT_Walnut",
+            "ADULT_PaperEdge",
+            "ADULT_Ink",
+            "ADULT_Navy"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/BookProjector_Islands",
+      "active": true,
+      "itemIds": [
+        "book"
+      ],
+      "displayNames": [
+        "Pick up the island book"
+      ],
+      "kinds": [
+        "Move"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.CarryableBlock",
+        "MirrorOfLife.BookProjectionSource",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/BookProjector_Islands/Book",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Notebook_Islands_SeatedFacing",
+          "boundsCenter": [
+            -4.02675,
+            0.9091,
+            -5.20799971
+          ],
+          "boundsSize": [
+            0.3850001,
+            0.0281999987,
+            0.5250001
+          ],
+          "materials": [
+            "ADULT_ProjectionBook_Islands",
+            "ADULT_Paper",
+            "ADULT_Walnut",
+            "ADULT_PaperEdge",
+            "ADULT_Ink",
+            "ADULT_Navy"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "衣柜",
+        "衣柜"
+      ],
+      "kinds": [
+        "Open"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.AnimatedRoomFurniture",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion/Adult_Archive_Door_Left_Hinge_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Left_Hinge_0.001",
+          "boundsCenter": [
+            2.93725348,
+            0.482999951,
+            -5.2030015
+          ],
+          "boundsSize": [
+            0.03600001,
+            0.09499999,
+            0.0360000134
+          ],
+          "materials": [
+            "ADULT_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion/Adult_Archive_Door_Left_Hinge_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Left_Hinge_1.001",
+          "boundsCenter": [
+            2.93725348,
+            2.35299945,
+            -5.203002
+          ],
+          "boundsSize": [
+            0.03600001,
+            0.09499999,
+            0.0360000134
+          ],
+          "materials": [
+            "ADULT_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion/Adult_Archive_Door_Left_Inset.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Left_Inset.001",
+          "boundsCenter": [
+            2.43450356,
+            1.41999972,
+            -5.17500162
+          ],
+          "boundsSize": [
+            0.8855,
+            2.12999964,
+            0.0120004918
+          ],
+          "materials": [
+            "ADULT_SageLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion/Adult_Archive_Door_Left_Panel.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Left_Panel.001",
+          "boundsCenter": [
+            2.43450356,
+            1.41999972,
+            -5.20200157
+          ],
+          "boundsSize": [
+            1.0055,
+            2.25399947,
+            0.0480005331
+          ],
+          "materials": [
+            "ADULT_Sage"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion/Adult_Archive_Door_Left_Pull.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Left_Pull.001",
+          "boundsCenter": [
+            2.01175356,
+            1.41299975,
+            -5.13500166
+          ],
+          "boundsSize": [
+            0.0240000132,
+            0.259999931,
+            0.0240000412
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion/Adult_Archive_Door_Left_PullFoot_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Left_PullFoot_0.001",
+          "boundsCenter": [
+            2.01175356,
+            1.28299975,
+            -5.157002
+          ],
+          "boundsSize": [
+            0.0180000011,
+            0.0180000085,
+            0.0439999923
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Left/AssetRoot/Motion/Adult_Archive_Door_Left_PullFoot_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Left_PullFoot_1.001",
+          "boundsCenter": [
+            2.01175356,
+            1.54299974,
+            -5.157002
+          ],
+          "boundsSize": [
+            0.0180000011,
+            0.0180000085,
+            0.0439999923
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "衣柜",
+        "衣柜"
+      ],
+      "kinds": [
+        "Open"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.AnimatedRoomFurniture",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion/Adult_Archive_Door_Right_Hinge_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Right_Hinge_0.001",
+          "boundsCenter": [
+            0.9102535,
+            0.482999951,
+            -5.2030015
+          ],
+          "boundsSize": [
+            0.03600001,
+            0.09499999,
+            0.0360000134
+          ],
+          "materials": [
+            "ADULT_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion/Adult_Archive_Door_Right_Hinge_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Right_Hinge_1.001",
+          "boundsCenter": [
+            0.9102535,
+            2.35299945,
+            -5.203002
+          ],
+          "boundsSize": [
+            0.03600001,
+            0.09499999,
+            0.0360000134
+          ],
+          "materials": [
+            "ADULT_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion/Adult_Archive_Door_Right_Inset.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Right_Inset.001",
+          "boundsCenter": [
+            1.41300344,
+            1.41999972,
+            -5.17500162
+          ],
+          "boundsSize": [
+            0.8855,
+            2.12999964,
+            0.0120004918
+          ],
+          "materials": [
+            "ADULT_SageLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion/Adult_Archive_Door_Right_Panel.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Right_Panel.001",
+          "boundsCenter": [
+            1.41300344,
+            1.41999972,
+            -5.20200157
+          ],
+          "boundsSize": [
+            1.0055,
+            2.25399947,
+            0.0480005331
+          ],
+          "materials": [
+            "ADULT_Sage"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion/Adult_Archive_Door_Right_Pull.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Right_Pull.001",
+          "boundsCenter": [
+            1.83575344,
+            1.41299975,
+            -5.135001
+          ],
+          "boundsSize": [
+            0.0240000132,
+            0.259999931,
+            0.0240000412
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion/Adult_Archive_Door_Right_PullFoot_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Right_PullFoot_0.001",
+          "boundsCenter": [
+            1.83575344,
+            1.28299975,
+            -5.1570015
+          ],
+          "boundsSize": [
+            0.0180000011,
+            0.0180000085,
+            0.0439999923
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_ArchivePair/Adult_Archive_Door_Right/AssetRoot/Motion/Adult_Archive_Door_Right_PullFoot_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_Archive_Door_Right_PullFoot_1.001",
+          "boundsCenter": [
+            1.83575344,
+            1.54299974,
+            -5.1570015
+          ],
+          "boundsSize": [
+            0.0180000011,
+            0.0180000085,
+            0.0439999923
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "办公桌下抽屉",
+        "办公桌下抽屉"
+      ],
+      "kinds": [
+        "Open"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.AnimatedRoomFurniture",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveFolder_00.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_ArchiveFolder_00.001",
+          "boundsCenter": [
+            4.09324932,
+            0.212000042,
+            3.33499885
+          ],
+          "boundsSize": [
+            0.520000041,
+            0.04500003,
+            0.300000072
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveFolder_01.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_ArchiveFolder_01.001",
+          "boundsCenter": [
+            4.09324932,
+            0.215999991,
+            3.67499876
+          ],
+          "boundsSize": [
+            0.520000041,
+            0.04500003,
+            0.300000072
+          ],
+          "materials": [
+            "ADULT_PaperEdge"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveFolder_02.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_ArchiveFolder_02.001",
+          "boundsCenter": [
+            4.09324932,
+            0.219999969,
+            4.014999
+          ],
+          "boundsSize": [
+            0.520000041,
+            0.04500003,
+            0.300000072
+          ],
+          "materials": [
+            "ADULT_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveTag_00.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_ArchiveTag_00.001",
+          "boundsCenter": [
+            4.253249,
+            0.236000061,
+            3.22999883
+          ],
+          "boundsSize": [
+            0.13000001,
+            0.002000005,
+            0.0450000241
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveTag_01.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_ArchiveTag_01.001",
+          "boundsCenter": [
+            4.253249,
+            0.24000001,
+            3.56999874
+          ],
+          "boundsSize": [
+            0.13000001,
+            0.002000005,
+            0.0450000241
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_ArchiveTag_02.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_ArchiveTag_02.001",
+          "boundsCenter": [
+            4.253249,
+            0.243999958,
+            3.909999
+          ],
+          "boundsSize": [
+            0.13000001,
+            0.002000005,
+            0.0450000241
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Back.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_Back.001",
+          "boundsCenter": [
+            4.09324932,
+            0.3209999,
+            4.225999
+          ],
+          "boundsSize": [
+            0.652,
+            0.309999943,
+            0.0250001885
+          ],
+          "materials": [
+            "ADULT_OakLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Bottom.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_Bottom.001",
+          "boundsCenter": [
+            4.09324932,
+            0.170000017,
+            3.56999874
+          ],
+          "boundsSize": [
+            0.6520003,
+            0.0250001531,
+            1.31999993
+          ],
+          "materials": [
+            "ADULT_OakLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Front.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_Front.001",
+          "boundsCenter": [
+            4.09325,
+            0.320000082,
+            2.8849988
+          ],
+          "boundsSize": [
+            0.704,
+            0.349999934,
+            0.0430002026
+          ],
+          "materials": [
+            "ADULT_Sage"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_FrontInset.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_FrontInset.001",
+          "boundsCenter": [
+            4.09325,
+            0.318000078,
+            2.860999
+          ],
+          "boundsSize": [
+            0.64,
+            0.284999937,
+            0.00700018555
+          ],
+          "materials": [
+            "ADULT_Sage"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Label.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_Label.001",
+          "boundsCenter": [
+            4.09375429,
+            0.2521479,
+            2.85399914
+          ],
+          "boundsSize": [
+            0.033773914,
+            0.0171130411,
+            0.000800007838
+          ],
+          "materials": [
+            "ADULT_Ink"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_LabelBacking.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_LabelBacking.001",
+          "boundsCenter": [
+            4.09325,
+            0.258000076,
+            2.85899878
+          ],
+          "boundsSize": [
+            0.16,
+            0.042999994,
+            0.00600004243
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Pull.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_Pull.001",
+          "boundsCenter": [
+            4.09325,
+            0.395000041,
+            2.82699871
+          ],
+          "boundsSize": [
+            0.22,
+            0.024,
+            0.0240000524
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_PullFoot_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_PullFoot_-1.001",
+          "boundsCenter": [
+            3.98324919,
+            0.395000041,
+            2.841999
+          ],
+          "boundsSize": [
+            0.0180000067,
+            0.0179999955,
+            0.0300000273
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_PullFoot_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_PullFoot_1.001",
+          "boundsCenter": [
+            4.20324945,
+            0.395000041,
+            2.841999
+          ],
+          "boundsSize": [
+            0.0180000067,
+            0.0179999955,
+            0.0300000273
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Side_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_Side_-1.001",
+          "boundsCenter": [
+            3.77124929,
+            0.32099998,
+            3.578999
+          ],
+          "boundsSize": [
+            0.0280003157,
+            0.3100001,
+            1.31999981
+          ],
+          "materials": [
+            "ADULT_OakLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Lower/AssetRoot/Motion/Adult_WorkDesk_Drawer_Lower_Side_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Lower_Side_1.001",
+          "boundsCenter": [
+            4.41524935,
+            0.32099998,
+            3.5789988
+          ],
+          "boundsSize": [
+            0.0280003157,
+            0.3100001,
+            1.31999981
+          ],
+          "materials": [
+            "ADULT_OakLight"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "办公桌上抽屉",
+        "办公桌上抽屉"
+      ],
+      "kinds": [
+        "Open"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.AnimatedRoomFurniture",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Back.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Back.001",
+          "boundsCenter": [
+            4.09324932,
+            0.6909999,
+            4.225999
+          ],
+          "boundsSize": [
+            0.652,
+            0.309999943,
+            0.0250001885
+          ],
+          "materials": [
+            "ADULT_OakLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Bottom.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Bottom.001",
+          "boundsCenter": [
+            4.09324932,
+            0.539999962,
+            3.56999874
+          ],
+          "boundsSize": [
+            0.6520003,
+            0.0250001531,
+            1.31999993
+          ],
+          "materials": [
+            "ADULT_OakLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_ClipBox.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_ClipBox.001",
+          "boundsCenter": [
+            4.213249,
+            0.595,
+            3.92499876
+          ],
+          "boundsSize": [
+            0.26000005,
+            0.07500002,
+            0.240000024
+          ],
+          "materials": [
+            "ADULT_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Front.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Front.001",
+          "boundsCenter": [
+            4.09325,
+            0.690000057,
+            2.8849988
+          ],
+          "boundsSize": [
+            0.704,
+            0.349999934,
+            0.0430002026
+          ],
+          "materials": [
+            "ADULT_Sage"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_FrontInset.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_FrontInset.001",
+          "boundsCenter": [
+            4.09325,
+            0.6880001,
+            2.860999
+          ],
+          "boundsSize": [
+            0.64,
+            0.284999937,
+            0.00700018555
+          ],
+          "materials": [
+            "ADULT_Sage"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Label.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Label.001",
+          "boundsCenter": [
+            4.093276,
+            0.6222175,
+            2.85399914
+          ],
+          "boundsSize": [
+            0.03493913,
+            0.0172869526,
+            0.0008000081
+          ],
+          "materials": [
+            "ADULT_Ink"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_LabelBacking.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_LabelBacking.001",
+          "boundsCenter": [
+            4.09325,
+            0.62800014,
+            2.85899878
+          ],
+          "boundsSize": [
+            0.16,
+            0.042999994,
+            0.00600004243
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Notepad.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Notepad.001",
+          "boundsCenter": [
+            4.253249,
+            0.580000043,
+            3.47499871
+          ],
+          "boundsSize": [
+            0.230000079,
+            0.04600003,
+            0.3
+          ],
+          "materials": [
+            "ADULT_Paper"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_NotepadBand.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_NotepadBand.001",
+          "boundsCenter": [
+            4.253249,
+            0.604000032,
+            3.36499882
+          ],
+          "boundsSize": [
+            0.23,
+            0.00200000266,
+            0.02500005
+          ],
+          "materials": [
+            "ADULT_Mustard"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Organizer.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Organizer.001",
+          "boundsCenter": [
+            3.94324946,
+            0.580000043,
+            3.274999
+          ],
+          "boundsSize": [
+            0.2500001,
+            0.04000004,
+            0.419999957
+          ],
+          "materials": [
+            "ADULT_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Pen_00.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Pen_00.001",
+          "boundsCenter": [
+            3.86824942,
+            0.607000053,
+            3.264999
+          ],
+          "boundsSize": [
+            0.0180001426,
+            0.0180000644,
+            0.2799999
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Pen_01.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Pen_01.001",
+          "boundsCenter": [
+            3.93324947,
+            0.607000053,
+            3.264999
+          ],
+          "boundsSize": [
+            0.0180001426,
+            0.0180000644,
+            0.2799999
+          ],
+          "materials": [
+            "ADULT_Ink"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Pen_02.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Pen_02.001",
+          "boundsCenter": [
+            3.99824953,
+            0.607000053,
+            3.264999
+          ],
+          "boundsSize": [
+            0.0180001426,
+            0.0180000644,
+            0.2799999
+          ],
+          "materials": [
+            "ADULT_Red"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Pull.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Pull.001",
+          "boundsCenter": [
+            4.09325,
+            0.765000045,
+            2.82699871
+          ],
+          "boundsSize": [
+            0.22,
+            0.024,
+            0.0240000524
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_PullFoot_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_PullFoot_-1.001",
+          "boundsCenter": [
+            3.98324919,
+            0.765000045,
+            2.841999
+          ],
+          "boundsSize": [
+            0.0180000067,
+            0.0179999955,
+            0.0300000273
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_PullFoot_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_PullFoot_1.001",
+          "boundsCenter": [
+            4.20324945,
+            0.765000045,
+            2.841999
+          ],
+          "boundsSize": [
+            0.0180000067,
+            0.0179999955,
+            0.0300000273
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Side_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Side_-1.001",
+          "boundsCenter": [
+            3.77124929,
+            0.691,
+            3.578999
+          ],
+          "boundsSize": [
+            0.0280003157,
+            0.3100001,
+            1.31999981
+          ],
+          "materials": [
+            "ADULT_OakLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/AnimatedFurniture/Adult_WorkDeskDrawers/Adult_WorkDesk_Drawer_Upper/AssetRoot/Motion/Adult_WorkDesk_Drawer_Upper_Side_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Adult_WorkDesk_Drawer_Upper_Side_1.001",
+          "boundsCenter": [
+            4.41524935,
+            0.691,
+            3.5789988
+          ],
+          "boundsSize": [
+            0.0280003157,
+            0.3100001,
+            1.31999981
+          ],
+          "materials": [
+            "ADULT_OakLight"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "羽毛球拍"
+      ],
+      "kinds": [
+        "Inspect"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Base_Patch_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Base_Patch_-1.001",
+          "boundsCenter": [
+            -0.747,
+            0.0189993,
+            5.840974
+          ],
+          "boundsSize": [
+            0.048,
+            0.008000008,
+            0.07199999
+          ],
+          "materials": [
+            "ADULT_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Base_Patch_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Base_Patch_1.001",
+          "boundsCenter": [
+            -0.653,
+            0.0189993,
+            5.840974
+          ],
+          "boundsSize": [
+            0.048,
+            0.008000008,
+            0.07199999
+          ],
+          "materials": [
+            "ADULT_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Edge_Piping.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Edge_Piping.001",
+          "boundsCenter": [
+            -0.7,
+            0.340093553,
+            5.83990335
+          ],
+          "boundsSize": [
+            0.3313183,
+            0.630912542,
+            0.09410505
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Fabric_Back.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Fabric_Back.001",
+          "boundsCenter": [
+            -0.7,
+            0.3272896,
+            5.93100834
+          ],
+          "boundsSize": [
+            0.326,
+            0.6251374,
+            0.08979887
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Fabric_Front.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Fabric_Front.001",
+          "boundsCenter": [
+            -0.7,
+            0.34155485,
+            5.82950544
+          ],
+          "boundsSize": [
+            0.326,
+            0.6283384,
+            0.112575032
+          ],
+          "materials": [
+            "ADULT_Teal"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Fabric_Gusset.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Fabric_Gusset.001",
+          "boundsCenter": [
+            -0.7,
+            0.333621979,
+            5.885951
+          ],
+          "boundsSize": [
+            0.326,
+            0.6372455,
+            0.175952181
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Label.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Label.001",
+          "boundsCenter": [
+            -0.653,
+            0.3012081,
+            5.811212
+          ],
+          "boundsSize": [
+            0.064,
+            0.0431382135,
+            0.009945523
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Label_Shuttle.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Label_Shuttle.001",
+          "boundsCenter": [
+            -0.653,
+            0.304101348,
+            5.80858946
+          ],
+          "boundsSize": [
+            0.0302281827,
+            0.0252577271,
+            0.00704429857
+          ],
+          "materials": [
+            "ADULT_PaperEdge"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Neck_Reinforcement.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Neck_Reinforcement.001",
+          "boundsCenter": [
+            -0.7,
+            0.6216375,
+            5.85927534
+          ],
+          "boundsSize": [
+            0.105,
+            0.04949734,
+            0.0137513652
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Racket_Frame.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Racket_Frame.001",
+          "boundsCenter": [
+            -0.7,
+            0.248172581,
+            5.872427
+          ],
+          "boundsSize": [
+            0.240475386,
+            0.356232375,
+            0.0617137626
+          ],
+          "materials": [
+            "ADULT_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Racket_Grip.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Racket_Grip.001",
+          "boundsCenter": [
+            -0.7,
+            0.7616265,
+            5.944588
+          ],
+          "boundsSize": [
+            0.034,
+            0.150301293,
+            0.05412758
+          ],
+          "materials": [
+            "ADULT_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Racket_GripCap.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Racket_GripCap.001",
+          "boundsCenter": [
+            -0.7,
+            0.8408479,
+            5.95572233
+          ],
+          "boundsSize": [
+            0.042,
+            0.0206992812,
+            0.04367885
+          ],
+          "materials": [
+            "ADULT_Navy"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Racket_GripWrap.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Racket_GripWrap.001",
+          "boundsCenter": [
+            -0.7,
+            0.7621216,
+            5.944658
+          ],
+          "boundsSize": [
+            0.03721731,
+            0.144160271,
+            0.05638759
+          ],
+          "materials": [
+            "ADULT_PaperEdge"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Racket_Shaft.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Racket_Shaft.001",
+          "boundsCenter": [
+            -0.7,
+            0.5561459,
+            5.91571
+          ],
+          "boundsSize": [
+            0.008,
+            0.2822003,
+            0.0463859849
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Shoulder_Stitch.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Shoulder_Stitch.001",
+          "boundsCenter": [
+            -0.7830768,
+            0.381198376,
+            5.810276
+          ],
+          "boundsSize": [
+            0.08754143,
+            0.456235945,
+            0.118156806
+          ],
+          "materials": [
+            "ADULT_PaperEdge"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Shoulder_Webbing.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Shoulder_Webbing.001",
+          "boundsCenter": [
+            -0.792,
+            0.3805527,
+            5.814285
+          ],
+          "boundsSize": [
+            0.112,
+            0.4556732,
+            0.120341852
+          ],
+          "materials": [
+            "ADULT_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Webbing_Adjuster.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Webbing_Adjuster.001",
+          "boundsCenter": [
+            -0.812999964,
+            0.408494383,
+            5.787917
+          ],
+          "boundsSize": [
+            0.036,
+            0.0279897954,
+            0.0126700886
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Webbing_Adjuster_Inset.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Webbing_Adjuster_Inset.001",
+          "boundsCenter": [
+            -0.812999964,
+            0.409190178,
+            5.782966
+          ],
+          "boundsSize": [
+            0.021,
+            0.0141420979,
+            0.0039289617
+          ],
+          "materials": [
+            "ADULT_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Zipper_Pull.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Zipper_Pull.001",
+          "boundsCenter": [
+            -0.6467014,
+            0.6078187,
+            5.86227369
+          ],
+          "boundsSize": [
+            0.021447897,
+            0.0414886177,
+            0.0182408057
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Zipper_Tape.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Zipper_Tape.001",
+          "boundsCenter": [
+            -0.596485,
+            0.398247182,
+            5.844037
+          ],
+          "boundsSize": [
+            0.121517241,
+            0.5120167,
+            0.08069573
+          ],
+          "materials": [
+            "ADULT_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_AdultRoom_Model/_Dressing_20261029/Model/AssetRoot/ADULT_BadmintonBag_Root.001/ADULT_BadmintonBag_Lean.001/ADULT_BadmintonBag_Zipper_Teeth.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ADULT_BadmintonBag_Zipper_Teeth.001",
+          "boundsCenter": [
+            -0.5960916,
+            0.398684859,
+            5.841069
+          ],
+          "boundsSize": [
+            0.116983339,
+            0.4913315,
+            0.07177022
+          ],
+          "materials": [
+            "ADULT_Brass"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Break glass with bat"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultBreakableGlass"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass/GlassPane",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Glass_0",
+          "boundsCenter": [
+            208.2,
+            1.0,
+            40.0
+          ],
+          "boundsSize": [
+            0.12,
+            2.0,
+            1.9999994
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near_OfficeLit",
+            "M_PolygonOffice_01_A_Glass_Near"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_LeftGlass/GlassHint",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            208.111008,
+            2.32135,
+            41.0
+          ],
+          "boundsSize": [
+            1.122,
+            0.1573,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Break glass with bat"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultBreakableGlass"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass/GlassPane",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Glass_1",
+          "boundsCenter": [
+            211.45,
+            1.0,
+            40.0
+          ],
+          "boundsSize": [
+            0.12,
+            2.0,
+            1.9999994
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near_OfficeLit",
+            "M_PolygonOffice_01_A_Glass_Near"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperArch_RightGlass/GlassHint",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            211.361008,
+            2.32135,
+            41.0
+          ],
+          "boundsSize": [
+            1.122,
+            0.1573,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Break glass with bat"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultBreakableGlass"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01/GlassPane",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Glass_2",
+          "boundsCenter": [
+            214.95,
+            1.0,
+            40.0
+          ],
+          "boundsSize": [
+            0.12,
+            2.0,
+            1.9999994
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near_OfficeLit",
+            "M_PolygonOffice_01_A_Glass_Near"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass01/GlassHint",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            214.861008,
+            2.32135,
+            41.0
+          ],
+          "boundsSize": [
+            1.122,
+            0.1573,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Break glass with bat"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultBreakableGlass"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02/GlassPane",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Glass_3",
+          "boundsCenter": [
+            216.3,
+            1.0,
+            40.0
+          ],
+          "boundsSize": [
+            0.12,
+            2.0,
+            1.9999994
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near_OfficeLit",
+            "M_PolygonOffice_01_A_Glass_Near"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass02/GlassHint",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            216.211,
+            2.32135,
+            41.0
+          ],
+          "boundsSize": [
+            1.122,
+            0.1573,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Break glass with bat"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultBreakableGlass"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03/GlassPane",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Glass_4",
+          "boundsCenter": [
+            217.7,
+            1.0,
+            40.0
+          ],
+          "boundsSize": [
+            0.12,
+            2.0,
+            1.9999994
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near_OfficeLit",
+            "M_PolygonOffice_01_A_Glass_Near"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/01_UpperRoute/UpperGallery_Glass03/GlassHint",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            217.611008,
+            2.32135,
+            41.0
+          ],
+          "boundsSize": [
+            1.122,
+            0.1573,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Break glass with bat"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultBreakableGlass"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass/GlassPane",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Glass_5",
+          "boundsCenter": [
+            294.55,
+            3.45,
+            40.0
+          ],
+          "boundsSize": [
+            0.12,
+            1.9,
+            1.9999994
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near_OfficeLit",
+            "M_PolygonOffice_01_A_Glass_Near"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_LeftGlass/GlassHint",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            294.461,
+            4.72135,
+            41.0
+          ],
+          "boundsSize": [
+            1.122,
+            0.1573,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Break glass with bat"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultBreakableGlass"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass/GlassPane",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Glass_6",
+          "boundsCenter": [
+            299.65,
+            3.45,
+            40.0
+          ],
+          "boundsSize": [
+            0.12,
+            1.9,
+            1.9999994
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near_OfficeLit",
+            "M_PolygonOffice_01_A_Glass_Near"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/LowerArch_RightGlass/GlassHint",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            299.561,
+            4.72135,
+            41.0
+          ],
+          "boundsSize": [
+            1.122,
+            0.1573,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire",
+      "active": true,
+      "itemIds": [
+        "lighter"
+      ],
+      "displayNames": [
+        "Give the boss your lighter"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultBossInteraction",
+        "MirrorOfLife.AdultBossSmokingVisual",
+        "MirrorOfLife.TeacherProximityLine"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossBody",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": "BossWholeBody",
+          "boundsCenter": [
+            273.3,
+            1.44,
+            40.0
+          ],
+          "boundsSize": [
+            0.482653052,
+            1.28000009,
+            0.277768373
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossHead",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "BossHeadEmpty",
+          "boundsCenter": [
+            273.3,
+            3.14999986,
+            40.0
+          ],
+          "boundsSize": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "materials": [
+            "M_Office2D_Skin",
+            "M_Office2D_Hair",
+            "M_Office2D_Ink",
+            "M_Office2D_Ink",
+            "M_Office2D_Clay"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/Boss_BorrowsFire/BossAnimatedVisual/SM_Chr_Boss_Male_01",
+          "type": "SkinnedMeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "SM_Chr_Boss_Male_01",
+          "boundsCenter": [
+            273.3243,
+            1.37646973,
+            40.0
+          ],
+          "boundsSize": [
+            0.39855957,
+            1.28,
+            1.37573242
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Complete the adult stage"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.AdultLevelGoal"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival/ArrivalDesk",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "ArrivalDeskCabinet",
+          "boundsCenter": [
+            326.9,
+            0.9,
+            40.6
+          ],
+          "boundsSize": [
+            0.7,
+            0.799999952,
+            0.599999964
+          ],
+          "materials": [
+            "M_PolygonOffice_01_A_Near_OfficeLit"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/02_LowerRoute/AdultArrival/EndLabel",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            325.626,
+            3.7098124,
+            41.0
+          ],
+          "boundsSize": [
+            3.45200014,
+            0.580375,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory",
+      "active": false,
+      "itemIds": [],
+      "displayNames": [
+        "Move work suitcase"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.StudentWeight",
+        "MirrorOfLife.AdultWorkSuitcase"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/BlueShell",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": null,
+          "boundsCenter": [
+            180.0,
+            0.0,
+            40.0
+          ],
+          "boundsSize": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "materials": []
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/Handle",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": null,
+          "boundsCenter": [
+            180.0,
+            0.17,
+            40.0
+          ],
+          "boundsSize": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "materials": []
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Body.001",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Suitcase_Body.001",
+          "boundsCenter": [
+            179.83252,
+            -0.0617259927,
+            39.99473
+          ],
+          "boundsSize": [
+            1.0650456,
+            0.125172108,
+            1.18946493
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_CaseSageBlue.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_CaseRibs.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_WarmMetal.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_LuggageWebbing.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003_2D",
+            "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_RubberEdge.003_2D"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_BodyInterior.001",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Suitcase_BodyInterior.001",
+          "boundsCenter": [
+            179.893311,
+            -0.05303801,
+            40.0416145
+          ],
+          "boundsSize": [
+            0.8291793,
+            0.08510006,
+            0.9524147
+          ],
+          "materials": [
+            "ADULT_Dark_2D",
+            "ADULT_Fabric_2D"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_HandleSlide.001/Suitcase_TelescopicHandle.001",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Suitcase_TelescopicHandle.001",
+          "boundsCenter": [
+            180.2304,
+            -0.108493812,
+            40.0416145
+          ],
+          "boundsSize": [
+            0.38480252,
+            0.0330124646,
+            0.5035998
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003_2D",
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001_2D"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_Hinge.001",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Suitcase_Hinge.001",
+          "boundsCenter": [
+            179.893311,
+            -0.009498787,
+            40.55277
+          ],
+          "boundsSize": [
+            0.6573913,
+            0.0170660783,
+            0.0486315042
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_WarmMetal.001_2D"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_Lid.001",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Suitcase_Lid.001",
+          "boundsCenter": [
+            179.848938,
+            0.06017884,
+            40.0368729
+          ],
+          "boundsSize": [
+            1.09787238,
+            0.129642531,
+            1.12625182
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_CaseSageBlue.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_CaseRibs.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_RubberEdge.003_2D",
+            "ADULT_Reuse_STUDENT_Revision_LuggageWebbing.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_WarmMetal.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003_2D",
+            "ADULT_Reuse_STUDENT_Revision_BrushedSteel.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_TravelTag.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_TravelTagInk.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_OchreMark.001_2D"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_LidHinge.001",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Suitcase_LidHinge.001",
+          "boundsCenter": [
+            179.893311,
+            0.000214162748,
+            40.55277
+          ],
+          "boundsSize": [
+            0.65495646,
+            0.01706608,
+            0.04863151
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_DarkSteel.001_2D",
+            "ADULT_Reuse_STUDENT_Revision_WarmMetal.001_2D"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_LidPivot.001/Suitcase_LidInterior.001",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Suitcase_LidInterior.001",
+          "boundsCenter": [
+            179.893311,
+            0.0436165333,
+            40.0416145
+          ],
+          "boundsSize": [
+            0.829179347,
+            0.084826,
+            0.952414751
+          ],
+          "materials": [
+            "ADULT_Dark_2D",
+            "ADULT_Fabric_2D"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level03_Adult/WorkSuitcase_Inventory/AdultPackingVisual/Fit/Orientation/Model/AssetRoot/Suitcase_PackingPose.001/AdultReuse_Visual_suitcase.001/Suitcase_Assembly.001/Suitcase_ZipperRim.001",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Suitcase_ZipperRim.001",
+          "boundsCenter": [
+            179.893311,
+            -0.009112566,
+            40.0029526
+          ],
+          "boundsSize": [
+            0.900911748,
+            0.00894109,
+            0.995189
+          ],
+          "materials": [
+            "ADULT_Reuse_STUDENT_Revision_RubberCharcoal.003_2D"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling) throw new System.Exception("Editor is busy");
+var scenes=new Newtonsoft.Json.Linq.JArray();
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++){var s=UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);scenes.Add(new Newtonsoft.Json.Linq.JObject{["path"]=s.path,["dirty"]=s.isDirty,["rootCount"]=s.rootCount});}
+var methods=new Newtonsoft.Json.Linq.JArray();
+foreach(var m in typeof(UnityEditor.SceneManagement.EditorSceneManager).GetMethods(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static))if(m.Name.Contains("Preview"))methods.Add(m.ToString());
+var rows=new Newtonsoft.Json.Linq.JArray();var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+System.Func<UnityEngine.Transform,string> path=null;path=t=>t.parent!=null?path(t.parent)+"/"+t.name:t.name;
+foreach(var root in scene.GetRootGameObjects())foreach(var mb in root.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true)){if(mb==null)continue;string type=mb.GetType().FullName;if(type.StartsWith("MirrorOfLife")&&(type.Contains("Interact")||type.Contains("Carry")||type.Contains("Pickup")||type.Contains("Scene")||type.Contains("Progress")||type.Contains("Inventory")||type.Contains("Projection")))rows.Add(new Newtonsoft.Json.Linq.JObject{["path"]=path(mb.transform),["type"]=type,["serialized"]=UnityEditor.EditorJsonUtility.ToJson(mb)});}
+var data=new Newtonsoft.Json.Linq.JObject{["project"]=UnityEngine.Application.dataPath,["scenes"]=scenes,["previewAPI"]=methods,["currentComponents"]=rows};
+string output=System.IO.Path.Combine(System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName,"Documentation/Verification/PropScreenshots_20261109/Editor_Probe.json");System.IO.File.WriteAllText(output,data.ToString());
+return new { scenes,previewAPI=methods,componentRows=rows.Count,output };

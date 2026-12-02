@@ -1,0 +1,2661 @@
+{
+  "scene": "Assets/_MirrorOfLife/Scenes/Tests/Level4WallProjectionTestScene.unity",
+  "roots": [
+    "_Systems",
+    "_Room3D",
+    "_MirrorWorld",
+    "_Presentation",
+    "_Lighting"
+  ],
+  "items": [
+    {
+      "path": "_Systems",
+      "active": true,
+      "itemIds": [
+        "game_console",
+        "baseball_bat",
+        "suitcase",
+        "mouse"
+      ],
+      "displayNames": [],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.GameSession",
+        "MirrorOfLife.GameInput",
+        "MirrorOfLife.CheckpointService",
+        "MirrorOfLife.StudentConsoleController",
+        "MirrorOfLife.BatController",
+        "MirrorOfLife.SuitcaseController",
+        "MirrorOfLife.WeightInventoryController",
+        "MirrorOfLife.AdultSuitcaseController",
+        "MirrorOfLife.AdultMouseController",
+        "MirrorOfLife.AdultSideInteractionHighlight",
+        "MirrorOfLife.ChildhoodRoomSubtitle"
+      ],
+      "renderers": []
+    },
+    {
+      "path": "_Room3D/FloorMirror/Enter the mirror",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Enter Elder Level 04"
+      ],
+      "kinds": [
+        "Mirror"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/FloorMirror/Enter the mirror",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            2.26324987,
+            1.61500144,
+            -0.45
+          ],
+          "boundsSize": [
+            0.0840005651,
+            2.59,
+            4.70400047
+          ],
+          "materials": [
+            "M_Level4TestMirrorFeed"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport",
+      "active": true,
+      "itemIds": [
+        "baseball_bat"
+      ],
+      "displayNames": [
+        "Use the inherited baseball bat as walking support"
+      ],
+      "kinds": [
+        "Cane"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ElderCaneController",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/ElderSupplies/InheritedBat_WalkingSupport/Body",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_WalkingCane_BodyLocal",
+          "boundsCenter": [
+            -1.1077745,
+            0.4638607,
+            -5.39999962
+          ],
+          "boundsSize": [
+            0.293910027,
+            0.8977214,
+            0.0579996519
+          ],
+          "materials": [
+            "ELDERHOME_TVBlack",
+            "ELDERHOME_DarkWood",
+            "ELDERLIFE_Metal",
+            "ELDERHOME_Wood",
+            "ELDERLIFE_Leather"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/ElderSupplies/BookAnnotations",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Read the annotations",
+        "The folded page"
+      ],
+      "kinds": [
+        "Inspect"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ElderBookClue",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/ElderSupplies/BookAnnotations/Body",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Functional_BookAnnotations",
+          "boundsCenter": [
+            -2.03674984,
+            0.85091275,
+            -5.40184164
+          ],
+          "boundsSize": [
+            0.5700002,
+            0.0718255043,
+            0.783684134
+          ],
+          "materials": [
+            "ELDER_Terracotta",
+            "ELDER_Ink",
+            "ELDER_PaperEdge",
+            "ELDER_Walnut",
+            "ELDER_Paper"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Long",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Pick up the long projection block"
+      ],
+      "kinds": [
+        "Move"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.CarryableBlock",
+        "MirrorOfLife.BookProjectionSource",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/ElderSupplies/ProjectionBlock_Long/Body",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Notebook_Climb_SeatedFacing",
+          "boundsCenter": [
+            1.378,
+            0.121083006,
+            5.712
+          ],
+          "boundsSize": [
+            0.8,
+            0.120000005,
+            0.45
+          ],
+          "materials": [
+            "ADULT_ProjectionBook_Climb",
+            "ADULT_Paper",
+            "ADULT_Walnut",
+            "ADULT_PaperEdge",
+            "ADULT_Ink",
+            "ADULT_Navy"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/ElderSupplies/ProjectionBlock_Longer",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Pick up the long projection block"
+      ],
+      "kinds": [
+        "Move"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.CarryableBlock",
+        "MirrorOfLife.BookProjectionSource",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/ElderSupplies/ProjectionBlock_Longer/Body",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Notebook_Islands_SeatedFacing",
+          "boundsCenter": [
+            1.378,
+            0.596459,
+            5.712
+          ],
+          "boundsSize": [
+            0.8,
+            0.120000005,
+            0.45
+          ],
+          "materials": [
+            "ADULT_ProjectionBook_Islands",
+            "ADULT_Paper",
+            "ADULT_Walnut",
+            "ADULT_PaperEdge",
+            "ADULT_Ink",
+            "ADULT_Navy"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/ElderSupplies/Pickup_Mouse",
+      "active": true,
+      "itemIds": [
+        "mouse"
+      ],
+      "displayNames": [
+        "拾取鼠标"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Mouse/Elder_ComputerDesk_Mouse_Cord_B.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_ComputerDesk_Mouse_Cord_B.001",
+          "boundsCenter": [
+            3.58324981,
+            0.801499367,
+            5.548001
+          ],
+          "boundsSize": [
+            0.004400109,
+            0.00539997127,
+            0.174025014
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Mouse/Elder_ComputerDesk_Mouse_BackBadge.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_ComputerDesk_Mouse_BackBadge.001",
+          "boundsCenter": [
+            3.60324979,
+            0.829099655,
+            5.3450017
+          ],
+          "boundsSize": [
+            0.008000001,
+            0.0008000032,
+            0.0129999984
+          ],
+          "materials": [
+            "ELDER_Sage"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Mouse/Elder_ComputerDesk_Mouse_Body.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_ComputerDesk_Mouse_Body.001",
+          "boundsCenter": [
+            3.60324931,
+            0.813999653,
+            5.36500168
+          ],
+          "boundsSize": [
+            0.0550000146,
+            0.0300000217,
+            0.09499999
+          ],
+          "materials": [
+            "ELDER_Ceiling"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Mouse/Elder_ComputerDesk_Mouse_Cord_A.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_ComputerDesk_Mouse_Cord_A.001",
+          "boundsCenter": [
+            3.59324956,
+            0.8074994,
+            5.437001
+          ],
+          "boundsSize": [
+            0.0244117659,
+            0.0153047349,
+            0.05053316
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Mouse/Elder_ComputerDesk_Mouse_Wheel.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_ComputerDesk_Mouse_Wheel.001",
+          "boundsCenter": [
+            3.60324931,
+            0.8319993,
+            5.38700151
+          ],
+          "boundsSize": [
+            0.008000008,
+            0.0133147947,
+            0.0140000042
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Mouse/Elder_ComputerDesk_Mouse_ButtonSplit.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_ComputerDesk_Mouse_ButtonSplit.001",
+          "boundsCenter": [
+            3.60324931,
+            0.8291993,
+            5.38500261
+          ],
+          "boundsSize": [
+            0.001200011,
+            0.000800006848,
+            0.0379999839
+          ],
+          "materials": [
+            "ELDER_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Mouse/Elder_ComputerDesk_Mouse_Base.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_ComputerDesk_Mouse_Base.001",
+          "boundsCenter": [
+            3.60324931,
+            0.800999641,
+            5.36500168
+          ],
+          "boundsSize": [
+            0.0470000058,
+            0.00400001928,
+            0.07799999
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/ElderSupplies/Pickup_Lighter",
+      "active": true,
+      "itemIds": [
+        "lighter"
+      ],
+      "displayNames": [
+        "拾取打火机"
+      ],
+      "kinds": [
+        "Acquire"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_Base.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Base.001",
+          "boundsCenter": [
+            -1.5297246,
+            0.8244068,
+            -5.34724569
+          ],
+          "boundsSize": [
+            0.04737288,
+            0.008813561,
+            0.0253389813
+          ],
+          "materials": [
+            "STUDENT_Pickup_SuitcaseTrim.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_Body.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Body.001",
+          "boundsCenter": [
+            -1.5297246,
+            0.86737293,
+            -5.34724569
+          ],
+          "boundsSize": [
+            0.0506779626,
+            0.0947457552,
+            0.02533899
+          ],
+          "materials": [
+            "STUDENT_Pickup_LighterCoral.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_Collar.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Collar.001",
+          "boundsCenter": [
+            -1.5297246,
+            0.9158475,
+            -5.34724569
+          ],
+          "boundsSize": [
+            0.04957627,
+            0.0121186478,
+            0.0264406744
+          ],
+          "materials": [
+            "STUDENT_Pickup_BrushedSteel.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_Outlet.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Outlet.001",
+          "boundsCenter": [
+            -1.54294491,
+            0.9488983,
+            -5.348347
+          ],
+          "boundsSize": [
+            0.0110169481,
+            0.002203397,
+            0.009915252
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_Striker.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Striker.001",
+          "boundsCenter": [
+            -1.5176059,
+            0.9389831,
+            -5.34724569
+          ],
+          "boundsSize": [
+            0.0198305082,
+            0.0198305082,
+            0.0176271182
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_ThumbLever.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_ThumbLever.001",
+          "boundsCenter": [
+            -1.51540256,
+            0.923559368,
+            -5.35385561
+          ],
+          "boundsSize": [
+            0.0198305082,
+            0.00991526,
+            0.0242372863
+          ],
+          "materials": [
+            "STUDENT_Pickup_LighterCoral.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_Vent_00.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Vent_00.001",
+          "boundsCenter": [
+            -1.5506568,
+            0.935678,
+            -5.35914373
+          ],
+          "boundsSize": [
+            0.003305082,
+            0.00771186128,
+            0.00110169582
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_Vent_01.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Vent_01.001",
+          "boundsCenter": [
+            -1.54294491,
+            0.935678,
+            -5.35914373
+          ],
+          "boundsSize": [
+            0.003305085,
+            0.00771186128,
+            0.00110169582
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_Vent_02.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_Vent_02.001",
+          "boundsCenter": [
+            -1.535233,
+            0.935678,
+            -5.35914373
+          ],
+          "boundsSize": [
+            0.00330508477,
+            0.00771186128,
+            0.00110169582
+          ],
+          "materials": [
+            "STUDENT_Pickup_Charcoal.001"
+          ]
+        },
+        {
+          "path": "_Room3D/ElderSupplies/Pickup_Lighter/Lighter_Model/Model/AssetRoot/Student_Lighter_WindGuard.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Student_Lighter_WindGuard.001",
+          "boundsCenter": [
+            -1.54184318,
+            0.9334746,
+            -5.34724569
+          ],
+          "boundsSize": [
+            0.02754237,
+            0.0297457557,
+            0.0231355932
+          ],
+          "materials": [
+            "STUDENT_Pickup_BrushedSteel.001"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "茶壶"
+      ],
+      "kinds": [
+        "Inspect"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Body.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Body.001",
+          "boundsCenter": [
+            1.44000077,
+            0.7000005,
+            -4.82999659
+          ],
+          "boundsSize": [
+            0.160000041,
+            0.106000014,
+            0.160000056
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Foot.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Foot.001",
+          "boundsCenter": [
+            1.44000077,
+            0.643000543,
+            -4.82999659
+          ],
+          "boundsSize": [
+            0.110000029,
+            0.0160000119,
+            0.110000022
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Handle_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Handle_0.001",
+          "boundsCenter": [
+            1.44000077,
+            0.7468521,
+            -4.905997
+          ],
+          "boundsSize": [
+            0.0160000119,
+            0.0216791444,
+            0.0264027081
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Handle_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Handle_1.001",
+          "boundsCenter": [
+            1.44000077,
+            0.7351021,
+            -4.9250493
+          ],
+          "boundsSize": [
+            0.0160000119,
+            0.02813799,
+            0.0277854688
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Handle_2.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Handle_2.001",
+          "boundsCenter": [
+            1.44000077,
+            0.7147505,
+            -4.936049
+          ],
+          "boundsSize": [
+            0.0160000026,
+            0.0273929238,
+            0.02141407
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Handle_3.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Handle_3.001",
+          "boundsCenter": [
+            1.44000077,
+            0.6912505,
+            -4.936049
+          ],
+          "boundsSize": [
+            0.0160000063,
+            0.02739293,
+            0.0214140639
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Handle_4.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Handle_4.001",
+          "boundsCenter": [
+            1.44000077,
+            0.6708989,
+            -4.9250493
+          ],
+          "boundsSize": [
+            0.0160000045,
+            0.0281379838,
+            0.0277854614
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Handle_5.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Handle_5.001",
+          "boundsCenter": [
+            1.44000077,
+            0.659148932,
+            -4.905997
+          ],
+          "boundsSize": [
+            0.0160000082,
+            0.0216791481,
+            0.02640271
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Lid.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Lid.001",
+          "boundsCenter": [
+            1.44000077,
+            0.7570005,
+            -4.82999659
+          ],
+          "boundsSize": [
+            0.130000025,
+            0.0160000138,
+            0.130000025
+          ],
+          "materials": [
+            "ELDER_OakLight"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_LidKnob.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_LidKnob.001",
+          "boundsCenter": [
+            1.44000077,
+            0.7750005,
+            -4.82999659
+          ],
+          "boundsSize": [
+            0.03200001,
+            0.0230000019,
+            0.0320000127
+          ],
+          "materials": [
+            "ELDER_Walnut"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_TeaTable_Root.001/Elder_TeaPot_Root.001/Elder_TeaPot_Spout.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_TeaPot_Spout.001",
+          "boundsCenter": [
+            1.44000077,
+            0.747000456,
+            -4.73799658
+          ],
+          "boundsSize": [
+            0.038000036,
+            0.09519534,
+            0.09044636
+          ],
+          "materials": [
+            "ELDER_Terracotta"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "轮椅"
+      ],
+      "kinds": [
+        "Inspect"
+      ],
+      "components": [
+        "MirrorOfLife.LabInteractable",
+        "MirrorOfLife.ChildhoodRoomHighlight"
+      ],
+      "renderers": [
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_Armrest_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_Armrest_-1.001",
+          "boundsCenter": [
+            -4.267719,
+            0.7349999,
+            0.9280183
+          ],
+          "boundsSize": [
+            0.536506355,
+            0.0450001433,
+            0.209264338
+          ],
+          "materials": [
+            "ELDER_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_Armrest_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_Armrest_1.001",
+          "boundsCenter": [
+            -4.11391258,
+            0.734999835,
+            0.275911331
+          ],
+          "boundsSize": [
+            0.536506355,
+            0.0450001433,
+            0.209264338
+          ],
+          "materials": [
+            "ELDER_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_ArmSupport_-1_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_ArmSupport_-1_0.001",
+          "boundsCenter": [
+            -4.47353363,
+            0.6029998,
+            0.8640632
+          ],
+          "boundsSize": [
+            0.0405057,
+            0.219851926,
+            0.0626196638
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_ArmSupport_-1_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_ArmSupport_-1_1.001",
+          "boundsCenter": [
+            -4.05501747,
+            0.6029999,
+            0.9627747
+          ],
+          "boundsSize": [
+            0.0405057,
+            0.219851926,
+            0.0626196638
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_ArmSupport_1_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_ArmSupport_1_0.001",
+          "boundsCenter": [
+            -4.32661438,
+            0.6029998,
+            0.241154969
+          ],
+          "boundsSize": [
+            0.04050574,
+            0.2198519,
+            0.06261969
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_ArmSupport_1_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_ArmSupport_1_1.001",
+          "boundsCenter": [
+            -3.90809822,
+            0.602999866,
+            0.3398666
+          ],
+          "boundsSize": [
+            0.04050574,
+            0.2198519,
+            0.06261969
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_BackFabric.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_BackFabric.001",
+          "boundsCenter": [
+            -4.48767042,
+            0.774999738,
+            0.531948447
+          ],
+          "boundsSize": [
+            0.240596116,
+            0.491494149,
+            0.5806623
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_BackRail_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_BackRail_-1.001",
+          "boundsCenter": [
+            -4.571276,
+            0.7349997,
+            0.8101862
+          ],
+          "boundsSize": [
+            0.135386243,
+            0.6452858,
+            0.06502177
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_BackRail_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_BackRail_1.001",
+          "boundsCenter": [
+            -4.43813038,
+            0.7349997,
+            0.245675758
+          ],
+          "boundsSize": [
+            0.135386243,
+            0.6452858,
+            0.06502177
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FoldingCross_A.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FoldingCross_A.001",
+          "boundsCenter": [
+            -4.147017,
+            0.3899999,
+            0.6122953
+          ],
+          "boundsSize": [
+            0.531308234,
+            0.177395329,
+            0.5208014
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FoldingCross_B.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FoldingCross_B.001",
+          "boundsCenter": [
+            -4.147017,
+            0.3899999,
+            0.6122953
+          ],
+          "boundsSize": [
+            0.2604678,
+            0.177395448,
+            0.685829341
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_Footrest_Bracket_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_Footrest_Bracket_-1.001",
+          "boundsCenter": [
+            -3.70056725,
+            0.185000062,
+            0.9410633
+          ],
+          "boundsSize": [
+            0.112200215,
+            0.0516262874,
+            0.122764796
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_Footrest_Bracket_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_Footrest_Bracket_1.001",
+          "boundsCenter": [
+            -3.60070777,
+            0.185000032,
+            0.5176805
+          ],
+          "boundsSize": [
+            0.0642119944,
+            0.051626265,
+            0.1383222
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_Footrest_Hanger_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_Footrest_Hanger_-1.001",
+          "boundsCenter": [
+            -3.85489464,
+            0.335,
+            0.963741243
+          ],
+          "boundsSize": [
+            0.255270451,
+            0.300311685,
+            0.08962117
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_Footrest_Hanger_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_Footrest_Hanger_1.001",
+          "boundsCenter": [
+            -3.72863555,
+            0.334999949,
+            0.4284296
+          ],
+          "boundsSize": [
+            0.255270451,
+            0.300311685,
+            0.08962117
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_Footrest_Plate_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_Footrest_Plate_-1.001",
+          "boundsCenter": [
+            -3.63383627,
+            0.175000072,
+            0.897724748
+          ],
+          "boundsSize": [
+            0.282565236,
+            0.04890467,
+            0.296433419
+          ],
+          "materials": [
+            "ELDER_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_Footrest_Plate_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_Footrest_Plate_1.001",
+          "boundsCenter": [
+            -3.56037664,
+            0.175000042,
+            0.5862708
+          ],
+          "boundsSize": [
+            0.282565236,
+            0.04890467,
+            0.296433419
+          ],
+          "materials": [
+            "ELDER_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Fork_-1_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Fork_-1_0.001",
+          "boundsCenter": [
+            -3.85292125,
+            0.163750052,
+            1.02071583
+          ],
+          "boundsSize": [
+            0.0240571573,
+            0.162499979,
+            0.0240571462
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Fork_-1_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Fork_-1_1.001",
+          "boundsCenter": [
+            -3.83914757,
+            0.163750038,
+            0.9623182
+          ],
+          "boundsSize": [
+            0.0240571573,
+            0.162499979,
+            0.0240571462
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Fork_1_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Fork_1_0.001",
+          "boundsCenter": [
+            -3.715184,
+            0.16375,
+            0.436739564
+          ],
+          "boundsSize": [
+            0.0240571573,
+            0.162499979,
+            0.0240571462
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Fork_1_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Fork_1_1.001",
+          "boundsCenter": [
+            -3.70141077,
+            0.163749978,
+            0.378341854
+          ],
+          "boundsSize": [
+            0.0240571573,
+            0.162499979,
+            0.0240571462
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_ForkBridge_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_ForkBridge_-1.001",
+          "boundsCenter": [
+            -3.84603453,
+            0.245000035,
+            0.991516948
+          ],
+          "boundsSize": [
+            0.03323961,
+            0.0200000089,
+            0.06298888
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_ForkBridge_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_ForkBridge_1.001",
+          "boundsCenter": [
+            -3.70829773,
+            0.24499999,
+            0.407540619
+          ],
+          "boundsSize": [
+            0.03323961,
+            0.0200000089,
+            0.06298888
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Hub_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Hub_-1.001",
+          "boundsCenter": [
+            -3.84603453,
+            0.0825000554,
+            0.991517067
+          ],
+          "boundsSize": [
+            0.04881231,
+            0.0360000059,
+            0.06666187
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Hub_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Hub_1.001",
+          "boundsCenter": [
+            -3.70829749,
+            0.08249999,
+            0.407540649
+          ],
+          "boundsSize": [
+            0.04881231,
+            0.0360000059,
+            0.06666187
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Swivel_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Swivel_-1.001",
+          "boundsCenter": [
+            -3.84603453,
+            0.28,
+            0.991517
+          ],
+          "boundsSize": [
+            0.03849141,
+            0.07000001,
+            0.0384914055
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Swivel_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Swivel_1.001",
+          "boundsCenter": [
+            -3.70829773,
+            0.279999942,
+            0.407540619
+          ],
+          "boundsSize": [
+            0.03849141,
+            0.07000001,
+            0.0384914055
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Tire_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Tire_-1.001",
+          "boundsCenter": [
+            -3.84603453,
+            0.0825000554,
+            0.991517067
+          ],
+          "boundsSize": [
+            0.141725,
+            0.13500002,
+            0.07478912
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontCaster_Tire_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontCaster_Tire_1.001",
+          "boundsCenter": [
+            -3.70829749,
+            0.08249999,
+            0.407540649
+          ],
+          "boundsSize": [
+            0.141725,
+            0.13500002,
+            0.07478912
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontFrame_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontFrame_-1.001",
+          "boundsCenter": [
+            -3.904432,
+            0.38349998,
+            0.9777432
+          ],
+          "boundsSize": [
+            0.152861923,
+            0.214687556,
+            0.0673052743
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_FrontFrame_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_FrontFrame_1.001",
+          "boundsCenter": [
+            -3.76669526,
+            0.38349992,
+            0.3937669
+          ],
+          "boundsSize": [
+            0.152861923,
+            0.214687556,
+            0.0673052743
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_PushHandleGrip_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_PushHandleGrip_-1.001",
+          "boundsCenter": [
+            -4.75620174,
+            1.07899976,
+            0.7665695
+          ],
+          "boundsSize": [
+            0.148383453,
+            0.06542711,
+            0.07544042
+          ],
+          "materials": [
+            "ELDER_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_PushHandleGrip_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_PushHandleGrip_1.001",
+          "boundsCenter": [
+            -4.62305641,
+            1.07899964,
+            0.202058971
+          ],
+          "boundsSize": [
+            0.148383453,
+            0.06542711,
+            0.07544042
+          ],
+          "materials": [
+            "ELDER_Graphite"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_PushHandleTube_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_PushHandleTube_-1.001",
+          "boundsCenter": [
+            -4.707537,
+            1.07049978,
+            0.778047562
+          ],
+          "boundsSize": [
+            0.1941142,
+            0.06650497,
+            0.07887334
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_PushHandleTube_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_PushHandleTube_1.001",
+          "boundsCenter": [
+            -4.57439137,
+            1.07049966,
+            0.213537037
+          ],
+          "boundsSize": [
+            0.1941142,
+            0.06650497,
+            0.07887334
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Axle.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Axle.001",
+          "boundsCenter": [
+            -4.370875,
+            0.324999839,
+            0.559496
+          ],
+          "boundsSize": [
+            0.232462019,
+            0.0360000953,
+            0.845297039
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Hub_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Hub_-1.001",
+          "boundsCenter": [
+            -4.469587,
+            0.324999869,
+            0.978012264
+          ],
+          "boundsSize": [
+            0.08754266,
+            0.06400002,
+            0.1217543
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Hub_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Hub_1.001",
+          "boundsCenter": [
+            -4.27216339,
+            0.324999779,
+            0.140979558
+          ],
+          "boundsSize": [
+            0.08754266,
+            0.06400002,
+            0.1217543
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_PushRing_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_PushRing_-1.001",
+          "boundsCenter": [
+            -4.48290157,
+            0.3249999,
+            1.03446329
+          ],
+          "boundsSize": [
+            0.524440467,
+            0.5360001,
+            0.134724885
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_PushRing_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_PushRing_1.001",
+          "boundsCenter": [
+            -4.258849,
+            0.324999779,
+            0.0845285356
+          ],
+          "boundsSize": [
+            0.524440467,
+            0.5360001,
+            0.134724885
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_PushRingMount_-1_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_PushRingMount_-1_0.001",
+          "boundsCenter": [
+            -4.22318745,
+            0.324999928,
+            1.065924
+          ],
+          "boundsSize": [
+            0.0211009532,
+            0.008000008,
+            0.0582875423
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_PushRingMount_-1_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_PushRingMount_-1_1.001",
+          "boundsCenter": [
+            -4.602772,
+            0.5501664,
+            0.9763947
+          ],
+          "boundsSize": [
+            0.0211009532,
+            0.008000008,
+            0.0582875423
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_PushRingMount_-1_2.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_PushRingMount_-1_2.001",
+          "boundsCenter": [
+            -4.602772,
+            0.09983328,
+            0.9763948
+          ],
+          "boundsSize": [
+            0.0211009532,
+            0.008000008,
+            0.0582875423
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_PushRingMount_1_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_PushRingMount_1_0.001",
+          "boundsCenter": [
+            -4.01245,
+            0.324999839,
+            0.172440082
+          ],
+          "boundsSize": [
+            0.0211009569,
+            0.008000008,
+            0.0582875423
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_PushRingMount_1_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_PushRingMount_1_1.001",
+          "boundsCenter": [
+            -4.39203453,
+            0.5501663,
+            0.0829108953
+          ],
+          "boundsSize": [
+            0.0211009569,
+            0.008000008,
+            0.0582875423
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_PushRingMount_1_2.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_PushRingMount_1_2.001",
+          "boundsCenter": [
+            -4.39203453,
+            0.09983318,
+            0.08291096
+          ],
+          "boundsSize": [
+            0.0211009569,
+            0.008000008,
+            0.0582875423
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Rim_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Rim_-1.001",
+          "boundsCenter": [
+            -4.469587,
+            0.324999869,
+            0.978012264
+          ],
+          "boundsSize": [
+            0.5413905,
+            0.552000046,
+            0.144237652
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Rim_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Rim_1.001",
+          "boundsCenter": [
+            -4.27216339,
+            0.324999779,
+            0.140979558
+          ],
+          "boundsSize": [
+            0.5413905,
+            0.552000046,
+            0.144237652
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_-1_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_-1_0.001",
+          "boundsCenter": [
+            -4.34394932,
+            0.3249999,
+            1.0138098
+          ],
+          "boundsSize": [
+            0.258002937,
+            0.006600034,
+            0.05472274
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_-1_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_-1_1.001",
+          "boundsCenter": [
+            -4.381151,
+            0.417277336,
+            1.00503528
+          ],
+          "boundsSize": [
+            0.188073277,
+            0.189226732,
+            0.03796931
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_-1_2.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_-1_2.001",
+          "boundsCenter": [
+            -4.47096443,
+            0.455499858,
+            0.9838521
+          ],
+          "boundsSize": [
+            0.0106917778,
+            0.2613031,
+            0.0196116716
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_-1_3.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_-1_3.001",
+          "boundsCenter": [
+            -4.560777,
+            0.417277277,
+            0.962668836
+          ],
+          "boundsSize": [
+            0.183258682,
+            0.189226583,
+            0.06172063
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_-1_4.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_-1_4.001",
+          "boundsCenter": [
+            -4.597979,
+            0.324999839,
+            0.9538942
+          ],
+          "boundsSize": [
+            0.253083527,
+            0.00660006749,
+            0.07794259
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_-1_5.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_-1_5.001",
+          "boundsCenter": [
+            -4.56077671,
+            0.232722431,
+            0.9626688
+          ],
+          "boundsSize": [
+            0.183258533,
+            0.189226747,
+            0.06172056
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_-1_6.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_-1_6.001",
+          "boundsCenter": [
+            -4.47096443,
+            0.1944999,
+            0.983852
+          ],
+          "boundsSize": [
+            0.0106921811,
+            0.2613031,
+            0.01961151
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_-1_7.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_-1_7.001",
+          "boundsCenter": [
+            -4.381151,
+            0.232722491,
+            1.00503528
+          ],
+          "boundsSize": [
+            0.188073367,
+            0.189226657,
+            0.03796939
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_1_0.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_1_0.001",
+          "boundsCenter": [
+            -4.14377165,
+            0.3249998,
+            0.165097684
+          ],
+          "boundsSize": [
+            0.253083527,
+            0.00660003629,
+            0.07794258
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_1_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_1_1.001",
+          "boundsCenter": [
+            -4.180973,
+            0.417277247,
+            0.156323224
+          ],
+          "boundsSize": [
+            0.183258519,
+            0.189226732,
+            0.0617205538
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_1_2.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_1_2.001",
+          "boundsCenter": [
+            -4.27078629,
+            0.455499768,
+            0.135139808
+          ],
+          "boundsSize": [
+            0.0106922118,
+            0.261303067,
+            0.0196115114
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_1_3.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_1_3.001",
+          "boundsCenter": [
+            -4.36059952,
+            0.417277217,
+            0.113956317
+          ],
+          "boundsSize": [
+            0.188073426,
+            0.189226583,
+            0.0379693769
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_1_4.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_1_4.001",
+          "boundsCenter": [
+            -4.3978014,
+            0.324999779,
+            0.105181843
+          ],
+          "boundsSize": [
+            0.258002937,
+            0.006600065,
+            0.0547227375
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_1_5.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_1_5.001",
+          "boundsCenter": [
+            -4.36059952,
+            0.232722357,
+            0.113956355
+          ],
+          "boundsSize": [
+            0.1880733,
+            0.189226747,
+            0.03796931
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_1_6.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_1_6.001",
+          "boundsCenter": [
+            -4.27078629,
+            0.19449982,
+            0.1351399
+          ],
+          "boundsSize": [
+            0.0106918048,
+            0.2613031,
+            0.0196116567
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Spoke_1_7.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Spoke_1_7.001",
+          "boundsCenter": [
+            -4.180973,
+            0.232722417,
+            0.156323269
+          ],
+          "boundsSize": [
+            0.183258608,
+            0.189226657,
+            0.0617205836
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Tire_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Tire_-1.001",
+          "boundsCenter": [
+            -4.469587,
+            0.324999869,
+            0.978012264
+          ],
+          "boundsSize": [
+            0.6160683,
+            0.6200001,
+            0.195859745
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_RearWheel_Tire_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_RearWheel_Tire_1.001",
+          "boundsCenter": [
+            -4.27216339,
+            0.324999779,
+            0.140979558
+          ],
+          "boundsSize": [
+            0.6160683,
+            0.6200001,
+            0.195859745
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_SeatFabric.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_SeatFabric.001",
+          "boundsCenter": [
+            -4.18594933,
+            0.5049999,
+            0.603112757
+          ],
+          "boundsSize": [
+            0.673599362,
+            0.0550001971,
+            0.673599362
+          ],
+          "materials": [
+            "ELDER_Dark"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_SeatRail_-1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_SeatRail_-1.001",
+          "boundsCenter": [
+            -4.24995136,
+            0.4819999,
+            0.896248639
+          ],
+          "boundsSize": [
+            0.582966864,
+            0.0380000845,
+            0.17242673
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        },
+        {
+          "path": "_Room3D/_ElderRoom_Model/Model/AssetRoot/Elder_CanonicalCoordinateRoot.001/Elder_Wheelchair_Root.001/Elder_Wheelchair_SeatRail_1.001",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Elder_Wheelchair_SeatRail_1.001",
+          "boundsCenter": [
+            -4.11221457,
+            0.481999874,
+            0.31227228
+          ],
+          "boundsSize": [
+            0.582966864,
+            0.0380000845,
+            0.17242673
+          ],
+          "materials": [
+            "ELDER_Metal"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Put away the lighter"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.ElderLighterHandover",
+        "MirrorOfLife.TeacherProximityLine"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover/MemoryPedestal",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": "Cube",
+          "boundsCenter": [
+            402.25,
+            2.35000014,
+            40.85
+          ],
+          "boundsSize": [
+            0.55,
+            1.1,
+            0.5
+          ],
+          "materials": [
+            "M_Level04_Memory"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover/LighterLabel",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            401.771973,
+            4.68560028,
+            38.9
+          ],
+          "boundsSize": [
+            2.94400024,
+            0.228800014,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/01_UpperRoute/LighterHandover/OldFriend_Handover",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Mesh_P4_Neighbor_Mother01_Idle",
+          "boundsCenter": [
+            402.25,
+            2.45,
+            40.75
+          ],
+          "boundsSize": [
+            0.502197862,
+            1.3,
+            0.339085668
+          ],
+          "materials": [
+            "M_ElderTown_Level01Npc"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderDoorDiamond",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Operate switch with bat"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.HitSwitch"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderDoorDiamond/Diamond",
+          "type": "MeshRenderer",
+          "active": false,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            445.1,
+            5.25,
+            38.7
+          ],
+          "boundsSize": [
+            0.90509665,
+            0.90509665,
+            0.35
+          ],
+          "materials": [
+            "M_Level04_Door"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderDoorDiamond/Button_Level01Style",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "SM_Gen_Prop_Button_01",
+          "boundsCenter": [
+            445.1,
+            5.456898,
+            38.6778831
+          ],
+          "boundsSize": [
+            0.42,
+            0.4200001,
+            0.0442334451
+          ],
+          "materials": [
+            "Generic_01_A_0"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderDoorDiamond/Button_Level01Style/SM_Gen_Prop_Button_01_Button_01",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "SM_Gen_Prop_Button_01_Button_01",
+          "boundsCenter": [
+            445.099823,
+            5.45689774,
+            38.6240425
+          ],
+          "boundsSize": [
+            0.282475144,
+            0.282138824,
+            0.08807989
+          ],
+          "materials": [
+            "SwitchLens"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderChapterEnd",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "Reach the end of the path"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.ElderLevelGoal"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderChapterEnd/EndMarker",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": "Cube",
+          "boundsCenter": [
+            458.0,
+            0.65,
+            40.85
+          ],
+          "boundsSize": [
+            0.8,
+            1.3,
+            0.5
+          ],
+          "materials": [
+            "M_Level04_Paper"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/02_LowerRoute/ElderChapterEnd/EndLabel",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": false,
+          "mesh": null,
+          "boundsCenter": [
+            457.9584,
+            3.05334044,
+            38.9
+          ],
+          "boundsSize": [
+            3.91680026,
+            0.4933188,
+            0.0
+          ],
+          "materials": [
+            "Font Material"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone",
+      "active": true,
+      "itemIds": [],
+      "displayNames": [
+        "回望一生"
+      ],
+      "kinds": [],
+      "components": [
+        "MirrorOfLife.ElderMemorialEnding"
+      ],
+      "renderers": [
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/RoundedStone",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Mesh_RoundedMemorialStone",
+          "boundsCenter": [
+            470.5,
+            0.8,
+            40.65
+          ],
+          "boundsSize": [
+            0.96,
+            1.4,
+            0.38
+          ],
+          "materials": [
+            "M_Gravestone_Face",
+            "M_Gravestone_Bevel",
+            "M_Gravestone_Sides"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/Footing",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            470.5,
+            0.055,
+            40.65
+          ],
+          "boundsSize": [
+            1.35,
+            0.11,
+            0.7
+          ],
+          "materials": [
+            "M_Gravestone_Sides"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/Pedestal",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            470.5,
+            0.14,
+            40.65
+          ],
+          "boundsSize": [
+            1.16,
+            0.12,
+            0.55
+          ],
+          "materials": [
+            "M_Gravestone_Bevel"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/InsetTablet",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            470.5,
+            0.77,
+            40.45
+          ],
+          "boundsSize": [
+            0.63,
+            0.61,
+            0.025
+          ],
+          "materials": [
+            "M_Gravestone_Sides"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/InnerTablet",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            470.5,
+            0.77,
+            40.432003
+          ],
+          "boundsSize": [
+            0.57,
+            0.55,
+            0.018
+          ],
+          "materials": [
+            "M_Gravestone_Face"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/EngravedLine_0",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            470.5,
+            0.85,
+            40.420002
+          ],
+          "boundsSize": [
+            0.3,
+            0.012,
+            0.008
+          ],
+          "materials": [
+            "M_Gravestone_Inscription"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/EngravedLine_1",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            470.5,
+            0.755,
+            40.420002
+          ],
+          "boundsSize": [
+            0.22,
+            0.012,
+            0.008
+          ],
+          "materials": [
+            "M_Gravestone_Inscription"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/EngravedLine_2",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cube",
+          "boundsCenter": [
+            470.5,
+            0.66,
+            40.420002
+          ],
+          "boundsSize": [
+            0.22,
+            0.012,
+            0.008
+          ],
+          "materials": [
+            "M_Gravestone_Inscription"
+          ]
+        },
+        {
+          "path": "_MirrorWorld/Level04_Elder/03_MemorialWalk/Memorial_Gravestone/MemoryMedallion",
+          "type": "MeshRenderer",
+          "active": true,
+          "enabled": true,
+          "mesh": "Cylinder",
+          "boundsCenter": [
+            470.5,
+            1.22,
+            40.458
+          ],
+          "boundsSize": [
+            0.170000017,
+            0.170000061,
+            0.0180000216
+          ],
+          "materials": [
+            "M_Gravestone_Bevel"
+          ]
+        }
+      ]
+    }
+  ]
+}
